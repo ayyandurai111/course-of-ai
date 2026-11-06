@@ -1,0 +1,27 @@
+# Cloudflare Pages project (free plan is enough). Read docs/SETUP.md for the 10-minute setup.
+name = "course-of-ai"
+compatibility_date = "2026-10-01"
+# Better Auth (our own sign-in) uses AsyncLocalStorage, which Workers offers behind this flag.
+# It must stay up here, above every [table], or Wrangler ignores it.
+compatibility_flags = ["nodejs_compat"]
+pages_build_output_dir = "apps/web/dist"
+
+# The database (Cloudflare D1, free). Create it once:  npx wrangler d1 create course-of-ai
+# then paste the database_id it prints below.
+[[d1_databases]]
+binding = "DB"
+database_name = "course-of-ai"
+database_id = "86bfd09e-5e5b-46da-b877-2dcf478b16fe"
+migrations_dir = "migrations"
+
+# Public settings for the server functions (not secrets). Sign-in is our own Google OAuth (Better Auth).
+[vars]
+# Google Cloud Console > APIs & Services > Credentials > your OAuth client (type Web) > Client ID. Public.
+# Its Authorized redirect URI must be  https://<your-site>/api/auth/callback/google  (see docs/SETUP.md).
+GOOGLE_CLIENT_ID = "760232362746-7rvvfqboatrntbfh8cp8kt8s0v4294er.apps.googleusercontent.com"
+# Paid courses (Razorpay). The Key ID is public (the payment box needs it). Leave it empty to keep payments off.
+# Before going live, replace this with your rzp_live_ Key ID.
+RAZORPAY_KEY_ID = "rzp_test_Tu32447zoBK1tY"
+# Secrets (never write them here), set in the Cloudflare dashboard or with `npx wrangler pages secret put NAME`:
+#   BETTER_AUTH_SECRET (a long random string: `openssl rand -base64 32`), GOOGLE_CLIENT_SECRET, ADMIN_EMAILS,
+#   RAZORPAY_KEY_SECRET and RAZORPAY_WEBHOOK_SECRET (see docs/PAYMENTS.md).

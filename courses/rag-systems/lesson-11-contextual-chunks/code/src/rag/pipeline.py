@@ -1,0 +1,64 @@
+# rag.py: hybrid retrieval (meaning + keywords), then answer only from the chunks.
+from rag.retrieval import bm25
+from rag.ingestion import chunking
+from rag import config
+from rag.retrieval import embed
+from rag import llm
+from rag.retrieval import rerank
+from rag.retrieval import store
+
+IDK = "I don't know based on these documents."
+POOL = 20  # how many candidates each search contributes
+
+SYSTEM = """You answer questions using only the context given to you.
+Rules:
+- Use only facts that appear in the context. Never use outside knowledge.
+- Cite the sources you used, like [1] or [2].
+- If the context does not contain the answer, reply exactly: I don't know based on these documents.
+- If two sources disagree, say so and cite both."""
+
+
+def rrf(rank_lists, k=60):
+    """Reciprocal rank fusion: merge several ranked lists. A chunk ranked high in any list wins."""
+    scores, items = {}, {}
+    for ranked in rank_lists:
+        for rank, item in enumerate(ranked):
+            scores[item["id"]] = scores.get(item["id"], 0) + 1 / (k + rank + 1)
+            items.setdefault(item["id"], item)
+    return [dict(items[i], rrf=s) for i, s in sorted(scores.items(), key=lambda x: -x[1])]
+
+
+def retrieve(question, k=4):
+    items, matrix = store.load_all()
+    if not items:
+        return []
+    qvec = embed.embed_texts([question], "query")[0]
+    vec_scores = store.cosine_scores(matrix, qvec)
+    kw_scores = bm25.BM25([chunking.embed_text(c) for c in items]).scores(question)
+
+    def with_scores(i):
+        return dict(items[i], vec_score=float(vec_scores[i]), kw_score=float(kw_scores[i]))
+
+    by_meaning = [with_scores(i) for i in sorted(range(len(items)), key=lambda i: -vec_scores[i])[:POOL]]
+    by_keywords = [with_scores(i) for i in sorted(range(len(items)), key=lambda i: -kw_scores[i])[:POOL] if kw_scores[i] > 0]
+    candidates = rrf([by_meaning, by_keywords])[:POOL]
+    return rerank.rerank(question, candidates, top_n=k)  # retrieve wide, then rank narrow
+
+
+def build_messages(question, chunks):
+    context = "\n\n".join(f"[{i + 1}] ({c['source']}) {c['text']}" for i, c in enumerate(chunks))
+    user = f"Context:\n{context}\n\nQuestion: {question}"
+    return [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]
+
+
+def relevant(chunks):
+    """Keep going only if something matched by meaning (above MIN_SCORE) or by an exact keyword."""
+    return any(c["vec_score"] >= config.MIN_SCORE or c["kw_score"] > 0 for c in chunks)
+
+
+def answer(question, k=4):
+    chunks = retrieve(question, k)
+    if not chunks or not relevant(chunks):
+        return {"answer": IDK, "chunks": []}
+    text = llm.chat(build_messages(question, chunks))
+    return {"answer": text, "chunks": chunks}

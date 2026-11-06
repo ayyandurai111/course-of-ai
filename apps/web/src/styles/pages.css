@@ -1,0 +1,349 @@
+/* ======================================================================
+   Inner pages, full width: a big heading on top, then wide cards and columns that use the screen.
+   ====================================================================== */
+
+.page-head {
+  display: grid;
+  justify-items: start;
+  gap: 0.3rem;
+  padding: 0.5rem 0 1.6rem;
+}
+.page-head h1,
+.shop h1,
+.doc-head h1 {
+  font-size: clamp(2rem, 4.4vw, 3.2rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  margin: 0 0 0.4rem;
+}
+.page-head .lead {
+  margin: 0;
+}
+.page-body {
+  display: grid;
+  gap: 1.2rem;
+}
+.page-body .card {
+  margin: 0;
+  padding: 1.6rem;
+  border: 0;
+  border-radius: 16px;
+  box-shadow: var(--shadow-soft);
+}
+.page-body h2 {
+  font-size: 1.2rem;
+  margin: 0 0 0.6rem;
+}
+
+/* Contact: cards across the page */
+.page-body.cards {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.page-body.cards .wide {
+  grid-column: 1 / -1;
+}
+@media (max-width: 760px) {
+  .page-body.cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Pricing and FAQ: prices on the left, questions on the right */
+.page-body.split {
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .page-body.split {
+    grid-template-columns: 1fr;
+  }
+}
+.page-body.split .faq-list {
+  margin: 0;
+  max-width: none;
+  border-top: 2px solid var(--ink);
+}
+.price-list {
+  margin: 0.4rem 0 0.8rem;
+}
+
+/* Legal text: the title stays on the left while the sections scroll on the right */
+.page-body.doc {
+  grid-template-columns: minmax(16rem, 24rem) minmax(0, 1fr);
+  gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: start;
+}
+.doc-head {
+  position: sticky;
+  top: 1.5rem;
+  display: grid;
+  justify-items: start;
+  gap: 0.3rem;
+}
+.doc-links {
+  display: grid;
+  gap: 0.3rem;
+  margin-top: 0.8rem;
+}
+.legal {
+  display: grid;
+  gap: 1rem;
+}
+.legal section {
+  margin: 0;
+}
+@media (max-width: 860px) {
+  .page-body.doc {
+    grid-template-columns: 1fr;
+  }
+  .doc-head {
+    position: static;
+  }
+}
+
+/* Checkout: the course on the left, the payment box on the right */
+.checkout-grid,
+.shop-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .checkout-grid,
+  .shop-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.checkout-course {
+  display: grid;
+  gap: 0.6rem;
+}
+.checkout-course .thumb {
+  width: 100%;
+  max-width: 40rem;
+  border-radius: 16px;
+}
+.checkout-course h2 {
+  font-size: 1.6rem;
+  margin: 0.4rem 0 0;
+}
+.tick-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.4rem 0 0;
+  display: grid;
+  gap: 0.5rem;
+}
+.tick-list li::before {
+  content: "✓";
+  margin-right: 0.6rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+.order-box {
+  position: sticky;
+  top: 1.5rem;
+  padding: 1.6rem;
+  border: 0;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+/* My purchases: a card for every order */
+.purchase-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr));
+  gap: 1.2rem;
+  align-items: start;
+}
+.purchase {
+  margin: 0;
+  border: 0;
+  border-radius: 16px;
+  box-shadow: var(--shadow-soft);
+}
+
+/* Course page: the learn list as cards, the buy box wide and sticky */
+.shop-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 28rem);
+}
+/* Must come AFTER the two-column rule above, or the phone/tablet layout never wins. */
+@media (max-width: 900px) {
+  .shop-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .buy-card {
+    position: static;
+    width: 100%;
+    max-width: 34rem;
+  }
+}
+@media (max-width: 640px) {
+  .buy-card {
+    max-width: none;
+  }
+}
+.shop h1 {
+  max-width: 20ch;
+  margin-bottom: 1.4rem;
+}
+@media (max-width: 640px) {
+  .shop h1 {
+    max-width: none;
+    font-size: clamp(1.7rem, 8vw, 2.2rem);
+    overflow-wrap: anywhere;
+  }
+}
+.shop .lead {
+  font-size: 1.1rem;
+  max-width: 44rem;
+}
+.shop .learn-list {
+  list-style: none;
+  counter-reset: learn;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 0.8rem;
+}
+.shop .learn-list li {
+  counter-increment: learn;
+  padding: 1rem 1.1rem;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: var(--shadow-soft);
+  font-weight: 600;
+}
+.shop .learn-list li::before {
+  content: counter(learn);
+  display: grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  margin-bottom: 0.5rem;
+  border-radius: 50%;
+  background: var(--orange-soft);
+  color: var(--orange-ink);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+.buy-card {
+  top: 1.5rem;
+  padding: 1.4rem;
+  border: 0;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+/* Pages that say one thing (payment result, allow this app): a wide card in the middle of the screen */
+.center {
+  min-height: 60vh;
+}
+.center > h1,
+.center > h2 {
+  font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+  letter-spacing: -0.02em;
+}
+
+/* ======================================================================
+   Phones and tablets: touch targets, the profile menu, the checkout box.
+   Kept last so these win over earlier rules of the same weight.
+   ====================================================================== */
+@media (max-width: 900px) {
+  .order-box {
+    position: static;
+  }
+}
+@media (pointer: coarse) {
+  .topnav a,
+  .topside .side-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .legal-links a,
+  .doc-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-bottom: 0.6rem;
+  }
+  .card-share-btn {
+    width: 44px;
+    height: 44px;
+  }
+  .small-btn,
+  .small-btn.copy-btn,
+  .copybox .small-btn {
+    min-height: 44px;
+  }
+  .check-line {
+    min-height: 44px;
+    align-items: center;
+  }
+  .check-line input {
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    min-height: 24px;
+    margin: 10px;
+    flex: none;
+  }
+}
+/* The profile menu is pinned to the screen on phones so it can never hang off the left edge. */
+@media (max-width: 700px) {
+  .profile-menu {
+    position: fixed;
+    top: 4.4rem;
+    right: 0.75rem;
+    left: auto;
+    min-width: 0;
+    width: min(18rem, calc(100vw - 1.5rem));
+    max-width: none;
+  }
+}
+.transcript .who-tag {
+  font-size: 0.75rem;
+}
+
+/* Login page: "Open test account" (only drawn when the server has TEST_LOGIN_ENABLED=true) */
+.auth .test-login {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1rem;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 0.7rem;
+  padding: 0.55rem 1rem;
+  border: 2px dashed var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.auth .test-login span {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.auth .test-login:hover:not(:disabled) {
+  background: var(--mint);
+}
+.auth .test-login:disabled {
+  opacity: 0.6;
+  cursor: default;
+}

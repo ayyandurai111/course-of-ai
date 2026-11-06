@@ -1,0 +1,62 @@
+{
+  "name": "course-of-ai",
+  "version": "1.0.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @course-of-ai/web",
+    "dev:api": "wrangler pages dev --proxy 5173 --port 8788 ",
+    "build": "npm run build -w @course-of-ai/web",
+    "preview": "npm run preview -w @course-of-ai/web",
+    "build:check": "npm run build && node scripts/check-no-secrets.mjs",
+    "typecheck": "npm run typecheck -w @course-of-ai/web && tsc -p tsconfig.server.json",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "courses:check": "node scripts/publish-courses.mjs --dry-run",
+    "courses:push": "node scripts/publish-courses.mjs",
+    "courses:sql": "node scripts/publish-courses.mjs --sql",
+    "db:migrate": "wrangler d1 migrations apply DB --remote",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local",
+    "deploy": "npm run build:check && wrangler pages deploy",
+    "test": "npm run test:backend && npm run test:auth && npm run test:lessons",
+    "test:backend": "node --test tests/backend/functions.test.mjs tests/backend/admin.test.mjs tests/backend/d1.test.mjs && npm run test:payments",
+    "test:payments": "node --experimental-transform-types --import ./tests/helpers/fake-auth.mjs --disable-warning=ExperimentalWarning --test tests/backend/razorpay.test.mjs tests/backend/payments.test.mjs tests/backend/country-prices.test.mjs tests/backend/duration.test.mjs tests/backend/two-prices.test.mjs tests/backend/course-page.test.mjs tests/backend/attack.test.mjs tests/backend/diff.test.mjs",
+    "test:lessons": "python3 -m unittest discover -s tests/lessons -p \"test_*.py\"",
+    "test:web": "node tests/web/e2e.mjs",
+    "test:unit": "npm run test:unit -w @course-of-ai/web",
+    "test:responsive": "node tests/web/responsive.mjs",
+    "test:auth": "node --experimental-transform-types --disable-warning=ExperimentalWarning --test tests/backend/better-auth.test.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261029.1",
+    "@eslint/js": "^9.39.5",
+    "esbuild": "^0.25.0",
+    "eslint": "^9.0.0",
+    "eslint-plugin-react-hooks": "^5.0.0",
+    "globals": "^15.15.0",
+    "playwright": "~1.56.1",
+    "prettier": "^3.3.0",
+    "typescript": "^5.5.4",
+    "typescript-eslint": "^8.0.0",
+    "wrangler": "^4.156.0"
+  },
+  "dependencies": {
+    "@better-auth/cimd": "^1.7.15",
+    "@better-auth/mcp": "^1.7.15",
+    "better-auth": "^1.7.15",
+    "hono": "^4.13.14",
+    "jose": "^6.2.14",
+    "kysely": "^0.29.8",
+    "kysely-d1": "^0.4.0",
+    "mcp-lite": "^0.8.2",
+    "zod": "^4.6.7"
+  }
+}

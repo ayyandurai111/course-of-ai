@@ -1,0 +1,17 @@
+# Razorpay (paid courses) is allowed to load its payment box: script, frame and its own API only.
+# Security headers on every page (Cloudflare Pages reads this file). NOTE: this file covers the website's files
+# only. The API (/api/*, /mcp) sets its own headers in server/http.ts, because Pages ignores _headers for Functions.
+#  - frame-ancestors / X-Frame-Options: nobody can put the site (the "Allow this app?" page above all)
+#    inside another page and trick a click (clickjacking).
+#  - The Content-Security-Policy only lets the page run its own scripts and talk to your own site (sign-in is our own
+#    server at /api/auth, so no third-party sign-in address is needed), which limits the damage of any script-injection bug.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://checkout.razorpay.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.googleusercontent.com https://*.razorpay.com; font-src 'self' data:; connect-src 'self' https://api.razorpay.com https://lumberjack.razorpay.com; frame-src https://api.razorpay.com https://checkout.razorpay.com; object-src 'none'; base-uri 'self'; form-action 'self' https://api.razorpay.com https://checkout.razorpay.com; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(self "https://checkout.razorpay.com" "https://api.razorpay.com")
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  X-Permitted-Cross-Domain-Policies: none
+
