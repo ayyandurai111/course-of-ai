@@ -17,6 +17,12 @@ import Login from "./features/auth/Login";
 import SiteHeader from "./components/SiteHeader";
 import { getStatus } from "./lib/api";
 import { isPrivatePath, setPageMeta } from "./lib/meta";
+import {
+  clearAdminHint,
+  readAdminHint,
+  readSignedInHint,
+  saveSignedInHint,
+} from "./lib/adminHint";
 import { SITE_NAME } from "./config/site";
 import {
   AdminPageSkeleton,
@@ -43,7 +49,10 @@ function AdminGate() {
         setAllowed(false);
       });
   }, []);
-  if (allowed === null) return <AdminPageSkeleton />;
+  // Only show the admin outline if this person was an admin last time. Everyone else sees the dashboard
+  // outline, so a normal user is never shown an admin page that then jumps away.
+  if (allowed === null)
+    return readAdminHint() ? <AdminPageSkeleton /> : <DashboardSkeleton />;
   return allowed ? <Admin /> : <Dashboard />;
 }
 
@@ -51,7 +60,8 @@ function AdminGate() {
 // they asked for, so nothing jumps when the real page arrives.
 function bootSkeleton(path: string) {
   if (path.startsWith("/oauth/consent")) return <ConsentSkeleton />;
-  if (path.startsWith("/admin")) return <AdminPageSkeleton />;
+  if (path.startsWith("/admin"))
+    return readAdminHint() ? <AdminPageSkeleton /> : <DashboardSkeleton />;
   if (path === "/dashboard" || path === "/dashboard/")
     return <DashboardSkeleton />;
   // The shop pages that need a login: the same outline their own loading state shows afterwards.
@@ -59,6 +69,8 @@ function bootSkeleton(path: string) {
   if (shop?.page === "checkout") return <CheckoutSkeleton />;
   if (shop?.page === "purchases") return <PurchasesPageSkeleton />;
   if (shop?.page === "success") return <ResultPageSkeleton />;
+  // A returning learner reloading "/" is about to be sent to the dashboard: show its outline, not the public page's.
+  if (readSignedInHint()) return <DashboardSkeleton />;
   return <LandingSkeleton />;
 }
 
@@ -93,6 +105,10 @@ export default function App() {
     };
   }, [isPending]);
   const ready = !isPending;
+  // Remember whether someone is signed in, so the next reload shows the right outline straight away.
+  useEffect(() => {
+    if (ready) saveSignedInHint(Boolean(session));
+  }, [ready, session]);
 
   // The dashboard lives at /dashboard. A logged-in learner on "/" (or any unknown address) is moved there.
   // Logged out, /dashboard shows the login page and comes back to the dashboard after Google sign-in.
@@ -204,11 +220,13 @@ export default function App() {
         session={session}
         onSignOut={async () => {
           await authClient.signOut();
+          clearAdminHint();
           window.history.replaceState(null, "", "/");
         }}
       />
       {body}
-      <LegalLinks />
+      {/* The dashboard is an app screen: no footer there. */}
+      {!(onDashboard && session) && <LegalLinks />}
     </>
   );
 }

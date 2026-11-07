@@ -55,6 +55,15 @@ export default function Dashboard() {
   const [chosen, setChosen] = useState<Section | null>(() =>
     sectionFromHash(window.location.hash),
   );
+  // Picking a section also writes it to the address (#mine, #connect...), so a reload opens the same section.
+  const choose = (id: Section) => {
+    setChosen(id);
+    try {
+      window.history.replaceState(null, "", `#${id}`);
+    } catch {
+      /* ignore: the section still changes on screen */
+    }
+  };
   const [busy, setBusy] = useState<string | null>(null); // which action is running
   useEffect(() => {
     const onHash = () => {
@@ -87,7 +96,7 @@ export default function Dashboard() {
   const enroll = (courseId: string) =>
     run(courseId, async () => {
       setStatus(await enrollInCourse(courseId));
-      setChosen("mine"); // show the course where it now lives
+      choose("mine"); // show the course where it now lives
     });
 
   if (!status) {
@@ -136,7 +145,7 @@ export default function Dashboard() {
             type="button"
             className={section === t.id ? "on" : ""}
             aria-current={section === t.id ? "page" : undefined}
-            onClick={() => setChosen(t.id)}
+            onClick={() => choose(t.id)}
           >
             <svg
               viewBox="0 0 24 24"

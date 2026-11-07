@@ -47,13 +47,28 @@ export default function SiteHeader({
   const box = useRef<HTMLElement>(null);
   const { pathname, hash } = window.location;
   const nav = links(Boolean(session), pathname, hash);
+  // Wide screens, signed in: the header shows Home, Courses, Purchases and Contact. The phone menu (inside the
+  // profile picture) keeps the full list from `nav`.
+  const wide: NavLink[] = session
+    ? [
+        ...nav.filter((l) => l.label === "Home" || l.label === "Courses"),
+        {
+          label: "Purchases",
+          href: "/purchases",
+          on: pathname === "/purchases",
+        },
+        ...nav.filter((l) => l.label === "Contact"),
+      ]
+    : nav;
 
   // The phone menu closes when you tap outside it, press Escape, or the screen grows.
   useEffect(() => {
     if (!open) return;
     const onClick = (e: MouseEvent) => {
-      if (box.current && !box.current.contains(e.target as Node))
-        setOpen(false);
+      const t = e.target as Element;
+      const outside = box.current && !box.current.contains(t);
+      // Tapping the profile picture opens the account menu, so the phone menu closes first.
+      if (outside || t.closest?.(".profile")) setOpen(false);
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
@@ -86,7 +101,7 @@ export default function SiteHeader({
       </a>
 
       <nav className="topnav" aria-label="Main">
-        {nav.map((l) => (
+        {wide.map((l) => (
           <a
             key={l.label}
             href={l.href}
@@ -100,10 +115,11 @@ export default function SiteHeader({
       <div className="topside">
         {session ? (
           <>
-            <a className="side-link" href="/purchases">
-              Purchases
-            </a>
-            <ProfileBadge user={session.user} onSignOut={onSignOut} />
+            <ProfileBadge
+              user={session.user}
+              onSignOut={onSignOut}
+              links={nav}
+            />
           </>
         ) : (
           <>
@@ -115,31 +131,33 @@ export default function SiteHeader({
             </a>
           </>
         )}
-        <button
-          type="button"
-          className="menu-btn"
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          onClick={() => setOpen((v) => !v)}
-        >
-          <svg
-            viewBox="0 0 24 24"
-            width="22"
-            height="22"
-            aria-hidden="true"
-            focusable="false"
+        {!session && (
+          <button
+            type="button"
+            className="menu-btn"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen((v) => !v)}
           >
-            {open ? (
-              <path d="M6 6l12 12M18 6L6 18" />
-            ) : (
-              <path d="M4 7h16M4 12h16M4 17h16" />
-            )}
-          </svg>
-        </button>
+            <svg
+              viewBox="0 0 24 24"
+              width="22"
+              height="22"
+              aria-hidden="true"
+              focusable="false"
+            >
+              {open ? (
+                <path d="M6 6l12 12M18 6L6 18" />
+              ) : (
+                <path d="M4 7h16M4 12h16M4 17h16" />
+              )}
+            </svg>
+          </button>
+        )}
       </div>
 
-      {open && (
+      {open && !session && (
         <nav id="mobile-menu" className="mobile-menu" aria-label="Menu">
           {nav.map((l) => (
             <a
@@ -152,32 +170,18 @@ export default function SiteHeader({
             </a>
           ))}
           <div className="mobile-actions">
-            {session ? (
+            <>
               <a
-                className="side-link"
-                href="/purchases"
+                className="secondary"
+                href="/login"
                 onClick={() => setOpen(false)}
               >
-                Purchases
+                Login
               </a>
-            ) : (
-              <>
-                <a
-                  className="secondary"
-                  href="/login"
-                  onClick={() => setOpen(false)}
-                >
-                  Login
-                </a>
-                <a
-                  className="join"
-                  href="/login"
-                  onClick={() => setOpen(false)}
-                >
-                  Join us
-                </a>
-              </>
-            )}
+              <a className="join" href="/login" onClick={() => setOpen(false)}>
+                Join us
+              </a>
+            </>
           </div>
         </nav>
       )}

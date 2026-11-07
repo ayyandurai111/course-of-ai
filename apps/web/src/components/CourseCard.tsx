@@ -4,6 +4,7 @@ import { accessLine } from "../lib/access";
 import type { CourseStatus } from "../lib/api";
 import CardShareMenu from "./CardShareMenu";
 import CourseThumb from "./CourseThumb";
+import CourseLessonsModal from "./CourseLessonsModal";
 import PriceTag from "./PriceTag";
 import Icon from "./Icon";
 
@@ -48,6 +49,7 @@ export default function CourseCard({
   // Poster style for the "All courses" tab: enrolled courses show an "Enrolled" pill instead of a price.
   poster?: boolean;
 }) {
+  const [lessonsOpen, setLessonsOpen] = useState(false);
   const done = course.doneCount;
   // Show lesson names, never numbers.
   const titleOf = (n: number) =>
@@ -60,7 +62,12 @@ export default function CourseCard({
   if (poster && course.enrolled) {
     return (
       <div className="course-wrap">
-        <a className="course course-poster" href={`/courses/${course.id}`} aria-label={course.title}>
+        <button
+          type="button"
+          className="course course-poster poster-btn"
+          aria-label={`${course.title}: see all lessons`}
+          onClick={() => setLessonsOpen(true)}
+        >
           <CourseThumb courseId={course.id} title={course.title} />
           <div className="poster-bar">
             <div className="poster-row">
@@ -68,8 +75,9 @@ export default function CourseCard({
               <p className="price-tag enrolled-pill">Enrolled ✓</p>
             </div>
           </div>
-        </a>
+        </button>
         <CardShareMenu courseId={course.id} title={course.title} />
+        {lessonsOpen && <CourseLessonsModal course={course} onClose={() => setLessonsOpen(false)} />}
       </div>
     );
   }
@@ -84,12 +92,21 @@ export default function CourseCard({
       <article className="course course-row course-wrap">
         <CardShareMenu courseId={course.id} title={course.title} />
         <div className="mc-grid">
-          <div className="mc-thumb">
+          <button
+            type="button"
+            className="mc-thumb mc-open"
+            aria-label={`${course.title}: see all lessons`}
+            onClick={() => setLessonsOpen(true)}
+          >
             <CourseThumb courseId={course.id} title={course.title} />
-          </div>
+          </button>
           <div className="mc-body">
             <div className="row-title">
-              <h3>{course.title}</h3>
+              <h3>
+                <button type="button" className="title-btn" onClick={() => setLessonsOpen(true)}>
+                  {course.title}
+                </button>
+              </h3>
               <span className={`badge ${finished ? "fin" : started ? "prog" : ""}`}>{status}</span>
               {course.flag && (
                 <span
@@ -132,9 +149,14 @@ export default function CourseCard({
                 <strong>Your agent:</strong> {course.goal}
               </p>
             )}
+            <button type="button" className="small-btn lessons-btn" onClick={() => setLessonsOpen(true)}>
+              <Icon name="book" />
+              See all lessons
+            </button>
             {course.nextLesson !== null && <CopyPhrase phrase={phrase} compact />}
           </div>
         </div>
+        {lessonsOpen && <CourseLessonsModal course={course} onClose={() => setLessonsOpen(false)} />}
       </article>
     );
   }

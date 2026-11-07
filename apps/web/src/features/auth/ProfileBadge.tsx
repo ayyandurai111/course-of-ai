@@ -21,15 +21,19 @@ export function googleProfile(user: Session["user"]): {
 export default function ProfileBadge({
   user,
   onSignOut,
+  links = [],
 }: {
   user: Session["user"];
   onSignOut: () => void;
+  // Page links the header has no room for (phones), or has hidden on purpose (the dashboard).
+  links?: { label: string; href: string; on: boolean }[];
 }) {
   const { name, email, picture } = googleProfile(user);
   const [broken, setBroken] = useState(false);
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLSpanElement>(null);
   const initial = (name[0] ?? "?").toUpperCase();
+  const here = window.location.pathname;
 
   // Close the menu when you click somewhere else or press Escape.
   useEffect(() => {
@@ -81,11 +85,23 @@ export default function ProfileBadge({
             <span className="profile-name">{name}</span>
             {email && <span className="email">{email}</span>}
           </div>
-          {/* On a phone the header has no room for these two links, so they live here instead (see .menu-nav in the CSS). */}
-          <a role="menuitem" className="menu-item menu-nav" href="/dashboard">
-            My courses
-          </a>
-          <a role="menuitem" className="menu-item menu-nav" href="/purchases">
+          {links.map((l) => (
+            <a
+              key={l.label}
+              role="menuitem"
+              className="menu-item menu-nav mob-only"
+              href={l.href}
+              aria-current={l.on ? "page" : undefined}
+            >
+              {l.label}
+            </a>
+          ))}
+          <a
+            role="menuitem"
+            className="menu-item menu-nav phone-only"
+            href="/purchases"
+            aria-current={here === "/purchases" ? "page" : undefined}
+          >
             Purchases
           </a>
           <button

@@ -1,3 +1,4 @@
+import { saveAdminHint } from "./adminHint";
 export type CourseStatus = {
   id: string;
   title: string;
@@ -217,7 +218,11 @@ export type AdminOrders = {
 };
 export type AccessMode = "grant" | "revoke" | "restore";
 
-export const getStatus = () => call<Status>("status");
+export const getStatus = () =>
+  call<Status>("status").then((s) => {
+    saveAdminHint(s.isAdmin); // remembered so the next /admin visit shows the right loading outline
+    return s;
+  });
 export const getAdminOverview = () => call<AdminOverview>("admin_overview");
 export const getAdminLearners = (f: LearnerFilters, page: number) =>
   call<LearnerList>("admin_learners", { ...f, page });

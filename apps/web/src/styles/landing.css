@@ -396,11 +396,23 @@ section.what .catalog .card h3 {
 .why-copy h2 {
   max-width: 16ch;
 }
+/* 6 feature cards: 3 + 3 on desktop, 2 + 2 + 2 on tablet, 1 column on phones.
+   (auto-fit gave 4 + 2 on wide screens and left an empty gap in the second row.) */
 .feature-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.1rem;
   margin-top: clamp(1.5rem, 4vw, 2.5rem);
+}
+@media (max-width: 900px) {
+  .feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .feature-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 .feature {
   padding: 1.4rem;
@@ -723,4 +735,10 @@ section.what .catalog .card h3 {
     opacity: 1;
     transition: none;
   }
+}
+
+/* The full-width peach bands use 50vw, and 100vw includes the scrollbar, which made the page scroll sideways.
+   Clip the overflow at the app root instead of letting the browser add a horizontal scrollbar. */
+#root {
+  overflow-x: clip;
 }

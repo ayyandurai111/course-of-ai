@@ -6,7 +6,6 @@ import { CatalogSkeleton } from "../../components/Skeleton";
 import { Mark, ScrollText } from "../../components/motion";
 import { getPublicCourses } from "../../lib/api";
 import type { PublicCourse } from "../../lib/api";
-import { ago } from "../../lib/ago";
 
 const PROBLEMS = [
   {
@@ -88,11 +87,6 @@ const ERAS = [
   },
 ];
 
-const WHATS_NEW = {
-  new: "New lessons added",
-  updated: "Lessons updated",
-} as const;
-
 const GOOD_FIT = [
   "You learn best by building something of your own.",
   "You want a teacher that goes at your pace, in your language.",
@@ -116,11 +110,7 @@ const FAQ: [string, string][] = [
   ],
   [
     "What happens to a lesson I already finished?",
-    "If it changes, it gets an “Updated” tag on your dashboard. Finish it again when you like. Nothing is taken away from you.",
-  ],
-  [
-    "How will I know what is new?",
-    "Your dashboard marks new and changed lessons with “New” and “Updated”. Only changes made after you joined are marked.",
+    "You can finish it again when you like. Nothing is taken away from you.",
   ],
   [
     "How often do courses change?",
@@ -131,11 +121,6 @@ const FAQ: [string, string][] = [
 export default function Landing() {
   const [courses, setCourses] = useState<PublicCourse[] | null>(null);
   const [error, setError] = useState<string | null>(null);
-
-  const dated = (courses ?? []).filter((c) => c.updated_at);
-  const recent = [...dated]
-    .sort((a, b) => (b.updated_at! > a.updated_at! ? 1 : -1))
-    .slice(0, 3);
 
   useEffect(() => {
     getPublicCourses()
@@ -367,27 +352,7 @@ export default function Landing() {
               Old lessons are fixed and refreshed, not left to go stale.
             </p>
           </div>
-          <div className="living-point">
-            <h3>You see what changed</h3>
-            <p className="muted">
-              “New” and “Updated” tags show you exactly where to look.
-            </p>
-          </div>
         </div>
-        {recent.length > 0 && (
-          <div className="whatsnew">
-            <h3>What’s new</h3>
-            <ul>
-              {recent.map((c) => (
-                <li key={c.id}>
-                  <strong>{c.title}</strong>
-                  <span>{WHATS_NEW[c.last_change ?? "updated"]}</span>
-                  <span className="muted">{ago(c.updated_at)}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
       </section>
 
       <section className="how" id="how">

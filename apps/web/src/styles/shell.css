@@ -34,7 +34,8 @@
   font-size: 0.85rem;
   font-weight: 600;
 }
-.side-link:hover {
+.side-link:hover,
+.side-link[aria-current="page"] {
   color: var(--orange-ink);
   text-decoration: none;
 }
@@ -107,12 +108,18 @@
 }
 .mobile-actions .side-link {
   grid-column: 1 / -1;
-  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  border-radius: 10px;
+  background: var(--peach);
+  font-weight: 700;
 }
 @media (max-width: 760px) {
   .topnav,
-  .topside .side-link,
-  .topside .join {
+  .topbar .topside .side-link,
+  .topbar .topside .join {
     display: none;
   }
   .topside {
@@ -222,7 +229,8 @@
 }
 
 /* Hide the login picture on every phone, including large phones and landscape (wider than 800px). */
-@media (max-width: 940px), (hover: none) and (pointer: coarse) and (max-height: 520px) {
+@media (max-width: 940px),
+  (hover: none) and (pointer: coarse) and (max-height: 520px) {
   .login-art {
     display: none;
   }
@@ -254,5 +262,27 @@
   .auth .google {
     font-size: 0.88rem;
     padding-inline: 0.7rem;
+  }
+}
+
+/* The current page shows in orange in the phone menu too (this wins over the generic link colour there). */
+.mobile-menu .mobile-actions .side-link[aria-current="page"] {
+  color: var(--orange-ink);
+}
+
+/* ---------- profile menu carries the page links on phones ---------- */
+.profile-menu .menu-item.mob-only {
+  display: none;
+}
+@media (max-width: 760px) {
+  .profile-menu .menu-item.mob-only {
+    display: flex;
+  }
+}
+
+/* Purchases is a header link on wide screens, so the profile menu lists it only on phones (no duplicate). */
+@media (min-width: 761px) {
+  .profile-menu .menu-item.phone-only {
+    display: none;
   }
 }
