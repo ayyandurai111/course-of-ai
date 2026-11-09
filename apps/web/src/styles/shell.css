@@ -1,0 +1,288 @@
+/* ======================================================================
+   The page frame shared by every page: the header with its menu, and the login page.
+   ====================================================================== */
+
+/* ---------- header ---------- */
+.topbar {
+  gap: 1.2rem;
+}
+.topnav {
+  display: flex;
+  gap: clamp(1rem, 2.6vw, 2.2rem);
+  margin-inline: auto;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.topnav a,
+.mobile-menu a:not(.secondary):not(.join) {
+  color: var(--ink);
+}
+.topnav a:hover,
+.topnav a[aria-current="page"],
+.mobile-menu a[aria-current="page"] {
+  color: var(--orange-ink);
+  text-decoration: none;
+}
+.topside {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex: none;
+}
+.side-link {
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.side-link:hover,
+.side-link[aria-current="page"] {
+  color: var(--orange-ink);
+  text-decoration: none;
+}
+.join {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0.5rem 1.3rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.join:hover {
+  background: #000;
+  text-decoration: none;
+}
+.menu-btn {
+  display: none;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+}
+.menu-btn svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.mobile-menu {
+  position: absolute;
+  top: calc(100% - 0.3rem);
+  left: clamp(0.75rem, 3vw, 1.5rem);
+  right: clamp(0.75rem, 3vw, 1.5rem);
+  display: grid;
+  padding: 0.6rem;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  z-index: 20;
+}
+.mobile-menu > a {
+  display: flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 0.9rem;
+  border-radius: 10px;
+  font-weight: 700;
+}
+.mobile-menu > a:hover {
+  background: var(--peach);
+  text-decoration: none;
+}
+.mobile-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+  padding: 0.8rem 0.4rem 0.3rem;
+  border-top: 1px solid var(--hair);
+}
+.mobile-actions .side-link {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  border-radius: 10px;
+  background: var(--peach);
+  font-weight: 700;
+}
+@media (max-width: 760px) {
+  .topnav,
+  .topbar .topside .side-link,
+  .topbar .topside .join {
+    display: none;
+  }
+  .topside {
+    margin-left: auto;
+  }
+  .menu-btn {
+    display: grid;
+  }
+}
+
+/* ---------- login page ---------- */
+.login {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: center;
+  min-height: calc(100dvh - 11rem);
+  padding-block: 1rem 2rem;
+}
+.login-art {
+  position: relative;
+  align-self: stretch;
+  min-height: 30rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 28px;
+  background: linear-gradient(180deg, #ffe3d8, #fcd0bd);
+}
+.login-art .shape-green {
+  top: 12%;
+  right: -6%;
+  width: 58%;
+  height: 46%;
+}
+.login-art .shape-orange {
+  top: 44%;
+  right: 2%;
+  width: 42%;
+  height: 34%;
+}
+.login-art img {
+  position: relative;
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 92%;
+  max-height: 34rem;
+  object-fit: contain;
+}
+.login-panel {
+  display: grid;
+  justify-items: start;
+  gap: 0.3rem;
+  max-width: 26rem;
+  width: 100%;
+  margin-inline: auto;
+}
+.back-link {
+  margin-bottom: 1.2rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.login-panel .tag {
+  margin-bottom: 1rem;
+}
+.login-panel .auth {
+  width: 100%;
+  margin: 0;
+  padding: 1.6rem;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+.login-panel .auth h2 {
+  font-size: 1.7rem;
+  letter-spacing: -0.02em;
+}
+.login-points {
+  list-style: none;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.login-points li::before {
+  content: "✓";
+  margin-right: 0.6rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+@media (max-width: 800px) {
+  .login {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  /* On mobile the login picture is hidden; only the sign-in form shows. */
+  .login-art {
+    display: none;
+  }
+  .login-panel {
+    max-width: none;
+  }
+}
+
+/* Hide the login picture on every phone, including large phones and landscape (wider than 800px). */
+@media (max-width: 940px),
+  (hover: none) and (pointer: coarse) and (max-height: 520px) {
+  .login-art {
+    display: none;
+  }
+  .login {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .login-panel {
+    max-width: 26rem;
+  }
+}
+
+/* Google button: full width, icon + label on one centred line on phones. */
+.auth .google {
+  width: 100%;
+}
+.auth .google svg {
+  flex: none;
+}
+@media (max-width: 940px) {
+  .auth .google {
+    padding: 0.7rem 1rem;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 360px) {
+  .auth .google {
+    font-size: 0.88rem;
+    padding-inline: 0.7rem;
+  }
+}
+
+/* The current page shows in orange in the phone menu too (this wins over the generic link colour there). */
+.mobile-menu .mobile-actions .side-link[aria-current="page"] {
+  color: var(--orange-ink);
+}
+
+/* ---------- profile menu carries the page links on phones ---------- */
+.profile-menu .menu-item.mob-only {
+  display: none;
+}
+@media (max-width: 760px) {
+  .profile-menu .menu-item.mob-only {
+    display: flex;
+  }
+}
+
+/* Purchases is a header link on wide screens, so the profile menu lists it only on phones (no duplicate). */
+@media (min-width: 761px) {
+  .profile-menu .menu-item.phone-only {
+    display: none;
+  }
+}

@@ -1,0 +1,744 @@
+/* ======================================================================
+   Landing page, in the Devskill style: a peach glow at the top, teal buttons, orange accents,
+   small tilted tags, pill buttons and soft white cards.
+   ====================================================================== */
+
+.reveal {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- small pieces ---------- */
+.tag {
+  display: inline-block;
+  margin: 0 0 1rem;
+  padding: 0.28rem 0.9rem;
+  border-radius: 8px;
+  background: var(--orange-soft);
+  color: var(--orange-ink);
+  font-size: 0.78rem;
+  font-weight: 700;
+  transform: rotate(-4deg);
+}
+.tag.teal {
+  background: var(--accent);
+  color: #fff;
+}
+.orange,
+.mark {
+  color: var(--orange);
+  background: none;
+  padding: 0;
+  margin: 0;
+}
+.btn-teal {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.7rem 1.5rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.btn-teal:hover {
+  background: var(--accent-hover);
+  text-decoration: none;
+}
+.btn-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.btn-play:hover {
+  text-decoration: none;
+}
+.btn-play span {
+  display: grid;
+  place-items: center;
+  width: 2.7rem;
+  height: 2.7rem;
+  border-radius: 50%;
+  background: var(--orange);
+  color: #fff;
+  font-size: 0.8rem;
+  padding-left: 0.12rem;
+}
+.lead {
+  font-size: 1rem;
+  color: var(--muted);
+  max-width: 34rem;
+  margin-bottom: 1rem;
+}
+section {
+  scroll-margin-top: 1rem;
+}
+section h2 {
+  font-size: clamp(1.8rem, 3.6vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+.center-head {
+  text-align: center;
+  display: grid;
+  justify-items: center;
+}
+.center-head h2 {
+  max-width: 24ch;
+}
+.center-head .lead {
+  margin-inline: auto;
+}
+
+/* full-width soft peach band behind a section */
+.band-peach {
+  position: relative;
+  isolation: isolate;
+}
+.band-peach::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    var(--bg),
+    var(--peach) 28%,
+    var(--peach) 72%,
+    var(--bg)
+  );
+}
+
+.hero,
+.manifesto,
+section.what,
+.problems,
+.solution,
+.living,
+section.how,
+.faq,
+.fit {
+  padding: clamp(1.8rem, 4vw, 3rem) 0;
+}
+
+/* ---------- hero ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+  padding-top: 0.5rem;
+  padding-bottom: 0;
+}
+@media (max-width: 880px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+}
+.hero h1 {
+  font-size: clamp(2.4rem, 5.6vw, 3.9rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  margin: 0 0 1.1rem;
+  max-width: 11ch;
+}
+.hero h1 .mark {
+  display: block;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.4rem;
+  margin-top: 1.6rem;
+}
+
+.hero-art {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  min-height: 0;
+}
+.shape {
+  position: absolute;
+  transform: skewY(-14deg);
+  border-radius: 14px;
+}
+.shape-green {
+  top: 8%;
+  right: 4%;
+  width: 62%;
+  height: 52%;
+  background: linear-gradient(135deg, #1cbf9a, #0b9479);
+}
+.shape-orange {
+  top: 40%;
+  right: 12%;
+  width: 46%;
+  height: 40%;
+  background: linear-gradient(135deg, #ff8a4c, var(--orange));
+}
+.hero-photo {
+  position: relative;
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: clamp(24rem, 42vw, 36rem);
+  object-fit: contain;
+}
+.transcript {
+  position: relative;
+  margin: 1.2rem 0 0;
+  width: min(100%, 24rem);
+  display: grid;
+  gap: 0.5rem;
+}
+.transcript .line {
+  margin: 0;
+  display: flex;
+  gap: 0.7rem;
+  align-items: baseline;
+  padding: 0.65rem 0.95rem;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: var(--shadow-soft);
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+.transcript .who-tag {
+  flex: none;
+  width: 3.8rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--orange-ink);
+}
+.transcript .teacher {
+  margin-left: 1.2rem;
+}
+@media (max-width: 880px) {
+  /* The green and orange blocks stay behind the photo on phones too, just a little smaller and centred. */
+  .hero-art {
+    min-height: 22rem;
+    overflow: hidden;
+    border-radius: 28px;
+  }
+  .hero-art .shape-green {
+    top: 10%;
+    right: 6%;
+    width: 56%;
+    height: 46%;
+  }
+  .hero-art .shape-orange {
+    top: 50%;
+    right: 2%;
+    width: 40%;
+    height: 32%;
+  }
+  .hero-photo {
+    height: 22rem;
+  }
+}
+
+/* ---------- the problem, then the two numbers ---------- */
+.manifesto {
+  text-align: center;
+  display: grid;
+  justify-items: center;
+}
+.scrolltext {
+  font-size: clamp(1.25rem, 2.6vw, 1.7rem);
+  line-height: 1.5;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  max-width: 40rem;
+  margin: 0;
+}
+.scrolltext .w {
+  color: var(--ink);
+  opacity: 0.3;
+  transition: opacity 0.35s;
+}
+.scrolltext .w.on {
+  opacity: 1;
+}
+.scrolltext .w.key {
+  padding: 0;
+  margin: 0;
+  background: none;
+  transition:
+    opacity 0.35s,
+    color 0.35s;
+}
+.scrolltext .w.key.on {
+  color: var(--orange);
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1.5rem;
+  margin-top: 2.6rem;
+  width: 100%;
+  text-align: left;
+}
+.facts > div {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.facts strong {
+  flex: none;
+  font-size: clamp(2.6rem, 6vw, 3.6rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  color: var(--ink);
+}
+.facts a {
+  color: var(--orange-ink);
+  text-decoration: underline;
+}
+
+/* ---------- courses ---------- */
+section.what .catalog {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  margin-top: 1.4rem;
+  gap: 1.2rem;
+}
+section.what .catalog .card {
+  padding: 1rem 1rem 1.2rem;
+}
+section.what .catalog .card h3 {
+  font-size: 1.2rem;
+  margin: 0.9rem 0 0.4rem;
+}
+
+/* ---------- problems as cards with a ghost number ---------- */
+/* Four cards: 2 x 2 on a wide screen (never 3 + 1 with an empty space), one column on a phone. */
+.problem-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+  margin-top: 2rem;
+}
+@media (max-width: 700px) {
+  .problem-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.problem {
+  position: relative;
+  overflow: hidden;
+  padding: 1.5rem 1.5rem 3rem;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: var(--shadow-soft);
+}
+.problem h3 {
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.5rem;
+  max-width: 22ch;
+}
+.problem p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+.ghost-num {
+  position: absolute;
+  right: 1.1rem;
+  bottom: 0.3rem;
+  font-size: 3.6rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--orange-soft);
+}
+
+/* ---------- our way: picture left, words right ---------- */
+.why {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: center;
+}
+@media (max-width: 820px) {
+  .why {
+    grid-template-columns: 1fr;
+  }
+}
+.why-art {
+  position: relative;
+  min-height: 24rem;
+}
+.why-arch {
+  position: absolute;
+  inset: 0 12% 0 12%;
+  border-radius: 999px 999px 24px 24px;
+  background: linear-gradient(180deg, #fbd9c4, #ffe9df);
+}
+.why-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+}
+.why-copy h2 {
+  max-width: 16ch;
+}
+/* 6 feature cards: 3 + 3 on desktop, 2 + 2 + 2 on tablet, 1 column on phones.
+   (auto-fit gave 4 + 2 on wide screens and left an empty gap in the second row.) */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+  margin-top: clamp(1.5rem, 4vw, 2.5rem);
+}
+@media (max-width: 900px) {
+  .feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .feature-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.feature {
+  padding: 1.4rem;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: var(--shadow-soft);
+}
+.feature h3 {
+  font-size: 1.05rem;
+  margin-bottom: 0.45rem;
+}
+.feature p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+.compare {
+  margin-top: 2.2rem;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+.compare-row {
+  display: grid;
+  grid-template-columns: 0.8fr 1fr 1fr;
+  gap: 1rem;
+  padding: 0.85rem 1.3rem;
+  border-top: 1px solid var(--hair);
+  font-size: 0.92rem;
+}
+.compare-row.head {
+  border-top: 0;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+}
+.compare-row.head .us {
+  color: #ffb08a;
+}
+.compare .what {
+  font-weight: 700;
+}
+.compare .old {
+  color: var(--muted);
+}
+.compare .us {
+  color: var(--link);
+  font-weight: 700;
+}
+.compare-row:not(.head) .us::before {
+  content: "✓ ";
+}
+@media (max-width: 600px) {
+  .compare-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .compare-row .what {
+    grid-column: 1 / -1;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .compare-row.head span:first-child {
+    display: none;
+  }
+}
+
+/* ---------- always current ---------- */
+.eras {
+  list-style: none;
+  padding: 0;
+  margin: 2.2rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.9rem;
+  counter-reset: era;
+}
+.era {
+  counter-increment: era;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1.1rem;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: var(--shadow-soft);
+  font-size: 0.88rem;
+}
+.era::before {
+  content: counter(era);
+  width: 1.8rem;
+  height: 1.8rem;
+  display: grid;
+  place-items: center;
+  margin-bottom: 0.4rem;
+  border-radius: 50%;
+  background: var(--orange-soft);
+  color: var(--orange-ink);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+.era strong {
+  font-size: 1rem;
+}
+.era.next {
+  background: transparent;
+  box-shadow: none;
+  border: 1.5px dashed #e8b9a6;
+}
+.era.next::before {
+  content: "?";
+}
+.living-points {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+  text-align: center;
+}
+.living-point h3 {
+  font-size: 1.05rem;
+  margin: 0 0 0.3rem;
+}
+.living-point p {
+  margin: 0;
+  font-size: 0.92rem;
+}
+.whatsnew {
+  margin-top: 2rem;
+  padding: 1.1rem 1.4rem;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: var(--shadow-soft);
+}
+.whatsnew h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+}
+.whatsnew ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.whatsnew li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.9rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--hair);
+  font-size: 0.92rem;
+}
+.whatsnew li:first-child {
+  border-top: 0;
+}
+
+/* ---------- how it works ---------- */
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+  counter-reset: step;
+}
+@media (max-width: 860px) {
+  .steps {
+    grid-template-columns: 1fr;
+  }
+}
+.steps li {
+  counter-increment: step;
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+  padding: 1.5rem;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: var(--shadow-soft);
+}
+.steps li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: var(--orange);
+  color: #fff;
+  font-weight: 800;
+}
+.steps strong {
+  font-size: 1.15rem;
+}
+.steps span {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+/* ---------- questions: heading left, accordion right ---------- */
+.faq-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: start;
+}
+@media (max-width: 820px) {
+  .faq-wrap {
+    grid-template-columns: 1fr;
+  }
+}
+.faq-list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  max-width: none;
+  border: 0;
+}
+.faq-item {
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+}
+.faq-item summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  list-style: none;
+  padding: 1.15rem 0;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+.faq-item summary::after {
+  content: "+";
+  flex: none;
+  font-size: 1.3rem;
+  font-weight: 400;
+  line-height: 1;
+}
+.faq-item[open] summary::after {
+  content: "–";
+  color: var(--orange);
+}
+.faq-item p {
+  margin: -0.3rem 0 1.1rem;
+  padding-right: 2rem;
+  font-size: 0.9rem;
+}
+
+/* ---------- is this for you: three cards, the first one teal ---------- */
+.fit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1.1rem;
+  margin-top: 2rem;
+}
+.fit-box {
+  padding: 1.6rem;
+  background: #fff;
+  border: 0;
+  border-radius: 14px;
+  box-shadow: var(--shadow-soft);
+}
+.fit-box.good {
+  background: var(--accent);
+  color: #fff;
+}
+.fit-box h3 {
+  font-size: 1.1rem;
+  margin: 0 0 0.7rem;
+}
+.fit-box ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+}
+
+/* ---------- final call ---------- */
+.cta-band {
+  scroll-margin-top: 1rem;
+  padding: 0.5rem 0 clamp(1.5rem, 4vw, 2.5rem);
+}
+.cta {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  padding: clamp(2rem, 5vw, 3.2rem) 1.5rem;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+.cta h2 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+.cta .auth {
+  width: min(100%, 24rem);
+  margin: 1.2rem 0 0;
+  text-align: left;
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+.foot {
+  margin: 0;
+  padding: 1rem 0 0;
+  border: 0;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrolltext .w,
+  .scrolltext .w.key {
+    opacity: 1;
+    transition: none;
+  }
+}
+
+/* The full-width peach bands use 50vw, and 100vw includes the scrollbar, which made the page scroll sideways.
+   Clip the overflow at the app root instead of letting the browser add a horizontal scrollbar. */
+#root {
+  overflow-x: clip;
+}

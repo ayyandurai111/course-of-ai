@@ -1,0 +1,59 @@
+# mcp/server.py  (the tools live in their own MCP server)
+# This file is inside our package called minihar.mcp. The line "from mcp.server..." below still
+# means the real MCP library, because we always import with the full name, never a short one.
+# Start it by hand with: python -m minihar.mcp.server
+from mcp.server.mcpserver import MCPServer
+from mcp.server.mcpserver.exceptions import ToolError
+
+from minihar import memory
+from minihar.tools import files
+
+mcp = MCPServer("minihar-files")
+
+
+def call(fn, *args):
+    """The tool functions raise ValueError with a hint for the model. In SDK v2 the model sees the
+    message only if it is a ToolError, so we turn one into the other."""
+    try:
+        return fn(*args)
+    except ValueError as e:
+        raise ToolError(str(e)) from None
+
+
+@mcp.tool()
+def list_files(path: str) -> str:
+    """List the files and folders inside one folder of the workspace. Use this
+    first to see what exists. Pass '.' for the workspace folder. Folders end
+    with '/'. Does not look inside subfolders."""
+    return call(files.list_files, path)
+
+
+@mcp.tool()
+def read_file(path: str) -> str:
+    """Read one text file and return its content. Use list_files first if
+    you are not sure of the path. Long files are cut off, and the end of
+    the result says how much was cut."""
+    return call(files.read_file, path)
+
+
+@mcp.tool()
+def search_text(text: str, path: str = ".") -> str:
+    """Find lines that contain some exact text, in .py, .md and .txt files,
+    including subfolders. Returns up to 20 matches as 'file:line: text'.
+    Use this to find where something is before you read a whole file.
+    This is plain text matching, not a regular expression."""
+    return call(files.search_text, text, path)
+
+
+@mcp.tool()
+def save_note(note: str) -> str:
+    """Save one short note to long-term memory, so a future run can read it.
+    Use it for decisions, facts that were hard to find, and the state of the
+    task. Do not save secrets or long file contents. One note should be one
+    or two sentences."""
+    return call(memory.add_note, note)
+
+
+if __name__ == "__main__":
+    # Do not print to standard output: stdio uses it for the protocol. Print to sys.stderr.
+    mcp.run(transport="stdio")

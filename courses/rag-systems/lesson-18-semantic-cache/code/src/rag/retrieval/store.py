@@ -1,0 +1,70 @@
+# store.py: keep chunks and their vectors in one small SQLite file, and search them by meaning.
+import json
+import sqlite3
+
+import numpy as np
+from rag import config
+
+DB = str(config.VAR_DIR / "rag.db")
+CORE = ("id", "text", "source", "page", "heading")
+
+
+def connect():
+    con = sqlite3.connect(DB)
+    con.execute(
+        "CREATE TABLE IF NOT EXISTS chunks (id TEXT PRIMARY KEY, text TEXT, source TEXT, page INTEGER, heading TEXT, meta TEXT, vec BLOB)"
+    )
+    return con
+
+
+def add_chunks(chunks, vectors):
+    con = connect()
+    for c, v in zip(chunks, vectors):
+        meta = {k: val for k, val in c.items() if k not in CORE}
+        con.execute(
+            "INSERT OR REPLACE INTO chunks VALUES (?,?,?,?,?,?,?)",
+            (c["id"], c["text"], c["source"], c["page"], c["heading"], json.dumps(meta), np.asarray(v, dtype=np.float32).tobytes()),
+        )
+    con.commit()
+    con.close()
+
+
+def load_all():
+    """Return (list of chunk dicts, matrix of vectors). Fine for thousands of chunks."""
+    con = connect()
+    rows = con.execute("SELECT id, text, source, page, heading, meta, vec FROM chunks").fetchall()
+    con.close()
+    items = [
+        {"id": r[0], "text": r[1], "source": r[2], "page": r[3], "heading": r[4], **json.loads(r[5] or "{}")} for r in rows
+    ]
+    matrix = np.vstack([np.frombuffer(r[6], dtype=np.float32) for r in rows]) if rows else np.zeros((0, 1), dtype=np.float32)
+    return items, matrix
+
+
+def cosine_scores(matrix, qvec):
+    q = np.asarray(qvec, dtype=np.float32)
+    return matrix @ q / (np.linalg.norm(matrix, axis=1) * np.linalg.norm(q) + 1e-9)
+
+
+def search(qvec, k=5):
+    """The k chunks closest in meaning to the query vector."""
+    items, matrix = load_all()
+    if not items:
+        return []
+    scores = cosine_scores(matrix, qvec)
+    best = np.argsort(-scores)[:k]
+    return [dict(items[i], score=float(scores[i])) for i in best]
+
+
+def count():
+    con = connect()
+    n = con.execute("SELECT COUNT(*) FROM chunks").fetchone()[0]
+    con.close()
+    return n
+
+
+def delete_source(source):
+    con = connect()
+    con.execute("DELETE FROM chunks WHERE source = ?", (source,))
+    con.commit()
+    con.close()

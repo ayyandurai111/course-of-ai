@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <!-- Basics -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <script src="/boot.js"></script>
+    <style>
+      #seo-fallback,
+      #boot-dashboard,
+      #boot-landing {
+        display: none;
+      }
+      html[data-boot="dashboard"] #boot-dashboard,
+      html[data-boot="landing"] #boot-landing {
+        display: block;
+      }
+    </style>
+    <title>Course of AI: build with AI, evolve with it</title>
+    <meta
+      name="description"
+      content="Course of AI: an AI teacher walks you through every course, one small step at a time. Every lesson ends with working code on your own computer. Lessons 1 and 2 of each course are free to try."
+    />
+    <meta
+      name="keywords"
+      content="Course of AI, course of ai free trial, learn AI, AI harness engineering, RAG systems, MCP, AI agents, Claude Code, Cursor, learn to code with AI, LLM course"
+    />
+    <meta name="author" content="Course of AI" />
+    <meta name="application-name" content="Course of AI" />
+    <meta name="generator" content="Vite + React" />
+    <link rel="canonical" href="__SITE_URL__/" />
+
+    <!-- Search engines -->
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="googlebot" content="index, follow" />
+    <meta name="bingbot" content="index, follow" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+    <!-- Browser look -->
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#fce8e2" />
+    <meta name="msapplication-TileColor" content="#fce8e2" />
+    <meta name="msapplication-config" content="none" />
+    <meta name="msapplication-TileImage" content="/icon-192.png" />
+
+    <!-- Phones: install to home screen -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Course of AI" />
+
+    <!-- Icons and manifest -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="icon" href="/icon-512.png" type="image/png" sizes="512x512" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Open Graph (Facebook, WhatsApp, LinkedIn, Slack, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Course of AI" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="__SITE_URL__/" />
+    <meta property="og:title" content="Course of AI: build with AI, evolve with it" />
+    <meta
+      property="og:description"
+      content="Course of AI: an AI teacher walks you through every course, one small step at a time. Every lesson ends with working code on your own computer. Lessons 1 and 2 of each course are free to try."
+    />
+    <meta property="og:image" content="__SITE_URL__/og-default.png" />
+    <meta property="og:image:secure_url" content="__SITE_URL__/og-default.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Course of AI: courses taught by your own AI app" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Course of AI: build with AI, evolve with it" />
+    <meta
+      name="twitter:description"
+      content="Course of AI: an AI teacher walks you through every course, one small step at a time. Every lesson ends with working code on your own computer. Lessons 1 and 2 of each course are free to try."
+    />
+    <meta name="twitter:image" content="__SITE_URL__/og-default.png" />
+    <meta name="twitter:image:alt" content="Course of AI: courses taught by your own AI app" />
+
+    <!-- Structured data (Google) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "__SITE_URL__/#organization",
+            "name": "Course of AI",
+            "url": "__SITE_URL__/",
+            "logo": "__SITE_URL__/logo.png"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "__SITE_URL__/#website",
+            "url": "__SITE_URL__/",
+            "name": "Course of AI",
+            "description": "Course of AI: courses taught by your own AI app, one small step at a time. Try lessons 1 and 2 of every course free.",
+            "inLanguage": "en",
+            "publisher": { "@id": "__SITE_URL__/#organization" }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root">
+      <!-- Shown the instant the page opens, before any JavaScript runs: the same grey skeleton the app
+           draws while it checks the login (copied from src/components/Skeleton.tsx). React replaces it
+           as soon as it starts. If you change the skeletons there, regenerate these two blocks. -->
+      <div id="boot-dashboard"><header class="topbar"><a class="brand" href="/"><img class="logo" src="/logo-header.png" alt="" width="40" height="40" decoding="async"/>Course of AI</a></header><main class="dash dash-wide" aria-busy="true"><span class="sr-only" role="status">Loading your dashboard…</span><div class="bottom-tabs" aria-hidden="true"><span class="sk-tab"><span aria-hidden="true" class="sk sk-tab-ico"></span><span aria-hidden="true" class="sk " style="width:5.5rem;height:0.8rem"></span></span><span class="sk-tab"><span aria-hidden="true" class="sk sk-tab-ico"></span><span aria-hidden="true" class="sk " style="width:5.5rem;height:0.8rem"></span></span><span class="sk-tab"><span aria-hidden="true" class="sk sk-tab-ico"></span><span aria-hidden="true" class="sk " style="width:4rem;height:0.8rem"></span></span><span class="sk-tab"><span aria-hidden="true" class="sk sk-tab-ico"></span><span aria-hidden="true" class="sk " style="width:4.2rem;height:0.8rem"></span></span></div><span aria-hidden="true" class="sk " style="width:min(14rem, 60%);height:2.2rem"></span><span aria-hidden="true" class="sk sk-sub" style="width:min(24rem, 90%);height:0.9rem"></span><div class="dash-main-full"><section class="card" aria-hidden="true"><div class="course-row sk-mc" aria-hidden="true"><div class="mc-grid"><span aria-hidden="true" class="sk sk-thumb sk-mc-thumb"></span><div class="sk-mc-body"><div class="sk-course-head"><span aria-hidden="true" class="sk " style="width:55%;height:1.3rem"></span><span aria-hidden="true" class="sk sk-round" style="width:5.5rem;height:1.3rem"></span></div><span aria-hidden="true" class="sk sk-round" style="width:100%;height:0.7rem"></span><span aria-hidden="true" class="sk " style="width:80%;height:0.9rem"></span><span aria-hidden="true" class="sk sk-round" style="width:12rem;height:2.6rem"></span></div></div></div></section></div></main></div>
+      <div id="boot-landing"><header class="topbar"><a class="brand" href="/"><img class="logo" src="/logo-header.png" alt="" width="40" height="40" decoding="async"/>Course of AI</a></header><main class="sk-landing" aria-busy="true"><span class="sr-only" role="status">Loading…</span><div class="sk-hero" aria-hidden="true"><span aria-hidden="true" class="sk " style="width:min(34rem, 90%);height:3rem"></span><span aria-hidden="true" class="sk " style="width:min(24rem, 70%);height:3rem"></span><div class="sk-stack" aria-hidden="true"><span aria-hidden="true" class="sk " style="width:100%;height:0.9rem"></span><span aria-hidden="true" class="sk " style="width:45%;height:0.9rem"></span></div><span aria-hidden="true" class="sk sk-round" style="width:11rem;height:3rem"></span></div><section class="what"><span aria-hidden="true" class="sk " style="width:9rem;height:1.8rem"></span><div class="catalog"><span class="sr-only" role="status">Loading courses…</span><article class="card sk-card" aria-hidden="true"><span aria-hidden="true" class="sk sk-thumb"></span><span aria-hidden="true" class="sk " style="width:70%;height:1.3rem"></span><div class="sk-stack" aria-hidden="true"><span aria-hidden="true" class="sk " style="width:100%;height:0.9rem"></span><span aria-hidden="true" class="sk " style="width:62%;height:0.9rem"></span></div><span aria-hidden="true" class="sk " style="width:28%;height:0.9rem"></span></article><article class="card sk-card" aria-hidden="true"><span aria-hidden="true" class="sk sk-thumb"></span><span aria-hidden="true" class="sk " style="width:70%;height:1.3rem"></span><div class="sk-stack" aria-hidden="true"><span aria-hidden="true" class="sk " style="width:100%;height:0.9rem"></span><span aria-hidden="true" class="sk " style="width:62%;height:0.9rem"></span></div><span aria-hidden="true" class="sk " style="width:28%;height:0.9rem"></span></article></div></section></main></div>
+      <!-- Plain HTML for search crawlers that do not run JavaScript. Never shown to people (hidden above). -->
+      <main id="seo-fallback">
+        <h1>Course of AI: build with AI, evolve with it</h1>
+        <p>
+          An AI teacher walks you through each course one small step at a time, inside the AI app you already
+          use. Every lesson ends with working code on your own computer. Lessons 1 and 2 of each course are free
+          to try.
+        </p>
+        <nav aria-label="Courses">
+          <h2>Courses</h2>
+          <ul>
+            __SEO_COURSES__
+          </ul>
+        </nav>
+        <p><a href="/faq">Pricing and FAQ</a> · <a href="/contact">Contact</a></p>
+      </main>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
