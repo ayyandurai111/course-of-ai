@@ -16,7 +16,7 @@ import { allSql, courseSql, lessonSql, MAX_STATEMENT_BYTES, q } from "../../scri
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 // The whole database is every migration in order, the same as `npm run db:migrate`.
 const BEFORE_0007 = ["0001_schema.sql", "0002_payments.sql", "0003_country_prices.sql", "0005_course_duration.sql", "0006_trial_enrollments.sql"];
-const SCHEMA = [...BEFORE_0007, "0007_lessons_start_at_1.sql", "0008_drop_exercise.sql"]
+const SCHEMA = [...BEFORE_0007, "0007_lessons_start_at_1.sql", "0008_drop_exercise.sql", "0009_lesson_gates.sql"]
   .map((f) => readFileSync(join(root, "migrations", f), "utf8"))
   .join("\n");
 const COURSE = "ai-harness-engineering";
@@ -527,7 +527,9 @@ describe("the whole stack on SQLite: sign-in check, account API, MCP, admin", ()
 
   before(() => {
     freshDb();
-    ENV = { DB: d1, TEST_AUTH_URL: authUrl, SUPABASE_ANON_KEY: "anon", ADMIN_EMAILS: "boss@example.com" };
+    ENV = { DB: d1, TEST_AUTH_URL: authUrl, SUPABASE_ANON_KEY: "anon", ADMIN_EMAILS: "boss@example.com", GATES: "off" };
+    // The older tests below walk the lessons without the learner's answers: the lesson locks are off for them.
+    // The locks have their own test further down (and in gates.test.mjs).
     mod.setEnv(ENV);
     sql.exec(allSql(readCourses(join(root, "courses"))));
     tokens.set("t-alice", alice);
@@ -641,6 +643,8 @@ describe("the whole stack on SQLite: sign-in check, account API, MCP, admin", ()
     const list = await rpc("t-alice", "tools/list");
     assert.equal(list.status, 200);
     assert.deepEqual(list.json.result.tools.map((t) => t.name).sort(), [
+      "confirm_run",
+      "confirm_understood",
       "get_lesson",
       "get_lesson_code",
       "list_courses",
@@ -804,6 +808,55 @@ describe("the whole stack on SQLite: sign-in check, account API, MCP, admin", ()
     assert.match(csv.csv, /alice@example.com/);
   });
 
+  test("lesson locks on real SQLite: the phase is stored, enforced, resumed, and saves the learner's words", async () => {
+    const carol = { ...alice, id: uid(5), email: "carol@example.com" };
+    tokens.set("t-carol", carol);
+    delete ENV.GATES;
+    ENV.GATE_MIN_EXPLAIN_SECONDS = "0";
+    ENV.GATE_MIN_RUN_SECONDS = "0";
+    try {
+      const call = async (name, args = {}) => {
+        const r = await rpc("t-carol", "tools/call", { name, arguments: { course: COURSE, ...args } });
+        return { text: r.json.result.content[0].text, isError: !!r.json.result.isError };
+      };
+      const state = () => one("SELECT * FROM lesson_state WHERE user_id = ? AND lesson = 1", carol.id);
+      assert.equal((await account("t-carol", "enroll", { course: COURSE })).status, 200);
+
+      assert.match((await call("get_lesson")).text, /\[Gate: phase=explain/);
+      assert.equal(state().phase, "explain");
+      assert.ok(state().phase_at, "the clock starts when step 1 is served");
+      assert.equal((await call("get_lesson", { step: 2 })).isError, true);
+      assert.equal((await call("get_lesson_code", { lesson: 1 })).isError, true);
+      assert.equal((await call("save_progress")).isError, true);
+
+      assert.equal((await call("confirm_understood", { learner_answer: "a model plus a loop and tools" })).isError, false);
+      assert.deepEqual(
+        [state().phase, state().check_answer],
+        ["understood", "a model plus a loop and tools"],
+      );
+      assert.equal((await call("get_lesson", { step: 2 })).isError, false);
+      assert.equal(state().max_step, 2);
+      assert.equal((await call("get_lesson", { step: 3 })).isError, true);
+      assert.equal((await call("get_lesson_code", { lesson: 1 })).isError, false);
+      assert.equal(state().phase, "coded");
+      // a new session finds the phase in D1
+      assert.match((await call("get_lesson")).text, /Resuming: .*step 2 of 3[\s\S]*phase=coded/);
+      assert.equal((await call("confirm_run", { learner_report: "check_setup printed all OK" })).isError, false);
+      assert.deepEqual([state().phase, state().run_report], ["verified", "check_setup printed all OK"]);
+      assert.equal((await call("get_lesson", { step: 3 })).isError, false);
+      assert.equal(state().max_step, 3);
+      // the introduction still needs its goal
+      assert.match((await call("save_progress")).text, /what agent they want to build/);
+      await call("save_goal", { goal: "A coding agent that fixes failing tests" });
+      assert.match((await call("save_progress")).text, /Saved\./);
+      assert.equal(one("SELECT COUNT(*) n FROM progress WHERE user_id = ?", carol.id).n, 1);
+    } finally {
+      ENV.GATES = "off";
+      delete ENV.GATE_MIN_EXPLAIN_SECONDS;
+      delete ENV.GATE_MIN_RUN_SECONDS;
+    }
+  });
+
   test("OAuth discovery points AI apps at our own OAuth server, using the site's own address", async () => {
     const res = await mod.handleMcp(new Request(SITE + "/mcp/.well-known/oauth-protected-resource"), ENV);
     const m = await res.json();
@@ -928,5 +981,55 @@ describe("migration 0008: drop the exercise column", () => {
     await sleep(5);
     db.prepare("UPDATE lessons SET header = 'changed' WHERE number = 1").run();
     assert.ok(db.prepare("SELECT content_updated_at t FROM lessons WHERE number = 1").get().t > t0, "trigger still tags real changes");
+  });
+});
+
+// ---------- migration 0009: lesson locks ----------
+describe("migration 0009: lesson locks", () => {
+  const read = (f) => readFileSync(join(root, "migrations", f), "utf8");
+  const BEFORE_0009 = [...BEFORE_0007, "0007_lessons_start_at_1.sql", "0008_drop_exercise.sql"];
+  const setup = () => {
+    const db = createD1().sqlite;
+    db.exec(BEFORE_0009.map(read).join("\n"));
+    db.exec(`
+      INSERT INTO users (id, email) VALUES ('u1', 'u1@example.com');
+      INSERT INTO courses (id, title) VALUES ('c', 'C');
+      INSERT INTO lessons (course_id, number, title, header, steps, files) VALUES ('c', 1, 'L1', 'h', '["a","b","c"]', '{}');
+      INSERT INTO lesson_state (user_id, course_id, lesson, last_step, total_steps) VALUES ('u1', 'c', 1, 3, 3);
+    `);
+    return db;
+  };
+
+  test("applies on real SQLite, and an old row gets the defaults and keeps its step", () => {
+    const db = setup();
+    db.exec(read("0009_lesson_gates.sql"));
+    const cols = db.prepare("PRAGMA table_info(lesson_state)").all().map((c) => c.name);
+    for (const c of ["phase", "phase_at", "max_step", "check_answer", "run_report"]) assert.ok(cols.includes(c), c);
+    const r = { ...db.prepare("SELECT * FROM lesson_state WHERE user_id = 'u1'").get() };
+    assert.equal(r.phase, "explain");
+    assert.equal(r.phase_at, null);
+    assert.equal(r.max_step, 1);
+    assert.equal(r.check_answer, null);
+    assert.equal(r.run_report, null);
+    assert.equal(r.last_step, 3, "the saved step is untouched");
+  });
+
+  test("the phase is checked, and a partial upsert (as get_lesson does) keeps what is stored", () => {
+    const db = setup();
+    db.exec(read("0009_lesson_gates.sql"));
+    assert.throws(() => db.exec("UPDATE lesson_state SET phase = 'done'"), /CHECK|constraint/i);
+    db.exec("UPDATE lesson_state SET phase = 'coded', max_step = 2, run_report = 'x'");
+    db.exec(`INSERT INTO lesson_state (user_id, course_id, lesson, last_step, total_steps) VALUES ('u1', 'c', 1, 1, 3)
+             ON CONFLICT (user_id, course_id, lesson) DO UPDATE SET last_step = excluded.last_step`);
+    const r = db.prepare("SELECT phase, max_step, run_report, last_step FROM lesson_state").get();
+    assert.deepEqual({ ...r }, { phase: "coded", max_step: 2, run_report: "x", last_step: 1 });
+  });
+
+  test("deleting a learner still cleans up their lesson state", () => {
+    const db = setup();
+    db.exec(read("0009_lesson_gates.sql"));
+    db.exec("PRAGMA foreign_keys = ON");
+    db.exec("DELETE FROM users WHERE id = 'u1'");
+    assert.equal(db.prepare("SELECT COUNT(*) n FROM lesson_state").get().n, 0);
   });
 });

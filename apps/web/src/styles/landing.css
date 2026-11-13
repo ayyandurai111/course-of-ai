@@ -22,7 +22,7 @@
 }
 .tag.teal {
   background: var(--accent);
-  color: #fff;
+  color: var(--accent-ink);
 }
 .orange,
 .mark {
@@ -38,7 +38,7 @@
   padding: 0.7rem 1.5rem;
   border-radius: 999px;
   background: var(--accent);
-  color: #fff;
+  color: var(--accent-ink);
   font-size: 0.9rem;
   font-weight: 700;
 }
@@ -64,7 +64,7 @@
   height: 2.7rem;
   border-radius: 50%;
   background: var(--orange);
-  color: #fff;
+  color: var(--accent-ink);
   font-size: 0.8rem;
   padding-left: 0.12rem;
 }
@@ -177,14 +177,14 @@ section.how,
   right: 4%;
   width: 62%;
   height: 52%;
-  background: linear-gradient(135deg, #1cbf9a, #0b9479);
+  background: linear-gradient(135deg, var(--teal-light), var(--accent));
 }
 .shape-orange {
   top: 40%;
   right: 12%;
   width: 46%;
   height: 40%;
-  background: linear-gradient(135deg, #ff8a4c, var(--orange));
+  background: linear-gradient(135deg, var(--orange-light), var(--orange));
 }
 .hero-photo {
   position: relative;
@@ -208,7 +208,7 @@ section.how,
   align-items: baseline;
   padding: 0.65rem 0.95rem;
   border-radius: 14px;
-  background: #fff;
+  background: var(--surface);
   box-shadow: var(--shadow-soft);
   font-size: 0.9rem;
   line-height: 1.35;
@@ -339,7 +339,7 @@ section.what .catalog .card h3 {
   position: relative;
   overflow: hidden;
   padding: 1.5rem 1.5rem 3rem;
-  background: #fff;
+  background: var(--surface);
   border-radius: 14px;
   box-shadow: var(--shadow-soft);
 }
@@ -383,7 +383,7 @@ section.what .catalog .card h3 {
   position: absolute;
   inset: 0 12% 0 12%;
   border-radius: 999px 999px 24px 24px;
-  background: linear-gradient(180deg, #fbd9c4, #ffe9df);
+  background: linear-gradient(180deg, var(--peach-deep), var(--orange-soft));
 }
 .why-photo {
   position: absolute;
@@ -416,7 +416,7 @@ section.what .catalog .card h3 {
 }
 .feature {
   padding: 1.4rem;
-  background: #fff;
+  background: var(--surface);
   border-radius: 14px;
   box-shadow: var(--shadow-soft);
 }
@@ -430,7 +430,7 @@ section.what .catalog .card h3 {
 }
 .compare {
   margin-top: 2.2rem;
-  background: #fff;
+  background: var(--surface);
   border-radius: 14px;
   box-shadow: var(--shadow-soft);
   overflow: hidden;
@@ -446,11 +446,11 @@ section.what .catalog .card h3 {
 .compare-row.head {
   border-top: 0;
   background: var(--ink);
-  color: #fff;
+  color: var(--accent-ink);
   font-weight: 700;
 }
 .compare-row.head .us {
-  color: #ffb08a;
+  color: var(--orange-glow);
 }
 .compare .what {
   font-weight: 700;
@@ -495,7 +495,7 @@ section.what .catalog .card h3 {
   flex-direction: column;
   gap: 0.3rem;
   padding: 1.1rem;
-  background: #fff;
+  background: var(--surface);
   border-radius: 14px;
   box-shadow: var(--shadow-soft);
   font-size: 0.88rem;
@@ -519,7 +519,7 @@ section.what .catalog .card h3 {
 .era.next {
   background: transparent;
   box-shadow: none;
-  border: 1.5px dashed #e8b9a6;
+  border: 1.5px dashed var(--peach-edge);
 }
 .era.next::before {
   content: "?";
@@ -542,7 +542,7 @@ section.what .catalog .card h3 {
 .whatsnew {
   margin-top: 2rem;
   padding: 1.1rem 1.4rem;
-  background: #fff;
+  background: var(--surface);
   border-radius: 14px;
   box-shadow: var(--shadow-soft);
 }
@@ -588,7 +588,7 @@ section.what .catalog .card h3 {
   gap: 0.5rem;
   align-content: start;
   padding: 1.5rem;
-  background: #fff;
+  background: var(--surface);
   border-radius: 14px;
   box-shadow: var(--shadow-soft);
 }
@@ -600,7 +600,7 @@ section.what .catalog .card h3 {
   height: 2.4rem;
   border-radius: 50%;
   background: var(--orange);
-  color: #fff;
+  color: var(--accent-ink);
   font-weight: 800;
 }
 .steps strong {
@@ -677,14 +677,14 @@ section.what .catalog .card h3 {
 }
 .fit-box {
   padding: 1.6rem;
-  background: #fff;
+  background: var(--surface);
   border: 0;
   border-radius: 14px;
   box-shadow: var(--shadow-soft);
 }
 .fit-box.good {
   background: var(--accent);
-  color: #fff;
+  color: var(--accent-ink);
 }
 .fit-box h3 {
   font-size: 1.1rem;
@@ -708,7 +708,7 @@ section.what .catalog .card h3 {
   justify-items: center;
   text-align: center;
   padding: clamp(2rem, 5vw, 3.2rem) 1.5rem;
-  background: #fff;
+  background: var(--surface);
   border-radius: 20px;
   box-shadow: var(--shadow);
 }

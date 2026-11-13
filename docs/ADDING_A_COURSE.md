@@ -42,7 +42,7 @@ Lesson 1:
 
 ## How the code is used
 
-The learner does not write code. Files in `code/` are **reference code**: a working generic example. The AI uses them to write the learner's own agent, for their goal, into one growing folder (`my-agent`). Lessons have no exercise file: step 1 teaches in words only, the code is fetched in step 2 (a 2-step lesson: that is the last step), and `save_progress` is called only after the learner has run it. Put anything you want the learner to try inside the steps themselves (with a `Teacher note:`).
+The learner does not write code. Files in `code/` are **reference code**: a working generic example. The AI uses them to write the learner's own agent, for their goal, into one growing folder (named per course in `PROJECT_FOLDERS` in `server/guide.ts`; a course that is not listed gets `my-agent`). Lessons have no exercise file: step 1 teaches in words only and ends with ONE understanding question note (`Teacher note: Ask this one question and wait: ...`), the code is fetched in step 2 (a 2-step lesson: that is the last step) after the learner answered, and `save_progress` is called only after the learner has run the code and reported. The server enforces this order (see `docs/LESSON_CODE_FLOW.md`), and every `lesson.md` starts with the standard lock note: copy it from an existing lesson. Put anything you want the learner to try inside the steps themselves (with a `Teacher note:`).
 
 ## `lesson.md`
 

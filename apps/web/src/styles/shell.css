@@ -47,7 +47,7 @@
   padding: 0.5rem 1.3rem;
   border-radius: 999px;
   background: var(--ink);
-  color: #fff;
+  color: var(--accent-ink);
   font-size: 0.85rem;
   font-weight: 700;
 }
@@ -63,7 +63,7 @@
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: #fff;
+  background: var(--surface);
   color: var(--ink);
   box-shadow: var(--shadow-sm);
   cursor: pointer;
@@ -81,7 +81,7 @@
   right: clamp(0.75rem, 3vw, 1.5rem);
   display: grid;
   padding: 0.6rem;
-  background: #fff;
+  background: var(--surface);
   border-radius: 16px;
   box-shadow: var(--shadow);
   z-index: 20;
@@ -148,7 +148,7 @@
   justify-content: center;
   overflow: hidden;
   border-radius: 28px;
-  background: linear-gradient(180deg, #ffe3d8, #fcd0bd);
+  background: linear-gradient(180deg, var(--pink), var(--peach-deep));
 }
 .login-art .shape-green {
   top: 12%;

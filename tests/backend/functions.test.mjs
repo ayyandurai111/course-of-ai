@@ -449,9 +449,11 @@ describe("MCP tools", () => {
     "list_lessons",
     "get_lesson",
     "get_lesson_code",
+    "confirm_understood",
+    "confirm_run",
     "save_progress",
   ];
-  test("initialize and tools/list expose the 6 tools with correct schemas", async () => {
+  test("initialize and tools/list expose the 8 tools with correct schemas", async () => {
     const l = await learner();
     const init = await mcpRaw(l.token, { jsonrpc: "2.0", id: 1, method: "initialize", params: {} });
     assert.equal(init.body.result.serverInfo.name, "ai-courses");
@@ -563,7 +565,7 @@ describe("MCP tools", () => {
   test("get_lesson_code: all files, one file, errors", async () => {
     const l = finishLessons(await learner(), 13);
     const all = (await tool(l.token, "get_lesson_code", { course: COURSE, lesson: 5, full: true })).text;
-    assert.match(all, /folder my-agent/);
+    assert.match(all, /folder my-harness/, "the folder is named per course (this course: my-harness)");
     assert.ok(all.includes(`The learner's goal: "${GOAL}"`), "the goal is in the brief");
     assert.match(all, /The learner does NOT write code: you write their agent/);
     for (const f of ["src/minihar/tools/files.py", "src/minihar/mcp/server.py", "src/minihar/loop.py", "requirements.txt"])

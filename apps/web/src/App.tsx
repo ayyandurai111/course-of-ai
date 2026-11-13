@@ -214,6 +214,15 @@ export default function App() {
     <Landing />
   );
 
+  // True whenever the dashboard (or its loading outline) is on screen. This must follow what is really
+  // rendered, not only the address: a signed-in learner on "/" sees the dashboard for a moment before
+  // the address changes to /dashboard, and the footer used to show there.
+  const otherPage = Boolean(legal || publicPage || consenting || shop);
+  const showsDashboard =
+    !otherPage &&
+    !admin &&
+    (ready ? Boolean(session) : onDashboard || readSignedInHint());
+
   return (
     <>
       <SiteHeader
@@ -225,8 +234,8 @@ export default function App() {
         }}
       />
       {body}
-      {/* The dashboard is an app screen: no footer there. */}
-      {!(onDashboard && session) && <LegalLinks />}
+      {/* The dashboard is an app screen: no footer there, on any device. */}
+      {!showsDashboard && <LegalLinks />}
     </>
   );
 }

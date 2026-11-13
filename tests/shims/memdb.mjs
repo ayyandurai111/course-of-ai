@@ -47,7 +47,20 @@ const SCHEMA = {
   progress: { cols: ["user_id", "course_id", "lesson", "done_at"], pk: ["user_id", "course_id", "lesson"] },
   learner_goals: { cols: ["user_id", "course_id", "goal", "updated_at"], pk: ["user_id", "course_id"] },
   lesson_state: {
-    cols: ["user_id", "course_id", "lesson", "last_step", "total_steps", "updated_at"],
+    cols: [
+      "user_id",
+      "course_id",
+      "lesson",
+      "last_step",
+      "total_steps",
+      "updated_at",
+      // migration 0009: the lesson locks
+      "phase",
+      "phase_at",
+      "max_step",
+      "check_answer",
+      "run_report",
+    ],
     pk: ["user_id", "course_id", "lesson"],
   },
   admin_audit: {
@@ -101,7 +114,16 @@ const DEFAULTS = {
   progress: () => ({ done_at: new Date().toISOString() }),
   lessons: () => ({ created_at: new Date().toISOString(), content_updated_at: new Date().toISOString() }),
   learner_goals: () => ({ updated_at: new Date().toISOString() }),
-  lesson_state: () => ({ last_step: 1, total_steps: 1, updated_at: new Date().toISOString() }),
+  lesson_state: () => ({
+    last_step: 1,
+    total_steps: 1,
+    updated_at: new Date().toISOString(),
+    phase: "explain",
+    phase_at: null,
+    max_step: 1,
+    check_answer: null,
+    run_report: null,
+  }),
   course_prices: () => ({ updated_at: new Date().toISOString() }),
   orders: () => ({
     id: globalThis.crypto.randomUUID(),
@@ -221,6 +243,8 @@ export class MemDb {
         return "violates check constraint course_prices_price_cents_check";
       if (!/^[a-z]{3}$/.test(row.currency)) return "violates check constraint course_prices_currency_check";
     }
+    if (table === "lesson_state" && !["explain", "understood", "coded", "verified"].includes(row.phase))
+      return "violates check constraint lesson_state_phase_check";
     if (table === "courses" && ![6, 12].includes(row.duration_months))
       return "violates check constraint courses_duration_months_check";
     if (table === "enrollments" && !["active", "revoked"].includes(row.status))

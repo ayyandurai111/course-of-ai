@@ -20,6 +20,12 @@ export interface Env {
   RAZORPAY_WEBHOOK_SECRET?: string;
   /** "true" adds an "Open test account" button to the login page (a learner who owns every course). Local and staging only. */
   TEST_LOGIN_ENABLED?: string;
+  /** "off" switches ALL lesson locks off (server/gates.ts). For admin debugging only. Any other value, or nothing, means the locks are on. */
+  GATES?: string;
+  /** Seconds the learner must have had with step 1 before confirm_understood is accepted. Default 20. */
+  GATE_MIN_EXPLAIN_SECONDS?: string;
+  /** Seconds between the code being handed out and confirm_run being accepted. Default 30. */
+  GATE_MIN_RUN_SECONDS?: string;
 }
 
 // Cloudflare hands the environment to every request. The rest of the code (which has no request

@@ -23,14 +23,31 @@ import {
 } from "./order.ts";
 import { tooMany } from "./ratelimit.ts";
 import type { StateRow } from "./order.ts";
-import { TEACHER_GUIDE, TEACHER_GUIDE_BRIEF } from "./guide.ts";
+import { TEACHER_GUIDE, TEACHER_GUIDE_BRIEF, projectFolder } from "./guide.ts";
 import { unifiedDiff } from "./diff.ts";
+import {
+  MAX_ANSWER_STORED,
+  MAX_REPORT_STORED,
+  canConfirmRun,
+  canConfirmUnderstood,
+  canGetCode,
+  canSaveProgress,
+  canServeStep,
+  cleanWords,
+  furthestStep,
+  gateConfig,
+  statusLine,
+  toState,
+} from "./gates.ts";
+import type { GateState } from "./gates.ts";
 
 // Limits on what a tool call may contain. Real lessons are far below these numbers.
 const courseArg = z.string().max(64);
 // Only an upper bound: a number that is too small gets a friendly message from the tool itself.
 const lessonArg = z.number().int().max(10_000);
 const stepArg = z.number().int().max(10_000);
+// The learner's own words (checked and shortened in gates.ts). Far above the stored length, so a long answer is still an answer.
+const wordsArg = z.string().max(5000);
 
 // Lesson 1 is the introduction (lessons start at 1). It is a normal lesson, but it is also where the learner's goal is set.
 const INTRO_LESSON = FIRST_LESSON;
@@ -149,6 +166,35 @@ const isReply = (x: Position | Reply): x is Reply => "content" in x;
 const nameIn = (pos: Position, n: number | undefined) =>
   pos.all.find((r) => r.number === n)?.title.replace(/^Lesson \d+:\s*/, "") ?? "the lesson before it";
 
+// ---- Lesson locks (the rules are in gates.ts; this is where they meet the database) ----
+
+const GATE_COLUMNS = "last_step, total_steps, phase, phase_at, max_step, check_answer, run_report";
+const lockedOut = fail("The lesson could not be checked right now. Please try again in a moment.");
+type StateKey = { userId: string; course: string; lesson: number };
+// The stored lock state of one lesson. Fail CLOSED: if the database cannot answer, nobody passes a lock on a guess.
+async function loadGateState(k: StateKey): Promise<{ state: GateState; saved: boolean } | Reply> {
+  const { data, error } = await db
+    .from("lesson_state")
+    .select(GATE_COLUMNS)
+    .eq("user_id", k.userId)
+    .eq("course_id", k.course)
+    .eq("lesson", k.lesson)
+    .maybeSingle();
+  if (error) return lockedOut;
+  return { state: toState(data), saved: !!data };
+}
+// Move a lesson to the next phase. `from` is part of the filter, so two calls at the same moment cannot both win.
+async function setPhase(k: StateKey, from: GateState["phase"], patch: Record<string, unknown>): Promise<Reply | null> {
+  const { error } = await db
+    .from("lesson_state")
+    .update({ ...patch, updated_at: new Date().toISOString() })
+    .eq("user_id", k.userId)
+    .eq("course_id", k.course)
+    .eq("lesson", k.lesson)
+    .eq("phase", from);
+  return error ? fail("Could not save the learner's progress in this lesson. Please try again.") : null;
+}
+
 // The lesson the learner should study now, chosen by the SERVER, so the AI cannot pick a wrong one.
 //   1. A course with an introduction and no saved goal: the introduction (lesson 1).
 //   2. Otherwise the first lesson that is not done.
@@ -198,6 +244,19 @@ async function lockedReply(
   );
 }
 
+// What to do with the step just served, when the locks are on. (The [Gate: ...] line after it repeats the next action.)
+function stepHint(step: number, total: number): string {
+  const of = `Step ${step} of ${total}`;
+  if (step === 1)
+    return `[${of}. Teach it in short plain words with NO code. End with the ONE understanding question, then STOP and wait for the learner. Step 2 stays locked until they answer and you call confirm_understood with their words.]`;
+  if (step === 2 && total === 2)
+    return `[${of}, the last one. Teach it, call get_lesson_code, write the files yourself, give the exact run commands, then STOP and wait for the learner to say what they saw. Then call confirm_run, and then save_progress.]`;
+  if (step === 2)
+    return `[${of}. Teach it, call get_lesson_code where the Teacher note says, write the files yourself, give the exact run commands, then STOP and wait for the learner to say what they saw. Later steps stay locked until you call confirm_run with their words.]`;
+  if (step < total) return `[${of}. Teach this step, then wait for the learner before you ask for step ${step + 1}.]`;
+  return `[${of}, the last one. Teach it and wait for the learner. When every test the steps ask for is done, call save_progress.]`;
+}
+
 // ---- The server (built per request, so every call knows its learner) --------
 
 function buildHandler({ userId, enrolled, trial }: Caller) {
@@ -206,6 +265,8 @@ function buildHandler({ userId, enrolled, trial }: Caller) {
     version: "2.0.0",
     schemaAdapter: (schema) => z.toJSONSchema(schema as z.ZodType),
   });
+  // The lesson locks (gates.ts). GATES=off in the environment switches them all off.
+  const gates = gateConfig(getEnv());
 
   // A course is reachable when it is owned or open for the free trial.
   const has = (course: string) => enrolled.includes(course) || trial.includes(course);
@@ -237,7 +298,7 @@ function buildHandler({ userId, enrolled, trial }: Caller) {
           db.from("progress").select("course_id, lesson").eq("user_id", userId).in("course_id", reachable),
           db
             .from("lesson_state")
-            .select("course_id, lesson, last_step, total_steps")
+            .select(gates.off ? "course_id, lesson, last_step, total_steps" : "course_id, lesson, last_step, total_steps, phase")
             .eq("user_id", userId)
             .in("course_id", reachable),
           db.from("learner_goals").select("course_id, goal").eq("user_id", userId).in("course_id", reachable),
@@ -263,7 +324,8 @@ function buildHandler({ userId, enrolled, trial }: Caller) {
           (saved ?? []).filter((x: { course_id: string }) => x.course_id === id),
           states,
         );
-        if (r) return `\n  Resume: lesson ${r.lesson}, step ${r.step} of ${r.total}`;
+        if (r)
+          return `\n  Resume: lesson ${r.lesson}, step ${r.step} of ${r.total}${r.phase && !gates.off ? `, phase: ${r.phase}` : ""}`;
         // No resume point: name the lesson to study next, so the AI needs no list_lessons call.
         const nextNo = [...states].find(([, st]) => st === "current")?.[0];
         const nextTitle = (own as { number: number; title: string }[]).find((l) => l.number === nextNo)?.title;
@@ -331,7 +393,7 @@ function buildHandler({ userId, enrolled, trial }: Caller) {
         db.from("progress").select("lesson").eq("user_id", userId).eq("course_id", args.course),
         db
           .from("lesson_state")
-          .select("lesson, last_step, total_steps")
+          .select(gates.off ? "lesson, last_step, total_steps" : "lesson, last_step, total_steps, phase")
           .eq("user_id", userId)
           .eq("course_id", args.course),
       ]);
@@ -346,7 +408,7 @@ function buildHandler({ userId, enrolled, trial }: Caller) {
             const stopped = resumePoint((saved ?? []) as StateRow[], states);
             const where =
               stopped && stopped.lesson === l.number
-                ? `, stopped at step ${stopped.step} of ${stopped.total}`
+                ? `, stopped at step ${stopped.step} of ${stopped.total}${stopped.phase && !gates.off ? `, phase: ${stopped.phase}` : ""}`
                 : "";
             if (onTrial(args.course) && !isFreeLesson(l.number))
               return `${l.title} [not in the free trial: enroll to unlock]`;
@@ -361,8 +423,10 @@ function buildHandler({ userId, enrolled, trial }: Caller) {
     description:
       "Get one step of a lesson. Normally call it with just the course (and no lesson, no step): the server picks the " +
       "lesson the learner must study now and continues where they stopped last time, so the order is always right. " +
-      "Teach that step in your own words, then wait for the learner before you ask for the next step. " +
-      "The result says how many steps the lesson has. Step 1 never has code. Get the code where the teacher note says (step 2, or the last step of a 2-step lesson). After the last step is taught and the learner has run the code, call save_progress. Give `lesson` only to review a finished lesson; give `step` only to start again at step 1.",
+      "Teach that step in your own words. The order of every lesson is enforced by the server: step 1 is a short explanation with NO code and ends with ONE understanding question, then you STOP and wait for the learner; " +
+      "only after you call confirm_understood with their words does step 2 open (then get_lesson_code); after you give the run commands you STOP again, " +
+      "and only after confirm_run (the learner's report) do later steps and save_progress open. Every reply ends with a [Gate: ...] line that says what to do next. " +
+      "Do not try to skip a lock: the server refuses. Give `lesson` only to review a finished lesson (review is not locked); give `step` only to start again at step 1.",
     inputSchema: z.object({
       course: courseArg,
       lesson: lessonArg.optional(),
@@ -393,11 +457,11 @@ function buildHandler({ userId, enrolled, trial }: Caller) {
       // A lesson the server just chose is open by definition. A lesson the AI named is checked.
       const locked = await lockedReply(userId, args.course, lesson.number, pos);
       if (locked) return locked;
-      // Where did this learner stop last time? (Only for a lesson that is not finished.)
-      const [{ data: saved }, finished] = await Promise.all([
+      // Where did this learner stop last time, and how far through the locks is the lesson? (Only for a lesson that is not finished.)
+      const [{ data: saved, error: savedError }, finished] = await Promise.all([
         db
           .from("lesson_state")
-          .select("last_step")
+          .select(gates.off ? "last_step" : GATE_COLUMNS)
           .eq("user_id", userId)
           .eq("course_id", args.course)
           .eq("lesson", lesson.number)
@@ -413,41 +477,74 @@ function buildHandler({ userId, enrolled, trial }: Caller) {
               .maybeSingle()
               .then((r: { data: unknown }) => !!r.data),
       ]);
-      const savedStep = !finished && saved ? (saved as { last_step: number }).last_step : 1;
-      const resuming = args.step === undefined && savedStep > 1 && savedStep <= lesson.steps.length;
+      // A finished lesson is review: no locks. The locks fail closed when the database cannot answer.
+      const gated = !gates.off && !finished;
+      if (gated && savedError) return lockedOut;
+      const row = saved as ({ last_step: number } & Record<string, unknown>) | null;
+      const state = toState(row);
+      const total = lesson.steps.length;
+      let savedStep = !finished && row ? row.last_step : 1;
+      // An old row, or a learner who stopped early, must not resume at a step that is still locked.
+      if (gated) savedStep = Math.min(savedStep, furthestStep(state, total));
+      const resuming = args.step === undefined && savedStep > 1 && savedStep <= total;
       const step = args.step ?? (resuming ? savedStep : 1);
-      if (step < 1 || step > lesson.steps.length) {
-        return fail(
-          `Lesson ${lesson.number} has ${lesson.steps.length} steps. Ask for a step from 1 to ${lesson.steps.length}.`,
-        );
+      if (step < 1 || step > total) {
+        return fail(`Lesson ${lesson.number} has ${total} steps. Ask for a step from 1 to ${total}.`);
       }
-      // Remember the step, so the next session (and the website) can pick up from here.
-      // No write when the learner is simply asking for the step they are already on.
-      if (!finished && !(saved && (saved as { last_step: number }).last_step === step)) {
+      if (gated) {
+        const gate = canServeStep(state, total, Date.now(), step, gates);
+        if (!gate.ok) return fail(gate.message);
+      }
+      // Remember the step (and how far the learner got), so the next session and the website can pick up from here.
+      let after = state;
+      if (gated) {
+        const now = new Date().toISOString();
+        const maxStep = Math.max(state.max_step, step);
+        // The clock for the understanding question starts when step 1 is first served.
+        const stamp = step === 1 && state.phase === "explain" && !state.phase_at;
+        after = { ...state, max_step: maxStep, phase_at: stamp ? now : state.phase_at };
+        if (!row || row.last_step !== step || maxStep !== state.max_step || stamp) {
+          const { error } = await db.from("lesson_state").upsert({
+            user_id: userId,
+            course_id: args.course,
+            lesson: lesson.number,
+            last_step: step,
+            total_steps: total,
+            updated_at: now,
+            max_step: maxStep,
+            ...(stamp ? { phase_at: now } : {}),
+          });
+          if (error) return lockedOut;
+        }
+      } else if (!finished && !(row && row.last_step === step)) {
+        // No write when the learner is simply asking for the step they are already on.
         await db.from("lesson_state").upsert({
           user_id: userId,
           course_id: args.course,
           lesson: lesson.number,
           last_step: step,
-          total_steps: lesson.steps.length,
+          total_steps: total,
           updated_at: new Date().toISOString(),
         });
       }
       const parts: string[] = [];
       if (resuming) {
         parts.push(
-          `[Resuming: last time the learner stopped at step ${step} of ${lesson.steps.length}. Tell them so, and ask if they want to continue from step ${step} or start again from step 1 (get_lesson with step 1). If they want to start again, call get_lesson with step 1 now.]`,
+          `[Resuming: last time the learner stopped at step ${step} of ${total}. Tell them so, and ask if they want to continue from step ${step} or start again from step 1 (get_lesson with step 1). If they want to start again, call get_lesson with step 1 now.]`,
         );
       }
       if (step === 1) parts.push(lesson.header);
       parts.push(lesson.steps[step - 1]);
-      if (step < lesson.steps.length) {
+      if (gated) {
+        parts.push(stepHint(step, total));
+        parts.push(statusLine(after, total));
+      } else if (step < total) {
         parts.push(
-          `[Step ${step} of ${lesson.steps.length}. Teach this step, then wait for the learner before you ask for step ${step + 1}.]`,
+          `[Step ${step} of ${total}. Teach this step, then wait for the learner before you ask for step ${step + 1}.]`,
         );
       } else {
         parts.push(
-          `[Step ${step} of ${lesson.steps.length}, the last one. Teach it and wait for the learner. Teaching is now done. If the code was not written yet in this lesson, ` +
+          `[Step ${step} of ${total}, the last one. Teach it and wait for the learner. Teaching is now done. If the code was not written yet in this lesson, ` +
             `call get_lesson_code now, write it and let the learner run it. Then call save_progress.]`,
         );
       }
@@ -457,8 +554,9 @@ function buildHandler({ userId, enrolled, trial }: Caller) {
 
   mcp.tool("get_lesson_code", {
     description:
-      "Get the reference code of a lesson (a working example). Call it where the lesson's teacher note says (step 2, or the last step of a 2-step lesson), never in step 1. Use it to write the learner's own agent, for their goal, " +
-      "into the folder my-agent, adding to what earlier lessons built. The learner does not write code. " +
+      "Get the reference code of a lesson (a working example). The server only gives it after the learner has answered the understanding question (confirm_understood) and step 2 was taught; " +
+      "call it where the lesson's teacher note says (step 2, or the last step of a 2-step lesson), never in step 1. Use it to write the learner's own project, for their goal, " +
+      "into the project folder named in the reply (a different folder per course), adding to what earlier lessons built. The learner does not write code. After you write the files, give the run commands and STOP: the learner runs them and tells you what they saw (then confirm_run). " +
       "With a filename it returns only that reference file, so you can explain it piece by piece. " +
       "From lesson 3 on it sends only what CHANGED since the lesson before (new files in full, changed files as a diff, " +
       "unchanged files by name), to save tokens. Pass full: true to get every file in full, for example when the project folder " +
@@ -471,12 +569,34 @@ function buildHandler({ userId, enrolled, trial }: Caller) {
     }),
     handler: async (args: { course: string; lesson: number; filename?: string; full?: boolean }) => {
       if (!has(args.course)) return noCourse(args.course);
-      const lesson = await getLesson(args.course, args.lesson, ["files"]);
+      const lesson = await getLesson(args.course, args.lesson, ["files", "steps"]);
       if (!lesson) return noLesson(args.lesson);
       const paid = paidOnly(args.course, lesson.number);
       if (paid) return paid;
-      const locked = await lockedReply(userId, args.course, lesson.number);
+      const pos = await loadPosition(userId, args.course);
+      if (isReply(pos)) return pos;
+      const locked = await lockedReply(userId, args.course, lesson.number, pos);
       if (locked) return locked;
+      // The lesson locks (a finished lesson is review: no locks).
+      const key = { userId, course: args.course, lesson: lesson.number };
+      const total = lesson.steps.length;
+      const folder = projectFolder(args.course);
+      let state: GateState | null = null;
+      if (!gates.off && !pos.done.has(lesson.number)) {
+        const loaded = await loadGateState(key);
+        if ("content" in loaded) return loaded;
+        const gate = canGetCode(loaded.state, total, Date.now(), gates);
+        if (!gate.ok) return fail(gate.message);
+        state = loaded.state;
+      }
+      // Called just before the code is handed out: the lesson moves from "understood" to "coded".
+      // (Later calls, to explain a file, change nothing, and the clock for the learner's run keeps its start.)
+      const markCoded = async (): Promise<Reply | null> =>
+        state && state.phase === "understood"
+          ? setPhase(key, "understood", { phase: "coded", phase_at: new Date().toISOString() })
+          : null;
+      const gateNote = () =>
+        state ? `\n\n${statusLine({ ...state, phase: state.phase === "understood" ? "coded" : state.phase }, total)}` : "";
       const names = Object.keys(lesson.files).sort();
       if (args.filename) {
         // Own keys only: names like "constructor" or "__proto__" must not find anything.
@@ -484,16 +604,21 @@ function buildHandler({ userId, enrolled, trial }: Caller) {
         if (typeof content !== "string") {
           return fail(`No file '${args.filename}' in lesson ${lesson.number}. Files: ${names.join(", ")}`);
         }
+        const notCoded = await markCoded();
+        if (notCoded) return notCoded;
         return ok(content);
       }
       const goal = (await getGoal(userId, args.course)) ?? "(not set)";
       if (lesson.number === INTRO_LESSON) {
+        const notCoded = await markCoded();
+        if (notCoded) return notCoded;
         return ok(
-          `Setup files for lesson 1. Write them into the folder my-agent in the learner's folder (create the folder if it is missing). ` +
+          `Setup files for lesson 1. Write them into the folder ${folder} in the learner's folder (create the folder if it is missing). ` +
             `check_setup.py only looks at the computer: it makes no model call and never prints the API key. ` +
             `Give the learner the exact commands (pip install -r requirements.txt, then python check_setup.py) and wait for what they see. ` +
             `If you cannot write files, show each file in full and tell the learner its name.\n\n` +
-            names.map((n) => `=== FILE: ${n} ===\n${lesson.files[n]}\n=== END FILE ===`).join("\n\n"),
+            names.map((n) => `=== FILE: ${n} ===\n${lesson.files[n]}\n=== END FILE ===`).join("\n\n") +
+            gateNote(),
         );
       }
       // From lesson 3 on, send only what changed since the lesson before. Most files repeat from lesson to lesson,
@@ -529,23 +654,98 @@ function buildHandler({ userId, enrolled, trial }: Caller) {
             `If the learner's folder does not hold the earlier lessons' code, call get_lesson_code again with full: true.\n`;
         }
       }
+      const notCoded = await markCoded();
+      if (notCoded) return notCoded;
       return ok(
         `Reference code for lesson ${lesson.number}. This is the working example of what the lesson teaches. ` +
           `The learner does NOT write code: you write their agent.\n` +
           `The learner's goal: "${goal}"\n` +
           changesNote +
-          `Write the files into the folder my-agent in the learner's folder. Build on what is already there from earlier lessons: ` +
+          `Write the files into the folder ${folder} in the learner's folder. Build on what is already there from earlier lessons: ` +
           `change those files, do not start again. Keep the idea of this lesson and the names of its core parts, but make the tools, ` +
           `the system prompt and the example tasks fit the learner's goal. Keep the safety habits of earlier lessons. ` +
           `If you cannot write files, show each file in full and tell the learner its name. Then tell them the exact commands to run.\n\n` +
-          blocks.join("\n\n"),
+          blocks.join("\n\n") +
+          gateNote(),
       );
+    },
+  });
+
+  // The lesson the learner is on, with its lock state. Used by the two confirm tools.
+  async function gateTarget(
+    course: string,
+  ): Promise<{ key: StateKey; total: number; state: GateState } | Reply> {
+    const pos = await loadPosition(userId, course);
+    if (isReply(pos)) return pos;
+    const number = pickCurrent(pos);
+    if (number === null) return ok("Every lesson of this course is already finished. There is nothing to confirm.");
+    const paid = paidOnly(course, number);
+    if (paid) return paid;
+    const lesson = await getLesson(course, number, ["steps"]);
+    if (!lesson) return noLesson(number);
+    const key = { userId, course, lesson: number };
+    const loaded = await loadGateState(key);
+    if ("content" in loaded) return loaded;
+    return { key, total: lesson.steps.length, state: loaded.state };
+  }
+  const gatesOff = () =>
+    ok("The lesson locks are switched off on this server, so there is nothing to confirm. Carry on with the lesson.");
+
+  mcp.tool("confirm_understood", {
+    description:
+      "Record that the learner answered the understanding question at the end of step 1. Call it ONLY after you asked the question, STOPPED, and the learner replied. " +
+      "Pass their own words in learner_answer (never your own words, never a guess). Until you call it, step 2 and the code stay locked. " +
+      "The server also refuses it when it comes too soon after step 1, so there is no point in calling it early.",
+    inputSchema: z.object({ course: courseArg, learner_answer: wordsArg }),
+    handler: async (args: { course: string; learner_answer: string }) => {
+      if (!has(args.course)) return noCourse(args.course);
+      if (gates.off) return gatesOff();
+      const t = await gateTarget(args.course);
+      if ("content" in t) return t;
+      const gate = canConfirmUnderstood(t.state, t.total, Date.now(), args.learner_answer, gates);
+      if (!gate.ok) return fail(gate.message);
+      const now = new Date().toISOString();
+      const bad = await setPhase(t.key, "explain", {
+        phase: "understood",
+        phase_at: now,
+        check_answer: cleanWords(args.learner_answer, MAX_ANSWER_STORED),
+      });
+      if (bad) return bad;
+      const next: GateState = { ...t.state, phase: "understood", phase_at: now };
+      return ok(
+        `Understanding recorded. Say in one short sentence that you will build it now (do not ask for permission). ${statusLine(next, t.total)}`,
+      );
+    },
+  });
+
+  mcp.tool("confirm_run", {
+    description:
+      "Record that the learner ran the code you wrote and told you what they saw. Call it ONLY after you gave the run commands, STOPPED, and the learner came back with what they saw " +
+      "(a result, or an error you then helped fix). Pass their own words in learner_report. Never ask for passwords or API keys, and never pass them on. " +
+      "Until you call it, the later steps and save_progress stay locked. The server refuses it when it comes too soon after the code was handed out.",
+    inputSchema: z.object({ course: courseArg, learner_report: wordsArg }),
+    handler: async (args: { course: string; learner_report: string }) => {
+      if (!has(args.course)) return noCourse(args.course);
+      if (gates.off) return gatesOff();
+      const t = await gateTarget(args.course);
+      if ("content" in t) return t;
+      const gate = canConfirmRun(t.state, t.total, Date.now(), args.learner_report, gates);
+      if (!gate.ok) return fail(gate.message);
+      const now = new Date().toISOString();
+      const bad = await setPhase(t.key, "coded", {
+        phase: "verified",
+        phase_at: now,
+        run_report: cleanWords(args.learner_report, MAX_REPORT_STORED),
+      });
+      if (bad) return bad;
+      const next: GateState = { ...t.state, phase: "verified", phase_at: now };
+      return ok(`Run recorded. If the learner hit an error, fix it with them first. ${statusLine(next, t.total)}`);
     },
   });
 
   mcp.tool("save_progress", {
     description:
-      "Mark a lesson as finished, after the lesson is taught, its code is written and the learner has run it. Call it with just the course: it finishes the " +
+      "Mark a lesson as finished. The server refuses it until the understanding question was answered (confirm_understood), the code was written, the learner ran it and reported (confirm_run) and every step was taught. Call it with just the course: it finishes the " +
       "lesson the learner is on. The result names the next lesson, so you do not need to list the lessons.",
     inputSchema: z.object({ course: courseArg, lesson: lessonArg.optional() }),
     handler: async (args: { course: string; lesson?: number }) => {
@@ -559,6 +759,17 @@ function buildHandler({ userId, enrolled, trial }: Caller) {
       if (paid) return paid;
       const locked = await lockedReply(userId, args.course, number, pos);
       if (locked) return locked;
+      // The lesson locks come first: they say what is still missing, in order. (A finished lesson is review: no locks.)
+      if (!gates.off && !pos.done.has(number)) {
+        const [row, loaded] = await Promise.all([
+          getLesson(args.course, number, ["steps"]),
+          loadGateState({ userId, course: args.course, lesson: number }),
+        ]);
+        if (!row) return noLesson(number);
+        if ("content" in loaded) return loaded;
+        const gate = canSaveProgress(loaded.state, row.steps.length, Date.now(), gates);
+        if (!gate.ok) return fail(gate.message);
+      }
       // A null goal also covers a missing one: do not finish lesson 1 on a guess.
       if (number === INTRO_LESSON && !pos.goal) {
         return fail(

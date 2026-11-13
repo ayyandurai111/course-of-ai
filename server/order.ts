@@ -54,13 +54,23 @@ export function lessonFlag(
 export const courseFlag = (flags: LessonFlag[]): "updated" | null => (flags.some(Boolean) ? "updated" : null);
 
 // ---- Where the learner stopped (resume) --------------------------------------
-export type StateRow = { lesson: number; last_step: number; total_steps: number; updated_at?: string };
+export type StateRow = {
+  lesson: number;
+  last_step: number;
+  total_steps: number;
+  updated_at?: string;
+  /** Lesson lock phase (migration 0009). Absent in rows read without it. */
+  phase?: string;
+};
 
 // The resume point is the saved step of the lesson that is "current" (the first one not done).
-// Saved steps of finished lessons are ignored, and so is step 1 (nothing to resume yet).
+// Saved steps of finished lessons are ignored, and so is step 1 with nothing done yet (nothing to resume).
+// Step 1 with a later lock phase (the learner already answered the question) is a resume point too.
 export function resumePoint(rows: StateRow[], states: Map<number, LessonState>) {
-  const row = rows.find((r) => states.get(r.lesson) === "current" && r.last_step > 1);
-  return row ? { lesson: row.lesson, step: row.last_step, total: row.total_steps } : null;
+  const row = rows.find(
+    (r) => states.get(r.lesson) === "current" && (r.last_step > 1 || (r.phase && r.phase !== "explain")),
+  );
+  return row ? { lesson: row.lesson, step: row.last_step, total: row.total_steps, phase: row.phase } : null;
 }
 
 // ---- Admin -------------------------------------------------------------------

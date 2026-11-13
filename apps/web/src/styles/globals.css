@@ -44,6 +44,14 @@
   --display: "Plus Jakarta Sans", system-ui, sans-serif;
   --mono:
     "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --teal-light: #1cbf9a;
+  --orange-light: #ff8a4c;
+  --peach-deep: #fbd9c4;
+  --peach-edge: #e8b9a6;
+  --orange-glow: #ffb08a;
+  --shimmer: #f3f5fb;
+  --scrim: rgba(26, 27, 46, 0.45);
+  --scrim-strong: rgba(26, 27, 46, 0.92);
   --sel: #ff6a2b;
   color-scheme: light;
 }
@@ -926,7 +934,7 @@ details summary {
   border: var(--bw) solid var(--line);
   box-shadow: var(--shadow-sm);
   background: var(--err);
-  color: #fff;
+  color: var(--accent-ink);
 }
 .actions {
   display: flex;
@@ -1228,7 +1236,7 @@ details summary {
   z-index: 50;
   display: flex;
   justify-content: flex-end;
-  background: rgba(20, 34, 68, 0.45);
+  background: var(--scrim);
 }
 .overlay-center {
   z-index: 60;
@@ -1411,7 +1419,7 @@ details summary {
   background: linear-gradient(
     100deg,
     var(--hair) 30%,
-    #f3f5fb 50%,
+    var(--shimmer) 50%,
     var(--hair) 70%
   );
   background-size: 250% 100%;
@@ -1541,7 +1549,7 @@ details summary {
   background: linear-gradient(
     100deg,
     var(--hair) 30%,
-    #f3f5fb 50%,
+    var(--shimmer) 50%,
     var(--hair) 70%
   );
   background-size: 250% 100%;
@@ -2486,7 +2494,7 @@ button.buy-btn {
 .course-tabs .count {
   margin-left: 0.45rem;
   background: var(--ink);
-  color: #fff;
+  color: var(--accent-ink);
   border-radius: 999px;
   padding: 0 0.5rem;
   font-size: 0.75rem;
@@ -2505,7 +2513,7 @@ button.buy-btn {
   border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--surface);
-  color: #fff;
+  color: var(--accent-ink);
   text-decoration: none;
   box-shadow: var(--shadow-sm);
   transition:
@@ -2539,7 +2547,7 @@ button.buy-btn {
   flex-direction: column;
   gap: 0.3rem;
   padding: 2.4rem 0.9rem 0.8rem;
-  background: linear-gradient(transparent, rgba(20, 34, 68, 0.92));
+  background: linear-gradient(transparent, var(--scrim-strong));
 }
 /* title on the left, price pill on the right; the trial note sits underneath */
 .poster-row {
@@ -2554,13 +2562,13 @@ button.buy-btn {
   margin: 0;
   font-size: 1.1rem;
   line-height: 1.25;
-  color: #fff;
+  color: var(--accent-ink);
   overflow-wrap: break-word;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
 }
 .poster-bar .price-tag {
   flex: none;
-  background: #fff;
+  background: var(--surface);
   color: var(--ink);
   padding: 0.15rem 0.6rem;
   border-radius: 999px;
@@ -2635,7 +2643,7 @@ button.buy-btn {
   width: 9.5rem;
   transform: rotate(-45deg);
   background: var(--ok);
-  color: #fff;
+  color: var(--accent-ink);
   text-align: center;
   font-weight: 800;
   font-size: 0.85rem;
@@ -3080,7 +3088,7 @@ button.buy-btn {
   margin: 0;
   font-size: 0.82rem;
   line-height: 1.3;
-  color: #fff;
+  color: var(--accent-ink);
   opacity: 0.9;
   overflow-wrap: break-word;
 }

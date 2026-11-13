@@ -212,7 +212,7 @@
 .shop .learn-list li {
   counter-increment: learn;
   padding: 1rem 1.1rem;
-  background: #fff;
+  background: var(--surface);
   border-radius: 14px;
   box-shadow: var(--shadow-soft);
   font-weight: 600;
