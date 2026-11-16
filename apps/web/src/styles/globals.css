@@ -2194,16 +2194,6 @@ button.buy-btn {
 .purchase {
   margin-bottom: 1rem;
 }
-.receipt {
-  margin-top: 0.8rem;
-  padding: 1rem;
-  border: 2px dashed var(--hair);
-  border-radius: 12px;
-  background: var(--bg);
-}
-.receipt h3 {
-  margin: 0 0 0.6rem;
-}
 .price-list {
   list-style: none;
   padding: 0;
@@ -2256,25 +2246,6 @@ button.buy-btn {
   padding: 0.45rem 0.6rem;
   border-bottom: 1px solid var(--hair);
   vertical-align: top;
-}
-@media print {
-  body * {
-    visibility: hidden;
-  }
-  #receipt-print,
-  #receipt-print * {
-    visibility: visible;
-  }
-  #receipt-print {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    border: 0;
-  }
-  .no-print {
-    display: none !important;
-  }
 }
 
 /* ---------- skeletons for the shop and info pages ---------- */
@@ -2383,11 +2354,6 @@ button.buy-btn {
   .check-line {
     font-size: 0.9rem;
   }
-  .purchase .small-btn,
-  .receipt .small-btn {
-    width: 100%;
-    min-height: 2.75rem;
-  }
   .order-lines > div {
     flex-direction: column;
     gap: 0.1rem;
@@ -2401,9 +2367,6 @@ button.buy-btn {
   }
   .order-lines .total dd {
     text-align: right;
-  }
-  .receipt {
-    padding: 0.8rem;
   }
   .faq-item summary {
     padding: 0.4rem 0;

@@ -88,10 +88,10 @@ def check_lesson(d: Path, n: int):
         if len(s.split()) < 40:
             W(lm, f"step {i} is very short ({len(s.split())} words)")
     if n == 1:
-        if "save_goal" not in text:
-            E(lm, "lesson 1 (the introduction) must tell the AI to call save_goal")
-        if "save_progress" not in text:
-            W(lm, "lesson 1 should end by telling the AI to call save_progress")
+        if "set_dream_agent" not in text:
+            E(lm, "lesson 1 (the introduction) must tell the AI to call set_dream_agent")
+        if "mark_done" not in text:
+            W(lm, "lesson 1 should end by telling the AI to call mark_done")
 
     if not code.is_dir():
         E(d, "code/ folder is missing (the loader fails without it)")

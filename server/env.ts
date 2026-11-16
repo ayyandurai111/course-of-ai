@@ -22,9 +22,9 @@ export interface Env {
   TEST_LOGIN_ENABLED?: string;
   /** "off" switches ALL lesson locks off (server/gates.ts). For admin debugging only. Any other value, or nothing, means the locks are on. */
   GATES?: string;
-  /** Seconds the learner must have had with step 1 before confirm_understood is accepted. Default 20. */
+  /** Seconds the learner must have had with step 1 before check_answer is accepted. Default 20. */
   GATE_MIN_EXPLAIN_SECONDS?: string;
-  /** Seconds between the code being handed out and confirm_run being accepted. Default 30. */
+  /** Seconds between the code being handed out and check_run being accepted. Default 30. */
   GATE_MIN_RUN_SECONDS?: string;
 }
 

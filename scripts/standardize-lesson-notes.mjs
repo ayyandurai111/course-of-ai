@@ -13,19 +13,19 @@ const check = process.argv.includes("--check");
 
 const STANDARD =
   "Teacher note (lock rules, read first, the server enforces them): Teach one step at a time. Explain in short plain words. " +
-  "After the explanation, ask the ONE understanding question and WAIT; then call confirm_understood with the learner's own words. " +
+  "After the explanation, ask the ONE understanding question and WAIT; then call check_answer with the learner's own words. " +
   "Only then get step 2 and the code, write the files yourself, give the exact run commands, and WAIT for the learner to report; " +
-  "then call confirm_run. Never fetch the next step or call save_progress early: the server refuses.";
+  "then call check_run. Never fetch the next step or call mark_done early: the server refuses.";
 
 // Same text in 43 lessons (the end of step 1).
 const STEP1_END = [
   [
     ` Then fetch the next step at once and follow its Teacher note. Do not ask "Shall we build?" and do not wait for a yes.`,
-    ` Then call confirm_understood with the learner's own words, and only then fetch the next step and follow its Teacher note. Do not ask "Shall we build?"; waiting for this answer is the only stop here.`,
+    ` Then call check_answer with the learner's own words, and only then fetch the next step and follow its Teacher note. Do not ask "Shall we build?"; waiting for this answer is the only stop here.`,
   ],
   [
     "If the answer is off, explain the idea again with a new, simple example and ask one easier question; after that, go on anyway.",
-    "If the answer is off, explain the idea again with a new, simple example and ask one easier question; then call confirm_understood with their next answer and go on.",
+    "If the answer is off, explain the idea again with a new, simple example and ask one easier question; then call check_answer with their next answer and go on.",
   ],
 ];
 
@@ -47,7 +47,7 @@ const RAG_INTRO = [
   ],
   [
     `Teacher note: Say this as a "think about it" line, do not wait: "Think of one question about your own documents that an AI chat cannot answer today. Why can it not answer it?" Then say the answer yourself: it never read those documents, the answer sits in files only the learner has. Then say plainly: "Now let us get your computer ready." Fetch the next step at once and follow its Teacher note. Do not ask "Shall we build?" and do not wait for a yes.`,
-    `Teacher note: Ask this one question and wait: "Think of one question about your own documents that an AI chat cannot answer today. Why can it not answer it?" A good answer: It never read those documents. The answer sits in files only the learner has. If the answer is right or close, thank the learner in a few words and say plainly: "Good, now let us get your computer ready." Then call confirm_understood with the learner's own words, and only then fetch the next step and follow its Teacher note. Do not ask "Shall we build?"; waiting for this answer is the only stop here. If the answer is off, explain the idea again with a new, simple example and ask one easier question; then call confirm_understood with their next answer and go on.`,
+    `Teacher note: Ask this one question and wait: "Think of one question about your own documents that an AI chat cannot answer today. Why can it not answer it?" A good answer: It never read those documents. The answer sits in files only the learner has. If the answer is right or close, thank the learner in a few words and say plainly: "Good, now let us get your computer ready." Then call check_answer with the learner's own words, and only then fetch the next step and follow its Teacher note. Do not ask "Shall we build?"; waiting for this answer is the only stop here. If the answer is off, explain the idea again with a new, simple example and ask one easier question; then call check_answer with their next answer and go on.`,
   ],
   [
     "No gate in this step. Do not wait for the learner to report the result.",
@@ -55,7 +55,7 @@ const RAG_INTRO = [
   ],
   [
     "Do not wait for them and go on to Step 3.",
-    "When they say what they saw, call confirm_run with their own words, and only then fetch Step 3.",
+    "When they say what they saw, call check_run with their own words, and only then fetch Step 3.",
   ],
   [
     "GATE (the only one in this lesson): wait for the learner's answer to the goal question.",

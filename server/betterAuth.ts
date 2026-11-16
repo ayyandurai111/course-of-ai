@@ -144,14 +144,26 @@ function dropAuth(env: Env, origin: string, auth: Auth) {
 // Better Auth keeps some start-up promises on the cached auth object, so one cancelled request can leave EVERY
 // later /get-session on that isolate waiting with no answer (the 524 after ~2 minutes you saw).
 // Fix: never wait forever. If Better Auth does not answer in time, drop it, build a fresh one, and try again.
-const HANG = Symbol("hang");
-async function raceHang<T>(promise: Promise<T>, ms: number): Promise<T | typeof HANG> {
+export const HANG = Symbol("hang");
+//
+// Newer Cloudflare runtimes (the `handle_cross_request_promise_resolution` flag, on by default for recent
+// compatibility dates) no longer let such a promise hang: awaiting it from another request THROWS
+// "This promise was created by a request that has since ended". That throw used to escape the Worker as
+// Cloudflare error 1101 on /api/auth/oauth2/authorize and on /.well-known/oauth-authorization-server. It is the
+// same problem as a hang, so it gets the same answer: drop the cached object, build a fresh one, try again.
+export const isStalePromiseError = (e: unknown): boolean =>
+  /promise was created by a request that has since ended/i.test(e instanceof Error ? e.message : String(e));
+
+export async function raceHang<T>(promise: Promise<T>, ms: number): Promise<T | typeof HANG> {
   let timer: ReturnType<typeof setTimeout> | undefined;
   const timeout = new Promise<typeof HANG>((resolve) => {
     timer = setTimeout(() => resolve(HANG), ms);
   });
   try {
     return await Promise.race([promise, timeout]);
+  } catch (e) {
+    if (isStalePromiseError(e)) return HANG;
+    throw e;
   } finally {
     if (timer !== undefined) clearTimeout(timer);
     promise.catch(() => {}); // a late failure of the losing promise must not become an unhandled rejection
@@ -226,14 +238,24 @@ export const handleAuthRoute = async (req: Request, env: Env, ctx?: Waiter): Pro
  * AI apps look here (RFC 8414) to find our authorize, token and register addresses. Better Auth serves the same
  * document under /api/auth/.well-known/..., so the request is passed on to it.
  */
-export function handleWellKnown(
+export async function handleWellKnown(
   req: Request,
   env: Env,
   kind: "oauth-authorization-server" | "openid-configuration",
-) {
+  ctx?: Waiter,
+): Promise<Response> {
   const url = new URL(req.url);
   url.pathname = `${AUTH_BASE_PATH}/.well-known/${kind}`;
-  return getAuth(env, url.origin).handler(new Request(url, { method: "GET", headers: req.headers }));
+  // Two tries: the cached Better Auth object first, then (if it hangs or is stale) a fresh one.
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const auth = getAuth(env, url.origin);
+    anchorInit(auth, ctx);
+    const answer = await raceHang(auth.handler(new Request(url, { method: "GET", headers: req.headers })), HANDLER_MS);
+    if (answer !== HANG) return answer;
+    dropAuth(env, url.origin, auth);
+    console.warn("auth_hang", { where: "handleWellKnown", kind, attempt });
+  }
+  return jsonResponse({ error: "auth_timeout" }, 503);
 }
 
 const toPerson = (u: {
@@ -281,9 +303,19 @@ export async function personFromAccessToken(
   token: string,
 ): Promise<VerifiedPerson | null> {
   const origin = originOf(req);
-  const auth = getAuth(env, origin);
+  let auth = getAuth(env, origin);
   try {
-    const keys = createLocalJWKSet(await auth.api.getJwks());
+    let jwks;
+    try {
+      jwks = await auth.api.getJwks();
+    } catch (e) {
+      if (!isStalePromiseError(e)) throw e;
+      // The cached Better Auth object belongs to a request that has ended: build a fresh one, once.
+      dropAuth(env, origin, auth);
+      auth = getAuth(env, origin);
+      jwks = await auth.api.getJwks();
+    }
+    const keys = createLocalJWKSet(jwks);
     const { payload } = await jwtVerify(token, keys, {
       issuer: issuerOf(origin),
       audience: `${origin}${MCP_PATH}`,

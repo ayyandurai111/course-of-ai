@@ -222,64 +222,64 @@ describe("gates.ts (pure rules)", () => {
 
 // ---------- through the MCP server ----------
 describe("the locks, through the MCP tools", () => {
-  test("step 2 is refused before confirm_understood, and says what to do", async () => {
+  test("step 2 is refused before check_answer, and says what to do", async () => {
     const u = await learner();
-    accepted(await tool(u.token, "get_lesson", { course: COURSE })); // step 1
-    const r = await tool(u.token, "get_lesson", { course: COURSE, step: 2 });
+    accepted(await tool(u.token, "open_lesson", { course: COURSE })); // step 1
+    const r = await tool(u.token, "open_lesson", { course: COURSE, step: 2 });
     refused(r, /Step 2 is locked: the learner has not answered the understanding question yet/);
-    assert.match(r.text, /WAIT for their reply, then call confirm_understood/);
+    assert.match(r.text, /WAIT for their reply, then call check_answer/);
     assert.equal(phase(u, 2), "explain");
     assert.equal(row(u, 2).max_step, 1, "a refused step is not counted");
     // Step 3 is refused too, not only step 2.
-    refused(await tool(u.token, "get_lesson", { course: COURSE, step: 3 }), /Step 3 is locked/);
+    refused(await tool(u.token, "open_lesson", { course: COURSE, step: 3 }), /Step 3 is locked/);
   });
 
-  test("get_lesson_code is refused before confirm_understood, with or without a file name", async () => {
+  test("get_code is refused before check_answer, with or without a file name", async () => {
     const u = await learner();
-    accepted(await tool(u.token, "get_lesson", { course: COURSE }));
-    refused(await tool(u.token, "get_lesson_code", { course: COURSE, lesson: 2 }), /code is locked/);
+    accepted(await tool(u.token, "open_lesson", { course: COURSE }));
+    refused(await tool(u.token, "get_code", { course: COURSE, lesson: 2 }), /code is locked/);
     refused(
-      await tool(u.token, "get_lesson_code", { course: COURSE, lesson: 2, filename: "scripts/ask.py" }),
+      await tool(u.token, "get_code", { course: COURSE, lesson: 2, filename: "scripts/ask.py" }),
       /code is locked/,
     );
     // Not even with no step ever served.
     const v = await learner();
-    refused(await tool(v.token, "get_lesson_code", { course: COURSE, lesson: 2 }), /code is locked/);
+    refused(await tool(v.token, "get_code", { course: COURSE, lesson: 2 }), /code is locked/);
   });
 
   test("the code also needs step 2 to have been taught", async () => {
     const u = await learner();
-    accepted(await tool(u.token, "get_lesson", { course: COURSE }));
+    accepted(await tool(u.token, "open_lesson", { course: COURSE }));
     accepted(
-      await tool(u.token, "confirm_understood", { course: COURSE, learner_answer: "it can take actions" }),
+      await tool(u.token, "check_answer", { course: COURSE, learner_answer: "it can take actions" }),
     );
     refused(
-      await tool(u.token, "get_lesson_code", { course: COURSE, lesson: 2 }),
+      await tool(u.token, "get_code", { course: COURSE, lesson: 2 }),
       /step 2 has not been taught yet/,
     );
-    accepted(await tool(u.token, "get_lesson", { course: COURSE, step: 2 }));
-    accepted(await tool(u.token, "get_lesson_code", { course: COURSE, lesson: 2 }));
+    accepted(await tool(u.token, "open_lesson", { course: COURSE, step: 2 }));
+    accepted(await tool(u.token, "get_code", { course: COURSE, lesson: 2 }));
   });
 
-  test("confirm_understood is refused: step 1 not served, too early, answer too short, wrong phase", async () => {
+  test("check_answer is refused: step 1 not served, too early, answer too short, wrong phase", async () => {
     const u = await learner();
     refused(
-      await tool(u.token, "confirm_understood", { course: COURSE, learner_answer: "a fine answer" }),
+      await tool(u.token, "check_answer", { course: COURSE, learner_answer: "a fine answer" }),
       /Step 1 has not been taught yet/,
     );
-    accepted(await tool(u.token, "get_lesson", { course: COURSE }));
+    accepted(await tool(u.token, "open_lesson", { course: COURSE }));
 
     // too early
     S.env.GATE_MIN_EXPLAIN_SECONDS = "3600";
     try {
       refused(
-        await tool(u.token, "confirm_understood", { course: COURSE, learner_answer: "a fine answer" }),
+        await tool(u.token, "check_answer", { course: COURSE, learner_answer: "a fine answer" }),
         /Too early/,
       );
       assert.equal(phase(u, 2), "explain");
       ago(u, 2, 7200); // two hours later it is accepted
       accepted(
-        await tool(u.token, "confirm_understood", { course: COURSE, learner_answer: "a fine answer" }),
+        await tool(u.token, "check_answer", { course: COURSE, learner_answer: "a fine answer" }),
       );
     } finally {
       S.env.GATE_MIN_EXPLAIN_SECONDS = "0";
@@ -287,212 +287,212 @@ describe("the locks, through the MCP tools", () => {
 
     // wrong phase: it was already answered
     refused(
-      await tool(u.token, "confirm_understood", { course: COURSE, learner_answer: "a second answer" }),
+      await tool(u.token, "check_answer", { course: COURSE, learner_answer: "a second answer" }),
       /already answered/,
     );
 
     // answer too short or empty (a fresh learner)
     const v = await learner();
-    accepted(await tool(v.token, "get_lesson", { course: COURSE }));
+    accepted(await tool(v.token, "open_lesson", { course: COURSE }));
     for (const bad of ["", "   ", "abcd", "\u0000\u0000 \n a b"])
       refused(
-        await tool(v.token, "confirm_understood", { course: COURSE, learner_answer: bad }),
+        await tool(v.token, "check_answer", { course: COURSE, learner_answer: bad }),
         /too short/,
       );
     assert.equal(phase(v, 2), "explain");
     assert.equal(row(v, 2).check_answer, null);
   });
 
-  test("confirm_run is refused: wrong phase, too early, report too short", async () => {
+  test("check_run is refused: wrong phase, too early, report too short", async () => {
     const u = await learner();
     refused(
-      await tool(u.token, "confirm_run", { course: COURSE, learner_report: "it ran" }),
+      await tool(u.token, "check_run", { course: COURSE, learner_report: "it ran" }),
       /Nothing to confirm/,
     );
-    accepted(await tool(u.token, "get_lesson", { course: COURSE }));
+    accepted(await tool(u.token, "open_lesson", { course: COURSE }));
     refused(
-      await tool(u.token, "confirm_run", { course: COURSE, learner_report: "it ran" }),
+      await tool(u.token, "check_run", { course: COURSE, learner_report: "it ran" }),
       /Nothing to confirm/,
     );
     accepted(
-      await tool(u.token, "confirm_understood", { course: COURSE, learner_answer: "it can take actions" }),
+      await tool(u.token, "check_answer", { course: COURSE, learner_answer: "it can take actions" }),
     );
     refused(
-      await tool(u.token, "confirm_run", { course: COURSE, learner_report: "it ran" }),
+      await tool(u.token, "check_run", { course: COURSE, learner_report: "it ran" }),
       /Nothing to confirm/,
     );
-    accepted(await tool(u.token, "get_lesson", { course: COURSE, step: 2 }));
-    accepted(await tool(u.token, "get_lesson_code", { course: COURSE, lesson: 2 }));
+    accepted(await tool(u.token, "open_lesson", { course: COURSE, step: 2 }));
+    accepted(await tool(u.token, "get_code", { course: COURSE, lesson: 2 }));
     assert.equal(phase(u, 2), "coded");
 
-    refused(await tool(u.token, "confirm_run", { course: COURSE, learner_report: "x" }), /report is missing/);
+    refused(await tool(u.token, "check_run", { course: COURSE, learner_report: "x" }), /report is missing/);
     S.env.GATE_MIN_RUN_SECONDS = "3600";
     try {
       refused(
-        await tool(u.token, "confirm_run", { course: COURSE, learner_report: "it printed hello" }),
+        await tool(u.token, "check_run", { course: COURSE, learner_report: "it printed hello" }),
         /Too early/,
       );
       assert.equal(phase(u, 2), "coded");
     } finally {
       S.env.GATE_MIN_RUN_SECONDS = "0";
     }
-    accepted(await tool(u.token, "confirm_run", { course: COURSE, learner_report: "it printed hello" }));
+    accepted(await tool(u.token, "check_run", { course: COURSE, learner_report: "it printed hello" }));
     refused(
-      await tool(u.token, "confirm_run", { course: COURSE, learner_report: "again" }),
+      await tool(u.token, "check_run", { course: COURSE, learner_report: "again" }),
       /already confirmed/,
     );
   });
 
-  test("full happy path, 3-step lesson: step 3 stays locked until confirm_run", async () => {
+  test("full happy path, 3-step lesson: step 3 stays locked until check_run", async () => {
     const u = await learner();
-    const s1 = await tool(u.token, "get_lesson", { course: COURSE });
+    const s1 = await tool(u.token, "open_lesson", { course: COURSE });
     accepted(s1);
     assert.equal(gate(s1.text), "explain");
     assert.match(s1.text, /\[Gate: phase=explain, next required action=teach step 1/);
     assert.match(s1.text, /Step 1 of 3\./);
 
-    // save_progress too early, at every stage
-    refused(await tool(u.token, "save_progress", { course: COURSE }), /not finished/);
+    // mark_done too early, at every stage
+    refused(await tool(u.token, "mark_done", { course: COURSE }), /not finished/);
 
-    const cu = await tool(u.token, "confirm_understood", {
+    const cu = await tool(u.token, "check_answer", {
       course: COURSE,
       learner_answer: "a harness lets the model act safely",
     });
     accepted(cu);
     assert.equal(gate(cu.text), "understood");
-    refused(await tool(u.token, "save_progress", { course: COURSE }), /not finished/);
+    refused(await tool(u.token, "mark_done", { course: COURSE }), /not finished/);
 
-    const s2 = await tool(u.token, "get_lesson", { course: COURSE, step: 2 });
+    const s2 = await tool(u.token, "open_lesson", { course: COURSE, step: 2 });
     accepted(s2);
     assert.equal(gate(s2.text), "understood");
-    const code = await tool(u.token, "get_lesson_code", { course: COURSE, lesson: 2 });
+    const code = await tool(u.token, "get_code", { course: COURSE, lesson: 2 });
     accepted(code);
     assert.match(code.text, /=== (NEW |CHANGED )?FILE/);
     assert.match(code.text, /folder my-harness/);
     assert.equal(gate(code.text), "coded");
     assert.equal(phase(u, 2), "coded");
 
-    refused(await tool(u.token, "get_lesson", { course: COURSE, step: 3 }), /Step 3 is locked/);
-    refused(await tool(u.token, "save_progress", { course: COURSE }), /not finished/);
+    refused(await tool(u.token, "open_lesson", { course: COURSE, step: 3 }), /Step 3 is locked/);
+    refused(await tool(u.token, "mark_done", { course: COURSE }), /not finished/);
 
-    const cr = await tool(u.token, "confirm_run", {
+    const cr = await tool(u.token, "check_run", {
       course: COURSE,
       learner_report: "it printed the answer, no errors",
     });
     accepted(cr);
     assert.equal(gate(cr.text), "verified");
     // verified but the last step was never taught
-    refused(await tool(u.token, "save_progress", { course: COURSE }), /not every step has been taught/);
+    refused(await tool(u.token, "mark_done", { course: COURSE }), /not every step has been taught/);
 
-    const s3 = await tool(u.token, "get_lesson", { course: COURSE, step: 3 });
+    const s3 = await tool(u.token, "open_lesson", { course: COURSE, step: 3 });
     accepted(s3);
     assert.match(s3.text, /next required action=finish the tests/);
-    const saved = await tool(u.token, "save_progress", { course: COURSE });
+    const saved = await tool(u.token, "mark_done", { course: COURSE });
     accepted(saved);
     assert.match(saved.text, /Saved\./);
     assert.ok(S.db.tables.progress.some((p) => p.user_id === u.id && p.lesson === 2));
     // the next lesson starts again from the beginning of the locks
-    const next = await tool(u.token, "get_lesson", { course: COURSE });
+    const next = await tool(u.token, "open_lesson", { course: COURSE });
     assert.equal(gate(next.text), "explain");
-    refused(await tool(u.token, "get_lesson", { course: COURSE, step: 2 }), /Step 2 is locked/);
+    refused(await tool(u.token, "open_lesson", { course: COURSE, step: 2 }), /Step 2 is locked/);
   });
 
   test("full happy path, 2-step lesson: the code is in the last step", async () => {
     const u = await learner({ course: TWO });
-    accepted(await tool(u.token, "get_lesson", { course: TWO }));
-    refused(await tool(u.token, "get_lesson", { course: TWO, step: 2 }), /Step 2 is locked/);
+    accepted(await tool(u.token, "open_lesson", { course: TWO }));
+    refused(await tool(u.token, "open_lesson", { course: TWO, step: 2 }), /Step 2 is locked/);
     accepted(
-      await tool(u.token, "confirm_understood", { course: TWO, learner_answer: "retrieval then generation" }),
+      await tool(u.token, "check_answer", { course: TWO, learner_answer: "retrieval then generation" }),
     );
-    const s2 = await tool(u.token, "get_lesson", { course: TWO, step: 2 });
+    const s2 = await tool(u.token, "open_lesson", { course: TWO, step: 2 });
     accepted(s2);
     assert.match(s2.text, /Step 2 of 2, the last one/);
-    refused(await tool(u.token, "save_progress", { course: TWO }), /not finished/);
-    accepted(await tool(u.token, "get_lesson_code", { course: TWO, lesson: 1 }));
-    refused(await tool(u.token, "save_progress", { course: TWO }), /not finished/);
-    accepted(await tool(u.token, "confirm_run", { course: TWO, learner_report: "check passed" }));
-    accepted(await tool(u.token, "save_progress", { course: TWO }));
+    refused(await tool(u.token, "mark_done", { course: TWO }), /not finished/);
+    accepted(await tool(u.token, "get_code", { course: TWO, lesson: 1 }));
+    refused(await tool(u.token, "mark_done", { course: TWO }), /not finished/);
+    accepted(await tool(u.token, "check_run", { course: TWO, learner_report: "check passed" }));
+    accepted(await tool(u.token, "mark_done", { course: TWO }));
     assert.ok(S.db.tables.progress.some((p) => p.user_id === u.id && p.course_id === TWO && p.lesson === 1));
   });
 
   test("lesson 1 (introduction) needs a goal on top of the locks", async () => {
     const u = await signup("intro");
     await enroll(u, COURSE);
-    const s1 = await tool(u.token, "get_lesson", { course: COURSE });
+    const s1 = await tool(u.token, "open_lesson", { course: COURSE });
     accepted(s1);
     assert.match(s1.text, /^# Lesson 1/);
     accepted(
-      await tool(u.token, "confirm_understood", {
+      await tool(u.token, "check_answer", {
         course: COURSE,
         learner_answer: "it needs tools and a loop",
       }),
     );
-    accepted(await tool(u.token, "get_lesson", { course: COURSE, step: 2 }));
-    const code = await tool(u.token, "get_lesson_code", { course: COURSE, lesson: 1 });
+    accepted(await tool(u.token, "open_lesson", { course: COURSE, step: 2 }));
+    const code = await tool(u.token, "get_code", { course: COURSE, lesson: 1 });
     accepted(code);
     assert.match(code.text, /folder my-harness/, "the folder is the course's own, not my-agent");
-    refused(await tool(u.token, "get_lesson", { course: COURSE, step: 3 }), /Step 3 is locked/);
+    refused(await tool(u.token, "open_lesson", { course: COURSE, step: 3 }), /Step 3 is locked/);
     accepted(
-      await tool(u.token, "confirm_run", { course: COURSE, learner_report: "check_setup said all good" }),
+      await tool(u.token, "check_run", { course: COURSE, learner_report: "check_setup said all good" }),
     );
-    accepted(await tool(u.token, "get_lesson", { course: COURSE, step: 3 }));
+    accepted(await tool(u.token, "open_lesson", { course: COURSE, step: 3 }));
     // locks are satisfied, the goal is still missing
-    const noGoal = await tool(u.token, "save_progress", { course: COURSE });
+    const noGoal = await tool(u.token, "mark_done", { course: COURSE });
     assert.equal(noGoal.isError, true);
     assert.match(noGoal.text, /what agent they want to build/);
-    accepted(await tool(u.token, "save_goal", { course: COURSE, goal: GOAL }));
-    accepted(await tool(u.token, "save_progress", { course: COURSE }));
+    accepted(await tool(u.token, "set_dream_agent", { course: COURSE, goal: GOAL }));
+    accepted(await tool(u.token, "mark_done", { course: COURSE }));
   });
 
   test("a finished lesson is review: no locks", async () => {
     const u = await learner({ lessonsDone: 3 });
-    const s3 = await tool(u.token, "get_lesson", { course: COURSE, lesson: 2, step: 3 });
+    const s3 = await tool(u.token, "open_lesson", { course: COURSE, lesson: 2, step: 3 });
     accepted(s3);
     assert.ok(!/\[Gate:/.test(s3.text), "no gate line in review mode");
-    accepted(await tool(u.token, "get_lesson_code", { course: COURSE, lesson: 2 }));
+    accepted(await tool(u.token, "get_code", { course: COURSE, lesson: 2 }));
     accepted(
-      await tool(u.token, "get_lesson_code", { course: COURSE, lesson: 2, filename: "scripts/ask.py" }),
+      await tool(u.token, "get_code", { course: COURSE, lesson: 2, filename: "scripts/ask.py" }),
     );
-    accepted(await tool(u.token, "save_progress", { course: COURSE, lesson: 2 }));
+    accepted(await tool(u.token, "mark_done", { course: COURSE, lesson: 2 }));
     assert.equal(
       S.db.tables.lesson_state.filter((r) => r.user_id === u.id && r.lesson === 2).length,
       0,
       "review writes no lock state",
     );
     // the current lesson (4) is still locked
-    refused(await tool(u.token, "get_lesson", { course: COURSE, step: 2 }), /Step 2 is locked/);
+    refused(await tool(u.token, "open_lesson", { course: COURSE, step: 2 }), /Step 2 is locked/);
   });
 
   test("resume restores the phase across sessions", async () => {
     const u = await learner();
-    accepted(await tool(u.token, "get_lesson", { course: COURSE }));
+    accepted(await tool(u.token, "open_lesson", { course: COURSE }));
     accepted(
-      await tool(u.token, "confirm_understood", { course: COURSE, learner_answer: "it loops until done" }),
+      await tool(u.token, "check_answer", { course: COURSE, learner_answer: "it loops until done" }),
     );
     // new session: only the database is left
-    let r = await tool(u.token, "get_lesson", { course: COURSE });
+    let r = await tool(u.token, "open_lesson", { course: COURSE });
     accepted(r);
     assert.equal(gate(r.text), "understood");
-    assert.match(r.text, /next required action=call get_lesson with step 2/);
-    let list = (await tool(u.token, "list_courses", { brief: true })).text;
+    assert.match(r.text, /next required action=call open_lesson with step 2/);
+    let list = (await tool(u.token, "my_courses", { brief: true })).text;
     assert.match(list, /Resume: lesson 2, step 1 of 3, phase: understood/);
 
-    accepted(await tool(u.token, "get_lesson", { course: COURSE, step: 2 }));
-    accepted(await tool(u.token, "get_lesson_code", { course: COURSE, lesson: 2 }));
+    accepted(await tool(u.token, "open_lesson", { course: COURSE, step: 2 }));
+    accepted(await tool(u.token, "get_code", { course: COURSE, lesson: 2 }));
     // another new session, at "coded": continues at step 2, asks the learner to run it
-    r = await tool(u.token, "get_lesson", { course: COURSE });
+    r = await tool(u.token, "open_lesson", { course: COURSE });
     accepted(r);
     assert.match(r.text, /\[Resuming: .*step 2 of 3/);
     assert.equal(gate(r.text), "coded");
     assert.match(r.text, /give the exact run commands, then STOP/);
-    list = (await tool(u.token, "list_courses", { brief: true })).text;
+    list = (await tool(u.token, "my_courses", { brief: true })).text;
     assert.match(list, /Resume: lesson 2, step 2 of 3, phase: coded/);
-    const lessons = (await tool(u.token, "list_lessons", { course: COURSE })).text;
+    const lessons = (await tool(u.token, "roadmap", { course: COURSE })).text;
     assert.match(lessons, /stopped at step 2 of 3, phase: coded/);
     // the phase is not lost or reset by asking again, and the run clock keeps its start
     const stamp = row(u, 2).phase_at;
     accepted(
-      await tool(u.token, "get_lesson_code", { course: COURSE, lesson: 2, filename: "scripts/ask.py" }),
+      await tool(u.token, "get_code", { course: COURSE, lesson: 2, filename: "scripts/ask.py" }),
     );
     assert.equal(row(u, 2).phase_at, stamp);
     assert.equal(phase(u, 2), "coded");
@@ -509,22 +509,22 @@ describe("the locks, through the MCP tools", () => {
       total_steps: 3,
       updated_at: new Date().toISOString(),
     });
-    const r = await tool(u.token, "get_lesson", { course: COURSE });
+    const r = await tool(u.token, "open_lesson", { course: COURSE });
     accepted(r);
     assert.match(r.text, /Step 1 of 3\./, "resumes at the first open step, not at a locked one");
     assert.equal(gate(r.text), "explain");
-    refused(await tool(u.token, "get_lesson", { course: COURSE, step: 3 }), /Step 3 is locked/);
+    refused(await tool(u.token, "open_lesson", { course: COURSE, step: 3 }), /Step 3 is locked/);
   });
 
   test("going back is always allowed, and max_step never goes down", async () => {
     const u = await learner();
-    accepted(await tool(u.token, "get_lesson", { course: COURSE }));
+    accepted(await tool(u.token, "open_lesson", { course: COURSE }));
     accepted(
-      await tool(u.token, "confirm_understood", { course: COURSE, learner_answer: "it loops until done" }),
+      await tool(u.token, "check_answer", { course: COURSE, learner_answer: "it loops until done" }),
     );
-    accepted(await tool(u.token, "get_lesson", { course: COURSE, step: 2 }));
+    accepted(await tool(u.token, "open_lesson", { course: COURSE, step: 2 }));
     assert.equal(row(u, 2).max_step, 2);
-    const back = await tool(u.token, "get_lesson", { course: COURSE, step: 1 });
+    const back = await tool(u.token, "open_lesson", { course: COURSE, step: 1 });
     accepted(back);
     assert.equal(row(u, 2).max_step, 2);
     assert.equal(row(u, 2).last_step, 1);
@@ -534,14 +534,14 @@ describe("the locks, through the MCP tools", () => {
   test("two learners are isolated", async () => {
     const a = await learner();
     const b = await learner();
-    accepted(await tool(a.token, "get_lesson", { course: COURSE }));
-    accepted(await tool(a.token, "confirm_understood", { course: COURSE, learner_answer: "a's own words" }));
-    accepted(await tool(a.token, "get_lesson", { course: COURSE, step: 2 }));
+    accepted(await tool(a.token, "open_lesson", { course: COURSE }));
+    accepted(await tool(a.token, "check_answer", { course: COURSE, learner_answer: "a's own words" }));
+    accepted(await tool(a.token, "open_lesson", { course: COURSE, step: 2 }));
     // b has done nothing: everything is still locked for b
-    refused(await tool(b.token, "get_lesson", { course: COURSE, step: 2 }), /Step 2 is locked/);
-    refused(await tool(b.token, "get_lesson_code", { course: COURSE, lesson: 2 }), /code is locked/);
+    refused(await tool(b.token, "open_lesson", { course: COURSE, step: 2 }), /Step 2 is locked/);
+    refused(await tool(b.token, "get_code", { course: COURSE, lesson: 2 }), /code is locked/);
     refused(
-      await tool(b.token, "confirm_understood", { course: COURSE, learner_answer: "b's words" }),
+      await tool(b.token, "check_answer", { course: COURSE, learner_answer: "b's words" }),
       /Step 1 has not been taught/,
     );
     assert.equal(phase(a, 2), "understood");
@@ -551,36 +551,36 @@ describe("the locks, through the MCP tools", () => {
   test("a free-trial learner is gated too, and still cannot pass lesson 2", async () => {
     const u = await signup("trial"); // owns nothing: every published course is a trial
     // lesson 1: the introduction
-    accepted(await tool(u.token, "get_lesson", { course: COURSE }));
+    accepted(await tool(u.token, "open_lesson", { course: COURSE }));
     accepted(
-      await tool(u.token, "confirm_understood", { course: COURSE, learner_answer: "tools and a loop" }),
+      await tool(u.token, "check_answer", { course: COURSE, learner_answer: "tools and a loop" }),
     );
-    accepted(await tool(u.token, "get_lesson", { course: COURSE, step: 2 }));
-    accepted(await tool(u.token, "get_lesson_code", { course: COURSE, lesson: 1 }));
-    accepted(await tool(u.token, "confirm_run", { course: COURSE, learner_report: "all good" }));
-    accepted(await tool(u.token, "get_lesson", { course: COURSE, step: 3 }));
-    accepted(await tool(u.token, "save_goal", { course: COURSE, goal: GOAL }));
-    accepted(await tool(u.token, "save_progress", { course: COURSE }));
+    accepted(await tool(u.token, "open_lesson", { course: COURSE, step: 2 }));
+    accepted(await tool(u.token, "get_code", { course: COURSE, lesson: 1 }));
+    accepted(await tool(u.token, "check_run", { course: COURSE, learner_report: "all good" }));
+    accepted(await tool(u.token, "open_lesson", { course: COURSE, step: 3 }));
+    accepted(await tool(u.token, "set_dream_agent", { course: COURSE, goal: GOAL }));
+    accepted(await tool(u.token, "mark_done", { course: COURSE }));
     // lesson 2 (free): through the locks
-    accepted(await tool(u.token, "get_lesson", { course: COURSE }));
+    accepted(await tool(u.token, "open_lesson", { course: COURSE }));
     accepted(
-      await tool(u.token, "confirm_understood", { course: COURSE, learner_answer: "a harness around it" }),
+      await tool(u.token, "check_answer", { course: COURSE, learner_answer: "a harness around it" }),
     );
-    accepted(await tool(u.token, "get_lesson", { course: COURSE, step: 2 }));
-    accepted(await tool(u.token, "get_lesson_code", { course: COURSE, lesson: 2 }));
-    accepted(await tool(u.token, "confirm_run", { course: COURSE, learner_report: "it ran" }));
-    accepted(await tool(u.token, "get_lesson", { course: COURSE, step: 3 }));
-    const done = await tool(u.token, "save_progress", { course: COURSE });
+    accepted(await tool(u.token, "open_lesson", { course: COURSE, step: 2 }));
+    accepted(await tool(u.token, "get_code", { course: COURSE, lesson: 2 }));
+    accepted(await tool(u.token, "check_run", { course: COURSE, learner_report: "it ran" }));
+    accepted(await tool(u.token, "open_lesson", { course: COURSE, step: 3 }));
+    const done = await tool(u.token, "mark_done", { course: COURSE });
     accepted(done);
     assert.match(done.text, /FREE TRIAL COMPLETE/);
     // lesson 3: not part of the trial, whichever tool asks
     for (const [name, args] of [
-      ["get_lesson", { course: COURSE }],
-      ["get_lesson", { course: COURSE, lesson: 3 }],
-      ["get_lesson_code", { course: COURSE, lesson: 3 }],
-      ["confirm_understood", { course: COURSE, learner_answer: "trying anyway" }],
-      ["confirm_run", { course: COURSE, learner_report: "trying anyway" }],
-      ["save_progress", { course: COURSE }],
+      ["open_lesson", { course: COURSE }],
+      ["open_lesson", { course: COURSE, lesson: 3 }],
+      ["get_code", { course: COURSE, lesson: 3 }],
+      ["check_answer", { course: COURSE, learner_answer: "trying anyway" }],
+      ["check_run", { course: COURSE, learner_report: "trying anyway" }],
+      ["mark_done", { course: COURSE }],
     ]) {
       const r = await tool(u.token, name, args);
       assert.equal(r.isError, true, name);
@@ -593,13 +593,13 @@ describe("the locks, through the MCP tools", () => {
     const admin = await signup("admin");
     S.env.ADMIN_EMAILS = admin.email;
     try {
-      accepted(await tool(admin.token, "get_lesson", { course: COURSE }));
-      refused(await tool(admin.token, "get_lesson", { course: COURSE, step: 2 }), /Step 2 is locked/);
-      refused(await tool(admin.token, "get_lesson_code", { course: COURSE, lesson: 1 }), /code is locked/);
+      accepted(await tool(admin.token, "open_lesson", { course: COURSE }));
+      refused(await tool(admin.token, "open_lesson", { course: COURSE, step: 2 }), /Step 2 is locked/);
+      refused(await tool(admin.token, "get_code", { course: COURSE, lesson: 1 }), /code is locked/);
       accepted(
-        await tool(admin.token, "confirm_understood", { course: COURSE, learner_answer: "admin testing" }),
+        await tool(admin.token, "check_answer", { course: COURSE, learner_answer: "admin testing" }),
       );
-      accepted(await tool(admin.token, "get_lesson", { course: COURSE, step: 2 }));
+      accepted(await tool(admin.token, "open_lesson", { course: COURSE, step: 2 }));
     } finally {
       delete S.env.ADMIN_EMAILS;
     }
@@ -607,10 +607,10 @@ describe("the locks, through the MCP tools", () => {
 
   test("the learner's words are stored, cleaned and shortened", async () => {
     const u = await learner();
-    accepted(await tool(u.token, "get_lesson", { course: COURSE }));
+    accepted(await tool(u.token, "open_lesson", { course: COURSE }));
     const long = "a".repeat(450);
     accepted(
-      await tool(u.token, "confirm_understood", {
+      await tool(u.token, "check_answer", {
         course: COURSE,
         learner_answer: `  hello\u0000\n\n world ${long}`,
       }),
@@ -618,23 +618,23 @@ describe("the locks, through the MCP tools", () => {
     assert.equal(row(u, 2).check_answer.length, 300);
     assert.ok(row(u, 2).check_answer.startsWith("hello world aaa"));
     assert.ok(![...row(u, 2).check_answer].some((c) => c.charCodeAt(0) < 32), "no control characters stored");
-    accepted(await tool(u.token, "get_lesson", { course: COURSE, step: 2 }));
-    accepted(await tool(u.token, "get_lesson_code", { course: COURSE, lesson: 2 }));
-    accepted(await tool(u.token, "confirm_run", { course: COURSE, learner_report: "b".repeat(700) }));
+    accepted(await tool(u.token, "open_lesson", { course: COURSE, step: 2 }));
+    accepted(await tool(u.token, "get_code", { course: COURSE, lesson: 2 }));
+    accepted(await tool(u.token, "check_run", { course: COURSE, learner_report: "b".repeat(700) }));
     assert.equal(row(u, 2).run_report.length, 500);
     assert.equal(phase(u, 2), "verified");
   });
 
   test("the database failing closes the locks, it does not open them", async () => {
     const u = await learner();
-    accepted(await tool(u.token, "get_lesson", { course: COURSE }));
+    accepted(await tool(u.token, "open_lesson", { course: COURSE }));
     S.db.failOn = { table: "lesson_state", op: "select" };
     try {
       for (const [name, args] of [
-        ["get_lesson", { course: COURSE, step: 1 }],
-        ["get_lesson_code", { course: COURSE, lesson: 2 }],
-        ["confirm_understood", { course: COURSE, learner_answer: "some answer" }],
-        ["save_progress", { course: COURSE }],
+        ["open_lesson", { course: COURSE, step: 1 }],
+        ["get_code", { course: COURSE, lesson: 2 }],
+        ["check_answer", { course: COURSE, learner_answer: "some answer" }],
+        ["mark_done", { course: COURSE }],
       ]) {
         const r = await tool(u.token, name, args);
         assert.equal(r.isError, true, name);
@@ -647,14 +647,18 @@ describe("the locks, through the MCP tools", () => {
 
   test("the teaching rules describe the five steps, the two stops and the two tools", async () => {
     const u = await learner();
-    const guide = (await tool(u.token, "list_courses")).text;
-    assert.match(guide, /confirm_understood/);
-    assert.match(guide, /confirm_run/);
+    const guide = (await tool(u.token, "my_courses")).text;
+    assert.match(guide, /unlock_code/);
+    assert.match(guide, /ship_and_next/);
+    assert.match(guide, /more_code/);
+    assert.match(guide, /check_answer/); // the older single tools stay documented as the fallback
+    assert.match(guide, /check_run/);
     assert.match(guide, /FIRST STOP POINT/);
     assert.match(guide, /SECOND STOP POINT/);
     assert.match(guide, /enforced by the server/);
-    const brief = (await tool(u.token, "list_courses", { brief: true })).text;
-    assert.match(brief, /confirm_understood/);
+    const brief = (await tool(u.token, "my_courses", { brief: true })).text;
+    assert.match(brief, /unlock_code/);
+    assert.match(brief, /ship_and_next/);
     assert.match(brief, /STOP/);
   });
 
@@ -662,16 +666,16 @@ describe("the locks, through the MCP tools", () => {
     const u = await learner();
     S.env.GATES = "off";
     try {
-      const s3 = await tool(u.token, "get_lesson", { course: COURSE, step: 3 });
+      const s3 = await tool(u.token, "open_lesson", { course: COURSE, step: 3 });
       accepted(s3);
       assert.ok(!/\[Gate:/.test(s3.text));
-      accepted(await tool(u.token, "get_lesson_code", { course: COURSE, lesson: 2 }));
-      accepted(await tool(u.token, "confirm_understood", { course: COURSE, learner_answer: "x" })); // nothing to confirm
-      const saved = await tool(u.token, "save_progress", { course: COURSE });
+      accepted(await tool(u.token, "get_code", { course: COURSE, lesson: 2 }));
+      accepted(await tool(u.token, "check_answer", { course: COURSE, learner_answer: "x" })); // nothing to confirm
+      const saved = await tool(u.token, "mark_done", { course: COURSE });
       accepted(saved);
       assert.match(saved.text, /Saved\./);
       // and the old lock rules (order, trial) are still there
-      refused_old(await tool(u.token, "get_lesson", { course: COURSE, lesson: 5 }), /locked/);
+      refused_old(await tool(u.token, "open_lesson", { course: COURSE, lesson: 5 }), /locked/);
     } finally {
       delete S.env.GATES;
     }

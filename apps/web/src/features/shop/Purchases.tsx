@@ -6,20 +6,12 @@ import type { MyOrder } from "../../lib/api";
 import { formatMoney } from "../../lib/money";
 import { shortDate } from "../admin/format";
 import { PurchasesSkeleton } from "../../components/Skeleton";
-import {
-  BUSINESS_NAME,
-  BUSINESS_PLACE,
-  CONTACT_EMAIL,
-  SITE_NAME,
-} from "../../config/site";
 import Icon from "../../components/Icon";
 
-// My purchases: every payment, with a receipt that can be printed or saved as a PDF.
-// This is a payment receipt. It is not a GST tax invoice (the seller is not registered for GST).
+// My purchases: every payment the learner made, with its status.
 export default function Purchases({ session }: { session: Session | null }) {
   const [orders, setOrders] = useState<MyOrder[] | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [open, setOpen] = useState<string | null>(null);
   const signedIn = Boolean(session);
 
   const load = useCallback(() => {
@@ -44,7 +36,7 @@ export default function Purchases({ session }: { session: Session | null }) {
   return (
     <main className="shop">
       <header className="page-head">
-        <span className="tag">Receipts</span>
+        <span className="tag">Orders</span>
         <h1>My purchases</h1>
       </header>
       {error && (
@@ -74,72 +66,8 @@ export default function Purchases({ session }: { session: Session | null }) {
               </span>
             </div>
             <p className="muted small">
-              {formatMoney(o.amount, o.currency)} · {shortDate(o.paidAt)} ·
-              Receipt {o.receiptNo}
+              {formatMoney(o.amount, o.currency)} · {shortDate(o.paidAt)}
             </p>
-            <button
-              className="small-btn"
-              onClick={() => setOpen(open === o.id ? null : o.id)}
-              aria-expanded={open === o.id}
-            >
-              {open === o.id ? "Hide receipt" : "View receipt"}
-            </button>
-            {open === o.id && (
-              <div className="receipt" id="receipt-print">
-                <h3>Payment receipt</h3>
-                <dl className="order-lines">
-                  <div>
-                    <dt>Receipt no.</dt>
-                    <dd>{o.receiptNo}</dd>
-                  </div>
-                  <div>
-                    <dt>Date</dt>
-                    <dd>{shortDate(o.paidAt)}</dd>
-                  </div>
-                  <div>
-                    <dt>Sold by</dt>
-                    <dd>
-                      {BUSINESS_NAME}, {BUSINESS_PLACE} ({SITE_NAME})
-                    </dd>
-                  </div>
-                  <div>
-                    <dt>Bought by</dt>
-                    <dd>{session.user.email}</dd>
-                  </div>
-                  <div>
-                    <dt>Course</dt>
-                    <dd>{o.courseTitle}</dd>
-                  </div>
-                  <div>
-                    <dt>Payment ID</dt>
-                    <dd>{o.paymentId ?? "—"}</dd>
-                  </div>
-                  <div>
-                    <dt>GST</dt>
-                    <dd>Not charged</dd>
-                  </div>
-                  <div className="total">
-                    <dt>
-                      {o.status === "paid"
-                        ? "Amount paid"
-                        : "Amount (refunded)"}
-                    </dt>
-                    <dd>{formatMoney(o.amount, o.currency)}</dd>
-                  </div>
-                </dl>
-                <p className="muted small">
-                  This is a payment receipt, not a GST tax invoice. Questions?{" "}
-                  {CONTACT_EMAIL}
-                </p>
-                <button
-                  className="small-btn no-print"
-                  onClick={() => window.print()}
-                >
-                  <Icon name="printer" />
-                  Print or save as PDF
-                </button>
-              </div>
-            )}
           </section>
         ))}
       </div>

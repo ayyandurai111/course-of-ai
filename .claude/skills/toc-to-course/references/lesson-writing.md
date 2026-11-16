@@ -44,7 +44,7 @@ under `###` sub-headings if it needs to be split.
 Explanation. Bold the one sentence the learner should remember.
 
 ## Step 2: Build it
-Teacher note: Call get_lesson_code(3). Point at the two or three lines that matter. Give the command and ask the learner what they expect to see. Never say it worked until they tell you what they saw.
+Teacher note: Call get_code(3). Point at the two or three lines that matter. Give the command and ask the learner what they expect to see. Never say it worked until they tell you what they saw.
 
 What the code adds, then the exact command in an indented block:
 
@@ -74,9 +74,9 @@ A teacher note is an instruction to the AI, written in the imperative, directly 
 3. where to stop and wait.
 
 Weak: "Teacher note: Explain tools."
-Strong: "Teacher note: Ask the learner to guess which tool the agent will call first, and wait. Then call get_lesson_code(3) and point at the description of read_file."
+Strong: "Teacher note: Ask the learner to guess which tool the agent will call first, and wait. Then call get_code(3) and point at the description of read_file."
 
-Tool names the AI has: `list_courses`, `list_lessons`, `get_lesson`, `get_lesson_code(lesson[, filename])`, `save_progress`, `save_goal`. Do not invent others in teacher notes.
+Tool names the AI has: `my_courses`, `roadmap`, `open_lesson`, `get_code(lesson[, filename])`, `mark_done`, `set_dream_agent`. Do not invent others in teacher notes.
 
 ## Step arc that works
 

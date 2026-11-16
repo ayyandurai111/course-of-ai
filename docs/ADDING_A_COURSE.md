@@ -36,13 +36,13 @@ Every course starts at lesson 1 (never 0), and lesson 1 is the introduction: a n
 
 Lesson 1:
 
-- One of its steps must end with the one open question the learner answers (what they want to build) and tell the AI to call `save_goal`. The goal is then used to write every later lesson's code.
-- Lesson 1 opens without a goal. Lessons 2 and up stay closed until the goal is saved **and** lesson 1 is finished (`save_progress` for lesson 1 is refused until a goal exists).
+- One of its steps must end with the one open question the learner answers (what they want to build) and tell the AI to call `set_dream_agent`. The goal is then used to write every later lesson's code.
+- Lesson 1 opens without a goal. Lessons 2 and up stay closed until the goal is saved **and** lesson 1 is finished (`mark_done` for lesson 1 is refused until a goal exists).
 - Lesson 1 counts in "x of N lessons done" like any other lesson.
 
 ## How the code is used
 
-The learner does not write code. Files in `code/` are **reference code**: a working generic example. The AI uses them to write the learner's own agent, for their goal, into one growing folder (named per course in `PROJECT_FOLDERS` in `server/guide.ts`; a course that is not listed gets `my-agent`). Lessons have no exercise file: step 1 teaches in words only and ends with ONE understanding question note (`Teacher note: Ask this one question and wait: ...`), the code is fetched in step 2 (a 2-step lesson: that is the last step) after the learner answered, and `save_progress` is called only after the learner has run the code and reported. The server enforces this order (see `docs/LESSON_CODE_FLOW.md`), and every `lesson.md` starts with the standard lock note: copy it from an existing lesson. Put anything you want the learner to try inside the steps themselves (with a `Teacher note:`).
+The learner does not write code. Files in `code/` are **reference code**: a working generic example. The AI uses them to write the learner's own agent, for their goal, into one growing folder (named per course in `PROJECT_FOLDERS` in `server/guide.ts`; a course that is not listed gets `my-agent`). Lessons have no exercise file: step 1 teaches in words only and ends with ONE understanding question note (`Teacher note: Ask this one question and wait: ...`), the code is fetched in step 2 (a 2-step lesson: that is the last step) after the learner answered, and `mark_done` is called only after the learner has run the code and reported. The server enforces this order (see `docs/LESSON_CODE_FLOW.md`), and every `lesson.md` starts with the standard lock note: copy it from an existing lesson. Put anything you want the learner to try inside the steps themselves (with a `Teacher note:`).
 
 ## `lesson.md`
 

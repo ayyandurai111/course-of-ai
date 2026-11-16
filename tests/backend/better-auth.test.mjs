@@ -6,7 +6,7 @@
 import { test, before, describe } from "node:test";
 import assert from "node:assert/strict";
 import { createHash, randomBytes } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { createD1 } from "../shims/d1-sqlite.mjs";
 import { serializeSignedCookie } from "better-call";
 import {
@@ -28,14 +28,11 @@ const one = (q, ...p) => d1.sqlite.prepare(q).get(...p);
 
 before(() => {
   d1 = createD1();
-  for (const f of [
-    "0001_schema.sql",
-    "0002_payments.sql",
-    "0003_country_prices.sql",
-    "0004_better_auth.sql",
-    "0005_course_duration.sql",
-    "0006_trial_enrollments.sql",
-  ])
+  // Every migration, in order (the same as `wrangler d1 migrations apply`). A fixed short list left this test on a
+  // schema older than the code: `lessons.exercise` was still NOT NULL, so the setup failed and no test ran.
+  for (const f of readdirSync(new URL("../../migrations/", import.meta.url))
+    .filter((n) => n.endsWith(".sql"))
+    .sort())
     d1.sqlite.exec(mig(f));
   env = {
     DB: d1,
@@ -437,6 +434,80 @@ describe("AI apps: our own OAuth server and the /mcp door", () => {
     assert.equal(back.searchParams.get("code"), null);
   });
 
+  // Cloudflare error 1101 on /api/auth/oauth2/authorize and on /.well-known/oauth-authorization-server:
+  // a cached Better Auth object kept a promise from a request that had ended, and newer runtimes THROW when
+  // another request awaits it ("This promise was created by a request that has since ended"). Same answer as for
+  // a hang: drop the object, build a fresh one, answer.
+  const STALE =
+    "This promise was created by a request that has since ended, so it can never settle.";
+  const poison = () => {
+    const auth = getAuth(env, SITE);
+    const real = auth.handler;
+    auth.handler = async () => {
+      throw new Error(STALE);
+    };
+    return { auth, restore: () => (auth.handler = real) };
+  };
+
+  test("the discovery document survives a stale cached Better Auth object", async () => {
+    const { auth, restore } = poison();
+    try {
+      const res = await handleWellKnown(
+        new Request(SITE + "/.well-known/oauth-authorization-server/api/auth"),
+        env,
+        "oauth-authorization-server",
+      );
+      assert.equal(res.status, 200);
+      assert.equal((await res.json()).issuer, SITE + "/api/auth");
+      assert.notEqual(
+        getAuth(env, SITE),
+        auth,
+        "the stale object is thrown away",
+      );
+    } finally {
+      restore();
+    }
+  });
+
+  test("a GET to /api/auth (authorize...) survives a stale object by retrying on a fresh one", async () => {
+    const { auth, restore } = poison();
+    try {
+      const res = await handleAuthRoute(
+        new Request(SITE + "/api/auth/.well-known/oauth-authorization-server"),
+        env,
+      );
+      assert.equal(res.status, 200);
+      assert.notEqual(getAuth(env, SITE), auth);
+    } finally {
+      restore();
+    }
+  });
+
+  test("a POST on a stale object answers 503 (not an exception), and the next request is fine", async () => {
+    const { auth, restore } = poison();
+    try {
+      const res = await handleAuthRoute(
+        new Request(SITE + "/api/auth/sign-out", {
+          method: "POST",
+          headers: { "content-type": "application/json", origin: SITE },
+          body: "{}",
+        }),
+        env,
+      );
+      assert.equal(res.status, 503);
+      assert.equal((await res.json()).error, "auth_timeout");
+      assert.notEqual(getAuth(env, SITE), auth);
+    } finally {
+      restore();
+    }
+    const again = await handleWellKnown(
+      new Request(SITE + "/.well-known/oauth-authorization-server/api/auth"),
+      env,
+      "oauth-authorization-server",
+    );
+    assert.equal(again.status, 200);
+  });
+
   test("discovery documents point at our own server", async () => {
     const as = await handleWellKnown(
       new Request(SITE + "/.well-known/oauth-authorization-server/api/auth"),
@@ -573,14 +644,9 @@ describe("the migration keeps the learners that already exist", () => {
 describe("login page button: Open test account (a learner who owns every course)", () => {
   const fresh = (flag) => {
     const db = createD1();
-    for (const f of [
-      "0001_schema.sql",
-      "0002_payments.sql",
-      "0003_country_prices.sql",
-      "0004_better_auth.sql",
-      "0005_course_duration.sql",
-      "0006_trial_enrollments.sql",
-    ])
+    for (const f of readdirSync(new URL("../../migrations/", import.meta.url))
+      .filter((n) => n.endsWith(".sql"))
+      .sort())
       db.sqlite.exec(mig(f));
     db.sqlite.exec(
       `INSERT INTO courses (id, title, description, published, price_cents, currency) VALUES

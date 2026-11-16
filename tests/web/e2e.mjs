@@ -245,25 +245,25 @@ try {
   // ------------------------------------------------------------------ the sign-in token works
   section("A signed-in token works against the MCP server");
   const token = await page.evaluate(() => JSON.parse(localStorage.getItem("fake-session")).access_token);
-  const lc = await mcp(token, "list_courses");
+  const lc = await mcp(token, "my_courses");
   check(
-    "list_courses shows only the enrolled course",
+    "my_courses shows only the enrolled course",
     lc.status === 200 &&
       lc.text.includes("ai-harness-engineering:") &&
       !lc.text.includes("advanced-agents") &&
       !lc.text.includes("Secret"),
   );
-  check("a wrong token is refused", (await mcp(token + "x", "list_courses")).status === 401);
+  check("a wrong token is refused", (await mcp(token + "x", "my_courses")).status === 401);
   check(
     "an old-style hc_ key is refused",
-    (await mcp("hc_" + "a".repeat(43), "list_courses")).status === 401,
+    (await mcp("hc_" + "a".repeat(43), "my_courses")).status === 401,
   );
 
   // ------------------------------------------------------------------ progress
   section("Goal and progress show on the website");
-  const early = await mcp(token, "get_lesson", { course: COURSE, lesson: 2 });
+  const early = await mcp(token, "open_lesson", { course: COURSE, lesson: 2 });
   check("lesson 2 is closed until the learner has a goal", early.text.includes("introduction is not done"));
-  await mcp(token, "save_goal", { course: COURSE, goal: "A coding agent that fixes my failing tests" });
+  await mcp(token, "set_dream_agent", { course: COURSE, goal: "A coding agent that fixes my failing tests" });
   await page.reload();
   await page.waitForSelector(".badge");
   check(
@@ -275,13 +275,13 @@ try {
 
   check(
     "lesson 2 stays locked until lesson 1 (the introduction) is finished",
-    (await mcp(token, "get_lesson", { course: COURSE, lesson: 2 })).text.includes('Finish "Introduction" first'),
+    (await mcp(token, "open_lesson", { course: COURSE, lesson: 2 })).text.includes('Finish "Introduction" first'),
   );
-  await mcp(token, "save_progress", { course: COURSE, lesson: 1 });
-  await mcp(token, "save_progress", { course: COURSE, lesson: 2 });
-  const jump = await mcp(token, "get_lesson", { course: COURSE, lesson: 5 });
+  await mcp(token, "mark_done", { course: COURSE, lesson: 1 });
+  await mcp(token, "mark_done", { course: COURSE, lesson: 2 });
+  const jump = await mcp(token, "open_lesson", { course: COURSE, lesson: 5 });
   check("lesson 5 is refused while lessons 3 and 4 are not done", JSON.stringify(jump).includes("is locked"));
-  await mcp(token, "save_progress", { course: COURSE, lesson: 3 });
+  await mcp(token, "mark_done", { course: COURSE, lesson: 3 });
   await page.reload();
   await page.waitForSelector(".badge");
   check(
@@ -297,7 +297,7 @@ try {
 
   // ------------------------------------------------------------------ resume
   section("Resume where the learner stopped");
-  await mcp(token, "get_lesson", { course: COURSE, lesson: 4, step: 2 });
+  await mcp(token, "open_lesson", { course: COURSE, lesson: 4, step: 2 });
   await page.reload();
   await page.waitForSelector(".badge");
   check(
@@ -335,7 +335,7 @@ try {
   section("Second course");
   await page.locator(".course", { hasText: "Advanced Agents" }).locator("button.primary").click();
   await page.waitForFunction(() => document.querySelectorAll(".badge").length === 2);
-  const lc2 = await mcp(token, "list_courses");
+  const lc2 = await mcp(token, "my_courses");
   check(
     "same login now sees both courses",
     lc2.text.includes("ai-harness-engineering:") && lc2.text.includes("advanced-agents:"),

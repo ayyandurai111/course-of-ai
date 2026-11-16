@@ -9,7 +9,7 @@ export const CONTACT_EMAIL = "contact@course-of-ai.com";
 // The date you last changed the legal text. Update it every time you edit a legal page.
 export const LEGAL_UPDATED = "2 November 2026";
 
-// Shown on the Contact page and on payment receipts. Change these before you take money.
+// Shown on the Contact page. Change these before you take money.
 export const BUSINESS_NAME = "Course of AI";
 export const BUSINESS_PLACE = "Salem, Tamil Nadu, India";
 // How fast you usually answer support emails (shown on the Contact page).

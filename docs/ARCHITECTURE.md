@@ -33,7 +33,7 @@ Triggers in the schema keep the "New / Updated" tags honest: only a real text or
 
 No API keys. An app finds the sign-in server from the `401` reply of `/mcp` (and the well-known document), registers itself with Supabase Auth, and opens a browser. The learner logs in, sees **Allow this app?** (`/oauth/consent`) and clicks Allow. Every `/mcp` request is then checked as above, and anyone without an active enrollment is refused.
 
-## Why `list_courses` shows only enrolled courses
+## Why `my_courses` shows only enrolled courses
 
 Every tool call loads the learner's active enrollments. A course the learner is not in gives the same answer as one that does not exist, so ids cannot be probed. The MCP server is built per request with that list baked in; nothing is shared between learners.
 

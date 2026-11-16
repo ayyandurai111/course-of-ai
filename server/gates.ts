@@ -5,11 +5,11 @@
 // nothing. These rules are checked by the SERVER on every tool call, so they hold for every AI app and model.
 //
 // The order of EVERY lesson (the learner's current, unfinished lesson only):
-//   1. get_lesson step 1          short explanation, no code
-//   2. understanding question     the AI STOPS; the learner answers      -> confirm_understood  (phase understood)
-//   3. get_lesson step 2, get_lesson_code, the AI writes the files       (phase coded)
-//   4. the AI gives the run commands and STOPS; the learner runs them     -> confirm_run         (phase verified)
-//   5. later steps (3 and up), then save_progress
+//   1. open_lesson step 1          short explanation, no code
+//   2. understanding question     the AI STOPS; the learner answers      -> check_answer  (phase understood)
+//   3. open_lesson step 2, get_code, the AI writes the files       (phase coded)
+//   4. the AI gives the run commands and STOPS; the learner runs them     -> check_run         (phase verified)
+//   5. later steps (3 and up), then mark_done
 //
 // What the locks guarantee: the ORDER, a minimum amount of real time for the human, and a stored record of
 // the learner's own words. What they cannot do: see the human. An AI that invents the learner's words can
@@ -108,28 +108,28 @@ export function furthestStep(state: GateState, totalSteps: number): number {
   return Math.max(1, Math.min(reach, totalSteps));
 }
 
-// What the AI must do next. Shown in every get_lesson reply and in every refusal's "what to do".
+// What the AI must do next. Shown in every open_lesson reply and in every refusal's "what to do".
 export function nextAction(state: GateState, totalSteps: number): string {
   switch (state.phase) {
     case "explain":
       return (
         "teach step 1 in short plain words with NO code, ask the ONE understanding question, then STOP and wait for the learner's reply; " +
-        "then call confirm_understood with their own words"
+        "then call unlock_code with their own words (check_answer also works)"
       );
     case "understood":
       return state.max_step < 2
-        ? "call get_lesson with step 2, then get_lesson_code, then write the files yourself"
-        : "call get_lesson_code and write the files yourself (once), then give the exact run commands";
+        ? "call open_lesson with step 2, then get_code, then write the files yourself"
+        : "call get_code and write the files yourself (once), then give the exact run commands";
     case "coded":
-      return "give the exact run commands, then STOP and wait for the learner to say what they saw; then call confirm_run with their own words";
+      return "give the exact run commands, then STOP and wait for the learner to say what they saw; then call ship_and_next with their own words (check_run also works)";
     default:
       return state.max_step < totalSteps
-        ? `continue with get_lesson step ${state.max_step + 1}`
-        : "finish the tests the steps ask for, then call save_progress";
+        ? `continue with open_lesson step ${state.max_step + 1}`
+        : "finish the tests the steps ask for, then call mark_done";
   }
 }
 
-// The line appended to get_lesson replies.
+// The line appended to open_lesson replies.
 export const statusLine = (state: GateState, totalSteps: number) =>
   `[Gate: phase=${state.phase}, next required action=${nextAction(state, totalSteps)}]`;
 
@@ -139,16 +139,16 @@ function because(state: GateState, needed: Phase): string {
   if (state.phase === "explain")
     return (
       "the learner has not answered the understanding question yet. Teach step 1, ask the question, WAIT for their reply, " +
-      "then call confirm_understood with their words."
+      "then call check_answer with their words."
     );
   if (needed === "verified" && state.phase === "understood")
     return (
-      "the code has not been written and run yet. Call get_lesson with step 2, then get_lesson_code, write the files yourself, " +
-      "give the exact run commands, WAIT for the learner to say what they saw, then call confirm_run with their words."
+      "the code has not been written and run yet. Call open_lesson with step 2, then get_code, write the files yourself, " +
+      "give the exact run commands, WAIT for the learner to say what they saw, then call check_run with their words."
     );
   return (
     "the learner has not run the code and told you what they saw yet. Give the exact run commands, WAIT for their report, " +
-    "then call confirm_run with their words."
+    "then call check_run with their words."
   );
 }
 
@@ -183,7 +183,7 @@ export function canGetCode(
     return no(`The code is locked: ${because(state, "understood")}${TELL}`);
   if (state.max_step < 2)
     return no(
-      `The code is locked: step 2 has not been taught yet. Call get_lesson with step 2, teach it, and then ask for the code.${TELL}`,
+      `The code is locked: step 2 has not been taught yet. Call open_lesson with step 2, teach it, and then ask for the code.${TELL}`,
     );
   return OK;
 }
@@ -198,21 +198,21 @@ export function canConfirmUnderstood(
   if (cfg.off) return OK;
   if (state.phase !== "explain")
     return no(
-      `The understanding question was already answered for this lesson (phase=${state.phase}). Do not call confirm_understood again. Next: ${nextAction(state, totalSteps)}.${TELL}`,
+      `The understanding question was already answered for this lesson (phase=${state.phase}). Do not call check_answer again. Next: ${nextAction(state, totalSteps)}.${TELL}`,
     );
   const since = secondsSince(state.phase_at, now);
   if (since === null)
     return no(
-      `Step 1 has not been taught yet, so there is nothing to confirm. Call get_lesson with step 1, teach it, ask the understanding question and WAIT.${TELL}`,
+      `Step 1 has not been taught yet, so there is nothing to confirm. Call open_lesson with step 1, teach it, ask the understanding question and WAIT.${TELL}`,
     );
   if (since < cfg.minExplainSeconds)
     return no(
       `Too early: the learner has not had time to read step 1 and think. Teach step 1, ask the understanding question, and WAIT for the learner's real reply. ` +
-        `If they have already answered, give them a moment and call confirm_understood again with their own words.${TELL}`,
+        `If they have already answered, give them a moment and call check_answer again with their own words.${TELL}`,
     );
   if (wordCount(answer) < MIN_ANSWER_CHARS)
     return no(
-      `The learner's answer is missing or too short. Ask the understanding question, WAIT, and pass the learner's own words (at least a few words) to confirm_understood. Do not write the answer for them.${TELL}`,
+      `The learner's answer is missing or too short. Ask the understanding question, WAIT, and pass the learner's own words (at least a few words) to check_answer. Do not write the answer for them.${TELL}`,
     );
   return OK;
 }
@@ -228,18 +228,18 @@ export function canConfirmRun(
   if (state.phase !== "coded") {
     return no(
       state.phase === "verified"
-        ? `The run was already confirmed for this lesson. Do not call confirm_run again. Next: ${nextAction(state, totalSteps)}.${TELL}`
+        ? `The run was already confirmed for this lesson. Do not call check_run again. Next: ${nextAction(state, totalSteps)}.${TELL}`
         : `Nothing to confirm yet: the code has not been written for the learner. Next: ${nextAction(state, totalSteps)}.${TELL}`,
     );
   }
   const since = secondsSince(state.phase_at, now);
   if (since !== null && since < cfg.minRunSeconds)
     return no(
-      `Too early: the learner has not had time to run the code. Give the exact run commands, WAIT until the learner comes back and says what they saw, then call confirm_run with their own words.${TELL}`,
+      `Too early: the learner has not had time to run the code. Give the exact run commands, WAIT until the learner comes back and says what they saw, then call check_run with their own words.${TELL}`,
     );
   if (wordCount(report) < MIN_REPORT_CHARS)
     return no(
-      `The learner's report is missing. Ask what they saw when they ran it (an error, or the result; never ask for passwords or keys) and pass their own words to confirm_run.${TELL}`,
+      `The learner's report is missing. Ask what they saw when they ran it (an error, or the result; never ask for passwords or keys) and pass their own words to check_run.${TELL}`,
     );
   return OK;
 }
@@ -255,7 +255,7 @@ export function canSaveProgress(
     return no(`The lesson is not finished: ${because(state, "verified")}${TELL}`);
   if (state.max_step < totalSteps)
     return no(
-      `The lesson is not finished: not every step has been taught. Next: call get_lesson with step ${state.max_step + 1} and teach it. Then finish the tests the steps ask for and call save_progress.${TELL}`,
+      `The lesson is not finished: not every step has been taught. Next: call open_lesson with step ${state.max_step + 1} and teach it. Then finish the tests the steps ask for and call mark_done.${TELL}`,
     );
   return OK;
 }

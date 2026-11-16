@@ -358,10 +358,10 @@ describe("admin_overview", () => {
     const a = await learner({ label: "alice" });
     const b = await learner({ label: "bob" });
     const c = await learner({ label: "carol", goal: false });
-    for (const n of [2, 3]) await tool(a.token, "save_progress", { course: COURSE, lesson: n });
-    await tool(b.token, "save_progress", { course: COURSE, lesson: 2 });
-    await tool(b.token, "get_lesson", { course: COURSE, lesson: 3, step: 3 }); // bob is stuck on lesson 3
-    await tool(c.token, "list_courses"); // carol enrolled but never started
+    for (const n of [2, 3]) await tool(a.token, "mark_done", { course: COURSE, lesson: n });
+    await tool(b.token, "mark_done", { course: COURSE, lesson: 2 });
+    await tool(b.token, "open_lesson", { course: COURSE, lesson: 3, step: 3 }); // bob is stuck on lesson 3
+    await tool(c.token, "my_courses"); // carol enrolled but never started
 
     const r = await call("admin_overview");
     assert.equal(r.status, 200, JSON.stringify(r.body));

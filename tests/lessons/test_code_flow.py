@@ -1,13 +1,13 @@
 # Checks the code timing of every lesson in every course: teach, then code, then save progress.
 #   - Step 1 never gets the code.
-#   - The code is fetched with get_lesson_code(N) in step 2 (N is the lesson's own number).
+#   - The code is fetched with get_code(N) in step 2 (N is the lesson's own number).
 #   - A lesson with 2 steps gets its code in the last step; a lesson with 3 or more steps gets it in step 2,
 #     because a later step (Break it, the goal question ...) needs it.
 #   - No later step asks for the code again, and every lesson has code files.
 # And the text agrees with the server-side locks (server/gates.ts):
 #   - No lesson tells the AI not to wait for the learner, or to fetch the next step at once.
-#   - Every lesson has the standard lock note (confirm_understood, confirm_run).
-#   - Every lesson's step 1 ends with ONE understanding question note, which names confirm_understood.
+#   - Every lesson has the standard lock note (check_answer, check_run).
+#   - Every lesson's step 1 ends with ONE understanding question note, which names check_answer.
 import os
 import re
 import unittest
@@ -34,11 +34,11 @@ class CodeFlow(unittest.TestCase):
             count += 1
             where = f"{course}/{folder}"
             self.assertGreaterEqual(len(steps), 2, where)
-            self.assertNotIn("Call get_lesson_code", steps[0], f"{where}: step 1 must not get the code")
-            self.assertNotIn("get_lesson_code(", steps[0], f"{where}: step 1 must not get the code")
-            self.assertIn(f"get_lesson_code({n}", steps[1], f"{where}: step 2 must call get_lesson_code({n})")
+            self.assertNotIn("Call get_code", steps[0], f"{where}: step 1 must not get the code")
+            self.assertNotIn("get_code(", steps[0], f"{where}: step 1 must not get the code")
+            self.assertIn(f"get_code({n}", steps[1], f"{where}: step 2 must call get_code({n})")
             for i, s in enumerate(steps[2:], 3):
-                self.assertNotIn("Call get_lesson_code", s, f"{where}: step {i} asks for the code again")
+                self.assertNotIn("Call get_code", s, f"{where}: step {i} asks for the code again")
             code = os.path.join(ROOT, course, folder, "code")
             self.assertTrue(any(files for _, _, files in os.walk(code)), f"{where}: no code files")
         self.assertGreaterEqual(count, 44)
@@ -65,7 +65,7 @@ class CodeFlow(unittest.TestCase):
             text = open(path, encoding="utf8").read()
             notes = [l for l in text.split("\n") if l.startswith("Teacher note (lock rules")]
             self.assertEqual(len(notes), 1, f"{course}/{folder}: exactly one lock note")
-            for word in ("confirm_understood", "confirm_run", "WAIT", "the server refuses"):
+            for word in ("check_answer", "check_run", "WAIT", "the server refuses"):
                 self.assertIn(word, notes[0], f"{course}/{folder}: lock note lacks {word}")
             engagement = [l for l in text.split("\n") if l.startswith("Teacher note (engagement rules")]
             for line in engagement:
@@ -83,7 +83,7 @@ class CodeFlow(unittest.TestCase):
                 last.startswith("Teacher note: Ask this one question and wait"),
                 f"{where}: step 1 must end with the understanding question note",
             )
-            self.assertIn("confirm_understood", last, f"{where}: the question note must name confirm_understood")
+            self.assertIn("check_answer", last, f"{where}: the question note must name check_answer")
             self.assertEqual(step1.rstrip().splitlines()[-1], last, f"{where}: nothing may follow the question note")
             self.assertEqual(
                 sum(1 for x in notes if x.startswith("Teacher note: Ask this one question and wait")),

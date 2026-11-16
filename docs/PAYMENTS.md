@@ -1,8 +1,8 @@
 # Paid courses with Razorpay
 
-Pages: course page `/courses/<id>`, checkout `/checkout/<id>`, `/payment/success`, `/payment/failed`, `/purchases` (receipts), `/contact`, `/faq`, `/refund`, `/privacy`, `/terms`. In the admin panel: **Orders & prices**.
+Pages: course page `/courses/<id>`, checkout `/checkout/<id>`, `/payment/success`, `/payment/failed`, `/purchases` (my purchases), `/contact`, `/faq`, `/refund`, `/privacy`, `/terms`. In the admin panel: **Orders & prices**.
 
-Policy built in: **one payment per course, no refunds, no GST.** The receipt says "payment receipt, not a GST tax invoice". If you register for GST later, change the receipt text (`features/shop/Purchases.tsx`), the checkout lines and the Refund page.
+Policy built in: **one payment per course, no refunds, no GST.** If you register for GST later, change the checkout lines and the Refund page.
 
 ## 1. Set it up (about 20 minutes)
 
@@ -22,7 +22,7 @@ Policy built in: **one payment per course, no refunds, no GST.** The receipt say
 6. Apply the database migrations: `npm run db:migrate` (they add the `orders` table, and `course_prices` for country prices).
 7. Fill in `apps/web/src/config/site.ts`: `CONTACT_EMAIL`, `BUSINESS_NAME`, `BUSINESS_PLACE`, `LEGAL_UPDATED`.
 8. Admin → **Orders & prices** → set the default price for a course (499 means ₹499). Price 0 means free. To charge a country differently, see section 4.
-9. Deploy, then pay once in Test Mode with Razorpay's test card or UPI details (see their docs). Check: the course opens, a receipt shows in My purchases, the order shows in the admin Orders tab.
+9. Deploy, then pay once in Test Mode with Razorpay's test card or UPI details (see their docs). Check: the course opens, the order shows in My purchases, the order shows in the admin Orders tab.
 10. Go live: switch to Live keys (new Key Id and secret), and add the webhook again in Live mode.
 
 ## 2. How a payment flows
@@ -41,7 +41,7 @@ Policy built in: **one payment per course, no refunds, no GST.** The receipt say
 - Razorpay must have each currency you use switched on (INR, USD, EUR, GBP, AED, SGD, AUD, CAD are allowed in the admin). An order in a currency your account does not support fails at Razorpay, and the learner sees "Could not start the payment". Test every currency once in Test Mode.
 - To give a course to someone without payment, use Admin → Learners → Grant.
 - Taxes: you said you are not GST registered. Watch your yearly sales and ask an accountant when to register.
-- Not built yet: coupon codes, invoices with GST, and refunds from inside the admin panel.
+- Not built yet: coupon codes, GST billing, and refunds from inside the admin panel.
 
 ## 4. Prices per country
 

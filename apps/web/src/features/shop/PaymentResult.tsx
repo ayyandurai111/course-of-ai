@@ -59,8 +59,8 @@ export function PaymentSuccess() {
       {open && (
         <>
           <p>
-            Thank you. <strong>{title ?? "Your course"}</strong> is now open. A
-            receipt is in <a href="/purchases">My purchases</a>.
+            Thank you. <strong>{title ?? "Your course"}</strong> is now open.
+            Your order is listed in <a href="/purchases">My purchases</a>.
           </p>
           <ol className="steps-list">
             <li>Open My courses and connect your AI app (one time).</li>

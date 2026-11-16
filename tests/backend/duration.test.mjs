@@ -321,7 +321,7 @@ describe("the dashboard shows the access period, and the course turns off at the
     await buy(u, "paid-year", "pay_Edge00001");
     endAccess(u, "paid-year", new Date(Date.now() + 5_000).toISOString());
     assert.equal(courseOf(await account(u, "status"), "paid-year").enrolled, true);
-    assert.match(await mcp(u, "list_lessons", { course: "paid-year" }), /Lesson 3/);
+    assert.match(await mcp(u, "roadmap", { course: "paid-year" }), /Lesson 3/);
 
     endAccess(u, "paid-year"); // yesterday
     const c = courseOf(await account(u, "status"), "paid-year");
@@ -332,10 +332,10 @@ describe("the dashboard shows the access period, and the course turns off at the
     assert.equal(c.expiresAt, null);
     assert.equal((await account(u, "status")).body.hasEnrollment, false);
     assert.match(
-      await mcp(u, "get_lesson", { course: "paid-year", lesson: 3 }),
+      await mcp(u, "open_lesson", { course: "paid-year", lesson: 3 }),
       /not enrolled|free trial|buy/i,
     );
-    assert.doesNotMatch(await mcp(u, "get_lesson", { course: "paid-year", lesson: 3 }), /Lesson 3: Paid/);
+    assert.doesNotMatch(await mcp(u, "open_lesson", { course: "paid-year", lesson: 3 }), /Lesson 3: Paid/);
   });
   test("an ended course keeps the free trial lessons, and progress is kept", async () => {
     const u = person();
@@ -345,7 +345,7 @@ describe("the dashboard shows the access period, and the course turns off at the
       .run(u.id);
     endAccess(u, "paid-year");
     assert.equal(rows("SELECT * FROM progress WHERE user_id = ?", u.id).length, 1);
-    assert.match(await mcp(u, "list_courses"), /paid-year/);
+    assert.match(await mcp(u, "my_courses"), /paid-year/);
   });
   test("a revoked learner is not shown as expired", async () => {
     const u = person();

@@ -643,45 +643,48 @@ describe("the whole stack on SQLite: sign-in check, account API, MCP, admin", ()
     const list = await rpc("t-alice", "tools/list");
     assert.equal(list.status, 200);
     assert.deepEqual(list.json.result.tools.map((t) => t.name).sort(), [
-      "confirm_run",
-      "confirm_understood",
-      "get_lesson",
-      "get_lesson_code",
-      "list_courses",
-      "list_lessons",
-      "save_goal",
-      "save_progress",
+      "check_answer",
+      "check_run",
+      "get_code",
+      "mark_done",
+      "more_code",
+      "my_courses",
+      "open_lesson",
+      "roadmap",
+      "set_dream_agent",
+      "ship_and_next",
+      "unlock_code",
     ]);
 
     assert.match(
-      await tool("t-alice", "list_courses"),
+      await tool("t-alice", "my_courses"),
       /ai-harness-engineering: AI Harness Engineering \[0 of 17 lessons done\]/,
     );
     assert.match(
-      await tool("t-alice", "get_lesson", { course: COURSE, lesson: 2 }),
+      await tool("t-alice", "open_lesson", { course: COURSE, lesson: 2 }),
       /introduction is not done yet/,
     );
-    assert.match(await tool("t-alice", "get_lesson", { course: COURSE, lesson: 1 }), /Lesson 1/);
+    assert.match(await tool("t-alice", "open_lesson", { course: COURSE, lesson: 1 }), /Lesson 1/);
     assert.match(
-      await tool("t-alice", "save_goal", { course: COURSE, goal: "A coding agent that fixes failing tests" }),
+      await tool("t-alice", "set_dream_agent", { course: COURSE, goal: "A coding agent that fixes failing tests" }),
       /Goal saved/,
     );
-    assert.match(await tool("t-alice", "save_progress", { course: COURSE, lesson: 1 }), /\[1\]/);
-    assert.match(await tool("t-alice", "get_lesson", { course: COURSE, lesson: 3 }), /is locked/);
-    assert.match(await tool("t-alice", "get_lesson", { course: COURSE, lesson: 2, step: 2 }), /Step 2/);
+    assert.match(await tool("t-alice", "mark_done", { course: COURSE, lesson: 1 }), /\[1\]/);
+    assert.match(await tool("t-alice", "open_lesson", { course: COURSE, lesson: 3 }), /is locked/);
+    assert.match(await tool("t-alice", "open_lesson", { course: COURSE, lesson: 2, step: 2 }), /Step 2/);
     assert.match(
-      await tool("t-alice", "list_lessons", { course: COURSE }),
+      await tool("t-alice", "roadmap", { course: COURSE }),
       /Lesson 2: .*stopped at step 2 of 3/,
     );
     assert.match(
-      await tool("t-alice", "get_lesson_code", { course: COURSE, lesson: 2, filename: "scripts/ask.py" }),
+      await tool("t-alice", "get_code", { course: COURSE, lesson: 2, filename: "scripts/ask.py" }),
       /\S/,
     );
     assert.match(
-      await tool("t-alice", "get_lesson_code", { course: COURSE, lesson: 2, filename: "constructor" }),
+      await tool("t-alice", "get_code", { course: COURSE, lesson: 2, filename: "constructor" }),
       /No file/,
     );
-    assert.match(await tool("t-alice", "get_lesson", { course: "rag-systems", lesson: 1 }), /not enrolled/);
+    assert.match(await tool("t-alice", "open_lesson", { course: "rag-systems", lesson: 1 }), /not enrolled/);
 
     const status = (await account("t-alice", "status")).body.courses.find((c) => c.id === COURSE);
     assert.deepEqual(
@@ -749,7 +752,7 @@ describe("the whole stack on SQLite: sign-in check, account API, MCP, admin", ()
     assert.equal(draft.enrolled, true);
     assert.equal(draft.lessons.length, 1);
     // The MCP server shows it too, and opens its lesson.
-    const list = await rpc("t-boss", "tools/call", { name: "list_courses", arguments: {} });
+    const list = await rpc("t-boss", "tools/call", { name: "my_courses", arguments: {} });
     assert.match(JSON.stringify(list.body ?? list), /draft-paid/);
     // Admin never starts a checkout, and no enrollment row is written.
     assert.equal((await account("t-boss", "create_order", { course: "draft-paid" })).status, 409);
@@ -765,7 +768,7 @@ describe("the whole stack on SQLite: sign-in check, account API, MCP, admin", ()
     }
     assert.doesNotMatch(
       JSON.stringify(
-        (await rpc("t-impostor", "tools/call", { name: "list_courses", arguments: {} })).body ?? "",
+        (await rpc("t-impostor", "tools/call", { name: "my_courses", arguments: {} })).body ?? "",
       ),
       /draft-paid/,
     );
@@ -822,33 +825,33 @@ describe("the whole stack on SQLite: sign-in check, account API, MCP, admin", ()
       const state = () => one("SELECT * FROM lesson_state WHERE user_id = ? AND lesson = 1", carol.id);
       assert.equal((await account("t-carol", "enroll", { course: COURSE })).status, 200);
 
-      assert.match((await call("get_lesson")).text, /\[Gate: phase=explain/);
+      assert.match((await call("open_lesson")).text, /\[Gate: phase=explain/);
       assert.equal(state().phase, "explain");
       assert.ok(state().phase_at, "the clock starts when step 1 is served");
-      assert.equal((await call("get_lesson", { step: 2 })).isError, true);
-      assert.equal((await call("get_lesson_code", { lesson: 1 })).isError, true);
-      assert.equal((await call("save_progress")).isError, true);
+      assert.equal((await call("open_lesson", { step: 2 })).isError, true);
+      assert.equal((await call("get_code", { lesson: 1 })).isError, true);
+      assert.equal((await call("mark_done")).isError, true);
 
-      assert.equal((await call("confirm_understood", { learner_answer: "a model plus a loop and tools" })).isError, false);
+      assert.equal((await call("check_answer", { learner_answer: "a model plus a loop and tools" })).isError, false);
       assert.deepEqual(
         [state().phase, state().check_answer],
         ["understood", "a model plus a loop and tools"],
       );
-      assert.equal((await call("get_lesson", { step: 2 })).isError, false);
+      assert.equal((await call("open_lesson", { step: 2 })).isError, false);
       assert.equal(state().max_step, 2);
-      assert.equal((await call("get_lesson", { step: 3 })).isError, true);
-      assert.equal((await call("get_lesson_code", { lesson: 1 })).isError, false);
+      assert.equal((await call("open_lesson", { step: 3 })).isError, true);
+      assert.equal((await call("get_code", { lesson: 1 })).isError, false);
       assert.equal(state().phase, "coded");
       // a new session finds the phase in D1
-      assert.match((await call("get_lesson")).text, /Resuming: .*step 2 of 3[\s\S]*phase=coded/);
-      assert.equal((await call("confirm_run", { learner_report: "check_setup printed all OK" })).isError, false);
+      assert.match((await call("open_lesson")).text, /Resuming: .*step 2 of 3[\s\S]*phase=coded/);
+      assert.equal((await call("check_run", { learner_report: "check_setup printed all OK" })).isError, false);
       assert.deepEqual([state().phase, state().run_report], ["verified", "check_setup printed all OK"]);
-      assert.equal((await call("get_lesson", { step: 3 })).isError, false);
+      assert.equal((await call("open_lesson", { step: 3 })).isError, false);
       assert.equal(state().max_step, 3);
       // the introduction still needs its goal
-      assert.match((await call("save_progress")).text, /what agent they want to build/);
-      await call("save_goal", { goal: "A coding agent that fixes failing tests" });
-      assert.match((await call("save_progress")).text, /Saved\./);
+      assert.match((await call("mark_done")).text, /what agent they want to build/);
+      await call("set_dream_agent", { goal: "A coding agent that fixes failing tests" });
+      assert.match((await call("mark_done")).text, /Saved\./);
       assert.equal(one("SELECT COUNT(*) n FROM progress WHERE user_id = ?", carol.id).n, 1);
     } finally {
       ENV.GATES = "off";
@@ -1014,7 +1017,7 @@ describe("migration 0009: lesson locks", () => {
     assert.equal(r.last_step, 3, "the saved step is untouched");
   });
 
-  test("the phase is checked, and a partial upsert (as get_lesson does) keeps what is stored", () => {
+  test("the phase is checked, and a partial upsert (as open_lesson does) keeps what is stored", () => {
     const db = setup();
     db.exec(read("0009_lesson_gates.sql"));
     assert.throws(() => db.exec("UPDATE lesson_state SET phase = 'done'"), /CHECK|constraint/i);

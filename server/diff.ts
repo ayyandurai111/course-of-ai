@@ -1,4 +1,4 @@
-// A small line diff, used so get_lesson_code can send only what CHANGED since the lesson before.
+// A small line diff, used so get_code can send only what CHANGED since the lesson before.
 // No dependencies (the server runs on Cloudflare Workers). Longest-common-subsequence on lines, output in
 // the familiar unified format with a few lines of context.
 

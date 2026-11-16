@@ -34,13 +34,6 @@ const QA: [string, React.ReactNode][] = [
     </>,
   ],
   [
-    "Where is my receipt?",
-    <>
-      In <a href="/purchases">My purchases</a>. Open a receipt and choose Print
-      or save as PDF.
-    </>,
-  ],
-  [
     "What do I need to start?",
     "A free Google account, an AI app you can connect (Claude Code, GitHub Copilot, OpenAI Codex, Cursor or Google Antigravity), and a computer to run the lesson code.",
   ],

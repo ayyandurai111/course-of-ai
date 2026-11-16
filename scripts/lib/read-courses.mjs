@@ -9,9 +9,9 @@ import { readdirSync, readFileSync, existsSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 
 // Lessons were written for a local server. On the website all code comes from one tool,
-// get_lesson_code, so the teacher notes are updated to match.
+// get_code, so the teacher notes are updated to match.
 const forWebsite = (text) =>
-  text.replace(/setup_lesson_code/g, "get_lesson_code").replace(/show_code/g, "get_lesson_code");
+  text.replace(/setup_lesson_code/g, "get_code").replace(/show_code/g, "get_code");
 
 // Windows editors (and git) may save the same text with CRLF line endings. The database compares lessons
 // letter by letter to decide "Updated", so read every file with plain LF endings: a lesson then only counts as
