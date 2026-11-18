@@ -18,7 +18,8 @@
 export const MIN_EXPLAIN_SECONDS = 20;
 export const MIN_RUN_SECONDS = 30;
 export const MIN_ANSWER_CHARS = 5;
-export const MIN_REPORT_CHARS = 2;
+// "ok" or "done" is not a report: the learner has to say what they saw ("it worked" is enough).
+export const MIN_REPORT_CHARS = 6;
 // How much of the learner's words is stored.
 export const MAX_ANSWER_STORED = 300;
 export const MAX_REPORT_STORED = 500;
@@ -233,7 +234,8 @@ export function canConfirmRun(
     );
   }
   const since = secondsSince(state.phase_at, now);
-  if (since !== null && since < cfg.minRunSeconds)
+  // No clock at all counts as "too early" (fail closed), the same as the understanding question does.
+  if (since === null || since < cfg.minRunSeconds)
     return no(
       `Too early: the learner has not had time to run the code. Give the exact run commands, WAIT until the learner comes back and says what they saw, then call check_run with their own words.${TELL}`,
     );

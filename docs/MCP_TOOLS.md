@@ -175,3 +175,15 @@ With curl (calls `my_courses`, so you see which courses this learner can reach a
       -H "Content-Type: application/json" \
       -H "Accept: application/json, text/event-stream" \
       -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"my_courses","arguments":{}}}'
+
+## A learner who comes back after a break (a new session)
+
+The AI keeps nothing between sessions: progress lives on the server, the files on the learner's computer. So:
+
+- `my_courses` shows `Resume: lesson N, step S of T, phase: P` (or `Next lesson`) and, once there is real progress, the project folder to check.
+- The full rules and the short `brief` reminder both carry a "Coming back after a break" section: `my_courses`, then look at the folder and call `check_project` ONCE, then `open_lesson`.
+- `open_lesson` adds a `[Returning learner: ...]` note when the lesson was last touched 6 or more hours ago (`RETURNING_AFTER_HOURS` in `server/mcp.ts`).
+- When the learner continues inside a lesson, the `[Resuming: ...]` note says what to do for the phase the server remembers: `coded` (look in the folder, do not write the files again), `understood` (teach step 2, then `get_code` once), `verified` (go on with the tests that are left).
+- Re-serving step 1 restarts the clock of the understanding question, so an old stamp from an earlier session cannot let the AI answer at once.
+
+None of this is enforced by the server (it cannot see the learner's folder or hear what the AI says); it is repeated at every point where the AI could lose the flow. The locks in `server/gates.ts` stay the only hard rules.

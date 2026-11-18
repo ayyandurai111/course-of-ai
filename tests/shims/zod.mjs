@@ -45,6 +45,12 @@ class T {
           `${path}: Too small: expected number to be >=${this.min_}`,
         );
     }
+    if (this.kind === "array") {
+      if (!Array.isArray(v)) throw new Error(`${path}: Expected array`);
+      if (this.max_ !== undefined && v.length > this.max_)
+        throw new Error(`${path}: Too big: expected array to have <=${this.max_} items`);
+      return v.map((x, i) => this.item.parse(x, `${path}[${i}]`));
+    }
     if (this.kind === "object") {
       const out = {};
       for (const [k, t] of Object.entries(this.shape)) {
@@ -61,6 +67,7 @@ export const z = {
   number: () => new T("number"),
   boolean: () => new T("boolean"),
   object: (shape) => new T("object", { shape }),
+  array: (item) => new T("array", { item }),
   toJSONSchema(t) {
     if (t.kind === "object") {
       const properties = {},
@@ -72,6 +79,8 @@ export const z = {
       return { type: "object", properties, required };
     }
     if (t.kind === "boolean") return { type: "boolean" };
+    if (t.kind === "array")
+      return { type: "array", items: z.toJSONSchema(t.item) };
     return {
       type: t.kind === "number" ? (t.isInt ? "integer" : "number") : "string",
     };

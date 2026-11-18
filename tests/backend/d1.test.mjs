@@ -644,6 +644,7 @@ describe("the whole stack on SQLite: sign-in check, account API, MCP, admin", ()
     assert.equal(list.status, 200);
     assert.deepEqual(list.json.result.tools.map((t) => t.name).sort(), [
       "check_answer",
+      "check_project",
       "check_run",
       "get_code",
       "mark_done",

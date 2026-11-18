@@ -140,7 +140,7 @@ describe("gates.ts (pure rules)", () => {
   test("constants", () => {
     assert.deepEqual(
       [G.MIN_EXPLAIN_SECONDS, G.MIN_RUN_SECONDS, G.MIN_ANSWER_CHARS, G.MIN_REPORT_CHARS],
-      [20, 30, 5, 2],
+      [20, 30, 5, 6],
     );
   });
   test("canServeStep: 1 always, 2 needs understood, 3+ needs verified, going back is free", () => {
@@ -182,11 +182,18 @@ describe("gates.ts (pure rules)", () => {
   });
   test("canConfirmRun: phase, time, report length", () => {
     const coded = (s) => st({ phase: "coded", max_step: 2, phase_at: at(s) });
-    assert.equal(G.canConfirmRun(coded(40), 3, NOW, "ok").ok, true);
-    assert.equal(G.canConfirmRun(coded(10), 3, NOW, "ok").ok, false, "too early");
+    assert.equal(G.canConfirmRun(coded(40), 3, NOW, "it worked").ok, true);
+    assert.equal(G.canConfirmRun(coded(10), 3, NOW, "it worked").ok, false, "too early");
     assert.equal(G.canConfirmRun(coded(40), 3, NOW, "x").ok, false, "1 char");
-    assert.equal(G.canConfirmRun(st({ phase: "understood", phase_at: at(99) }), 3, NOW, "ok").ok, false);
-    assert.equal(G.canConfirmRun(st({ phase: "verified", phase_at: at(99) }), 3, NOW, "ok").ok, false);
+    assert.equal(G.canConfirmRun(coded(40), 3, NOW, "ok").ok, false, "\"ok\" is not a report");
+    assert.equal(G.canConfirmRun(coded(40), 3, NOW, "done").ok, false, "\"done\" is not a report");
+    assert.equal(
+      G.canConfirmRun(st({ phase: "coded", max_step: 2, phase_at: null }), 3, NOW, "it worked").ok,
+      false,
+      "no clock at all: refused, never waved through",
+    );
+    assert.equal(G.canConfirmRun(st({ phase: "understood", phase_at: at(99) }), 3, NOW, "it worked").ok, false);
+    assert.equal(G.canConfirmRun(st({ phase: "verified", phase_at: at(99) }), 3, NOW, "it worked").ok, false);
   });
   test("canSaveProgress needs verified and the last step", () => {
     assert.equal(G.canSaveProgress(st({ phase: "coded", max_step: 3 }), 3, NOW).ok, false);
@@ -685,3 +692,139 @@ const refused_old = (r, pattern) => {
   assert.equal(r.isError, true);
   assert.match(r.text, pattern);
 };
+
+// ---------- the rules reach the AI, and an old clock cannot be reused ----------
+describe("instructions to the AI, and the clock of the understanding question", () => {
+  test("initialize carries the short rules and points at my_courses", async () => {
+    const u = await learner();
+    const r = await fetch(base + "/mcp", {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        accept: "application/json, text/event-stream",
+        authorization: `Bearer ${u.token}`,
+      },
+      body: JSON.stringify({
+        jsonrpc: "2.0",
+        id: 1,
+        method: "initialize",
+        params: { protocolVersion: "2025-03-26", capabilities: {}, clientInfo: { name: "t", version: "1" } },
+      }),
+    });
+    assert.equal(r.status, 200);
+    const { result } = await r.json();
+    assert.match(result.instructions, /Call my_courses first/);
+    assert.match(result.instructions, /learner's own words/);
+    assert.equal(result.serverInfo.name, "ai-courses", "the normal reply is kept");
+  });
+
+  test("every lesson reply carries the standing rules, before the Gate line", async () => {
+    const u = await learner();
+    const r = await tool(u.token, "open_lesson", { course: COURSE });
+    accepted(r);
+    assert.match(r.text, /\[Always: teach one step, then STOP[\s\S]*\[Gate: phase=explain/);
+    assert.match(r.text, /Never say the code worked unless the learner tells you/);
+  });
+
+  test("serving step 1 again restarts the clock: an old stamp cannot let the AI answer at once", async () => {
+    S.env.GATE_MIN_EXPLAIN_SECONDS = "20";
+    try {
+      const u = await learner();
+      accepted(await tool(u.token, "open_lesson", { course: COURSE }));
+      ago(u, 2, 3600); // the first serve was an hour ago (an earlier session)
+      accepted(await tool(u.token, "open_lesson", { course: COURSE, step: 1 }));
+      const age = (Date.now() - Date.parse(row(u, 2).phase_at)) / 1000;
+      assert.ok(age < 10, `the clock was restarted, it is ${age}s old`);
+      refused(
+        await tool(u.token, "check_answer", { course: COURSE, learner_answer: "it can take actions" }),
+        /Too early/,
+      );
+    } finally {
+      S.env.GATE_MIN_EXPLAIN_SECONDS = "0";
+    }
+  });
+
+  test("a report of \"ok\" or \"done\" is refused; real words are accepted", async () => {
+    S.env.GATE_MIN_RUN_SECONDS = "0";
+    const u = await learner();
+    accepted(await tool(u.token, "open_lesson", { course: COURSE }));
+    accepted(await tool(u.token, "check_answer", { course: COURSE, learner_answer: "it can take actions" }));
+    accepted(await tool(u.token, "open_lesson", { course: COURSE, step: 2 }));
+    accepted(await tool(u.token, "get_code", { course: COURSE, lesson: 2 }));
+    refused(await tool(u.token, "check_run", { course: COURSE, learner_report: "ok" }), /report is missing/);
+    refused(await tool(u.token, "check_run", { course: COURSE, learner_report: "done" }), /report is missing/);
+    accepted(await tool(u.token, "check_run", { course: COURSE, learner_report: "it printed the answer" }));
+    assert.equal(phase(u, 2), "verified");
+  });
+});
+
+// ---------- a learner comes back after a break: a NEW session, the AI remembers nothing ----------
+describe("coming back after a break", () => {
+  const DAYS = (n) => new Date(Date.now() - n * 24 * 3600 * 1000).toISOString();
+  const toCoded = async (u) => {
+    accepted(await tool(u.token, "open_lesson", { course: COURSE }));
+    accepted(await tool(u.token, "check_answer", { course: COURSE, learner_answer: "it can take actions" }));
+    accepted(await tool(u.token, "open_lesson", { course: COURSE, step: 2 }));
+    accepted(await tool(u.token, "get_code", { course: COURSE, lesson: 2 }));
+  };
+
+  test("two days later the reply says it is a new session and what to do first; a fresh reply does not", async () => {
+    const u = await learner();
+    accepted(await tool(u.token, "open_lesson", { course: COURSE }));
+    row(u, 2).updated_at = DAYS(2);
+    const back = await tool(u.token, "open_lesson", { course: COURSE });
+    accepted(back);
+    assert.match(back.text, /\[Returning learner: .*about 2 days ago/s);
+    assert.match(back.text, /call check_project ONCE/);
+    assert.match(back.text, /Never write again a file that is already in the folder/);
+    const again = await tool(u.token, "open_lesson", { course: COURSE });
+    accepted(again);
+    assert.doesNotMatch(again.text, /Returning learner/, "the stamp was refreshed by the call before");
+  });
+
+  test("code already handed out (coded): the AI must look at the folder, not write everything again", async () => {
+    const u = await learner();
+    await toCoded(u);
+    row(u, 2).updated_at = DAYS(2);
+    const back = await tool(u.token, "open_lesson", { course: COURSE });
+    accepted(back);
+    assert.match(back.text, /\[Resuming: last time the learner stopped at step 2/);
+    assert.match(back.text, /files are probably in the learner's project folder/);
+    assert.match(back.text, /BEFORE you write anything/);
+    assert.match(back.text, /Returning learner/);
+    assert.equal(gate(back.text), "coded");
+  });
+
+  test("already ran the code (verified): go on with the tests that are left", async () => {
+    S.env.GATE_MIN_RUN_SECONDS = "0";
+    const u = await learner();
+    await toCoded(u);
+    accepted(await tool(u.token, "check_run", { course: COURSE, learner_report: "it printed the answer" }));
+    row(u, 2).updated_at = DAYS(3);
+    const back = await tool(u.token, "open_lesson", { course: COURSE });
+    accepted(back);
+    assert.match(back.text, /already ran the code/);
+    assert.match(back.text, /about 3 days ago/);
+  });
+
+  test("my_courses names the folder to check only when there is real progress", async () => {
+    const fresh = await learner({ lessonsDone: 0 });
+    const first = await tool(fresh.token, "my_courses", {});
+    assert.doesNotMatch(first.text, /Project folder: /);
+    accepted(await tool(fresh.token, "open_lesson", { course: COURSE })); // only step 1 of the first lesson: no progress yet
+    const still = await tool(fresh.token, "my_courses", {});
+    assert.doesNotMatch(still.text, /Project folder: /);
+    const back = await learner(); // one finished lesson
+    const withProgress = await tool(back.token, "my_courses", {});
+    assert.match(withProgress.text, /Project folder: /);
+  });
+
+  test("the full rules have a section for the learner who comes back", async () => {
+    const u = await learner();
+    const r = await tool(u.token, "my_courses", {});
+    assert.match(r.text, /Coming back after a break \(a new session, even days later\)/);
+    assert.match(r.text, /Do NOT write them again/);
+    const brief = await tool(u.token, "my_courses", { brief: true });
+    assert.match(brief.text, /Coming back after a break/);
+  });
+});

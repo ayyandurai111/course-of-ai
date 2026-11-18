@@ -13,7 +13,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { createD1 } from "../shims/d1-sqlite.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
-const SCHEMA = ["0001_schema.sql", "0002_payments.sql", "0003_country_prices.sql", "0005_course_duration.sql", "0006_trial_enrollments.sql"]
+const SCHEMA = ["0001_schema.sql", "0002_payments.sql", "0003_country_prices.sql", "0005_course_duration.sql", "0006_trial_enrollments.sql", "0007_lessons_start_at_1.sql", "0008_drop_exercise.sql", "0009_lesson_gates.sql"]
   .map((f) => readFileSync(join(root, "migrations", f), "utf8"))
   .join("\n");
 const SITE = "https://site.test";
@@ -84,6 +84,7 @@ function freshDb() {
     DB: d1,
     TEST_AUTH_URL: authUrl,
     ADMIN_EMAILS: "boss@example.com",
+    GATES: "off", // the locks have their own tests (gates.test.mjs); these attack tests target auth, payments and the trial
     RAZORPAY_KEY_ID: "rzp_test_abc",
     RAZORPAY_KEY_SECRET: KEY_SECRET,
     RAZORPAY_WEBHOOK_SECRET: WH_SECRET,

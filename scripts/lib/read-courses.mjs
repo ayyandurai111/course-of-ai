@@ -76,6 +76,11 @@ function readCourse(root, courseId) {
     .filter((n) => /^lesson-\d+-/.test(n))
     .sort()
     .map((folder) => readLesson(courseId, courseDir, folder));
+  // A lesson needs an explanation (step 1) AND a coding step (step 2): the server hands the code out only after step 2 is
+  // taught, so a lesson with one step could never be finished (the learner would be stuck in front of a locked lesson).
+  for (const l of lessons)
+    if (l.steps.length < 2)
+      throw new Error(`courses/${courseId}/lesson-${l.number}: needs at least 2 steps ("## ..." headings), found ${l.steps.length}`);
   const numbers = lessons.map((l) => l.number);
   if (numbers.some((n, i) => n !== i + 1))
     throw new Error(

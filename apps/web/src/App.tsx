@@ -234,8 +234,8 @@ export default function App() {
         }}
       />
       {body}
-      {/* The dashboard is an app screen: no footer there, on any device. */}
-      {!showsDashboard && <LegalLinks />}
+      {/* The dashboard is an app screen: no footer there, on any device. The admin panel is one too. */}
+      {!showsDashboard && !admin && <LegalLinks />}
     </>
   );
 }

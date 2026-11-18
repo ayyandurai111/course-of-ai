@@ -3,6 +3,14 @@ export class McpServer {
   constructor(opts) {
     this.opts = opts;
     this.tools = new Map();
+    // Like the real mcp-lite: the JSON-RPC methods live in a table the server code may wrap.
+    this.methods = {
+      initialize: async () => ({
+        protocolVersion: "2025-03-26",
+        capabilities: { tools: {} },
+        serverInfo: { name: opts.name, version: opts.version },
+      }),
+    };
   }
   tool(name, def) {
     this.tools.set(name, def);
@@ -17,12 +25,7 @@ export class StreamableHttpTransport {
         });
       if (req.method !== "POST") return new Response("Method Not Allowed", { status: 405 });
       const msg = await req.json();
-      if (msg.method === "initialize")
-        return reply(msg.id, {
-          protocolVersion: "2025-03-26",
-          capabilities: { tools: {} },
-          serverInfo: { name: server.opts.name, version: server.opts.version },
-        });
+      if (msg.method === "initialize") return reply(msg.id, await server.methods.initialize(msg.params, {}));
       if (msg.method === "tools/list") {
         return reply(msg.id, {
           tools: [...server.tools].map(([name, t]) => ({
