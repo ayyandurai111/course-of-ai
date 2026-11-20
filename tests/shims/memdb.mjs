@@ -58,6 +58,8 @@ const SCHEMA = {
       "phase",
       "phase_at",
       "max_step",
+      // migration 0010: the understanding question was handed out
+      "asked_at",
       "check_answer",
       "run_report",
     ],
@@ -121,6 +123,7 @@ const DEFAULTS = {
     phase: "explain",
     phase_at: null,
     max_step: 1,
+    asked_at: null,
     check_answer: null,
     run_report: null,
   }),

@@ -15,10 +15,11 @@ import { D1Dialect } from "kysely-d1";
 import type { Env } from "./env.ts";
 import { clientIp, jsonResponse } from "./http.ts";
 import { tooMany } from "./ratelimit.ts";
-import { testLoginEnabled, testLoginPlugin } from "./testLogin.ts";
 
 export const AUTH_BASE_PATH = "/api/auth";
 export const MCP_PATH = "/mcp";
+/** How long an OAuth access token for an AI app lives (seconds). */
+export const ACCESS_TOKEN_SECONDS = 30 * 60;
 /** The page on the website that asks "Allow this app?". Better Auth sends the browser there. */
 export const CONSENT_PATH = "/oauth/consent";
 /** The page that shows "Continue with Google" to an AI app that is asking to connect. Better Auth sends signed-out AI apps there. */
@@ -102,9 +103,15 @@ export function createAuth(env: Env, origin: string) {
       },
     },
     plugins: [
-      // Only when TEST_LOGIN_ENABLED=true (never on the live site). See server/testLogin.ts.
-      ...(testLoginEnabled(env) ? [testLoginPlugin(env)] : []),
-      jwt(),
+      // The jwt plugin also lets a signed-in website session mint a JWT (GET /api/auth/token, and a `set-auth-jwt`
+      // header on every /get-session answer). Such a token must NEVER work at /mcp. Three walls keep it out:
+      //   1. the header is switched off (the website does not use it);
+      //   2. its audience is pinned to an address that is not /mcp (before, it relied on the library default,
+      //      which could change in an upgrade). The issuer is NOT pinned here: Better Auth signs the real OAuth
+      //      access tokens with this same issuer, so it must stay the library default (.../api/auth).
+      //   3. personFromAccessToken below demands the `at+jwt` token type and a client_id, which only the
+      //      OAuth server's access tokens carry.
+      jwt({ disableSettingJwtHeader: true, jwt: { audience: `${origin}${AUTH_BASE_PATH}/site-session` } }),
       mcp({
         loginPage: LOGIN_PATH,
         consentPage: CONSENT_PATH,
@@ -115,6 +122,9 @@ export function createAuth(env: Env, origin: string) {
         allowUnauthenticatedClientRegistration: true,
         clientRegistrationDefaultApplicationType: "infer",
         scopes: ["openid", "profile", "email", "offline_access"],
+        // A JWT access token cannot be recalled, so keep it short: a revoked grant stops working within half an hour
+        // (the enrollment is checked on every call anyway). Apps renew it silently with their refresh token.
+        accessTokenExpiresIn: ACCESS_TOKEN_SECONDS,
       }),
     ],
   });
@@ -319,9 +329,14 @@ export async function personFromAccessToken(
     const { payload } = await jwtVerify(token, keys, {
       issuer: issuerOf(origin),
       audience: `${origin}${MCP_PATH}`,
+      // Only asymmetric signatures (never "none" or a shared-secret HS*), and only the OAuth server's access-token
+      // type. A JWT minted for a website session has neither the type nor a client_id.
+      algorithms: ["EdDSA", "ES256", "RS256"],
+      typ: "at+jwt",
     });
     const id = typeof payload.sub === "string" ? payload.sub : "";
     if (!id) return null;
+    if (typeof payload.client_id !== "string" || !payload.client_id) return null;
     const row = await env.DB.prepare(
       "SELECT id, email, email_verified AS emailVerified, created_at AS createdAt FROM users WHERE id = ?",
     )

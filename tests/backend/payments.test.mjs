@@ -28,7 +28,7 @@ beforeEach(async () => {
   d1.sqlite.exec(mig("0006_trial_enrollments.sql"));
   d1.sqlite.exec(mig("0007_lessons_start_at_1.sql"));
   d1.sqlite.exec(mig("0008_drop_exercise.sql"));
-  d1.sqlite.exec(mig("0009_lesson_gates.sql"));
+  d1.sqlite.exec(mig("0009_lesson_gates.sql")); d1.sqlite.exec(mig("0010_question_asked.sql"));
   d1.sqlite.exec(`
     INSERT INTO users (id, email) VALUES ('${A.id}', '${A.email}'), ('${B.id}', '${B.email}');
     INSERT INTO courses (id, title, published, price_cents, currency) VALUES

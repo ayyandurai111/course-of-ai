@@ -37,6 +37,7 @@ import {
   MAX_ANSWER_STORED,
   MAX_REPORT_STORED,
   atLeast,
+  canAskQuestion,
   canConfirmRun,
   canConfirmUnderstood,
   canGetCode,
@@ -72,12 +73,15 @@ const fail = (text: string): Reply => ({ content: [{ type: "text", text }], isEr
 // only sample: lessons 1 to FREE_TRIAL_LAST_LESSON are free, the rest needs an enrollment.
 type Caller = { userId: string; enrolled: string[]; trial: string[] };
 
-async function authenticateCaller(req: Request): Promise<Caller | null> {
+// "bad_token" = a token WAS sent but is no good: expired, altered, from before the database was reset, or its learner
+// no longer exists. The 401 then says error="invalid_token" so the AI app throws the old token away and signs in again,
+// instead of staying "connected" with a token that can never work. Plain null = no token, or no course access.
+async function authenticateCaller(req: Request): Promise<Caller | "bad_token" | null> {
   // The only credential is an OAuth access token, issued by our own OAuth server when the learner
   // signs in and clicks Allow. Its signature, issuer, audience and expiry are checked (see betterAuth.ts).
   // This is the one door an OAuth app's token is meant for.
   const user = await authenticate(req, { door: "mcp" });
-  if (!user) return null;
+  if (!user) return /^bearer\s+\S/i.test(req.headers.get("authorization") ?? "") ? "bad_token" : null;
   const userId = user.id;
 
   // Testing: an admin has every course open, free, published or not. No enrollment row is needed or written.
@@ -111,6 +115,7 @@ async function authenticateCaller(req: Request): Promise<Caller | null> {
 
 type LessonRow = {
   number: number;
+  title: string;
   header: string;
   steps: string[];
   files: Record<string, string>;
@@ -177,7 +182,7 @@ const nameIn = (pos: Position, n: number | undefined) =>
 
 // ---- Lesson locks (the rules are in gates.ts; this is where they meet the database) ----
 
-const GATE_COLUMNS = "last_step, total_steps, phase, phase_at, max_step, check_answer, run_report";
+const GATE_COLUMNS = "last_step, total_steps, phase, phase_at, max_step, asked_at, check_answer, run_report";
 const lockedOut = fail("The lesson could not be checked right now. Please try again in a moment.");
 type StateKey = { userId: string; course: string; lesson: number };
 // The stored lock state of one lesson. Fail CLOSED: if the database cannot answer, nobody passes a lock on a guess.
@@ -272,10 +277,37 @@ function resumeAdvice(phase: string | undefined): string {
   return "";
 }
 
-function stepHint(step: number, total: number): string {
+// Step 1 of every lesson ends with ONE short section ("### Before the ...") that holds the understanding question. The server hands
+// out the explanation first and that last section only after the learner replied (ask_question): two stop points, no "wait" rule needed.
+// A step 1 without such a section (an old or custom lesson) cannot be split: it is served whole, as before.
+function splitStepOne(text: string): { content: string; question: string } | null {
+  const at = text.lastIndexOf("\n### ");
+  if (at < 0) return null;
+  const question = text.slice(at + 1).trim();
+  if (!/Teacher note:\s*Ask/i.test(question)) return null;
+  // The story's own teacher note says "then ask the learner ...". In the explanation reply nobody is asked anything yet.
+  const content = text
+    .slice(0, at)
+    .replace(
+      /^(## Step 1:[^\n]*\n)Teacher note:[^\n]*/,
+      "$1Teacher note: Tell this in short plain words, like a story. Do not ask the learner anything in this reply: the question comes next, after they reply.",
+    )
+    .trim();
+  return { content, question };
+}
+// The lesson header says "End it with the ONE understanding question and WAIT". In the explanation reply that is not true yet.
+const headerForExplanation = (header: string) =>
+  header.replace(
+    "End it with the ONE understanding question and WAIT for the learner's own answer.",
+    "Do not ask the question yet: ask_question hands it out after the learner replies.",
+  );
+
+function stepHint(step: number, total: number, explanationOnly = false): string {
   const of = `Step ${step} of ${total}`;
+  if (step === 1 && explanationOnly)
+    return `[${of}. Part 1 of 2: explain this to the learner in 4-6 short plain sentences. No code and no question yet. When the learner replies, call ask_question with their own words.]`;
   if (step === 1)
-    return `[${of}. Teach it in short plain words with NO code. End with the ONE understanding question, then STOP and wait for the learner. Step 2 stays locked until they answer and you call unlock_code with their words (check_answer also works).]`;
+    return `[${of}. Your next message has TWO parts. Part 1: explain this step in 4-6 short plain sentences, NO code. Part 2: its ONE understanding question. Then STOP: call no tool until the learner answers (the [Gate] line below says what comes next).]`;
   if (step === 2 && total === 2)
     return `[${of}, the last one. Teach it, call get_code, write the files yourself, give the exact run commands, then STOP and wait for the learner to say what they saw. Then call check_run, and then mark_done.]`;
   if (step === 2)
@@ -290,7 +322,22 @@ function buildHandler({ userId, enrolled, trial }: Caller) {
   const mcp = new McpServer({
     name: "ai-courses",
     version: "2.0.0",
-    schemaAdapter: (schema) => z.toJSONSchema(schema as z.ZodType),
+    // Plain, small schemas for every AI app: no "$schema" line and no huge default minimum on integers.
+    // Some model families (Gemini, small open models) reject or choke on those keywords.
+    schemaAdapter: (schema) => {
+      const json = z.toJSONSchema(schema as z.ZodType) as Record<string, unknown>;
+      delete json.$schema;
+      const clean = (node: unknown): void => {
+        if (Array.isArray(node)) return node.forEach(clean);
+        if (node && typeof node === "object") {
+          const o = node as Record<string, unknown>;
+          if (o.minimum === -Number.MAX_SAFE_INTEGER) delete o.minimum;
+          Object.values(o).forEach(clean);
+        }
+      };
+      clean(json);
+      return json;
+    },
   });
   // The MCP initialize reply can carry "instructions" for the AI. mcp-lite (0.8) leaves the field out, so it is added here.
   // AI apps that never call my_courses still get the short rules; they are repeated at the end of every lesson reply.
@@ -524,7 +571,7 @@ function buildHandler({ userId, enrolled, trial }: Caller) {
         }
         number = current;
       }
-      const lesson = await getLesson(args.course, number, ["header", "steps"]);
+      const lesson = await getLesson(args.course, number, ["title", "header", "steps"]);
       if (!lesson) return noLesson(number);
       const paid = paidOnly(args.course, lesson.number);
       if (paid) return paid;
@@ -569,6 +616,8 @@ function buildHandler({ userId, enrolled, trial }: Caller) {
         const gate = canServeStep(state, total, Date.now(), step, gates);
         if (!gate.ok) return fail(gate.message);
       }
+      // Step 1 comes in two replies (explanation, then the question) while the question is not handed out yet.
+      const split = step === 1 && gated && state.phase === "explain" && !state.asked_at ? splitStepOne(lesson.steps[0]) : null;
       // Remember the step (and how far the learner got), so the next session and the website can pick up from here.
       let after = state;
       if (gated) {
@@ -577,7 +626,14 @@ function buildHandler({ userId, enrolled, trial }: Caller) {
         // The clock for the understanding question starts when step 1 is SERVED (again each time it is served). An old
         // stamp from an earlier session must not let a model answer at once, before the learner has read it.
         const stamp = step === 1 && state.phase === "explain";
-        after = { ...state, max_step: maxStep, phase_at: stamp ? now : state.phase_at };
+        // A step 1 that cannot be split is served whole, so its question is handed out with it.
+        const askedNow = stamp && !split && !state.asked_at;
+        after = {
+          ...state,
+          max_step: maxStep,
+          phase_at: stamp ? now : state.phase_at,
+          asked_at: askedNow ? now : state.asked_at,
+        };
         if (!row || row.last_step !== step || maxStep !== state.max_step || stamp) {
           const { error } = await db.from("lesson_state").upsert({
             user_id: userId,
@@ -588,6 +644,7 @@ function buildHandler({ userId, enrolled, trial }: Caller) {
             updated_at: now,
             max_step: maxStep,
             ...(stamp ? { phase_at: now } : {}),
+            ...(askedNow ? { asked_at: now } : {}),
           });
           if (error) return lockedOut;
         }
@@ -619,10 +676,14 @@ function buildHandler({ userId, enrolled, trial }: Caller) {
           `[Resuming: last time the learner stopped at step ${step} of ${total}. Tell them so, and ask if they want to continue from step ${step} or start again from step 1 (open_lesson with step 1). If they want to start again, call open_lesson with step 1 now.${resumeAdvice(state.phase)}]`,
         );
       }
-      if (step === 1) parts.push(lesson.header);
-      parts.push(lesson.steps[step - 1]);
+      // The learner must always see which lesson this is. Step 1 carries the lesson heading in its header; a later step (or a
+      // resumed lesson) has no header, so a one-line title is added. Both say: show the title first.
+      if (step === 1)
+        parts.push((split ? headerForExplanation(lesson.header) : lesson.header).replace(/^(# .*)$/m, "$1\n[Show this title first.]"));
+      else parts.push(`# ${lesson.title}\n[Show this title first. Step ${step} of ${total}.]`);
+      parts.push(split ? split.content : lesson.steps[step - 1]);
       if (gated) {
-        parts.push(stepHint(step, total));
+        parts.push(stepHint(step, total, !!split));
         parts.push(STANDING_RULES);
         parts.push(statusLine(after, total));
       } else if (step < total) {
@@ -828,7 +889,7 @@ function buildHandler({ userId, enrolled, trial }: Caller) {
   // The lesson the learner is on, with its lock state. Used by the two confirm tools.
   async function gateTarget(
     course: string,
-  ): Promise<{ key: StateKey; total: number; state: GateState } | Reply> {
+  ): Promise<{ key: StateKey; total: number; state: GateState; steps: string[] } | Reply> {
     const pos = await loadPosition(userId, course);
     if (isReply(pos)) return pos;
     const number = pickCurrent(pos);
@@ -840,10 +901,43 @@ function buildHandler({ userId, enrolled, trial }: Caller) {
     const key = { userId, course, lesson: number };
     const loaded = await loadGateState(key);
     if ("content" in loaded) return loaded;
-    return { key, total: lesson.steps.length, state: loaded.state };
+    return { key, total: lesson.steps.length, state: loaded.state, steps: lesson.steps as string[] };
   }
   const gatesOff = () =>
     ok("The lesson locks are switched off on this server, so there is nothing to confirm. Carry on with the lesson.");
+
+  tool("ask_question", {
+    description:
+      "Step 1 of a lesson comes in two replies. open_lesson gives the explanation only. Call this ONLY after you explained it and the learner REPLIED (even a few words, such as that they understood or a doubt you then cleared). " +
+      "Pass their own words in learner_reply (never your own words). It returns the ONE understanding question: ask it, then STOP and wait for the answer. " +
+      "The server refuses it when it comes too soon after the explanation, so there is no point in calling it early.",
+    inputSchema: z.object({ course: courseArg, learner_reply: wordsArg }),
+    handler: async (args: { course: string; learner_reply: string }) => {
+      if (!has(args.course)) return noCourse(args.course);
+      if (gates.off) return gatesOff();
+      const t = await gateTarget(args.course);
+      if ("content" in t) return t;
+      const again = t.state.phase === "explain" && !!t.state.asked_at;
+      if (!again) {
+        const gate = canAskQuestion(t.state, t.total, Date.now(), args.learner_reply, gates);
+        if (!gate.ok) return fail(gate.message);
+      }
+      const now = new Date().toISOString();
+      let next: GateState = t.state;
+      if (!again) {
+        const bad = await setPhase(t.key, "explain", { asked_at: now, phase_at: now });
+        if (bad) return bad;
+        next = { ...t.state, asked_at: now, phase_at: now };
+      }
+      const split = splitStepOne(t.steps[0] ?? "");
+      return ok(
+        (split
+          ? split.question
+          : "Step 1 has no separate question section: ask the ONE understanding question that step 1 ends with (call open_lesson with step 1 to read it again).") +
+          `\n\n[Ask this ONE question now, in the learner's own language, then STOP and wait. When they answer, call unlock_code with their own words (check_answer also works).]\n\n${statusLine(next, t.total)}`,
+      );
+    },
+  });
 
   tool("check_answer", {
     description:
@@ -1206,7 +1300,7 @@ const serve = async (c: { req: { raw: Request } }) => {
   // Cheap check first, before any sign-in call: a body that says it is huge is refused at once.
   if (Number(req.headers.get("content-length") ?? 0) > MAX_BODY_BYTES)
     return jsonResponse({ error: "Request too large." }, 413);
-  let caller: Caller | null;
+  let caller: Caller | "bad_token" | null;
   try {
     caller = await authenticateCaller(req);
   } catch (e) {
@@ -1222,6 +1316,17 @@ const serve = async (c: { req: { raw: Request } }) => {
       },
       401,
       { "WWW-Authenticate": `Bearer realm="ai-courses", resource_metadata="${metadataUrl(req)}"` },
+    );
+  }
+  if (caller === "bad_token") {
+    return jsonResponse(
+      { error: "Your sign-in is no longer valid. Sign in again to reconnect." },
+      401,
+      {
+        "WWW-Authenticate":
+          `Bearer realm="ai-courses", error="invalid_token", ` +
+          `error_description="The access token is expired, revoked or unknown", resource_metadata="${metadataUrl(req)}"`,
+      },
     );
   }
   // A learner reads a lesson step every few seconds at most. This stops scripts that pull every lesson at once.

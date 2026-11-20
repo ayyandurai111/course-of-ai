@@ -404,6 +404,21 @@ describe("AI apps: our own OAuth server and the /mcp door", () => {
       env,
     );
     assert.notEqual(again.status, 200);
+
+    // The database is wiped (or the learner deleted) while the app still holds its token. The app must be told the token
+    // is invalid, not just "sign in required", so it throws the token away and signs in again.
+    const noToken = await rpc(null);
+    assert.equal(noToken.status, 401);
+    assert.ok(!/invalid_token/.test(noToken.headers.get("www-authenticate")), "no token sent: not 'invalid'");
+    const stale = await rpc(tokens.access_token);
+    assert.equal(stale.status, 200, "still valid before the wipe");
+    env.DB.sqlite.prepare("DELETE FROM users").run();
+    const afterWipe = await rpc(tokens.access_token);
+    assert.equal(afterWipe.status, 401, "a token of a deleted learner is refused");
+    assert.match(afterWipe.headers.get("www-authenticate"), /error="invalid_token"/);
+    assert.match(afterWipe.headers.get("www-authenticate"), /resource_metadata=/);
+    const garbage = await rpc("not.a.token");
+    assert.match(garbage.headers.get("www-authenticate"), /error="invalid_token"/);
   });
 
   test("Deny sends the app back with an error, and no token", async () => {
@@ -641,217 +656,137 @@ describe("the migration keeps the learners that already exist", () => {
   });
 });
 
-describe("login page button: Open test account (a learner who owns every course)", () => {
-  const fresh = (flag) => {
+describe("no test-account login exists", () => {
+  // The shared "Open test account" login was removed: it handed every paid course out for free.
+  // Whatever the old switch is set to, Google is the only way in.
+  const mkEnv = (extra = {}) => {
     const db = createD1();
     for (const f of readdirSync(new URL("../../migrations/", import.meta.url))
       .filter((n) => n.endsWith(".sql"))
       .sort())
       db.sqlite.exec(mig(f));
-    db.sqlite.exec(
-      `INSERT INTO courses (id, title, description, published, price_cents, currency) VALUES
-         ('free-one', 'Free one', 'x', 1, 0, 'inr'),
-         ('paid-one', 'Paid one', 'x', 1, 250000, 'inr'),
-         ('hidden-one', 'Hidden one', 'x', 0, 250000, 'inr');
-       INSERT INTO lessons (course_id, number, title, header, steps, files) VALUES
-         ('paid-one', 0, 'L0', 'h', '["a"]', '{}'), ('paid-one', 2, 'L2', 'h', '["a"]', '{}');`,
-    );
-    const e = {
-      DB: db,
-      BETTER_AUTH_SECRET: SECRET,
-      GOOGLE_CLIENT_ID: "x",
-      GOOGLE_CLIENT_SECRET: "y",
-      ADMIN_EMAILS: "boss@example.com",
+    return {
+      db,
+      e: {
+        DB: db,
+        BETTER_AUTH_SECRET: SECRET,
+        GOOGLE_CLIENT_ID: "x",
+        GOOGLE_CLIENT_SECRET: "y",
+        ADMIN_EMAILS: "boss@example.com",
+        ...extra,
+      },
     };
-    if (flag !== undefined) e.TEST_LOGIN_ENABLED = flag;
-    return { db, e };
   };
-  const hit = (e, method) =>
-    handleAuthRoute(
-      new Request(SITE + "/api/auth/test-login", {
-        method,
-        headers: { origin: SITE },
-      }),
-      e,
-    );
-  const status = async (e, cookie) =>
-    (
-      await handleAccount(
-        new Request(SITE + "/api/account", {
-          method: "POST",
-          headers: { "content-type": "application/json", cookie },
-          body: JSON.stringify({ action: "status" }),
-        }),
-        e,
-      )
-    ).json();
-  const cookieOf = (res) =>
-    res.headers
-      .getSetCookie()
-      .map((c) => c.split(";")[0])
-      .join("; ");
 
-  test("OFF by default: the addresses do not exist, so the button cannot show and nobody can call them", async () => {
-    for (const flag of [undefined, "", "false", "TRUE", "1"]) {
-      const { e } = fresh(flag);
-      assert.equal(
-        (await hit(e, "GET")).status,
-        404,
-        `GET with flag ${JSON.stringify(flag)}`,
-      );
-      const post = await hit(e, "POST");
-      assert.equal(post.status, 404, `POST with flag ${JSON.stringify(flag)}`);
-      assert.equal(
-        post.headers.getSetCookie().length,
-        0,
-        "no session cookie is ever set when it is off",
-      );
-    }
-  });
-
-  test("ON: the status address says so, and a POST signs in with a real session cookie", async () => {
-    const { e } = fresh("true");
-    const on = await hit(e, "GET");
-    assert.equal(on.status, 200);
-    assert.deepEqual(await on.json(), { enabled: true });
-    const res = await hit(e, "POST");
-    assert.equal(res.status, 200);
-    const cookie = cookieOf(res);
-    assert.match(cookie, /session_token=/);
-    const s = await status(e, cookie);
-    assert.equal(
-      s.isAdmin,
-      false,
-      "the test account is a learner, not an admin",
-    );
-  });
-
-  test("the test account owns every course, even unpublished ones, with open-ended access", async () => {
-    const { e, db } = fresh("true");
-    const s = await status(e, cookieOf(await hit(e, "POST")));
-    const byId = Object.fromEntries(s.courses.map((c) => [c.id, c]));
-    for (const id of ["free-one", "paid-one", "hidden-one"])
-      assert.equal(byId[id]?.enrolled, true, id + " is enrolled");
-    assert.equal(
-      byId["paid-one"].lessons.length,
-      2,
-      "paid lessons beyond the free trial are open",
-    );
-    assert.equal(byId["paid-one"].expiresAt, null);
-    assert.equal(
-      db.sqlite
-        .prepare("SELECT COUNT(*) n FROM enrollments WHERE source = 'manual'")
-        .get().n,
-      3,
-    );
-  });
-
-  test("clicking again is safe, reuses the same account, and picks up courses added later or switched off", async () => {
-    const { e, db } = fresh("true");
-    await hit(e, "POST");
-    db.sqlite.exec(
-      "INSERT INTO courses (id, title, description, published) VALUES ('later', 'Added later', 'x', 1)",
-    );
-    db.sqlite.exec(
-      "UPDATE enrollments SET status = 'revoked', expires_at = '2020-01-01T00:00:00.000Z' WHERE course_id = 'paid-one'",
-    );
-    const s = await status(e, cookieOf(await hit(e, "POST")));
-    assert.equal(
-      db.sqlite
-        .prepare(
-          "SELECT COUNT(*) n FROM users WHERE email = 'test-learner@course-of-ai.test'",
-        )
-        .get().n,
-      1,
-    );
-    assert.equal(
-      db.sqlite.prepare("SELECT COUNT(*) n FROM enrollments").get().n,
-      4,
-    );
-    for (const c of s.courses)
-      assert.equal(c.enrolled, true, c.id + " is enrolled again");
-  });
-
-  test("the test account can never start a payment: the server refuses (409) and no order or Razorpay call happens", async () => {
-    const { e, db } = fresh("true");
-    e.RAZORPAY_KEY_ID = "rzp_test_dummy";
-    e.RAZORPAY_KEY_SECRET = "dummy-secret";
-    const realFetch = globalThis.fetch;
-    const calls = [];
-    globalThis.fetch = async (url, ...rest) => {
-      calls.push(String(url));
-      return realFetch(url, ...rest);
-    };
-    try {
-      const cookie = cookieOf(await hit(e, "POST"));
-      // paid-one: "you already have it" (409). hidden-one is not for sale at all (404). Either way, no payment.
-      for (const [course, want] of [
-        ["paid-one", 409],
-        ["hidden-one", 404],
-      ]) {
-        const res = await handleAccount(
-          new Request(SITE + "/api/account", {
-            method: "POST",
-            headers: { "content-type": "application/json", cookie },
-            body: JSON.stringify({ action: "create_order", course }),
+  test("/api/auth/test-login answers 404 (GET and POST), sets no cookie and creates no user, even with the old flag on", async () => {
+    for (const flag of [undefined, "true"]) {
+      const { e, db } = mkEnv(flag ? { TEST_LOGIN_ENABLED: flag } : {});
+      for (const method of ["GET", "POST"]) {
+        const res = await handleAuthRoute(
+          new Request(SITE + "/api/auth/test-login", {
+            method,
+            headers: { origin: SITE },
           }),
           e,
         );
-        assert.equal(res.status, want, course + " answered " + res.status);
-        if (want === 409)
-          assert.match((await res.json()).error, /already have this course/i);
+        assert.equal(res.status, 404, `${method} flag=${flag}`);
+        assert.equal(res.headers.getSetCookie().length, 0);
       }
       assert.equal(
-        db.sqlite.prepare("SELECT COUNT(*) n FROM orders").get().n,
+        db.sqlite.prepare("SELECT COUNT(*) n FROM users").get().n,
         0,
-        "no order row was created",
+        "no account was created",
       );
-      assert.deepEqual(
-        calls.filter((u) => /razorpay/i.test(u)),
-        [],
-        "Razorpay was never contacted",
-      );
-    } finally {
-      globalThis.fetch = realFetch;
     }
   });
 
-  test("a foreign website cannot trigger the sign-in for someone else's browser", async () => {
-    const { e } = fresh("true");
-    const res = await handleAuthRoute(
-      new Request(SITE + "/api/auth/test-login", {
+  test("no test-login code, flag, button or account address is left in the source", () => {
+    const root = new URL("../../", import.meta.url);
+    const stale =
+      /test-login|testLogin|TEST_LOGIN_ENABLED|test-learner@|Open test account/;
+    const walk = (dir) =>
+      readdirSync(new URL(dir, root), { withFileTypes: true }).flatMap((d) =>
+        d.isDirectory()
+          ? d.name === "node_modules" || d.name === "dist"
+            ? []
+            : walk(`${dir}${d.name}/`)
+          : [`${dir}${d.name}`],
+      );
+    const hits = [
+      ...walk("server/"),
+      ...walk("functions/"),
+      ...walk("apps/web/src/"),
+      "wrangler.toml",
+      ".env.example",
+    ].filter((f) => stale.test(readFileSync(new URL(f, root), "utf8")));
+    assert.deepEqual(hits, []);
+  });
+});
+
+describe("ATTACK: a website session token must never open /mcp", () => {
+  const rpc = (token) =>
+    handleMcp(
+      new Request(SITE + "/mcp", {
         method: "POST",
-        headers: { origin: "https://evil.test" },
+        headers: {
+          "content-type": "application/json",
+          accept: "application/json, text/event-stream",
+          authorization: "Bearer " + token,
+        },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list", params: {} }),
       }),
-      e,
+      env,
     );
-    assert.ok(res.status >= 400, "status " + res.status);
-    assert.equal(res.headers.getSetCookie().length, 0);
+  const b64 = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
+
+  test("the website does not hand a JWT to the page (no set-auth-jwt header on /get-session)", async () => {
+    const zed = await learner("zed@example.com");
+    const res = await handleAuthRoute(
+      new Request(SITE + "/api/auth/get-session", { headers: { cookie: zed.cookie } }),
+      env,
+    );
+    assert.equal(res.status, 200);
+    assert.equal(res.headers.get("set-auth-jwt"), null);
   });
 
-  test("the test account is never an admin, and it does not touch other learners", async () => {
-    const { e, db } = fresh("true");
-    const now = new Date().toISOString();
-    db.sqlite
-      .prepare(
-        "INSERT INTO users (id, email, name, email_verified, created_at, updated_at) VALUES (?,?,?,?,?,?)",
-      )
-      .run(
-        "33333333-3333-4333-8333-333333333333",
-        "real@example.com",
-        "real",
-        1,
-        now,
-        now,
-      );
-    await hit(e, "POST");
-    assert.equal(
-      db.sqlite
-        .prepare(
-          "SELECT COUNT(*) n FROM enrollments WHERE user_id = '33333333-3333-4333-8333-333333333333'",
-        )
-        .get().n,
-      0,
+  test("a JWT minted for a signed-in website session is refused at /mcp", async () => {
+    const yan = await learner("yan@example.com");
+    const res = await handleAuthRoute(
+      new Request(SITE + "/api/auth/token", { headers: { cookie: yan.cookie } }),
+      env,
     );
+    assert.equal(res.status, 200, await res.clone().text());
+    const { token } = await res.json();
+    assert.match(token, /^[\w-]+\.[\w-]+\.[\w-]+$/);
+    assert.equal((await rpc(token)).status, 401);
+  });
+
+  test("even a token signed by OUR key with the exact issuer and audience of /mcp is refused unless it is a real OAuth access token", async () => {
+    // Simulates a library upgrade (or a mistake) that makes a website token carry the /mcp issuer and audience:
+    // the token type (at+jwt) and the client_id still keep it out.
+    const xan = await learner("xan@example.com");
+    const { token } = await getAuth(env, SITE).api.signJWT({
+      body: {
+        payload: { sub: xan.id, iss: SITE + "/api/auth", aud: SITE + "/mcp" },
+      },
+    });
+    assert.equal((await rpc(token)).status, 401);
+  });
+
+  test("alg:none and HS256 tokens with the right claims are refused", async () => {
+    const wil = await learner("wil@example.com");
+    const claims = {
+      sub: wil.id,
+      iss: SITE + "/api/auth",
+      aud: SITE + "/mcp",
+      client_id: "x",
+      exp: Math.floor(Date.now() / 1000) + 600,
+    };
+    const none = b64({ alg: "none", typ: "at+jwt" }) + "." + b64(claims) + ".";
+    assert.equal((await rpc(none)).status, 401);
+    const { createHmac } = await import("node:crypto");
+    const head = b64({ alg: "HS256", typ: "at+jwt" }) + "." + b64(claims);
+    const sig = createHmac("sha256", SECRET).update(head).digest("base64url");
+    assert.equal((await rpc(head + "." + sig)).status, 401);
   });
 });

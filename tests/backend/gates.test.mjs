@@ -36,12 +36,21 @@ async function seed() {
   for (const n of [1, 2]) await S.db.from("lessons").upsert(lesson(n, `Adv ${n}`));
 }
 let counter = 0;
+const ids = new Map(); // token -> user id
+// Most tests below are about the locks AFTER the question, so by default a learner who was handed only the explanation is
+// treated as having replied and been handed the question (what ask_question does). Tests of that step turn this off.
+let autoAsk = true;
+const markAsked = (token) => {
+  for (const r of S.db.tables.lesson_state)
+    if (r.user_id === ids.get(token) && r.phase === "explain" && !r.asked_at) r.asked_at = r.phase_at ?? new Date().toISOString();
+};
 async function signup(label = "user", email = `${label}${++counter}@example.com`) {
   const r = await fetch(base + "/auth/signup", {
     method: "POST",
     body: JSON.stringify({ email, password: "password123" }),
   });
   const { token, user } = await r.json();
+  ids.set(token, user.id);
   return { email, token, id: user.id };
 }
 async function enroll(u, course) {
@@ -65,7 +74,9 @@ async function tool(key, name, args = {}) {
   assert.equal(r.status, 200);
   const body = await r.json();
   assert.ok(!body.error, JSON.stringify(body.error));
-  return { text: body.result.content[0].text, isError: !!body.result.isError };
+  const out = { text: body.result.content[0].text, isError: !!body.result.isError };
+  if (autoAsk && name === "open_lesson" && !out.isError && /Part 1 of 2/.test(out.text)) markAsked(key);
+  return out;
 }
 const GOAL = "I want to build a coding agent that fixes failing tests.";
 // A learner who owns `course` and has a goal. `lessonsDone` lessons are already finished.
@@ -133,7 +144,7 @@ after(async () => {
 // ---------- the rules, as pure functions ----------
 describe("gates.ts (pure rules)", () => {
   const st = (o = {}) =>
-    G.toState({ phase: "explain", phase_at: new Date(0).toISOString(), max_step: 1, ...o });
+    G.toState({ phase: "explain", phase_at: new Date(0).toISOString(), max_step: 1, asked_at: new Date(0).toISOString(), ...o });
   const NOW = 1_000_000_000;
   const at = (s) => new Date(NOW - s * 1000).toISOString();
 
@@ -180,6 +191,25 @@ describe("gates.ts (pure rules)", () => {
     );
     assert.equal(G.canConfirmUnderstood(st({ phase_at: at(25) }), 3, NOW, undefined).ok, false);
   });
+  test("canConfirmUnderstood needs the question to have been handed out", () => {
+    assert.equal(G.canConfirmUnderstood(st({ phase_at: at(25), asked_at: null }), 3, NOW, "a real answer").ok, false);
+  });
+  test("canAskQuestion: phase, explanation served, time, the learner's reply", () => {
+    const open = (o = {}) => st({ phase_at: at(25), asked_at: null, ...o });
+    assert.equal(G.canAskQuestion(open(), 3, NOW, "ok, understood").ok, true);
+    assert.equal(G.canAskQuestion(open(), 3, NOW, "ok").ok, true, "two characters are enough");
+    assert.equal(G.canAskQuestion(open(), 3, NOW, "k").ok, false, "one character is not a reply");
+    assert.equal(G.canAskQuestion(open(), 3, NOW, " \u0000 ").ok, false);
+    assert.equal(G.canAskQuestion(open(), 3, NOW, undefined).ok, false);
+    assert.equal(G.canAskQuestion(open({ phase_at: at(5) }), 3, NOW, "ok, understood").ok, false, "too early");
+    assert.equal(G.canAskQuestion(open({ phase_at: null }), 3, NOW, "ok, understood").ok, false, "not served");
+    assert.equal(G.canAskQuestion(open({ phase: "understood" }), 3, NOW, "ok, understood").ok, false, "wrong phase");
+    assert.equal(G.canAskQuestion(open(), 3, NOW, "k", { ...G.DEFAULT_CONFIG, off: true }).ok, true);
+  });
+  test("the next action names ask_question until the question is handed out", () => {
+    assert.match(G.nextAction(st({ asked_at: null }), 3), /^teach step 1 .*NO question yet.*ask_question/s);
+    assert.match(G.nextAction(st(), 3), /^ask the ONE understanding question .*unlock_code/s);
+  });
   test("canConfirmRun: phase, time, report length", () => {
     const coded = (s) => st({ phase: "coded", max_step: 2, phase_at: at(s) });
     assert.equal(G.canConfirmRun(coded(40), 3, NOW, "it worked").ok, true);
@@ -217,6 +247,7 @@ describe("gates.ts (pure rules)", () => {
       phase: "explain",
       phase_at: null,
       max_step: 1,
+      asked_at: null,
       check_answer: null,
       run_report: null,
     });
@@ -272,7 +303,7 @@ describe("the locks, through the MCP tools", () => {
     const u = await learner();
     refused(
       await tool(u.token, "check_answer", { course: COURSE, learner_answer: "a fine answer" }),
-      /Step 1 has not been taught yet/,
+      /question has not been asked yet/,
     );
     accepted(await tool(u.token, "open_lesson", { course: COURSE }));
 
@@ -357,6 +388,9 @@ describe("the locks, through the MCP tools", () => {
     assert.equal(gate(s1.text), "explain");
     assert.match(s1.text, /\[Gate: phase=explain, next required action=teach step 1/);
     assert.match(s1.text, /Step 1 of 3\./);
+    // small models skipped the explanation and asked the question at once: now the reply holds the explanation ONLY
+    assert.match(s1.text, /Part 1 of 2: explain this to the learner in 4-6 short plain sentences/);
+    assert.match(s1.text, /explain it in 4-6 short plain sentences, NO code, NO question yet/);
 
     // mark_done too early, at every stage
     refused(await tool(u.token, "mark_done", { course: COURSE }), /not finished/);
@@ -549,7 +583,7 @@ describe("the locks, through the MCP tools", () => {
     refused(await tool(b.token, "get_code", { course: COURSE, lesson: 2 }), /code is locked/);
     refused(
       await tool(b.token, "check_answer", { course: COURSE, learner_answer: "b's words" }),
-      /Step 1 has not been taught/,
+      /question has not been asked/,
     );
     assert.equal(phase(a, 2), "understood");
     assert.equal(row(b, 2), undefined);
@@ -663,6 +697,9 @@ describe("the locks, through the MCP tools", () => {
     assert.match(guide, /FIRST STOP POINT/);
     assert.match(guide, /SECOND STOP POINT/);
     assert.match(guide, /enforced by the server/);
+    assert.match(guide, /not an autonomous coding agent/); // agent-tuned free models tend to build ahead
+    const briefText = (await tool(u.token, "my_courses", { brief: true })).text;
+    assert.match(briefText, /not an autonomous coding agent/);
     const brief = (await tool(u.token, "my_courses", { brief: true })).text;
     assert.match(brief, /unlock_code/);
     assert.match(brief, /ship_and_next/);
@@ -826,5 +863,122 @@ describe("coming back after a break", () => {
     assert.match(r.text, /Do NOT write them again/);
     const brief = await tool(u.token, "my_courses", { brief: true });
     assert.match(brief.text, /Coming back after a break/);
+  });
+});
+
+// ---------- STOP 1 -> 2: the explanation first, the question only after the learner replied ----------
+describe("step 1 comes in two replies", () => {
+  const QUESTION = /Ask this one question and wait/;
+  test("open_lesson gives the explanation only; ask_question gives the question; both stops are locked", async () => {
+    autoAsk = false;
+    try {
+      const u = await learner();
+      const s1 = await tool(u.token, "open_lesson", { course: COURSE });
+      accepted(s1);
+      assert.doesNotMatch(s1.text, QUESTION, "the question is not in the explanation reply");
+      assert.doesNotMatch(s1.text, /End it with the ONE understanding question/, "the header does not promise a question yet");
+      assert.doesNotMatch(s1.text, /then ask the learner/i, "the story's own note does not ask anything either");
+      assert.match(s1.text, /Part 1 of 2/);
+      assert.match(s1.text, /call ask_question with their own words/);
+      assert.equal(row(u, 2).asked_at ?? null, null);
+      // the answer lock is closed until the question was handed out
+      refused(
+        await tool(u.token, "unlock_code", { course: COURSE, learner_answer: "a harness lets the model act" }),
+        /question has not been asked yet/,
+      );
+      refused(await tool(u.token, "open_lesson", { course: COURSE, step: 2 }), /Step 2 is locked/);
+      // too early, and a missing reply, are refused
+      S.env.GATE_MIN_EXPLAIN_SECONDS = "3600";
+      try {
+        refused(await tool(u.token, "ask_question", { course: COURSE, learner_reply: "ok, understood" }), /Too early/);
+      } finally {
+        S.env.GATE_MIN_EXPLAIN_SECONDS = "0";
+      }
+      refused(await tool(u.token, "ask_question", { course: COURSE, learner_reply: " " }), /reply is missing/);
+      assert.equal(row(u, 2).asked_at ?? null, null, "a refusal changes nothing");
+
+      const q = await tool(u.token, "ask_question", { course: COURSE, learner_reply: "ok, I understood" });
+      accepted(q);
+      assert.match(q.text, QUESTION);
+      assert.match(q.text, /then STOP/);
+      assert.equal(gate(q.text), "explain");
+      assert.match(q.text, /next required action=ask the ONE understanding question/);
+      assert.ok(row(u, 2).asked_at, "the time the question was handed out is stored");
+      // asking again (the reply was lost) gives the same question and keeps the clock
+      const stamp = row(u, 2).asked_at;
+      const again = await tool(u.token, "ask_question", { course: COURSE, learner_reply: "ok" });
+      accepted(again);
+      assert.match(again.text, QUESTION);
+      assert.equal(row(u, 2).asked_at, stamp);
+      // now the answer is accepted, and ask_question is closed
+      accepted(await tool(u.token, "unlock_code", { course: COURSE, learner_answer: "a harness lets the model act" }));
+      assert.equal(phase(u, 2), "coded");
+      refused(await tool(u.token, "ask_question", { course: COURSE, learner_reply: "ok, again" }), /already answered/);
+    } finally {
+      autoAsk = true;
+    }
+  });
+
+  test("the answer has its own clock, which starts when the question is handed out", async () => {
+    autoAsk = false;
+    try {
+      const u = await learner();
+      accepted(await tool(u.token, "open_lesson", { course: COURSE }));
+      accepted(await tool(u.token, "ask_question", { course: COURSE, learner_reply: "ok, understood" }));
+      S.env.GATE_MIN_EXPLAIN_SECONDS = "3600";
+      try {
+        refused(
+          await tool(u.token, "check_answer", { course: COURSE, learner_answer: "a fine answer" }),
+          /Too early/,
+        );
+        ago(u, 2, 7200);
+        accepted(await tool(u.token, "check_answer", { course: COURSE, learner_answer: "a fine answer" }));
+      } finally {
+        S.env.GATE_MIN_EXPLAIN_SECONDS = "0";
+      }
+    } finally {
+      autoAsk = true;
+    }
+  });
+
+  test("an old row (explanation seen, nothing about the question) still reaches the question", async () => {
+    autoAsk = false;
+    try {
+      const u = await learner();
+      S.db.tables.lesson_state.push({
+        user_id: u.id, course_id: COURSE, lesson: 2, last_step: 1, total_steps: 3,
+        updated_at: new Date().toISOString(), phase: "explain", phase_at: new Date(Date.now() - 600000).toISOString(), max_step: 1,
+      });
+      accepted(await tool(u.token, "ask_question", { course: COURSE, learner_reply: "ok, understood" }));
+      assert.ok(row(u, 2).asked_at);
+    } finally {
+      autoAsk = true;
+    }
+  });
+
+  test("a step 1 that cannot be split (no question section) is served whole, and counts as asked", async () => {
+    autoAsk = false;
+    try {
+      const u = await learner({ course: TWO, lessonsDone: 0 });
+      const s1 = await tool(u.token, "open_lesson", { course: TWO });
+      accepted(s1);
+      assert.match(s1.text, /One\./);
+      assert.ok(row(u, 1, TWO).asked_at, "the question went out with the step");
+      accepted(await tool(u.token, "check_answer", { course: TWO, learner_answer: "a fine answer" }));
+    } finally {
+      autoAsk = true;
+    }
+  });
+
+  test("every real lesson of every course splits into an explanation and a question", async () => {
+    for (const { course, lessons } of readCourses(join(root, "courses"))) {
+      for (const l of lessons) {
+        const text = l.steps[0];
+        const at = text.lastIndexOf("\n### ");
+        assert.ok(at > 0, `${course.id} lesson ${l.number}: step 1 has a last section`);
+        assert.match(text.slice(at), /Teacher note:\s*Ask this one question/, `${course.id} lesson ${l.number}`);
+        assert.ok(l.header.includes("End it with the ONE understanding question and WAIT for the learner's own answer."), `${course.id} lesson ${l.number}: header sentence`);
+      }
+    }
   });
 });

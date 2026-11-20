@@ -153,7 +153,7 @@ const openPanel = async (page) => {
 };
 
 const PAGES = [
-  // The login page. With the test-login switch OFF (the live site) there must be no test button at all.
+  // The login page has Google sign-in only: there must be no test-account button.
   {
     name: "login",
     path: "/login",
@@ -162,79 +162,7 @@ const PAGES = [
     act: async (page) => {
       await page.waitForTimeout(400);
       if ((await page.locator(".test-login").count()) !== 0)
-        throw new Error("test button shown while switched off");
-    },
-  },
-  // Switch ON: the button shows, is easy to tap, and one click opens the dashboard with every course unlocked.
-  {
-    name: "login-test-account",
-    path: "/login",
-    session: null,
-    testLogin: true,
-    expect: ".auth .test-login",
-    act: async (page) => {
-      const before = S.testLogin.clicks;
-      await page.locator(".auth .test-login").click();
-      await page.waitForURL("**/dashboard", { timeout: 8000 });
-      await page.waitForSelector(".dash", { timeout: 8000 });
-      if (S.testLogin.clicks !== before + 1)
-        throw new Error("the server did not get exactly one test login");
-      const text = await page.evaluate(() => document.body.innerText);
-      for (const title of ["AI Harness Engineering", "Advanced Agents"])
-        if (!text.includes(title))
-          throw new Error(`"${title}" is not in My courses after test login`);
-      if (/Sign in with your Google account/.test(text))
-        throw new Error("still on the login form");
-      // The test learner already owns everything, so no payment box may ever open for it.
-      const razorpay = [];
-      page.on(
-        "request",
-        (r) => /razorpay/i.test(r.url()) && razorpay.push(r.url()),
-      );
-      await page.goto(origin + "/courses/advanced-agents");
-      await page.waitForSelector(".buy-card .buy-btn", { timeout: 8000 });
-      const labels = await page.locator(".buy-card .buy-btn").allInnerTexts();
-      if (
-        labels.some((t) => /buy for/i.test(t)) ||
-        (await page.locator('a[href^="/checkout/"]').count())
-      )
-        throw new Error(
-          "a Buy button is shown to the test account: " + labels.join(" | "),
-        );
-      if (!labels.some((t) => /open in my courses/i.test(t)))
-        throw new Error("expected 'Open in My courses'");
-      await page.goto(origin + "/checkout/advanced-agents");
-      await page.waitForSelector("h1", { timeout: 8000 });
-      await page.waitForTimeout(500);
-      if (
-        !/already have this course/i.test(
-          await page.locator("h1").first().innerText(),
-        )
-      )
-        throw new Error("checkout did not say the course is already owned");
-      if (await page.getByRole("button", { name: /pay/i }).count())
-        throw new Error("checkout still shows a Pay button");
-      // Even a hand-made request is refused by the server (HTTP 409), and no payment is created.
-      // (payment keys are set only for this check, so the server gets as far as the "already owned" rule)
-      S.env.RAZORPAY_KEY_ID = "rzp_test_dummy";
-      S.env.RAZORPAY_KEY_SECRET = "dummy-secret";
-      const status = await page.evaluate(async () => {
-        const r = await fetch("/api/account", {
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify({
-            action: "create_order",
-            course: "advanced-agents",
-          }),
-        });
-        return r.status;
-      });
-      delete S.env.RAZORPAY_KEY_ID;
-      delete S.env.RAZORPAY_KEY_SECRET;
-      if (status !== 409)
-        throw new Error("create_order answered " + status + ", expected 409");
-      if (razorpay.length)
-        throw new Error("Razorpay was contacted: " + razorpay[0]);
+        throw new Error("test-account button is shown on the login page");
     },
   },
   { name: "landing", path: "/", session: null, expect: ".catalog .card" },
@@ -516,7 +444,6 @@ for (const [label, device] of DEVICES) {
         session,
       );
     }
-    S.testLogin.on = Boolean(pg.testLogin);
     await page.goto(origin + pg.path);
     try {
       await page.waitForSelector(pg.expect, { timeout: 8000 });
@@ -577,8 +504,6 @@ for (const [label, device] of DEVICES) {
       );
     }
     await page.close();
-    // The test button signs the browser in with cookies: do not let that leak into the next page.
-    if (pg.testLogin) await context.clearCookies();
   }
   summary.push(
     `${deviceBad === 0 ? "ok  " : "FAIL"} ${label} (${context ? PAGES.length : 0} pages)`,

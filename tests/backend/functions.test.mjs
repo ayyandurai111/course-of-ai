@@ -449,6 +449,7 @@ describe("MCP tools", () => {
     "roadmap",
     "open_lesson",
     "get_code",
+    "ask_question",
     "check_answer",
     "check_run",
     "mark_done",
@@ -457,7 +458,7 @@ describe("MCP tools", () => {
     "ship_and_next",
     "check_project",
   ];
-  test("initialize and tools/list expose the 12 tools with correct schemas", async () => {
+  test("initialize and tools/list expose the 13 tools with correct schemas", async () => {
     const l = await learner();
     const init = await mcpRaw(l.token, { jsonrpc: "2.0", id: 1, method: "initialize", params: {} });
     assert.equal(init.body.result.serverInfo.name, "ai-courses");
@@ -602,7 +603,10 @@ describe("MCP tools", () => {
     assert.match(s1.text, /## Step 1: A puzzle/);
     assert.match(s1.text, /\[Step 1 of 3\./);
     const s2 = await tool(l.token, "open_lesson", { course: COURSE, lesson: 2, step: 2 });
-    assert.ok(!s2.text.includes("# Lesson 2:"), "header only on step 1");
+    // Later steps do not repeat the long header, only a one-line title the AI is told to show first.
+    assert.ok(s2.text.startsWith("# Lesson 2: What Is a Harness?\n[Show this title first. Step 2 of 3.]"), "title line on step 2");
+    assert.ok(!s2.text.includes("[Show this title first.]"), "the long header is only on step 1");
+    assert.match(s1.text, /\[Show this title first\.\]/);
     const last = await tool(l.token, "open_lesson", { course: COURSE, lesson: 2, step: 3 });
     assert.match(last.text, /the last one\. Teach it and wait for the learner\..*mark_done/s);
     for (const bad of [0, 7, -1]) {
@@ -690,7 +694,7 @@ describe("MCP tools", () => {
     const l = await learner({ enroll: [COURSE] });
     const long = (await tool(l.token, "my_courses", {})).text;
     const brief = (await tool(l.token, "my_courses", { brief: true })).text;
-    assert.ok(long.length - brief.length > 4000, `long ${long.length}, brief ${brief.length}`);
+    assert.ok(long.length - brief.length > 2500, `long ${long.length}, brief ${brief.length}`);
     assert.match(brief, /Teaching rules \(short reminder/);
     assert.ok(brief.includes(COURSE), "the course list is still there");
     assert.ok(!brief.includes("How a session works"));

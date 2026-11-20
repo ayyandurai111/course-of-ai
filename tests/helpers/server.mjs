@@ -72,10 +72,6 @@ const json = (status, body, extra = {}) =>
     headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*", ...extra },
   });
 
-// Stand-in for the real /api/auth/test-login (server/testLogin.ts, tested on real SQLite in better-auth.test.mjs).
-// Off unless a test sets S.testLogin.on = true, like the real one is off unless TEST_LOGIN_ENABLED=true.
-const testLogin = { on: false, clicks: 0 };
-
 export async function startServer({ port = 0, webDir = null } = {}) {
   const account = await loadHandler("account", "handleAccount");
   const courses = await loadHandler("courses", "handleCourses");
@@ -115,33 +111,6 @@ export async function startServer({ port = 0, webDir = null } = {}) {
             app_metadata: { provider: user.provider ?? "google", providers: [user.provider ?? "google"] },
           }),
         );
-      }
-
-      if (path === "/api/auth/test-login") {
-        if (!testLogin.on) return send(res, json(404, { message: "not found" }));
-        if (req.method === "GET") return send(res, json(200, { enabled: true }));
-        if (req.method !== "POST") return send(res, json(405, { message: "no" }));
-        const email = "test-learner@course-of-ai.test";
-        let user = [...db.users.values()].find((u) => u.email === email);
-        if (!user) {
-          user = { id: randomUUID(), email, password: "x", created_at: new Date().toISOString() };
-          db.users.set(user.id, user);
-        }
-        // Every course, switched back on if it was off (what the real one does with one SQL statement).
-        const rows = db.tables.enrollments;
-        for (const c of await db.from("courses").select("id").then((r) => r.data ?? [])) {
-          const have = rows.find((e) => e.user_id === user.id && e.course_id === c.id);
-          if (have) Object.assign(have, { status: "active", expires_at: null });
-          else rows.push({ user_id: user.id, course_id: c.id, status: "active", source: "manual", payment_id: null, expires_at: null, created_at: new Date().toISOString() });
-        }
-        testLogin.clicks++;
-        const token = "jwt_" + randomBytes(12).toString("hex");
-        db.tokens.set(token, user.id);
-        const who = encodeURIComponent(JSON.stringify({ id: user.id, email }));
-        const ok = json(200, { ok: true });
-        ok.headers.append("Set-Cookie", `fake_session=${token}; Path=/; SameSite=Lax`);
-        ok.headers.append("Set-Cookie", `fake_user=${who}; Path=/; SameSite=Lax`);
-        return send(res, ok);
       }
 
       if (path === "/auth/signup" || path === "/auth/login") {
@@ -196,6 +165,5 @@ export async function startServer({ port = 0, webDir = null } = {}) {
     close: () => new Promise((r) => server.close(r)),
     db,
     env,
-    testLogin,
   };
 }

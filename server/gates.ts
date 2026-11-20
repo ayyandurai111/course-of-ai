@@ -5,8 +5,9 @@
 // nothing. These rules are checked by the SERVER on every tool call, so they hold for every AI app and model.
 //
 // The order of EVERY lesson (the learner's current, unfinished lesson only):
-//   1. open_lesson step 1          short explanation, no code
-//   2. understanding question     the AI STOPS; the learner answers      -> check_answer  (phase understood)
+//   1. open_lesson step 1          the explanation only: no code, no question       (STOP 1: the learner reads and replies)
+//   2. ask_question                the learner's reply opens the ONE question        (STOP 2: the learner answers)
+//      -> check_answer / unlock_code  (phase understood)
 //   3. open_lesson step 2, get_code, the AI writes the files       (phase coded)
 //   4. the AI gives the run commands and STOPS; the learner runs them     -> check_run         (phase verified)
 //   5. later steps (3 and up), then mark_done
@@ -18,6 +19,8 @@
 export const MIN_EXPLAIN_SECONDS = 20;
 export const MIN_RUN_SECONDS = 30;
 export const MIN_ANSWER_CHARS = 5;
+// The learner's reply to the explanation ("ok, I understood" is enough; an empty or one-letter reply is not).
+export const MIN_ASK_CHARS = 2;
 // "ok" or "done" is not a report: the learner has to say what they saw ("it worked" is enough).
 export const MIN_REPORT_CHARS = 6;
 // How much of the learner's words is stored.
@@ -33,6 +36,7 @@ export type GateState = {
   phase: Phase;
   phase_at: string | null;
   max_step: number;
+  asked_at: string | null; // when the understanding question was handed out; null = only the explanation so far
   check_answer: string | null;
   run_report: string | null;
 };
@@ -73,6 +77,7 @@ export function toState(row: Record<string, unknown> | null | undefined): GateSt
     phase: isPhase(row?.phase) ? row.phase : "explain",
     phase_at: typeof row?.phase_at === "string" ? row.phase_at : null,
     max_step: Number.isInteger(max) && max >= 1 ? max : 1,
+    asked_at: typeof row?.asked_at === "string" ? row.asked_at : null,
     check_answer: typeof row?.check_answer === "string" ? row.check_answer : null,
     run_report: typeof row?.run_report === "string" ? row.run_report : null,
   };
@@ -113,10 +118,11 @@ export function furthestStep(state: GateState, totalSteps: number): number {
 export function nextAction(state: GateState, totalSteps: number): string {
   switch (state.phase) {
     case "explain":
-      return (
-        "teach step 1 in short plain words with NO code, ask the ONE understanding question, then STOP and wait for the learner's reply; " +
-        "then call unlock_code with their own words (check_answer also works)"
-      );
+      return state.asked_at
+        ? "ask the ONE understanding question (as given), then STOP and wait for the learner's reply; " +
+            "then call unlock_code with their own words (check_answer also works)"
+        : "teach step 1 (explain it in 4-6 short plain sentences, NO code, NO question yet), then STOP and wait for the learner's reply; " +
+            "then call ask_question with their own words to get the ONE understanding question";
     case "understood":
       return state.max_step < 2
         ? "call open_lesson with step 2, then get_code, then write the files yourself"
@@ -138,10 +144,11 @@ export const statusLine = (state: GateState, totalSteps: number) =>
 function because(state: GateState, needed: Phase): string {
   if (atLeast(state.phase, needed)) return "";
   if (state.phase === "explain")
-    return (
-      "the learner has not answered the understanding question yet. Teach step 1, ask the question, WAIT for their reply, " +
-      "then call check_answer with their words."
-    );
+    return state.asked_at
+      ? "the learner has not answered the understanding question yet. Ask the question, WAIT for their reply, " +
+          "then call check_answer (or unlock_code) with their words."
+      : "the learner has not read step 1 and replied yet. Explain step 1, WAIT for their reply, call ask_question with their words, " +
+          "ask the question you get, WAIT for the answer, then call check_answer (or unlock_code) with their words.";
   if (needed === "verified" && state.phase === "understood")
     return (
       "the code has not been written and run yet. Call open_lesson with step 2, then get_code, write the files yourself, " +
@@ -189,6 +196,36 @@ export function canGetCode(
   return OK;
 }
 
+// STOP 1 -> 2: the learner read the explanation and replied; now the server hands out the question.
+export function canAskQuestion(
+  state: GateState,
+  totalSteps: number,
+  now: number,
+  reply: unknown,
+  cfg: GateConfig = DEFAULT_CONFIG,
+): GateResult {
+  if (cfg.off) return OK;
+  if (state.phase !== "explain")
+    return no(
+      `The understanding question was already answered for this lesson (phase=${state.phase}). Do not call ask_question again. Next: ${nextAction(state, totalSteps)}.${TELL}`,
+    );
+  const since = secondsSince(state.phase_at, now);
+  if (since === null)
+    return no(
+      `Step 1 has not been taught yet. Call open_lesson with step 1, explain it in short plain words and WAIT for the learner's reply.${TELL}`,
+    );
+  if (since < cfg.minExplainSeconds)
+    return no(
+      `Too early: the learner has not had time to read the explanation. Explain step 1 and WAIT for the learner's real reply. ` +
+        `If they have already replied, give them a moment and call ask_question again with their own words.${TELL}`,
+    );
+  if (wordCount(reply) < MIN_ASK_CHARS)
+    return no(
+      `The learner's reply is missing. Explain step 1, WAIT, and pass the learner's own reply (even a few words) to ask_question. Do not write it for them.${TELL}`,
+    );
+  return OK;
+}
+
 export function canConfirmUnderstood(
   state: GateState,
   totalSteps: number,
@@ -201,14 +238,20 @@ export function canConfirmUnderstood(
     return no(
       `The understanding question was already answered for this lesson (phase=${state.phase}). Do not call check_answer again. Next: ${nextAction(state, totalSteps)}.${TELL}`,
     );
+  if (!state.asked_at)
+    return no(
+      `The understanding question has not been asked yet. Explain step 1, WAIT for the learner's reply, call ask_question with their words, ` +
+        `ask the question it gives, WAIT for the answer, then call check_answer (or unlock_code) with their words.${TELL}`,
+    );
   const since = secondsSince(state.phase_at, now);
   if (since === null)
     return no(
-      `Step 1 has not been taught yet, so there is nothing to confirm. Call open_lesson with step 1, teach it, ask the understanding question and WAIT.${TELL}`,
+      `The question has not been handed out yet, so there is nothing to confirm. Call ask_question, ask the question and WAIT.${TELL}`,
     );
-  if (since < cfg.minExplainSeconds)
+  // The clock of the answer starts when the question is handed out: half the reading time is enough to type an answer.
+  if (since < Math.floor(cfg.minExplainSeconds / 2))
     return no(
-      `Too early: the learner has not had time to read step 1 and think. Teach step 1, ask the understanding question, and WAIT for the learner's real reply. ` +
+      `Too early: the learner has not had time to think. Ask the understanding question and WAIT for the learner's real reply. ` +
         `If they have already answered, give them a moment and call check_answer again with their own words.${TELL}`,
     );
   if (wordCount(answer) < MIN_ANSWER_CHARS)

@@ -2,25 +2,27 @@
 
 ## Which keys are secret
 
-| Key                                           | Secret? | Notes                                                                                      |
-| --------------------------------------------- | ------- | ------------------------------------------------------------------------------------------ |
-| `ADMIN_EMAILS`                                | Yes     | A Cloudflare secret (`wrangler pages secret put`). Lists who may open `/admin`.            |
-| `SUPABASE_SERVICE_ROLE_KEY`                   | Yes     | Not used by the running site at all. Only for the one-time `data:export` on your computer. |
-| `VITE_SUPABASE_ANON_KEY`, `SUPABASE_ANON_KEY` | No      | Public by design. It can only ask Supabase who owns a token.                               |
-| `VITE_GOOGLE_CLIENT_ID`                       | No      | Public by design (Google's client id). The client SECRET stays only inside Supabase.       |
+| Key                                          | Secret? | Notes                                                                                                                  |
+| -------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `BETTER_AUTH_SECRET`                         | Yes     | Signs sessions and encrypts stored Google tokens. A Cloudflare secret (`wrangler pages secret put`).                   |
+| `GOOGLE_CLIENT_SECRET`                       | Yes     | A Cloudflare secret. Never in a file or in the website bundle.                                                         |
+| `ADMIN_EMAILS`                               | Yes     | A Cloudflare secret. Lists who may open `/admin`.                                                                      |
+| `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` | Yes | Cloudflare secrets (see PAYMENTS.md).                                                                                  |
+| `GOOGLE_CLIENT_ID`, `RAZORPAY_KEY_ID`        | No      | Public by design (in `wrangler.toml`). Replace the `rzp_test_` Key ID with the live one before you sell.               |
 
-Google sign-in uses Google's own library. Each login carries a one-time nonce (Google signs its SHA-256 into the ID token, Supabase checks the original), so a captured ID token cannot be replayed. The Content-Security-Policy lets the site load only `https://accounts.google.com/gsi/client` as a script and `/gsi/` for Google's frame, styles and connection. Google only returns tokens to the origins you list under **Authorized JavaScript origins**, so keep that list to your own addresses.
+Sign-in is our own: Google OAuth through Better Auth (see AUTH.md). The website uses a signed, HttpOnly session cookie. AI apps use an OAuth access token (a JWT we sign) that works only at `/mcp`.
 
-Only `VITE_*` variables are bundled into the website. `npm run build:check` (run by `npm run deploy` and CI) scans `apps/web/dist` for `SERVICE_ROLE`, `sb_secret_...` keys, `CLOUDFLARE_API_TOKEN`, `ADMIN_EMAILS` and the real admin addresses.
+`npm run build:check` (run by `npm run deploy` and CI) scans `apps/web/dist` for the secret names above, Google client secrets (`GOCSPX-`), `CLOUDFLARE_API_TOKEN`, `ADMIN_EMAILS` and the real admin addresses.
 
 ## Database access
 
-The browser has no database access at all: D1 is reachable only through the Pages Functions binding, and every query uses bound parameters with table and column names checked in `server/db.ts`. Public data (the course list) is served by `/api/courses`, which returns published courses only, never lesson content. Learner data is only returned for the token's own user. The schema has foreign keys, CHECK constraints and a unique payment index (`migrations/0001_schema.sql`), tested against real SQLite.
+The browser has no database access at all: D1 is reachable only through the Pages Functions binding, and every query uses bound parameters with table and column names checked in `server/db.ts`. Public data (the course list) is served by `/api/courses`, which returns published courses only, never lesson content. Learner data is only returned for the signed-in learner. The schema has foreign keys, CHECK constraints and a unique payment index (`migrations/0001_schema.sql`), tested against real SQLite.
 
 ## Rotation
 
-- Learner access: tokens expire on their own. To cut an app off, remove its grant (Supabase dashboard, Authentication, OAuth Server) or revoke the learner's enrollment.
+- Learner access: access tokens for AI apps live 30 minutes (`ACCESS_TOKEN_SECONDS` in `server/betterAuth.ts`) and the learner's enrollment is checked on every call, so revoking an enrollment cuts an app off at once. To cut an app off without touching the enrollment, delete the learner's rows in `oauthConsent`, `oauthAccessToken` and `oauthRefreshToken`; the app's JWT then stops working at the latest when it expires.
 - Admin list: `npx wrangler pages secret put ADMIN_EMAILS`, then redeploy.
+- Signing keys: Better Auth keeps its keys in the `jwks` table. Deleting them signs every AI app out (they sign in again).
 
 ## `ADMIN_EMAILS`
 
@@ -39,7 +41,7 @@ The admin actions can change things (give, revoke and restore access, publish an
 - **Admin answers never hold lesson text,** steps, files or answers.
 - **CSV export is safe in Excel:** a cell that starts with `=`, `+`, `-`, `@`, a tab or a line break gets a `'` in front, so it cannot run as a formula.
 - **Rate limit:** 50 admin calls a minute per admin (on top of the 60-a-minute general limit), and 5 CSV exports a minute.
-- **`admin_audit` is locked like every other table:** row level security on, nothing granted to `anon` or `authenticated`, no policy.
+- **`admin_audit` is only reachable through the server:** the browser has no database access at all.
 
 ## Free enrollment
 
@@ -47,15 +49,23 @@ Anyone signed in with Google can enroll in a published course for free (the `enr
 
 ## Same-origin API (no CORS)
 
-The website and `/api/*` share one address, so the API sends no CORS headers: other websites cannot read its answers. It uses a bearer token in a header, not cookies, so cross-site request forgery does not apply.
+The website and `/api/*` share one address, so the API sends no CORS headers: other websites cannot read its answers. The website door uses the session cookie, so it also refuses any request whose `Origin` header is another address (`personFromSession` in `server/betterAuth.ts`) and Better Auth's own CSRF check is on. The `/mcp` door ignores cookies and accepts only an OAuth access token; the website door ignores bearer tokens.
+
+## What an AI app's token must be
+
+`/mcp` accepts a token only if all of these hold (`personFromAccessToken`): an asymmetric signature from our own keys (never `none` or `HS*`), issuer `<site>/api/auth`, audience `<site>/mcp`, not expired, token type `at+jwt`, a `client_id`, and a learner that still exists. The JWT that the jwt plugin can mint for a website session is kept out in three ways: the `set-auth-jwt` header is switched off, its audience is pinned elsewhere, and it has no `at+jwt` type or `client_id`. Tests: `tests/backend/better-auth.test.mjs` ("ATTACK: a website session token must never open /mcp").
+
+## AI apps register themselves
+
+Any program can register as an OAuth client (that is how Claude Code and Cursor connect), so an app's name proves nothing. The Allow page therefore shows where the browser will go back to, marks apps on this computer, refuses unsafe addresses (`javascript:`, `data:`...) and tells the learner to press Deny when the address is not recognised. Registration is limited to 10 per address per minute. To go further, allow only known apps (see Cloudflare rules below).
 
 ## Admin access needs a confirmed email
 
-The admin actions match the logged-in email against `ADMIN_EMAILS`, and only counts emails Supabase has confirmed. In Supabase, Authentication, Providers, Email, keep "Confirm email" on, or switch email sign-up off since learners use Google.
+The admin actions match the signed-in email against `ADMIN_EMAILS`, count only emails Google has confirmed, and require the person to have signed in with Google (`isAdminUser` in `server/auth.ts`).
 
 ## Limits on requests
 
-The `account` and `mcp` functions refuse more than 60 and 120 requests a minute per learner (`429`). Bodies are capped while they are read (4 KB for `account`, 64 KB for `mcp`, 100 KB for the webhook), so a chunked upload with no `Content-Length` cannot get past the limit. An address that sends 60 refused tokens in a minute is answered `429` without another call to Supabase (requests with no token are not counted: AI apps send one first to find the sign-in address). The counters are kept in each running function instance, so they are a brake against scripts and bulk lesson copying, not an exact limit. For a hard limit, add a Cloudflare rate limiting rule (Security, WAF) in front of `/api` and `/mcp`.
+The `account` and `mcp` functions refuse more than 60 and 120 requests a minute per learner (`429`). Bodies are capped while they are read (4 KB for `account`, 64 KB for `mcp`, 100 KB for the webhook), so a chunked upload with no `Content-Length` cannot get past the limit. An address that sends 60 refused tokens in a minute is answered `429` without another token check (requests with no token are not counted: AI apps send one first to find the sign-in address). The counters are kept in each running function instance, so they are a brake against scripts and bulk lesson copying, not an exact limit. For a hard limit, add a Cloudflare rate limiting rule (Security, WAF) in front of `/mcp` and `/api/auth/*` (above all `/api/auth/oauth2/register` and `/api/auth/oauth2/token`). This is a setting in your Cloudflare account, not code, and it is the one fix this repository cannot make for you.
 
 ## Headers on the API
 
@@ -63,7 +73,7 @@ Cloudflare Pages applies `_headers` to the website's files only, not to Function
 
 ## Website protections
 
-`apps/web/public/_headers` sends a Content-Security-Policy (scripts only from the site itself), `frame-ancestors 'none'` and `X-Frame-Options: DENY` (so the "Allow this app?" page cannot be framed), `nosniff`, a referrer policy and HSTS. Addresses the browser is sent to (the AI app's OAuth redirect) are checked first: `javascript:`, `data:` and similar are never followed. If you use a custom Supabase domain, add it to `connect-src` in `apps/web/public/_headers`.
+`apps/web/public/_headers` sends a Content-Security-Policy (scripts only from the site itself), `frame-ancestors 'none'` and `X-Frame-Options: DENY` (so the "Allow this app?" page cannot be framed), `nosniff`, a referrer policy and HSTS. Addresses the browser is sent to (the AI app's OAuth redirect) are checked first: `javascript:`, `data:` and similar are never followed. 
 
 ## Paid courses (Razorpay)
 
@@ -81,7 +91,7 @@ Razorpay is built in (`server/payments.ts`, `server/webhook.ts`, `server/razorpa
 
 ## Dependencies
 
-CI runs `npm audit --audit-level=high` and has read-only repository access. Run `npm audit` now and then, and keep Vite and Vitest up to date.
+CI runs `npm audit --audit-level=high` and has read-only repository access. Run `npm audit` now and then, and keep Hono, Better Auth and Vite up to date. (Remaining advisories are in dev-only linting packages.)
 
 ## Known limit
 

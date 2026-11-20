@@ -18,8 +18,6 @@ export interface Env {
   RAZORPAY_KEY_SECRET?: string;
   /** The webhook secret you type into Razorpay when you add the webhook. A SECRET too. */
   RAZORPAY_WEBHOOK_SECRET?: string;
-  /** "true" adds an "Open test account" button to the login page (a learner who owns every course). Local and staging only. */
-  TEST_LOGIN_ENABLED?: string;
   /** "off" switches ALL lesson locks off (server/gates.ts). For admin debugging only. Any other value, or nothing, means the locks are on. */
   GATES?: string;
   /** Seconds the learner must have had with step 1 before check_answer is accepted. Default 20. */

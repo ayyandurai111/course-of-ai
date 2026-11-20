@@ -13,7 +13,16 @@ def safe_path(path):
             f"'{path}' is outside the workspace folder. "
             "Use a path inside the workspace, for example '.'."
         )
-    name = os.path.basename(full)
-    if name.startswith(".env") or name.endswith(".pem") or name.startswith("id_rsa"):
+    if looks_secret(full, root):
         raise ValueError(f"'{path}' is blocked because it may hold secrets.")
     return full
+
+
+# A second net for secrets that land inside the workspace (the real protection is the fence: your own .env stays outside).
+SECRET_FOLDERS = {".ssh", ".aws", ".gnupg", ".git"}
+
+
+def looks_secret(full, root):
+    parts = os.path.relpath(full, root).lower().split(os.sep)
+    name = parts[-1]
+    return bool(SECRET_FOLDERS & set(parts)) or name in (".netrc", ".npmrc") or name.startswith((".env", "id_rsa", "id_ed25519")) or name.endswith((".pem", ".key"))

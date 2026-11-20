@@ -7,8 +7,18 @@ MAX_CHARS = 5000
 
 
 def in_workspace(path):
-    """The tools work inside the workspace folder, so every path starts there."""
-    return os.path.join(config.WORKSPACE, path)
+    """The tools work inside the workspace folder, so every path starts there.
+    A path that leads outside it (an absolute path like '/etc/passwd', or one with '..')
+    is refused. realpath also follows links, so a link cannot lead outside either."""
+    root = os.path.realpath(config.WORKSPACE)
+    full = os.path.realpath(os.path.join(root, str(path)))
+    try:
+        inside = os.path.commonpath([os.path.normcase(root), os.path.normcase(full)]) == os.path.normcase(root)
+    except ValueError:  # another drive on Windows
+        inside = False
+    if not inside:
+        raise ValueError(f"'{path}' is outside the workspace folder. Use a path inside it, for example '.'.")
+    return full
 
 
 def list_files(path):
@@ -45,11 +55,13 @@ def search_text(text, path="."):
             if not name.endswith((".py", ".md", ".txt")):
                 continue
             full = os.path.join(root, name)
+            if os.path.islink(full):
+                continue
             try:
                 with open(full, encoding="utf-8") as f:
                     for number, line in enumerate(f, 1):
                         if text in line:
-                            shown = os.path.relpath(full, config.WORKSPACE)
+                            shown = os.path.relpath(full, os.path.realpath(config.WORKSPACE))
                             matches.append(f"{shown}:{number}: {line.strip()}")
             except (UnicodeDecodeError, OSError):
                 continue

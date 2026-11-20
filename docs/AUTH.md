@@ -45,14 +45,11 @@ Learners keep their ids because the old `users` table is reused (the id was the 
 - AI apps register themselves (dynamic client registration), as Claude Code and Cursor expect. Each learner still has to click Allow, and the Allow page shows the address the app returns to (taken from the signed request, so it cannot be changed).
 - Not enabled: Client ID Metadata Documents. Better Auth's helper for it needs Node networking that does not run on Workers.
 
-## Test account button (local and staging only)
+## No test-account login
 
-Set `TEST_LOGIN_ENABLED=true` (in `.dev.vars`, or a Cloudflare Pages **Preview** variable) and the login page shows **Open test account**. One click signs in as `test-learner@course-of-ai.test`, a normal learner (not an admin) who owns every course, published or not, with no end date. Each click re-checks the list, so a course you add later is included too.
+There is no "Open test account" button and no shared test learner. Google sign-in is the only way in, on every site (live, staging and local). The old `/api/auth/test-login` address answers 404, and `TEST_LOGIN_ENABLED` is ignored if it is still set somewhere. See [TEST_ACCOUNT_REMOVAL.md](TEST_ACCOUNT_REMOVAL.md) for what was removed and how it was checked.
 
-- **Off by default.** Without the variable, `/api/auth/test-login` does not exist (404) and the page draws no button. It is not in `wrangler.toml`, so a normal deploy never turns it on.
-- **Never switch it on for the live site.** It gives every paid course away for free.
-- A page on another website cannot trigger it (the request must come from this site).
-- Code: `server/testLogin.ts` (a Better Auth plugin), `apps/web/src/features/auth/AuthForm.tsx` (the button).
+To try the site as a learner, sign in with a real Google account and, from the admin panel, grant that account the course you want to see.
 
 ## Tests
 

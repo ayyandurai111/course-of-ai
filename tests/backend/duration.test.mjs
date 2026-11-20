@@ -27,7 +27,7 @@ beforeEach(() => {
     "0002_payments.sql",
     "0003_country_prices.sql",
     "0005_course_duration.sql",
-    "0006_trial_enrollments.sql", "0007_lessons_start_at_1.sql", "0008_drop_exercise.sql", "0009_lesson_gates.sql",
+    "0006_trial_enrollments.sql", "0007_lessons_start_at_1.sql", "0008_drop_exercise.sql", "0009_lesson_gates.sql", "0010_question_asked.sql",
   ])
     d1.sqlite.exec(mig(f));
   d1.sqlite.exec(`

@@ -66,3 +66,59 @@ def test_the_sample_workspace_has_a_clear_longest_python_file():
     ordered = sorted(sizes.values())
     assert len(sizes) == 3
     assert ordered[-1] > ordered[-2]  # one file is clearly the longest
+
+
+# ---- The workspace fence: the tools must never leave the workspace folder ----
+
+
+def outside_file():
+    """A secret file OUTSIDE the workspace, to prove the tools cannot reach it."""
+    secret = Path(tempfile.mkdtemp()) / "secret.txt"
+    secret.write_text("TOP-SECRET\n", encoding="utf-8")
+    return secret
+
+
+def refused(fn, *args):
+    try:
+        fn(*args)
+    except ValueError as e:
+        assert "outside the workspace folder" in str(e)
+    else:
+        raise AssertionError("expected the fence to refuse this path")
+
+
+def test_an_absolute_path_is_refused():
+    make_workspace(**{"a.py": "x = 1\n"})
+    secret = outside_file()
+    refused(files.read_file, str(secret))
+    refused(files.list_files, str(secret.parent))
+    refused(files.search_text, "TOP", str(secret.parent))
+
+
+def test_dot_dot_cannot_climb_out_of_the_workspace():
+    workspace = make_workspace(**{"a.py": "x = 1\n"})
+    secret = outside_file()
+    refused(files.read_file, "../" + secret.parent.name + "/secret.txt")
+    refused(files.read_file, "../" + "../" * 8 + secret.parent.as_posix().lstrip("/") + "/secret.txt")
+    refused(files.read_file, "../../../../../../etc/passwd")
+    refused(files.list_files, "..")
+    assert workspace.exists()
+
+
+def test_a_link_cannot_lead_outside_the_workspace():
+    workspace = make_workspace(**{"a.py": "x = 1\n"})
+    secret = outside_file()
+    try:
+        (workspace / "link.txt").symlink_to(secret)
+        (workspace / "linkdir").symlink_to(secret.parent, target_is_directory=True)
+    except (OSError, NotImplementedError):
+        return  # this computer does not allow links (some Windows setups): nothing to test
+    refused(files.read_file, "link.txt")
+    refused(files.list_files, "linkdir")
+    assert files.search_text("TOP-SECRET").startswith("No matches")  # the linked file is skipped
+
+
+def test_normal_paths_inside_the_workspace_still_work():
+    make_workspace(**{"a.py": "x = 1\n", "sub/b.txt": "hi\n"})
+    assert files.read_file("sub/b.txt") == "hi\n"
+    assert files.read_file("sub/../a.py") == "x = 1\n"

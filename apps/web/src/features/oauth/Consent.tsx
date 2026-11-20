@@ -4,7 +4,7 @@ import { ConsentSkeleton } from "../../components/Skeleton";
 import { safeRedirect } from "../../lib/safeUrl";
 import Icon from "../../components/Icon";
 
-type Details = { client: string; email: string; destination: string };
+type Details = { client: string; email: string; destination: string; onThisComputer: boolean };
 
 // "claude.ai", "localhost:54321" or "cursor://" : where the browser goes after Allow. Unsafe addresses show as such.
 function destinationOf(redirect: unknown): string {
@@ -13,6 +13,15 @@ function destinationOf(redirect: unknown): string {
   const url = new URL(safe);
   return url.host ? url.host : `${url.protocol}//`;
 }
+
+// An app on the learner's own computer (Claude Code, Cursor...) is sent back to localhost. Anything else is a website
+// or a desktop-app address, and the learner should recognise it.
+const isLocal = (redirect: unknown): boolean => {
+  const safe = safeRedirect(redirect);
+  if (!safe) return false;
+  const host = new URL(safe).hostname;
+  return host === "localhost" || host === "127.0.0.1" || host === "[::1]";
+};
 
 // The "Allow this app?" page. Our own OAuth server (/api/auth) sends the browser here, with a signed query, after an
 // AI app (Claude, Cursor...) asks to connect and the learner is logged in. We show who is asking, the learner
@@ -51,6 +60,7 @@ export default function Consent() {
           client: data.client_name ?? data.name ?? "An app",
           email: session?.user.email ?? "",
           destination: destinationOf(redirectUri),
+          onThisComputer: isLocal(redirectUri),
         });
       });
   }, [clientId, redirectUri, session?.user.email]);
@@ -86,10 +96,15 @@ export default function Consent() {
           <strong>{details.email}</strong>. It will be able to read the lessons
           of the courses you are enrolled in and save your progress.
         </p>
-        <p className="muted small">
+        <p>
           After you click Allow, your browser goes back to{" "}
-          <strong>{details.destination}</strong>. Only allow an app you just
-          asked to connect yourself.
+          <strong>{details.destination}</strong>
+          {details.onThisComputer ? " (an app on this computer)" : ""}.
+        </p>
+        <p className="muted small">
+          The name above is chosen by the app itself, so it proves nothing. Only
+          allow an app you just asked to connect yourself, and press Deny if you
+          do not recognise {details.destination}.
         </p>
         <button
           className="primary"

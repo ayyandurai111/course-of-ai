@@ -6,16 +6,9 @@ import { useEffect, useState } from "react";
 
 const KEY = "fake-session";
 const listeners = new Set();
-const cookie = (name) =>
-  document.cookie.split("; ").find((c) => c.startsWith(name + "="))?.slice(name.length + 1) ?? "";
 const read = () => {
   try {
-    const stored = JSON.parse(localStorage.getItem(KEY) ?? "null");
-    if (stored) return stored;
-    // A session the SERVER started (the "Open test account" button) arrives as cookies, not through this shim.
-    const token = cookie("fake_session");
-    const who = cookie("fake_user");
-    return token && who ? { access_token: token, user: JSON.parse(decodeURIComponent(who)) } : null;
+    return JSON.parse(localStorage.getItem(KEY) ?? "null");
   } catch {
     return null;
   }

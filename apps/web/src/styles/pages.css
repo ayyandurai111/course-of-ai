@@ -315,35 +315,3 @@
 .transcript .who-tag {
   font-size: 0.75rem;
 }
-
-/* Login page: "Open test account" (only drawn when the server has TEST_LOGIN_ENABLED=true) */
-.auth .test-login {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.1rem;
-  width: 100%;
-  min-height: 48px;
-  margin-top: 0.7rem;
-  padding: 0.55rem 1rem;
-  border: 2px dashed var(--line);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--ink);
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-}
-.auth .test-login span {
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--muted);
-}
-.auth .test-login:hover:not(:disabled) {
-  background: var(--mint);
-}
-.auth .test-login:disabled {
-  opacity: 0.6;
-  cursor: default;
-}

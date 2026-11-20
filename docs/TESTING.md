@@ -14,6 +14,8 @@ One-time setup: `npm install` (Node 22), then `npx playwright install chromium` 
 
 `npm test` runs the backend and lesson tests. Generated output (bundled functions, bundled site, screenshots) goes to `build/test/`, which is git-ignored.
 
+`npm run test:auth` also has a "no test-account login exists" group: `/api/auth/test-login` must answer 404 (GET and POST) with no cookie and no user created, even with the old `TEST_LOGIN_ENABLED=true`, and a source scan fails if any test-login code, flag or button text comes back.
+
 ## What is real and what is a stand-in
 
 Real: all of your code (functions, website, publish script, lesson code, teacher text).

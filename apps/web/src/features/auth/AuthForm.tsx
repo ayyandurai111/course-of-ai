@@ -34,49 +34,9 @@ function returnPath() {
     : pathname + search;
 }
 
-// "Open test account": only exists when the server was started with TEST_LOGIN_ENABLED=true (local work and
-// staging, see docs/AUTH.md). On the live site the status address answers 404 and no button is drawn.
-function useTestLoginAvailable() {
-  const [on, setOn] = useState(false);
-  useEffect(() => {
-    let alive = true;
-    fetch("/api/auth/test-login", { headers: { accept: "application/json" } })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((j: { enabled?: boolean } | null) => {
-        if (alive) setOn(j?.enabled === true);
-      })
-      .catch(() => {});
-    return () => {
-      alive = false;
-    };
-  }, []);
-  return on;
-}
-
 export default function AuthForm() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const testLoginOn = useTestLoginAvailable();
-
-  async function openTestAccount() {
-    setBusy(true);
-    setError(null);
-    try {
-      const r = await fetch("/api/auth/test-login", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: "{}",
-      });
-      if (!r.ok) throw new Error();
-      // An AI app that is connecting (/oauth/...) continues from where it was; every other page goes to the dashboard.
-      if (window.location.pathname.startsWith("/oauth/"))
-        window.location.reload();
-      else window.location.assign(returnPath());
-    } catch {
-      setError("The test account could not be opened. Please try again.");
-      setBusy(false);
-    }
-  }
 
   // Pressing Back from Google's page restores this page from the browser's back/forward cache with
   // busy still true, which left the button disabled forever. Reset it whenever the page is shown again.
@@ -122,17 +82,6 @@ export default function AuthForm() {
         <GoogleLogo />
         Continue with Google
       </button>
-      {testLoginOn && (
-        <button
-          type="button"
-          className="test-login"
-          disabled={busy}
-          onClick={openTestAccount}
-        >
-          Open test account
-          <span>All courses unlocked</span>
-        </button>
-      )}
       {busy && (
         <p className="muted small" role="status">
           Taking you to Google…

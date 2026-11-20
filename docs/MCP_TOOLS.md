@@ -10,6 +10,7 @@ One sign-in works for every course. A learner reaches the courses they own, plus
 | `set_dream_agent`          | `course`, `goal`                                 | Saves the agent the learner wants to build (asked in lesson 1). Call again to change it.                                                                                                                                                        |
 | `roadmap`       | `course`                                         | Lists the lessons: done, the one to study next (with the step and phase where the learner stopped), and locked ones.                                                                                                                            |
 | `open_lesson`         | `course`, `lesson` (optional), `step` (optional) | Returns one step. With no `lesson` the SERVER picks the lesson (the introduction until a goal is saved, then the first lesson not done) and resumes at the saved step. Subject to the lesson locks. Every reply ends with a `[Gate: ...]` line. |
+| `ask_question` | `course`, `learner_reply`                        | **New.** Hands out the ONE understanding question, which `open_lesson` step 1 keeps back. Needs the learner's reply to the explanation (and a short wait).                                                                                      |
 | `check_answer` | `course`, `learner_answer`                       | **New.** Records the learner's own answer to the understanding question at the end of step 1. Opens step 2 and the code.                                                                                                                        |
 | `get_code`    | `course`, `lesson`, `filename` (optional)        | The reference code of a lesson (all files, or one file). Subject to the lesson locks. The reply names the course's project folder (`my-harness`, `my-rag`, else `my-agent`).                                                                    |
 | `check_run`        | `course`, `learner_report`                       | **New.** Records what the learner saw when they ran the code. Opens the later steps and `mark_done`.                                                                                                                                        |
@@ -45,17 +46,19 @@ The old names are gone (no aliases, so an AI app never sees two tools that do th
 
 Prompt text is only a request. The order below is checked by the server on every tool call (`server/gates.ts`, wired in `server/mcp.ts`), so it is the same in Claude Code, Antigravity, Cursor or any other app, and for any model.
 
-1. `open_lesson` step 1: a short explanation, **no code**.
-2. The AI asks the ONE understanding question and **stops**. The learner answers. (First stop point.)
+1. `open_lesson` step 1: the **explanation only**: no code and no question. The AI explains it and has nothing more to call. (First stop point: the learner reads and replies.)
+2. `ask_question` with the learner's reply: the server hands out the ONE understanding question (the last section of step 1, kept back until now). The AI asks it. (Second stop point: the learner answers.)
 3. The AI calls `check_answer` with the learner's words, then `open_lesson` step 2, then `get_code`, and writes the files (once).
-4. The AI gives the exact run commands and **stops**. The learner runs them and says what they saw. (Second stop point.)
+4. The AI gives the exact run commands and **stops**. The learner runs them and says what they saw. (Third stop point.)
 5. The AI calls `check_run` with the learner's words, teaches the later steps, then calls `mark_done`.
+
+The AI is not told to "wait" at the first two stops: the next piece simply does not exist until the learner has spoken. (Every lesson's step 1 ends with a "Before ..." section that holds the question; the server splits it off. A step 1 without such a section is served whole.)
 
 Each lesson the learner is on has a **phase**, stored in D1 so it survives a new session:
 
 | Phase        | Meaning                             | How it is reached                                        |
 | ------------ | ----------------------------------- | -------------------------------------------------------- |
-| `explain`    | Step 1 is being taught              | The start (the clock begins when step 1 is first served) |
+| `explain`    | Step 1 is being taught: first the explanation, then (after `ask_question`, `asked_at` set) the question | The start (the clock begins when step 1 is first served) |
 | `understood` | The learner answered the question   | `check_answer`                                     |
 | `coded`      | The code was handed out and written | `get_code` (needs `understood` and step 2 served) |
 | `verified`   | The learner ran it and reported     | `check_run`                                            |
@@ -70,7 +73,8 @@ They apply **only to the learner's current, unfinished lesson**. A finished less
 | `open_lesson` step 2        | Phase is `understood` or later.                                                                                                               |
 | `open_lesson` step 3 and up | Phase is `verified`.                                                                                                                          |
 | `get_code`          | Phase is `understood` or later **and** step 2 was served. Moves `understood` to `coded`. Calling it again (explain a file) changes nothing.   |
-| `check_answer`       | Phase is `explain`, step 1 was served at least `MIN_EXPLAIN_SECONDS` (20) ago, and the answer has at least `MIN_ANSWER_CHARS` (5) characters. |
+| `ask_question`       | Phase is `explain`, the explanation was served at least `MIN_EXPLAIN_SECONDS` (20) ago, and the learner's reply has at least `MIN_ASK_CHARS` (2) characters. Asking again returns the same question and keeps the clock. |
+| `check_answer`       | Phase is `explain`, the question was handed out (`asked_at`) at least half of `MIN_EXPLAIN_SECONDS` (10) ago, and the answer has at least `MIN_ANSWER_CHARS` (5) characters. |
 | `check_run`              | Phase is `coded`, the code was handed out at least `MIN_RUN_SECONDS` (30) ago, and the report has at least `MIN_REPORT_CHARS` (2) characters. |
 | `mark_done`            | Phase is `verified` **and** every step was served. Lesson 1 also needs a saved goal, as before.                                               |
 
@@ -114,7 +118,7 @@ A lesson is open when every lesson before it is done. Each lesson has one of thr
 
 ## Resume where the learner stopped
 
-Every time `open_lesson` serves a step of an unfinished lesson, the server saves that step and the phase in the `lesson_state` table (one row per learner per lesson; the lock columns come from `migrations/0009_lesson_gates.sql`). In the next session:
+Every time `open_lesson` serves a step of an unfinished lesson, the server saves that step and the phase in the `lesson_state` table (one row per learner per lesson; the lock columns come from `migrations/0009_lesson_gates.sql` and `asked_at` from `migrations/0010_question_asked.sql`). In the next session:
 
 - `open_lesson` with no `step` continues from the saved step (never a step that is still locked) and tells the AI to ask whether to continue or start again. `open_lesson` with `step: 1` starts again; this does not undo the phase.
 - `roadmap` shows `stopped at step 2 of 3, phase: coded` on the current lesson, and `my_courses` shows a `Resume:` line with the phase.
@@ -160,7 +164,7 @@ The single tools above need 7 to 9 calls per lesson. The three fast-flow tools r
 
 ## See them yourself
 
-You need an access token: connect the AI app through its OAuth flow, or use the test login on a local or staging site (`TEST_LOGIN_ENABLED`). With curl (lists the tools):
+You need an access token: connect the AI app through its OAuth flow. With curl (lists the tools):
 
     curl -s -X POST "https://YOUR-SITE/mcp" \
       -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \
@@ -187,3 +191,25 @@ The AI keeps nothing between sessions: progress lives on the server, the files o
 - Re-serving step 1 restarts the clock of the understanding question, so an old stamp from an earlier session cannot let the AI answer at once.
 
 None of this is enforced by the server (it cannot see the learner's folder or hear what the AI says); it is repeated at every point where the AI could lose the flow. The locks in `server/gates.ts` stay the only hard rules.
+
+## Every model in the recommended apps
+
+Checked in the apps' own documents on 2026-11-20. Model lists change often; check again before you rely on a row. Cost does not matter here: the goal is that every model the learner can pick follows the same flow.
+
+| App | Models the documents list |
+| --- | --- |
+| Claude Code | Aliases default, best, fable, opus, sonnet, haiku, opusplan. On the Anthropic API: Fable 5/5.1, Opus 5.5, Sonnet 5/5.5, Haiku 5.5. Older: Opus 4.6, Sonnet 4.6/4.5, Haiku 4.5. |
+| GitHub Copilot | 28 models: GPT-5.3-Codex, GPT-5.4 nano, GPT-5.6 and GPT-6 / 6.1 families (Luna, Sol, Terra, Astra), Claude Fable, Opus, Sonnet and Haiku, Gemini 3.8 Flash, Gemini 4 Argon, MAI-Code-1.1-Flash, Kimi K3, Grok 4.5 to 4.7, plus Auto. |
+| OpenAI Codex | GPT-6.2 Astra and Sol, GPT-6 Astra and Luna, GPT-6.1 Sol and Terra. |
+| Cursor | Cursor's own Grok and Composer models, Claude Fable, Haiku, Opus, Sonnet, Gemini 3.1 Pro, 3.8 Flash, Gemini 4, GPT-5.6, Muse Wonder, plus Auto. |
+| Google Antigravity | Gemini 4 (Neon, Carbon, Argon, Hydrogen), Gemini 3.x Flash and 3.1 Pro, Claude Sonnet and Opus, GPT-OSS-120b. |
+
+What the documents say, and what was done:
+
+- The documents do not state any model that lacks tool calling or MCP in these apps. Context windows are large (about 1M tokens) and the guide (about 6,000 characters) and replies (under 9,500) are small for them.
+- Model tiers differ in behaviour, not in ability. Fast tiers (Luna, Haiku, Flash, MAI-Flash, GPT-OSS, Kimi) tend to skip the explanation and ask the question. Reasoning/agent tiers (Opus, Sol, Astra, Fable, Grok) tend to build the whole project alone. The rules for both are in the guide: teacher, not an autonomous agent; explain first (Part 1, Part 2); stop. The server repeats them in every reply and enforces the order with locks, so a model that ignores the guide still cannot skip ahead.
+- Tool schemas: the server now sends small, plain schemas (no `$schema` line and no huge default integer minimum). Gemini-family and open-weight models are the ones that reject or mishandle those keywords.
+- Limits that apply: Claude Code warns above 10,000 tokens of tool output and cuts at 25,000; Codex's tool timeout is 60 s by default. Our replies are far below these.
+- Codex logs in to remote MCP servers with OAuth: the learner runs `codex mcp login` if the connection is unauthenticated, and the callback must allow a changing local port.
+- Not possible from here: running every model. Test a real account on this matrix before you promise it: one fast model and one reasoning model per app (for example Haiku and Opus; Luna and Sol; Flash and Gemini 4; Composer and Grok). Pass = the first reply explains before it asks, it stops after the question, and no file is written before unlock_code.
+- Below about 2 billion parameters, models cannot do multi-turn tool calls reliably. None of the models above is in that class.

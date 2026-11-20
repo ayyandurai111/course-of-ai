@@ -52,7 +52,7 @@
     "@better-auth/cimd": "^1.7.15",
     "@better-auth/mcp": "^1.7.15",
     "better-auth": "^1.7.15",
-    "hono": "^4.13.14",
+    "hono": "^4.13.19",
     "jose": "^6.2.14",
     "kysely": "^0.29.8",
     "kysely-d1": "^0.4.0",

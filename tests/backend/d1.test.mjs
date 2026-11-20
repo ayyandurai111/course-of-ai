@@ -16,7 +16,7 @@ import { allSql, courseSql, lessonSql, MAX_STATEMENT_BYTES, q } from "../../scri
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 // The whole database is every migration in order, the same as `npm run db:migrate`.
 const BEFORE_0007 = ["0001_schema.sql", "0002_payments.sql", "0003_country_prices.sql", "0005_course_duration.sql", "0006_trial_enrollments.sql"];
-const SCHEMA = [...BEFORE_0007, "0007_lessons_start_at_1.sql", "0008_drop_exercise.sql", "0009_lesson_gates.sql"]
+const SCHEMA = [...BEFORE_0007, "0007_lessons_start_at_1.sql", "0008_drop_exercise.sql", "0009_lesson_gates.sql", "0010_question_asked.sql"]
   .map((f) => readFileSync(join(root, "migrations", f), "utf8"))
   .join("\n");
 const COURSE = "ai-harness-engineering";
@@ -643,6 +643,7 @@ describe("the whole stack on SQLite: sign-in check, account API, MCP, admin", ()
     const list = await rpc("t-alice", "tools/list");
     assert.equal(list.status, 200);
     assert.deepEqual(list.json.result.tools.map((t) => t.name).sort(), [
+      "ask_question",
       "check_answer",
       "check_project",
       "check_run",
@@ -833,6 +834,11 @@ describe("the whole stack on SQLite: sign-in check, account API, MCP, admin", ()
       assert.equal((await call("get_code", { lesson: 1 })).isError, true);
       assert.equal((await call("mark_done")).isError, true);
 
+      // the answer lock stays shut until the learner replied to the explanation and the question was handed out
+      assert.equal((await call("check_answer", { learner_answer: "a model plus a loop and tools" })).isError, true);
+      assert.equal(state().asked_at, null);
+      assert.equal((await call("ask_question", { learner_reply: "ok, I understood" })).isError, false);
+      assert.ok(state().asked_at, "the question time is stored on real SQLite");
       assert.equal((await call("check_answer", { learner_answer: "a model plus a loop and tools" })).isError, false);
       assert.deepEqual(
         [state().phase, state().check_answer],

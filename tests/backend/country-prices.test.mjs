@@ -20,7 +20,7 @@ let d1, env, tokens, rzpOrders, rzpPayments, rzpCalls;
 
 beforeEach(() => {
   d1 = createD1();
-  for (const f of ["0001_schema.sql", "0002_payments.sql", "0003_country_prices.sql", "0005_course_duration.sql", "0006_trial_enrollments.sql", "0007_lessons_start_at_1.sql", "0008_drop_exercise.sql", "0009_lesson_gates.sql"]) d1.sqlite.exec(mig(f));
+  for (const f of ["0001_schema.sql", "0002_payments.sql", "0003_country_prices.sql", "0005_course_duration.sql", "0006_trial_enrollments.sql", "0007_lessons_start_at_1.sql", "0008_drop_exercise.sql", "0009_lesson_gates.sql", "0010_question_asked.sql"]) d1.sqlite.exec(mig(f));
   d1.sqlite.exec(`
     INSERT INTO courses (id, title, published, price_cents, currency) VALUES
       ('paid-course', 'Paid course', 1, 49900, 'inr'),

@@ -41,6 +41,14 @@ async function seed() {
     await S.db.from("lessons").upsert(lesson(n, `Adv ${n}`));
 }
 let counter = 0;
+const ids = new Map(); // token -> user id
+// Most tests below are about the locks AFTER the question, so by default a learner who was handed only the explanation is
+// treated as having replied and been handed the question (what ask_question does). Tests of that step turn this off.
+let autoAsk = true;
+const markAsked = (token) => {
+  for (const r of S.db.tables.lesson_state)
+    if (r.user_id === ids.get(token) && r.phase === "explain" && !r.asked_at) r.asked_at = r.phase_at ?? new Date().toISOString();
+};
 async function signup(
   label = "user",
   email = `${label}${++counter}@example.com`,
@@ -50,6 +58,7 @@ async function signup(
     body: JSON.stringify({ email, password: "password123" }),
   });
   const { token, user } = await r.json();
+  ids.set(token, user.id);
   return { email, token, id: user.id };
 }
 async function enroll(u, course) {
@@ -81,7 +90,9 @@ async function tool(key, name, args = {}) {
   assert.equal(r.status, 200);
   const body = await r.json();
   assert.ok(!body.error, JSON.stringify(body.error));
-  return { text: body.result.content[0].text, isError: !!body.result.isError };
+  const out = { text: body.result.content[0].text, isError: !!body.result.isError };
+  if (autoAsk && name === "open_lesson" && !out.isError && /Part 1 of 2/.test(out.text)) markAsked(key);
+  return out;
 }
 const GOAL = "I want to build a coding agent that fixes failing tests.";
 // A learner who owns `course` and has a goal. `lessonsDone` lessons are already finished.
@@ -269,7 +280,7 @@ describe("the fast flow (2 calls per lesson), locks ON", () => {
         course: COURSE,
         learner_answer: "a real answer here",
       }),
-      /Step 1 has not been taught/,
+      /question has not been asked/,
     );
     await tool(u.token, "open_lesson", { course: COURSE });
     // too short
