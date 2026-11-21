@@ -28,8 +28,14 @@ export const MAX_ANSWER_STORED = 300;
 export const MAX_REPORT_STORED = 500;
 
 export type Phase = "explain" | "understood" | "coded" | "verified";
-const RANK: Record<Phase, number> = { explain: 0, understood: 1, coded: 2, verified: 3 };
-const isPhase = (x: unknown): x is Phase => typeof x === "string" && Object.hasOwn(RANK, x);
+const RANK: Record<Phase, number> = {
+  explain: 0,
+  understood: 1,
+  coded: 2,
+  verified: 3,
+};
+const isPhase = (x: unknown): x is Phase =>
+  typeof x === "string" && Object.hasOwn(RANK, x);
 
 // What is stored in lesson_state for the gates.
 export type GateState = {
@@ -41,7 +47,11 @@ export type GateState = {
   run_report: string | null;
 };
 
-export type GateConfig = { off: boolean; minExplainSeconds: number; minRunSeconds: number };
+export type GateConfig = {
+  off: boolean;
+  minExplainSeconds: number;
+  minRunSeconds: number;
+};
 export const DEFAULT_CONFIG: GateConfig = {
   off: false,
   minExplainSeconds: MIN_EXPLAIN_SECONDS,
@@ -65,20 +75,26 @@ export function gateConfig(env: {
   };
   return {
     off: (env.GATES ?? "").trim().toLowerCase() === "off",
-    minExplainSeconds: seconds(env.GATE_MIN_EXPLAIN_SECONDS, MIN_EXPLAIN_SECONDS),
+    minExplainSeconds: seconds(
+      env.GATE_MIN_EXPLAIN_SECONDS,
+      MIN_EXPLAIN_SECONDS,
+    ),
     minRunSeconds: seconds(env.GATE_MIN_RUN_SECONDS, MIN_RUN_SECONDS),
   };
 }
 
 // A stored row (or no row at all, or an old row written before the migration) as a complete state.
-export function toState(row: Record<string, unknown> | null | undefined): GateState {
+export function toState(
+  row: Record<string, unknown> | null | undefined,
+): GateState {
   const max = Number(row?.max_step);
   return {
     phase: isPhase(row?.phase) ? row.phase : "explain",
     phase_at: typeof row?.phase_at === "string" ? row.phase_at : null,
     max_step: Number.isInteger(max) && max >= 1 ? max : 1,
     asked_at: typeof row?.asked_at === "string" ? row.asked_at : null,
-    check_answer: typeof row?.check_answer === "string" ? row.check_answer : null,
+    check_answer:
+      typeof row?.check_answer === "string" ? row.check_answer : null,
     run_report: typeof row?.run_report === "string" ? row.run_report : null,
   };
 }
@@ -97,7 +113,8 @@ export function cleanWords(text: unknown, max: number): string {
   return [...clean].slice(0, max).join("");
 }
 // Length before shortening: a 10 000 character answer is still an answer.
-const wordCount = (text: unknown) => cleanWords(text, Number.MAX_SAFE_INTEGER).length;
+const wordCount = (text: unknown) =>
+  cleanWords(text, Number.MAX_SAFE_INTEGER).length;
 
 // Every refusal ends with this, so the AI tells the learner in a kind, number-free way.
 const TELL =
@@ -110,7 +127,8 @@ const secondsSince = (iso: string | null, now: number) => {
 
 // The furthest step the phase allows. Used to bring an old or interrupted "resume" step back to a step that is open.
 export function furthestStep(state: GateState, totalSteps: number): number {
-  const reach = state.phase === "verified" ? totalSteps : state.phase === "explain" ? 1 : 2;
+  const reach =
+    state.phase === "verified" ? totalSteps : state.phase === "explain" ? 1 : 2;
   return Math.max(1, Math.min(reach, totalSteps));
 }
 
@@ -119,9 +137,9 @@ export function nextAction(state: GateState, totalSteps: number): string {
   switch (state.phase) {
     case "explain":
       return state.asked_at
-        ? "ask the ONE understanding question (as given), then STOP and wait for the learner's reply; " +
+        ? "ask the ONE understanding question as a multiple-choice question with 4 or 5 lettered options, then STOP and wait for the learner's pick; " +
             "then call unlock_code with their own words (check_answer also works)"
-        : "teach step 1 (explain it in 4-6 short plain sentences, NO code, NO question yet), then STOP and wait for the learner's reply; " +
+        : "teach step 1 (explain all of its content completely and in detail, with no set length, NO code, NO question yet), then STOP and wait for the learner's reply; " +
             "then call ask_question with their own words to get the ONE understanding question";
     case "understood":
       return state.max_step < 2
@@ -297,7 +315,9 @@ export function canSaveProgress(
 ): GateResult {
   if (cfg.off) return OK;
   if (state.phase !== "verified")
-    return no(`The lesson is not finished: ${because(state, "verified")}${TELL}`);
+    return no(
+      `The lesson is not finished: ${because(state, "verified")}${TELL}`,
+    );
   if (state.max_step < totalSteps)
     return no(
       `The lesson is not finished: not every step has been taught. Next: call open_lesson with step ${state.max_step + 1} and teach it. Then finish the tests the steps ask for and call mark_done.${TELL}`,

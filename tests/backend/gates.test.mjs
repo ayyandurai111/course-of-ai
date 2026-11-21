@@ -389,8 +389,8 @@ describe("the locks, through the MCP tools", () => {
     assert.match(s1.text, /\[Gate: phase=explain, next required action=teach step 1/);
     assert.match(s1.text, /Step 1 of 3\./);
     // small models skipped the explanation and asked the question at once: now the reply holds the explanation ONLY
-    assert.match(s1.text, /Part 1 of 2: explain this to the learner in 4-6 short plain sentences/);
-    assert.match(s1.text, /explain it in 4-6 short plain sentences, NO code, NO question yet/);
+    assert.match(s1.text, /Part 1 of 2: explain ALL of this step's content to the learner, completely and in detail/);
+    assert.match(s1.text, /explain all of its content completely and in detail, with no set length, NO code, NO question yet/);
 
     // mark_done too early, at every stage
     refused(await tool(u.token, "mark_done", { course: COURSE }), /not finished/);
