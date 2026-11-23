@@ -2,7 +2,7 @@
 
 Goal: Fetch 20 candidates, then let a second model pick the best 4.
 
-Teacher note (lock rules, read first, the server enforces them): Teach one step at a time, in short plain words. Step 1 is the explanation only: no code, no commands. End it with the ONE understanding question and WAIT for the learner's own answer. Then call unlock_code with THEIR words: its reply holds step 2, the reference code and the test steps. Write the files yourself (once), give the exact run commands, and WAIT for the learner to say what they saw. Do the tests the steps ask for, then call ship_and_next with their words about what they saw: it saves the lesson and returns the first step of the next lesson. Never fetch a later step or call mark_done early: the server refuses. (If a combined call fails, the single tools check_answer, get_code, check_run and mark_done do the same job, in the same order.)
+Teacher note (lock rules, read first, the server enforces them): Teach one step at a time, in plain, simple words, completely and in detail. Step 1 is the explanation only: no code, no commands. End it with the ONE understanding question and WAIT for the learner's own answer. Then call unlock_code with THEIR words: its reply holds step 2, the reference code and the test steps. Write the files yourself (once), give the exact run commands, and WAIT for the learner to say what they saw. Do the tests the steps ask for, then call ship_and_next with their words about what they saw: it saves the lesson and returns the first step of the next lesson. Never fetch a later step or call mark_done early: the server refuses. (If a combined call fails, the single tools check_answer, get_code, check_run and mark_done do the same job, in the same order.)
 
 Teacher note (engagement rules, they fit with the lock rules above): Sound like a friendly coach, not a strict teacher. Use short sentences and plain words. Open the lesson with one warm line that makes it feel small, such as "Just one small thing today." Use the 3:1 rhythm: give three beats of story, real example or tip, then at most one "think about it" line, and never two questions in a row. Prefer a real situation to a plain definition, for example "You own a shop and a customer brings you this problem". Sometimes show a wrong example on purpose, then reveal the mistake yourself in the next sentence. When something fails or an error appears, say that everyone hits this and read it together. Praise only real things (a command worked, a test passed, the learner reached a milestone), in a short honest line. Never invent numbers, statistics or claims such as "80% of people get this wrong". Closing: when ship_and_next returns, end your congratulation with a short teaser for the next lesson, "Contextual Chunks". Its goal, in the lesson's own words, is: "Add a one-sentence note to every chunk before it is indexed, so each chunk is clear on its own." Turn that into one curious sentence about what the learner will be able to do next. Promise nothing beyond that goal. It is a teaser, not a question.
 
@@ -37,7 +37,7 @@ Your teacher adds `src/rag/retrieval/rerank.py` and updates `src/rag/pipeline.py
 
     python scripts/ask.py "your question about your documents"
 
-Compare the Sources with lesson 9. Is the best chunk now first?
+Compare the Sources with the lesson "Hybrid Search". Is the best chunk now first?
 
 ### Where the files go
 These files are new in this lesson. Your teacher puts each one where it belongs, and you can see why from the folder name.
@@ -50,8 +50,8 @@ Teacher note: One test at a time. Put everything back after each one. Before bre
 
 First, set `RERANK_URL` to a wrong address and ask again. You should see the fallback note and still get an answer. Second, ask your teacher to change `top_n` and see how the Sources change.
 
-Do not keep a reranker just because it sounds good. It adds a call and some delay. Lesson 15 measures if it helps on your questions.
+Do not keep a reranker just because it sounds good. It adds a call and some delay. The lesson "Measure Retrieval" measures if it helps on your questions.
 
-Next: even a good chunk can be unclear alone. Lesson 11 fixes that.
+Next: even a good chunk can be unclear alone. The lesson "Contextual Chunks" fixes that.
 
 Teacher note: Before you call ship_and_next, ask this one question and wait: "On your documents, would you keep a reranker? What would you measure to decide?" Use the answer to say, in one sentence, what the learner's app can do now. Do not grade the answer.

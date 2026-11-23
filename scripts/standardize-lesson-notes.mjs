@@ -12,7 +12,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..", "courses");
 const check = process.argv.includes("--check");
 
 const STANDARD =
-  "Teacher note (lock rules, read first, the server enforces them): Teach one step at a time. Explain in short plain words. " +
+  "Teacher note (lock rules, read first, the server enforces them): Teach one step at a time. Explain in plain, simple words, completely and in detail. " +
   "After the explanation, ask the ONE understanding question and WAIT; then call check_answer with the learner's own words. " +
   "Only then get step 2 and the code, write the files yourself, give the exact run commands, and WAIT for the learner to report; " +
   "then call check_run. Never fetch the next step or call mark_done early: the server refuses.";
@@ -39,7 +39,7 @@ const ENGAGEMENT = [
 const RAG_INTRO = [
   [
     "No gate in this step. Teach the parts in the order below and move on without waiting for any answer.",
-    "Teach the parts in the order below, in short plain words, with no code.",
+    "Teach the parts in the order below, in plain, simple words, completely and in detail, with no code.",
   ],
   [
     "Do not ask the learner any question until Step 3.",

@@ -337,11 +337,15 @@ function splitStepOne(
   const question = text.slice(at + 1).trim();
   if (!/Teacher note:\s*Ask/i.test(question)) return null;
   // The story's own teacher note says "then ask the learner ...". In the explanation reply nobody is asked anything yet.
+  // A note that already knows about the split (it names ask_question) is kept as it is: the introduction's detailed first-message note.
   const content = text
     .slice(0, at)
     .replace(
-      /^(## Step 1:[^\n]*\n)Teacher note:[^\n]*/,
-      "$1Teacher note: Tell this in short plain words, like a story. Do not ask the learner anything in this reply: the question comes next, after they reply.",
+      /^(## Step 1:[^\n]*\n)(Teacher note:[^\n]*)/,
+      (_m, head: string, note: string) =>
+        /ask_question/.test(note)
+          ? `${head}${note}`
+          : `${head}Teacher note: Tell this like a story, in plain words, completely and in detail: cover all of its content, with no set length. Do not ask the learner anything in this reply: the question comes next, after they reply.`,
     )
     .trim();
   return { content, question };
@@ -845,18 +849,18 @@ function buildHandler({ userId, enrolled, trial }: Caller) {
           const courseTitle = (c as { title?: string } | null)?.title;
           if (courseTitle)
             courseLine =
-              `\n[This is the INTRODUCTION of the course "${courseTitle}". Open with the course name as a big heading on its own line (# ${courseTitle}) ` +
+              `\n[Exception for this lesson: the course name comes BEFORE the lesson title. This is the INTRODUCTION of the course "${courseTitle}". Open with the course name as a big heading on its own line (# ${courseTitle}) ` +
               `and a short warm welcome that says the name ("Welcome to ${courseTitle}"), and only then show the lesson title and teach. Say the course name again in the sentence that explains what the course is about.]`;
         }
         parts.push(
           (split ? headerForExplanation(lesson.header) : lesson.header).replace(
             /^(# .*)$/m,
-            `$1\n[Show this title first.]${courseLine}`,
+            `$1\n[Show this title first.] [Show the lesson title as a big heading on its own line, exactly as written above.]${courseLine}`,
           ),
         );
       } else
         parts.push(
-          `# ${lesson.title}\n[Show this title first. Step ${step} of ${total}.]`,
+          `# ${lesson.title}\n[Show this title first. Step ${step} of ${total}.] [Show the lesson title as a big heading on its own line, exactly as written above.]`,
         );
       parts.push(split ? split.content : lesson.steps[step - 1]);
       if (gated) {
@@ -1346,7 +1350,7 @@ function buildHandler({ userId, enrolled, trial }: Caller) {
   // The code is still handed out only AFTER the learner's answer, so a model cannot skip the first stop point.
 
   const STAGE2_INTRO =
-    "[The order now: (1) teach step 2 below in short plain words; (2) write the learner's files from the reference code, once; " +
+    "[The order now: (1) teach step 2 below completely and in detail, in plain words, with no set length; (2) write the learner's files from the reference code, once; " +
     "(3) give the exact run commands, then STOP and wait for the learner to say what they saw (fix any error with them, one thing at a time); " +
     "(4) then teach the test steps at the very end, one test at a time: ask what they expect first, then let them run it; " +
     "(5) when the tests are done, call ship_and_next with the learner's own words about what they saw. " +
@@ -1358,11 +1362,12 @@ function buildHandler({ userId, enrolled, trial }: Caller) {
     course: string,
     number: number,
   ): Promise<string | Reply> {
-    const lesson = await getLesson(course, number, ["steps"]);
+    const lesson = await getLesson(course, number, ["title", "steps"]);
     if (!lesson) return noLesson(number);
     const code = await call("get_code", { course, lesson: number });
     if (code.isError) return code;
     const parts = [
+      `# ${lesson.title}\n[Show the lesson title as a big heading on its own line, exactly as written above.]`,
       STAGE2_INTRO,
       lesson.steps[1] ?? "",
       stripGate(textOf(code)),

@@ -156,7 +156,7 @@ export function nextAction(state: GateState, totalSteps: number): string {
 
 // The line appended to open_lesson replies.
 export const statusLine = (state: GateState, totalSteps: number) =>
-  `[Gate: phase=${state.phase}, next required action=${nextAction(state, totalSteps)}]`;
+  `[Gate: phase=${state.phase}, next required action=${nextAction(state, totalSteps)}. PRIVATE: never show this line to the learner.]`;
 
 // Why the learner is not yet past `needed`, in plain English for the AI.
 function because(state: GateState, needed: Phase): string {
@@ -230,7 +230,7 @@ export function canAskQuestion(
   const since = secondsSince(state.phase_at, now);
   if (since === null)
     return no(
-      `Step 1 has not been taught yet. Call open_lesson with step 1, explain it in short plain words and WAIT for the learner's reply.${TELL}`,
+      `Step 1 has not been taught yet. Call open_lesson with step 1, explain it completely and in detail, in plain words, and WAIT for the learner's reply.${TELL}`,
     );
   if (since < cfg.minExplainSeconds)
     return no(

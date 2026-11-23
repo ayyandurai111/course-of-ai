@@ -32,8 +32,15 @@ async function seed() {
   });
   await S.db
     .from("courses")
-    .upsert({ id: TWO, title: "Advanced Agents", description: "Second.", published: true, sort: 2 });
-  for (const n of [1, 2]) await S.db.from("lessons").upsert(lesson(n, `Adv ${n}`));
+    .upsert({
+      id: TWO,
+      title: "Advanced Agents",
+      description: "Second.",
+      published: true,
+      sort: 2,
+    });
+  for (const n of [1, 2])
+    await S.db.from("lessons").upsert(lesson(n, `Adv ${n}`));
 }
 let counter = 0;
 const ids = new Map(); // token -> user id
@@ -42,9 +49,13 @@ const ids = new Map(); // token -> user id
 let autoAsk = true;
 const markAsked = (token) => {
   for (const r of S.db.tables.lesson_state)
-    if (r.user_id === ids.get(token) && r.phase === "explain" && !r.asked_at) r.asked_at = r.phase_at ?? new Date().toISOString();
+    if (r.user_id === ids.get(token) && r.phase === "explain" && !r.asked_at)
+      r.asked_at = r.phase_at ?? new Date().toISOString();
 };
-async function signup(label = "user", email = `${label}${++counter}@example.com`) {
+async function signup(
+  label = "user",
+  email = `${label}${++counter}@example.com`,
+) {
   const r = await fetch(base + "/auth/signup", {
     method: "POST",
     body: JSON.stringify({ email, password: "password123" }),
@@ -56,7 +67,10 @@ async function signup(label = "user", email = `${label}${++counter}@example.com`
 async function enroll(u, course) {
   const r = await fetch(base + "/api/account", {
     method: "POST",
-    headers: { authorization: `Bearer ${u.token}`, "content-type": "application/json" },
+    headers: {
+      authorization: `Bearer ${u.token}`,
+      "content-type": "application/json",
+    },
     body: JSON.stringify({ action: "enroll", course }),
   });
   assert.equal(r.status, 200);
@@ -69,18 +83,36 @@ async function tool(key, name, args = {}) {
       accept: "application/json, text/event-stream",
       authorization: `Bearer ${key}`,
     },
-    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name, arguments: args } }),
+    body: JSON.stringify({
+      jsonrpc: "2.0",
+      id: 1,
+      method: "tools/call",
+      params: { name, arguments: args },
+    }),
   });
   assert.equal(r.status, 200);
   const body = await r.json();
   assert.ok(!body.error, JSON.stringify(body.error));
-  const out = { text: body.result.content[0].text, isError: !!body.result.isError };
-  if (autoAsk && name === "open_lesson" && !out.isError && /Part 1 of 2/.test(out.text)) markAsked(key);
+  const out = {
+    text: body.result.content[0].text,
+    isError: !!body.result.isError,
+  };
+  if (
+    autoAsk &&
+    name === "open_lesson" &&
+    !out.isError &&
+    /Part 1 of 2/.test(out.text)
+  )
+    markAsked(key);
   return out;
 }
 const GOAL = "I want to build a coding agent that fixes failing tests.";
 // A learner who owns `course` and has a goal. `lessonsDone` lessons are already finished.
-async function learner({ course = COURSE, lessonsDone = course === COURSE ? 1 : 0, owns = true } = {}) {
+async function learner({
+  course = COURSE,
+  lessonsDone = course === COURSE ? 1 : 0,
+  owns = true,
+} = {}) {
   const u = await signup("g");
   if (owns) await enroll(u, course);
   S.db.tables.learner_goals.push({
@@ -99,14 +131,23 @@ async function learner({ course = COURSE, lessonsDone = course === COURSE ? 1 : 
   return u;
 }
 const row = (u, lesson, course = COURSE) =>
-  S.db.tables.lesson_state.find((r) => r.user_id === u.id && r.course_id === course && r.lesson === lesson);
+  S.db.tables.lesson_state.find(
+    (r) => r.user_id === u.id && r.course_id === course && r.lesson === lesson,
+  );
 const ago = (u, lesson, seconds, course = COURSE) => {
-  row(u, lesson, course).phase_at = new Date(Date.now() - seconds * 1000).toISOString();
+  row(u, lesson, course).phase_at = new Date(
+    Date.now() - seconds * 1000,
+  ).toISOString();
 };
 const phase = (u, lesson, course = COURSE) => row(u, lesson, course)?.phase;
-const gate = (text) => text.match(/\[Gate: phase=(\w+), next required action=/)?.[1];
+const gate = (text) =>
+  text.match(/\[Gate: phase=(\w+), next required action=/)?.[1];
 const refused = (r, pattern) => {
-  assert.equal(r.isError, true, `expected a refusal, got: ${r.text.slice(0, 200)}`);
+  assert.equal(
+    r.isError,
+    true,
+    `expected a refusal, got: ${r.text.slice(0, 200)}`,
+  );
   if (pattern) assert.match(r.text, pattern);
   // Every refusal says how to tell the learner.
   assert.match(r.text, /kindly, in their own language/);
@@ -144,39 +185,84 @@ after(async () => {
 // ---------- the rules, as pure functions ----------
 describe("gates.ts (pure rules)", () => {
   const st = (o = {}) =>
-    G.toState({ phase: "explain", phase_at: new Date(0).toISOString(), max_step: 1, asked_at: new Date(0).toISOString(), ...o });
+    G.toState({
+      phase: "explain",
+      phase_at: new Date(0).toISOString(),
+      max_step: 1,
+      asked_at: new Date(0).toISOString(),
+      ...o,
+    });
   const NOW = 1_000_000_000;
   const at = (s) => new Date(NOW - s * 1000).toISOString();
 
   test("constants", () => {
     assert.deepEqual(
-      [G.MIN_EXPLAIN_SECONDS, G.MIN_RUN_SECONDS, G.MIN_ANSWER_CHARS, G.MIN_REPORT_CHARS],
+      [
+        G.MIN_EXPLAIN_SECONDS,
+        G.MIN_RUN_SECONDS,
+        G.MIN_ANSWER_CHARS,
+        G.MIN_REPORT_CHARS,
+      ],
       [20, 30, 5, 6],
     );
   });
   test("canServeStep: 1 always, 2 needs understood, 3+ needs verified, going back is free", () => {
     assert.equal(G.canServeStep(st(), 3, NOW, 1).ok, true);
     assert.equal(G.canServeStep(st(), 3, NOW, 2).ok, false);
-    assert.equal(G.canServeStep(st({ phase: "understood" }), 3, NOW, 2).ok, true);
-    assert.equal(G.canServeStep(st({ phase: "understood" }), 3, NOW, 3).ok, false);
+    assert.equal(
+      G.canServeStep(st({ phase: "understood" }), 3, NOW, 2).ok,
+      true,
+    );
+    assert.equal(
+      G.canServeStep(st({ phase: "understood" }), 3, NOW, 3).ok,
+      false,
+    );
     assert.equal(G.canServeStep(st({ phase: "coded" }), 3, NOW, 3).ok, false);
     assert.equal(G.canServeStep(st({ phase: "verified" }), 3, NOW, 3).ok, true);
-    assert.equal(G.canServeStep(st({ phase: "explain", max_step: 3 }), 3, NOW, 1).ok, true);
+    assert.equal(
+      G.canServeStep(st({ phase: "explain", max_step: 3 }), 3, NOW, 1).ok,
+      true,
+    );
   });
   test("canGetCode needs understood AND step 2 served", () => {
     assert.equal(G.canGetCode(st(), 3, NOW).ok, false);
-    assert.equal(G.canGetCode(st({ phase: "understood", max_step: 1 }), 3, NOW).ok, false);
-    assert.equal(G.canGetCode(st({ phase: "understood", max_step: 2 }), 3, NOW).ok, true);
-    assert.equal(G.canGetCode(st({ phase: "verified", max_step: 3 }), 3, NOW).ok, true);
+    assert.equal(
+      G.canGetCode(st({ phase: "understood", max_step: 1 }), 3, NOW).ok,
+      false,
+    );
+    assert.equal(
+      G.canGetCode(st({ phase: "understood", max_step: 2 }), 3, NOW).ok,
+      true,
+    );
+    assert.equal(
+      G.canGetCode(st({ phase: "verified", max_step: 3 }), 3, NOW).ok,
+      true,
+    );
   });
   test("canConfirmUnderstood: phase, served, time, answer length", () => {
     const good = "a real answer";
-    assert.equal(G.canConfirmUnderstood(st({ phase_at: at(25) }), 3, NOW, good).ok, true);
-    assert.equal(G.canConfirmUnderstood(st({ phase_at: at(5) }), 3, NOW, good).ok, false, "too early");
-    assert.equal(G.canConfirmUnderstood(st({ phase_at: null }), 3, NOW, good).ok, false, "not served");
-    assert.equal(G.canConfirmUnderstood(st({ phase_at: at(25) }), 3, NOW, "abcd").ok, false, "4 chars");
     assert.equal(
-      G.canConfirmUnderstood(st({ phase_at: at(25) }), 3, NOW, " ab\u0000cd ").ok,
+      G.canConfirmUnderstood(st({ phase_at: at(25) }), 3, NOW, good).ok,
+      true,
+    );
+    assert.equal(
+      G.canConfirmUnderstood(st({ phase_at: at(5) }), 3, NOW, good).ok,
+      false,
+      "too early",
+    );
+    assert.equal(
+      G.canConfirmUnderstood(st({ phase_at: null }), 3, NOW, good).ok,
+      false,
+      "not served",
+    );
+    assert.equal(
+      G.canConfirmUnderstood(st({ phase_at: at(25) }), 3, NOW, "abcd").ok,
+      false,
+      "4 chars",
+    );
+    assert.equal(
+      G.canConfirmUnderstood(st({ phase_at: at(25) }), 3, NOW, " ab\u0000cd ")
+        .ok,
       false,
       "control characters do not count: abcd is 4",
     );
@@ -186,49 +272,138 @@ describe("gates.ts (pure rules)", () => {
       "a line break is a space: ab cd is 5",
     );
     assert.equal(
-      G.canConfirmUnderstood(st({ phase: "understood", phase_at: at(25) }), 3, NOW, good).ok,
+      G.canConfirmUnderstood(
+        st({ phase: "understood", phase_at: at(25) }),
+        3,
+        NOW,
+        good,
+      ).ok,
       false,
     );
-    assert.equal(G.canConfirmUnderstood(st({ phase_at: at(25) }), 3, NOW, undefined).ok, false);
+    assert.equal(
+      G.canConfirmUnderstood(st({ phase_at: at(25) }), 3, NOW, undefined).ok,
+      false,
+    );
   });
   test("canConfirmUnderstood needs the question to have been handed out", () => {
-    assert.equal(G.canConfirmUnderstood(st({ phase_at: at(25), asked_at: null }), 3, NOW, "a real answer").ok, false);
+    assert.equal(
+      G.canConfirmUnderstood(
+        st({ phase_at: at(25), asked_at: null }),
+        3,
+        NOW,
+        "a real answer",
+      ).ok,
+      false,
+    );
   });
   test("canAskQuestion: phase, explanation served, time, the learner's reply", () => {
     const open = (o = {}) => st({ phase_at: at(25), asked_at: null, ...o });
     assert.equal(G.canAskQuestion(open(), 3, NOW, "ok, understood").ok, true);
-    assert.equal(G.canAskQuestion(open(), 3, NOW, "ok").ok, true, "two characters are enough");
-    assert.equal(G.canAskQuestion(open(), 3, NOW, "k").ok, false, "one character is not a reply");
+    assert.equal(
+      G.canAskQuestion(open(), 3, NOW, "ok").ok,
+      true,
+      "two characters are enough",
+    );
+    assert.equal(
+      G.canAskQuestion(open(), 3, NOW, "k").ok,
+      false,
+      "one character is not a reply",
+    );
     assert.equal(G.canAskQuestion(open(), 3, NOW, " \u0000 ").ok, false);
     assert.equal(G.canAskQuestion(open(), 3, NOW, undefined).ok, false);
-    assert.equal(G.canAskQuestion(open({ phase_at: at(5) }), 3, NOW, "ok, understood").ok, false, "too early");
-    assert.equal(G.canAskQuestion(open({ phase_at: null }), 3, NOW, "ok, understood").ok, false, "not served");
-    assert.equal(G.canAskQuestion(open({ phase: "understood" }), 3, NOW, "ok, understood").ok, false, "wrong phase");
-    assert.equal(G.canAskQuestion(open(), 3, NOW, "k", { ...G.DEFAULT_CONFIG, off: true }).ok, true);
+    assert.equal(
+      G.canAskQuestion(open({ phase_at: at(5) }), 3, NOW, "ok, understood").ok,
+      false,
+      "too early",
+    );
+    assert.equal(
+      G.canAskQuestion(open({ phase_at: null }), 3, NOW, "ok, understood").ok,
+      false,
+      "not served",
+    );
+    assert.equal(
+      G.canAskQuestion(open({ phase: "understood" }), 3, NOW, "ok, understood")
+        .ok,
+      false,
+      "wrong phase",
+    );
+    assert.equal(
+      G.canAskQuestion(open(), 3, NOW, "k", { ...G.DEFAULT_CONFIG, off: true })
+        .ok,
+      true,
+    );
   });
   test("the next action names ask_question until the question is handed out", () => {
-    assert.match(G.nextAction(st({ asked_at: null }), 3), /^teach step 1 .*NO question yet.*ask_question/s);
-    assert.match(G.nextAction(st(), 3), /^ask the ONE understanding question .*unlock_code/s);
+    assert.match(
+      G.nextAction(st({ asked_at: null }), 3),
+      /^teach step 1 .*NO question yet.*ask_question/s,
+    );
+    assert.match(
+      G.nextAction(st(), 3),
+      /^ask the ONE understanding question .*unlock_code/s,
+    );
   });
   test("canConfirmRun: phase, time, report length", () => {
     const coded = (s) => st({ phase: "coded", max_step: 2, phase_at: at(s) });
     assert.equal(G.canConfirmRun(coded(40), 3, NOW, "it worked").ok, true);
-    assert.equal(G.canConfirmRun(coded(10), 3, NOW, "it worked").ok, false, "too early");
-    assert.equal(G.canConfirmRun(coded(40), 3, NOW, "x").ok, false, "1 char");
-    assert.equal(G.canConfirmRun(coded(40), 3, NOW, "ok").ok, false, "\"ok\" is not a report");
-    assert.equal(G.canConfirmRun(coded(40), 3, NOW, "done").ok, false, "\"done\" is not a report");
     assert.equal(
-      G.canConfirmRun(st({ phase: "coded", max_step: 2, phase_at: null }), 3, NOW, "it worked").ok,
+      G.canConfirmRun(coded(10), 3, NOW, "it worked").ok,
+      false,
+      "too early",
+    );
+    assert.equal(G.canConfirmRun(coded(40), 3, NOW, "x").ok, false, "1 char");
+    assert.equal(
+      G.canConfirmRun(coded(40), 3, NOW, "ok").ok,
+      false,
+      '"ok" is not a report',
+    );
+    assert.equal(
+      G.canConfirmRun(coded(40), 3, NOW, "done").ok,
+      false,
+      '"done" is not a report',
+    );
+    assert.equal(
+      G.canConfirmRun(
+        st({ phase: "coded", max_step: 2, phase_at: null }),
+        3,
+        NOW,
+        "it worked",
+      ).ok,
       false,
       "no clock at all: refused, never waved through",
     );
-    assert.equal(G.canConfirmRun(st({ phase: "understood", phase_at: at(99) }), 3, NOW, "it worked").ok, false);
-    assert.equal(G.canConfirmRun(st({ phase: "verified", phase_at: at(99) }), 3, NOW, "it worked").ok, false);
+    assert.equal(
+      G.canConfirmRun(
+        st({ phase: "understood", phase_at: at(99) }),
+        3,
+        NOW,
+        "it worked",
+      ).ok,
+      false,
+    );
+    assert.equal(
+      G.canConfirmRun(
+        st({ phase: "verified", phase_at: at(99) }),
+        3,
+        NOW,
+        "it worked",
+      ).ok,
+      false,
+    );
   });
   test("canSaveProgress needs verified and the last step", () => {
-    assert.equal(G.canSaveProgress(st({ phase: "coded", max_step: 3 }), 3, NOW).ok, false);
-    assert.equal(G.canSaveProgress(st({ phase: "verified", max_step: 2 }), 3, NOW).ok, false);
-    assert.equal(G.canSaveProgress(st({ phase: "verified", max_step: 3 }), 3, NOW).ok, true);
+    assert.equal(
+      G.canSaveProgress(st({ phase: "coded", max_step: 3 }), 3, NOW).ok,
+      false,
+    );
+    assert.equal(
+      G.canSaveProgress(st({ phase: "verified", max_step: 2 }), 3, NOW).ok,
+      false,
+    );
+    assert.equal(
+      G.canSaveProgress(st({ phase: "verified", max_step: 3 }), 3, NOW).ok,
+      true,
+    );
   });
   test("config off lets everything through; env numbers are read, bad ones ignored", () => {
     const off = G.gateConfig({ GATES: " OFF " });
@@ -238,9 +413,19 @@ describe("gates.ts (pure rules)", () => {
     assert.equal(G.canSaveProgress(st(), 3, NOW, off).ok, true);
     assert.equal(G.gateConfig({ GATES: "on" }).off, false);
     assert.equal(G.gateConfig({}).minExplainSeconds, 20);
-    assert.equal(G.gateConfig({ GATE_MIN_EXPLAIN_SECONDS: "0", GATE_MIN_RUN_SECONDS: "5" }).minRunSeconds, 5);
-    assert.equal(G.gateConfig({ GATE_MIN_RUN_SECONDS: "abc" }).minRunSeconds, 30);
-    assert.equal(G.gateConfig({ GATE_MIN_RUN_SECONDS: "-4" }).minRunSeconds, 30);
+    assert.equal(
+      G.gateConfig({ GATE_MIN_EXPLAIN_SECONDS: "0", GATE_MIN_RUN_SECONDS: "5" })
+        .minRunSeconds,
+      5,
+    );
+    assert.equal(
+      G.gateConfig({ GATE_MIN_RUN_SECONDS: "abc" }).minRunSeconds,
+      30,
+    );
+    assert.equal(
+      G.gateConfig({ GATE_MIN_RUN_SECONDS: "-4" }).minRunSeconds,
+      30,
+    );
   });
   test("toState fills defaults for an old row; cleanWords cleans and shortens", () => {
     assert.deepEqual(G.toState({ last_step: 4 }), {
@@ -264,32 +449,51 @@ describe("the locks, through the MCP tools", () => {
     const u = await learner();
     accepted(await tool(u.token, "open_lesson", { course: COURSE })); // step 1
     const r = await tool(u.token, "open_lesson", { course: COURSE, step: 2 });
-    refused(r, /Step 2 is locked: the learner has not answered the understanding question yet/);
+    refused(
+      r,
+      /Step 2 is locked: the learner has not answered the understanding question yet/,
+    );
     assert.match(r.text, /WAIT for their reply, then call check_answer/);
     assert.equal(phase(u, 2), "explain");
     assert.equal(row(u, 2).max_step, 1, "a refused step is not counted");
     // Step 3 is refused too, not only step 2.
-    refused(await tool(u.token, "open_lesson", { course: COURSE, step: 3 }), /Step 3 is locked/);
+    refused(
+      await tool(u.token, "open_lesson", { course: COURSE, step: 3 }),
+      /Step 3 is locked/,
+    );
   });
 
   test("get_code is refused before check_answer, with or without a file name", async () => {
     const u = await learner();
     accepted(await tool(u.token, "open_lesson", { course: COURSE }));
-    refused(await tool(u.token, "get_code", { course: COURSE, lesson: 2 }), /code is locked/);
     refused(
-      await tool(u.token, "get_code", { course: COURSE, lesson: 2, filename: "scripts/ask.py" }),
+      await tool(u.token, "get_code", { course: COURSE, lesson: 2 }),
+      /code is locked/,
+    );
+    refused(
+      await tool(u.token, "get_code", {
+        course: COURSE,
+        lesson: 2,
+        filename: "scripts/ask.py",
+      }),
       /code is locked/,
     );
     // Not even with no step ever served.
     const v = await learner();
-    refused(await tool(v.token, "get_code", { course: COURSE, lesson: 2 }), /code is locked/);
+    refused(
+      await tool(v.token, "get_code", { course: COURSE, lesson: 2 }),
+      /code is locked/,
+    );
   });
 
   test("the code also needs step 2 to have been taught", async () => {
     const u = await learner();
     accepted(await tool(u.token, "open_lesson", { course: COURSE }));
     accepted(
-      await tool(u.token, "check_answer", { course: COURSE, learner_answer: "it can take actions" }),
+      await tool(u.token, "check_answer", {
+        course: COURSE,
+        learner_answer: "it can take actions",
+      }),
     );
     refused(
       await tool(u.token, "get_code", { course: COURSE, lesson: 2 }),
@@ -302,7 +506,10 @@ describe("the locks, through the MCP tools", () => {
   test("check_answer is refused: step 1 not served, too early, answer too short, wrong phase", async () => {
     const u = await learner();
     refused(
-      await tool(u.token, "check_answer", { course: COURSE, learner_answer: "a fine answer" }),
+      await tool(u.token, "check_answer", {
+        course: COURSE,
+        learner_answer: "a fine answer",
+      }),
       /question has not been asked yet/,
     );
     accepted(await tool(u.token, "open_lesson", { course: COURSE }));
@@ -311,13 +518,19 @@ describe("the locks, through the MCP tools", () => {
     S.env.GATE_MIN_EXPLAIN_SECONDS = "3600";
     try {
       refused(
-        await tool(u.token, "check_answer", { course: COURSE, learner_answer: "a fine answer" }),
+        await tool(u.token, "check_answer", {
+          course: COURSE,
+          learner_answer: "a fine answer",
+        }),
         /Too early/,
       );
       assert.equal(phase(u, 2), "explain");
       ago(u, 2, 7200); // two hours later it is accepted
       accepted(
-        await tool(u.token, "check_answer", { course: COURSE, learner_answer: "a fine answer" }),
+        await tool(u.token, "check_answer", {
+          course: COURSE,
+          learner_answer: "a fine answer",
+        }),
       );
     } finally {
       S.env.GATE_MIN_EXPLAIN_SECONDS = "0";
@@ -325,7 +538,10 @@ describe("the locks, through the MCP tools", () => {
 
     // wrong phase: it was already answered
     refused(
-      await tool(u.token, "check_answer", { course: COURSE, learner_answer: "a second answer" }),
+      await tool(u.token, "check_answer", {
+        course: COURSE,
+        learner_answer: "a second answer",
+      }),
       /already answered/,
     );
 
@@ -334,7 +550,10 @@ describe("the locks, through the MCP tools", () => {
     accepted(await tool(v.token, "open_lesson", { course: COURSE }));
     for (const bad of ["", "   ", "abcd", "\u0000\u0000 \n a b"])
       refused(
-        await tool(v.token, "check_answer", { course: COURSE, learner_answer: bad }),
+        await tool(v.token, "check_answer", {
+          course: COURSE,
+          learner_answer: bad,
+        }),
         /too short/,
       );
     assert.equal(phase(v, 2), "explain");
@@ -344,39 +563,65 @@ describe("the locks, through the MCP tools", () => {
   test("check_run is refused: wrong phase, too early, report too short", async () => {
     const u = await learner();
     refused(
-      await tool(u.token, "check_run", { course: COURSE, learner_report: "it ran" }),
+      await tool(u.token, "check_run", {
+        course: COURSE,
+        learner_report: "it ran",
+      }),
       /Nothing to confirm/,
     );
     accepted(await tool(u.token, "open_lesson", { course: COURSE }));
     refused(
-      await tool(u.token, "check_run", { course: COURSE, learner_report: "it ran" }),
+      await tool(u.token, "check_run", {
+        course: COURSE,
+        learner_report: "it ran",
+      }),
       /Nothing to confirm/,
     );
     accepted(
-      await tool(u.token, "check_answer", { course: COURSE, learner_answer: "it can take actions" }),
+      await tool(u.token, "check_answer", {
+        course: COURSE,
+        learner_answer: "it can take actions",
+      }),
     );
     refused(
-      await tool(u.token, "check_run", { course: COURSE, learner_report: "it ran" }),
+      await tool(u.token, "check_run", {
+        course: COURSE,
+        learner_report: "it ran",
+      }),
       /Nothing to confirm/,
     );
     accepted(await tool(u.token, "open_lesson", { course: COURSE, step: 2 }));
     accepted(await tool(u.token, "get_code", { course: COURSE, lesson: 2 }));
     assert.equal(phase(u, 2), "coded");
 
-    refused(await tool(u.token, "check_run", { course: COURSE, learner_report: "x" }), /report is missing/);
+    refused(
+      await tool(u.token, "check_run", { course: COURSE, learner_report: "x" }),
+      /report is missing/,
+    );
     S.env.GATE_MIN_RUN_SECONDS = "3600";
     try {
       refused(
-        await tool(u.token, "check_run", { course: COURSE, learner_report: "it printed hello" }),
+        await tool(u.token, "check_run", {
+          course: COURSE,
+          learner_report: "it printed hello",
+        }),
         /Too early/,
       );
       assert.equal(phase(u, 2), "coded");
     } finally {
       S.env.GATE_MIN_RUN_SECONDS = "0";
     }
-    accepted(await tool(u.token, "check_run", { course: COURSE, learner_report: "it printed hello" }));
+    accepted(
+      await tool(u.token, "check_run", {
+        course: COURSE,
+        learner_report: "it printed hello",
+      }),
+    );
     refused(
-      await tool(u.token, "check_run", { course: COURSE, learner_report: "again" }),
+      await tool(u.token, "check_run", {
+        course: COURSE,
+        learner_report: "again",
+      }),
       /already confirmed/,
     );
   });
@@ -386,14 +631,26 @@ describe("the locks, through the MCP tools", () => {
     const s1 = await tool(u.token, "open_lesson", { course: COURSE });
     accepted(s1);
     assert.equal(gate(s1.text), "explain");
-    assert.match(s1.text, /\[Gate: phase=explain, next required action=teach step 1/);
+    assert.match(
+      s1.text,
+      /\[Gate: phase=explain, next required action=teach step 1/,
+    );
     assert.match(s1.text, /Step 1 of 3\./);
     // small models skipped the explanation and asked the question at once: now the reply holds the explanation ONLY
-    assert.match(s1.text, /Part 1 of 2: explain ALL of this step's content to the learner, completely and in detail/);
-    assert.match(s1.text, /explain all of its content completely and in detail, with no set length, NO code, NO question yet/);
+    assert.match(
+      s1.text,
+      /Part 1 of 2: explain ALL of this step's content to the learner, completely and in detail/,
+    );
+    assert.match(
+      s1.text,
+      /explain all of its content completely and in detail, with no set length, NO code, NO question yet/,
+    );
 
     // mark_done too early, at every stage
-    refused(await tool(u.token, "mark_done", { course: COURSE }), /not finished/);
+    refused(
+      await tool(u.token, "mark_done", { course: COURSE }),
+      /not finished/,
+    );
 
     const cu = await tool(u.token, "check_answer", {
       course: COURSE,
@@ -401,7 +658,10 @@ describe("the locks, through the MCP tools", () => {
     });
     accepted(cu);
     assert.equal(gate(cu.text), "understood");
-    refused(await tool(u.token, "mark_done", { course: COURSE }), /not finished/);
+    refused(
+      await tool(u.token, "mark_done", { course: COURSE }),
+      /not finished/,
+    );
 
     const s2 = await tool(u.token, "open_lesson", { course: COURSE, step: 2 });
     accepted(s2);
@@ -413,8 +673,14 @@ describe("the locks, through the MCP tools", () => {
     assert.equal(gate(code.text), "coded");
     assert.equal(phase(u, 2), "coded");
 
-    refused(await tool(u.token, "open_lesson", { course: COURSE, step: 3 }), /Step 3 is locked/);
-    refused(await tool(u.token, "mark_done", { course: COURSE }), /not finished/);
+    refused(
+      await tool(u.token, "open_lesson", { course: COURSE, step: 3 }),
+      /Step 3 is locked/,
+    );
+    refused(
+      await tool(u.token, "mark_done", { course: COURSE }),
+      /not finished/,
+    );
 
     const cr = await tool(u.token, "check_run", {
       course: COURSE,
@@ -423,7 +689,10 @@ describe("the locks, through the MCP tools", () => {
     accepted(cr);
     assert.equal(gate(cr.text), "verified");
     // verified but the last step was never taught
-    refused(await tool(u.token, "mark_done", { course: COURSE }), /not every step has been taught/);
+    refused(
+      await tool(u.token, "mark_done", { course: COURSE }),
+      /not every step has been taught/,
+    );
 
     const s3 = await tool(u.token, "open_lesson", { course: COURSE, step: 3 });
     accepted(s3);
@@ -431,19 +700,30 @@ describe("the locks, through the MCP tools", () => {
     const saved = await tool(u.token, "mark_done", { course: COURSE });
     accepted(saved);
     assert.match(saved.text, /Saved\./);
-    assert.ok(S.db.tables.progress.some((p) => p.user_id === u.id && p.lesson === 2));
+    assert.ok(
+      S.db.tables.progress.some((p) => p.user_id === u.id && p.lesson === 2),
+    );
     // the next lesson starts again from the beginning of the locks
     const next = await tool(u.token, "open_lesson", { course: COURSE });
     assert.equal(gate(next.text), "explain");
-    refused(await tool(u.token, "open_lesson", { course: COURSE, step: 2 }), /Step 2 is locked/);
+    refused(
+      await tool(u.token, "open_lesson", { course: COURSE, step: 2 }),
+      /Step 2 is locked/,
+    );
   });
 
   test("full happy path, 2-step lesson: the code is in the last step", async () => {
     const u = await learner({ course: TWO });
     accepted(await tool(u.token, "open_lesson", { course: TWO }));
-    refused(await tool(u.token, "open_lesson", { course: TWO, step: 2 }), /Step 2 is locked/);
+    refused(
+      await tool(u.token, "open_lesson", { course: TWO, step: 2 }),
+      /Step 2 is locked/,
+    );
     accepted(
-      await tool(u.token, "check_answer", { course: TWO, learner_answer: "retrieval then generation" }),
+      await tool(u.token, "check_answer", {
+        course: TWO,
+        learner_answer: "retrieval then generation",
+      }),
     );
     const s2 = await tool(u.token, "open_lesson", { course: TWO, step: 2 });
     accepted(s2);
@@ -451,9 +731,18 @@ describe("the locks, through the MCP tools", () => {
     refused(await tool(u.token, "mark_done", { course: TWO }), /not finished/);
     accepted(await tool(u.token, "get_code", { course: TWO, lesson: 1 }));
     refused(await tool(u.token, "mark_done", { course: TWO }), /not finished/);
-    accepted(await tool(u.token, "check_run", { course: TWO, learner_report: "check passed" }));
+    accepted(
+      await tool(u.token, "check_run", {
+        course: TWO,
+        learner_report: "check passed",
+      }),
+    );
     accepted(await tool(u.token, "mark_done", { course: TWO }));
-    assert.ok(S.db.tables.progress.some((p) => p.user_id === u.id && p.course_id === TWO && p.lesson === 1));
+    assert.ok(
+      S.db.tables.progress.some(
+        (p) => p.user_id === u.id && p.course_id === TWO && p.lesson === 1,
+      ),
+    );
   });
 
   test("lesson 1 (introduction) needs a goal on top of the locks", async () => {
@@ -471,44 +760,72 @@ describe("the locks, through the MCP tools", () => {
     accepted(await tool(u.token, "open_lesson", { course: COURSE, step: 2 }));
     const code = await tool(u.token, "get_code", { course: COURSE, lesson: 1 });
     accepted(code);
-    assert.match(code.text, /folder my-harness/, "the folder is the course's own, not my-agent");
-    refused(await tool(u.token, "open_lesson", { course: COURSE, step: 3 }), /Step 3 is locked/);
+    assert.match(
+      code.text,
+      /folder my-harness/,
+      "the folder is the course's own, not my-agent",
+    );
+    refused(
+      await tool(u.token, "open_lesson", { course: COURSE, step: 3 }),
+      /Step 3 is locked/,
+    );
     accepted(
-      await tool(u.token, "check_run", { course: COURSE, learner_report: "check_setup said all good" }),
+      await tool(u.token, "check_run", {
+        course: COURSE,
+        learner_report: "check_setup said all good",
+      }),
     );
     accepted(await tool(u.token, "open_lesson", { course: COURSE, step: 3 }));
     // locks are satisfied, the goal is still missing
     const noGoal = await tool(u.token, "mark_done", { course: COURSE });
     assert.equal(noGoal.isError, true);
     assert.match(noGoal.text, /what agent they want to build/);
-    accepted(await tool(u.token, "set_dream_agent", { course: COURSE, goal: GOAL }));
+    accepted(
+      await tool(u.token, "set_dream_agent", { course: COURSE, goal: GOAL }),
+    );
     accepted(await tool(u.token, "mark_done", { course: COURSE }));
   });
 
   test("a finished lesson is review: no locks", async () => {
     const u = await learner({ lessonsDone: 3 });
-    const s3 = await tool(u.token, "open_lesson", { course: COURSE, lesson: 2, step: 3 });
+    const s3 = await tool(u.token, "open_lesson", {
+      course: COURSE,
+      lesson: 2,
+      step: 3,
+    });
     accepted(s3);
     assert.ok(!/\[Gate:/.test(s3.text), "no gate line in review mode");
     accepted(await tool(u.token, "get_code", { course: COURSE, lesson: 2 }));
     accepted(
-      await tool(u.token, "get_code", { course: COURSE, lesson: 2, filename: "scripts/ask.py" }),
+      await tool(u.token, "get_code", {
+        course: COURSE,
+        lesson: 2,
+        filename: "scripts/ask.py",
+      }),
     );
     accepted(await tool(u.token, "mark_done", { course: COURSE, lesson: 2 }));
     assert.equal(
-      S.db.tables.lesson_state.filter((r) => r.user_id === u.id && r.lesson === 2).length,
+      S.db.tables.lesson_state.filter(
+        (r) => r.user_id === u.id && r.lesson === 2,
+      ).length,
       0,
       "review writes no lock state",
     );
     // the current lesson (4) is still locked
-    refused(await tool(u.token, "open_lesson", { course: COURSE, step: 2 }), /Step 2 is locked/);
+    refused(
+      await tool(u.token, "open_lesson", { course: COURSE, step: 2 }),
+      /Step 2 is locked/,
+    );
   });
 
   test("resume restores the phase across sessions", async () => {
     const u = await learner();
     accepted(await tool(u.token, "open_lesson", { course: COURSE }));
     accepted(
-      await tool(u.token, "check_answer", { course: COURSE, learner_answer: "it loops until done" }),
+      await tool(u.token, "check_answer", {
+        course: COURSE,
+        learner_answer: "it loops until done",
+      }),
     );
     // new session: only the database is left
     let r = await tool(u.token, "open_lesson", { course: COURSE });
@@ -533,7 +850,11 @@ describe("the locks, through the MCP tools", () => {
     // the phase is not lost or reset by asking again, and the run clock keeps its start
     const stamp = row(u, 2).phase_at;
     accepted(
-      await tool(u.token, "get_code", { course: COURSE, lesson: 2, filename: "scripts/ask.py" }),
+      await tool(u.token, "get_code", {
+        course: COURSE,
+        lesson: 2,
+        filename: "scripts/ask.py",
+      }),
     );
     assert.equal(row(u, 2).phase_at, stamp);
     assert.equal(phase(u, 2), "coded");
@@ -552,37 +873,68 @@ describe("the locks, through the MCP tools", () => {
     });
     const r = await tool(u.token, "open_lesson", { course: COURSE });
     accepted(r);
-    assert.match(r.text, /Step 1 of 3\./, "resumes at the first open step, not at a locked one");
+    assert.match(
+      r.text,
+      /Step 1 of 3\./,
+      "resumes at the first open step, not at a locked one",
+    );
     assert.equal(gate(r.text), "explain");
-    refused(await tool(u.token, "open_lesson", { course: COURSE, step: 3 }), /Step 3 is locked/);
+    refused(
+      await tool(u.token, "open_lesson", { course: COURSE, step: 3 }),
+      /Step 3 is locked/,
+    );
   });
 
   test("going back is always allowed, and max_step never goes down", async () => {
     const u = await learner();
     accepted(await tool(u.token, "open_lesson", { course: COURSE }));
     accepted(
-      await tool(u.token, "check_answer", { course: COURSE, learner_answer: "it loops until done" }),
+      await tool(u.token, "check_answer", {
+        course: COURSE,
+        learner_answer: "it loops until done",
+      }),
     );
     accepted(await tool(u.token, "open_lesson", { course: COURSE, step: 2 }));
     assert.equal(row(u, 2).max_step, 2);
-    const back = await tool(u.token, "open_lesson", { course: COURSE, step: 1 });
+    const back = await tool(u.token, "open_lesson", {
+      course: COURSE,
+      step: 1,
+    });
     accepted(back);
     assert.equal(row(u, 2).max_step, 2);
     assert.equal(row(u, 2).last_step, 1);
-    assert.equal(phase(u, 2), "understood", "going back does not undo what was confirmed");
+    assert.equal(
+      phase(u, 2),
+      "understood",
+      "going back does not undo what was confirmed",
+    );
   });
 
   test("two learners are isolated", async () => {
     const a = await learner();
     const b = await learner();
     accepted(await tool(a.token, "open_lesson", { course: COURSE }));
-    accepted(await tool(a.token, "check_answer", { course: COURSE, learner_answer: "a's own words" }));
+    accepted(
+      await tool(a.token, "check_answer", {
+        course: COURSE,
+        learner_answer: "a's own words",
+      }),
+    );
     accepted(await tool(a.token, "open_lesson", { course: COURSE, step: 2 }));
     // b has done nothing: everything is still locked for b
-    refused(await tool(b.token, "open_lesson", { course: COURSE, step: 2 }), /Step 2 is locked/);
-    refused(await tool(b.token, "get_code", { course: COURSE, lesson: 2 }), /code is locked/);
     refused(
-      await tool(b.token, "check_answer", { course: COURSE, learner_answer: "b's words" }),
+      await tool(b.token, "open_lesson", { course: COURSE, step: 2 }),
+      /Step 2 is locked/,
+    );
+    refused(
+      await tool(b.token, "get_code", { course: COURSE, lesson: 2 }),
+      /code is locked/,
+    );
+    refused(
+      await tool(b.token, "check_answer", {
+        course: COURSE,
+        learner_answer: "b's words",
+      }),
       /question has not been asked/,
     );
     assert.equal(phase(a, 2), "understood");
@@ -594,22 +946,40 @@ describe("the locks, through the MCP tools", () => {
     // lesson 1: the introduction
     accepted(await tool(u.token, "open_lesson", { course: COURSE }));
     accepted(
-      await tool(u.token, "check_answer", { course: COURSE, learner_answer: "tools and a loop" }),
+      await tool(u.token, "check_answer", {
+        course: COURSE,
+        learner_answer: "tools and a loop",
+      }),
     );
     accepted(await tool(u.token, "open_lesson", { course: COURSE, step: 2 }));
     accepted(await tool(u.token, "get_code", { course: COURSE, lesson: 1 }));
-    accepted(await tool(u.token, "check_run", { course: COURSE, learner_report: "all good" }));
+    accepted(
+      await tool(u.token, "check_run", {
+        course: COURSE,
+        learner_report: "all good",
+      }),
+    );
     accepted(await tool(u.token, "open_lesson", { course: COURSE, step: 3 }));
-    accepted(await tool(u.token, "set_dream_agent", { course: COURSE, goal: GOAL }));
+    accepted(
+      await tool(u.token, "set_dream_agent", { course: COURSE, goal: GOAL }),
+    );
     accepted(await tool(u.token, "mark_done", { course: COURSE }));
     // lesson 2 (free): through the locks
     accepted(await tool(u.token, "open_lesson", { course: COURSE }));
     accepted(
-      await tool(u.token, "check_answer", { course: COURSE, learner_answer: "a harness around it" }),
+      await tool(u.token, "check_answer", {
+        course: COURSE,
+        learner_answer: "a harness around it",
+      }),
     );
     accepted(await tool(u.token, "open_lesson", { course: COURSE, step: 2 }));
     accepted(await tool(u.token, "get_code", { course: COURSE, lesson: 2 }));
-    accepted(await tool(u.token, "check_run", { course: COURSE, learner_report: "it ran" }));
+    accepted(
+      await tool(u.token, "check_run", {
+        course: COURSE,
+        learner_report: "it ran",
+      }),
+    );
     accepted(await tool(u.token, "open_lesson", { course: COURSE, step: 3 }));
     const done = await tool(u.token, "mark_done", { course: COURSE });
     accepted(done);
@@ -627,7 +997,11 @@ describe("the locks, through the MCP tools", () => {
       assert.equal(r.isError, true, name);
       assert.match(r.text, /not part of the free trial/, name);
     }
-    assert.ok(!S.db.tables.lesson_state.some((r) => r.user_id === u.id && r.lesson === 3));
+    assert.ok(
+      !S.db.tables.lesson_state.some(
+        (r) => r.user_id === u.id && r.lesson === 3,
+      ),
+    );
   });
 
   test("admins are gated too", async () => {
@@ -635,12 +1009,23 @@ describe("the locks, through the MCP tools", () => {
     S.env.ADMIN_EMAILS = admin.email;
     try {
       accepted(await tool(admin.token, "open_lesson", { course: COURSE }));
-      refused(await tool(admin.token, "open_lesson", { course: COURSE, step: 2 }), /Step 2 is locked/);
-      refused(await tool(admin.token, "get_code", { course: COURSE, lesson: 1 }), /code is locked/);
-      accepted(
-        await tool(admin.token, "check_answer", { course: COURSE, learner_answer: "admin testing" }),
+      refused(
+        await tool(admin.token, "open_lesson", { course: COURSE, step: 2 }),
+        /Step 2 is locked/,
       );
-      accepted(await tool(admin.token, "open_lesson", { course: COURSE, step: 2 }));
+      refused(
+        await tool(admin.token, "get_code", { course: COURSE, lesson: 1 }),
+        /code is locked/,
+      );
+      accepted(
+        await tool(admin.token, "check_answer", {
+          course: COURSE,
+          learner_answer: "admin testing",
+        }),
+      );
+      accepted(
+        await tool(admin.token, "open_lesson", { course: COURSE, step: 2 }),
+      );
     } finally {
       delete S.env.ADMIN_EMAILS;
     }
@@ -658,10 +1043,18 @@ describe("the locks, through the MCP tools", () => {
     );
     assert.equal(row(u, 2).check_answer.length, 300);
     assert.ok(row(u, 2).check_answer.startsWith("hello world aaa"));
-    assert.ok(![...row(u, 2).check_answer].some((c) => c.charCodeAt(0) < 32), "no control characters stored");
+    assert.ok(
+      ![...row(u, 2).check_answer].some((c) => c.charCodeAt(0) < 32),
+      "no control characters stored",
+    );
     accepted(await tool(u.token, "open_lesson", { course: COURSE, step: 2 }));
     accepted(await tool(u.token, "get_code", { course: COURSE, lesson: 2 }));
-    accepted(await tool(u.token, "check_run", { course: COURSE, learner_report: "b".repeat(700) }));
+    accepted(
+      await tool(u.token, "check_run", {
+        course: COURSE,
+        learner_report: "b".repeat(700),
+      }),
+    );
     assert.equal(row(u, 2).run_report.length, 500);
     assert.equal(phase(u, 2), "verified");
   });
@@ -710,16 +1103,27 @@ describe("the locks, through the MCP tools", () => {
     const u = await learner();
     S.env.GATES = "off";
     try {
-      const s3 = await tool(u.token, "open_lesson", { course: COURSE, step: 3 });
+      const s3 = await tool(u.token, "open_lesson", {
+        course: COURSE,
+        step: 3,
+      });
       accepted(s3);
       assert.ok(!/\[Gate:/.test(s3.text));
       accepted(await tool(u.token, "get_code", { course: COURSE, lesson: 2 }));
-      accepted(await tool(u.token, "check_answer", { course: COURSE, learner_answer: "x" })); // nothing to confirm
+      accepted(
+        await tool(u.token, "check_answer", {
+          course: COURSE,
+          learner_answer: "x",
+        }),
+      ); // nothing to confirm
       const saved = await tool(u.token, "mark_done", { course: COURSE });
       accepted(saved);
       assert.match(saved.text, /Saved\./);
       // and the old lock rules (order, trial) are still there
-      refused_old(await tool(u.token, "open_lesson", { course: COURSE, lesson: 5 }), /locked/);
+      refused_old(
+        await tool(u.token, "open_lesson", { course: COURSE, lesson: 5 }),
+        /locked/,
+      );
     } finally {
       delete S.env.GATES;
     }
@@ -745,22 +1149,36 @@ describe("instructions to the AI, and the clock of the understanding question", 
         jsonrpc: "2.0",
         id: 1,
         method: "initialize",
-        params: { protocolVersion: "2025-03-26", capabilities: {}, clientInfo: { name: "t", version: "1" } },
+        params: {
+          protocolVersion: "2025-03-26",
+          capabilities: {},
+          clientInfo: { name: "t", version: "1" },
+        },
       }),
     });
     assert.equal(r.status, 200);
     const { result } = await r.json();
     assert.match(result.instructions, /Call my_courses first/);
     assert.match(result.instructions, /learner's own words/);
-    assert.equal(result.serverInfo.name, "ai-courses", "the normal reply is kept");
+    assert.equal(
+      result.serverInfo.name,
+      "ai-courses",
+      "the normal reply is kept",
+    );
   });
 
   test("every lesson reply carries the standing rules, before the Gate line", async () => {
     const u = await learner();
     const r = await tool(u.token, "open_lesson", { course: COURSE });
     accepted(r);
-    assert.match(r.text, /\[Always: teach one step, then STOP[\s\S]*\[Gate: phase=explain/);
-    assert.match(r.text, /Never say the code worked unless the learner tells you/);
+    assert.match(
+      r.text,
+      /\[Always: teach one step, then STOP[\s\S]*\[Gate: phase=explain/,
+    );
+    assert.match(
+      r.text,
+      /Never say the code worked unless the learner tells you/,
+    );
   });
 
   test("serving step 1 again restarts the clock: an old stamp cannot let the AI answer at once", async () => {
@@ -773,7 +1191,10 @@ describe("instructions to the AI, and the clock of the understanding question", 
       const age = (Date.now() - Date.parse(row(u, 2).phase_at)) / 1000;
       assert.ok(age < 10, `the clock was restarted, it is ${age}s old`);
       refused(
-        await tool(u.token, "check_answer", { course: COURSE, learner_answer: "it can take actions" }),
+        await tool(u.token, "check_answer", {
+          course: COURSE,
+          learner_answer: "it can take actions",
+        }),
         /Too early/,
       );
     } finally {
@@ -781,16 +1202,38 @@ describe("instructions to the AI, and the clock of the understanding question", 
     }
   });
 
-  test("a report of \"ok\" or \"done\" is refused; real words are accepted", async () => {
+  test('a report of "ok" or "done" is refused; real words are accepted', async () => {
     S.env.GATE_MIN_RUN_SECONDS = "0";
     const u = await learner();
     accepted(await tool(u.token, "open_lesson", { course: COURSE }));
-    accepted(await tool(u.token, "check_answer", { course: COURSE, learner_answer: "it can take actions" }));
+    accepted(
+      await tool(u.token, "check_answer", {
+        course: COURSE,
+        learner_answer: "it can take actions",
+      }),
+    );
     accepted(await tool(u.token, "open_lesson", { course: COURSE, step: 2 }));
     accepted(await tool(u.token, "get_code", { course: COURSE, lesson: 2 }));
-    refused(await tool(u.token, "check_run", { course: COURSE, learner_report: "ok" }), /report is missing/);
-    refused(await tool(u.token, "check_run", { course: COURSE, learner_report: "done" }), /report is missing/);
-    accepted(await tool(u.token, "check_run", { course: COURSE, learner_report: "it printed the answer" }));
+    refused(
+      await tool(u.token, "check_run", {
+        course: COURSE,
+        learner_report: "ok",
+      }),
+      /report is missing/,
+    );
+    refused(
+      await tool(u.token, "check_run", {
+        course: COURSE,
+        learner_report: "done",
+      }),
+      /report is missing/,
+    );
+    accepted(
+      await tool(u.token, "check_run", {
+        course: COURSE,
+        learner_report: "it printed the answer",
+      }),
+    );
     assert.equal(phase(u, 2), "verified");
   });
 });
@@ -800,7 +1243,12 @@ describe("coming back after a break", () => {
   const DAYS = (n) => new Date(Date.now() - n * 24 * 3600 * 1000).toISOString();
   const toCoded = async (u) => {
     accepted(await tool(u.token, "open_lesson", { course: COURSE }));
-    accepted(await tool(u.token, "check_answer", { course: COURSE, learner_answer: "it can take actions" }));
+    accepted(
+      await tool(u.token, "check_answer", {
+        course: COURSE,
+        learner_answer: "it can take actions",
+      }),
+    );
     accepted(await tool(u.token, "open_lesson", { course: COURSE, step: 2 }));
     accepted(await tool(u.token, "get_code", { course: COURSE, lesson: 2 }));
   };
@@ -813,10 +1261,17 @@ describe("coming back after a break", () => {
     accepted(back);
     assert.match(back.text, /\[Returning learner: .*about 2 days ago/s);
     assert.match(back.text, /call check_project ONCE/);
-    assert.match(back.text, /Never write again a file that is already in the folder/);
+    assert.match(
+      back.text,
+      /Never write again a file that is already in the folder/,
+    );
     const again = await tool(u.token, "open_lesson", { course: COURSE });
     accepted(again);
-    assert.doesNotMatch(again.text, /Returning learner/, "the stamp was refreshed by the call before");
+    assert.doesNotMatch(
+      again.text,
+      /Returning learner/,
+      "the stamp was refreshed by the call before",
+    );
   });
 
   test("code already handed out (coded): the AI must look at the folder, not write everything again", async () => {
@@ -825,8 +1280,14 @@ describe("coming back after a break", () => {
     row(u, 2).updated_at = DAYS(2);
     const back = await tool(u.token, "open_lesson", { course: COURSE });
     accepted(back);
-    assert.match(back.text, /\[Resuming: last time the learner stopped at step 2/);
-    assert.match(back.text, /files are probably in the learner's project folder/);
+    assert.match(
+      back.text,
+      /\[Resuming: last time the learner stopped at step 2/,
+    );
+    assert.match(
+      back.text,
+      /files are probably in the learner's project folder/,
+    );
     assert.match(back.text, /BEFORE you write anything/);
     assert.match(back.text, /Returning learner/);
     assert.equal(gate(back.text), "coded");
@@ -836,7 +1297,12 @@ describe("coming back after a break", () => {
     S.env.GATE_MIN_RUN_SECONDS = "0";
     const u = await learner();
     await toCoded(u);
-    accepted(await tool(u.token, "check_run", { course: COURSE, learner_report: "it printed the answer" }));
+    accepted(
+      await tool(u.token, "check_run", {
+        course: COURSE,
+        learner_report: "it printed the answer",
+      }),
+    );
     row(u, 2).updated_at = DAYS(3);
     const back = await tool(u.token, "open_lesson", { course: COURSE });
     accepted(back);
@@ -859,7 +1325,10 @@ describe("coming back after a break", () => {
   test("the full rules have a section for the learner who comes back", async () => {
     const u = await learner();
     const r = await tool(u.token, "my_courses", {});
-    assert.match(r.text, /Coming back after a break \(a new session, even days later\)/);
+    assert.match(
+      r.text,
+      /Coming back after a break \(a new session, even days later\)/,
+    );
     assert.match(r.text, /Do NOT write them again/);
     const brief = await tool(u.token, "my_courses", { brief: true });
     assert.match(brief.text, /Coming back after a break/);
@@ -875,45 +1344,102 @@ describe("step 1 comes in two replies", () => {
       const u = await learner();
       const s1 = await tool(u.token, "open_lesson", { course: COURSE });
       accepted(s1);
-      assert.doesNotMatch(s1.text, QUESTION, "the question is not in the explanation reply");
-      assert.doesNotMatch(s1.text, /End it with the ONE understanding question/, "the header does not promise a question yet");
-      assert.doesNotMatch(s1.text, /then ask the learner/i, "the story's own note does not ask anything either");
+      assert.doesNotMatch(
+        s1.text,
+        QUESTION,
+        "the question is not in the explanation reply",
+      );
+      assert.doesNotMatch(
+        s1.text,
+        /End it with the ONE understanding question/,
+        "the header does not promise a question yet",
+      );
+      assert.doesNotMatch(
+        s1.text,
+        /then ask the learner/i,
+        "the story's own note does not ask anything either",
+      );
       assert.match(s1.text, /Part 1 of 2/);
       assert.match(s1.text, /call ask_question with their own words/);
       assert.equal(row(u, 2).asked_at ?? null, null);
       // the answer lock is closed until the question was handed out
       refused(
-        await tool(u.token, "unlock_code", { course: COURSE, learner_answer: "a harness lets the model act" }),
+        await tool(u.token, "unlock_code", {
+          course: COURSE,
+          learner_answer: "a harness lets the model act",
+        }),
         /question has not been asked yet/,
       );
-      refused(await tool(u.token, "open_lesson", { course: COURSE, step: 2 }), /Step 2 is locked/);
+      refused(
+        await tool(u.token, "open_lesson", { course: COURSE, step: 2 }),
+        /Step 2 is locked/,
+      );
       // too early, and a missing reply, are refused
       S.env.GATE_MIN_EXPLAIN_SECONDS = "3600";
       try {
-        refused(await tool(u.token, "ask_question", { course: COURSE, learner_reply: "ok, understood" }), /Too early/);
+        refused(
+          await tool(u.token, "ask_question", {
+            course: COURSE,
+            learner_reply: "ok, understood",
+          }),
+          /Too early/,
+        );
       } finally {
         S.env.GATE_MIN_EXPLAIN_SECONDS = "0";
       }
-      refused(await tool(u.token, "ask_question", { course: COURSE, learner_reply: " " }), /reply is missing/);
-      assert.equal(row(u, 2).asked_at ?? null, null, "a refusal changes nothing");
+      refused(
+        await tool(u.token, "ask_question", {
+          course: COURSE,
+          learner_reply: " ",
+        }),
+        /reply is missing/,
+      );
+      assert.equal(
+        row(u, 2).asked_at ?? null,
+        null,
+        "a refusal changes nothing",
+      );
 
-      const q = await tool(u.token, "ask_question", { course: COURSE, learner_reply: "ok, I understood" });
+      const q = await tool(u.token, "ask_question", {
+        course: COURSE,
+        learner_reply: "ok, I understood",
+      });
       accepted(q);
       assert.match(q.text, QUESTION);
       assert.match(q.text, /then STOP/);
       assert.equal(gate(q.text), "explain");
-      assert.match(q.text, /next required action=ask the ONE understanding question/);
-      assert.ok(row(u, 2).asked_at, "the time the question was handed out is stored");
+      assert.match(
+        q.text,
+        /next required action=ask the ONE understanding question/,
+      );
+      assert.ok(
+        row(u, 2).asked_at,
+        "the time the question was handed out is stored",
+      );
       // asking again (the reply was lost) gives the same question and keeps the clock
       const stamp = row(u, 2).asked_at;
-      const again = await tool(u.token, "ask_question", { course: COURSE, learner_reply: "ok" });
+      const again = await tool(u.token, "ask_question", {
+        course: COURSE,
+        learner_reply: "ok",
+      });
       accepted(again);
       assert.match(again.text, QUESTION);
       assert.equal(row(u, 2).asked_at, stamp);
       // now the answer is accepted, and ask_question is closed
-      accepted(await tool(u.token, "unlock_code", { course: COURSE, learner_answer: "a harness lets the model act" }));
+      accepted(
+        await tool(u.token, "unlock_code", {
+          course: COURSE,
+          learner_answer: "a harness lets the model act",
+        }),
+      );
       assert.equal(phase(u, 2), "coded");
-      refused(await tool(u.token, "ask_question", { course: COURSE, learner_reply: "ok, again" }), /already answered/);
+      refused(
+        await tool(u.token, "ask_question", {
+          course: COURSE,
+          learner_reply: "ok, again",
+        }),
+        /already answered/,
+      );
     } finally {
       autoAsk = true;
     }
@@ -924,15 +1450,28 @@ describe("step 1 comes in two replies", () => {
     try {
       const u = await learner();
       accepted(await tool(u.token, "open_lesson", { course: COURSE }));
-      accepted(await tool(u.token, "ask_question", { course: COURSE, learner_reply: "ok, understood" }));
+      accepted(
+        await tool(u.token, "ask_question", {
+          course: COURSE,
+          learner_reply: "ok, understood",
+        }),
+      );
       S.env.GATE_MIN_EXPLAIN_SECONDS = "3600";
       try {
         refused(
-          await tool(u.token, "check_answer", { course: COURSE, learner_answer: "a fine answer" }),
+          await tool(u.token, "check_answer", {
+            course: COURSE,
+            learner_answer: "a fine answer",
+          }),
           /Too early/,
         );
         ago(u, 2, 7200);
-        accepted(await tool(u.token, "check_answer", { course: COURSE, learner_answer: "a fine answer" }));
+        accepted(
+          await tool(u.token, "check_answer", {
+            course: COURSE,
+            learner_answer: "a fine answer",
+          }),
+        );
       } finally {
         S.env.GATE_MIN_EXPLAIN_SECONDS = "0";
       }
@@ -946,10 +1485,22 @@ describe("step 1 comes in two replies", () => {
     try {
       const u = await learner();
       S.db.tables.lesson_state.push({
-        user_id: u.id, course_id: COURSE, lesson: 2, last_step: 1, total_steps: 3,
-        updated_at: new Date().toISOString(), phase: "explain", phase_at: new Date(Date.now() - 600000).toISOString(), max_step: 1,
+        user_id: u.id,
+        course_id: COURSE,
+        lesson: 2,
+        last_step: 1,
+        total_steps: 3,
+        updated_at: new Date().toISOString(),
+        phase: "explain",
+        phase_at: new Date(Date.now() - 600000).toISOString(),
+        max_step: 1,
       });
-      accepted(await tool(u.token, "ask_question", { course: COURSE, learner_reply: "ok, understood" }));
+      accepted(
+        await tool(u.token, "ask_question", {
+          course: COURSE,
+          learner_reply: "ok, understood",
+        }),
+      );
       assert.ok(row(u, 2).asked_at);
     } finally {
       autoAsk = true;
@@ -964,7 +1515,12 @@ describe("step 1 comes in two replies", () => {
       accepted(s1);
       assert.match(s1.text, /One\./);
       assert.ok(row(u, 1, TWO).asked_at, "the question went out with the step");
-      accepted(await tool(u.token, "check_answer", { course: TWO, learner_answer: "a fine answer" }));
+      accepted(
+        await tool(u.token, "check_answer", {
+          course: TWO,
+          learner_answer: "a fine answer",
+        }),
+      );
     } finally {
       autoAsk = true;
     }
@@ -975,9 +1531,21 @@ describe("step 1 comes in two replies", () => {
       for (const l of lessons) {
         const text = l.steps[0];
         const at = text.lastIndexOf("\n### ");
-        assert.ok(at > 0, `${course.id} lesson ${l.number}: step 1 has a last section`);
-        assert.match(text.slice(at), /Teacher note:\s*Ask this one question/, `${course.id} lesson ${l.number}`);
-        assert.ok(l.header.includes("End it with the ONE understanding question and WAIT for the learner's own answer."), `${course.id} lesson ${l.number}: header sentence`);
+        assert.ok(
+          at > 0,
+          `${course.id} lesson ${l.number}: step 1 has a last section`,
+        );
+        assert.match(
+          text.slice(at),
+          /Teacher note:\s*Ask this one question/,
+          `${course.id} lesson ${l.number}`,
+        );
+        assert.ok(
+          l.header.includes(
+            "End it with the ONE understanding question and WAIT for the learner's own answer.",
+          ),
+          `${course.id} lesson ${l.number}: header sentence`,
+        );
       }
     }
   });

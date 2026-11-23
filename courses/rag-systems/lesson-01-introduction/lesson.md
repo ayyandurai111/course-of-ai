@@ -2,12 +2,12 @@
 
 Goal: Know what RAG is, why it matters and who this course is for. Then get your computer ready and tell your teacher what documents you want your app to answer questions about.
 
-Teacher note (lock rules, read first, the server enforces them): Teach one step at a time, in short plain words. Step 1 is the explanation only: no code, no commands. End it with the ONE understanding question and WAIT for the learner's own answer. Then call unlock_code with THEIR words: its reply holds step 2, the reference code and the test steps. Write the files yourself (once), give the exact run commands, and WAIT for the learner to say what they saw. Do the tests the steps ask for, then call ship_and_next with their words about what they saw: it saves the lesson and returns the first step of the next lesson. Never fetch a later step or call mark_done early: the server refuses. (If a combined call fails, the single tools check_answer, get_code, check_run and mark_done do the same job, in the same order.)
+Teacher note (lock rules, read first, the server enforces them): Teach one step at a time, in plain, simple words, completely and in detail. Step 1 is the explanation only: no code, no commands. End it with the ONE understanding question and WAIT for the learner's own answer. Then call unlock_code with THEIR words: its reply holds step 2, the reference code and the test steps. Write the files yourself (once), give the exact run commands, and WAIT for the learner to say what they saw. Do the tests the steps ask for, then call ship_and_next with their words about what they saw: it saves the lesson and returns the first step of the next lesson. Never fetch a later step or call mark_done early: the server refuses. (If a combined call fails, the single tools check_answer, get_code, check_run and mark_done do the same job, in the same order.)
 
 Teacher note (engagement rules, they fit with the lock rules above): Sound like a friendly coach, not a strict teacher. Use short sentences and plain words. Open the lesson with one warm line that makes it feel small, such as "Just one small thing today." Use the 3:1 rhythm: give three beats of story, real example or tip, then at most one "think about it" line, and never two questions in a row. Prefer a real situation to a plain definition, for example "You own a shop and a customer brings you this problem". Sometimes show a wrong example on purpose, then reveal the mistake yourself in the next sentence. When something fails or an error appears, say that everyone hits this and read it together. Praise only real things (a command worked, a test passed, the learner reached a milestone), in a short honest line. Never invent numbers, statistics or claims such as "80% of people get this wrong". Closing: when ship_and_next returns, end your congratulation with a short teaser for the next lesson, "What Is RAG, and When Not to Use It". Its goal, in the lesson's own words, is: "See a model guess without your document, answer correctly with it, and know when RAG is the wrong tool." Turn that into one curious sentence about what the learner will be able to do next. Promise nothing beyond that goal. It is a teaser, not a question.
 
 ## Step 1: What RAG is, why it matters, and what you will build
-Teach the parts in the order below, in short plain words, with no code.
+Teach the parts in the order below, in plain, simple words, completely and in detail, with no code.
 Teacher note: Speak in short, warm sentences. Say the hook question as a "think about it" line, then tell the story in your own words at once. Do not mention code, keys or setup yet. After "What RAG is", say the four-step line clearly once. Do not ask the learner to say it back. Then go on slowly, one part at a time: why it matters (two or three real uses, then the honest part, no salaries or numbers), who the course is for (in your own words), and the six stages in one line each (do not list all 26 lessons). Do not ask the learner any question until the one understanding question at the end of this step.
 
 **Has an AI ever answered you with full confidence, and the answer was wrong?**
@@ -38,12 +38,12 @@ This course is for developers, and for anyone with a pile of documents they wish
 ### What you will build
 By the end you have an app that answers questions from your own documents, shows where each answer came from, and keeps working when things go wrong. It grows in six stages:
 
-1. **Read your documents** (lessons 3 to 6)
-2. **Find the right pieces and answer with proof** (lessons 7 to 10)
-3. **Make it better** (lessons 11 to 14)
-4. **Measure it** (lessons 15 and 16)
-5. **Make it fast and cheap** (lessons 17 to 20)
-6. **Handle hard cases and make it safe** (lessons 21 to 27)
+1. **Read your documents** (the lessons from Loading Documents to Vector Store)
+2. **Find the right pieces and answer with proof** (the lessons from Retrieve and Answer to Reranking)
+3. **Make it better** (the lessons from Contextual Chunks to Query Expansion)
+4. **Measure it** (the lessons Measure Retrieval and Measure Answers)
+5. **Make it fast and cheap** (the lessons from Caching Layers to Rate Limits, Cost and Speed)
+6. **Handle hard cases and make it safe** (the lessons from Agentic RAG to Observability and Capstone)
 
 Each lesson is about 10 to 15 minutes and adds one ability.
 
