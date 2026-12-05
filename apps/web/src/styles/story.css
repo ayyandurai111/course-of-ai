@@ -1,0 +1,1889 @@
+/* Scroll story: the pinned, scroll-driven landing page (Arun's story).
+ *
+ * Generated from the standalone demo (Course_of_AI_Arun_story_fixed.html) and then kept by hand:
+ *  - every demo class is prefixed st- and every demo id became a st- class, so nothing here can clash with the
+ *    rest of the site's CSS, and nothing in globals.css can leak in
+ *  - rules for demo features that were removed from the page (chat bubbles, code editor, calendar...) and the
+ *    demo's own header bar (the real site header is used) are not carried over
+ *  - the order of the rules is the demo's order on purpose: later "v7 ... v11" blocks override earlier ones
+ * The behaviour lives in features/landing/ScrollStory.tsx.
+ */
+.story {
+  --ink: #1a1b2e;
+  --mut: #5b6078;
+  --teal: #0b9479;
+  --org: #ff6a2b;
+  --hair: rgba(13, 27, 26, 0.09);
+  --U: 16.225;
+  --hc: 11, 148, 121;
+  --sh:
+    0 1px 2px rgba(8, 60, 52, 0.06), 0 14px 30px -14px rgba(8, 60, 52, 0.18),
+    0 44px 80px -44px rgba(8, 60, 52, 0.28);
+  color-scheme: light;
+  box-sizing: border-box;
+}
+:where(.story) * {
+  box-sizing: border-box;
+}
+.story {
+  margin: 0;
+  color: var(--ink);
+  font:
+    400 17px/1.6 "Plus Jakarta Sans",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+:where(.story) h1,
+:where(.story) h2 {
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+}
+:where(.story) h1 {
+  font-size: clamp(2.6rem, 6.2vw, 5.5rem);
+}
+:where(.story) h2 {
+  font-size: clamp(2.1rem, 4.6vw, 4rem);
+}
+:where(.story) h2.st-sm {
+  font-size: clamp(1.9rem, 3.8vw, 3.3rem);
+}
+:where(.story) p {
+  margin: 20px 0 0;
+  color: var(--mut);
+  font-size: 1.15rem;
+  max-width: 460px;
+}
+.st-eb {
+  display: block;
+  font:
+    700 0.72rem/1 "JetBrains Mono",
+    ui-monospace,
+    monospace;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 22px;
+}
+.st-grad {
+  background: linear-gradient(100deg, var(--teal), var(--org));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.st-l {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.09em;
+}
+.st-l > span {
+  display: block;
+  transform: translateY(calc((1 - var(--o, 0)) * 108%));
+}
+.st-l:nth-of-type(2) > span {
+  transform: translateY(
+    calc((1 - clamp(0, calc(var(--o, 0) * 1.6 - 0.4), 1)) * 108%)
+  );
+}
+.st-track {
+  height: calc(var(--U) * 100svh);
+  position: relative;
+}
+.st-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: #fbfaf7;
+}
+.st-orb {
+  position: absolute;
+  right: 9vw;
+  bottom: 6svh;
+  width: 84svh;
+  height: 84svh;
+  pointer-events: none;
+}
+.st-orb i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+.st-orb .st-h {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle,
+    rgba(var(--hc), 0.2),
+    rgba(var(--hc), 0) 66%
+  );
+}
+.st-orb .st-r {
+  border: 1px solid rgba(var(--hc), 0.2);
+}
+.st-orb .st-r1 {
+  width: 68%;
+  height: 68%;
+}
+.st-orb .st-r2 {
+  width: 98%;
+  height: 98%;
+}
+.st-orb .st-r::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -4px;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: rgb(var(--hc));
+}
+.st-act {
+  position: absolute;
+  bottom: 0;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.st-hv {
+  right: 0;
+  height: 100svh;
+  width: auto;
+  transform-origin: 100% 100%;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 28%);
+  mask-image: linear-gradient(to right, transparent 0, #000 28%);
+  animation: st-rise 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s both;
+}
+@keyframes st-rise {
+  from {
+    opacity: 0;
+    transform: translateY(44px) scale(0.96);
+  }
+}
+.st-a-tired {
+  right: 2vw;
+  width: min(800px, 60vw);
+}
+.st-a-conf {
+  right: 2vw;
+  width: min(780px, 58vw);
+  transform-origin: 50% 100%;
+}
+.st-a-teach {
+  right: 5vw;
+  height: 90svh;
+  width: auto;
+  transform-origin: 100% 100%;
+}
+.st-a-focus {
+  right: 2vw;
+  width: min(740px, 55vw);
+}
+.st-cel {
+  position: absolute;
+  right: 3vw;
+  bottom: 0;
+  width: min(860px, 60vw);
+  opacity: 0;
+  pointer-events: none;
+}
+.st-cel img {
+  display: block;
+  width: 100%;
+}
+.st-scr {
+  position: absolute;
+  left: 63%;
+  top: 44.4%;
+  width: 31.4%;
+  height: 28%;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 5%;
+  font:
+    500 clamp(6px, 1.05vw, 13px)/1.7 "JetBrains Mono",
+    ui-monospace,
+    monospace;
+}
+.st-scr b {
+  color: var(--teal);
+}
+.st-it {
+  position: absolute;
+  left: 7vw;
+  top: 50%;
+  width: min(540px, 43vw);
+  opacity: var(--o, 0);
+  transform: translateY(calc(-50% + (1 - var(--o, 0)) * 26px));
+  will-change: transform, opacity;
+}
+.st-it.st-top {
+  top: 17svh;
+  transform: translateY(calc((1 - var(--o, 0)) * 26px));
+}
+.st-fade {
+  opacity: var(--o, 0);
+}
+.st-rise {
+  opacity: var(--o, 0);
+  transform: translateY(calc((1 - var(--o, 0)) * 46px));
+}
+.st-btn {
+  display: inline-block;
+  background: var(--teal);
+  color: #fff;
+  font-weight: 800;
+  padding: 15px 30px;
+  border-radius: 99px;
+  text-decoration: none;
+  box-shadow:
+    0 1px 2px rgba(8, 60, 52, 0.2),
+    0 12px 24px -10px rgba(8, 128, 111, 0.55);
+  will-change: transform;
+  transition: box-shadow 0.3s;
+}
+.st-ghost {
+  display: inline-block;
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+  padding: 15px 18px;
+}
+.st-acts {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-top: 32px;
+  flex-wrap: wrap;
+}
+/* chat */
+/* cards */
+.st-k {
+  color: #7ee0c9;
+}
+@keyframes st-bl {
+  50% {
+    opacity: 0;
+  }
+}
+/* road */
+.st-world {
+  position: absolute;
+  inset: 0;
+  opacity: var(--o, 0);
+  pointer-events: none;
+}
+.st-cl {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    rgba(255, 255, 255, 0.95),
+    rgba(255, 255, 255, 0) 70%
+  );
+  will-change: transform;
+}
+.st-gl {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 5svh;
+  height: 12px;
+  border-top: 2px solid rgba(13, 27, 26, 0.16);
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(13, 27, 26, 0.16) 0 2px,
+    transparent 2px 72px
+  );
+}
+.st-sg {
+  position: absolute;
+  left: 0;
+  bottom: 5svh;
+  width: 3px;
+  will-change: transform;
+}
+.st-sg .st-pole {
+  width: 3px;
+  height: 31svh;
+  background: var(--hair);
+  transition: background 0.4s;
+}
+.st-sg .st-card {
+  position: absolute;
+  left: 50%;
+  bottom: 31svh;
+  transform: translateX(-50%);
+  background: #fff;
+  border: 1px solid var(--hair);
+  border-radius: 16px;
+  padding: 14px 22px;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: var(--sh);
+  transition:
+    background 0.4s,
+    color 0.4s;
+}
+.st-sg.st-on .st-card {
+  background: var(--teal);
+  color: #fff;
+  border-color: var(--teal);
+}
+.st-sg.st-on .st-pole {
+  background: var(--teal);
+}
+.st-sg.st-nx .st-card {
+  border: 2px dashed var(--org);
+  color: var(--org);
+  box-shadow: none;
+}
+.st-sg.st-nx.st-on .st-card {
+  background: var(--org);
+  color: #fff;
+  border: 2px solid var(--org);
+}
+.st-sg.st-nx.st-on .st-pole {
+  background: var(--org);
+}
+.st-walkc {
+  position: absolute;
+  left: 24vw;
+  bottom: 5svh;
+  height: 46svh;
+  width: auto;
+  opacity: var(--o, 0);
+  pointer-events: none;
+}
+/* device */
+/* chrome */
+.st-thr {
+  position: absolute;
+  left: max(14px, 2vw);
+  top: 22svh;
+  height: 56svh;
+  width: 3px;
+  background: var(--hair);
+  border-radius: 3px;
+  z-index: 20;
+  overflow: hidden;
+}
+.st-thr i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(var(--teal), var(--org));
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+}
+.st-dk .st-thr {
+  background: rgba(255, 255, 255, 0.25);
+}
+.st-dk .st-thr i {
+  background: #fff;
+}
+.st-dk .st-stage .st-btn {
+  background: #fff;
+  color: var(--teal);
+  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.35);
+}
+.st-dk .st-it p {
+  color: rgba(255, 255, 255, 0.85);
+}
+.st-dk .st-it .st-eb {
+  color: #fff;
+  opacity: 0.8;
+}
+.st-dk .st-grad {
+  background: none;
+  color: #fff;
+}
+.st-dk .st-ghost {
+  color: #fff;
+}
+@media ((max-width: 599px) or (orientation: portrait)) {
+  :where(.story) h1 {
+    font-size: clamp(2.3rem, 11vw, 3.3rem);
+  }
+  :where(.story) h2 {
+    font-size: clamp(1.9rem, 8.6vw, 2.7rem);
+  }
+  :where(.story) p {
+    font-size: 1rem;
+    margin-top: 14px;
+  }
+  .st-eb {
+    margin-bottom: 14px;
+  }
+  .st-it,
+  .st-it.st-top {
+    left: 6vw;
+    right: 6vw;
+    width: auto;
+    top: 11svh;
+    transform: translateY(calc((1 - var(--o, 0)) * 26px));
+  }
+  .st-act,
+  .st-cel {
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+  }
+  .st-a-teach {
+    height: 46svh;
+    width: auto;
+  }
+  .st-hv {
+    height: 64svh;
+    width: auto;
+    transform-origin: 50% 100%;
+    -webkit-mask-image:
+      linear-gradient(to right, transparent, #000 16%, #000 84%, transparent),
+      linear-gradient(transparent, #000 14%);
+    mask-image:
+      linear-gradient(to right, transparent, #000 16%, #000 84%, transparent),
+      linear-gradient(transparent, #000 14%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+  .st-a-tired,
+  .st-a-conf,
+  .st-a-focus,
+  .st-cel {
+    width: min(94vw, 540px);
+    height: auto;
+  }
+  .st-a-teach {
+    height: 36svh;
+  }
+  .st-acts {
+    margin-top: 22px;
+  }
+  .st-walkc {
+    left: 8vw;
+    height: 34svh;
+    bottom: 4svh;
+  }
+  .st-gl,
+  .st-sg {
+    bottom: 4svh;
+  }
+  .st-sg .st-pole {
+    height: 25svh;
+  }
+  .st-sg .st-card {
+    bottom: 25svh;
+    padding: 10px 14px;
+    font-size: 0.78rem;
+  }
+  .st-orb {
+    right: 50%;
+    margin-right: -35svh;
+    bottom: 2svh;
+    width: 70svh;
+    height: 70svh;
+  }
+  .st-thr {
+    display: none;
+  }
+  .st-it.st-top {
+    top: 11svh;
+  }
+}
+
+/* hero: Arun backdrop + story captions */
+.st-hv {
+  mix-blend-mode: multiply;
+}
+
+.st-tr {
+  position: absolute;
+  left: 7vw;
+  top: 47svh;
+  width: min(400px, 42vw);
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+.st-ln {
+  margin: 0;
+  max-width: none;
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  padding: 11px 16px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgba(26, 27, 46, 0.04),
+    0 12px 30px -18px rgba(26, 27, 46, 0.18);
+  font-size: 0.92rem;
+  line-height: 1.35;
+  color: var(--ink);
+  opacity: var(--o, 0);
+  transform: translateY(calc((1 - var(--o, 0)) * 14px));
+}
+.st-ln .st-wt {
+  flex: none;
+  width: 3.8rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #e8531a;
+}
+.st-ln.st-teacher {
+  margin-left: 1.2rem;
+}
+.st-ln {
+  margin-left: 0;
+  margin-right: 0;
+}
+.st-ln.st-teacher {
+  margin-left: 1.2rem;
+}
+.st-stp {
+  position: absolute;
+  left: 7vw;
+  bottom: 7svh;
+  width: min(660px, 50vw);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  counter-reset: st;
+}
+.st-stp li {
+  counter-increment: st;
+  display: grid;
+  gap: 4px;
+  padding: 58px 14px 14px;
+  position: relative;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow:
+    0 1px 2px rgba(26, 27, 46, 0.04),
+    0 12px 30px -18px rgba(26, 27, 46, 0.18);
+  opacity: var(--o, 0);
+  transform: translateY(calc((1 - var(--o, 0)) * 14px));
+}
+.st-stp li::before {
+  content: counter(st);
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--org);
+  color: #fff;
+  font-weight: 800;
+}
+.st-stp strong {
+  font-size: 1.05rem;
+}
+.st-stp span {
+  color: var(--mut);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+@media ((max-width: 599px) or (orientation: portrait)) {
+  .st-tr {
+    left: 6vw;
+    right: 6vw;
+    width: auto;
+    top: 36svh;
+  }
+  .st-ln {
+    font-size: 0.86rem;
+    padding: 9px 13px;
+  }
+  .st-stp {
+    left: 6vw;
+    right: 6vw;
+    width: auto;
+    top: 34svh;
+    bottom: auto;
+    grid-template-columns: 1fr;
+  }
+  .st-stp li {
+    padding: 10px 12px 10px 54px;
+  }
+  .st-stp li::before {
+    left: 12px;
+    top: 10px;
+    width: 30px;
+    height: 30px;
+  }
+  .st-stp span {
+    font-size: 0.8rem;
+  }
+}
+
+/* v7 clean look */
+.st-orb .st-r {
+  display: none !important;
+}
+.st-orb .st-h {
+  background: radial-gradient(
+    circle,
+    rgba(var(--hc), 0.14),
+    rgba(var(--hc), 0) 66%
+  );
+}
+.st-c0 {
+  width: min(640px, 50vw);
+}
+.st-a-tired {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 10%, #000 90%, transparent),
+    linear-gradient(#000 90%, transparent);
+  mask-image:
+    linear-gradient(to right, transparent, #000 10%, #000 90%, transparent),
+    linear-gradient(#000 90%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+/* signposts above Arun's head so nothing collides */
+.st-walkc {
+  height: 40svh;
+}
+.st-sg .st-pole {
+  height: 47svh;
+}
+.st-sg .st-card {
+  bottom: 47svh;
+}
+/* steps: titles only, no repeated text */
+.st-stp span {
+  display: none;
+}
+.st-stp li {
+  padding: 14px 16px 14px 60px;
+  align-content: center;
+  min-height: 62px;
+}
+.st-stp li::before {
+  top: 50%;
+  margin-top: -17px;
+}
+.st-stp {
+  grid-template-columns: repeat(3, auto);
+  width: auto;
+  gap: 12px;
+}
+@media ((max-width: 599px) or (orientation: portrait)) {
+  .st-c0 {
+    width: auto;
+  }
+  .st-walkc {
+    height: 28svh;
+  }
+  .st-sg .st-pole {
+    height: 40svh;
+  }
+  .st-sg .st-card {
+    bottom: 40svh;
+  }
+  .st-stp {
+    grid-template-columns: 1fr;
+    width: auto;
+  }
+  .st-stp li {
+    min-height: 0;
+    padding: 10px 12px 10px 54px;
+  }
+  .st-stp li::before {
+    margin-top: -15px;
+  }
+}
+
+/* v8 palette: 60 cream / 30 teal+ink / 10 orange accent */
+.story {
+  --org: #d9480f;
+}
+.st-grad {
+  background: linear-gradient(100deg, #0b8f78, #066b5b);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.st-btn {
+  background: var(--org);
+  box-shadow:
+    0 1px 2px rgba(120, 40, 0, 0.2),
+    0 12px 24px -12px rgba(217, 72, 15, 0.55);
+}
+.st-thr i {
+  background: var(--teal);
+}
+.st-dk .st-grad {
+  background: none;
+  color: #fff;
+}
+.st-dk .st-stage .st-btn {
+  background: #fff;
+  color: var(--teal);
+}
+
+/* v9: scenes for features, compare, fit, FAQ, sign-up */
+.st-stat {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin-top: 22px;
+  max-width: 470px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--mut);
+}
+.st-stat b {
+  flex: none;
+  font:
+    800 1.9rem/1 "Plus Jakarta Sans",
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.04em;
+  color: var(--org);
+}
+.st-stat a {
+  color: var(--teal);
+  font-weight: 700;
+}
+.st-stat.st-bl {
+  position: absolute;
+  left: 7vw;
+  bottom: 5svh;
+  margin: 0;
+  opacity: var(--o, 0);
+  transform: translateY(calc((1 - var(--o, 0)) * 14px));
+}
+.st-sg .st-card small {
+  display: block;
+  width: max-content;
+  max-width: 170px;
+  margin: 3px auto 0;
+  font-weight: 500;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: var(--mut);
+  white-space: normal;
+}
+.st-sg.st-on .st-card small {
+  color: rgba(255, 255, 255, 0.88);
+}
+.st-pan {
+  position: absolute;
+  right: 6vw;
+  top: 50%;
+  width: min(660px, calc(87vw - min(540px, 43vw) - 32px));
+  transform: translateY(-50%);
+  display: grid;
+  gap: 12px;
+  pointer-events: none;
+}
+.st-pan.st-g6 {
+  grid-template-columns: 1fr 1fr;
+}
+.st-gc {
+  background: #fff;
+  border: 1px solid var(--hair);
+  border-radius: 16px;
+  padding: 16px 20px;
+  box-shadow: var(--sh);
+  opacity: var(--o, 0);
+  transform: translateY(calc((1 - var(--o, 0)) * 18px));
+}
+.st-gc b {
+  display: block;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+}
+.st-gc span {
+  display: block;
+  color: var(--mut);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  margin-top: 5px;
+}
+.st-gc.st-good {
+  border-color: var(--teal);
+}
+.st-gc.st-good b {
+  color: var(--teal);
+}
+.st-gc ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  color: var(--mut);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+.st-gc.st-rw {
+  display: grid;
+  grid-template-columns: 0.8fr 1fr 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 13px 20px;
+}
+.st-gc.st-rw span {
+  margin: 0;
+  font-size: 0.9rem;
+}
+.st-gc.st-rw .st-k {
+  font-weight: 800;
+  color: var(--ink);
+}
+.st-gc.st-rw .st-u {
+  color: var(--teal);
+  font-weight: 800;
+}
+.st-gc.st-hd {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.st-gc.st-hd span {
+  font:
+    700 0.72rem "JetBrains Mono",
+    monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+:where(.story) details.st-gc summary {
+  cursor: pointer;
+  font-weight: 800;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+:where(.story) details.st-gc summary::after {
+  content: "+";
+  color: var(--org);
+  font-size: 1.3rem;
+  line-height: 1;
+}
+:where(.story) details.st-gc[open] summary::after {
+  content: "–";
+}
+:where(.story) details.st-gc summary::-webkit-details-marker {
+  display: none;
+}
+:where(.story) details.st-gc p {
+  margin: 10px 0 0;
+  font-size: 0.92rem;
+}
+:where(.story) details.st-gc summary:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+.st-su {
+  display: flex;
+  gap: 10px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+.st-su input {
+  flex: 1 1 220px;
+  min-width: 0;
+  padding: 15px 22px;
+  border-radius: 99px;
+  border: 0;
+  font:
+    600 1rem "Plus Jakarta Sans",
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+}
+.st-su .st-btn {
+  border: 0;
+  cursor: pointer;
+  font:
+    800 1rem "Plus Jakarta Sans",
+    system-ui,
+    sans-serif;
+}
+.st-fine {
+  font-size: 0.85rem;
+  margin-top: 14px;
+}
+@media ((max-width: 599px) or (orientation: portrait)) {
+  .st-stat {
+    margin-top: 14px;
+    font-size: 0.8rem;
+  }
+  .st-stat b {
+    font-size: 1.5rem;
+  }
+  .st-stat.st-bl {
+    left: 6vw;
+    right: 6vw;
+    top: 25svh;
+    bottom: auto;
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+  .st-sg .st-card small {
+    display: none;
+  }
+  .st-pan {
+    left: 6vw;
+    right: 6vw;
+    width: auto;
+    top: max(33svh, 236px);
+    transform: none;
+    gap: 8px;
+  }
+  .st-gc {
+    padding: 11px 14px;
+  }
+  .st-pan.st-g6 .st-gc span {
+    display: none;
+  }
+  .st-pan.st-g6 .st-gc b {
+    font-size: 0.88rem;
+  }
+  .st-it.st-hp p {
+    display: none;
+  }
+  .st-gc ul {
+    font-size: 0.78rem;
+    margin-top: 5px;
+  }
+  .st-gc.st-rw {
+    gap: 6px;
+    padding: 10px 12px;
+  }
+  .st-gc.st-rw span {
+    font-size: 0.75rem;
+  }
+  :where(.story) details.st-gc p {
+    font-size: 0.82rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .st-gc,
+  .st-stat.st-bl {
+    transition: none;
+  }
+  .st-lab span {
+    animation: none;
+  }
+}
+/* section label, same look as the old UI tag */
+.st-it.st-top {
+  top: max(17svh, 124px);
+}
+.st-lab {
+  position: absolute;
+  left: 7vw;
+  top: max(11svh, 80px);
+  z-index: 15;
+  pointer-events: none;
+}
+.st-lab span {
+  display: inline-block;
+  padding: 0.28rem 0.9rem;
+  border-radius: 8px;
+  background: #ffe9df;
+  color: #e8531a;
+  font-size: 0.78rem;
+  font-weight: 700;
+  transform: rotate(-4deg);
+  animation: st-lp 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.st-lab.st-t span {
+  background: #0b9479;
+  color: #fff;
+}
+.st-dk .st-lab span {
+  background: #fff;
+  color: var(--teal);
+}
+@keyframes st-lp {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) rotate(-8deg);
+  }
+}
+.st-it .st-eb {
+  display: none;
+}
+@media ((max-width: 599px) or (orientation: portrait)) {
+  .st-lab {
+    left: 6vw;
+    top: max(10svh, 86px);
+  }
+  .st-it,
+  .st-it.st-top {
+    top: max(16svh, 128px);
+  }
+}
+@media (max-height: 740px) and ((min-width: 600px) and (orientation: landscape)) {
+  .st-sg .st-pole {
+    height: 36svh;
+  }
+  .st-sg .st-card {
+    bottom: 36svh;
+  }
+  .st-walkc {
+    height: 32svh;
+  }
+  .st-pan {
+    top: 56%;
+  }
+  .st-pan.st-g6 {
+    gap: 8px;
+  }
+  .st-pan.st-g6 .st-gc {
+    padding: 10px 14px;
+  }
+  .st-pan.st-g6 .st-gc span {
+    font-size: 0.76rem;
+    line-height: 1.4;
+    margin-top: 3px;
+  }
+}
+@media ((max-width: 599px) or (orientation: portrait)) {
+  .st-stp {
+    top: auto;
+    bottom: 3svh;
+    grid-template-columns: repeat(3, auto);
+    gap: 6px;
+    justify-content: center;
+  }
+  .st-stp li {
+    padding: 8px 10px 8px 38px;
+    min-height: 0;
+  }
+  .st-stp li::before {
+    left: 8px;
+    width: 24px;
+    height: 24px;
+    margin-top: -12px;
+    font-size: 0.8rem;
+  }
+  .st-stp strong {
+    font-size: 0.9rem;
+  }
+}
+@media ((max-width: 599px) or (orientation: portrait)) and (max-height: 700px) {
+  .st-gc ul {
+    font-size: 0.7rem;
+    line-height: 1.35;
+    margin-top: 3px;
+  }
+  .st-gc {
+    padding: 8px 12px;
+  }
+  .st-gc b {
+    font-size: 0.84rem;
+  }
+  .st-pan {
+    gap: 6px;
+  }
+  :where(.story) details.st-gc p {
+    font-size: 0.76rem;
+  }
+}
+@media (max-width: 420px) {
+  .st-sg .st-card {
+    padding: 8px 10px;
+    font-size: 0.7rem;
+  }
+}
+@media ((min-width: 600px) and (orientation: landscape)) and (max-height: 620px) {
+  :where(.story) h1 {
+    font-size: clamp(1.9rem, 8.5svh, 3.4rem);
+  }
+  :where(.story) h2 {
+    font-size: clamp(1.6rem, 7svh, 2.6rem);
+  }
+  :where(.story) h2.st-sm {
+    font-size: clamp(1.5rem, 6.4svh, 2.3rem);
+  }
+  :where(.story) p {
+    font-size: 0.95rem;
+    margin-top: 12px;
+  }
+  .st-it.st-top {
+    top: max(17svh, 116px);
+  }
+  .st-pan {
+    top: 57%;
+    gap: 6px;
+  }
+  .st-gc {
+    padding: 8px 14px;
+  }
+  .st-gc b {
+    font-size: 0.88rem;
+  }
+  .st-gc span {
+    font-size: 0.75rem;
+    line-height: 1.35;
+    margin-top: 2px;
+  }
+  .st-pan.st-g6 {
+    gap: 6px;
+  }
+  .st-pan.st-g6 .st-gc {
+    padding: 8px 14px;
+  }
+  .st-pan.st-g6 .st-gc span {
+    font-size: 0.75rem;
+    line-height: 1.35;
+  }
+  .st-gc ul {
+    font-size: 0.76rem;
+    line-height: 1.4;
+    margin-top: 3px;
+  }
+  .st-gc.st-rw {
+    padding: 8px 14px;
+  }
+  .st-gc.st-rw span {
+    font-size: 0.8rem;
+  }
+  :where(.story) details.st-gc p {
+    font-size: 0.8rem;
+    margin-top: 6px;
+  }
+  .st-su {
+    margin-top: 16px;
+  }
+  .st-acts {
+    margin-top: 18px;
+  }
+}
+@media ((min-width: 600px) and (orientation: landscape)) and (max-height: 520px) {
+  .st-sg .st-pole {
+    height: 33svh;
+  }
+  .st-sg .st-card {
+    bottom: 33svh;
+  }
+  .st-walkc {
+    height: 28svh;
+  }
+}
+
+/* v10: no dead frames, no overlaps, fuller layout */
+.st-hv,
+.st-a-tired,
+.st-a-conf,
+.st-a-teach,
+.st-a-focus,
+.st-cel {
+  will-change: opacity;
+}
+.st-pan {
+  right: 5vw;
+  width: min(780px, calc(100vw - 7vw - min(540px, 43vw) - 5vw - 24px));
+  gap: clamp(10px, 1.8svh, 18px);
+  top: 54%;
+}
+.st-gc {
+  padding: clamp(14px, 2.4svh, 26px) clamp(18px, 1.9vw, 30px);
+}
+.st-gc b {
+  font-size: clamp(1rem, 1.25vw + 0.3svh, 1.3rem);
+}
+.st-gc span {
+  font-size: clamp(0.84rem, 0.95vw + 0.3svh, 1.05rem);
+  line-height: 1.5;
+  margin-top: 6px;
+}
+.st-gc ul {
+  font-size: clamp(0.88rem, 1vw + 0.3svh, 1.1rem);
+  line-height: 1.6;
+}
+.st-gc.st-rw {
+  padding: clamp(12px, 2.2svh, 22px) clamp(18px, 1.9vw, 30px);
+}
+.st-gc.st-rw span {
+  font-size: clamp(0.9rem, 1vw + 0.3svh, 1.1rem);
+}
+:where(.story) details.st-gc summary {
+  font-size: clamp(1rem, 1.2vw + 0.3svh, 1.25rem);
+}
+:where(.story) details.st-gc p {
+  font-size: clamp(0.9rem, 1vw + 0.3svh, 1.05rem);
+}
+.st-stp li {
+  padding-top: clamp(14px, 2svh, 20px);
+  padding-bottom: clamp(14px, 2svh, 20px);
+}
+.st-stat.st-bl {
+  bottom: 7svh;
+}
+@media ((min-width: 600px) and (orientation: landscape)) {
+  .st-it:has(.st-su) {
+    width: min(440px, 30vw);
+  }
+  .st-su input {
+    flex: 1 1 100%;
+  }
+}
+@media ((max-width: 599px) or (orientation: portrait)) {
+  .st-pan {
+    width: auto;
+    right: 6vw;
+    gap: 8px;
+    top: max(33svh, 236px);
+  }
+}
+
+/* v11: panels fill the page height */
+@media ((min-width: 600px) and (orientation: landscape)) {
+  .st-pan {
+    top: max(15svh, 108px);
+    bottom: 7svh;
+    transform: none;
+    align-content: stretch;
+    grid-auto-rows: 1fr;
+  }
+  .st-pan:has(.st-rw) {
+    grid-template-rows: auto repeat(5, 1fr);
+  }
+  .st-pan:has(details) {
+    grid-auto-rows: auto;
+    align-content: center;
+    top: max(15svh, 108px);
+  }
+  .st-pan > .st-gc:not(details) {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .st-pan > .st-gc.st-rw {
+    display: grid;
+    align-content: center;
+  }
+  .st-pan .st-gc b {
+    font-size: clamp(1.05rem, 1.6vw, 1.6rem);
+  }
+  .st-pan .st-gc span {
+    font-size: clamp(0.9rem, 1.15vw, 1.2rem);
+  }
+  .st-pan .st-gc ul {
+    font-size: clamp(0.95rem, 1.2vw, 1.25rem);
+  }
+  .st-pan .st-gc.st-rw span {
+    font-size: clamp(0.95rem, 1.2vw, 1.25rem);
+  }
+  .st-pan .st-gc.st-hd span {
+    font-size: 0.8rem;
+  }
+  :where(.story) details.st-gc {
+    padding: clamp(18px, 3svh, 32px) clamp(20px, 2vw, 32px);
+  }
+  :where(.story) details.st-gc summary {
+    font-size: clamp(1.1rem, 1.5vw, 1.5rem);
+  }
+  :where(.story) details.st-gc p {
+    font-size: clamp(1rem, 1.2vw, 1.2rem);
+  }
+}
+@media ((max-width: 599px) or (orientation: portrait)) {
+  .st-pan {
+    bottom: auto;
+  }
+}
+@media ((max-width: 599px) or (orientation: portrait)) {
+  .st-stat.st-bl {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================================================
+   Site integration. Hand-written, not from the demo.
+   ========================================================================================================== */
+
+/* The site's <main> is a centred column with padding. The story is full-bleed. */
+#root > main.story-main {
+  max-width: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* The real site header floats over the stage (the demo drew its own bar there), so the stage can be the full
+   screen. Short landscape phones keep the normal header (globals.css makes it static there). */
+@media (min-height: 521px) {
+  html.story-on .topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 30;
+  }
+}
+/* Last scene is dark teal: header text turns white with it. */
+html.story-dark .topbar .brand,
+html.story-dark .topbar .topnav a,
+html.story-dark .topbar .side-link {
+  color: #fff;
+}
+html.story-dark .topbar .join {
+  background: #fff;
+  color: #08806f;
+}
+html.story-dark .topbar .menu-btn {
+  border-color: transparent;
+}
+
+/* Invisible markers, one per header link, placed at the scroll distance of their scene. */
+.st-anchor {
+  position: absolute;
+  left: 0;
+  top: calc(var(--p, 0) * (100% - 100svh));
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+/* Sign-in on the last scene (milky white). */
+.st-su {
+  display: block;
+}
+.st-su .auth-inline {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+.st-su .google {
+  background: #fff;
+  color: var(--ink);
+  border-color: rgba(13, 27, 26, 0.14);
+  box-shadow: 0 8px 24px -14px rgba(13, 27, 26, 0.3);
+}
+.st-su .muted,
+.st-su .auth-legal {
+  color: var(--mut);
+  margin: 0;
+  max-width: none;
+  font-size: 0.8rem;
+}
+.st-su .auth-legal a {
+  color: var(--ink);
+  text-decoration: underline;
+}
+.st-su .error {
+  margin: 0;
+  padding: 0.4rem 0.8rem;
+  border-radius: 10px;
+  background: #fdecea;
+  color: #a12b1c;
+}
+.st-fine {
+  color: var(--mut);
+}
+
+/* Headlines on the dark scene (the demo left them ink-coloured on teal). */
+.st-dk .st-it h1,
+.st-dk .st-it h2 {
+  color: #fff;
+}
+
+/* Layout wrappers never catch clicks; only their visible, interactive children do. */
+.st-tr,
+.st-stp {
+  pointer-events: none;
+}
+
+/* ---- loading skeleton: grey shapes where the first scene puts its words and Arun ---- */
+.st-sk {
+  position: fixed;
+  inset: 0;
+  z-index: 25; /* under the floating header (30) so it stays usable while loading */
+  background: #fffdf8;
+  transition: opacity 0.4s;
+  overflow: hidden;
+}
+.st-sk-lab {
+  position: absolute;
+  left: 7vw;
+  top: max(11svh, 80px);
+}
+.st-sk-copy {
+  display: grid;
+  gap: 0.9rem;
+  justify-items: start;
+}
+.st-sk-copy .sk {
+  max-width: 100%;
+}
+.st-sk-p {
+  width: 100%;
+  margin: 0.4rem 0 0.5rem;
+}
+/* Arun: the outline of the real first frame (public/story/arun-outline-v3.png) filled with the grey shimmer.
+   The box is .st-hv, the same size and place as the real picture. */
+.st-sk .st-sk-fig {
+  animation: none; /* no rise / zoom: the outline just sits there */
+  transform: none;
+  opacity: 1;
+  aspect-ratio: 1000 / 852;
+  mix-blend-mode: normal;
+}
+.st-sk .st-sk-arun {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  -webkit-mask: url("/story/arun-outline-v3.png") center / 100% 100% no-repeat;
+  mask: url("/story/arun-outline-v3.png") center / 100% 100% no-repeat;
+}
+@media (max-width: 599px), (orientation: portrait) {
+  .st-sk-copy.st-c0 {
+    left: 6vw;
+    right: 6vw;
+    width: auto;
+    top: max(17.5svh, 120px);
+    transform: none;
+  }
+  .st-sk-lab {
+    left: 6vw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .st-sk {
+    transition: none;
+  }
+}
+.st-sk .st-sk-h1 {
+  height: clamp(2.6rem, 8vw, 4.6rem);
+}
+/* Tablets held upright: the real first scene has bigger words, and starts at the same places as these shapes */
+@media (min-width: 600px) and (orientation: portrait) {
+  .st-sk-lab {
+    top: max(9.6svh, 80px);
+  }
+  .st-sk-copy.st-c0 {
+    left: 7vw;
+    right: 7vw;
+    top: clamp(165px, 16svh, 192px);
+  }
+  .st-sk .st-sk-h1 {
+    height: min(9.9vw, 7rem);
+  }
+  .st-sk-p {
+    gap: 0.9rem;
+  }
+}
+
+/* ==========================================================================================================
+   Responsive layer. Hand-written, loaded last so it wins over the demo's fixed pixel sizes.
+
+   Two layouts, chosen by the shape of the screen, not by its width:
+     side by side  = landscape and at least 600px wide (laptops, desktops, tablets turned sideways, big phones sideways)
+     stacked       = portrait, or narrower than 600px (phones and tablets held upright): words on top, Arun below
+   --g is the size unit. It is 1% of a 1440x900 screen and follows whichever side of the screen is the limit,
+   so everything grows on a big monitor and shrinks on a small laptop without leaving empty bands.
+   ========================================================================================================== */
+.story {
+  --g: min(1vw, 1.6svh);
+}
+
+/* ---- course cards: a grid directly under the words, never far from them ---- */
+.st-cds {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--cw, 150px), 1fr));
+  gap: var(--cg, 12px);
+  margin-top: var(--cm, 22px);
+}
+.st-cc {
+  container-type: inline-size;
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  background: #fff;
+  border: 1px solid var(--hair);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--sh);
+  transition: transform 0.2s;
+}
+.st-cc:hover {
+  transform: translateY(-3px);
+}
+.st-cc:focus-visible {
+  outline: 3px solid var(--org);
+  outline-offset: 3px;
+}
+.st-cc .thumb {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+  margin: 0;
+}
+.st-cc > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding: 10px 14px;
+  font-weight: 800;
+  font-size: var(--cf, 0.85rem);
+  line-height: 1.3;
+  color: var(--mut);
+}
+.st-cc b {
+  flex: none;
+  color: var(--teal);
+}
+.st-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-weight: 600;
+}
+
+/* ---- side by side: scale with the screen ---- */
+@media (min-width: 600px) and (orientation: landscape) {
+  .story .st-it h1 {
+    font-size: max(2rem, calc(var(--g) * 6.2));
+  }
+  .story .st-it h2 {
+    font-size: max(1.7rem, calc(var(--g) * 4.6));
+  }
+  .story .st-it h2.st-sm {
+    font-size: max(1.6rem, calc(var(--g) * 3.8));
+  }
+  .story .st-it p {
+    font-size: max(0.95rem, calc(var(--g) * 1.28));
+    max-width: calc(var(--g) * 32);
+    margin-top: calc(var(--g) * 1.4);
+  }
+  .story .st-it {
+    width: min(calc(var(--g) * 40), 46vw);
+  }
+  .story .st-it:has(.st-su) {
+    width: min(calc(var(--g) * 34), 42vw);
+  }
+  .st-cds {
+    --cw: max(130px, calc(var(--g) * 12));
+    --cg: calc(var(--g) * 0.9);
+    --cm: calc(var(--g) * 2.2);
+    --cf: max(0.8rem, calc(var(--g) * 0.95));
+  }
+  .st-a-tired {
+    width: min(calc(var(--g) * 55.5), 60vw);
+  }
+  .st-a-conf {
+    width: min(calc(var(--g) * 54), 58vw);
+  }
+  .st-a-focus {
+    width: min(calc(var(--g) * 51.5), 55vw);
+  }
+  .st-cel {
+    width: min(calc(var(--g) * 59.7), 60vw);
+  }
+  .st-pan {
+    width: min(
+      calc(var(--g) * 54),
+      calc(100vw - 7vw - min(calc(var(--g) * 40), 46vw) - 5vw - 24px)
+    );
+  }
+  .st-tr {
+    width: min(calc(var(--g) * 28), 42vw);
+  }
+  .st-ln {
+    width: min(calc(var(--g) * 44), 50vw);
+    font-size: max(0.92rem, calc(var(--g) * 1.05));
+  }
+  .st-stat {
+    max-width: calc(var(--g) * 32.6);
+    font-size: max(0.88rem, calc(var(--g) * 0.95));
+  }
+}
+
+/* ---- stacked: words on top, Arun fills the rest of the screen ---- */
+@media (max-width: 599px), (orientation: portrait) {
+  .story .st-it,
+  .story .st-it.st-top {
+    left: 6vw;
+    right: 6vw;
+    width: auto;
+  }
+  .st-a-tired,
+  .st-a-conf,
+  .st-a-focus,
+  .st-cel {
+    width: min(140vw, 105svh);
+  }
+  .st-a-teach {
+    height: min(60svh, 115vw);
+  }
+  .st-hv {
+    height: min(78svh, 135vw);
+  }
+  .st-cds {
+    --cw: 120px;
+    --cm: 18px;
+  }
+}
+/* tablets held upright: bigger words and panels */
+@media (min-width: 600px) and (orientation: portrait) {
+  .story .st-it h1 {
+    font-size: clamp(3rem, 10.5vw, 8rem);
+  }
+  .story .st-it h2 {
+    font-size: clamp(2.4rem, 7.6vw, 5.8rem);
+  }
+  .story .st-it h2.st-sm {
+    font-size: clamp(2.1rem, 6.4vw, 4.8rem);
+  }
+  .story .st-it p {
+    font-size: clamp(1.05rem, 2.5vw, 1.7rem);
+    max-width: 38ch;
+    margin-top: 2.2vw;
+  }
+  .story .st-it,
+  .story .st-it.st-top {
+    top: max(14svh, 110px);
+    left: 7vw;
+    right: 7vw;
+  }
+  .st-cds {
+    --cw: 22vw;
+    --cg: 1.8vw;
+    --cm: 3vw;
+    --cf: clamp(0.9rem, 2vw, 1.3rem);
+  }
+  .story .st-pan .st-gc b {
+    font-size: clamp(1.05rem, 2.9vw, 1.9rem);
+  }
+  .story .st-pan .st-gc span,
+  .story .st-pan .st-gc ul,
+  .story .st-pan.st-g6 .st-gc span {
+    display: block;
+    font-size: clamp(0.92rem, 2.2vw, 1.45rem);
+    line-height: 1.4;
+    margin-top: 0.5em;
+  }
+  .story .st-pan .st-gc.st-rw span,
+  .story .st-pan .st-gc.st-rw b {
+    display: block;
+    margin-top: 0;
+  }
+  .story .st-pan.st-g6 .st-gc {
+    padding: clamp(14px, 2.2vw, 28px) clamp(16px, 2.6vw, 32px);
+  }
+  .st-pan {
+    left: 7vw;
+    right: 7vw;
+    gap: clamp(8px, 1.5vw, 18px);
+  }
+  .st-sg .st-card {
+    font-size: clamp(0.9rem, 2vw, 1.4rem);
+    padding: 1.4vw 2vw;
+  }
+  .st-walkc {
+    height: 44svh;
+  }
+  .st-stp li {
+    font-size: clamp(0.9rem, 2vw, 1.3rem);
+  }
+}
+
+/* tablets held upright: Arun a little smaller so he never covers the words, panels fill the height */
+@media (min-width: 600px) and (orientation: portrait) {
+  .st-a-tired,
+  .st-a-conf,
+  .st-a-focus,
+  .st-cel {
+    width: min(118vw, 90svh);
+  }
+  .st-hv {
+    height: min(62svh, 115vw);
+  }
+  .st-a-teach {
+    height: min(56svh, 105vw);
+  }
+  .st-cel {
+    width: min(104vw, 78svh);
+  }
+  .st-pan {
+    top: max(33svh, 260px);
+    bottom: 6svh;
+    align-content: stretch;
+    grid-auto-rows: 1fr;
+  }
+  .st-pan:has(.st-rw) {
+    grid-template-rows: auto repeat(5, 1fr);
+  }
+  .st-pan:has(details) {
+    grid-auto-rows: auto;
+    align-content: start;
+  }
+  .st-pan > .st-gc:not(details) {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .st-pan > .st-gc.st-rw {
+    display: grid;
+    align-content: center;
+  }
+  .st-pan:has(details) > details.st-gc {
+    padding: clamp(16px, 2.6vw, 30px) clamp(18px, 3vw, 34px);
+  }
+}
+
+/* narrow cards: title above "Free trial" instead of squeezing both on one line */
+@container (max-width: 250px) {
+  .st-cc > div {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+}
+
+/* side by side, 4:3 screens (old iPads, small laptops): Arun must not slide under the words */
+@media (min-width: 600px) and (orientation: landscape) {
+  .st-hv {
+    height: min(100svh, 62vw);
+  }
+}
+
+/* phones */
+@media (max-width: 599px) {
+  .st-hv {
+    height: min(54svh, 120vw);
+  }
+  .st-cel {
+    width: min(100vw, calc(64svh * 1.5));
+  }
+}
+@media (max-width: 599px) and (max-height: 720px) {
+  .st-ghost {
+    display: none;
+  }
+  .st-fine {
+    display: none;
+  }
+  .story .st-it h2,
+  .story .st-it h2.st-sm {
+    font-size: clamp(1.6rem, 7.6vw, 2rem);
+  }
+  .st-lab {
+    top: 64px;
+  }
+  .story .st-it,
+  .story .st-it.st-top {
+    top: 104px;
+  }
+  .st-pan {
+    top: max(28svh, 196px);
+    gap: 5px;
+  }
+  .st-pan .st-gc {
+    padding: 7px 11px;
+  }
+  .st-gc b {
+    font-size: 0.8rem;
+  }
+  .st-gc ul {
+    font-size: 0.75rem;
+    line-height: 1.3;
+    margin-top: 2px;
+  }
+}
+
+/* phones held sideways: very little height, so keep only what matters */
+@media (min-width: 600px) and (orientation: landscape) and (max-height: 520px) {
+  .st-lab {
+    top: 12px;
+  }
+  .story .st-it {
+    width: min(calc(var(--g) * 48), 54vw);
+  }
+  .story .st-it p {
+    max-width: none;
+  }
+  .st-ghost,
+  .st-fine {
+    display: none;
+  }
+  .st-sg .st-card small {
+    display: none;
+  }
+  .st-sg .st-pole {
+    height: 26svh;
+  }
+  .st-sg .st-card {
+    bottom: 26svh;
+  }
+  .st-walkc {
+    height: 28svh;
+  }
+  .story .st-pan.st-g6 .st-gc span {
+    display: none;
+  }
+  .story .st-pan:has(.st-good) {
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: auto;
+    align-content: center;
+  }
+  .story .st-pan {
+    width: calc(100vw - 7vw - min(calc(var(--g) * 48), 54vw) - 5vw - 24px);
+  }
+  .st-pan .st-gc {
+    padding: 6px 12px;
+  }
+  .story .st-pan:has(.st-good) {
+    left: 7vw;
+    right: 5vw;
+    width: auto;
+    top: 132px;
+  }
+  .story .st-it.st-top {
+    top: 58px;
+  }
+  .story .st-pan:has(.st-rw) {
+    top: 56px;
+    bottom: 12px;
+  }
+  .story .st-it:has(.st-su) {
+    top: 58%;
+  }
+}
+
+/* the smallest landscape phones */
+@media (min-width: 600px) and (orientation: landscape) and (max-height: 420px) {
+  .story .st-pan.st-g6 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .story .st-pan:has(.st-good) {
+    top: 150px;
+  }
+  .story .st-pan .st-gc.st-rw span {
+    font-size: 0.75rem;
+  }
+}
+
+/* phones up to 800px tall: Arun's head would sit on the small "Scroll to follow" hint, so drop the hint */
+@media (max-width: 599px) and (max-height: 800px) {
+  .st-ghost {
+    display: none;
+  }
+}

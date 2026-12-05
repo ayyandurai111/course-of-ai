@@ -67,6 +67,8 @@ function meta(key: "name" | "property", name: string, content: string) {
 // Read once, before any page changes the tag. Without this, a visit through www or pages.dev would make that
 // address the canonical one.
 const SITE_ORIGIN = (() => {
+  // No page at all (unit tests in Node): nothing to read.
+  if (typeof document === "undefined") return "";
   try {
     const href = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href;
     return href ? new URL(href).origin : window.location.origin;

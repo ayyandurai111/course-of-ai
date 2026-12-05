@@ -1,6 +1,7 @@
 // The project folder the learner's code goes into, per course. One folder for the whole course; every lesson adds to it.
 const PROJECT_FOLDERS: Record<string, string> = {
   "ai-harness-engineering": "my-harness",
+  langchain: "my-langchain",
   "rag-systems": "my-rag",
 };
 export const projectFolder = (course: string): string =>

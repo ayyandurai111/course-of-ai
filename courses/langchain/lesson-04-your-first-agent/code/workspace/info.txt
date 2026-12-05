@@ -1,0 +1,3 @@
+Northwind Outfitters stock demo.
+This folder is a sample workspace for the agent.
+It is safe to read, because it holds no secrets.

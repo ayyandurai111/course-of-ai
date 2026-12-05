@@ -1212,6 +1212,7 @@ describe("security", () => {
   test("no secret-looking value is committed in the source", () => {
     const files = [];
     const walk = (d) => {
+      if (!existsSync(d)) return; // e.g. .github is not in every copy of the project
       for (const name of readdirSync(d, { withFileTypes: true })) {
         if (["node_modules", "build", "dist", ".git"].includes(name.name)) continue;
         const full = join(d, name.name);

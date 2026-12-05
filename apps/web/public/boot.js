@@ -1,7 +1,18 @@
 // Runs before the page paints. It only says which skeleton to show while the app loads
 // (kept as a file, not inline, because the Content-Security-Policy allows only our own scripts).
+// It mirrors bootSkeleton() in src/App.tsx: a returning learner gets the dashboard outline, a visitor gets the
+// outline of the page they asked for (landing or login).
 (function () {
   var p = window.location.pathname;
-  var page = p === "/dashboard" || p === "/dashboard/" ? "dashboard" : p === "/" ? "landing" : "other";
+  var signedIn = false;
+  try {
+    signedIn = window.localStorage.getItem("signed-in-hint") === "1";
+  } catch {
+    /* storage blocked: treat as signed out */
+  }
+  var page = "other";
+  if (p === "/login" || p === "/login/") page = signedIn ? "dashboard" : "login";
+  else if (p === "/dashboard" || p === "/dashboard/") page = signedIn ? "dashboard" : "login";
+  else if (p === "/") page = signedIn ? "dashboard" : "landing";
   document.documentElement.setAttribute("data-boot", page);
 })();

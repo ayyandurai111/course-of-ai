@@ -20,6 +20,11 @@ export default tseslint.config(
     languageOptions: { globals: globals.node },
   },
   {
+    // Plain browser script that runs before the app (see index.html).
+    files: ["apps/web/public/*.js"],
+    languageOptions: { globals: globals.browser },
+  },
+  {
     // Tests run in Node, but some code inside them runs in the browser (page.evaluate, the browser shim).
     files: ["tests/**/*.mjs"],
     languageOptions: { globals: { ...globals.node, ...globals.browser } },

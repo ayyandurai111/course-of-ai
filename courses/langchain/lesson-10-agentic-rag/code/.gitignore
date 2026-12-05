@@ -1,0 +1,6 @@
+.env
+__pycache__/
+*.egg-info/
+.venv/
+data/index/
+tests/evals/last_run.json

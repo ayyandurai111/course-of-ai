@@ -58,7 +58,8 @@ export function createAuthClient() {
       useEffect(() => {
         const f = () => setS(read());
         listeners.add(f);
-        setPending(false);
+        // A test can keep the "who is signed in?" question unanswered (localStorage "hold-session") to look at the skeleton.
+        if (!localStorage.getItem("hold-session")) setPending(false);
         return () => listeners.delete(f);
       }, []);
       return { data: toSession(s), isPending: pending };

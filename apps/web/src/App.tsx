@@ -30,6 +30,7 @@ import {
   ConsentSkeleton,
   DashboardSkeleton,
   LandingSkeleton,
+  LoginSkeleton,
   PurchasesPageSkeleton,
   ResultPageSkeleton,
 } from "./components/Skeleton";
@@ -60,10 +61,15 @@ function AdminGate() {
 // they asked for, so nothing jumps when the real page arrives.
 function bootSkeleton(path: string) {
   if (path.startsWith("/oauth/consent")) return <ConsentSkeleton />;
+  // The login page has its own outline, shaped like the page, instead of borrowing the landing page's.
+  // (A returning learner on /login is sent to the dashboard, so they get its outline.)
+  if (path === "/login" || path === "/login/")
+    return readSignedInHint() ? <DashboardSkeleton /> : <LoginSkeleton />;
   if (path.startsWith("/admin"))
     return readAdminHint() ? <AdminPageSkeleton /> : <DashboardSkeleton />;
+  // /dashboard shows the dashboard for a returning learner, and the login page for everyone else.
   if (path === "/dashboard" || path === "/dashboard/")
-    return <DashboardSkeleton />;
+    return readSignedInHint() ? <DashboardSkeleton /> : <LoginSkeleton />;
   // The shop pages that need a login: the same outline their own loading state shows afterwards.
   const shop = shopRouteFor(path);
   if (shop?.page === "checkout") return <CheckoutSkeleton />;

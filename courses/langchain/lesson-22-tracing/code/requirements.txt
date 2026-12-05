@@ -1,0 +1,7 @@
+langchain>=1.4
+langchain-nvidia-ai-endpoints
+langchain-text-splitters
+langchain[mcp]>=1.4
+deepagents
+langsmith
+langgraph-cli[inmem]

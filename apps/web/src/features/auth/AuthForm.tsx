@@ -34,7 +34,8 @@ function returnPath() {
     : pathname + search;
 }
 
-export default function AuthForm() {
+// inline: just the button, status, errors and legal line, for placing inside another layout (the landing story's last scene).
+export default function AuthForm({ inline = false }: { inline?: boolean }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -74,10 +75,8 @@ export default function AuthForm() {
     }
   }
 
-  return (
-    <div className="card auth">
-      <h2>Start learning</h2>
-      <p className="sub">Sign in with your Google account to begin.</p>
+  const form = (
+    <>
       <button type="button" className="google" disabled={busy} onClick={signIn}>
         <GoogleLogo />
         Continue with Google
@@ -92,6 +91,15 @@ export default function AuthForm() {
         By continuing you agree to the <a href="/terms">Terms of Use</a> and the{" "}
         <a href="/privacy">Privacy Policy</a>.
       </p>
+    </>
+  );
+
+  if (inline) return <div className="auth-inline">{form}</div>;
+  return (
+    <div className="card auth">
+      <h2>Start learning</h2>
+      <p className="sub">Sign in with your Google account to begin.</p>
+      {form}
     </div>
   );
 }

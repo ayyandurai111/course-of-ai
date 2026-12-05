@@ -1,11 +1,24 @@
+import { useLayoutEffect } from "react";
 import type { CSSProperties } from "react";
 
 // Skeleton placeholders: grey shapes shaped like the page that is about to appear.
 // They replace spinners everywhere, so the layout does not jump when the real content arrives.
 
-export function Sk({ w, h, className = "" }: { w?: string; h?: string; className?: string }) {
+export function Sk({
+  w,
+  h,
+  className = "",
+}: {
+  w?: string;
+  h?: string;
+  className?: string;
+}) {
   return (
-    <span aria-hidden="true" className={`sk ${className}`} style={{ width: w, height: h } as CSSProperties} />
+    <span
+      aria-hidden="true"
+      className={`sk ${className}`}
+      style={{ width: w, height: h } as CSSProperties}
+    />
   );
 }
 
@@ -122,23 +135,80 @@ export function DashboardSkeleton() {
   );
 }
 
-// The landing page while the login state is still being checked.
-export function LandingSkeleton() {
+// The landing page before its animation is ready: grey shapes in the places the first scene puts its words and
+// Arun, so nothing jumps when the real scene fades in. Used inside the scroll story while its pictures load
+// (loader = true: the engine fades it out) and on its own while the login state is checked.
+export function StorySkeleton({ loader = false }: { loader?: boolean }) {
   return (
-    <main className="sk-landing" aria-busy="true">
-      <Announce label="Loading…" />
-      <div className="sk-hero" aria-hidden="true">
-        <Sk h="3rem" w="min(34rem, 90%)" />
-        <Sk h="3rem" w="min(24rem, 70%)" />
-        <Lines n={2} last="45%" />
-        <Sk h="3rem" w="11rem" className="sk-round" />
+    <div
+      className="st-sk"
+      data-st={loader ? "loader" : undefined}
+      role="status"
+    >
+      <span className="sr-only">Loading…</span>
+      <div className="st-sk-lab" aria-hidden="true">
+        <Sk h="1.7rem" w="9.5rem" className="sk-round-lg" />
       </div>
-      <section className="what">
-        <Sk h="1.8rem" w="9rem" />
-        <div className="catalog">
-          <CatalogSkeleton />
+      <div
+        className="st-it st-c0 st-sk-copy"
+        style={{ "--o": 1 } as CSSProperties}
+        aria-hidden="true"
+      >
+        <Sk w="92%" className="st-sk-h1" />
+        <Sk w="68%" className="st-sk-h1" />
+        <div className="sk-stack st-sk-p">
+          <Sk h="1rem" w="100%" />
+          <Sk h="1rem" w="94%" />
+          <Sk h="1rem" w="56%" />
         </div>
-      </section>
+        <Sk h="3.2rem" w="11.5rem" className="sk-round" />
+      </div>
+      {/* Same box as the real picture of Arun (.st-hv), so he does not jump when the first frame is drawn. */}
+      <div className="st-act st-hv st-sk-fig" aria-hidden="true">
+        <Sk className="st-sk-arun" />
+      </div>
+    </div>
+  );
+}
+
+// The landing page while the login state is still being checked. The header floats over it, as over the story.
+export function LandingSkeleton() {
+  useLayoutEffect(() => {
+    document.documentElement.classList.add("story-on");
+    return () => document.documentElement.classList.remove("story-on");
+  }, []);
+  return (
+    <main className="story-main" aria-busy="true">
+      <div className="story">
+        <StorySkeleton />
+      </div>
+    </main>
+  );
+}
+
+// The login page while the login state is checked: same two columns as <Login />, picture panel (hidden on phones
+// by the same CSS) and the panel with back link, tag, sign-in card and the three points.
+export function LoginSkeleton() {
+  return (
+    <main className="login" aria-busy="true">
+      <Announce label="Loading…" />
+      <div className="login-art" aria-hidden="true">
+        <Sk className="sk-login-art" />
+      </div>
+      <div className="login-panel" aria-hidden="true">
+        <Sk h="0.9rem" w="4.5rem" className="sk-back" />
+        <Sk h="1.7rem" w="12rem" className="sk-round sk-login-tag" />
+        <section className="card auth sk-login-card">
+          <Sk h="1.9rem" w="60%" />
+          <Sk h="0.9rem" w="85%" />
+          <Sk h="2.9rem" w="100%" className="sk-round" />
+        </section>
+        <div className="sk-stack sk-login-points">
+          <Sk h="0.9rem" w="62%" />
+          <Sk h="0.9rem" w="80%" />
+          <Sk h="0.9rem" w="70%" />
+        </div>
+      </div>
     </main>
   );
 }
@@ -231,7 +301,11 @@ export function PurchasesSkeleton({ count = 2 }: { count?: number }) {
     <>
       <Announce label="Loading your purchases…" />
       {Array.from({ length: count }, (_, i) => (
-        <section className="card purchase sk-purchase" aria-hidden="true" key={i}>
+        <section
+          className="card purchase sk-purchase"
+          aria-hidden="true"
+          key={i}
+        >
           <div className="sk-course-head">
             <Sk h="1.3rem" w="55%" />
             <Sk h="1.3rem" w="4.5rem" className="sk-round" />
@@ -332,9 +406,14 @@ function TableSkeleton({ rows = 6 }: { rows?: number }) {
   );
 }
 
-export type AdminSkeletonKind = "overview" | "courses" | "table" | "lists" | "drawer";
+export type AdminSkeletonKind =
+  "overview" | "courses" | "table" | "lists" | "drawer";
 
-export function AdminSkeleton({ kind = "overview" }: { kind?: AdminSkeletonKind }) {
+export function AdminSkeleton({
+  kind = "overview",
+}: {
+  kind?: AdminSkeletonKind;
+}) {
   let body;
   if (kind === "overview") {
     body = (

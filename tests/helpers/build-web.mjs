@@ -1,6 +1,6 @@
 // Bundles the REAL website code (apps/web/src) for the browser test, swapping only the sign-in client.
 import * as esbuild from "esbuild";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -20,6 +20,10 @@ export async function buildWeb(origin, { name = "web" } = {}) {
     jsx: "automatic",
     loader: { ".woff": "dataurl", ".woff2": "dataurl" },
     logLevel: "error",
+    // Root-absolute urls in CSS (url("/story/x.png")) point into apps/web/public, which Vite serves as is.
+    external: readdirSync(join(repoRoot, "apps", "web", "public"), { withFileTypes: true })
+      .filter((d) => d.isDirectory())
+      .map((d) => `/${d.name}/*`),
     define: {
       "import.meta.env.DEV": "true",
       "import.meta.env.PROD": "false",
