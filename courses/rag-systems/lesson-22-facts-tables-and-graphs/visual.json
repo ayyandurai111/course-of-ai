@@ -1,0 +1,460 @@
+{
+  "t": "Tables and graphs",
+  "sub": "Rows become sentences. Facts can join.",
+  "min": 6,
+  "learn": [
+    "Turn rows into labelled text",
+    "Triples join facts",
+    "When SQL is better"
+  ],
+  "ml": [
+    "Row",
+    "Text",
+    "Graph"
+  ],
+  "N": {
+    "0": [
+      75,
+      70,
+      "d",
+      "CSV row",
+      "blue"
+    ],
+    "1": [
+      265,
+      70,
+      "p",
+      "Text",
+      "yel"
+    ],
+    "2": [
+      455,
+      70,
+      "r",
+      "Search",
+      "org"
+    ],
+    "3": [
+      265,
+      250,
+      "g",
+      "Triples",
+      "pur"
+    ],
+    "4": [
+      455,
+      250,
+      "p",
+      "Prompt",
+      "acc2"
+    ]
+  },
+  "E": {
+    "a": [
+      "0",
+      "1"
+    ],
+    "b": [
+      "1",
+      "2"
+    ],
+    "c": [
+      "3",
+      "4"
+    ],
+    "d": [
+      "1",
+      "3"
+    ]
+  },
+  "S": [
+    {
+      "t": "A bare row",
+      "p": "No column names next to values.",
+      "on": [
+        "0"
+      ],
+      "ed": [],
+      "pk": [
+        "0",
+        "0"
+      ],
+      "bub": [
+        "0",
+        "Only commas and short words",
+        "bad"
+      ],
+      "m": [
+        "Bare",
+        "—",
+        "—"
+      ],
+      "src": "the text was only commas and short words with no labels",
+      "d": "A price list goes in as a CSV file. A customer asks which backpack has a lifetime warranty and search finds nothing useful. The text was only commas and short words with no labels.",
+      "dsrc": [
+        "the text was only commas and short words with no labels",
+        "The search finds nothing useful."
+      ],
+      "deep": [
+        {
+          "h": "A price list as a CSV file",
+          "p": "A team puts a price list into their RAG app as a CSV file.",
+          "src": [
+            "Say a team puts a price list into their RAG app as a CSV file.",
+            "The search finds nothing useful."
+          ]
+        },
+        {
+          "h": "Why it fails",
+          "p": "A raw row has no column names next to its values.",
+          "src": [
+            "The answer was in the file, but the text was only commas and short words with no labels.",
+            "A raw row has no column names next to its values."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Make a sentence",
+      "p": "Each row becomes column: value text.",
+      "on": [
+        "0",
+        "1"
+      ],
+      "ed": [
+        "a"
+      ],
+      "pk": [
+        "0",
+        "1"
+      ],
+      "bub": [
+        "1",
+        "warranty: lifetime; price: $129",
+        "good"
+      ],
+      "m": [
+        "Labelled",
+        "—",
+        "—"
+      ],
+      "src": "turns each row into",
+      "d": "The loader turns each row into column: value text, so every value has its column name next to it.",
+      "dsrc": [
+        "turns each row into",
+        "A raw row has no column names next to its values."
+      ],
+      "deep": [
+        {
+          "h": "Every row becomes a sentence",
+          "p": "A table row is not text that an embedding can understand well. A bare row such as 1200, 14 means nothing alone. So turn each row into a sentence that names every column before its value, and then treat it like any other chunk.",
+          "code": "def row_to_text(row):\n    return \", \".join(f\"{col}: {val}\" for col, val in row.items())\n\nrow_to_text({\"Product\": \"Steel kettle\", \"Price\": 1200, \"Stock\": 14})\n# 'Product: Steel kettle, Price: 1200, Stock: 14'",
+          "after": "Now a question such as Do you have a steel kettle in stock? can match the row. For questions that need arithmetic, such as the total of all orders, retrieval is the wrong tool. Run a real query on the table instead."
+        },
+        {
+          "h": "An example row",
+          "p": "One row looks like this.",
+          "li": [
+            "product: Ridge Pack 40L; category: backpack; warranty: lifetime on stitching and zippers; price: $129"
+          ],
+          "src": [
+            "`product: Ridge Pack 40L; category: backpack; warranty: lifetime on stitching and zippers; price: $129`"
+          ]
+        },
+        {
+          "h": "Only a loader",
+          "p": "Turning rows into sentences is only a loader, so it stays in ingestion/.",
+          "src": [
+            "Turning rows into sentences is only a loader, so it stays in `ingestion/`."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Search can match",
+      "p": "The words sit together.",
+      "on": [
+        "1",
+        "2"
+      ],
+      "ed": [
+        "b"
+      ],
+      "pk": [
+        "1",
+        "2"
+      ],
+      "bub": [
+        "2",
+        "warranty and lifetime together",
+        "good"
+      ],
+      "m": [
+        "Labelled",
+        "Found",
+        "—"
+      ],
+      "src": "sit together, and the search can match them",
+      "d": "Once the rows are labelled text, search can match them.",
+      "dsrc": [
+        "Table rows search well only after you turn them into labelled text.",
+        "Now the words"
+      ],
+      "deep": [
+        {
+          "h": "The words sit together",
+          "p": "Now the words warranty and lifetime sit together, and the search can match them.",
+          "src": [
+            "sit together, and the search can match them."
+          ]
+        },
+        {
+          "h": "The key point",
+          "p": "Table rows search well only after you turn them into labelled text.",
+          "src": [
+            "Table rows search well only after you turn them into labelled text."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Facts that join",
+      "p": "The model extracts triples from each chunk.",
+      "on": [
+        "1",
+        "3"
+      ],
+      "ed": [
+        "d"
+      ],
+      "pk": [
+        "1",
+        "3"
+      ],
+      "bub": [
+        "3",
+        "(ridge pack 40l, costs, $129)",
+        ""
+      ],
+      "m": [
+        "Labelled",
+        "Found",
+        "Triples"
+      ],
+      "src": "A knowledge graph stores facts as triples",
+      "d": "Some questions need a join: one chunk knows the price and another knows the warranty. A knowledge graph stores facts as triples, and the model extracts them from each chunk.",
+      "dsrc": [
+        "One chunk knows the price. Another may know the warranty.",
+        "A knowledge graph stores facts as triples: (subject, relation, object)",
+        "The model extracts them from each chunk."
+      ],
+      "deep": [
+        {
+          "h": "A question that needs a join",
+          "p": "Another may know the warranty.",
+          "li": [
+            "What warranty does the pack that costs $129 have?"
+          ],
+          "src": [
+            "Some questions need a join",
+            "What warranty does the pack that costs $129 have?",
+            "One chunk knows the price. Another may know the warranty."
+          ]
+        },
+        {
+          "h": "Facts as triples",
+          "li": [
+            "A triple is subject, relation, object.",
+            "For example: ridge pack 40l, costs, $129."
+          ],
+          "src": [
+            "A knowledge graph stores facts as triples",
+            "(subject, relation, object), such as (ridge pack 40l, costs, $129)",
+            "The model extracts them from each chunk."
+          ]
+        },
+        {
+          "h": "A small knowledge graph",
+          "p": "Some answers need facts that are in different places and must be joined, such as Who manages the team that owns the billing service? A graph stores facts as triples: a subject, a relation and an object. Following the links answers questions that no single chunk contains.",
+          "code": "triples = [\n    (\"billing-service\", \"owned_by\", \"payments-team\"),\n    (\"payments-team\", \"managed_by\", \"Meera\"),\n]\n\ndef follow(subject, relation):\n    return [o for s, r, o in triples if s == subject and r == relation]\n\nteam = follow(\"billing-service\", \"owned_by\")[0]      # 'payments-team'\nfollow(team, \"managed_by\")                           # ['Meera']",
+          "after": "The facts and links are built once, in a separate step, and saved. In practice a model extracts the triples from your text, and that extraction is the weak point."
+        }
+      ]
+    },
+    {
+      "t": "Follow the links",
+      "p": "Up to 2 hops; facts join the prompt.",
+      "on": [
+        "3",
+        "4"
+      ],
+      "ed": [
+        "c"
+      ],
+      "pk": [
+        "3",
+        "4"
+      ],
+      "bub": [
+        "4",
+        "Up to 2 hops added to prompt",
+        "good"
+      ],
+      "m": [
+        "Labelled",
+        "Found",
+        "Joined"
+      ],
+      "src": "follows links for up to 2 hops",
+      "d": "At question time, the code follows links between facts.",
+      "dsrc": [
+        "follows links for up to 2 hops",
+        "These facts are added to the prompt."
+      ],
+      "deep": [
+        {
+          "h": "Follow the links",
+          "p": "When a question arrives, the code finds the names in the question and follows links for up to 2 hops. These facts are added to the prompt.",
+          "src": [
+            "When a question arrives, the code finds the names in the question and follows links for up to 2 hops. These facts are added to the prompt."
+          ]
+        },
+        {
+          "h": "Compare with and without",
+          "p": "Ask the joined question without --graph and compare with the answer you get with it.",
+          "src": [
+            "First, ask the joined question without `--graph` and compare."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Be honest",
+      "p": "Exact filters need a database.",
+      "on": [
+        "2"
+      ],
+      "ed": [],
+      "pk": [
+        "2",
+        "2"
+      ],
+      "bub": [
+        "2",
+        "Use SQL for exact filters",
+        "good"
+      ],
+      "m": [
+        "Labelled",
+        "Found",
+        "Joined"
+      ],
+      "src": "a normal SQL database is better than RAG",
+      "d": "Be honest: for exact filters and numbers, a normal SQL database is better than RAG.",
+      "dsrc": [
+        "a normal SQL database is better than RAG"
+      ],
+      "deep": [
+        {
+          "h": "When SQL is better",
+          "li": [
+            "An example is all products under $200."
+          ],
+          "src": [
+            "for exact filters and numbers",
+            "all products under $200",
+            "a normal SQL database is better than RAG"
+          ]
+        },
+        {
+          "h": "The cost of a graph",
+          "p": "Building the graph is one model call per chunk, and the model can make mistakes. Check the triples it stored.",
+          "src": [
+            "building the graph is one model call per chunk, and the model can make mistakes. Check the triples it stored."
+          ]
+        },
+        {
+          "h": "Be honest about what the graph gets wrong",
+          "li": [
+            "Print a few stored triples and look for a wrong one. A model that extracts facts sometimes reverses a relation or invents a link. One wrong triple can put a false fact in many answers.",
+            "Ask a plain question with the graph switched on and off. Do the extra facts help, or do they only add noise to the prompt?",
+            "Keep the source chunk with each triple, so every graph fact can be checked against real text."
+          ]
+        },
+        {
+          "h": "Not every document is text",
+          "p": "So far every document was words. But a manual can hold diagrams, a report can hold charts, and many files are only photographs of paper. The next problem is how to make pictures findable and quotable."
+        }
+      ]
+    }
+  ],
+  "Q": [
+    {
+      "q": "How do you make table rows searchable?",
+      "o": [
+        "Turn each row into labelled text",
+        "Delete the column names",
+        "Use only commas"
+      ],
+      "ok": 0,
+      "why": "Right. Now warranty and lifetime sit together."
+    },
+    {
+      "q": "Which is better for all products under $200?",
+      "o": [
+        "RAG",
+        "A normal SQL database",
+        "A picture"
+      ],
+      "ok": 1,
+      "why": "Right. Exact filters and numbers suit SQL."
+    },
+    {
+      "q": "What does a graph help with?",
+      "o": [
+        "Questions that need two facts joined",
+        "Exact filters on numbers",
+        "Greetings"
+      ],
+      "ok": 0,
+      "why": "Right. Some questions need a join."
+    },
+    {
+      "q": "How often does building the graph call the model?",
+      "o": [
+        "Never",
+        "Once for each chunk",
+        "Once for the whole folder"
+      ],
+      "ok": 1,
+      "why": "Right. Building the graph is one model call per chunk."
+    }
+  ],
+  "terms": [
+    {
+      "w": "Labelled text",
+      "d": "Each row becomes column: value text, so words like warranty and lifetime sit together.",
+      "src": "Now the words"
+    },
+    {
+      "w": "Triple",
+      "d": "A fact stored as subject, relation, object.",
+      "src": "A knowledge graph stores facts as triples: (subject, relation, object)"
+    },
+    {
+      "w": "Knowledge graph",
+      "d": "A store of facts as triples. It helps with questions that join two facts.",
+      "src": "A knowledge graph stores facts as triples"
+    },
+    {
+      "w": "Hop",
+      "d": "One step along a link. The code follows links for up to 2 hops.",
+      "src": "follows links for up to 2 hops"
+    },
+    {
+      "w": "Join",
+      "d": "A question that needs two facts that live in different chunks.",
+      "src": "Some questions need a join"
+    }
+  ]
+}

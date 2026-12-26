@@ -1,24 +1,24 @@
 # MCP tools
 
-Server name: `ai-courses`. Address: `https://YOUR-SITE/mcp` (a Cloudflare Pages Function, `server/mcp.ts`). Every call needs `Authorization: Bearer <access token>`: the OAuth access token our own OAuth server (Better Auth, `server/betterAuth.ts`, at `/api/auth`) gives the AI app after the learner signs in and clicks Allow. Data lives in Cloudflare D1 (SQLite); the query layer is `server/db.ts`.
+Server name: `ai-courses`. Address: `https://YOUR-SITE/<category>/mcp`, for example `https://YOUR-SITE/developer/mcp` (a Cloudflare Pages Function, `server/mcp.ts`). Each course category has its own address and shows only the courses of that category. The old `https://YOUR-SITE/mcp` still works and means `developer`. Every call needs `Authorization: Bearer <access token>`: the OAuth access token our own OAuth server (Better Auth, `server/betterAuth.ts`, at `/api/auth`) gives the AI app after the learner signs in and clicks Allow. Data lives in Cloudflare D1 (SQLite); the query layer is `server/db.ts`.
 
 One sign-in works for every course. A learner reaches the courses they own, plus every published course as a **free trial** (lessons 1 and 2 only, see `FREE_TRIAL_LAST_LESSON` in `server/order.ts`). A course the learner may not reach gets the same answer as a course that does not exist. Admins (`ADMIN_EMAILS`) reach every course without an enrollment, **but are locked like everyone else** (see below), so they can test the real flow.
 
-| Tool                 | Inputs                                           | What it does                                                                                                                                                                                                                                    |
-| -------------------- | ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `my_courses`       | `brief` (optional)                               | Lists the learner's courses with progress, goal, where they stopped (including the lesson phase) and the next lesson, and returns the teaching rules for the AI (`server/guide.ts`). `brief: true` returns a short reminder instead.            |
-| `set_dream_agent`          | `course`, `goal`                                 | Saves the agent the learner wants to build (asked in lesson 1). Call again to change it.                                                                                                                                                        |
-| `roadmap`       | `course`                                         | Lists the lessons: done, the one to study next (with the step and phase where the learner stopped), and locked ones.                                                                                                                            |
-| `open_lesson`         | `course`, `lesson` (optional), `step` (optional) | Returns one step. With no `lesson` the SERVER picks the lesson (the introduction until a goal is saved, then the first lesson not done) and resumes at the saved step. Subject to the lesson locks. Every reply ends with a `[Gate: ...]` line. |
-| `ask_question` | `course`, `learner_reply`                        | **New.** Hands out the ONE understanding question, which `open_lesson` step 1 keeps back. Needs the learner's reply to the explanation (and a short wait).                                                                                      |
-| `check_answer` | `course`, `learner_answer`                       | **New.** Records the learner's own answer to the understanding question at the end of step 1. Opens step 2 and the code.                                                                                                                        |
-| `get_code`    | `course`, `lesson`, `filename` (optional)        | The reference code of a lesson (all files, or one file). Subject to the lesson locks. The reply names the course's project folder (`my-harness`, `my-rag`, else `my-agent`).                                                                    |
-| `check_run`        | `course`, `learner_report`                       | **New.** Records what the learner saw when they ran the code. Opens the later steps and `mark_done`.                                                                                                                                        |
-| `mark_done`      | `course`, `lesson` (optional)                    | Marks the lesson finished. Subject to the lesson locks. The reply names the next lesson.                                                                                                                                                        |
-| `unlock_code`    | `course`, `learner_answer`                       | **Fast flow.** `check_answer` + step 2 + `get_code` + the test steps, in one reply (in parts if long). Same locks and clock as the single tools.                                                                                   |
-| `more_code`      | `course`, `part`, `lesson` (optional)            | **Fast flow.** The next part of an `unlock_code` reply that said "Part 1 of N". Only after `unlock_code`.                                                                                                                               |
-| `ship_and_next`    | `course`, `learner_report`, `goal` (optional)    | **Fast flow.** `check_run` + `set_dream_agent` (if `goal`) + `mark_done` + the first step of the NEXT lesson, in one reply. Same locks and clock as the single tools.                                                                           |
-| `check_project`    | `course`, `lesson` (optional), `found_files` (optional) | **Coming back.** Compares the file NAMES the AI saw in the learner's project folder with the lesson's reference files and says "all there, carry on" or names what is missing. Call it ONCE per returning session. Changes nothing. Same locks and free-trial limit as the other lesson tools. |
+| Tool              | Inputs                                                  | What it does                                                                                                                                                                                                                                                                                   |
+| ----------------- | ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `my_courses`      | `brief` (optional)                                      | Lists the learner's courses with progress, goal, where they stopped (including the lesson phase) and the next lesson, and returns the teaching rules for the AI (`server/guide.ts`). `brief: true` returns a short reminder instead.                                                           |
+| `set_dream_agent` | `course`, `goal`                                        | Saves the agent the learner wants to build (asked in lesson 1). Call again to change it.                                                                                                                                                                                                       |
+| `roadmap`         | `course`                                                | Lists the lessons: done, the one to study next (with the step and phase where the learner stopped), and locked ones.                                                                                                                                                                           |
+| `open_lesson`     | `course`, `lesson` (optional), `step` (optional)        | Returns one step. With no `lesson` the SERVER picks the lesson (the introduction until a goal is saved, then the first lesson not done) and resumes at the saved step. Subject to the lesson locks. Every reply ends with a `[Gate: ...]` line.                                                |
+| `ask_question`    | `course`, `learner_reply`                               | **New.** Hands out the ONE understanding question, which `open_lesson` step 1 keeps back. Needs the learner's reply to the explanation (and a short wait).                                                                                                                                     |
+| `check_answer`    | `course`, `learner_answer`                              | **New.** Records the learner's own answer to the understanding question at the end of step 1. Opens step 2 and the code.                                                                                                                                                                       |
+| `get_code`        | `course`, `lesson`, `filename` (optional)               | The reference code of a lesson (all files, or one file). Subject to the lesson locks. The reply names the course's project folder (`my-harness`, `my-rag`, else `my-agent`).                                                                                                                   |
+| `check_run`       | `course`, `learner_report`                              | **New.** Records what the learner saw when they ran the code. Opens the later steps and `mark_done`.                                                                                                                                                                                           |
+| `mark_done`       | `course`, `lesson` (optional)                           | Marks the lesson finished. Subject to the lesson locks. The reply names the next lesson.                                                                                                                                                                                                       |
+| `unlock_code`     | `course`, `learner_answer`                              | **Fast flow.** `check_answer` + step 2 + `get_code` + the test steps, in one reply (in parts if long). Same locks and clock as the single tools.                                                                                                                                               |
+| `more_code`       | `course`, `part`, `lesson` (optional)                   | **Fast flow.** The next part of an `unlock_code` reply that said "Part 1 of N". Only after `unlock_code`.                                                                                                                                                                                      |
+| `ship_and_next`   | `course`, `learner_report`, `goal` (optional)           | **Fast flow.** `check_run` + `set_dream_agent` (if `goal`) + `mark_done` + the first step of the NEXT lesson, in one reply. Same locks and clock as the single tools.                                                                                                                          |
+| `check_project`   | `course`, `lesson` (optional), `found_files` (optional) | **Coming back.** Compares the file NAMES the AI saw in the learner's project folder with the lesson's reference files and says "all there, carry on" or names what is missing. Call it ONCE per returning session. Changes nothing. Same locks and free-trial limit as the other lesson tools. |
 
 `course` is the course id from `my_courses` (for example `ai-harness-engineering`).
 
@@ -56,27 +56,27 @@ The AI is not told to "wait" at the first two stops: the next piece simply does 
 
 Each lesson the learner is on has a **phase**, stored in D1 so it survives a new session:
 
-| Phase        | Meaning                             | How it is reached                                        |
-| ------------ | ----------------------------------- | -------------------------------------------------------- |
+| Phase        | Meaning                                                                                                 | How it is reached                                        |
+| ------------ | ------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
 | `explain`    | Step 1 is being taught: first the explanation, then (after `ask_question`, `asked_at` set) the question | The start (the clock begins when step 1 is first served) |
-| `understood` | The learner answered the question   | `check_answer`                                     |
-| `coded`      | The code was handed out and written | `get_code` (needs `understood` and step 2 served) |
-| `verified`   | The learner ran it and reported     | `check_run`                                            |
+| `understood` | The learner answered the question                                                                       | `check_answer`                                           |
+| `coded`      | The code was handed out and written                                                                     | `get_code` (needs `understood` and step 2 served)        |
+| `verified`   | The learner ran it and reported                                                                         | `check_run`                                              |
 
 ### The rules
 
 They apply **only to the learner's current, unfinished lesson**. A finished lesson is review mode: no locks, nothing is written.
 
-| Call                       | Allowed when                                                                                                                                  |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `open_lesson` step 1        | Always. Going back to a lower step is always allowed.                                                                                         |
-| `open_lesson` step 2        | Phase is `understood` or later.                                                                                                               |
-| `open_lesson` step 3 and up | Phase is `verified`.                                                                                                                          |
-| `get_code`          | Phase is `understood` or later **and** step 2 was served. Moves `understood` to `coded`. Calling it again (explain a file) changes nothing.   |
-| `ask_question`       | Phase is `explain`, the explanation was served at least `MIN_EXPLAIN_SECONDS` (20) ago, and the learner's reply has at least `MIN_ASK_CHARS` (2) characters. Asking again returns the same question and keeps the clock. |
-| `check_answer`       | Phase is `explain`, the question was handed out (`asked_at`) at least half of `MIN_EXPLAIN_SECONDS` (10) ago, and the answer has at least `MIN_ANSWER_CHARS` (5) characters. |
-| `check_run`              | Phase is `coded`, the code was handed out at least `MIN_RUN_SECONDS` (30) ago, and the report has at least `MIN_REPORT_CHARS` (2) characters. |
-| `mark_done`            | Phase is `verified` **and** every step was served. Lesson 1 also needs a saved goal, as before.                                               |
+| Call                        | Allowed when                                                                                                                                                                                                             |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `open_lesson` step 1        | Always. Going back to a lower step is always allowed.                                                                                                                                                                    |
+| `open_lesson` step 2        | Phase is `understood` or later.                                                                                                                                                                                          |
+| `open_lesson` step 3 and up | Phase is `verified`.                                                                                                                                                                                                     |
+| `get_code`                  | Phase is `understood` or later **and** step 2 was served. Moves `understood` to `coded`. Calling it again (explain a file) changes nothing.                                                                              |
+| `ask_question`              | Phase is `explain`, the explanation was served at least `MIN_EXPLAIN_SECONDS` (20) ago, and the learner's reply has at least `MIN_ASK_CHARS` (2) characters. Asking again returns the same question and keeps the clock. |
+| `check_answer`              | Phase is `explain`, the question was handed out (`asked_at`) at least half of `MIN_EXPLAIN_SECONDS` (10) ago, and the answer has at least `MIN_ANSWER_CHARS` (5) characters.                                             |
+| `check_run`                 | Phase is `coded`, the code was handed out at least `MIN_RUN_SECONDS` (30) ago, and the report has at least `MIN_REPORT_CHARS` (2) characters.                                                                            |
+| `mark_done`                 | Phase is `verified` **and** every step was served. Lesson 1 also needs a saved goal, as before.                                                                                                                          |
 
 The learner's words are cleaned (control and invisible characters removed, spaces tidied) and stored: the answer up to 300 characters (`lesson_state.check_answer`), the report up to 500 (`lesson_state.run_report`). The furthest step served is `lesson_state.max_step`.
 
@@ -91,8 +91,8 @@ What did **not** change: the free-trial limit, the lesson order (a lesson opens 
 | Variable                   | Meaning                                                                                                         |
 | -------------------------- | --------------------------------------------------------------------------------------------------------------- |
 | `GATES`                    | `off` switches **all** locks off (admin debugging). Anything else, or nothing, means on. It is the only switch. |
-| `GATE_MIN_EXPLAIN_SECONDS` | Override the 20 seconds for `check_answer`. A bad value means the default.                                |
-| `GATE_MIN_RUN_SECONDS`     | Override the 30 seconds for `check_run`. A bad value means the default.                                       |
+| `GATE_MIN_EXPLAIN_SECONDS` | Override the 20 seconds for `check_answer`. A bad value means the default.                                      |
+| `GATE_MIN_RUN_SECONDS`     | Override the 30 seconds for `check_run`. A bad value means the default.                                         |
 
 With `GATES=off` the server uses only the old columns and behaves as before the locks, and `check_answer` / `check_run` just answer that there is nothing to confirm.
 
@@ -143,12 +143,12 @@ Code: `server/projectCheck.ts` (the comparison, no imports) and the `check_proje
 
 The single tools above need 7 to 9 calls per lesson. The three fast-flow tools run the same single tools one after the other inside ONE call (`unlock_code` and `ship_and_next` call the handlers of `check_answer`, `get_code`, `check_run`, `set_dream_agent` and `mark_done` in `server/mcp.ts`), so **every lock, every clock and every stored word is the same**. The single tools stay, as the fallback.
 
-| Learner sees                                          | Call                                                                          |
-| ----------------------------------------------------- | ----------------------------------------------------------------------------- |
-| Session start                                         | `my_courses` (once), `open_lesson` (the first lesson of the session only)    |
-| Step 1, the question, **STOP 1**, the learner answers | -                                                                             |
-| Step 2, the files, the run commands, **STOP 2**       | `unlock_code` (and `more_code` for each further part of a long reply) |
-| The tests, then the lesson is finished                | `ship_and_next` (its reply already holds the next lesson's step 1)          |
+| Learner sees                                          | Call                                                                      |
+| ----------------------------------------------------- | ------------------------------------------------------------------------- |
+| Session start                                         | `my_courses` (once), `open_lesson` (the first lesson of the session only) |
+| Step 1, the question, **STOP 1**, the learner answers | -                                                                         |
+| Step 2, the files, the run commands, **STOP 2**       | `unlock_code` (and `more_code` for each further part of a long reply)     |
+| The tests, then the lesson is finished                | `ship_and_next` (its reply already holds the next lesson's step 1)        |
 
 **The code is still handed out only after the learner's answer.** `unlock_code` refuses a missing, too short or too early answer exactly as `check_answer` does, and a refusal contains no step 2 and no code. A repeated `unlock_code` (the first reply was lost) works again and keeps the first answer. `ship_and_next` refuses with the same rules as `check_run` and `mark_done`; a refusal changes nothing, and a retry after a refusal at the last stage does not ask for the run again. The test steps ("Break it", "Guess") now arrive with the code, at the end of the reply, and the AI is told to teach them only after the learner has run the code; the server counts them as served (the learner's run report and the clock still decide whether the lesson can finish).
 
@@ -166,7 +166,7 @@ The single tools above need 7 to 9 calls per lesson. The three fast-flow tools r
 
 You need an access token: connect the AI app through its OAuth flow. With curl (lists the tools):
 
-    curl -s -X POST "https://YOUR-SITE/mcp" \
+    curl -s -X POST "https://YOUR-SITE/developer/mcp" \
       -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \
       -H "Content-Type: application/json" \
       -H "Accept: application/json, text/event-stream" \
@@ -174,7 +174,7 @@ You need an access token: connect the AI app through its OAuth flow. With curl (
 
 With curl (calls `my_courses`, so you see which courses this learner can reach and the teaching rules):
 
-    curl -s -X POST "https://YOUR-SITE/mcp" \
+    curl -s -X POST "https://YOUR-SITE/developer/mcp" \
       -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \
       -H "Content-Type: application/json" \
       -H "Accept: application/json, text/event-stream" \
@@ -196,13 +196,13 @@ None of this is enforced by the server (it cannot see the learner's folder or he
 
 Checked in the apps' own documents on 2026-11-20. Model lists change often; check again before you rely on a row. Cost does not matter here: the goal is that every model the learner can pick follows the same flow.
 
-| App | Models the documents list |
-| --- | --- |
-| Claude Code | Aliases default, best, fable, opus, sonnet, haiku, opusplan. On the Anthropic API: Fable 5/5.1, Opus 5.5, Sonnet 5/5.5, Haiku 5.5. Older: Opus 4.6, Sonnet 4.6/4.5, Haiku 4.5. |
-| GitHub Copilot | 28 models: GPT-5.3-Codex, GPT-5.4 nano, GPT-5.6 and GPT-6 / 6.1 families (Luna, Sol, Terra, Astra), Claude Fable, Opus, Sonnet and Haiku, Gemini 3.8 Flash, Gemini 4 Argon, MAI-Code-1.1-Flash, Kimi K3, Grok 4.5 to 4.7, plus Auto. |
-| OpenAI Codex | GPT-6.2 Astra and Sol, GPT-6 Astra and Luna, GPT-6.1 Sol and Terra. |
-| Cursor | Cursor's own Grok and Composer models, Claude Fable, Haiku, Opus, Sonnet, Gemini 3.1 Pro, 3.8 Flash, Gemini 4, GPT-5.6, Muse Wonder, plus Auto. |
-| Google Antigravity | Gemini 4 (Neon, Carbon, Argon, Hydrogen), Gemini 3.x Flash and 3.1 Pro, Claude Sonnet and Opus, GPT-OSS-120b. |
+| App                | Models the documents list                                                                                                                                                                                                            |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Claude Code        | Aliases default, best, fable, opus, sonnet, haiku, opusplan. On the Anthropic API: Fable 5/5.1, Opus 5.5, Sonnet 5/5.5, Haiku 5.5. Older: Opus 4.6, Sonnet 4.6/4.5, Haiku 4.5.                                                       |
+| GitHub Copilot     | 28 models: GPT-5.3-Codex, GPT-5.4 nano, GPT-5.6 and GPT-6 / 6.1 families (Luna, Sol, Terra, Astra), Claude Fable, Opus, Sonnet and Haiku, Gemini 3.8 Flash, Gemini 4 Argon, MAI-Code-1.1-Flash, Kimi K3, Grok 4.5 to 4.7, plus Auto. |
+| OpenAI Codex       | GPT-6.2 Astra and Sol, GPT-6 Astra and Luna, GPT-6.1 Sol and Terra.                                                                                                                                                                  |
+| Cursor             | Cursor's own Grok and Composer models, Claude Fable, Haiku, Opus, Sonnet, Gemini 3.1 Pro, 3.8 Flash, Gemini 4, GPT-5.6, Muse Wonder, plus Auto.                                                                                      |
+| Google Antigravity | Gemini 4 (Neon, Carbon, Argon, Hydrogen), Gemini 3.x Flash and 3.1 Pro, Claude Sonnet and Opus, GPT-OSS-120b.                                                                                                                        |
 
 What the documents say, and what was done:
 
@@ -213,3 +213,20 @@ What the documents say, and what was done:
 - Codex logs in to remote MCP servers with OAuth: the learner runs `codex mcp login` if the connection is unauthenticated, and the callback must allow a changing local port.
 - Not possible from here: running every model. Test a real account on this matrix before you promise it: one fast model and one reasoning model per app (for example Haiku and Opus; Luna and Sol; Flash and Gemini 4; Composer and Grok). Pass = the first reply explains before it asks, it stops after the question, and no file is written before unlock_code.
 - Below about 2 billion parameters, models cannot do multi-turn tool calls reliably. None of the models above is in that class.
+
+## The ML & DL Engineer category (`/ml-dl-engineer/mcp`)
+
+Machine learning, deep learning and the maths inside them. Its own server (`server/mlMcp.ts`) and teaching rules (`server/mlGuide.ts`); same sign-in, plans, free trial (lessons 1 and 2) and progress as the other categories. No project folder, no code files.
+
+Every lesson has exactly four steps, and the four lock phases of `lesson_state` are those steps:
+
+| Step        | Phase        | What the AI teaches                                          |
+| ----------- | ------------ | ------------------------------------------------------------ |
+| 1 Concept   | `explain`    | every term and idea, with the lesson's data and tables       |
+| 2 Math      | `understood` | the formula, every symbol, the worked calculation row by row |
+| 3 Questions | `coded`      | the questions one at a time (the right answers stay private) |
+| 4 Code      | `verified`   | a snippet for Google Colab, optional to run                  |
+
+Tools: `my_courses`, `roadmap`, `open_lesson`, `next_step(course, learner_reply)`, `finish_and_next(course)`, `more_content`. `next_step` moves to the next step after the learner replied (and a minimum reading time passed, like the other categories). At the questions step it needs the learner's own answers, which are stored (shortened). `finish_and_next` needs no report: the code is optional, so the learner can go straight on.
+
+Lesson files: `lesson.md` must have exactly four `##` steps and the fourth must hold a fenced code block; there is no `code/` folder (`npm run courses:check` refuses anything else). Test: `tests/backend/ml.test.mjs`.

@@ -1,5 +1,6 @@
 import { useLayoutEffect } from "react";
 import type { CSSProperties } from "react";
+import { readNavOpen } from "../lib/visualNav";
 
 // Skeleton placeholders: grey shapes shaped like the page that is about to appear.
 // They replace spinners everywhere, so the layout does not jump when the real content arrives.
@@ -61,24 +62,9 @@ export function CatalogSkeleton({ count = 2 }: { count?: number }) {
   );
 }
 
-function CourseRowSkeleton() {
-  return (
-    <div className="sk-course" aria-hidden="true">
-      <Sk className="sk-thumb" />
-      <div className="sk-course-head">
-        <Sk h="1.3rem" w="55%" />
-        <Sk h="1.3rem" w="5.5rem" className="sk-round" />
-      </div>
-      <Lines n={2} />
-      <Sk h="0.9rem" w="100%" className="sk-round" />
-      <Sk h="2.6rem" w="9rem" className="sk-round" />
-    </div>
-  );
-}
-
 function StatsSkeleton({ count = 4 }: { count?: number }) {
   return (
-    <div className="stats" aria-hidden="true">
+    <div className="stats kpis" aria-hidden="true">
       {Array.from({ length: count }, (_, i) => (
         <div className="stat" key={i}>
           <Sk h="1.9rem" w="45%" className="on-color" />
@@ -89,46 +75,261 @@ function StatsSkeleton({ count = 4 }: { count?: number }) {
   );
 }
 
-// One enrolled-course row, the same shape as the "My courses" card: thumbnail on the left,
-// name + status, progress bar, progress text and the copy button on the right.
-function MyCourseRowSkeleton() {
+// Home (the default section): heading, then the course rows.
+function HomeRowSkeleton() {
   return (
-    <div className="course-row sk-mc" aria-hidden="true">
-      <div className="mc-grid">
-        <Sk className="sk-thumb sk-mc-thumb" />
-        <div className="sk-mc-body">
-          <div className="sk-course-head">
-            <Sk h="1.3rem" w="55%" />
-            <Sk h="1.3rem" w="5.5rem" className="sk-round" />
-          </div>
-          <Sk h="0.7rem" w="100%" className="sk-round" />
-          <Sk h="0.9rem" w="80%" />
-          <Sk h="2.6rem" w="12rem" className="sk-round" />
-        </div>
+    <div className="home-row">
+      <Sk className="sk-home-thumb" />
+      <div className="home-info">
+        <Sk h="1.2rem" w="75%" />
+        <Sk h="0.85rem" w="55%" />
+      </div>
+      <div className="home-buy">
+        <Sk h="1.2rem" w="6rem" />
+        <Sk h="2.4rem" w="7rem" className="sk-round" />
       </div>
     </div>
   );
 }
 
-// The dashboard while the status loads. It follows the real page: the section bar (pills on wide screens,
-// a bar at the bottom on phones), then the heading and subtitle, then a "My courses" card with one row.
-export function DashboardSkeleton() {
+function HomeSkeleton() {
+  return (
+    <div aria-hidden="true">
+      <div className="home-head">
+        <Sk h="2rem" w="min(14rem, 70%)" />
+      </div>
+      <div className="home-list">
+        <HomeRowSkeleton />
+        <HomeRowSkeleton />
+        <HomeRowSkeleton />
+      </div>
+    </div>
+  );
+}
+
+// Group study tab: the "Create a meeting" form (also used while the teams load inside the real tab).
+export function MeetingFormSkeleton() {
+  return (
+    <section className="card gs-create" aria-busy="true">
+      <Announce label="Loading your team…" />
+      <div className="sk-stack" aria-hidden="true">
+        <Sk h="1.5rem" w="12rem" />
+        <Sk h="0.9rem" w="8rem" />
+        <Sk h="2.8rem" w="100%" />
+        <Sk h="0.9rem" w="4rem" />
+        <div className="gs-courses">
+          {[0, 1, 2].map((i) => (
+            <Sk key={i} className="sk-thumb" />
+          ))}
+        </div>
+        <Sk h="0.9rem" w="4rem" />
+        <div className="gs-chips">
+          {["6.5rem", "6.5rem", "6.5rem", "8rem"].map((w, i) => (
+            <Sk key={i} h="44px" w={w} className="sk-round" />
+          ))}
+        </div>
+        <Sk h="2.75rem" w="11rem" className="sk-round" />
+      </div>
+    </section>
+  );
+}
+
+export function MeetingListSkeleton() {
+  return (
+    <div className="meet-grid" aria-busy="true">
+      <Announce label="Loading meetings…" />
+      {[0, 1].map((i) => (
+        <article className="meet-card" aria-hidden="true" key={i}>
+          <Sk className="sk-home-thumb" />
+          <div className="meet-body sk-stack">
+            <Sk h="1.2rem" w="70%" />
+            <Sk h="0.85rem" w="55%" />
+            <Sk h="1.1rem" w="45%" />
+            <Sk h="30px" w="80%" className="sk-round" />
+            <Sk h="2.75rem" w="10rem" className="sk-round" />
+          </div>
+        </article>
+      ))}
+    </div>
+  );
+}
+
+function StudyTabSkeleton() {
+  return (
+    <>
+      <h1>Group study</h1>
+      <Sk h="0.9rem" w="min(30rem, 90%)" className="sk-sub" />
+      <MeetingFormSkeleton />
+      <h2 className="gs-h">Meetings</h2>
+      <MeetingListSkeleton />
+    </>
+  );
+}
+
+function ConnectSkeleton() {
+  return (
+    <>
+      <h1>Connect</h1>
+      <div className="dash-main-full">
+        <section className="card sk-stack" aria-hidden="true">
+          <Sk h="1.5rem" w="min(16rem, 70%)" />
+          <Lines n={2} />
+          <Sk h="3rem" w="100%" />
+          <div className="tabs app-tabs">
+            {["8rem", "9.5rem", "8.5rem", "6.5rem", "10rem"].map((w, i) => (
+              <Sk key={i} h="44px" w={w} className="sk-round" />
+            ))}
+          </div>
+          <Sk h="4rem" w="100%" />
+          <Lines n={2} />
+        </section>
+      </div>
+    </>
+  );
+}
+
+function AccountSkeleton() {
+  return (
+    <>
+      <h1>Account</h1>
+      <section className="card account-links sk-stack" aria-hidden="true">
+        <Sk h="2.75rem" w="100%" />
+        <Sk h="2.75rem" w="100%" />
+        <Sk h="0.8rem" w="70%" />
+      </section>
+    </>
+  );
+}
+
+export type DashboardSection = "home" | "study" | "connect" | "account";
+
+const SECTION_SKELETONS = {
+  home: HomeSkeleton,
+  study: StudyTabSkeleton,
+  connect: ConnectSkeleton,
+  account: AccountSkeleton,
+};
+
+// The dashboard while the status loads: the section bar (pills on wide screens, a bar at the bottom on phones),
+// then the outline of the section named in the address (#study, #connect...). No name means Home.
+export function DashboardSkeleton({ section }: { section?: DashboardSection }) {
+  const hash = section ?? window.location.hash.slice(1);
+  const Body =
+    SECTION_SKELETONS[hash as DashboardSection] ?? SECTION_SKELETONS.home;
   return (
     <main className="dash dash-wide" aria-busy="true">
       <Announce label="Loading your dashboard…" />
       <div className="bottom-tabs" aria-hidden="true">
-        {["5.5rem", "5.5rem", "4rem", "4.2rem"].map((w, i) => (
+        {["2.8rem", "5.5rem", "4rem", "4.2rem"].map((w, i) => (
           <span className="sk-tab" key={i}>
             <Sk className="sk-tab-ico" />
             <Sk h="0.8rem" w={w} />
           </span>
         ))}
       </div>
-      <Sk h="2.2rem" w="min(14rem, 60%)" />
-      <Sk h="0.9rem" w="min(24rem, 90%)" className="sk-sub" />
-      <div className="dash-main-full">
-        <section className="card" aria-hidden="true">
-          <MyCourseRowSkeleton />
+      <Body />
+    </main>
+  );
+}
+
+/* ---------- visual lessons (/learn) + group-study room (/study) ---------- */
+
+export function LessonListSkeleton() {
+  return (
+    <div className="sk-stack" aria-hidden="true">
+      {Array.from({ length: 8 }, (_, i) => (
+        <div className="sk-list-row sk-lesson-row" key={i}>
+          <Sk h="26px" w="26px" className="sk-round" />
+          <Sk h="0.9rem" w={`${80 - ((i * 13) % 35)}%`} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// One lesson: title and facts, "what you will learn", then the diagram lab with its step text and buttons.
+export function LessonSkeleton() {
+  return (
+    <article className="player" aria-busy="true">
+      <Announce label="Loading the lesson…" />
+      <header className="lead sk-stack" aria-hidden="true">
+        <Sk h="2.2rem" w="min(28rem, 80%)" />
+        <Sk h="0.9rem" w="min(34rem, 95%)" />
+        <div className="sk-chips">
+          {[0, 1, 2].map((i) => (
+            <Sk key={i} h="1.9rem" w="6.5rem" className="sk-round" />
+          ))}
+        </div>
+        <Sk h="6rem" className="sk-round-lg" />
+      </header>
+      <div className="work" aria-hidden="true">
+        <section className="lab sk-lab">
+          <Sk h="3.5rem" />
+          <Sk className="sk-stage" />
+          <Sk h="1.6rem" className="sk-round" />
+          <Sk h="1.3rem" w="50%" />
+          <Lines n={2} />
+          <div className="sk-chips">
+            {[0, 1, 2, 3].map((i) => (
+              <Sk key={i} h="44px" w="5.5rem" className="sk-round" />
+            ))}
+          </div>
+        </section>
+        <section className="deeper sk-lab">
+          <Sk h="1rem" w="35%" />
+          <Sk h="1.4rem" w="70%" />
+          <Lines n={3} />
+          <Lines n={4} />
+          <Lines n={3} />
+        </section>
+      </div>
+    </article>
+  );
+}
+
+// The whole /learn page, for the moment before we know who is logged in.
+export function VisualPageSkeleton() {
+  // Same header, list and lesson shapes as the real page while it loads, so one outline carries on to the next.
+  // The list column follows the learner's saved choice, exactly like the real page, so nothing jumps sideways.
+  // (No second "Loading" announcement here: LessonSkeleton already says it once.)
+  const navOpen = readNavOpen();
+  return (
+    <main className="visual" aria-busy="true">
+      <header className="top" aria-hidden="true">
+        <span className="navtoggle" />
+        <Sk h="1.1rem" w="min(14rem, 45%)" />
+        <span className="progress">
+          <Sk h="0.5rem" w="140px" className="sk-round" />
+          <Sk h="0.8rem" w="4.5rem" />
+        </span>
+      </header>
+      <div className={navOpen ? "layout" : "layout nav-off"}>
+        <nav hidden={!navOpen} aria-hidden="true">
+          <LessonListSkeleton />
+        </nav>
+        {navOpen && <div className="scrim" aria-hidden />}
+        <section className="content">
+          <LessonSkeleton />
+        </section>
+      </div>
+    </main>
+  );
+}
+
+// /study while the room opens: title, then the "join the meeting" card.
+export function StudyRoomSkeleton() {
+  return (
+    <main className="study" aria-busy="true">
+      <Announce label="Opening your study room…" />
+      <div className="sk-stack" aria-hidden="true">
+        <Sk h="2.2rem" w="min(22rem, 80%)" className="sk-heading" />
+        <section className="card sk-stack">
+          <Lines n={3} />
+          <div className="sk-chips">
+            <Sk h="2.75rem" w="14rem" />
+            <Sk h="2.75rem" w="11rem" className="sk-round" />
+          </div>
+          <Sk h="0.8rem" w="75%" />
         </section>
       </div>
     </main>
@@ -230,56 +431,29 @@ export function ConsentSkeleton() {
 
 /* ---------- shop + info pages ---------- */
 
-// /courses/:id while the course loads. Same two columns as the real page: text on the left, buy card on the right.
-export function CourseDetailSkeleton() {
-  return (
-    <main className="shop" aria-busy="true">
-      <Announce label="Loading the course…" />
-      <div aria-hidden="true">
-        <Sk h="1rem" w="7rem" className="sk-back" />
-        <div className="shop-grid">
-          <div className="sk-stack sk-shop-main">
-            <Sk h="2.2rem" w="min(26rem, 85%)" />
-            <Lines n={3} last="55%" />
-            <div className="sk-chips">
-              <Sk h="1.6rem" w="5rem" className="sk-round" />
-              <Sk h="1.6rem" w="6.5rem" className="sk-round" />
-              <Sk h="1.6rem" w="4.5rem" className="sk-round" />
-            </div>
-            <Sk h="1.4rem" w="12rem" className="sk-heading" />
-            <div className="sk-list">
-              {Array.from({ length: 5 }, (_, i) => (
-                <Sk key={i} h="0.95rem" w={`${92 - ((i * 9) % 30)}%`} />
-              ))}
-            </div>
-          </div>
-          <aside className="card buy-card sk-buy">
-            <Sk className="sk-thumb" />
-            <Sk h="2rem" w="40%" />
-            <Lines n={2} />
-            <Sk h="2.75rem" w="100%" className="sk-round" />
-          </aside>
-        </div>
-      </div>
-    </main>
-  );
-}
-
-// /checkout/:id while the course loads: title, the order summary card, the checkbox and the Pay button.
+// /checkout/:id while the plan loads: the plan on the left, the order summary card on the right.
 export function CheckoutSkeleton() {
   return (
-    <main className="shop narrow" aria-busy="true">
+    <main className="shop" aria-busy="true">
       <Announce label="Loading checkout…" />
-      <div aria-hidden="true">
-        <Sk h="1rem" w="9rem" className="sk-back" />
-        <Sk h="2.2rem" w="11rem" className="sk-heading" />
-        <section className="card order-box">
+      <p>
+        <a href="/pricing">← Back to the plans</a>
+      </p>
+      <h1>Checkout</h1>
+      <div className="checkout-grid" aria-hidden="true">
+        <section className="checkout-course">
+          <Sk h="1.6rem" w="40%" />
+          <Lines n={4} />
+          <Sk h="1rem" w="10rem" className="sk-heading" />
+          <Lines n={3} />
+        </section>
+        <section className="card order-box sk-stack">
           <Sk h="1.4rem" w="65%" />
           <div className="sk-list">
-            {Array.from({ length: 3 }, (_, i) => (
+            {Array.from({ length: 4 }, (_, i) => (
               <div className="sk-order-row" key={i}>
-                <Sk h="0.9rem" w="4rem" />
                 <Sk h="0.9rem" w="5rem" />
+                <Sk h="0.9rem" w="4rem" />
               </div>
             ))}
           </div>
@@ -295,25 +469,43 @@ export function CheckoutSkeleton() {
   );
 }
 
-// My purchases while the orders load.
+// My purchases while the orders load: the same card grid as the real page.
 export function PurchasesSkeleton({ count = 2 }: { count?: number }) {
   return (
     <>
       <Announce label="Loading your purchases…" />
-      {Array.from({ length: count }, (_, i) => (
-        <section
-          className="card purchase sk-purchase"
-          aria-hidden="true"
-          key={i}
-        >
-          <div className="sk-course-head">
-            <Sk h="1.3rem" w="55%" />
-            <Sk h="1.3rem" w="4.5rem" className="sk-round" />
-          </div>
-          <Sk h="0.85rem" w="75%" />
-          <Sk h="2.2rem" w="8rem" className="sk-round" />
-        </section>
-      ))}
+      <div className="purchase-grid" aria-hidden="true">
+        {Array.from({ length: count }, (_, i) => (
+          <section className="card purchase sk-purchase" key={i}>
+            <div className="sk-course-head">
+              <Sk h="1.3rem" w="55%" />
+              <Sk h="1.3rem" w="4.5rem" className="sk-round" />
+            </div>
+            <Sk h="0.85rem" w="45%" />
+          </section>
+        ))}
+      </div>
+    </>
+  );
+}
+
+// The plan tiles on /pricing.
+export function PlanGridSkeleton() {
+  return (
+    <>
+      <Announce label="Loading plans…" />
+      <div className="plan-grid" aria-hidden="true">
+        {[0, 1, 2].map((i) => (
+          <section className="card plan-tile sk-stack" key={i}>
+            <Sk h="1.5rem" w="45%" />
+            <Sk h="2rem" w="65%" />
+            <Lines n={3} />
+            <Sk h="1rem" w="55%" />
+            <Lines n={2} />
+            <Sk h="2.75rem" w="100%" className="sk-round" />
+          </section>
+        ))}
+      </div>
     </>
   );
 }
@@ -331,8 +523,11 @@ export function ResultSkeleton() {
 // The whole /purchases page (heading + cards), for the moment before we know if anyone is logged in.
 export function PurchasesPageSkeleton() {
   return (
-    <main className="shop narrow" aria-busy="true">
-      <h1>My purchases</h1>
+    <main className="shop" aria-busy="true">
+      <header className="page-head">
+        <span className="tag">Orders</span>
+        <h1>My purchases</h1>
+      </header>
       <PurchasesSkeleton />
     </main>
   );
@@ -406,8 +601,70 @@ function TableSkeleton({ rows = 6 }: { rows?: number }) {
   );
 }
 
+// The Courses tab: one card per course with its picture, name, numbers, button and lesson funnel.
+function AdminCoursesSkeleton() {
+  return (
+    <>
+      {[0, 1].map((c) => (
+        <section className="card sk-stack" aria-hidden="true" key={c}>
+          <div className="admin-course-thumb">
+            <Sk className="sk-thumb" />
+          </div>
+          <div className="sk-course-head">
+            <Sk h="1.5rem" w="45%" />
+            <Sk h="1.4rem" w="6rem" className="sk-round" />
+          </div>
+          <Sk h="0.9rem" w="80%" />
+          <Sk h="2.75rem" w="9rem" className="sk-round" />
+          {[0, 1, 2, 3].map((i) => (
+            <div className="sk-order-row" key={i}>
+              <Sk h="0.9rem" w="35%" />
+              <Sk h="0.9rem" w="45%" className="sk-round" />
+            </div>
+          ))}
+        </section>
+      ))}
+    </>
+  );
+}
+
+// The Plans tab: the intro card with "New plan", then one card per plan.
+function AdminPlansSkeleton() {
+  return (
+    <>
+      <section className="card sk-stack" aria-hidden="true">
+        <Sk h="1.5rem" w="14rem" />
+        <Lines n={3} />
+        <Sk h="2.75rem" w="8rem" className="sk-round" />
+      </section>
+      {[0, 1].map((i) => (
+        <section className="card sk-stack" aria-hidden="true" key={i}>
+          <div className="sk-course-head">
+            <Sk h="1.5rem" w="30%" />
+            <Sk h="1.4rem" w="6rem" className="sk-round" />
+          </div>
+          <Sk h="1.6rem" w="12rem" />
+          <Lines n={3} />
+          <div className="sk-chips">
+            <Sk h="2.75rem" w="6rem" className="sk-round" />
+            <Sk h="2.75rem" w="9rem" className="sk-round" />
+            <Sk h="2.75rem" w="7rem" className="sk-round" />
+          </div>
+        </section>
+      ))}
+    </>
+  );
+}
+
 export type AdminSkeletonKind =
-  "overview" | "courses" | "table" | "lists" | "drawer";
+  | "overview"
+  | "courses"
+  | "learners"
+  | "plans"
+  | "orders"
+  | "table"
+  | "lists"
+  | "drawer";
 
 export function AdminSkeleton({
   kind = "overview",
@@ -433,17 +690,31 @@ export function AdminSkeleton({
       </>
     );
   } else if (kind === "courses") {
+    body = <AdminCoursesSkeleton />;
+  } else if (kind === "plans") {
+    body = <AdminPlansSkeleton />;
+  } else if (kind === "orders") {
     body = (
-      <>
-        <section className="card" aria-hidden="true">
-          <Sk h="1.5rem" w="30%" />
-          <CourseRowSkeleton />
-        </section>
-        <section className="card" aria-hidden="true">
-          <Sk h="1.5rem" w="30%" />
-          <CourseRowSkeleton />
-        </section>
-      </>
+      <section className="card" aria-hidden="true">
+        <Sk h="1.5rem" w="8rem" />
+        <Sk h="0.8rem" w="85%" className="sk-heading" />
+        <TableSkeleton />
+      </section>
+    );
+  } else if (kind === "learners") {
+    body = (
+      <section className="card" aria-hidden="true">
+        <div className="filters">
+          {[0, 1, 2, 3, 4].map((i) => (
+            <Sk key={i} h="2.75rem" w={i === 0 ? "16rem" : "9rem"} />
+          ))}
+        </div>
+        <div className="list-bar">
+          <Sk h="0.9rem" w="7rem" />
+          <Sk h="2.4rem" w="9rem" className="sk-round" />
+        </div>
+        <TableSkeleton />
+      </section>
     );
   } else if (kind === "table") {
     body = <TableSkeleton />;
@@ -475,7 +746,7 @@ export function AdminSkeleton({
   );
 }
 
-// The whole admin page: back link, heading, the five tabs, then the overview. One skeleton for the login
+// The whole admin page: back link, heading, the six tabs, then the overview. One skeleton for the login
 // check and the admin check, so nothing is swapped for a different shape when the real page arrives.
 export function AdminPageSkeleton() {
   return (
@@ -485,9 +756,11 @@ export function AdminPageSkeleton() {
       </p>
       <h1>Admin</h1>
       <div className="tabs admin-tabs" aria-hidden="true">
-        {["5.2rem", "5.6rem", "5.2rem", "8.4rem", "5.2rem"].map((w, i) => (
-          <Sk key={i} h="2.4rem" w={w} className="sk-round" />
-        ))}
+        {["6rem", "5.8rem", "5.2rem", "4rem", "4.6rem", "5.2rem"].map(
+          (w, i) => (
+            <Sk key={i} h="2.4rem" w={w} className="sk-round" />
+          ),
+        )}
       </div>
       <div className="tab-panel">
         <AdminSkeleton kind="overview" />

@@ -1,0 +1,631 @@
+{
+ "t": "Loss (MSE)",
+ "sub": "Measuring a model's mistakes with one number",
+ "min": 14,
+ "learn": [
+  "Error and loss",
+  "Squared error and Σ",
+  "Computing MSE"
+ ],
+ "ml": [
+  "Error",
+  "Sum",
+  "MSE"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "d",
+   "The model ma",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "m",
+   "Error residu",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "cross",
+   "Loss one num",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "boom",
+   "Squared erro",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "a",
+   "Where it is",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "trophy",
+   "Formula",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "The model makes predictions",
+   "p": "A prediction and the actual value are rarely the same.",
+   "m": [
+    "32, 47, 71",
+    "-",
+    "-"
+   ],
+   "src": "We have a model that looks at the size of a house and says its price.",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "3 houses (lakh)",
+      "cols": [
+       "house",
+       "actual",
+       "prediction"
+      ],
+      "rows": [
+       [
+        "1",
+        "30",
+        "32"
+       ],
+       [
+        "2",
+        "50",
+        "47"
+       ],
+       [
+        "3",
+        "70",
+        "71"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Prediction and actual value",
+     "p": "We have a model that looks at the size of a house and says its price. The price the model says is the prediction. The price the house really sold for is the actual value. Three houses sold for 30, 50 and 70 lakh. The model predicted 32, 47 and 71 lakh."
+    }
+   ],
+   "on": [
+    "b0"
+   ],
+   "ed": []
+  },
+  {
+   "t": "Error (residual)",
+   "p": "Error is the difference between the actual value and the prediction.",
+   "m": [
+    "-2, 3, -1",
+    "-",
+    "-"
+   ],
+   "src": "Error is the difference between the actual value and the prediction.",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Error",
+      "cols": [
+       "house",
+       "actual",
+       "prediction",
+       "y − ŷ"
+      ],
+      "rows": [
+       [
+        "1",
+        "30",
+        "32",
+        "−2"
+       ],
+       [
+        "2",
+        "50",
+        "47",
+        "3"
+       ],
+       [
+        "3",
+        "70",
+        "71",
+        "−1"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Error",
+     "p": "Error is the difference between the actual value and the prediction. Error = y − ŷ."
+    },
+    {
+     "h": "Working it out",
+     "li": [
+      "House 1: 30 − 32 = −2",
+      "House 2: 50 − 47 = 3",
+      "House 3: 70 − 71 = −1"
+     ]
+    },
+    {
+     "h": "What the sign says",
+     "p": "A negative error means the model predicted too high. A positive error means it predicted too low."
+    }
+   ],
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "Loss: one number",
+   "p": "Turning all the mistakes into one number lets us judge a model.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Three houses give three errors.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "3 errors",
+     "one number",
+     "Loss"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Why one number?",
+     "p": "Three houses give three errors. 10,000 houses give 10,000 errors. Looking at them one by one cannot tell us whether the model is good or bad. So we turn all the mistakes into one number. That number is called the loss."
+    },
+    {
+     "h": "Loss",
+     "li": [
+      "A low loss means a good model",
+      "A high loss means a bad model",
+      "Training a model means making the loss smaller"
+     ]
+    }
+   ],
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "Squared error",
+   "p": "We multiply each error by itself.",
+   "m": [
+    "-2, 3, -1",
+    "-",
+    "-"
+   ],
+   "src": "−2 + 3 − 1 = 0.",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Squared error",
+      "cols": [
+       "house",
+       "y − ŷ",
+       "(y − ŷ)²"
+      ],
+      "rows": [
+       [
+        "1",
+        "−2",
+        "4"
+       ],
+       [
+        "2",
+        "3",
+        "9"
+       ],
+       [
+        "3",
+        "−1",
+        "1"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Adding the errors directly",
+     "p": "−2 + 3 − 1 = 0. All three predictions are wrong, yet the answer is 0, as if there were no mistake. The negative error and the positive errors cancelled each other."
+    },
+    {
+     "h": "Squaring",
+     "li": [
+      "−2 × −2 = 4",
+      "3 × 3 = 9",
+      "−1 × −1 = 1"
+     ]
+    },
+    {
+     "h": "A second benefit",
+     "p": "Big mistakes look even bigger. An error of 3 becomes 9, but an error of 1 stays 1."
+    }
+   ],
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "MSE is used in regression models that predict numbers.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Models that predict numbers such as price, sales or temperature",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Model",
+     "Loss",
+     "Adjust",
+     "Lower loss"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Uses",
+     "li": [
+      "Models that predict numbers such as price, sales or temperature",
+      "Checking after every training round whether the loss is going down",
+      "Comparing two models to see which one is better"
+     ]
+    }
+   ],
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Formula",
+   "p": "All four steps in one line.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "MSE = (1/n) × Σ (yᵢ − ŷᵢ)².",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "MSE",
+      "rhs": "(1/n) × Σ (yᵢ − ŷᵢ)²",
+      "note": "Mean Squared Error"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Formula",
+     "p": "MSE = (1/n) × Σ (yᵢ − ŷᵢ)². If you already understand the formula, you can move on to the next lesson."
+    },
+    {
+     "h": "How to read it",
+     "li": [
+      "For every house, find the error (yᵢ − ŷᵢ)",
+      "Square it",
+      "Add everything up with Σ",
+      "Divide by n with 1/n"
+     ]
+    }
+   ],
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Symbol guide",
+   "p": "Read this only if some symbols are unclear.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "y = actual value.",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "y",
+      "n": "actual value",
+      "d": "The true value. For house 1, y = 30"
+     },
+     {
+      "s": "ŷ",
+      "n": "predicted value",
+      "r": "y-hat",
+      "d": "The value the model predicted. For house 1, ŷ = 32"
+     },
+     {
+      "s": "i",
+      "n": "index",
+      "d": "The position number of the house. y₂ = 50 means the actual price of the second house"
+     },
+     {
+      "s": "²",
+      "n": "square",
+      "d": "Multiply a number by itself. (−2)² = −2 × −2 = 4"
+     },
+     {
+      "s": "Σ",
+      "n": "summation",
+      "r": "sigma",
+      "d": "Add up everything that follows. Σ (yᵢ − ŷᵢ)² = 4 + 9 + 1 = 14. With i = 1 below and n above, it means: let i go from 1 to n and add every term"
+     },
+     {
+      "s": "n",
+      "n": "number of samples",
+      "d": "How many data points there are. Three houses, so n = 3"
+     },
+     {
+      "s": "1/n",
+      "n": "mean",
+      "d": "Divide by n to get the average. 14 ÷ 3 = 4.67"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Symbols",
+     "li": [
+      "y = actual value. The true value. For house 1, y = 30",
+      "ŷ = predicted value (read as: y-hat). The value the model predicted. For house 1, ŷ = 32",
+      "i = index. The position number of the house. y₂ = 50 means the actual price of the second house",
+      "² = square. Multiply a number by itself. (−2)² = −2 × −2 = 4",
+      "Σ = summation (read as: sigma). Add up everything that follows. Σ (yᵢ − ŷᵢ)² = 4 + 9 + 1 = 14. With i = 1 below and n above, it means: let i go from 1 to n and add every term",
+      "n = number of samples. How many data points there are. Three houses, so n = 3",
+      "1/n = mean. Divide by n to get the average. 14 ÷ 3 = 4.67"
+     ]
+    }
+   ],
+   "on": [
+    "b5"
+   ],
+   "ed": []
+  },
+  {
+   "t": "Worked MSE",
+   "p": "Computing the MSE of Model A step by step.",
+   "m": [
+    "-2, 3, -1",
+    "14",
+    "4.67"
+   ],
+   "src": "Find the errors: −2, 3, −1",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Model A",
+      "cols": [
+       "house",
+       "y − ŷ",
+       "(y − ŷ)²"
+      ],
+      "rows": [
+       [
+        "1",
+        "−2",
+        "4"
+       ],
+       [
+        "2",
+        "3",
+        "9"
+       ],
+       [
+        "3",
+        "−1",
+        "1"
+       ]
+      ],
+      "foot": "Σ = 14 · n = 3 · MSE = 14 ÷ 3 = 4.67"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Steps",
+     "li": [
+      "Find the errors: −2, 3, −1",
+      "Square them: 4, 9, 1",
+      "Add them: 4 + 9 + 1 = 14",
+      "Divide: 14 ÷ 3 = 4.67. MSE = 4.67"
+     ]
+    },
+    {
+     "h": "Why divide?",
+     "p": "Dividing gives the average mistake per house. With 300 houses the sum alone would grow just because there are more houses."
+    },
+    {
+     "h": "The name",
+     "li": [
+      "Mean: the average",
+      "Squared: after squaring",
+      "Error: the mistake"
+     ]
+    }
+   ],
+   "on": [
+    "b5"
+   ],
+   "ed": []
+  },
+  {
+   "t": "Comparing two models",
+   "p": "The model with the lower MSE is better.",
+   "m": [
+    "0, 0, 6",
+    "36",
+    "12"
+   ],
+   "src": "Predictions: 30, 50, 64",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "Model A",
+      "v": [
+       {
+        "n": "MSE",
+        "v": 4.666666666666667,
+        "c": "act"
+       }
+      ]
+     },
+     {
+      "l": "Model B",
+      "v": [
+       {
+        "n": "MSE",
+        "v": 12.0,
+        "c": "pred"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Model B",
+     "li": [
+      "Predictions: 30, 50, 64",
+      "Errors: 0, 0, 6",
+      "Squares: 0, 0, 36",
+      "MSE = 36 ÷ 3 = 12"
+     ]
+    },
+    {
+     "h": "Why A is better",
+     "p": "Model A has the lower MSE, so Model A is better. Model B made one big mistake, and squaring punishes a big mistake heavily."
+    }
+   ],
+   "on": [
+    "b5"
+   ],
+   "ed": []
+  }
+ ],
+ "Q": [
+  {
+   "q": "y = 40 and ŷ = 45. What is the square of the error?",
+   "o": [
+    "−5",
+    "25",
+    "10",
+    "85"
+   ],
+   "ok": 1,
+   "why": "40 − 45 = −5. −5 × −5 = 25."
+  },
+  {
+   "q": "In the formula, what does ŷ stand for?",
+   "o": [
+    "the actual value",
+    "the model's prediction",
+    "the number of houses",
+    "the error"
+   ],
+   "ok": 1,
+   "why": "ŷ (y-hat) is the predicted value."
+  },
+  {
+   "q": "Model X has an MSE of 9 and Model Y has an MSE of 20 on the same data. Which is better?",
+   "o": [
+    "Model Y",
+    "They are equal",
+    "Model X",
+    "Cannot tell"
+   ],
+   "ok": 2,
+   "why": "A lower MSE means smaller mistakes."
+  }
+ ]
+}

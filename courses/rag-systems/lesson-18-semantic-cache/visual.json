@@ -1,0 +1,461 @@
+{
+  "t": "Semantic cache",
+  "sub": "Same meaning, different words.",
+  "min": 6,
+  "learn": [
+    "Reuse an answer by meaning",
+    "Why the threshold must be strict",
+    "When it pays off"
+  ],
+  "ml": [
+    "Question",
+    "Similarity",
+    "Reuse"
+  ],
+  "N": {
+    "0": [
+      75,
+      70,
+      "q",
+      "Question",
+      "blue"
+    ],
+    "1": [
+      265,
+      70,
+      "o",
+      "Embed",
+      "yel"
+    ],
+    "2": [
+      455,
+      70,
+      "r",
+      "Closest",
+      "org"
+    ],
+    "3": [
+      265,
+      250,
+      "m",
+      "Normal work",
+      "acc2"
+    ],
+    "4": [
+      455,
+      250,
+      "a",
+      "Reuse",
+      "pur"
+    ]
+  },
+  "E": {
+    "a": [
+      "0",
+      "1"
+    ],
+    "b": [
+      "1",
+      "2"
+    ],
+    "c": [
+      "2",
+      "4"
+    ],
+    "d": [
+      "2",
+      "3"
+    ]
+  },
+  "S": [
+    {
+      "t": "Different words",
+      "p": "The exact cache misses.",
+      "on": [
+        "0"
+      ],
+      "ed": [],
+      "pk": [
+        "0",
+        "0"
+      ],
+      "bub": [
+        "0",
+        "Return period for a tent?",
+        "bad"
+      ],
+      "m": [
+        "—",
+        "—",
+        "—"
+      ],
+      "src": "What is the return period for a tent?",
+      "d": "Two customers ask about returning a tent in different words. The words differ, so the exact cache misses, but the answer is the same.",
+      "dsrc": [
+        "The words differ, so the exact cache misses.",
+        "But the answer is the same."
+      ],
+      "deep": [
+        {
+          "h": "Two questions, one meaning",
+          "p": "Two customers ask about returning a tent, but they use different words.",
+          "li": [
+            "How many days do I have to return a tent?",
+            "What is the return period for a tent?"
+          ],
+          "src": [
+            "How many days do I have to return a tent?",
+            "What is the return period for a tent?",
+            "The words differ, so the exact cache misses. But the answer is the same."
+          ]
+        },
+        {
+          "h": "What a semantic cache does",
+          "p": "A semantic cache embeds the new question, finds the closest old question, and reuses its answer if the similarity is at least a threshold.",
+          "src": [
+            "A semantic cache embeds the new question, finds the closest old question, and reuses its answer if the similarity is at least a threshold."
+          ]
+        },
+        {
+          "h": "When it pays off",
+          "p": "It pays off when many people repeat questions, such as an FAQ or support. For unique questions it gives little.",
+          "src": [
+            "It pays off when many people repeat questions (FAQ, support). For unique questions it gives little."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Embed it",
+      "p": "The new question is embedded.",
+      "on": [
+        "0",
+        "1"
+      ],
+      "ed": [
+        "a"
+      ],
+      "pk": [
+        "0",
+        "1"
+      ],
+      "bub": [
+        "1",
+        "Question becomes numbers",
+        ""
+      ],
+      "m": [
+        "Embedded",
+        "—",
+        "—"
+      ],
+      "src": "embeds the new question",
+      "d": "A semantic cache starts by embedding the new question.",
+      "dsrc": [
+        "A semantic cache embeds the new question"
+      ],
+      "deep": [
+        {
+          "h": "The first move: embed",
+          "p": "The app embeds the new question and compares it with the embeddings of old questions.",
+          "src": [
+            "The app embeds the new question and compares it with the embeddings of old questions."
+          ]
+        },
+        {
+          "h": "Pick the threshold from real scores",
+          "p": "A semantic cache embeds each new question and compares it with the questions it has stored. If the similarity is high enough, it returns the old answer. The hard part is what high enough means, and no article can tell you, because it depends on your embedding model and your questions. So print real scores for pairs you know the truth about, and choose from them.",
+          "code": "same meaning, different words      0.93\nsame meaning, different words      0.89\nrelated topic, different question  0.78\nunrelated                          0.41\n\nTHRESHOLD = 0.90          # just above the highest 'different question' score you saw",
+          "after": "A threshold that is too low returns a wrong answer with confidence, which is worse than a miss. A threshold that is too high saves nothing. When in doubt, choose high."
+        }
+      ]
+    },
+    {
+      "t": "Find the closest",
+      "p": "Compare with old questions.",
+      "on": [
+        "1",
+        "2"
+      ],
+      "ed": [
+        "b"
+      ],
+      "pk": [
+        "1",
+        "2"
+      ],
+      "bub": [
+        "2",
+        "Closest old question",
+        ""
+      ],
+      "m": [
+        "Embedded",
+        "Scored",
+        "—"
+      ],
+      "src": "finds the closest old question",
+      "d": "Then it finds the closest old question, by comparing with the embeddings of old questions.",
+      "dsrc": [
+        "finds the closest old question",
+        "compares it with the embeddings of old questions"
+      ],
+      "deep": [
+        {
+          "h": "Find the closest old question",
+          "p": "The app compares the new question with old ones and takes the closest. The closest one is the only one that can be reused.",
+          "src": [
+            "finds the closest old question",
+            "compares it with the embeddings of old questions"
+          ]
+        },
+        {
+          "h": "Look at the three pairs",
+          "p": "Run the demo. It prints the similarity of three pairs and says what to do for each. Ask yourself which pair surprised you.",
+          "src": [
+            "It prints the similarity of three pairs and REUSE or",
+            "Which pair surprised you?"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Close enough",
+      "p": "At or above the threshold, reuse.",
+      "on": [
+        "2",
+        "4"
+      ],
+      "ed": [
+        "c"
+      ],
+      "pk": [
+        "2",
+        "4"
+      ],
+      "bub": [
+        "4",
+        "0.97 or more: reuse",
+        "good"
+      ],
+      "m": [
+        "Embedded",
+        "0.97",
+        "Reused"
+      ],
+      "src": "reuses its answer if the similarity is at least a threshold",
+      "d": "If the similarity is at least the threshold, the app reuses the old answer.",
+      "dsrc": [
+        "reuses its answer if the similarity is at least a threshold",
+        "If the closest one scores at or above the threshold, the app reuses its answer."
+      ],
+      "deep": [
+        {
+          "h": "At or above the threshold",
+          "p": "If the closest old question scores at or above the threshold, the app reuses its answer.",
+          "src": [
+            "If the closest one scores at or above the threshold, the app reuses its answer."
+          ]
+        },
+        {
+          "h": "Choosing the threshold",
+          "li": [
+            "A lower threshold means more reuse, but more risk of a wrong answer.",
+            "A higher threshold is safer, but fewer questions hit."
+          ],
+          "src": [
+            "A lower threshold means more reuse, but more risk of a wrong answer.",
+            "A higher threshold is safer, but fewer questions hit."
+          ]
+        },
+        {
+          "h": "Try a low threshold",
+          "p": "Set a low threshold, run the demo, and look at the shoes pair.",
+          "src": [
+            "First, set `SEM_THRESHOLD=0.8`, run `scripts/cache_demo.py`, and look at the shoes pair."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Not close",
+      "p": "Below it, do the normal work.",
+      "on": [
+        "2",
+        "3"
+      ],
+      "ed": [
+        "d"
+      ],
+      "pk": [
+        "2",
+        "3"
+      ],
+      "bub": [
+        "3",
+        "Normal work, then save it",
+        ""
+      ],
+      "m": [
+        "Embedded",
+        "Low",
+        "Saved"
+      ],
+      "src": "If not, it does the normal work and saves the new question and answer",
+      "d": "If not, the app does the normal work and saves the new question and answer.",
+      "dsrc": [
+        "If not, it does the normal work and saves the new question and answer."
+      ],
+      "deep": [
+        {
+          "h": "Below the threshold",
+          "p": "If the closest question is not close enough, the app does the normal work and saves the new question and answer.",
+          "src": [
+            "If not, it does the normal work and saves the new question and answer."
+          ]
+        },
+        {
+          "h": "Try a very high threshold",
+          "p": "Set a very high threshold and see which pairs are still reused.",
+          "src": [
+            "Second, set `0.999` and see which pairs are still reused."
+          ]
+        },
+        {
+          "h": "Show the cache line",
+          "p": "When an answer comes from the cache, say so, and show the similarity and the earlier question. Ask a question, then ask a reworded one, and read that line.",
+          "code": "cached (similarity 0.93) - earlier question: What is the return window?",
+          "after": "This line is your best debugging tool. If a user complains about a wrong answer, you can see at once whether it was a cache hit, and which question it was matched with."
+        }
+      ]
+    },
+    {
+      "t": "The danger",
+      "p": "Some questions look the same but differ.",
+      "on": [
+        "4"
+      ],
+      "ed": [],
+      "pk": [
+        "4",
+        "4"
+      ],
+      "bub": [
+        "4",
+        "Almost same, opposite answers",
+        "bad"
+      ],
+      "m": [
+        "Embedded",
+        "0.97",
+        "Danger"
+      ],
+      "src": "Their answers are opposite",
+      "d": "The danger: two questions that look almost the same to an embedding can have opposite answers. A wrong cached answer is worse than a slow fresh one.",
+      "dsrc": [
+        "look almost the same to an embedding",
+        "Their answers are opposite.",
+        "A wrong cached answer is worse than a slow fresh one."
+      ],
+      "deep": [
+        {
+          "h": "Two questions, opposite answers",
+          "p": "They look almost the same to an embedding, but their answers are opposite.",
+          "li": [
+            "Can I return shoes within 14 days?",
+            "Can I return shoes after 14 days?"
+          ],
+          "src": [
+            "Can I return shoes within 14 days?",
+            "Can I return shoes after 14 days?",
+            "look almost the same to an embedding. Their answers are opposite."
+          ]
+        },
+        {
+          "h": "A strict threshold",
+          "p": "A wrong cached answer is worse than a slow fresh one. So the threshold must be strict. We start high and tune on your own questions.",
+          "src": [
+            "A wrong cached answer is worse than a slow fresh one.",
+            "So the threshold must be strict.",
+            "We start at 0.97 and tune on your own questions."
+          ]
+        },
+        {
+          "h": "Who may share a cache",
+          "p": "A cached answer must be shown only to people who may read the same documents. A later lesson, Access Control and Leaky Caches, comes back to this.",
+          "src": [
+            "A cached answer must be shown only to people who may read the same documents."
+          ]
+        },
+        {
+          "h": "The next problem: stale answers",
+          "p": "Every cache keeps answers after the documents behind them may have changed. A cached answer that says 30 days is wrong the day the policy becomes 14. So the next question to solve is how a cache learns that its content has gone stale."
+        }
+      ]
+    }
+  ],
+  "Q": [
+    {
+      "q": "Why must the threshold be strict?",
+      "o": [
+        "Strict means faster",
+        "To save disk",
+        "A wrong cached answer is worse than a slow fresh one"
+      ],
+      "ok": 2,
+      "why": "Right. We start at 0.97 and tune."
+    },
+    {
+      "q": "Which pair looks almost the same but has opposite answers?",
+      "o": [
+        "Return a tent / return period for a tent",
+        "Within 14 days / after 14 days",
+        "Hello / hi"
+      ],
+      "ok": 1,
+      "why": "Right. An embedding cannot tell them apart."
+    },
+    {
+      "q": "What happens when the closest old question is below the threshold?",
+      "o": [
+        "The old answer is reused",
+        "The app does the normal work and saves the new answer",
+        "The app stops"
+      ],
+      "ok": 1,
+      "why": "Right. It does the normal work and saves the new question and answer."
+    },
+    {
+      "q": "A higher threshold means what?",
+      "o": [
+        "Safer, but fewer questions hit",
+        "More reuse and more risk",
+        "Nothing changes"
+      ],
+      "ok": 0,
+      "why": "Right. A higher threshold is safer, but fewer questions hit."
+    }
+  ],
+  "terms": [
+    {
+      "w": "Semantic cache",
+      "d": "It reuses an old answer when a new question means the same as an old one.",
+      "src": "Reuse an answer when a new question means the same as an old one"
+    },
+    {
+      "w": "Threshold",
+      "d": "The similarity a new question must reach before an old answer is reused.",
+      "src": "reuses its answer if the similarity is at least a threshold"
+    },
+    {
+      "w": "Similarity",
+      "d": "A score of how close two questions are, shown by the demo for real pairs.",
+      "src": "The demo prints real scores"
+    },
+    {
+      "w": "Scope",
+      "d": "A cached answer must be shown only to people who may read the same documents.",
+      "src": "A cached answer must be shown only to people who may read the same documents."
+    }
+  ]
+}

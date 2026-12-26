@@ -1,0 +1,663 @@
+{
+ "t": "Self-Attention",
+ "sub": "Words that look at each other",
+ "min": 15,
+ "learn": [
+  "Query, key, value",
+  "Scaled dot product",
+  "Causal mask"
+ ],
+ "ml": [
+  "Scores",
+  "Weights",
+  "Output"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "q",
+   "Context",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "d",
+   "Q K V",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "a",
+   "Weights",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "m",
+   "Mix",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "lock",
+   "Masks",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "star",
+   "Used",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "Context changes meaning",
+   "p": "The word bank means different things in river bank and bank loan.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Words depend on neighbours",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "The word bank means different things in river bank and bank loan.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "river",
+     "bank",
+     "loan"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Context changes meaning",
+     "p": "The word bank means different things in river bank and bank loan. Self-attention lets every token collect information from the other tokens of the same text."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "Query, key and value",
+   "p": "Each token makes three vectors by multiplying its embedding with three learned matrices.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Three vectors per token",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Each token makes three vectors by multiplying its embedding with three learned matrices.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Query",
+      "l": [
+       "What I look for"
+      ],
+      "a": "Q",
+      "c": "yel"
+     },
+     {
+      "h": "Key",
+      "l": [
+       "What I offer"
+      ],
+      "a": "K",
+      "c": "blue"
+     },
+     {
+      "h": "Value",
+      "l": [
+       "What I pass on"
+      ],
+      "a": "V",
+      "c": "org"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Query, key and value",
+     "p": "Each token makes three vectors by multiplying its embedding with three learned matrices. The query says what it looks for, the key says what it offers and the value is what it passes on."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "Scores and weights",
+   "p": "The query is compared with every key by a dot product, scaled, and turned into weights by softmax.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "0.401, 0.198, 0.401",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "The query is compared with every key by a dot product, scaled, and turned into weights by softmax.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "token 1",
+      "v": [
+       {
+        "n": "weight",
+        "v": 0.401,
+        "c": "good"
+       }
+      ]
+     },
+     {
+      "l": "token 2",
+      "v": [
+       {
+        "n": "weight",
+        "v": 0.198,
+        "c": "bad"
+       }
+      ]
+     },
+     {
+      "l": "token 3",
+      "v": [
+       {
+        "n": "weight",
+        "v": 0.401,
+        "c": "good"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Scores and weights",
+     "p": "The query is compared with every key by a dot product, scaled, and turned into weights by softmax. Our query is (1, 0) and the keys are (1, 0), (0, 1) and (1, 1)."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "Mix the values",
+   "p": "The output is the weighted sum of the values.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "Output (1.20, 0.80)",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "The output is the weighted sum of the values.",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Values",
+      "cols": [
+       "token",
+       "value",
+       "weight"
+      ],
+      "rows": [
+       [
+        1,
+        "(2, 0)",
+        "0.401"
+       ],
+       [
+        2,
+        "(0, 2)",
+        "0.198"
+       ],
+       [
+        3,
+        "(1, 1)",
+        "0.401"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Mix the values",
+     "p": "The output is the weighted sum of the values. With values (2, 0), (0, 2) and (1, 1) it is about (1.20, 0.80)."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Heads and masks",
+   "p": "Multi-head attention runs several attentions side by side and joins the results.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "No looking ahead",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Multi-head attention runs several attentions side by side and joins the results.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Multi-head",
+      "l": [
+       "Several views"
+      ],
+      "a": "Join them",
+      "c": "yel"
+     },
+     {
+      "h": "Causal mask",
+      "l": [
+       "Past only"
+      ],
+      "a": "For generation",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Heads and masks",
+     "p": "Multi-head attention runs several attentions side by side and joins the results. A text generator also uses a causal mask, so a token cannot look at tokens that come after it."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "Self-attention is the core operation of Transformer models.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Inside every Transformer",
+    ""
+   ],
+   "m": [
+    "1, 0, 1",
+    "0.401",
+    "(1.20, 0.80)"
+   ],
+   "src": "Self-attention is the core operation of Transformer models.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Tokens",
+     "Self-attention",
+     "Context-aware tokens"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "Self-attention is the core operation of Transformer models."
+    }
+   ]
+  },
+  {
+   "t": "Scores and weights",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "1, 0, 1",
+    "0.401",
+    "(1.20, 0.80)"
+   ],
+   "src": "Dot products: 1, 0, 1",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Weights",
+      "cols": [
+       "token",
+       "score",
+       "weight"
+      ],
+      "rows": [
+       [
+        1,
+        "0.707",
+        "0.401"
+       ],
+       [
+        2,
+        "0",
+        "0.198"
+       ],
+       [
+        3,
+        "0.707",
+        "0.401"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Scores and weights",
+     "li": [
+      "Dot products: 1, 0, 1",
+      "Divide by 1.414: 0.707, 0, 0.707",
+      "e to each: 2.028, 1, 2.028, total 5.056",
+      "Weights: 0.401, 0.198, 0.401"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Weighted values",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "1, 0, 1",
+    "0.401",
+    "(1.20, 0.80)"
+   ],
+   "src": "First part: 0.401 × 2 + 0.198 × 0 + 0.401 × 1 = 1.20",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Output",
+      "cols": [
+       "part",
+       "value"
+      ],
+      "rows": [
+       [
+        "first",
+        "1.20"
+       ],
+       [
+        "second",
+        "0.80"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Weighted values",
+     "li": [
+      "First part: 0.401 × 2 + 0.198 × 0 + 0.401 × 1 = 1.20",
+      "Second part: 0.401 × 0 + 0.198 × 2 + 0.401 × 1 = 0.80",
+      "Output = (1.20, 0.80)"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The formula",
+   "p": "Compare queries with keys, scale, apply softmax and mix the values.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "One line, same steps",
+    ""
+   ],
+   "m": [
+    "1, 0, 1",
+    "0.401",
+    "(1.20, 0.80)"
+   ],
+   "src": "Attention = softmax(Q Kᵀ ÷ √d) V.",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "Attention",
+      "rhs": "softmax(Q Kᵀ ÷ √d) V"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "Q = query matrix. Our row is (1, 0).",
+      "Kᵀ = transposed key matrix. Keys turned so each dot product can be taken.",
+      "d = key size. 2.",
+      "√ = square root. √2 = 1.414.",
+      "softmax = softmax function. Turns scores into shares that add to 1.",
+      "V = value matrix. (2, 0), (0, 2), (1, 1)."
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Compare queries with keys, scale, apply softmax and mix the values."
+    }
+   ]
+  },
+  {
+   "t": "Formula explanation",
+   "p": "One line for each symbol, with the lesson numbers.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Open each symbol",
+    ""
+   ],
+   "m": [
+    "1, 0, 1",
+    "0.401",
+    "(1.20, 0.80)"
+   ],
+   "src": "Q = query matrix.",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "Q",
+      "n": "query matrix",
+      "d": "What each token is looking for. In our example the query row is (1, 0)"
+     },
+     {
+      "s": "Kᵀ",
+      "n": "transposed key matrix",
+      "r": "K transpose",
+      "d": "The keys, turned on their side so every query can be multiplied with every key. K holds what each token offers"
+     },
+     {
+      "s": "d",
+      "n": "key size",
+      "d": "The number of numbers in a key. Here d = 2"
+     },
+     {
+      "s": "√d",
+      "n": "square root of d",
+      "r": "root d",
+      "d": "Dividing by it keeps the scores from growing with d, which would make softmax too sharp. √2 = 1.414"
+     },
+     {
+      "s": "softmax",
+      "n": "softmax function",
+      "d": "Turns scores into positive shares that add to 1 by taking e to each score and dividing by the total. Our scores become 0.401, 0.198 and 0.401"
+     },
+     {
+      "s": "V",
+      "n": "value matrix",
+      "d": "The information that gets mixed. The rows are (2, 0), (0, 2) and (1, 1), and the output is their weighted mix (1.20, 0.80)"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "Q = query matrix. What each token is looking for. In our example the query row is (1, 0)",
+      "Kᵀ = transposed key matrix (read as: K transpose). The keys, turned on their side so every query can be multiplied with every key. K holds what each token offers",
+      "d = key size. The number of numbers in a key. Here d = 2",
+      "√d = square root of d (read as: root d). Dividing by it keeps the scores from growing with d, which would make softmax too sharp. √2 = 1.414",
+      "softmax = softmax function. Turns scores into positive shares that add to 1 by taking e to each score and dividing by the total. Our scores become 0.401, 0.198 and 0.401",
+      "V = value matrix. The information that gets mixed. The rows are (2, 0), (0, 2) and (1, 1), and the output is their weighted mix (1.20, 0.80)"
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Compare queries with keys, scale, apply softmax and mix the values."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Which vector is compared with the keys?",
+   "o": [
+    "Label",
+    "Value",
+    "Query",
+    "Output"
+   ],
+   "ok": 2,
+   "why": "The query is matched to keys."
+  },
+  {
+   "q": "Why divide by the square root of the key size?",
+   "o": [
+    "To sort tokens",
+    "To add a mask",
+    "To save memory",
+    "To keep scores from growing too large"
+   ],
+   "ok": 3,
+   "why": "Large scores make softmax very sharp."
+  },
+  {
+   "q": "A causal mask stops a token from seeing",
+   "o": [
+    "later tokens",
+    "earlier tokens",
+    "any token",
+    "itself"
+   ],
+   "ok": 0,
+   "why": "Only past and present are visible."
+  }
+ ]
+}

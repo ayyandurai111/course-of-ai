@@ -1,0 +1,439 @@
+{
+ "t": "Deep Research, Checked",
+ "sub": "Use only what you could confirm.",
+ "min": 5,
+ "learn": [
+  "Question: Clear question",
+  "Search: Many sources",
+  "Open: Read the link"
+ ],
+ "ml": [
+  "Context",
+  "Clarity",
+  "Risk"
+ ],
+ "N": {
+  "b0": [
+   80,
+   80,
+   "q",
+   "Question",
+   "yel"
+  ],
+  "b1": [
+   230,
+   220,
+   "r",
+   "Search",
+   "blue"
+  ],
+  "b2": [
+   380,
+   80,
+   "d",
+   "Open",
+   "org"
+  ],
+  "b3": [
+   520,
+   220,
+   "a",
+   "Decide",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Question",
+   "p": "Give a clear question and what you will decide with it.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Clear question",
+    ""
+   ],
+   "m": [
+    "Low",
+    "Low",
+    "High"
+   ],
+   "src": "Give a clear question and what you will decide with it.",
+   "d": "Give a clear question and what you will decide with it.",
+   "dsrc": [
+    "Give a clear question and what you will decide with it."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "Anita shares a long AI research report. One link does not say what the report claims.",
+     "src": [
+      "Anita shares a long AI research report. One link does not say what the report claims."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "What Research does. Claude Academy says Research runs many searches that build on each other and writes a report with citations that link each claim to its source.",
+      "How long. A run takes a few minutes or more, and it can look at many sources."
+     ],
+     "src": [
+      "What Research does. Claude Academy says Research runs many searches that build on each other and writes a report with citations that link each claim to its source.",
+      "How long. A run takes a few minutes or more, and it can look at many sources."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Method. Write the question and the decision it will serve. Then run it, and open the sources behind the claims that matter.",
+      "Worked example (made up). Anita asks: compare three vendors for a training course, by price, location and rating, for a 20 person team. The report cites 12 links (made up). She opens the 4 behind the price claims and finds one that does not say what the report says."
+     ],
+     "src": [
+      "Method. Write the question and the decision it will serve. Then run it, and open the sources behind the claims that matter.",
+      "Worked example (made up). Anita asks: compare three vendors for a training course, by price, location and rating, for a 20 person team. The report cites 12 links (made up). She opens the 4 behind the price claims and finds one that does not say what the report says."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Search",
+   "p": "A research mode reads many sources and writes a report.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Many sources",
+    ""
+   ],
+   "m": [
+    "Some",
+    "Fair",
+    "Medium"
+   ],
+   "src": "A research mode reads many sources and writes a report.",
+   "d": "A research mode reads many sources and writes a report.",
+   "dsrc": [
+    "A research mode reads many sources and writes a report."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Four steps. It plans the approach, searches again and again, combines the findings and adds citations.",
+      "When to use it. It suits reports that bring together many sources, comparisons and anything needing cited evidence. For a quick fact with one or two sources, normal web search is better."
+     ],
+     "src": [
+      "Four steps. It plans the approach, searches again and again, combines the findings and adds citations.",
+      "When to use it. It suits reports that bring together many sources, comparisons and anything needing cited evidence. For a quick fact with one or two sources, normal web search is better."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Common mistake. Trusting a claim because it has a link.",
+      "Ask yourself. What would change my decision if it were wrong? Check that source first."
+     ],
+     "src": [
+      "Common mistake. Trusting a claim because it has a link.",
+      "Ask yourself. What would change my decision if it were wrong? Check that source first."
+     ]
+    },
+    {
+     "h": "The demo",
+     "li": [
+      "Weak: Research office chairs.",
+      "Strong: Compare three types of office chairs for a team that sits all day. I will choose one to trial. Give a source for each claim and mark opinions."
+     ],
+     "src": [
+      "Weak: Research office chairs.",
+      "Strong: Compare three types of office chairs for a team that sits all day. I will choose one to trial. Give a source for each claim and mark opinions."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Open",
+   "p": "Open the sources behind the claims that matter.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Read the link",
+    ""
+   ],
+   "m": [
+    "Good",
+    "Clear",
+    "Lower"
+   ],
+   "src": "Open the sources behind the claims that matter.",
+   "d": "Open the sources behind the claims that matter.",
+   "dsrc": [
+    "Open the sources behind the claims that matter."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Good prompts. Be specific about the goal, name the sections you want, and give limits such as budget, time and place. You can ask Claude to help refine the prompt first."
+     ],
+     "src": [
+      "Good prompts. Be specific about the goal, name the sections you want, and give limits such as budget, time and place. You can ask Claude to help refine the prompt first."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Red flags. A claim with no link, a link that does not support it, or a source that is old.",
+      "Variation: internal question. For your own company's policy, check your own documents, not the open web."
+     ],
+     "src": [
+      "Red flags. A claim with no link, a link that does not support it, or a source that is old.",
+      "Variation: internal question. For your own company's policy, check your own documents, not the open web."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Run one research question, then check five claims at the source. If your plan has no research mode, ask for web search or gather three pages yourself. Save your five checks.",
+     "src": [
+      "Your turn: Run one research question, then check five claims at the source. If your plan has no research mode, ask for web search or gather three pages yourself. Paste your five checks."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: Choose the claims your decision depends on.",
+     "src": [
+      "Hint if stuck: Choose the claims your decision depends on."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Decide",
+   "p": "Use only what you could confirm.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "My call",
+    ""
+   ],
+   "m": [
+    "Strong",
+    "Clear",
+    "Low"
+   ],
+   "src": "Use only what you could confirm.",
+   "d": "Use only what you could confirm.",
+   "dsrc": [
+    "Use only what you could confirm."
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "With your tools. If tools like Google Workspace are connected, Research can use your mail, calendar and documents as well as the web."
+     ],
+     "src": [
+      "With your tools. If tools like Google Workspace are connected, Research can use your mail, calendar and documents as well as the web."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Mini-exercise. Ask a research question and mark every claim you confirmed in its source. Keep only those.",
+      "Checklist. Clear question, decision named, key sources opened, only confirmed claims used."
+     ],
+     "src": [
+      "Mini-exercise. Ask a research question and mark every claim you confirmed in its source. Keep only those.",
+      "Checklist. Clear question, decision named, key sources opened, only confirmed claims used."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "Five claims were checked",
+      "Weak sources were noted",
+      "The decision uses only confirmed points",
+      "My Before and My After were compared"
+     ],
+     "src": [
+      "Five claims were checked",
+      "Weak sources were noted",
+      "The decision uses only confirmed points",
+      "My Before and My After were compared"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: a claim check table, and your My Before and My After comparison.",
+     "src": [
+      "Keep in your work kit: a claim check table, and your My Before and My After comparison."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "A report gives a link for a claim. What next?",
+   "o": [
+    "Open the link and confirm it says that",
+    "Trust it because there is a link",
+    "Count the links"
+   ],
+   "ok": 0,
+   "why": "A link is not proof until you read it."
+  },
+  {
+   "q": "What do you do with a claim you cannot confirm?",
+   "o": [
+    "State it more strongly",
+    "Leave it out or label it",
+    "Add more links"
+   ],
+   "ok": 1,
+   "why": "Leave it out or label it."
+  }
+ ],
+ "sk": {
+  "tpl": "belt",
+  "N": [
+   [
+    "Question",
+    "yel",
+    "Clear question"
+   ],
+   [
+    "Search",
+    "blue",
+    "Many sources"
+   ],
+   [
+    "Open",
+    "org",
+    "Read the link"
+   ],
+   [
+    "Decide",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Clear question",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Many sources",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Read the link",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2,
+     3
+    ],
+    "pk": [
+     2,
+     3
+    ],
+    "tag": [
+     3,
+     "My call",
+     ""
+    ]
+   }
+  ]
+ }
+}

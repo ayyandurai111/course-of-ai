@@ -1,0 +1,431 @@
+{
+  "t": "Streaming",
+  "sub": "Show the answer as it is written. The work takes the same time.",
+  "min": 6,
+  "ml": [
+    "Chunks",
+    "Screen",
+    "Tool"
+  ],
+  "N": {
+    "m": [
+      75,
+      160,
+      "m",
+      "Model",
+      "pur"
+    ],
+    "k": [
+      290,
+      70,
+      "p",
+      "Chunks",
+      "yel"
+    ],
+    "s": [
+      505,
+      70,
+      "a",
+      "Screen",
+      "blue"
+    ],
+    "c": [
+      505,
+      250,
+      "o",
+      "Collect pieces",
+      "org"
+    ],
+    "t": [
+      290,
+      250,
+      "g",
+      "Run tool",
+      "acc2"
+    ]
+  },
+  "E": {
+    "e1": [
+      "m",
+      "k"
+    ],
+    "e2": [
+      "k",
+      "s"
+    ],
+    "e3": [
+      "k",
+      "c"
+    ],
+    "e4": [
+      "c",
+      "t"
+    ]
+  },
+  "S": [
+    {
+      "t": "Twenty-five seconds of silence",
+      "p": "The screen stays empty, so the person gives up.",
+      "on": [
+        "m"
+      ],
+      "ed": [],
+      "pk": [
+        "m",
+        "m"
+      ],
+      "bub": [
+        "m",
+        "Working, but silent",
+        "bad"
+      ],
+      "m": [
+        "None",
+        "Empty",
+        "—"
+      ],
+      "src": "After 25 seconds they press refresh, and the work is lost",
+      "d": "A person asks an agent a question and the screen stays empty. After ten seconds they wonder if it crashed, and after twenty-five seconds they press refresh and the work is lost. The agent was fine. It was only quiet.",
+      "dsrc": [
+        "After 10 seconds they wonder if it crashed.",
+        "After 25 seconds they press refresh, and the work is lost.",
+        "The agent was fine. It was only quiet."
+      ],
+      "deep": [
+        {
+          "h": "The problem",
+          "p": "The screen stays empty. After some seconds the person wonders about a crash, then refreshes and loses the work. The agent was only quiet.",
+          "src": [
+            "The agent was fine. It was only quiet"
+          ]
+        },
+        {
+          "h": "The idea",
+          "p": "With streaming, the model sends the answer in small pieces while writing, and your program prints each one at once.",
+          "src": [
+            "the model sends its answer in small pieces while it writes"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Small pieces",
+      "p": "The model sends its answer a few words at a time.",
+      "on": [
+        "m",
+        "k"
+      ],
+      "ed": [
+        "e1"
+      ],
+      "pk": [
+        "m",
+        "k"
+      ],
+      "bub": [
+        "k",
+        "A few words each",
+        ""
+      ],
+      "m": [
+        "Flowing",
+        "Empty",
+        "—"
+      ],
+      "src": "A streamed call returns many small chunks",
+      "d": "With streaming, the model sends its answer in small pieces while it writes. A normal call returns one finished answer, a streamed call returns many small chunks, and most chunks carry a few words.",
+      "dsrc": [
+        "With streaming, the model sends its answer in small pieces while it writes",
+        "A streamed call returns many small chunks.",
+        "Most chunks carry a few words."
+      ],
+      "deep": [
+        {
+          "h": "Chunks",
+          "p": "A streamed call returns many small chunks, mostly a few words each.",
+          "src": [
+            "A normal call returns one finished answer"
+          ]
+        },
+        {
+          "h": "Collecting small pieces into a whole answer",
+          "p": "When you stream, the model sends many small chunks instead of one big reply. Text arrives a few words at a time. A tool request is harder: its name and arguments also arrive in fragments, and the arguments are only valid JSON once the last fragment is in. So a stream needs a small function that shows the text immediately and collects the rest.",
+          "code": "def collect_stream(stream, on_text=print):\n    text, calls = \"\", {}\n    for chunk in stream:\n        delta = chunk.choices[0].delta\n        if delta.content:\n            text += delta.content\n            on_text(delta.content)               # show it now\n        for tc in delta.tool_calls or []:\n            c = calls.setdefault(tc.index, {\"id\": \"\", \"name\": \"\", \"args\": \"\"})\n            c[\"id\"] += tc.id or \"\"\n            c[\"name\"] += tc.function.name or \"\"\n            c[\"args\"] += tc.function.arguments or \"\"   # parse as JSON only at the end\n    return text, list(calls.values())",
+          "after": "Keep this in its own module and let the loop just call ask_model. Then the loop does not care whether the answer came in pieces or in one block. Talking to the model in pieces is a separate job from deciding what to do next."
+        }
+      ]
+    },
+    {
+      "t": "Print each piece",
+      "p": "The first word appears after a second.",
+      "on": [
+        "k",
+        "s"
+      ],
+      "ed": [
+        "e2"
+      ],
+      "pk": [
+        "k",
+        "s"
+      ],
+      "bub": [
+        "s",
+        "First word after a second",
+        "good"
+      ],
+      "m": [
+        "Flowing",
+        "Filling",
+        "—"
+      ],
+      "src": "your program prints each piece at once",
+      "d": "Your program prints each piece at once. The full answer takes the same time, but the first word comes after a second, not after twenty-five, and the person can see that something is happening.",
+      "dsrc": [
+        "your program prints each piece at once",
+        "The full answer takes the same time. But the first word comes after a second, not after twenty-five, and the person can see that something is happening."
+      ],
+      "deep": [
+        {
+          "h": "Printing text",
+          "p": "For text, the code prints each piece and adds it to the answer. The loop prints the final answer only if it was not streamed, so you never see it twice.",
+          "src": [
+            "it prints the piece at once and adds it to the answer",
+            "so you never see it twice"
+          ]
+        },
+        {
+          "h": "Run it",
+          "p": "Watch the words appear, then check the step lines and token count. Then turn streaming off and compare when the first word arrives.",
+          "src": [
+            "Watch the answer appear a few words at a time",
+            "When does the first word arrive?"
+          ]
+        },
+        {
+          "h": "Stopping midway",
+          "p": "Press Ctrl+C during an answer. See what stays on screen and what was saved. A partly written answer is not finished, so long jobs should save as they go.",
+          "src": [
+            "A partly written answer is not a finished one"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Tool calls arrive in pieces",
+      "p": "Id and name first, then the arguments bit by bit.",
+      "on": [
+        "k",
+        "c"
+      ],
+      "ed": [
+        "e3"
+      ],
+      "pk": [
+        "k",
+        "c"
+      ],
+      "bub": [
+        "c",
+        "Id, name, then arguments",
+        ""
+      ],
+      "m": [
+        "Flowing",
+        "Filling",
+        "Gathering"
+      ],
+      "src": "tool calls also arrive in pieces",
+      "d": "Tool calls arrive in pieces too: first the id and the tool name, then the arguments a few characters at a time.",
+      "dsrc": [
+        "But tool calls also arrive in pieces: first the id and the tool name, then the arguments a few characters at a time"
+      ],
+      "deep": [
+        {
+          "h": "The order of pieces",
+          "li": [
+            "First the id and tool name."
+          ],
+          "src": [
+            "first the id and the tool name, then the arguments a few characters at a time"
+          ]
+        },
+        {
+          "h": "Putting them together",
+          "p": "The code keeps a record for each call, found by its index, and adds each argument piece to the end.",
+          "src": [
+            "it keeps a small record for each call"
+          ]
+        },
+        {
+          "h": "Same shape at the end",
+          "p": "It returns an object like a normal reply, so the rest of the loop does not change.",
+          "src": [
+            "so the rest of the loop does not change"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Run it when whole",
+      "p": "Never run a tool on half its arguments.",
+      "on": [
+        "c",
+        "t"
+      ],
+      "ed": [
+        "e4"
+      ],
+      "pk": [
+        "c",
+        "t"
+      ],
+      "bub": [
+        "t",
+        "Complete arguments only",
+        "good"
+      ],
+      "m": [
+        "Flowing",
+        "Filling",
+        "Runs"
+      ],
+      "src": "You must not run the tool until all the pieces are here",
+      "d": "You must not run the tool until all the pieces are here. So the code collects them and builds the same kind of answer a normal call gives.",
+      "dsrc": [
+        "You must not run the tool until all the pieces are here, so the code collects them and builds the same kind of answer a normal call gives."
+      ],
+      "deep": [
+        {
+          "h": "Why wait",
+          "p": "One fragment is not valid JSON on its own. Running the tool on it would be a bug. Print the raw pieces to see this.",
+          "src": [
+            "that are not valid JSON on their own"
+          ]
+        },
+        {
+          "h": "Token counts",
+          "p": "Counts can come in a last chunk only if you ask with stream_options, and a provider may not support it. Otherwise the code guesses, about 4 characters per token, so budgets still work. Check the provider's documentation.",
+          "src": [
+            "only when you ask for it",
+            "Check the provider's documentation, because this can change"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Feel, not speed",
+      "p": "The total time stays the same.",
+      "on": [
+        "s"
+      ],
+      "ed": [],
+      "pk": [
+        "s",
+        "s"
+      ],
+      "bub": [
+        "s",
+        "Same total time",
+        ""
+      ],
+      "m": [
+        "Same",
+        "Same",
+        "Same"
+      ],
+      "src": "Streaming changes how waiting feels. It does not change how long the work takes",
+      "d": "Streaming changes how waiting feels. It does not change how long the work takes. Stream when a person is watching, and not helper agents, background workers or evaluation runs.",
+      "dsrc": [
+        "Streaming changes how waiting feels. It does not change how long the work takes.",
+        "Stream when a person is watching."
+      ],
+      "deep": [
+        {
+          "h": "Same total time",
+          "p": "The first word simply arrives much sooner.",
+          "src": [
+            "The full answer takes the same time"
+          ]
+        },
+        {
+          "h": "When not to stream",
+          "p": "Nobody reads that output, and it makes logs messy. Stream only the lead agent.",
+          "li": [
+            "Helper agents",
+            "Background workers",
+            "Evaluation runs"
+          ],
+          "src": [
+            "Do not stream helper agents, background workers or evaluation runs",
+            "streams only for the lead agent"
+          ]
+        }
+      ]
+    }
+  ],
+  "learn": [
+    "Answers arrive in small chunks",
+    "Tool calls arrive in pieces too",
+    "Stream only when a person is watching"
+  ],
+  "Q": [
+    {
+      "q": "What does streaming change?",
+      "o": [
+        "How waiting feels, not how long it takes",
+        "The total time",
+        "The answer"
+      ],
+      "ok": 0,
+      "why": "Right. The first word comes sooner, the finish does not."
+    },
+    {
+      "q": "Why wait before running a streamed tool call?",
+      "o": [
+        "The arguments arrive in fragments that are not valid on their own",
+        "The tool is slow",
+        "The model forgets"
+      ],
+      "ok": 0,
+      "why": "Right. Collect every piece first, then run it."
+    },
+    {
+      "q": "When should you not stream?",
+      "o": [
+        "When a person is watching",
+        "For helper agents and evaluation runs",
+        "For every chat"
+      ],
+      "ok": 1,
+      "why": "Right. Nobody reads that output and it only makes the logs messy."
+    },
+    {
+      "q": "When does the first word appear with streaming?",
+      "o": [
+        "After the whole answer",
+        "After twenty-five seconds",
+        "After about a second"
+      ],
+      "ok": 2,
+      "why": "Right. The first word comes after a second, not after twenty-five."
+    }
+  ],
+  "terms": [
+    {
+      "w": "Streaming",
+      "d": "The model sends its answer in small pieces while it writes, and your program prints each piece at once.",
+      "src": "With streaming, the model sends its answer in small pieces while it writes"
+    },
+    {
+      "w": "Chunk",
+      "d": "One small piece of a streamed answer. Most chunks carry a few words.",
+      "src": "Most chunks carry a few words."
+    },
+    {
+      "w": "Normal call",
+      "d": "A call that returns one finished answer.",
+      "src": "A normal call returns one finished answer."
+    }
+  ]
+}

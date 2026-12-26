@@ -1,0 +1,445 @@
+{
+ "t": "Performance Reviews",
+ "sub": "Your perf framework published as a skill every manager runs.",
+ "min": 5,
+ "learn": [
+  "Folder: Framework and template",
+  "The skill: Input, scoring, draft",
+  "No invention: Framework criteria only"
+ ],
+ "ml": [
+  "Folder",
+  "The skill",
+  "Criteria"
+ ],
+ "N": {
+  "b0": [
+   70,
+   160,
+   "d",
+   "Folder",
+   "yel"
+  ],
+  "b1": [
+   220,
+   160,
+   "star",
+   "The skill",
+   "blue"
+  ],
+  "b2": [
+   370,
+   160,
+   "cross",
+   "Criteria",
+   "org"
+  ],
+  "b3": [
+   520,
+   160,
+   "heart",
+   "Share",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Folder",
+   "p": "Put your framework, rating definitions, review template, and manager instructions in one folder, then give Claude access to it in the desktop app.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Framework and template in one folder",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Open",
+    "Open"
+   ],
+   "src": "Put your framework, rating definitions, review template, and manager instructions in one folder, then give Claude access to it in the desktop app.",
+   "d": "Put your framework, rating definitions, review template, and manager instructions in one folder, then give Claude access to it in the desktop app.",
+   "dsrc": [
+    "Put your framework, rating definitions, review template, and manager instructions in one folder, then give Claude access to it in the desktop app."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "One rule from the HR guide: Decisions about people stay with you.",
+     "src": [
+      "One rule from the HR guide: Decisions about people stay with you."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "Cite sources. Ask Claude to cite its sources, so you can trace each point.",
+      "State assumptions. Ask it to state its assumptions, so you can see where context may be missing."
+     ],
+     "src": [
+      "Cite sources. Ask Claude to cite its sources, so you can trace each point.",
+      "State assumptions. Ask it to state its assumptions, so you can see where context may be missing."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Frameworks beat improvisation. A review framework lists the same criteria, rating scale and evidence required for everyone. Turn it into a reusable skill so every manager follows the same steps.",
+      "Good review habits. Use evidence (results, examples, dates), focus on behaviour and outcomes, and separate performance from personality.",
+      "Common review biases. Recency (only recent weeks count), halo (one strength colours everything), leniency, and similarity (\"like me\")."
+     ],
+     "src": [
+      "Frameworks beat improvisation. A review framework lists the same criteria, rating scale and evidence required for everyone. Turn it into a reusable skill so every manager follows the same steps.",
+      "Good review habits. Use evidence (results, examples, dates), focus on behaviour and outcomes, and separate performance from personality.",
+      "Common review biases. Recency (only recent weeks count), halo (one strength colours everything), leniency, and similarity (\"like me\")."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The skill",
+   "p": "The skill should walk a manager through gathering input, scoring against our competencies, and drafting the review in our template.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Input, scoring, drafting",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Open"
+   ],
+   "src": "The skill should walk a manager through gathering input, scoring against our competencies, and drafting the review in our template.",
+   "d": "The skill should walk a manager through gathering input, scoring against our competencies, and drafting the review in our template.",
+   "dsrc": [
+    "The skill should walk a manager through gathering input, scoring against our competencies, and drafting the review in our template."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Plugin example. The Claude HR plugin page lists drafting a performance review summary from goals and feedback as an example. It says the plugin focuses on compliance.",
+      "Skills load when needed. The Claude Help Center says Claude decides when to use a skill from the request, so a skill's description should say clearly when it applies. You can also name the skill."
+     ],
+     "src": [
+      "Plugin example. The Claude HR plugin page lists drafting a performance review summary from goals and feedback as an example. It says the plugin focuses on compliance.",
+      "Skills load when needed. The Claude Help Center says Claude decides when to use a skill from the request, so a skill's description should say clearly when it applies. You can also name the skill."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Use AI to prepare, not to rate. Let it organise a manager's notes and suggest balanced wording. The manager decides the rating.",
+      "Privacy. Use made-up data when practising. For real reviews, follow your company's approved tools and rules.",
+      "Worked example (made up). Notes: \"Closed 12 tickets in March, 2 late.\" Suggested wording: \"Delivered consistently, with room to improve deadline planning.\""
+     ],
+     "src": [
+      "Use AI to prepare, not to rate. Let it organise a manager's notes and suggest balanced wording. The manager decides the rating.",
+      "Privacy. Use made-up data when practising. For real reviews, follow your company's approved tools and rules.",
+      "Worked example (made up). Notes: \"Closed 12 tickets in March, 2 late.\" Suggested wording: \"Delivered consistently, with room to improve deadline planning.\""
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Criteria",
+   "p": "It should quote our rating definitions verbatim and never invent criteria that aren't in the framework.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Only the framework's criteria",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "It should quote our rating definitions verbatim and never invent criteria that aren't in the framework.",
+   "d": "It should quote our rating definitions verbatim and never invent criteria that aren't in the framework.",
+   "dsrc": [
+    "It should quote our rating definitions verbatim and never invent criteria that aren't in the framework."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Sharing a skill. On Team and Enterprise plans you can share a skill with specific people. Recipients get view-only access, so only you change the process.",
+      "Be careful with skills. The Help Center says to install skills only from trusted sources and to review the files before enabling one a colleague shared. The risks it names are prompt injection and data exfiltration."
+     ],
+     "src": [
+      "Sharing a skill. On Team and Enterprise plans you can share a skill with specific people. Recipients get view-only access, so only you change the process.",
+      "Be careful with skills. The Help Center says to install skills only from trusted sources and to review the files before enabling one a colleague shared. The risks it names are prompt injection and data exfiltration."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Common mistake. Letting AI write feedback that the manager cannot support with examples.",
+      "Method: one review in four steps. 1) List the framework criteria. 2) Add dated evidence from the manager's notes under each. 3) Ask the AI to draft wording that quotes the rating definition. 4) The manager picks the rating."
+     ],
+     "src": [
+      "Common mistake. Letting AI write feedback that the manager cannot support with examples.",
+      "Method: one review in four steps. 1) List the framework criteria. 2) Add dated evidence from the manager's notes under each. 3) Ask the AI to draft wording that quotes the rating definition. 4) The manager picks the rating."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Use the made-up manager notes in the sample. Ask the AI to turn them into feedback, using only the criteria in the made-up framework, and to show the evidence from the notes for each point. Save the feedback.",
+     "src": [
+      "Your turn: Use the made-up manager notes in the sample. Ask the AI to turn them into feedback, using only the criteria in the made-up framework, and to show the evidence from the notes for each point. Paste the feedback."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: Tell the AI to quote your rating definitions verbatim and never invent criteria that aren't in the framework.",
+     "src": [
+      "Hint if stuck: Tell the AI to quote your rating definitions verbatim and never invent criteria that aren't in the framework."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Share",
+   "p": "Share it so every people manager runs the same process",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Every manager, same process",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "Share it so every people manager runs the same process",
+   "d": "Share it so every people manager runs the same process",
+   "dsrc": [
+    "Share it so every people manager runs the same process"
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Review prompts. OpenAI's HR page has a prompt for five review questions that encourage reflection, future goals and constructive feedback for a function or team.",
+      "Bias reminder. OpenAI's guide says models may not be free of bias, so review outputs carefully and question the conclusions."
+     ],
+     "src": [
+      "Review prompts. OpenAI's HR page has a prompt for five review questions that encourage reflection, future goals and constructive feedback for a function or team.",
+      "Bias reminder. OpenAI's guide says models may not be free of bias, so review outputs carefully and question the conclusions."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Worked example (made up). Criterion \"Planning\". Evidence: \"2 of 12 tickets late in March\" (made up). Draft: \"Mostly on time; plans deadlines better with earlier checks.\" Manager chooses \"Meets\".",
+      "Self-check. Ask yourself: \"Can the manager give an example for every sentence?\" Remove any sentence without one."
+     ],
+     "src": [
+      "Worked example (made up). Criterion \"Planning\". Evidence: \"2 of 12 tickets late in March\" (made up). Draft: \"Mostly on time; plans deadlines better with earlier checks.\" Manager chooses \"Meets\".",
+      "Self-check. Ask yourself: \"Can the manager give an example for every sentence?\" Remove any sentence without one."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "Only criteria from the framework are used",
+      "Each feedback point shows its evidence from the notes",
+      "The decision about the person stayed with you"
+     ],
+     "src": [
+      "Only criteria from the framework are used",
+      "Each feedback point shows its evidence from the notes",
+      "The decision about the person stayed with you"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: your review prompt.",
+     "src": [
+      "Keep in your work kit: your review prompt."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "What must the skill never do?",
+   "o": [
+    "Gather input.",
+    "Use your template.",
+    "Invent criteria that aren't in the framework."
+   ],
+   "ok": 2,
+   "why": "It should quote our rating definitions verbatim and never invent criteria that aren't in the framework."
+  },
+  {
+   "q": "What must the skill quote verbatim?",
+   "o": [
+    "Your rating definitions",
+    "A news article",
+    "Last year's review"
+   ],
+   "ok": 0,
+   "why": "It should quote our rating definitions verbatim and never invent criteria that aren't in the framework."
+  },
+  {
+   "q": "What should AI do in a performance review?",
+   "o": [
+    "Organise notes and suggest wording; the manager rates",
+    "Decide the rating",
+    "Replace the manager's evidence"
+   ],
+   "ok": 0,
+   "why": "Use AI to prepare, not to rate."
+  }
+ ],
+ "sk": {
+  "tpl": "check",
+  "N": [
+   [
+    "Folder",
+    "yel",
+    ""
+   ],
+   [
+    "The skill",
+    "blue",
+    "Input, scoring, drafting"
+   ],
+   [
+    "Criteria",
+    "org",
+    ""
+   ],
+   [
+    "Share",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Framework and template in one folder",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Input, scoring, drafting",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Only the framework's criteria",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2,
+     3
+    ],
+    "pk": [
+     2,
+     3
+    ],
+    "tag": [
+     3,
+     "Every manager, same process",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

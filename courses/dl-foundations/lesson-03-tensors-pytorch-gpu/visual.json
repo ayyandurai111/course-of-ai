@@ -1,0 +1,536 @@
+{
+ "t": "Tensors, PyTorch and GPU",
+ "sub": "The containers that hold the numbers",
+ "min": 12,
+ "learn": [
+  "Tensor",
+  "Shape",
+  "GPU"
+ ],
+ "ml": [
+  "Rows",
+  "Columns",
+  "Shape"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "d",
+   "Tensor",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "q",
+   "Shape",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "m",
+   "Multiply",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "fire",
+   "GPU",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "star",
+   "Used",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "a",
+   "Calculate",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "What a tensor is",
+   "p": "A tensor is a grid of numbers with any number of directions.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Scalar, vector, matrix",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A tensor is a grid of numbers with any number of directions.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "0 directions",
+      "l": [
+       "one price"
+      ],
+      "a": "Scalar",
+      "c": "yel"
+     },
+     {
+      "h": "1 direction",
+      "l": [
+       "a list"
+      ],
+      "a": "Vector",
+      "c": "blue"
+     },
+     {
+      "h": "2 directions",
+      "l": [
+       "a table"
+      ],
+      "a": "Matrix",
+      "c": "org"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "What a tensor is",
+     "p": "A tensor is a grid of numbers with any number of directions. One number is a tensor with 0 directions, a list has 1 and a table has 2. A colour image has 3: channel, height and width."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "Shape and type",
+   "p": "The shape lists the size in each direction.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "3 rows, 2 columns",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "The shape lists the size in each direction.",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Shape (3, 2)",
+      "cols": [
+       "size",
+       "rooms"
+      ],
+      "rows": [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        3,
+        4
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Shape and type",
+     "p": "The shape lists the size in each direction. Three houses with two features have shape (3, 2). The type says how each number is stored, such as float32."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "Matrix multiplication",
+   "p": "A layer multiplies the data by its weights in one operation.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Inner sizes must match",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A layer multiplies the data by its weights in one operation.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "data (3, 2)",
+     "weights (2, 1)",
+     "result (3, 1)"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Matrix multiplication",
+     "p": "A layer multiplies the data by its weights in one operation. The columns of the first must equal the rows of the second, so (3, 2) times (2, 1) gives (3, 1)."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "CPU and GPU",
+   "p": "A GPU performs very many simple calculations at the same time, which suits matrix multiplication.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "Same device for both",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A GPU performs very many simple calculations at the same time, which suits matrix multiplication.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "CPU",
+      "l": [
+       "Few strong cores"
+      ],
+      "a": "Small jobs",
+      "c": "yel"
+     },
+     {
+      "h": "GPU",
+      "l": [
+       "Many small cores"
+      ],
+      "a": "Large matrices",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "CPU and GPU",
+     "p": "A GPU performs very many simple calculations at the same time, which suits matrix multiplication. The model and the data must be on the same device, or PyTorch raises an error."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "Every input, weight and output in deep learning is a tensor.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "Everything is a tensor",
+    ""
+   ],
+   "m": [
+    "3",
+    "2",
+    "(3, 1)"
+   ],
+   "src": "Every input, weight and output in deep learning is a tensor.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Image",
+     "Tensor",
+     "Network",
+     "Tensor out"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "Every input, weight and output in deep learning is a tensor."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Multiply three houses by the weights",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "3",
+    "2",
+    "(3, 1)"
+   ],
+   "src": "Weights are 10 and 5",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Result",
+      "cols": [
+       "row",
+       "sum"
+      ],
+      "rows": [
+       [
+        "1, 2",
+        20
+       ],
+       [
+        "2, 3",
+        35
+       ],
+       [
+        "3, 4",
+        50
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Multiply three houses by the weights",
+     "li": [
+      "Weights are 10 and 5",
+      "Row 1: 1 × 10 + 2 × 5 = 20",
+      "Row 2: 2 × 10 + 3 × 5 = 35",
+      "Row 3: 3 × 10 + 4 × 5 = 50",
+      "The result has shape (3, 1)"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The formula",
+   "p": "The inner sizes must be equal and the outer sizes give the result shape.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "One line, same steps",
+    ""
+   ],
+   "m": [
+    "3",
+    "2",
+    "(3, 1)"
+   ],
+   "src": "(m, n) × (n, k) = (m, k).",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "(m, n) × (n, k)",
+      "rhs": "(m, k)"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "m = rows of the first. 3 houses.",
+      "n = shared size. 2 features.",
+      "k = columns of the second. 1 output.",
+      "× = matrix multiplication. Row times column, then add."
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "The inner sizes must be equal and the outer sizes give the result shape."
+    }
+   ]
+  },
+  {
+   "t": "Formula explanation",
+   "p": "One line for each symbol, with the lesson numbers.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Open each symbol",
+    ""
+   ],
+   "m": [
+    "3",
+    "2",
+    "(3, 1)"
+   ],
+   "src": "m = rows of the first matrix.",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "m",
+      "n": "rows of the first matrix",
+      "d": "The number of examples. Here 3 houses"
+     },
+     {
+      "s": "n",
+      "n": "shared size",
+      "d": "The number of features: columns of the first matrix and rows of the second. Here 2. They must be equal"
+     },
+     {
+      "s": "k",
+      "n": "columns of the second matrix",
+      "d": "The number of outputs. Here 1"
+     },
+     {
+      "s": "(m, n)",
+      "n": "shape",
+      "d": "A tensor's size along each axis. The houses tensor has shape (3, 2): 3 rows and 2 columns"
+     },
+     {
+      "s": "×",
+      "n": "matrix multiplication",
+      "d": "Each row of the first matrix times the column of the second, then add. Row 1: 1 × 10 + 2 × 5 = 20"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "m = rows of the first matrix. The number of examples. Here 3 houses",
+      "n = shared size. The number of features: columns of the first matrix and rows of the second. Here 2. They must be equal",
+      "k = columns of the second matrix. The number of outputs. Here 1",
+      "(m, n) = shape. A tensor's size along each axis. The houses tensor has shape (3, 2): 3 rows and 2 columns",
+      "× = matrix multiplication. Each row of the first matrix times the column of the second, then add. Row 1: 1 × 10 + 2 × 5 = 20"
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "The inner sizes must be equal and the outer sizes give the result shape."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Shape of 5 rows and 4 columns?",
+   "o": [
+    "(9,)",
+    "(20,)",
+    "(4, 5)",
+    "(5, 4)"
+   ],
+   "ok": 3,
+   "why": "Rows come first."
+  },
+  {
+   "q": "(10, 3) times (3, 2) gives",
+   "o": [
+    "(10, 2)",
+    "(2, 10)",
+    "an error",
+    "(3, 3)"
+   ],
+   "ok": 0,
+   "why": "The outer sizes remain."
+  },
+  {
+   "q": "The model is on a GPU and data on the CPU. What happens?",
+   "o": [
+    "It runs faster",
+    "An error",
+    "Data is deleted",
+    "Nothing"
+   ],
+   "ok": 1,
+   "why": "They must share a device."
+  }
+ ]
+}

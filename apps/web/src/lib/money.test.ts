@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { formatMoney, isBigChange, parsePrice, priceInput } from "./money";
+import {
+  formatMoney,
+  formatPlanPrice,
+  isBigChange,
+  parsePrice,
+  periodLong,
+  periodName,
+  priceInput,
+} from "./money";
 
 describe("formatMoney", () => {
   it("shows rupees without decimals when the amount is whole", () => {
@@ -31,7 +39,10 @@ describe("priceInput", () => {
 });
 
 describe("isBigChange", () => {
-  const p = (priceCents: number, currency = "INR") => ({ priceCents, currency });
+  const p = (priceCents: number, currency = "INR") => ({
+    priceCents,
+    currency,
+  });
   it("asks for a new price that is 5x more or 5x less, or in another currency", () => {
     expect(isBigChange(p(49900), p(249600))).toBe(true);
     expect(isBigChange(p(49900), p(9979))).toBe(true);
@@ -43,5 +54,16 @@ describe("isBigChange", () => {
     expect(isBigChange(null, p(100))).toBe(false);
     expect(isBigChange(p(0), p(49900))).toBe(false);
     expect(isBigChange(p(49900), p(0))).toBe(false);
+  });
+});
+
+describe("plan periods", () => {
+  it("words the period", () => {
+    expect(periodName(1)).toBe("month");
+    expect(periodName(3)).toBe("3 months");
+    expect(periodName(12)).toBe("year");
+    expect(periodLong(12)).toBe("1 year");
+    expect(periodLong(6)).toBe("6 months");
+    expect(formatPlanPrice(49900, "INR", 1)).toBe("₹499 / month");
   });
 });

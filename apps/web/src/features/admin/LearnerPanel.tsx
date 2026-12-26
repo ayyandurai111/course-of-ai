@@ -175,7 +175,11 @@ export default function LearnerPanel(props: {
                       <dt>Enrolled</dt>
                       <dd>
                         {shortDate(c.enrolledAt)} (
-                        {c.source === "manual" ? "given by an admin" : c.source}
+                        {c.source === "manual"
+                          ? "given by an admin"
+                          : c.source === "plan"
+                            ? `${c.planName ?? "a"} plan`
+                            : c.source}
                         )
                       </dd>
                     </div>
@@ -189,19 +193,30 @@ export default function LearnerPanel(props: {
                   <p className="goal-text">
                     <strong>Goal:</strong> {c.goal ?? "not set yet"}
                   </p>
-                  <button
-                    className={c.status === "active" ? "secondary" : "primary"}
-                    disabled={saving}
-                    onClick={() =>
-                      setPending({
-                        mode: c.status === "active" ? "revoke" : "restore",
-                        course: c.courseId,
-                        title: c.courseTitle,
-                      })
-                    }
-                  >
-                    {c.status === "active" ? "Revoke access" : "Restore access"}
-                  </button>
+                  {c.source === "plan" ? (
+                    <p className="muted small">
+                      This course comes from a subscription plan. It closes when
+                      the plan ends or is refunded.
+                    </p>
+                  ) : (
+                    <button
+                      className={
+                        c.status === "active" ? "secondary" : "primary"
+                      }
+                      disabled={saving}
+                      onClick={() =>
+                        setPending({
+                          mode: c.status === "active" ? "revoke" : "restore",
+                          course: c.courseId,
+                          title: c.courseTitle,
+                        })
+                      }
+                    >
+                      {c.status === "active"
+                        ? "Revoke access"
+                        : "Restore access"}
+                    </button>
+                  )}
                 </section>
               ))}
 

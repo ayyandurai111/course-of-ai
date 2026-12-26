@@ -4,7 +4,7 @@ No Supabase and no third-party sign-in server. Everything runs in your Cloudflar
 
 | Door                     | Credential                                                                  | Code                                           |
 | ------------------------ | --------------------------------------------------------------------------- | ---------------------------------------------- |
-| Website (`/api/account`) | Signed, HttpOnly session cookie set after "Continue with Google"            | `server/betterAuth.ts` `personFromSession`     |
+| Website (`/api/account`) | Signed, HttpOnly session cookie set after "Continue with Google"            | `server/session.ts` `personFromSession`        |
 | AI apps (`/mcp`)         | OAuth access token (a JWT we sign), obtained after the learner clicks Allow | `server/betterAuth.ts` `personFromAccessToken` |
 
 Each door accepts only its own credential. An AI app's token can never open the account API (admin, checkout, prices), and a cookie never opens `/mcp`.
@@ -13,6 +13,7 @@ Each door accepts only its own credential. An AI app's token can never open the 
 
 | Address                                            | What                                                                                                                     |
 | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `/api/session`                                     | Who is signed in (read from D1)                                                                                          |
 | `/api/auth/*`                                      | Better Auth: sign-in, Google callback (`/api/auth/callback/google`), sign-out, OAuth authorize / token / register / keys |
 | `/.well-known/oauth-authorization-server/api/auth` | OAuth discovery (RFC 8414) for AI apps                                                                                   |
 | `/.well-known/oauth-protected-resource/mcp`        | Tells AI apps that `/api/auth` protects `/mcp` (RFC 9728)                                                                |
@@ -42,6 +43,8 @@ Learners keep their ids because the old `users` table is reused (the id was the 
 - Admin: the address must be in `ADMIN_EMAILS`, verified by Google, and the learner must have signed in with Google.
 - A cookie request that carries a foreign `Origin` is never treated as the learner's own (CSRF). Cookies are `SameSite=Lax`, `HttpOnly`, and `Secure` on https.
 - Sessions are not cached in the cookie, so signing out takes effect at once.
+- The website's session check does not go through Better Auth. `server/session.ts` verifies the cookie's signature (HMAC with `BETTER_AUTH_SECRET`) and reads `session` + `users` from D1. The page asks `GET /api/session`; only that call extends a session (30 days, at most once a day). Better Auth still does Google sign-in, sign-out, the device list, "sign out that device" (which also revokes that session's AI-app tokens) and the whole OAuth server for AI apps.
+- `server/session.ts` depends on Better Auth's cookie format and `session` table. After upgrading `better-auth`, run `npm run test:auth`.
 - AI apps register themselves (dynamic client registration), as Claude Code and Cursor expect. Each learner still has to click Allow, and the Allow page shows the address the app returns to (taken from the signed request, so it cannot be changed).
 - Not enabled: Client ID Metadata Documents. Better Auth's helper for it needs Node networking that does not run on Workers.
 

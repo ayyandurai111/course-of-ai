@@ -1,0 +1,22 @@
+SAMPLE DATA (made up). Five files for the weekly learning brief, week of the launch.
+
+FILE 1: measurement-plan
+- Measures: click-through rate is clicks divided by impressions. Conversion rate is conversions divided by clicks. Cost per result is spend divided by conversions.
+- Target cost per result: under 15 euros.
+- Data cutoff: Sunday midnight. A channel with missing days has no final read.
+
+FILE 2: results-sheet (week 1)
+Channel | Impressions | Clicks | Conversions | Spend (euros)
+Email | 8000 | 240 | 14 | 80
+Instagram ads | 60000 | 600 | n/a for last 2 days | 400
+Search ads | 15000 | 450 | 30 | 380
+
+FILE 3: customer-feedback
+- Several people said they love the sand colour.
+- Two people asked if it fits a bike holder.
+
+FILE 4: sales-notes
+- Lucia: office managers ask about ordering ten at a time.
+
+FILE 5: last-week-brief
+- Last week: waiting for first results. Open question: which channel brings office teams?

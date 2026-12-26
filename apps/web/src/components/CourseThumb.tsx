@@ -3,7 +3,13 @@ import { useEffect, useRef, useState } from "react";
 // Thumbnails live in public/course-thumbnails/<course-id>.webp.
 // To give another course a thumbnail, add a file named after its id. No image, no gap.
 // While the picture downloads, a shimmering placeholder of the same size holds its place.
-export default function CourseThumb({ courseId, title }: { courseId: string; title: string }) {
+export default function CourseThumb({
+  courseId,
+  title,
+}: {
+  courseId: string;
+  title: string;
+}) {
   const [missing, setMissing] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const img = useRef<HTMLImageElement>(null);
@@ -16,7 +22,7 @@ export default function CourseThumb({ courseId, title }: { courseId: string; tit
     <img
       ref={img}
       className={`thumb${loaded ? "" : " loading"}`}
-      src={`/course-thumbnails/${encodeURIComponent(courseId)}.webp`}
+      src={`/course-thumbnails/${encodeURIComponent(courseId)}.webp?v=${__THUMB_VERSIONS__[courseId] ?? ""}`}
       alt={`${title} course thumbnail`}
       width={900}
       height={507}

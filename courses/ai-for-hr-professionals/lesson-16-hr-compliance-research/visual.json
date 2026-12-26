@@ -1,0 +1,449 @@
+{
+ "t": "HR Compliance Research",
+ "sub": "Use search or deep research for up-to-date answers.",
+ "min": 5,
+ "learn": [
+  "Question: Latest changes",
+  "Sources: Official links",
+  "Experts: Legal review"
+ ],
+ "ml": [
+  "Question",
+  "Sources",
+  "Table"
+ ],
+ "N": {
+  "b0": [
+   80,
+   160,
+   "q",
+   "Question",
+   "yel"
+  ],
+  "b1": [
+   270,
+   160,
+   "r",
+   "Sources",
+   "blue"
+  ],
+  "b2": [
+   480,
+   70,
+   "a",
+   "Table",
+   "org"
+  ],
+  "b3": [
+   480,
+   250,
+   "lock",
+   "Experts",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b1",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Question",
+   "p": "Research the latest 2024–2025 HR compliance changes in the EU, US, and APAC (focus on remote work laws, employee classification, and data privacy).",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Latest compliance changes",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Open",
+    "Open"
+   ],
+   "src": "Research the latest 2024–2025 HR compliance changes in the EU, US, and APAC (focus on remote work laws, employee classification, and data privacy).",
+   "d": "Research the latest 2024–2025 HR compliance changes in the EU, US, and APAC (focus on remote work laws, employee classification, and data privacy).",
+   "dsrc": [
+    "Research the latest 2024–2025 HR compliance changes in the EU, US, and APAC (focus on remote work laws, employee classification, and data privacy)."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "The ChatGPT guide for HR has a prompt called \"Research global HR compliance updates\".",
+     "src": [
+      "The ChatGPT guide for HR has a prompt called \"Research global HR compliance updates\"."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "Cite sources. Ask Claude to cite its sources, so you can trace each point.",
+      "State assumptions. Ask it to state its assumptions, so you can see where context may be missing."
+     ],
+     "src": [
+      "Cite sources. Ask Claude to cite its sources, so you can trace each point.",
+      "State assumptions. Ask it to state its assumptions, so you can see where context may be missing."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Why search is needed. AI's built-in knowledge ends at a past date. Laws and rules change, so use search or deep research for current information.",
+      "Pick sources wisely. Official government sites, regulators and law-firm updates rank higher than blogs. Ask for the publication date of each source.",
+      "Verify the key claims. Open the linked pages yourself and confirm the facts, dates and the scope of the rule."
+     ],
+     "src": [
+      "Why search is needed. AI's built-in knowledge ends at a past date. Laws and rules change, so use search or deep research for current information.",
+      "Pick sources wisely. Official government sites, regulators and law-firm updates rank higher than blogs. Ask for the publication date of each source.",
+      "Verify the key claims. Open the linked pages yourself and confirm the facts, dates and the scope of the rule."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Sources",
+   "p": "Provide links to official sources and summarize in plain language.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Links to official sources",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Open"
+   ],
+   "src": "Provide links to official sources and summarize in plain language.",
+   "d": "Provide links to official sources and summarize in plain language.",
+   "dsrc": [
+    "Provide links to official sources and summarize in plain language."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Use search. OpenAI's guide says to turn on search or deep research when recency matters. It also says to check citations, open links and verify details.",
+      "Where the prompt sits. OpenAI's HR page puts this prompt under HR research and compliance. It notes that deep research and web search give real-time insight."
+     ],
+     "src": [
+      "Use search. OpenAI's guide says to turn on search or deep research when recency matters. It also says to check citations, open links and verify details.",
+      "Where the prompt sits. OpenAI's HR page puts this prompt under HR research and compliance. It notes that deep research and web search give real-time insight."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Ask good questions. Name the country or state, the topic, the period, and the type of employer. Specific questions get specific answers.",
+      "Output for experts. A short brief: what changed, since when, who it affects, source link, open questions for counsel.",
+      "Examples of topics. Data privacy, contract workers versus employees, remote work rules. Rules differ by place."
+     ],
+     "src": [
+      "Ask good questions. Name the country or state, the topic, the period, and the type of employer. Specific questions get specific answers.",
+      "Output for experts. A short brief: what changed, since when, who it affects, source link, open questions for counsel.",
+      "Examples of topics. Data privacy, contract workers versus employees, remote work rules. Rules differ by place."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Table",
+   "p": "Present findings in a 3-region comparison table with a 1-paragraph summary per region.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Comparison table by region",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "Present findings in a 3-region comparison table with a 1-paragraph summary per region.",
+   "d": "Present findings in a 3-region comparison table with a 1-paragraph summary per region.",
+   "dsrc": [
+    "Present findings in a 3-region comparison table with a 1-paragraph summary per region."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "EU AI Act. The European Commission page says the Act entered into force on 1 August 2024 and lists employment AI tools, such as CV sorting, as high risk. It gives 2 December 2027 for the employment rules after the AI Omnibus changes.",
+      "India. India's PIB backgrounder says the DPDP Act was enacted on 11 August 2023 and its Rules were notified on 14 November 2025, with an 18-month phased compliance period."
+     ],
+     "src": [
+      "EU AI Act. The European Commission page says the Act entered into force on 1 August 2024 and lists employment AI tools, such as CV sorting, as high risk. It gives 2 December 2027 for the employment rules after the AI Omnibus changes.",
+      "India. India's PIB backgrounder says the DPDP Act was enacted on 11 August 2023 and its Rules were notified on 14 November 2025, with an 18-month phased compliance period."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Common mistake. Treating a summary as legal advice. Your legal expert gives the final answer.",
+      "Method: a compliance brief in five lines. What changed. Since when. Who it affects. Source link and its date. Open questions for counsel."
+     ],
+     "src": [
+      "Common mistake. Treating a summary as legal advice. Your legal expert gives the final answer.",
+      "Method: a compliance brief in five lines. What changed. Since when. Who it affects. Source link and its date. Open questions for counsel."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Write a list of the compliance questions you need answered. Run the prompt above for your own region. Then write what a legal expert must confirm before you act on the result. Save the question list and the list for the expert.",
+     "src": [
+      "Your turn: Write a list of the compliance questions you need answered. Run the prompt above for your own region. Then write what a legal expert must confirm before you act on the result. Paste the question list and the list for the expert."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: Always double-check critical facts with trusted sources.",
+     "src": [
+      "Hint if stuck: Always double-check critical facts with trusted sources."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Experts",
+   "p": "Seek expert review for legal, medical, or financial advice.",
+   "on": [
+    "b1",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Expert review for legal advice",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "Seek expert review for legal, medical, or financial advice.",
+   "d": "Seek expert review for legal, medical, or financial advice.",
+   "dsrc": [
+    "Seek expert review for legal, medical, or financial advice."
+   ],
+   "pk": [
+    "b1",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "India penalties. The same page says penalties can reach 250 crore rupees for failing to keep reasonable security safeguards.",
+      "New York City. The city's DCWP page says it began enforcing Local Law 144 on 5 July 2023. The law covers automated employment decision tools and needs a bias audit."
+     ],
+     "src": [
+      "India penalties. The same page says penalties can reach 250 crore rupees for failing to keep reasonable security safeguards.",
+      "New York City. The city's DCWP page says it began enforcing Local Law 144 on 5 July 2023. The law covers automated employment decision tools and needs a bias audit."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Worked example (made up). Row: \"Data rules, country X, new notice duty, from 1 July (made up), affects all employers, link, ask counsel about contractors.\"",
+      "Self-check. Ask yourself: \"Did I open the link and find this fact on the page?\" If not, mark it unverified."
+     ],
+     "src": [
+      "Worked example (made up). Row: \"Data rules, country X, new notice duty, from 1 July (made up), affects all employers, link, ask counsel about contractors.\"",
+      "Self-check. Ask yourself: \"Did I open the link and find this fact on the page?\" If not, mark it unverified."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "A list of questions was written",
+      "The answer has links to official sources",
+      "A list for the legal expert was written",
+      "Nothing was acted on before expert review",
+      "My Before and My After were compared"
+     ],
+     "src": [
+      "A list of questions was written",
+      "The answer has links to official sources",
+      "A list for the legal expert was written",
+      "Nothing was acted on before expert review",
+      "My Before and My After were compared"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: your compliance question list, and your My Before and My After comparison.",
+     "src": [
+      "Keep in your work kit: your compliance question list, and your My Before and My After comparison."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "What does the prompt ask Claude to provide?",
+   "o": [
+    "Links to official sources, summarized in plain language.",
+    "Jokes about the law.",
+    "A list of passwords."
+   ],
+   "ok": 0,
+   "why": "Provide links to official sources and summarize in plain language."
+  },
+  {
+   "q": "What does the guide say to seek for legal advice?",
+   "o": [
+    "Expert review",
+    "A shorter prompt",
+    "A new app"
+   ],
+   "ok": 0,
+   "why": "Seek expert review for legal, medical, or financial advice."
+  },
+  {
+   "q": "What should you do with a research summary about laws?",
+   "o": [
+    "Open the sources, verify, then ask legal to confirm",
+    "Act on it at once",
+    "Trust the AI's memory"
+   ],
+   "ok": 0,
+   "why": "A summary is not legal advice."
+  }
+ ],
+ "sk": {
+  "tpl": "arc",
+  "N": [
+   [
+    "Question",
+    "yel",
+    ""
+   ],
+   [
+    "Sources",
+    "blue",
+    ""
+   ],
+   [
+    "Table",
+    "org",
+    ""
+   ],
+   [
+    "Experts",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Latest compliance changes",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Links to official sources",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Comparison table by region",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     3
+    ],
+    "pk": [
+     1,
+     3
+    ],
+    "tag": [
+     3,
+     "Expert review for legal advice",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

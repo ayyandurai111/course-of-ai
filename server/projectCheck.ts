@@ -34,7 +34,15 @@ export type Comparison = {
  * because an AI may list paths from the learner's folder instead of from the project folder.
  */
 export function compareFiles(expected: string[], found: string[]): Comparison {
-  const have = found.map((f) => ({ raw: f.trim().replace(/\\/g, "/").replace(/^(\.\/)+/, ""), key: normalizePath(f) })).filter((f) => f.key);
+  const have = found
+    .map((f) => ({
+      raw: f
+        .trim()
+        .replace(/\\/g, "/")
+        .replace(/^(\.\/)+/, ""),
+      key: normalizePath(f),
+    }))
+    .filter((f) => f.key);
   const matched: string[] = [];
   const missing: Comparison["missing"] = [];
   for (const name of expected) {
@@ -76,8 +84,17 @@ export function describeCheck(i: CheckInput): string {
       `Carry on: call open_lesson with just the course. Extra files in the learner's folder are fine.`
     );
   }
-  const shown = missing.slice(0, SHOW_MISSING).map((m) => (m.movedTo ? `- ${m.name} (a file with this name is at ${m.movedTo}: probably moved)` : `- ${m.name}`));
-  const more = missing.length > SHOW_MISSING ? `\n- ...and ${missing.length - SHOW_MISSING} more` : "";
+  const shown = missing
+    .slice(0, SHOW_MISSING)
+    .map((m) =>
+      m.movedTo
+        ? `- ${m.name} (a file with this name is at ${m.movedTo}: probably moved)`
+        : `- ${m.name}`,
+    );
+  const more =
+    missing.length > SHOW_MISSING
+      ? `\n- ...and ${missing.length - SHOW_MISSING} more`
+      : "";
   const list = `Missing:\n${shown.join("\n")}${more}`;
   const noneSent =
     i.foundCount === 0

@@ -22,7 +22,7 @@ GOOGLE_CLIENT_ID = "760232362746-7rvvfqboatrntbfh8cp8kt8s0v4294er.apps.googleuse
 # Paid courses (Razorpay). The Key ID is public (the payment box needs it). Leave it empty to keep payments off.
 # Before going live, replace this with your rzp_live_ Key ID.
  
-RAZORPAY_KEY_ID = "rzp_test_U3VFs7943F1qc1"
+RAZORPAY_KEY_ID = "rzp_test_UCFYX4u1B6lvVa"
 # Secrets (never write them here), set in the Cloudflare dashboard or with `npx wrangler pages secret put NAME`:
 #   BETTER_AUTH_SECRET (a long random string: `openssl rand -base64 32`), GOOGLE_CLIENT_SECRET, ADMIN_EMAILS,
 #   RAZORPAY_KEY_SECRET and RAZORPAY_WEBHOOK_SECRET (see docs/PAYMENTS.md).

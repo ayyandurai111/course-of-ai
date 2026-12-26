@@ -1,0 +1,414 @@
+{
+  "t": "Contextual chunks",
+  "sub": "Give every chunk a note, so it is clear alone.",
+  "min": 6,
+  "learn": [
+    "Why 'it' breaks search",
+    "A model writes one note per chunk",
+    "Do it once, at index time"
+  ],
+  "ml": [
+    "Note",
+    "Cost",
+    "Search"
+  ],
+  "N": {
+    "0": [
+      75,
+      70,
+      "p",
+      "Chunk",
+      "yel"
+    ],
+    "1": [
+      75,
+      250,
+      "d",
+      "Document",
+      "blue"
+    ],
+    "2": [
+      270,
+      160,
+      "m",
+      "Model",
+      "pur"
+    ],
+    "3": [
+      460,
+      160,
+      "g",
+      "Index",
+      "org"
+    ]
+  },
+  "E": {
+    "a": [
+      "0",
+      "2"
+    ],
+    "b": [
+      "1",
+      "2"
+    ],
+    "c": [
+      "2",
+      "3"
+    ]
+  },
+  "S": [
+    {
+      "t": "Who is it?",
+      "p": "Nobody can tell what 'it' is.",
+      "on": [
+        "0"
+      ],
+      "ed": [],
+      "pk": [
+        "0",
+        "0"
+      ],
+      "bub": [
+        "0",
+        "It takes 2 to 4 days.",
+        "bad"
+      ],
+      "m": [
+        "None",
+        "—",
+        "Can't find"
+      ],
+      "src": "It takes 2 to 4 days.",
+      "d": "A chunk says it takes two to four days, and nobody can tell what it is: a refund, a delivery, a repair. A search for how long a refund takes may never find it, because the chunk does not say the word refund.",
+      "dsrc": [
+        "Nobody can tell what",
+        "may never find this chunk, because the chunk does not say the word"
+      ],
+      "deep": [
+        {
+          "h": "A chunk that says it",
+          "p": "A chunk says that it takes 2 to 4 days. Is it a refund? A delivery? A repair?",
+          "src": [
+            "Nobody can tell what",
+            "Is it a refund? A delivery? A repair?"
+          ]
+        },
+        {
+          "h": "The rule",
+          "p": "A chunk should carry its own context, because search cannot see the rest of the document.",
+          "src": [
+            "A chunk should carry its own context, because search cannot see the rest of the document."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Send the chunk",
+      "p": "The model writes one short sentence for each chunk.",
+      "on": [
+        "0",
+        "2"
+      ],
+      "ed": [
+        "a"
+      ],
+      "pk": [
+        "0",
+        "2"
+      ],
+      "bub": [
+        "2",
+        "Chunk goes in",
+        ""
+      ],
+      "m": [
+        "None",
+        "—",
+        "Can't find"
+      ],
+      "src": "writes one short sentence for each chunk",
+      "d": "A model writes one short sentence for each chunk. That costs one model call per chunk.",
+      "dsrc": [
+        "writes one short sentence for each chunk",
+        "This costs one model call per chunk."
+      ],
+      "deep": [
+        {
+          "h": "One note for each chunk",
+          "p": "A model writes one short sentence for each chunk, so each chunk is clear on its own.",
+          "src": [
+            "writes one short sentence for each chunk"
+          ]
+        },
+        {
+          "h": "The cost",
+          "p": "This costs one model call per chunk. So a big folder can take minutes and may meet the rate limit (429 means slow down).",
+          "src": [
+            "This costs one model call per chunk.",
+            "429 means slow down"
+          ]
+        },
+        {
+          "h": "Start clean",
+          "p": "Delete var/rag.db first so you start clean, then build the index with the contextual option.",
+          "src": [
+            "Delete `var/rag.db` first so you start clean."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Show the document",
+      "p": "The model reads the first 6000 characters.",
+      "on": [
+        "1",
+        "2"
+      ],
+      "ed": [
+        "b"
+      ],
+      "pk": [
+        "1",
+        "2"
+      ],
+      "bub": [
+        "2",
+        "First 6000 characters",
+        ""
+      ],
+      "m": [
+        "Writing",
+        "—",
+        "Can't find"
+      ],
+      "src": "a model reads the whole document",
+      "d": "The model reads the whole document, the first 6000 characters, so it knows what each chunk is about.",
+      "dsrc": [
+        "a model reads the whole document (the first 6000 characters)"
+      ],
+      "deep": [
+        {
+          "h": "What the model reads",
+          "p": "A model reads the whole document (the first 6000 characters) before it writes each note.",
+          "src": [
+            "a model reads the whole document (the first 6000 characters)"
+          ]
+        },
+        {
+          "h": "Why the whole document",
+          "p": "The chunk alone is unclear. The document around it tells the model what the chunk is about.",
+          "src": [
+            "search cannot see the rest of the document."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Write the note",
+      "p": "The note goes in front of the chunk.",
+      "on": [
+        "2",
+        "3"
+      ],
+      "ed": [
+        "c"
+      ],
+      "pk": [
+        "2",
+        "3"
+      ],
+      "bub": [
+        "3",
+        "About how long refunds take",
+        "good"
+      ],
+      "m": [
+        "Written",
+        "—",
+        "—"
+      ],
+      "src": "This chunk is about how long refunds take, from the refund policy",
+      "d": "The note goes in front of the chunk text before we embed it and before keyword search. A chunk should carry its own context, because search cannot see the rest of the document.",
+      "dsrc": [
+        "That note goes in front of the chunk text before we embed it and before keyword search.",
+        "A chunk should carry its own context, because search cannot see the rest of the document."
+      ],
+      "deep": [
+        {
+          "h": "What the note looks like",
+          "p": "The note is a short sentence, such as: This chunk is about how long refunds take, from the refund policy.",
+          "src": [
+            "This chunk is about how long refunds take, from the refund policy."
+          ]
+        },
+        {
+          "h": "Before and after",
+          "li": [
+            "Before: it takes 2 to 4 days.",
+            "After: This chunk is about how long refunds take, from the refund policy. It takes 2 to 4 days."
+          ],
+          "src": [
+            "It takes 2 to 4 days.",
+            "That note goes in front of the chunk text before we embed it and before keyword search."
+          ]
+        },
+        {
+          "h": "Writing the context note",
+          "p": "A chunk cut from the middle of a document often loses what it was about. The sentence The limit is 30 days could belong to returns, warranty or trial periods. The fix is to ask a model, once per chunk, to write one short sentence that places the chunk in its document, and to put that sentence in front of the chunk before embedding.",
+          "code": "def context_note(document_text, chunk):\n    prompt = (f\"<document>\\n{document_text}\\n</document>\\n\"\n              f\"<chunk>\\n{chunk}\\n</chunk>\\n\"\n              \"Write one short sentence that says what this chunk is about \"\n              \"within the whole document. Reply with the sentence only.\")\n    return ask_model(prompt)\n\ntext_to_embed = context_note(doc, chunk) + \"\\n\" + chunk\n# 'This is from the Returns Policy, about the return window. The limit is 30 days...'",
+          "after": "The note is stored with the chunk, and the search then finds it by what the chunk is about, not only by its own words. Keep this code with the other code that prepares documents."
+        }
+      ]
+    },
+    {
+      "t": "Now it is found",
+      "p": "Both kinds of search see the word refund.",
+      "on": [
+        "3"
+      ],
+      "ed": [],
+      "pk": [
+        "3",
+        "3"
+      ],
+      "bub": [
+        "3",
+        "Search sees the word refund",
+        "good"
+      ],
+      "m": [
+        "Written",
+        "—",
+        "Found"
+      ],
+      "src": "Now both search by meaning and keyword search can see the word",
+      "d": "Now both search by meaning and keyword search can see the word refund, so the chunk can be found.",
+      "dsrc": [
+        "Now both search by meaning and keyword search can see the word"
+      ],
+      "deep": [
+        {
+          "h": "When it helps most",
+          "p": "It helps most when chunks say it, this or the above. Chunks that already name their subject gain little.",
+          "src": [
+            "It helps most when chunks say",
+            "Chunks that already name their subject gain little."
+          ]
+        },
+        {
+          "h": "Check the notes",
+          "p": "A model can write a wrong note, and a wrong note sends searches to the wrong place. Read a sample by eye.",
+          "src": [
+            "A model can write a wrong note, and a wrong note sends searches to the wrong place.",
+            "Read a sample by eye."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Do it once",
+      "p": "One model call per chunk, when you build the index.",
+      "on": [
+        "3"
+      ],
+      "ed": [],
+      "pk": [
+        "3",
+        "3"
+      ],
+      "bub": [
+        "3",
+        "Once, at index time",
+        "good"
+      ],
+      "m": [
+        "Written",
+        "One per chunk",
+        "Found"
+      ],
+      "src": "So do it once, when you build the index",
+      "d": "Do it once, when you build the index, not at question time. It is one model call per chunk, so 500 chunks means 500 calls.",
+      "dsrc": [
+        "So do it once, when you build the index, not at question time.",
+        "so 500 chunks means 500 calls"
+      ],
+      "deep": [
+        {
+          "h": "What comes next",
+          "p": "Sometimes the problem is the opposite. A small chunk matches well but is too short to answer. The lesson Parent-Child Chunks fixes that.",
+          "src": [
+            "A small chunk matches well but is too short to answer"
+          ]
+        },
+        {
+          "h": "Break it: check the notes",
+          "li": [
+            "Print a few notes and read them. Are they correct? A wrong note is worse than no note, because it sends searches to the wrong place.",
+            "Ask the question that used to fail, the one that depended on the missing context, and see whether it works now.",
+            "Delete the index file, rebuild without the context step, and compare the answers. This proves the notes were the cause of the improvement.",
+            "Remember that the notes are made once, when you build the index, because they cost one model call per chunk. Do not make them again on every question."
+          ]
+        }
+      ]
+    }
+  ],
+  "Q": [
+    {
+      "q": "When do we write the notes?",
+      "o": [
+        "At question time",
+        "Every time you search",
+        "Once, when you build the index"
+      ],
+      "ok": 2,
+      "why": "Right. It is one model call per chunk."
+    },
+    {
+      "q": "Why can search miss the chunk 'It takes 2 to 4 days.'?",
+      "o": [
+        "It is too long",
+        "Nobody can tell what 'it' is",
+        "It has no numbers"
+      ],
+      "ok": 1,
+      "why": "Right. The chunk never says the word refund."
+    },
+    {
+      "q": "Which chunks gain the most from a note?",
+      "o": [
+        "Chunks that already name their subject",
+        "Chunks that say it, this or the above",
+        "Empty chunks"
+      ],
+      "ok": 1,
+      "why": "Right. It helps most when chunks say it, this or the above."
+    },
+    {
+      "q": "Why read a sample of the notes?",
+      "o": [
+        "A wrong note sends searches to the wrong place",
+        "Notes are very long",
+        "Notes cost nothing"
+      ],
+      "ok": 0,
+      "why": "Right. A model can write a wrong note."
+    }
+  ],
+  "terms": [
+    {
+      "w": "Contextual note",
+      "d": "A one-sentence note added to every chunk before it is indexed, so each chunk is clear on its own.",
+      "src": "Add a one-sentence note to every chunk before it is indexed, so each chunk is clear on its own."
+    },
+    {
+      "w": "Index time",
+      "d": "The moment you build the index. The notes are written once, then, not at question time.",
+      "src": "do it once, when you build the index, not at question time"
+    },
+    {
+      "w": "Wrong note",
+      "d": "A model can write one, and it sends searches to the wrong place. Read a sample by eye.",
+      "src": "A model can write a wrong note, and a wrong note sends searches to the wrong place."
+    }
+  ]
+}

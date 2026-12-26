@@ -1,0 +1,355 @@
+{
+  "t": "Streaming",
+  "sub": "Show progress while the agent works.",
+  "min": 6,
+  "ml": [
+    "Step",
+    "At",
+    "Status"
+  ],
+  "N": {
+    "a": [
+      80,
+      80,
+      "q",
+      "Question",
+      "blue"
+    ],
+    "b": [
+      300,
+      80,
+      "m",
+      "Agent",
+      "pur"
+    ],
+    "c": [
+      520,
+      80,
+      "o",
+      "Chunks",
+      "org"
+    ],
+    "d": [
+      300,
+      250,
+      "a",
+      "Screen",
+      "acc2"
+    ]
+  },
+  "E": {
+    "e1": [
+      "a",
+      "b"
+    ],
+    "e2": [
+      "b",
+      "c"
+    ],
+    "e3": [
+      "c",
+      "d"
+    ]
+  },
+  "S": [
+    {
+      "t": "Ask",
+      "p": "A silent screen looks broken.",
+      "on": [
+        "a",
+        "b"
+      ],
+      "ed": [
+        "e1"
+      ],
+      "pk": [
+        "a",
+        "b"
+      ],
+      "bub": [
+        "b",
+        "Anyone there?",
+        ""
+      ],
+      "m": [
+        "Ask",
+        "Agent",
+        "Running"
+      ],
+      "src": "The customer thinks it is broken",
+      "d": "For twenty seconds the screen shows nothing, because the agent is searching, reading and writing. The customer thinks it is broken and closes the page. The agent was not slow. It just said nothing.",
+      "dsrc": [
+        "The customer thinks it is broken and closes the page.",
+        "The agent was not slow. It just said nothing."
+      ],
+      "deep": [
+        {
+          "h": "What streaming shows",
+          "p": "The answer appears word by word, and progress appears while a tool works.",
+          "src": [
+            "the answer appears word by word"
+          ]
+        },
+        {
+          "h": "Same time, shorter wait",
+          "p": "The total time does not change. The wait just feels shorter.",
+          "src": [
+            "but the wait feels much shorter"
+          ]
+        },
+        {
+          "h": "Two layers",
+          "p": "Stream modes are the classic way. Event streaming is recommended for new apps. Both come from LangGraph.",
+          "src": [
+            "There are two layers"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Stream",
+      "p": "Chunks arrive while the agent runs.",
+      "on": [
+        "b",
+        "c"
+      ],
+      "ed": [
+        "e2"
+      ],
+      "pk": [
+        "b",
+        "c"
+      ],
+      "bub": [
+        "c",
+        "stream",
+        ""
+      ],
+      "m": [
+        "Stream",
+        "Chunks",
+        "Running"
+      ],
+      "src": "gives you chunks while the agent runs",
+      "d": "agent.stream gives you chunks while the agent runs. The stream_mode says what the chunks hold.",
+      "dsrc": [
+        "gives you chunks while the agent runs",
+        "The stream_mode says what the chunks hold:"
+      ],
+      "deep": [
+        {
+          "h": "Choose a mode",
+          "li": [
+            "values: the whole state after each step",
+            "updates: only what changed",
+            "messages: the model words as written",
+            "custom: what you send from a tool"
+          ],
+          "src": [
+            "The whole state after every step",
+            "Only what each step changed"
+          ]
+        },
+        {
+          "h": "Several at once",
+          "p": "Pass a list of modes. Each item is then a pair of mode and chunk, so check the mode.",
+          "src": [
+            "You can pass a **list** of modes"
+          ]
+        },
+        {
+          "h": "Event streaming",
+          "p": "stream_events with version v3 returns a run object. Read messages, values, output or subagents on their own. interleave reads several in one loop, and astream_events is async.",
+          "src": [
+            "returns a **run object with typed projections**"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Show",
+      "p": "Print each piece at once.",
+      "on": [
+        "c",
+        "d"
+      ],
+      "ed": [
+        "e3"
+      ],
+      "pk": [
+        "c",
+        "d"
+      ],
+      "bub": [
+        "d",
+        "flush=True",
+        ""
+      ],
+      "m": [
+        "Show",
+        "Screen",
+        "Running"
+      ],
+      "src": "Print with `flush=True`",
+      "d": "Streaming shows what is happening as it happens: the answer appears word by word. When you print, use flush so the terminal does not wait for a full line.",
+      "dsrc": [
+        "Streaming shows what is happening as it happens: the answer appears word by word, and progress appears while a tool works.",
+        "Print with flush=True, or the terminal waits for a full line."
+      ],
+      "deep": [
+        {
+          "h": "Flush your prints",
+          "p": "Without flush the terminal waits for a full line.",
+          "src": [
+            "or the terminal waits for a full line"
+          ]
+        },
+        {
+          "h": "Empty pieces",
+          "p": "A call that only asks for a tool has no text, so some messages are empty.",
+          "src": [
+            "so a stream of messages can contain empty ones"
+          ]
+        },
+        {
+          "h": "On the web",
+          "p": "Send each piece to the browser with server-sent events or a websocket, and the browser appends it.",
+          "src": [
+            "and the browser appends it"
+          ]
+        },
+        {
+          "h": "Guardrail care",
+          "p": "A filter that runs after the model finishes cannot take back shown words. Test your setup.",
+          "src": [
+            "cannot take back words that were already shown"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Slow tool",
+      "p": "It can report its own progress.",
+      "on": [
+        "c"
+      ],
+      "ed": [],
+      "pk": [
+        "c",
+        "c"
+      ],
+      "bub": [
+        "c",
+        "Still working",
+        "bad"
+      ],
+      "m": [
+        "Slow tool",
+        "Chunks",
+        "Watch out"
+      ],
+      "src": "A slow tool can report its progress",
+      "d": "A slow tool can report its progress. Inside the tool you call get_stream_writer, and each message you pass to it appears in the custom stream. Outside a streaming run there is no writer, so a careful tool stays quiet.",
+      "dsrc": [
+        "A slow tool can report its progress.",
+        "Each message you pass to it appears in the",
+        "Outside a streaming run there is no writer, so a careful tool handles that case and stays quiet."
+      ],
+      "deep": [
+        {
+          "h": "Report progress",
+          "p": "Inside a tool, get_stream_writer gives a function. Its messages show in the custom stream. Outside streaming there is no writer, so handle that.",
+          "src": [
+            "gives you a function",
+            "so a careful tool handles that case and stays quiet"
+          ]
+        },
+        {
+          "h": "Two ways to stream, and how to print them",
+          "p": "Streaming shows work while it happens. With stream_mode set to messages, you receive the model's answer in small pieces of text, so a chat window can type along. With updates, you receive one event each time a step finishes, such as the model finishing or a tool returning. You can ask for several modes at once, and each item arrives labeled with its mode.",
+          "code": "for mode, chunk in agent.stream(inputs, stream_mode=[\"updates\", \"messages\", \"custom\"]):\n    if mode == \"messages\":\n        piece, meta = chunk\n        print(text_of(piece), end=\"\", flush=True)      # words as they come\n    elif mode == \"updates\":\n        print(\"step finished:\", list(chunk))            # 'model' or 'tools'\n    elif mode == \"custom\":\n        print(\"progress:\", chunk)",
+          "after": "A small helper such as text_of is needed because a streamed piece can be empty, or can hold a tool request instead of text. A second helper can turn each chunk into one tidy line for a screen. Keep both in a module of their own, so every program formats streams the same way."
+        },
+        {
+          "h": "Slow tools: custom progress, and why the first call is silent",
+          "p": "A tool that takes a while is a problem for a streaming screen, because nothing arrives until it returns. A tool can send its own progress while it works, using a stream writer. Those events arrive in the custom mode.",
+          "code": "from langgraph.config import get_stream_writer\n\n@tool\ndef scan_folder(folder: str) -> str:\n    \"\"\"Scan a folder slowly and count the files.\"\"\"\n    write = get_stream_writer()\n    for i, part in enumerate(parts, start=1):\n        write({\"progress\": f\"{i}/{len(parts)}\"})\n        ...\n    return \"done\"",
+          "li": [
+            "Watch the first call in a token stream. It is often silent for a moment, because the model is deciding to use a tool and no words are being written yet.",
+            "In a run that streams several modes, you can see three kinds of events together: steps from updates, progress from custom and words from messages.",
+            "Remove the custom mode from the request and watch the progress lines disappear. The tool still sends them, but nobody is listening."
+          ]
+        }
+      ]
+    }
+  ],
+  "learn": [
+    "Ask",
+    "Stream",
+    "Show"
+  ],
+  "Q": [
+    {
+      "q": "What does stream_mode choose?",
+      "o": [
+        "What the chunks hold",
+        "The model price",
+        "The thread name"
+      ],
+      "ok": 0,
+      "why": "Right. What the chunks hold."
+    },
+    {
+      "q": "What can a list of stream modes give?",
+      "o": [
+        "Two models",
+        "A saved file",
+        "Pairs of mode and chunk"
+      ],
+      "ok": 2,
+      "why": "Right. Pairs of mode and chunk."
+    },
+    {
+      "q": "Why can a stream of messages contain empty ones?",
+      "o": [
+        "The model crashed",
+        "A model call that only asks for a tool has no text",
+        "Tool results are always empty"
+      ],
+      "ok": 1,
+      "why": "Right. A model call that only asks for a tool has no text."
+    },
+    {
+      "q": "Which mode gives only what each step changed?",
+      "o": [
+        "values",
+        "messages",
+        "updates"
+      ],
+      "ok": 2,
+      "why": "Right. updates gives only what each step changed."
+    }
+  ],
+  "terms": [
+    {
+      "w": "Streaming",
+      "d": "Shows what is happening as it happens, so the wait feels much shorter.",
+      "src": "Streaming shows what is happening as it happens"
+    },
+    {
+      "w": "stream_mode",
+      "d": "Says what each chunk holds: values, updates, messages or custom.",
+      "src": "The stream_mode says what the chunks hold"
+    },
+    {
+      "w": "get_stream_writer",
+      "d": "Gives a tool a function for reporting its own progress.",
+      "src": "A slow tool can report its progress."
+    },
+    {
+      "w": "Event streaming",
+      "d": "Returns a run object with typed projections, instead of one stream you sort by mode.",
+      "src": "returns a run object with typed projections"
+    }
+  ]
+}

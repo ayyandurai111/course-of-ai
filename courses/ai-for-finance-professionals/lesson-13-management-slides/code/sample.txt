@@ -1,0 +1,15 @@
+SAMPLE VARIANCE SUMMARY (made up, rupees). Cost centre 410, November. Threshold: over 10% or 50000.
+Total: budget 585000, actual 667000, variance +82000 (+14.0%)
+Travel: +48000 (+40%)
+Outsourced services: +61000 (+67.8%)
+Recruitment fees: -40000 (-100%)
+Office supplies: +6000 (+24%)
+Not material: Software -5%, Marketing +7%, Training -10.0%
+
+KNOWN ONE-TIMERS
+- Travel: annual sales meeting, 41000, will not repeat.
+- Outsourced services: new contract started in November. Budget assumed December. From December the budget includes it.
+Reasons not known: Recruitment fees, Office supplies.
+
+LAST QUARTER'S DECK LAYOUT
+Slide 1: title, one big number, one sentence. Slide 2: chart left, three bullets right. Slide 3: two columns, risks and next steps.

@@ -1,0 +1,8 @@
+{
+  "title": "ML Algorithms and Data",
+  "description": "The classic algorithms and the data work around them: neighbours, Bayes, trees, ensembles, SVM, cleaning, encoding, features and leakage.",
+  "category": "ml-dl-engineer",
+  "topics": ["Algorithms", "Ensembles", "Data preparation"],
+  "published": false,
+  "sort": 2
+}

@@ -1,0 +1,7 @@
+SAMPLE INCIDENT LOG (made up)
+9:02 Task started: summarise supplier sheet.
+9:05 Opened the supplier sheet.
+9:08 Opened a bank site (not in the task).
+9:09 Asked for a one-time code.
+9:10 Drafted an email to the supplier list.
+9:12 User stopped the task.

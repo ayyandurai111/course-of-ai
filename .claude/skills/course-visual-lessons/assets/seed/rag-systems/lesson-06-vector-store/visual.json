@@ -1,0 +1,185 @@
+{
+ "t": "Vector store",
+ "sub": "At small size, rows plus a loop.",
+ "N": {
+  "0": [
+   90,
+   60,
+   "q",
+   "Chunks",
+   "blue"
+  ],
+  "1": [
+   300,
+   160,
+   "r",
+   "SQLite",
+   "yel"
+  ],
+  "2": [
+   90,
+   260,
+   "m",
+   "Question",
+   "org"
+  ],
+  "3": [
+   510,
+   160,
+   "a",
+   "Top k",
+   "pur"
+  ]
+ },
+ "E": {
+  "13": [
+   "1",
+   "3"
+  ],
+  "21": [
+   "2",
+   "1"
+  ],
+  "01": [
+   "0",
+   "1"
+  ]
+ },
+ "S": [
+  {
+   "t": "Save the rows",
+   "p": "Each row has the text, its vector and its source.",
+   "on": [
+    "0",
+    "1"
+   ],
+   "ed": [
+    "01"
+   ],
+   "pk": [
+    "0",
+    "1"
+   ],
+   "bub": [
+    "1",
+    "text + vector + source",
+    ""
+   ],
+   "m": [
+    "Saving",
+    "0",
+    "0"
+   ],
+   "src": "Each row holds an id, the chunk text, its vector"
+  },
+  {
+   "t": "A question arrives",
+   "p": "The question is turned into a vector too.",
+   "on": [
+    "2",
+    "2"
+   ],
+   "ed": [],
+   "pk": [
+    "2",
+    "2"
+   ],
+   "bub": [
+    "2",
+    "Tent returns?",
+    ""
+   ],
+   "m": [
+    "Stored",
+    "0",
+    "0"
+   ],
+   "src": "embed the question"
+  },
+  {
+   "t": "Compare with every row",
+   "p": "A simple loop scores each stored chunk.",
+   "on": [
+    "2",
+    "1"
+   ],
+   "ed": [
+    "21"
+   ],
+   "pk": [
+    "2",
+    "1"
+   ],
+   "bub": [
+    "1",
+    "Scoring all rows",
+    ""
+   ],
+   "m": [
+    "Stored",
+    "All",
+    "0"
+   ],
+   "src": "compare it with every stored vector"
+  },
+  {
+   "t": "Keep the best few",
+   "p": "Sort by score and keep the top k. Very large data needs a real vector database.",
+   "on": [
+    "2",
+    "3"
+   ],
+   "ed": [
+    "13"
+   ],
+   "pk": [
+    "1",
+    "3"
+   ],
+   "bub": [
+    "3",
+    "Best 3 chunks",
+    "good"
+   ],
+   "m": [
+    "Stored",
+    "All",
+    "3"
+   ],
+   "src": "sort by score and keep the top k"
+  }
+ ],
+ "Q": [
+  {
+   "q": "What is in each row?",
+   "o": [
+    "Text, vector and details",
+    "Only the answer",
+    "The whole model"
+   ],
+   "ok": 0,
+   "why": "Yes. A store is just rows."
+  },
+  {
+   "q": "When do you need a real vector database?",
+   "o": [
+    "For ten chunks",
+    "For hundreds of thousands of chunks",
+    "Never"
+   ],
+   "ok": 1,
+   "why": "Right."
+  }
+ ],
+ "min": 6,
+ "ml": [
+  "Rows",
+  "Searched",
+  "Kept"
+ ],
+ "learn": [
+  "A question arrives",
+  "Compare with every row",
+  "Keep the best few"
+ ]
+}

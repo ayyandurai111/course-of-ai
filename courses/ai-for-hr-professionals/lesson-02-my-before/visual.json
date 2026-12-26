@@ -1,0 +1,443 @@
+{
+ "t": "Your HR Work, With an AI Helper",
+ "sub": "Decisions about people stay with you.",
+ "min": 5,
+ "learn": [
+  "Safe start: Protect information",
+  "Hiring: One full kit",
+  "Onboarding: To the first review"
+ ],
+ "ml": [
+  "Safe start",
+  "Hiring",
+  "Onboarding"
+ ],
+ "N": {
+  "b0": [
+   70,
+   160,
+   "lock",
+   "Safe start",
+   "yel"
+  ],
+  "b1": [
+   220,
+   160,
+   "d",
+   "Hiring",
+   "blue"
+  ],
+  "b2": [
+   370,
+   160,
+   "heart",
+   "Onboarding",
+   "org"
+  ],
+  "b3": [
+   520,
+   160,
+   "a",
+   "Answers",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Safe start",
+   "p": "Use AI while keeping employee information safe.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Employee information stays safe",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Open",
+    "Open"
+   ],
+   "src": "Use AI while keeping employee information safe.",
+   "d": "Use AI while keeping employee information safe.",
+   "dsrc": [
+    "Use AI while keeping employee information safe."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "This course follows one employee's journey, from hiring to the first review. One rule from the guide we start with: Decisions about people stay with you.",
+     "src": [
+      "This course follows one employee's journey, from hiring to the first review. One rule from the guide we start with: Decisions about people stay with you."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "Compare. Do the same task again at the end and compare before and after.",
+      "Practice data. Use imaginary data only."
+     ],
+     "src": [
+      "Compare. Do the same task again at the end and compare before and after.",
+      "Practice data. Use imaginary data only."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Why this course is built around one journey. HR work is a chain: a role spec feeds the job post, the job post feeds screening, screening feeds the offer, the offer feeds onboarding. If each document is written separately, they drift apart. Following one person end to end teaches you to keep them consistent.",
+      "The three jobs AI does well in HR. Drafting (first versions), summarising (long text into short), and checking (does this match that). The three jobs it should not do alone: judging a person, handling secrets, and giving final legal advice.",
+      "Why \"My Before\" matters. Without a baseline you cannot tell if AI really saved time or quality. Note how long the task took and what you disliked about the result. At the end, compare time, quality and effort."
+     ],
+     "src": [
+      "Why this course is built around one journey. HR work is a chain: a role spec feeds the job post, the job post feeds screening, screening feeds the offer, the offer feeds onboarding. If each document is written separately, they drift apart. Following one person end to end teaches you to keep them consistent.",
+      "The three jobs AI does well in HR. Drafting (first versions), summarising (long text into short), and checking (does this match that). The three jobs it should not do alone: judging a person, handling secrets, and giving final legal advice.",
+      "Why \"My Before\" matters. Without a baseline you cannot tell if AI really saved time or quality. Note how long the task took and what you disliked about the result. At the end, compare time, quality and effort."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Hiring",
+   "p": "A full hiring kit for one open role.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "A full hiring kit",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Open"
+   ],
+   "src": "A full hiring kit for one open role.",
+   "d": "A full hiring kit for one open role.",
+   "dsrc": [
+    "A full hiring kit for one open role."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Three parts. The Claude Academy HR tutorial builds the work in three parts: a one-time setup, a first real task finished with your team, and a saved skill you reuse.",
+      "Known task first. The tutorial says to pick a task you have done before. Then you can judge the result against what you know."
+     ],
+     "src": [
+      "Three parts. The Claude Academy HR tutorial builds the work in three parts: a one-time setup, a first real task finished with your team, and a saved skill you reuse.",
+      "Known task first. The tutorial says to pick a task you have done before. Then you can judge the result against what you know."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Worked example (made up). Task: write a rejection email. Before: 20 minutes, sounds cold. After: 5 minutes, a warm draft you edit for 3 minutes.",
+      "Common mistake. Using real names in practice. Always use invented ones.",
+      "Method: set up your baseline in four steps. 1) Pick one task you do every month. 2) Do it with AI the way you do it today, with no special prompt. 3) Write down minutes spent and what you disliked. 4) Save the prompt and the answer. Use only made-up names."
+     ],
+     "src": [
+      "Worked example (made up). Task: write a rejection email. Before: 20 minutes, sounds cold. After: 5 minutes, a warm draft you edit for 3 minutes.",
+      "Common mistake. Using real names in practice. Always use invented ones.",
+      "Method: set up your baseline in four steps. 1) Pick one task you do every month. 2) Do it with AI the way you do it today, with no special prompt. 3) Write down minutes spent and what you disliked. 4) Save the prompt and the answer. Use only made-up names."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Onboarding",
+   "p": "From a new employee to the first review.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "New employee to first review",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "From a new employee to the first review.",
+   "d": "From a new employee to the first review.",
+   "dsrc": [
+    "From a new employee to the first review."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Employer rules first. OpenAI's guide on safe use says that if you use ChatGPT at work, your employer's AI rules come first.",
+      "Show your use. The same guide says that if your employer asks you to disclose AI use, keep chat links or logs so others can see what the AI added."
+     ],
+     "src": [
+      "Employer rules first. OpenAI's guide on safe use says that if you use ChatGPT at work, your employer's AI rules come first.",
+      "Show your use. The same guide says that if your employer asks you to disclose AI use, keep chat links or logs so others can see what the AI added."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Worked example (made up). Task: a reminder to managers about late timesheets. Before: 15 minutes, 3 edits, and the tone felt harsh. After the course: 6 minutes, 1 edit, and a friendly tone. Time fell by 9 minutes, and the quality note improved.",
+      "Self-check. Ask yourself: \"If this answer is wrong, who is affected?\" If a person could be harmed, check it twice and decide yourself."
+     ],
+     "src": [
+      "Worked example (made up). Task: a reminder to managers about late timesheets. Before: 15 minutes, 3 edits, and the tone felt harsh. After the course: 6 minutes, 1 edit, and a friendly tone. Time fell by 9 minutes, and the quality note improved.",
+      "Self-check. Ask yourself: \"If this answer is wrong, who is affected?\" If a person could be harmed, check it twice and decide yourself."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Think of one HR task you do often. Open a new chat with no earlier messages, ask for it the way you would today, and save the prompt and the answer as \"My Before\".",
+     "src": [
+      "Your turn: Think of one HR task you do often. Open a new chat without this course connected, ask for it the way you would today, and save the prompt and the answer as \"My Before\". Paste both here."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: No idea? Use the sample notes.",
+     "src": [
+      "Hint if stuck: No idea? Use the sample notes."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Answers",
+   "p": "The same, consistent answer to employee questions.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Consistent answers",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "The same, consistent answer to employee questions.",
+   "d": "The same, consistent answer to employee questions.",
+   "dsrc": [
+    "The same, consistent answer to employee questions."
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "AI can be wrong. The guide warns that ChatGPT can be inaccurate or outdated, so check critical facts with trusted sources."
+     ],
+     "src": [
+      "AI can be wrong. The guide warns that ChatGPT can be inaccurate or outdated, so check critical facts with trusted sources."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Red flags to stop on. A real name in the prompt. A real salary or health detail. A request to rank or judge a person. Stop, remove the detail, and ask again.",
+      "Mini-exercise. List three tasks from your week. Mark each one: draft, summarise, check, or decision about a person. The decisions stay with you."
+     ],
+     "src": [
+      "Red flags to stop on. A real name in the prompt. A real salary or health detail. A request to rank or judge a person. Stop, remove the detail, and ask again.",
+      "Mini-exercise. List three tasks from your week. Mark each one: draft, summarise, check, or decision about a person. The decisions stay with you."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "A real HR task was used",
+      "The prompt and answer are both saved",
+      "Only made-up names and numbers are used"
+     ],
+     "src": [
+      "A real HR task was used",
+      "The prompt and answer are both saved",
+      "Only made-up names and numbers are used"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: the My Before note.",
+     "src": [
+      "Keep in your work kit: the My Before note."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Which decisions stay with you?",
+   "o": [
+    "Decisions about people.",
+    "Decisions about file names.",
+    "Decisions about font colours."
+   ],
+   "ok": 0,
+   "why": "Decisions about people stay with you."
+  },
+  {
+   "q": "Why keep a My Before note?",
+   "o": [
+    "To compare it at the end of the course",
+    "To send it to the manager",
+    "To stop using AI"
+   ],
+   "ok": 0,
+   "why": "To compare it at the end of the course."
+  },
+  {
+   "q": "Why keep a \"My Before\" note?",
+   "o": [
+    "To compare time and quality at the end",
+    "To share it with candidates",
+    "To replace the course"
+   ],
+   "ok": 0,
+   "why": "Without a baseline you cannot tell whether AI really helped."
+  }
+ ],
+ "sk": {
+  "tpl": "matrix",
+  "N": [
+   [
+    "Safe start",
+    "yel",
+    ""
+   ],
+   [
+    "Hiring",
+    "blue",
+    "A full hiring kit"
+   ],
+   [
+    "Onboarding",
+    "org",
+    ""
+   ],
+   [
+    "Answers",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Employee information stays safe",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "A full hiring kit",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "New employee to first review",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2,
+     3
+    ],
+    "pk": [
+     2,
+     3
+    ],
+    "tag": [
+     3,
+     "Consistent answers",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

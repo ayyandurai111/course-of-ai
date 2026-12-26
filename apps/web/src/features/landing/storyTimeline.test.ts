@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
   ANCHORS,
+  HOLD,
+  anchorProgress,
+  holdAt,
   STORY_END,
   UN,
   WN,
@@ -37,5 +40,25 @@ describe("story timeline", () => {
     expect(windowAt(2.5, w)).toBe(1);
     expect(windowAt(3.5, w)).toBeCloseTo(0.5, 6);
     expect(windowAt(5, w)).toBe(0);
+  });
+});
+
+describe("the pause for scenes 06 and 07", () => {
+  it("holds story time still and runs its own 0..1 clock", () => {
+    for (const k of [0.1, 0.5, 0.9]) {
+      const n = HOLD.n + k * HOLD.length;
+      expect(storyTimeAt(n)).toBe(HOLD.at);
+      expect(holdAt(n)).toBeCloseTo(k, 6);
+    }
+    expect(holdAt(0)).toBe(0);
+    expect(holdAt(UN)).toBe(1);
+  });
+  it("starts where story time reaches HOLD.at, so nothing jumps", () => {
+    expect(storyTimeAt(HOLD.n)).toBeCloseTo(HOLD.at, 6);
+    expect(storyTimeAt(HOLD.n + HOLD.length)).toBeCloseTo(HOLD.at, 6);
+  });
+  it("keeps the new links between the courses and the how-it-works link", () => {
+    expect(anchorProgress("visual")).toBeGreaterThan(anchorProgress("courses"));
+    expect(anchorProgress("team")).toBeLessThan(anchorProgress("how"));
   });
 });

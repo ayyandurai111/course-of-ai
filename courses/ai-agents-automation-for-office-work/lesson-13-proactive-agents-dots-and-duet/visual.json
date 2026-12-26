@@ -1,0 +1,414 @@
+{
+ "t": "Proactive Agents: ChatGPT Dots and Claude Duet",
+ "sub": "Compare two proactive agents with the same five questions and set your own limits before you try one.",
+ "min": 5,
+ "learn": [
+  "Proactive",
+  "Claude Duet",
+  "ChatGPT dots"
+ ],
+ "ml": [
+  "Idea",
+  "Practice",
+  "Check"
+ ],
+ "N": {
+  "b0": [
+   70,
+   160,
+   "q",
+   "Proactive",
+   "blue"
+  ],
+  "b1": [
+   220,
+   160,
+   "r",
+   "Claude Duet",
+   "yel"
+  ],
+  "b2": [
+   370,
+   160,
+   "lock",
+   "ChatGPT dots",
+   "org"
+  ],
+  "b3": [
+   520,
+   160,
+   "a",
+   "Your line",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Proactive",
+   "p": "Proactive. A normal chat waits for you. A proactive agent checks the apps you connected and picks up work without being asked.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Proactive",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Open",
+    "Open"
+   ],
+   "src": "Proactive. A normal chat waits for you. A proactive agent checks the apps you connected and picks up work without being asked.",
+   "d": "Proactive. A normal chat waits for you. A proactive agent checks the apps you connected and picks up work without being asked.",
+   "dsrc": [
+    "Proactive. A normal chat waits for you. A proactive agent checks the apps you connected and picks up work without being asked."
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Duet status. Anthropic's December 10 2026 changelog says Duet left research preview and is available on Pro, Max, Ultra and Team plans. The Help Center says it is not yet available where the paid plan is billed in the EEA, the UK or Switzerland. On Team plans it turns on December 17 2026 unless an owner keeps it off.",
+      "Duet limits. It uses your normal plan limits. Proactive background work counts toward the weekly limit. It does not make phone calls or text other people.",
+      "Dots controls. OpenAI says dots start with built-in rules for when to act and when to ask, and Custom Rules let you allow an action, require approval or block it. Some tasks, such as changing a password, always stay with you."
+     ],
+     "src": [
+      "Duet status. Anthropic's December 10 2026 changelog says Duet left research preview and is available on Pro, Max, Ultra and Team plans. The Help Center says it is not yet available where the paid plan is billed in the EEA, the UK or Switzerland. On Team plans it turns on December 17 2026 unless an owner keeps it off.",
+      "Duet limits. It uses your normal plan limits. Proactive background work counts toward the weekly limit. It does not make phone calls or text other people.",
+      "Dots controls. OpenAI says dots start with built-in rules for when to act and when to ask, and Custom Rules let you allow an action, require approval or block it. Some tasks, such as changing a password, always stay with you."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Five questions for any agent. What can it read? What can it do? When does it ask? How do I stop it? Where do I see what it did?",
+      "Read first. Both products describe read-only or review-first behaviour for background work. Keep to it.",
+      "Worked example (made up). Duet: reads mail, drafts replies, asks before sending. Dots: reads connected apps in the background, you set rules. If you cannot answer \"where do I see what it did?\", do not turn it on."
+     ],
+     "src": [
+      "Five questions for any agent. What can it read? What can it do? When does it ask? How do I stop it? Where do I see what it did?",
+      "Read first. Both products describe read-only or review-first behaviour for background work. Keep to it.",
+      "Worked example (made up). Duet: reads mail, drafts replies, asks before sending. Dots: reads connected apps in the background, you set rules. If you cannot answer \"where do I see what it did?\", do not turn it on."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Claude Duet",
+   "p": "Claude Duet. Claude's proactive agent. It can send a morning brief, check your apps every few hours and ask before important actions such as sending an email or paying.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Claude Duet",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Open"
+   ],
+   "src": "Claude Duet. Claude's proactive agent. It can send a morning brief, check your apps every few hours and ask before important actions such as sending an email or paying.",
+   "d": "Claude Duet. Claude's proactive agent. It can send a morning brief, check your apps every few hours and ask before important actions such as sending an email or paying.",
+   "dsrc": [
+    "Claude Duet. Claude's proactive agent. It can send a morning brief, check your apps every few hours and ask before important actions such as sending an email or paying."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Dots view. OpenAI says you can follow progress, including background work, in Activity View and redirect the dot. It also says dots can make mistakes, so review consequential work.",
+      "Plans change. OpenAI's release notes say dots are available on ChatGPT Plus for people 18 and over in supported regions. These details change often, so check your own plan and country."
+     ],
+     "src": [
+      "Dots view. OpenAI says you can follow progress, including background work, in Activity View and redirect the dot. It also says dots can make mistakes, so review consequential work.",
+      "Plans change. OpenAI's release notes say dots are available on ChatGPT Plus for people 18 and over in supported regions. These details change often, so check your own plan and country."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Write your boundaries. One line each: it may read these apps, it may draft, it must ask before sending, it must never pay or delete.",
+      "Common mistake. Turning on an agent because it is new, before writing the five answers."
+     ],
+     "src": [
+      "Write your boundaries. One line each: it may read these apps, it may draft, it must ask before sending, it must never pay or delete.",
+      "Common mistake. Turning on an agent because it is new, before writing the five answers."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "ChatGPT dots",
+   "p": "ChatGPT dots. OpenAI's always-on agents. A dot has its own cloud computer, reaches ChatGPT, Slack and Teams, and does read-only background research when you are not working with it.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "ChatGPT dots",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "ChatGPT dots. OpenAI's always-on agents. A dot has its own cloud computer, reaches ChatGPT, Slack and Teams, and does read-only background research when you are not working with it.",
+   "d": "ChatGPT dots. OpenAI's always-on agents. A dot has its own cloud computer, reaches ChatGPT, Slack and Teams, and does read-only background research when you are not working with it.",
+   "dsrc": [
+    "ChatGPT dots. OpenAI's always-on agents. A dot has its own cloud computer, reaches ChatGPT, Slack and Teams, and does read-only background research when you are not working with it."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Its own computer. The Help Center says Duet works on its own computer in the cloud, so it can keep working after you close the app. Your main thread stays in one place, and separate channels share the same memory.",
+      "Tasks and Make. It has a Tasks tab, a to-do list you share with Duet, and finished work appears in a Make tab."
+     ],
+     "src": [
+      "Its own computer. The Help Center says Duet works on its own computer in the cloud, so it can keep working after you close the app. Your main thread stays in one place, and separate channels share the same memory.",
+      "Tasks and Make. It has a Tasks tab, a to-do list you share with Duet, and finished work appears in a Make tab."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Compare control, not features. A long feature list does not tell you who stays in charge. Compare approvals and stop controls.",
+      "Ask who pays the usage. Background work uses your plan limits, so a busy agent can use up your allowance."
+     ],
+     "src": [
+      "Compare control, not features. A long feature list does not tell you who stays in charge. Compare approvals and stop controls.",
+      "Ask who pays the usage. Background work uses your plan limits, so a busy agent can use up your allowance."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Your line",
+   "p": "Your line. Both can make mistakes. You set the boundaries and review anything that matters.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Your line",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "Your line. Both can make mistakes. You set the boundaries and review anything that matters.",
+   "d": "Your line. Both can make mistakes. You set the boundaries and review anything that matters.",
+   "dsrc": [
+    "Your line. Both can make mistakes. You set the boundaries and review anything that matters."
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Countries. Whether you can use Duet depends on the country your paid plan is billed in. The Help Center lists 153 countries.",
+      "Enterprise. Enterprise plans can request private beta access through their account team or Anthropic sales."
+     ],
+     "src": [
+      "Countries. Whether you can use Duet depends on the country your paid plan is billed in. The Help Center lists 153 countries.",
+      "Enterprise. Enterprise plans can request private beta access through their account team or Anthropic sales."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Decide what it never touches. Name the apps and folders it must not read.",
+      "Review monthly. Read what each agent did last month before you let it do more."
+     ],
+     "src": [
+      "Decide what it never touches. Name the apps and folders it must not read.",
+      "Review monthly. Read what each agent did last month before you let it do more."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Fill the five-question grid for Claude Duet and for ChatGPT dots using only this lesson. Mark any box this lesson does not answer as \"check the official page\". Then write your four boundary lines. You do not have to turn either product on. Save your grid and your lines.",
+     "src": [
+      "Fill the five-question grid for Claude Duet and for ChatGPT dots using only this lesson. Mark any box this lesson does not answer as \"check the official page\". Then write your four boundary lines. You do not have to turn either product on. Paste your grid and your lines."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "Both products have five answers or a check note",
+      "Gaps are marked, not guessed",
+      "Boundary lines include a never"
+     ],
+     "src": [
+      "Both products have five answers or a check note",
+      "Gaps are marked, not guessed",
+      "Boundary lines include a never"
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Which is the best first question for any proactive agent?",
+   "o": [
+    "What can it read and what can it do?",
+    "What colour is it?",
+    "Who made the logo?"
+   ],
+   "ok": 0,
+   "why": "Reading and doing define the risk."
+  },
+  {
+   "q": "What should you do before turning on a proactive agent?",
+   "o": [
+    "Write what it may read and do",
+    "Connect all apps",
+    "Skip approvals"
+   ],
+   "ok": 0,
+   "why": "Write the limits first."
+  }
+ ],
+ "sk": {
+  "tpl": "versus",
+  "N": [
+   [
+    "Proactive",
+    "blue",
+    ""
+   ],
+   [
+    "Claude Duet",
+    "yel",
+    ""
+   ],
+   [
+    "ChatGPT dots",
+    "org",
+    ""
+   ],
+   [
+    "Your line",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Proactive",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Claude Duet",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "ChatGPT dots",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2,
+     3
+    ],
+    "pk": [
+     2,
+     3
+    ],
+    "tag": [
+     3,
+     "Your line",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

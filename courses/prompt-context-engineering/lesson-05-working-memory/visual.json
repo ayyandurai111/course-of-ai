@@ -1,0 +1,437 @@
+{
+ "t": "The Working Memory of a Chat",
+ "sub": "A fresh chat with only the needed parts often works better.",
+ "min": 5,
+ "learn": [
+  "Your text: Long report",
+  "Window: Limited space",
+  "Crowded: Details slip"
+ ],
+ "ml": [
+  "Context",
+  "Clarity",
+  "Risk"
+ ],
+ "N": {
+  "b0": [
+   80,
+   70,
+   "d",
+   "Your text",
+   "yel"
+  ],
+  "b1": [
+   80,
+   250,
+   "g",
+   "Window",
+   "blue"
+  ],
+  "b2": [
+   300,
+   160,
+   "broken",
+   "Crowded",
+   "org"
+  ],
+  "b3": [
+   510,
+   160,
+   "star",
+   "Fresh chat",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b2"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Your text",
+   "p": "Everything in a chat, your files and the replies, takes up space.",
+   "on": [
+    "b0",
+    "b2"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b2",
+    "Long report",
+    ""
+   ],
+   "m": [
+    "Low",
+    "Low",
+    "High"
+   ],
+   "src": "Everything in a chat, your files and the replies, takes up space.",
+   "d": "Everything in a chat, your files and the replies, takes up space.",
+   "dsrc": [
+    "Everything in a chat, your files and the replies, takes up space."
+   ],
+   "pk": [
+    "b0",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "Arun pastes a long report and asks twenty questions. Late in the chat, the answers start to miss details.",
+     "src": [
+      "Arun pastes a long report and asks twenty questions. Late in the chat, the answers start to miss details."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "Fixed container. Claude Academy describes the context window as a container of fixed size. The AI can attend only to what is inside it, and anything outside is invisible.",
+      "A cliff. The page says this limit is hard-edged. The model works normally until the input is too big, then it fails, and cutting is often silent, so you may get no warning."
+     ],
+     "src": [
+      "Fixed container. Claude Academy describes the context window as a container of fixed size. The AI can attend only to what is inside it, and anything outside is invisible.",
+      "A cliff. The page says this limit is hard-edged. The model works normally until the input is too big, then it fails, and cutting is often silent, so you may get no warning."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Method. For a long report, ask about one section at a time. Paste only that section and the rules for it.",
+      "Worked example (made up). Arun has a 40 page report (made up) and 20 questions. He splits it into 4 parts and asks 5 questions on each. He starts a new chat for each part with a short summary of the goal."
+     ],
+     "src": [
+      "Method. For a long report, ask about one section at a time. Paste only that section and the rules for it.",
+      "Worked example (made up). Arun has a 40 page report (made up) and 20 questions. He splits it into 4 parts and asks 5 questions on each. He starts a new chat for each part with a short summary of the goal."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Window",
+   "p": "The space the model can read at once is called the context window.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Limited space",
+    ""
+   ],
+   "m": [
+    "Some",
+    "Fair",
+    "Medium"
+   ],
+   "src": "The space the model can read at once is called the context window.",
+   "d": "The space the model can read at once is called the context window.",
+   "dsrc": [
+    "The space the model can read at once is called the context window."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "No learning from fixes. The model does not learn from your corrections. It responds only to what is in the conversation right now.",
+      "Buried middle. A key instruction hidden in the middle of a long input may be missed. The course says to put important material first."
+     ],
+     "src": [
+      "No learning from fixes. The model does not learn from your corrections. It responds only to what is in the conversation right now.",
+      "Buried middle. A key instruction hidden in the middle of a long input may be missed. The course says to put important material first."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Common mistake. Staying in one huge chat and blaming the AI when it misses details.",
+      "Ask yourself. Is my most important instruction at the top, where it is easy to see?"
+     ],
+     "src": [
+      "Common mistake. Staying in one huge chat and blaming the AI when it misses details.",
+      "Ask yourself. Is my most important instruction at the top, where it is easy to see?"
+     ]
+    },
+    {
+     "h": "The demo",
+     "li": [
+      "Weak: Here is everything. Summarise the important bits.",
+      "Strong: From the section below on travel costs only, list each cost with its amount. If an amount is missing, write \"missing\"."
+     ],
+     "src": [
+      "Weak: Here is everything. Summarise the important bits.",
+      "Strong: From the section below on travel costs only, list each cost with its amount. If an amount is missing, write \"missing\"."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Crowded",
+   "p": "In a very long or crowded chat, details can be missed.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Details slip",
+    ""
+   ],
+   "m": [
+    "Good",
+    "Clear",
+    "Lower"
+   ],
+   "src": "In a very long or crowded chat, details can be missed.",
+   "d": "In a very long or crowded chat, details can be missed.",
+   "dsrc": [
+    "In a very long or crowded chat, details can be missed."
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Ways to cope. Break long work into chunks and give critical context again when needed. Memory features, projects and larger windows also push the limit back."
+     ],
+     "src": [
+      "Ways to cope. Break long work into chunks and give critical context again when needed. Memory features, projects and larger windows also push the limit back."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Red flags. Answers that ignore a rule you gave earlier, or repeat an old mistake you already corrected.",
+      "Variation: long email thread. Copy only the last three messages and your question. Leave out greetings and signatures."
+     ],
+     "src": [
+      "Red flags. Answers that ignore a rule you gave earlier, or repeat an old mistake you already corrected.",
+      "Variation: long email thread. Copy only the last three messages and your question. Leave out greetings and signatures."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Hide one odd detail in the middle of a long sample text. Ask about it. Then ask again in a fresh chat with only that section. Save both answers.",
+     "src": [
+      "Your turn: Hide one odd detail in the middle of a long sample text. Ask about it. Then ask again in a fresh chat with only that section. Paste both answers."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: Make the odd detail easy to check, such as a room number.",
+     "src": [
+      "Hint if stuck: Make the odd detail easy to check, such as a room number."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Fresh chat",
+   "p": "A fresh chat with only the needed parts often works better.",
+   "on": [
+    "b3"
+   ],
+   "ed": [],
+   "bub": [
+    "b3",
+    "Only what matters",
+    ""
+   ],
+   "m": [
+    "Strong",
+    "Clear",
+    "Low"
+   ],
+   "src": "A fresh chat with only the needed parts often works better.",
+   "d": "A fresh chat with only the needed parts often works better.",
+   "dsrc": [
+    "A fresh chat with only the needed parts often works better."
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Fresh start. A new conversation starts from zero. The course exercise shows this by correcting the AI in one chat and then asking in a new chat."
+     ],
+     "src": [
+      "Fresh start. A new conversation starts from zero. The course exercise shows this by correcting the AI in one chat and then asking in a new chat."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Mini-exercise. Put one rule in the middle of a long text and ask a question that needs it. Then move it to the top and compare.",
+      "Checklist. Only needed parts pasted, key rule first, one job per chat, and key context given again in a new chat."
+     ],
+     "src": [
+      "Mini-exercise. Put one rule in the middle of a long text and ask a question that needs it. Then move it to the top and compare.",
+      "Checklist. Only needed parts pasted, key rule first, one job per chat, and key context given again in a new chat."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "The detail was checked in both chats",
+      "Only needed text was used the second time",
+      "A short handover note was written"
+     ],
+     "src": [
+      "The detail was checked in both chats",
+      "Only needed text was used the second time",
+      "A short handover note was written"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: a handover note template: goal, facts, decisions, next step.",
+     "src": [
+      "Keep in your work kit: a handover note template: goal, facts, decisions, next step."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Answers in a very long chat start missing details. What helps most?",
+   "o": [
+    "Type the question in capitals",
+    "Start a fresh chat with only the needed parts",
+    "Ask the same thing many times"
+   ],
+   "ok": 1,
+   "why": "Less clutter leaves the important text easier to use."
+  },
+  {
+   "q": "A long chat is getting crowded. What do you carry to a new chat?",
+   "o": [
+    "Every message again",
+    "Nothing at all",
+    "A short summary and the needed parts"
+   ],
+   "ok": 2,
+   "why": "A short summary and the needed parts."
+  }
+ ],
+ "sk": {
+  "tpl": "pile",
+  "N": [
+   [
+    "Your text",
+    "yel",
+    "Long report"
+   ],
+   [
+    "Window",
+    "blue",
+    "Limited space"
+   ],
+   [
+    "Crowded",
+    "org",
+    "Details slip"
+   ],
+   [
+    "Fresh chat",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    2
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0,
+     2
+    ],
+    "pk": [
+     0,
+     2
+    ],
+    "tag": [
+     2,
+     "Long report",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Limited space",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2,
+     3
+    ],
+    "pk": [
+     2,
+     3
+    ],
+    "tag": [
+     3,
+     "Details slip",
+     ""
+    ]
+   },
+   {
+    "on": [
+     3
+    ],
+    "pk": null,
+    "tag": [
+     3,
+     "Only what matters",
+     ""
+    ]
+   }
+  ]
+ }
+}

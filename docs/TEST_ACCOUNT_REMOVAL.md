@@ -8,19 +8,19 @@ An "Open test account" button on the login page. When the server had `TEST_LOGIN
 
 ## What was removed
 
-| Area | File | Change |
-| --- | --- | --- |
-| Server | `server/testLogin.ts` | Deleted (the `/api/auth/test-login` plugin, the shared user, the "enroll in every course" SQL) |
-| Server | `server/betterAuth.ts` | Removed the import and the plugin line |
-| Server | `server/env.ts` | Removed the `TEST_LOGIN_ENABLED` setting |
-| Website | `apps/web/src/features/auth/AuthForm.tsx` | Removed the status check, the click handler and the button. Only "Continue with Google" is left |
-| Website | `apps/web/src/styles/pages.css` | Removed the `.test-login` styles |
-| Config | `.env.example` | Removed the `TEST_LOGIN_ENABLED` note |
-| Docs | `docs/AUTH.md`, `docs/MCP_TOOLS.md` | Removed the "Test account button" section and the mention of the test login |
-| Tests | `tests/backend/better-auth.test.mjs` | Removed the 7 test-account tests |
-| Tests | `tests/helpers/server.mjs` | Removed the fake `/api/auth/test-login` stand-in |
-| Tests | `tests/web/responsive.mjs` | Removed the "login-test-account" page; the "login" page still checks that no test button is drawn |
-| Tests | `tests/shims/better-auth-browser.mjs` | Removed the cookie fallback made only for the button |
+| Area    | File                                      | Change                                                                                            |
+| ------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Server  | `server/testLogin.ts`                     | Deleted (the `/api/auth/test-login` plugin, the shared user, the "enroll in every course" SQL)    |
+| Server  | `server/betterAuth.ts`                    | Removed the import and the plugin line                                                            |
+| Server  | `server/env.ts`                           | Removed the `TEST_LOGIN_ENABLED` setting                                                          |
+| Website | `apps/web/src/features/auth/AuthForm.tsx` | Removed the status check, the click handler and the button. Only "Continue with Google" is left   |
+| Website | `apps/web/src/styles/pages.css`           | Removed the `.test-login` styles                                                                  |
+| Config  | `.env.example`                            | Removed the `TEST_LOGIN_ENABLED` note                                                             |
+| Docs    | `docs/AUTH.md`, `docs/MCP_TOOLS.md`       | Removed the "Test account button" section and the mention of the test login                       |
+| Tests   | `tests/backend/better-auth.test.mjs`      | Removed the 7 test-account tests                                                                  |
+| Tests   | `tests/helpers/server.mjs`                | Removed the fake `/api/auth/test-login` stand-in                                                  |
+| Tests   | `tests/web/responsive.mjs`                | Removed the "login-test-account" page; the "login" page still checks that no test button is drawn |
+| Tests   | `tests/shims/better-auth-browser.mjs`     | Removed the cookie fallback made only for the button                                              |
 
 Left on purpose: the `testLogin()` helper in `tests/shims/better-auth-browser.mjs`. It is the fake Google sign-in used by the website tests, not part of the product. `docs/SECURITY_AUDIT.md` is a historical record and was not rewritten.
 
@@ -33,15 +33,15 @@ In `tests/backend/better-auth.test.mjs`, group "no test-account login exists":
 
 ## Test results
 
-| Check | Result |
-| --- | --- |
-| `npm run typecheck` (website and server) | Pass |
-| `npm run test:auth` (real SQLite) | 18 / 18 pass (was 23: 7 removed, 2 added) |
-| `npm run test:payments` | 188 / 188 pass |
-| `npm run test:backend` | 215 / 216 pass; the 1 failure is in the original too (see below) |
-| `npm run build` + `check-no-secrets` | Pass; no test-login text in `apps/web/dist` |
-| Login page in the browser (`test:responsive`, "login" page, all devices that ran) | Pass: Google button present, no test button |
-| Prettier on the changed files | Clean for the test file I edited; other warnings are in the original too |
+| Check                                                                             | Result                                                                   |
+| --------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| `npm run typecheck` (website and server)                                          | Pass                                                                     |
+| `npm run test:auth` (real SQLite)                                                 | 18 / 18 pass (was 23: 7 removed, 2 added)                                |
+| `npm run test:payments`                                                           | 188 / 188 pass                                                           |
+| `npm run test:backend`                                                            | 215 / 216 pass; the 1 failure is in the original too (see below)         |
+| `npm run build` + `check-no-secrets`                                              | Pass; no test-login text in `apps/web/dist`                              |
+| Login page in the browser (`test:responsive`, "login" page, all devices that ran) | Pass: Google button present, no test button                              |
+| Prettier on the changed files                                                     | Clean for the test file I edited; other warnings are in the original too |
 
 ## Failures that already existed (not caused by this change)
 

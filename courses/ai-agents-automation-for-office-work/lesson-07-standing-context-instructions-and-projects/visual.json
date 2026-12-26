@@ -1,0 +1,406 @@
+{
+ "t": "Standing Context: Instructions and Projects",
+ "sub": "Write standing instructions and set up one project so Claude starts every task already knowing your work.",
+ "min": 5,
+ "learn": [
+  "Global instructions",
+  "Projects",
+  "Three ways to start"
+ ],
+ "ml": [
+  "Idea",
+  "Practice",
+  "Check"
+ ],
+ "N": {
+  "b0": [
+   70,
+   160,
+   "d",
+   "Global instructions",
+   "blue"
+  ],
+  "b1": [
+   220,
+   160,
+   "m",
+   "Projects",
+   "yel"
+  ],
+  "b2": [
+   370,
+   160,
+   "r",
+   "Three ways to start",
+   "org"
+  ],
+  "b3": [
+   520,
+   160,
+   "a",
+   "Start small",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Global instructions",
+   "p": "Global instructions. A standing brief that Claude uses in every session. Put who you are, your shorthand and how you want output delivered.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Global instructions",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Open",
+    "Open"
+   ],
+   "src": "Global instructions. A standing brief that Claude uses in every session. Put who you are, your shorthand and how you want output delivered.",
+   "d": "Global instructions. A standing brief that Claude uses in every session. Put who you are, your shorthand and how you want output delivered.",
+   "dsrc": [
+    "Global instructions. A standing brief that Claude uses in every session. Put who you are, your shorthand and how you want output delivered."
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "New names. The Help Center says the old Global instructions setting is now part of Instructions for Claude in Settings, under Your Claude in the new layout. Check that the text is what you want.",
+      "Memory. The Academy says inside a project Claude builds memory from your conversations there, so the next task opens with what is already known. You do not write it."
+     ],
+     "src": [
+      "New names. The Help Center says the old Global instructions setting is now part of Instructions for Claude in Settings, under Your Claude in the new layout. Check that the text is what you want.",
+      "Memory. The Academy says inside a project Claude builds memory from your conversations there, so the next task opens with what is already known. You do not write it."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Two layers. Global instructions describe you. A project describes the work. Do not mix them.",
+      "Write five lines. Who I am, what I do, my shorthand, my output format, my one rule. Short lines are followed better.",
+      "Never put secrets in. No passwords, no real customer data, no private details in instructions. They are read every time."
+     ],
+     "src": [
+      "Two layers. Global instructions describe you. A project describes the work. Do not mix them.",
+      "Write five lines. Who I am, what I do, my shorthand, my output format, my one rule. Short lines are followed better.",
+      "Never put secrets in. No passwords, no real customer data, no private details in instructions. They are read every time."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Projects",
+   "p": "Projects. A workspace for one stream of work, such as a client, a recurring report or a launch. It holds instructions, context, scheduled tasks and memory.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Projects",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Open"
+   ],
+   "src": "Projects. A workspace for one stream of work, such as a client, a recurring report or a launch. It holds instructions, context, scheduled tasks and memory.",
+   "d": "Projects. A workspace for one stream of work, such as a client, a recurring report or a launch. It holds instructions, context, scheduled tasks and memory.",
+   "dsrc": [
+    "Projects. A workspace for one stream of work, such as a client, a recurring report or a launch. It holds instructions, context, scheduled tasks and memory."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Projects everywhere. The Help Center says projects now work in every conversation."
+     ],
+     "src": [
+      "Projects everywhere. The Help Center says projects now work in every conversation."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Worked example (made up). \"I am an operations coordinator. QBR means quarterly business review. Lead with the recommendation. One page maximum. Never send anything.\"",
+      "Common mistake. Writing a long essay of instructions that no one can keep in mind. Keep it to the repeated corrections."
+     ],
+     "src": [
+      "Worked example (made up). \"I am an operations coordinator. QBR means quarterly business review. Lead with the recommendation. One page maximum. Never send anything.\"",
+      "Common mistake. Writing a long essay of instructions that no one can keep in mind. Keep it to the repeated corrections."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Three ways to start",
+   "p": "Three ways to start. You can begin a project from scratch, from a folder you already use, or from an existing project.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Three ways to start",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "Three ways to start. You can begin a project from scratch, from a folder you already use, or from an existing project.",
+   "d": "Three ways to start. You can begin a project from scratch, from a folder you already use, or from an existing project.",
+   "dsrc": [
+    "Three ways to start. You can begin a project from scratch, from a folder you already use, or from an existing project."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Good project examples. A client or account, a recurring deliverable such as a monthly report, or a launch."
+     ],
+     "src": [
+      "Good project examples. A client or account, a recurring deliverable such as a monthly report, or a launch."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Show, do not tell. \"Lead with the recommendation\" is clearer than \"be concise\".",
+      "One project per stream. Give a client, a report and a launch their own projects so context does not mix."
+     ],
+     "src": [
+      "Show, do not tell. \"Lead with the recommendation\" is clearer than \"be concise\".",
+      "One project per stream. Give a client, a report and a launch their own projects so context does not mix."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Start small",
+   "p": "Start small. Your instructions do not need to be complete on day one. The corrections you keep repeating are the best things to add.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Start small",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "Start small. Your instructions do not need to be complete on day one. The corrections you keep repeating are the best things to add.",
+   "d": "Start small. Your instructions do not need to be complete on day one. The corrections you keep repeating are the best things to add.",
+   "dsrc": [
+    "Start small. Your instructions do not need to be complete on day one. The corrections you keep repeating are the best things to add."
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Where the work is processed. The safety guide says the work Claude does in cloud sessions, including local files it opens through the desktop app, is processed on Anthropic's servers rather than staying only on your computer."
+     ],
+     "src": [
+      "Where the work is processed. The safety guide says the work Claude does in cloud sessions, including local files it opens through the desktop app, is processed on Anthropic's servers rather than staying only on your computer."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Check the first answer. After you add instructions, run a small task and see whether the answer follows them. If not, tighten the line.",
+      "Update when work changes. When your role or format changes, change the lines the same day."
+     ],
+     "src": [
+      "Check the first answer. After you add instructions, run a small task and see whether the answer follows them. If not, tighten the line.",
+      "Update when work changes. When your role or format changes, change the lines the same day."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Write a first set of global instructions of five lines, and write the one-paragraph description of a project for a stream of work you have now. Use the sample person if you prefer. Save both.",
+     "src": [
+      "Write a first set of global instructions of five lines, and write the one-paragraph description of a project for a stream of work you have now. Use the sample person if you prefer. Paste both."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "The instructions have five short lines",
+      "The project names its purpose",
+      "No secret or real private data is included"
+     ],
+     "src": [
+      "The instructions have five short lines",
+      "The project names its purpose",
+      "No secret or real private data is included"
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Where do you put \"always lead with the recommendation\"?",
+   "o": [
+    "In global instructions",
+    "In a file name",
+    "In an email"
+   ],
+   "ok": 0,
+   "why": "It applies to every task, so it is a standing instruction."
+  },
+  {
+   "q": "What does a project build over time?",
+   "o": [
+    "Memory from the conversations inside it",
+    "A new computer",
+    "A password"
+   ],
+   "ok": 0,
+   "why": "Claude builds memory from conversations inside the project."
+  }
+ ],
+ "sk": {
+  "tpl": "hub",
+  "N": [
+   [
+    "Global instructions",
+    "blue",
+    ""
+   ],
+   [
+    "Projects",
+    "yel",
+    ""
+   ],
+   [
+    "Three ways to start",
+    "org",
+    ""
+   ],
+   [
+    "Start small",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Global instructions",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Projects",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Three ways to start",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2,
+     3
+    ],
+    "pk": [
+     2,
+     3
+    ],
+    "tag": [
+     3,
+     "Start small",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

@@ -17,8 +17,19 @@ export const WN = [
   0, 1.0, 1.88, 3.455, 5.015, 5.735, 7.985, 9.285, 10.325, 11.625, 12.725,
   13.825, 15.125, 16.225,
 ];
+/**
+ * A pause in the story clock. While the reader scrolls through it, story time stays at `at` (the empty moment
+ * between "Pick your path" and the road) and scenes 06 and 07 play on their own 0..1 clock, so none of the
+ * data-w windows had to move. `length` is in screens of scrolling; keep --U in story.css equal to UN.
+ */
+export const HOLD = { at: 7.7, n: 5.735, length: 3.5 };
+
 /** Total scroll time. The pinned track is UN screens tall. */
-export const UN = WN[WN.length - 1];
+export const UN = WN[WN.length - 1] + HOLD.length;
+
+/** Scroll time -> how far through the pause (0 before it, 1 after it). */
+export const holdAt = (n: number) =>
+  Math.max(0, Math.min(1, (n - HOLD.n) / HOLD.length));
 
 export type Rgb = [number, number, number];
 
@@ -43,7 +54,9 @@ export function windowAt(t: number, w: readonly number[]): number {
 }
 
 /** Scroll time -> story time. */
-export function storyTimeAt(n: number): number {
+export function storyTimeAt(scroll: number): number {
+  if (scroll > HOLD.n && scroll < HOLD.n + HOLD.length) return HOLD.at;
+  const n = scroll >= HOLD.n + HOLD.length ? scroll - HOLD.length : scroll;
   if (n <= 0) return 0;
   for (let i = 1; i < WN.length; i++) {
     if (n <= WN[i])
@@ -62,7 +75,8 @@ export function progressAtStoryTime(t: number): number {
     if (c <= WO[i])
       return (
         (WN[i - 1] +
-          ((c - WO[i - 1]) / (WO[i] - WO[i - 1])) * (WN[i] - WN[i - 1])) /
+          ((c - WO[i - 1]) / (WO[i] - WO[i - 1])) * (WN[i] - WN[i - 1]) +
+          (c > HOLD.at ? HOLD.length : 0)) /
         UN
       );
   }
@@ -149,3 +163,13 @@ export const ANCHORS = {
   start: 21.2,
 } as const;
 export type AnchorName = keyof typeof ANCHORS;
+
+/** Links into the pause: how far through it each one lands. */
+export const HOLD_ANCHORS = { visual: 0.3, team: 0.96 } as const;
+export type HoldAnchorName = keyof typeof HOLD_ANCHORS;
+
+/** How far down the pinned track (0..1) any link lands. */
+export const anchorProgress = (name: AnchorName | HoldAnchorName) =>
+  name === "visual" || name === "team"
+    ? (HOLD.n + HOLD_ANCHORS[name] * HOLD.length) / UN
+    : progressAtStoryTime(ANCHORS[name]);

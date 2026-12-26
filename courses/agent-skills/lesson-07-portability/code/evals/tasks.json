@@ -1,0 +1,5 @@
+[
+  {"id": "expense", "goal": "Make an expense report from samples/expenses.csv", "expect_skill": "expense-report", "expect_script": true, "expect_text": ["473.50", "240.00"]},
+  {"id": "meeting", "goal": "Turn these meeting notes into a summary.\n\n{file:samples/standup.txt}", "expect_skill": "meeting-notes", "expect_script": false, "expect_text": ["Decisions", "Action items", "Open questions"]},
+  {"id": "no-skill", "goal": "What is the capital of France?", "expect_skill": "none", "expect_script": false, "expect_text": ["Paris"]}
+]

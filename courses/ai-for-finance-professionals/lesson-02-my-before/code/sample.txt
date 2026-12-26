@@ -1,0 +1,6 @@
+SAMPLE DATA (made up, amounts in rupees)
+Cost centre 410, Sales operations, November
+Travel: budget 120000, actual 168000
+Software: budget 80000, actual 76000
+Marketing: budget 200000, actual 214000
+Manager's note: Explain the big movers before Thursday's review.

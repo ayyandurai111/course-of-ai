@@ -1,0 +1,412 @@
+{
+ "t": "Permissions and Human Approval",
+ "sub": "Write rules for what an agent may do on its own, what it must ask first, and what it must never do.",
+ "min": 5,
+ "learn": [
+  "Read or act",
+  "Three rules",
+  "Choose a mode"
+ ],
+ "ml": [
+  "Idea",
+  "Practice",
+  "Check"
+ ],
+ "N": {
+  "b0": [
+   70,
+   160,
+   "q",
+   "Read or act",
+   "blue"
+  ],
+  "b1": [
+   220,
+   160,
+   "r",
+   "Three rules",
+   "yel"
+  ],
+  "b2": [
+   370,
+   160,
+   "lock",
+   "Choose a mode",
+   "org"
+  ],
+  "b3": [
+   520,
+   160,
+   "a",
+   "Stay close",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Read or act",
+   "p": "Read or act. Read tools let Claude look at things. Write tools let it act, such as creating an invite, deleting a file or clicking. Acting carries more risk, so it deserves more oversight.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Read or act",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Open",
+    "Open"
+   ],
+   "src": "Read or act. Read tools let Claude look at things. Write tools let it act, such as creating an invite, deleting a file or clicking. Acting carries more risk, so it deserves more oversight.",
+   "d": "Read or act. Read tools let Claude look at things. Write tools let it act, such as creating an invite, deleting a file or clicking. Acting carries more risk, so it deserves more oversight.",
+   "dsrc": [
+    "Read or act. Read tools let Claude look at things. Write tools let it act, such as creating an invite, deleting a file or clicking. Acting carries more risk, so it deserves more oversight."
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "The labels. The Help Center says the new message box offers Auto and Manual, and an older name for Manual was Ask before acting. Skip all approvals was formerly called Act without asking. Your screen may show any of these.",
+      "Auto is not perfect. The article says Auto mode reviews actions before they run but can miss risky actions. To approve every action yourself, use Manual."
+     ],
+     "src": [
+      "The labels. The Help Center says the new message box offers Auto and Manual, and an older name for Manual was Ask before acting. Skip all approvals was formerly called Act without asking. Your screen may show any of these.",
+      "Auto is not perfect. The article says Auto mode reviews actions before they run but can miss risky actions. To approve every action yourself, use Manual."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Sort by undo. Ask of each action: if this is wrong, can I undo it in one minute? Easy to undo can run on its own. Hard to undo must ask. Impossible to undo is never.",
+      "Least access. Connect only what the task needs. A dedicated working folder is safer than your whole documents folder.",
+      "Worked example (made up). Read the sheet: on its own. Draft the email: on its own. Send the email: ask first. Delete the old sheet: never."
+     ],
+     "src": [
+      "Sort by undo. Ask of each action: if this is wrong, can I undo it in one minute? Easy to undo can run on its own. Hard to undo must ask. Impossible to undo is never.",
+      "Least access. Connect only what the task needs. A dedicated working folder is safer than your whole documents folder.",
+      "Worked example (made up). Read the sheet: on its own. Draft the email: on its own. Send the email: ask first. Delete the old sheet: never."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Three rules",
+   "p": "Three rules. Before you delegate, sort every action into three groups: it may do this on its own, it must ask me first, or it must never do this.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Three rules",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Open"
+   ],
+   "src": "Three rules. Before you delegate, sort every action into three groups: it may do this on its own, it must ask me first, or it must never do this.",
+   "d": "Three rules. Before you delegate, sort every action into three groups: it may do this on its own, it must ask me first, or it must never do this.",
+   "dsrc": [
+    "Three rules. Before you delegate, sort every action into three groups: it may do this on its own, it must ask me first, or it must never do this."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Always ask. You can set a particular connector tool, such as one that sends email, to Always ask, and Claude is built to ask before each use.",
+      "Deleting. By default Claude asks before permanently deleting files in folders you connected. The Help Center notes this does not cover files a task keeps for itself, and the safety guide says it does not cover computer use."
+     ],
+     "src": [
+      "Always ask. You can set a particular connector tool, such as one that sends email, to Always ask, and Claude is built to ask before each use.",
+      "Deleting. By default Claude asks before permanently deleting files in folders you connected. The Help Center notes this does not cover files a task keeps for itself, and the safety guide says it does not cover computer use."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Approval fatigue. If you approve forty prompts a day you will stop reading them. Keep the ask list short and serious.",
+      "Common mistake. Setting no rules and discovering them after something is sent."
+     ],
+     "src": [
+      "Approval fatigue. If you approve forty prompts a day you will stop reading them. Keep the ask list short and serious.",
+      "Common mistake. Setting no rules and discovering them after something is sent."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Choose a mode",
+   "p": "Choose a mode. Claude has settings that decide how often it checks with you: ask for each action, keep working with automatic safety checks, or skip approvals. The names change between versions, so read your own screen.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Choose a mode",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "Choose a mode. Claude has settings that decide how often it checks with you: ask for each action, keep working with automatic safety checks, or skip approvals. The names change between versions, so read your own screen.",
+   "d": "Choose a mode. Claude has settings that decide how often it checks with you: ask for each action, keep working with automatic safety checks, or skip approvals. The names change between versions, so read your own screen.",
+   "dsrc": [
+    "Choose a mode. Claude has settings that decide how often it checks with you: ask for each action, keep working with automatic safety checks, or skip approvals. The names change between versions, so read your own screen."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "When to switch to Manual. The safety guide says to use Manual when the task touches sensitive files or accounts, when you use a new tool or site for the first time, or when a mistake would be hard to undo.",
+      "Screening limits. In Automatically approve mode Claude reviews each action for safety before it runs, but connector tools you set to Always allow are not screened unless the connector marks the tool as destructive."
+     ],
+     "src": [
+      "When to switch to Manual. The safety guide says to use Manual when the task touches sensitive files or accounts, when you use a new tool or site for the first time, or when a mistake would be hard to undo.",
+      "Screening limits. In Automatically approve mode Claude reviews each action for safety before it runs, but connector tools you set to Always allow are not screened unless the connector marks the tool as destructive."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Rule card format. Three columns: on its own, ask me first, never. Keep it to one page.",
+      "Per-tool rules. Give each tool its own row. Reading a sheet and sending mail are different tools with different rules."
+     ],
+     "src": [
+      "Rule card format. Three columns: on its own, ask me first, never. Keep it to one page.",
+      "Per-tool rules. Give each tool its own row. Reading a sheet and sending mail are different tools with different rules."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Stay close",
+   "p": "Stay close. For work with real consequences, such as messages sent as you, money or important files, stay close and review what Claude does.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Stay close",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "Stay close. For work with real consequences, such as messages sent as you, money or important files, stay close and review what Claude does.",
+   "d": "Stay close. For work with real consequences, such as messages sent as you, money or important files, stay close and review what Claude does.",
+   "dsrc": [
+    "Stay close. For work with real consequences, such as messages sent as you, money or important files, stay close and review what Claude does."
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Computer use. The safety guide says computer use has no sandbox between Claude and your screen, and deletion protection does not cover it. Claude asks for permission before it uses each application.",
+      "Not zero. Anthropic states that even with its safety measures, the chance of an attack is still not zero."
+     ],
+     "src": [
+      "Computer use. The safety guide says computer use has no sandbox between Claude and your screen, and deletion protection does not cover it. Claude asks for permission before it uses each application.",
+      "Not zero. Anthropic states that even with its safety measures, the chance of an attack is still not zero."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Review the rules monthly. As you trust a task, move one action from ask to on its own. Move only one at a time.",
+      "Test your rules. Give the agent sample data that tempts it to break a rule, and see whether it asks."
+     ],
+     "src": [
+      "Review the rules monthly. As you trust a task, move one action from ask to on its own. Move only one at a time.",
+      "Test your rules. Give the agent sample data that tempts it to break a rule, and see whether it asks."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Sort the ten sample actions into \"on its own\", \"ask me first\" and \"never\". Then write one strong prompt using your three rules for a task from your own work. Save your sorting and your prompt.",
+     "src": [
+      "Sort the ten sample actions into \"on its own\", \"ask me first\" and \"never\". Then write one strong prompt using your three rules for a task from your own work. Paste your sorting and your prompt."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "All ten actions are sorted",
+      "No hard-to-undo action is in the on-its-own group",
+      "The prompt has all three rules"
+     ],
+     "src": [
+      "All ten actions are sorted",
+      "No hard-to-undo action is in the on-its-own group",
+      "The prompt has all three rules"
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "A task will send messages to customers. What should you do?",
+   "o": [
+    "Skip all approvals to save time",
+    "Use a setting that asks first and stay close",
+    "Turn on every connector"
+   ],
+   "ok": 1,
+   "why": "Sending is hard to undo, so ask first and review."
+  },
+  {
+   "q": "Which action is hardest to undo?",
+   "o": [
+    "Reading a sheet",
+    "Saving a draft",
+    "Permanently deleting files"
+   ],
+   "ok": 2,
+   "why": "A deleted file cannot be brought back, so it needs the strongest approval."
+  }
+ ],
+ "sk": {
+  "tpl": "gate",
+  "N": [
+   [
+    "Read or act",
+    "blue",
+    ""
+   ],
+   [
+    "Three rules",
+    "yel",
+    ""
+   ],
+   [
+    "Choose a mode",
+    "org",
+    ""
+   ],
+   [
+    "Stay close",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Read or act",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Three rules",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Choose a mode",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2,
+     3
+    ],
+    "pk": [
+     2,
+     3
+    ],
+    "tag": [
+     3,
+     "Stay close",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

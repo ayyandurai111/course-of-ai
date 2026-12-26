@@ -1,0 +1,22 @@
+SAMPLE DATA (made up). Three files for the Brightloop Marketing project.
+
+--- File 1: brand-guidelines ---
+Brightloop brand guide (approved)
+Voice: warm, short sentences, plain words, one idea per sentence.
+Use: bottle, every day, refill.
+Avoid: eco-friendly, revolutionary, exclamation marks.
+Always write the product name as Loop Bottle Mini.
+Colours: sand, forest, night.
+
+--- File 2: approved-lines ---
+Status: APPROVED for public use
+Line 1: One bottle. Every day.
+Line 2: Small enough for your bag. Big enough for your day.
+Product fact: Holds 350 ml.
+Product fact: Kept cold drinks cold for 6 hours in an office test.
+
+--- File 3: customer-story ---
+Customer: Priya, Office Manager, Northfield Studio
+Quote status: APPROVED. Quote: "I stopped buying bottled water the week it arrived."
+Number status: DRAFT. "We saved about 40 euros a month." Not checked. Do not use.
+Photo status: EMBARGOED until launch day.

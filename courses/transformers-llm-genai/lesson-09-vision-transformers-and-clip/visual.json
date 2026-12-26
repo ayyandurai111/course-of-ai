@@ -1,0 +1,534 @@
+{
+ "t": "Vision Transformers and CLIP",
+ "sub": "Images as sequences, linked to text",
+ "min": 12,
+ "learn": [
+  "Patches",
+  "ViT",
+  "CLIP"
+ ],
+ "ml": [
+  "Patches",
+  "Similarity",
+  "Best text"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "d",
+   "Patches",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "m",
+   "ViT",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "a",
+   "CLIP",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "trophy",
+   "Zero shot",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "star",
+   "Used",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "a",
+   "Calculate",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "Patches as tokens",
+   "p": "A vision transformer cuts an image into small squares called patches and treats each as a token.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "196 patch tokens",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A vision transformer cuts an image into small squares called patches and treats each as a token.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "image 224",
+     "patch 16",
+     "196 tokens"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Patches as tokens",
+     "p": "A vision transformer cuts an image into small squares called patches and treats each as a token. A 224 by 224 image with 16 by 16 patches gives 196 patches."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "The Vision Transformer",
+   "p": "Each patch is turned into a vector, position information is added and Transformer blocks process the sequence.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Same blocks as text",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Each patch is turned into a vector, position information is added and Transformer blocks process the sequence.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Patches",
+     "Vectors + position",
+     "Blocks",
+     "Class"
+    ]
+   },
+   "deep": [
+    {
+     "h": "The Vision Transformer",
+     "p": "Each patch is turned into a vector, position information is added and Transformer blocks process the sequence. It usually needs much data or a pretrained model to work well."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "CLIP",
+   "p": "CLIP trains an image encoder and a text encoder together on pairs of images and captions.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "One space for both",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "CLIP trains an image encoder and a text encoder together on pairs of images and captions.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Image encoder",
+     "Shared space",
+     "Text encoder"
+    ]
+   },
+   "deep": [
+    {
+     "h": "CLIP",
+     "p": "CLIP trains an image encoder and a text encoder together on pairs of images and captions. Matching pairs are pulled close and other pairs pushed apart."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "Zero-shot labelling",
+   "p": "To classify an image we compare it with candidate captions and pick the nearest.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "Truck scores highest",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "To classify an image we compare it with candidate captions and pick the nearest.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "a truck",
+      "v": [
+       {
+        "n": "similarity",
+        "v": 1.0,
+        "c": "good"
+       }
+      ]
+     },
+     {
+      "l": "a bicycle",
+      "v": [
+       {
+        "n": "similarity",
+        "v": 0.96,
+        "c": "pred"
+       }
+      ]
+     },
+     {
+      "l": "a chart",
+      "v": [
+       {
+        "n": "similarity",
+        "v": 0,
+        "c": "bad"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Zero-shot labelling",
+     "p": "To classify an image we compare it with candidate captions and pick the nearest. Our image is (0.6, 0.8); a truck scores 1, a bicycle 0.96 and a chart 0."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "These models are used for image search by text, content filtering and as eyes for multimodal assistants.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "Search and assistants",
+    ""
+   ],
+   "m": [
+    "196",
+    "1.00",
+    "truck"
+   ],
+   "src": "These models are used for image search by text, content filtering and as eyes for multimodal assistants.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Search",
+      "l": [
+       "Text to image"
+      ],
+      "a": "CLIP",
+      "c": "yel"
+     },
+     {
+      "h": "Inspect",
+      "l": [
+       "Defect classes"
+      ],
+      "a": "ViT",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "These models are used for image search by text, content filtering and as eyes for multimodal assistants."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Patches and similarity",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "196",
+    "1.00",
+    "truck"
+   ],
+   "src": "224 ÷ 16 = 14 and 14 × 14 = 196",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Similarity",
+      "cols": [
+       "caption",
+       "vector",
+       "score"
+      ],
+      "rows": [
+       [
+        "truck",
+        "(0.6, 0.8)",
+        "1.00"
+       ],
+       [
+        "bicycle",
+        "(0.8, 0.6)",
+        "0.96"
+       ],
+       [
+        "chart",
+        "(-0.8, 0.6)",
+        "0"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Patches and similarity",
+     "li": [
+      "224 ÷ 16 = 14 and 14 × 14 = 196",
+      "Each patch has 16 × 16 × 3 = 768 numbers",
+      "Truck: 0.36 + 0.64 = 1.00",
+      "Bicycle: 0.48 + 0.48 = 0.96",
+      "Chart: −0.48 + 0.48 = 0"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The formula",
+   "p": "Divide the image side by the patch side and square the result, for square images.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "One line, same steps",
+    ""
+   ],
+   "m": [
+    "196",
+    "1.00",
+    "truck"
+   ],
+   "src": "N = (H ÷ P)².",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "N",
+      "rhs": "(H ÷ P)²"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "N = number of patches. 196.",
+      "H = image side. 224.",
+      "P = patch side. 16.",
+      "² = square. 14 × 14."
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Divide the image side by the patch side and square the result, for square images."
+    }
+   ]
+  },
+  {
+   "t": "Formula explanation",
+   "p": "One line for each symbol, with the lesson numbers.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Open each symbol",
+    ""
+   ],
+   "m": [
+    "196",
+    "1.00",
+    "truck"
+   ],
+   "src": "N = number of patches.",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "N",
+      "n": "number of patches",
+      "d": "How many pieces the image is cut into. Here N = 196, so the transformer reads 196 tokens"
+     },
+     {
+      "s": "H",
+      "n": "image side",
+      "d": "The width (and height) of the square image in pixels. Here H = 224"
+     },
+     {
+      "s": "P",
+      "n": "patch side",
+      "d": "The width of each square patch. Here P = 16"
+     },
+     {
+      "s": "H ÷ P",
+      "n": "patches per side",
+      "d": "How many patches fit along one side. 224 ÷ 16 = 14"
+     },
+     {
+      "s": "²",
+      "n": "square",
+      "d": "Patches per side times patches per side. 14 × 14 = 196"
+     },
+     {
+      "s": "P × P × 3",
+      "n": "numbers per patch",
+      "d": "Each patch has 16 × 16 pixels and 3 colour channels, so 16 × 16 × 3 = 768 numbers"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "N = number of patches. How many pieces the image is cut into. Here N = 196, so the transformer reads 196 tokens",
+      "H = image side. The width (and height) of the square image in pixels. Here H = 224",
+      "P = patch side. The width of each square patch. Here P = 16",
+      "H ÷ P = patches per side. How many patches fit along one side. 224 ÷ 16 = 14",
+      "² = square. Patches per side times patches per side. 14 × 14 = 196",
+      "P × P × 3 = numbers per patch. Each patch has 16 × 16 pixels and 3 colour channels, so 16 × 16 × 3 = 768 numbers"
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Divide the image side by the patch side and square the result, for square images."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "A 160 by 160 image with 16 by 16 patches gives",
+   "o": [
+    "160",
+    "100",
+    "10",
+    "256"
+   ],
+   "ok": 1,
+   "why": "10 × 10 patches."
+  },
+  {
+   "q": "CLIP is trained on",
+   "o": [
+    "tables",
+    "labels only",
+    "image and caption pairs",
+    "audio"
+   ],
+   "ok": 2,
+   "why": "It learns from pairs."
+  },
+  {
+   "q": "How does zero-shot classification pick a label?",
+   "o": [
+    "The longest caption",
+    "By file name",
+    "At random",
+    "The caption most similar to the image"
+   ],
+   "ok": 3,
+   "why": "Highest similarity wins."
+  }
+ ]
+}

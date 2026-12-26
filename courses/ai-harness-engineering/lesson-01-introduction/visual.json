@@ -1,0 +1,459 @@
+{
+  "t": "What is an agent?",
+  "sub": "A model alone can only write. Add a harness and it can act, safely.",
+  "min": 6,
+  "ml": [
+    "Model",
+    "Harness",
+    "Agent"
+  ],
+  "N": {
+    "m": [
+      90,
+      70,
+      "m",
+      "Model",
+      "pur"
+    ],
+    "h": [
+      90,
+      250,
+      "p",
+      "Harness",
+      "org"
+    ],
+    "a": [
+      300,
+      160,
+      "a",
+      "Agent",
+      "acc2"
+    ],
+    "j": [
+      510,
+      160,
+      "trophy",
+      "Job done",
+      "yel"
+    ]
+  },
+  "E": {
+    "e1": [
+      "m",
+      "a"
+    ],
+    "e2": [
+      "h",
+      "a"
+    ],
+    "e3": [
+      "a",
+      "j"
+    ]
+  },
+  "S": [
+    {
+      "t": "Smart, but stuck",
+      "p": "Two assistants, same model. The first writes a plan it cannot carry out.",
+      "on": [
+        "m"
+      ],
+      "ed": [],
+      "pk": [
+        "m",
+        "m"
+      ],
+      "bub": [
+        "m",
+        "A plan, but no action",
+        "bad"
+      ],
+      "m": [
+        "Thinks",
+        "None",
+        "Stuck"
+      ],
+      "src": "The first can do nothing",
+      "d": "A developer asks an assistant to tidy the Downloads folder. The assistant writes a beautiful plan, but it cannot see the folder, so the plan is only words. A model on its own reads text and writes text.",
+      "dsrc": [
+        "The assistant writes a beautiful plan. But it cannot see the folder, so the plan is only words.",
+        "A model reads text and writes text."
+      ],
+      "deep": [
+        {
+          "h": "A chat that sounds smart",
+          "p": "You may have used an AI chat that sounded very smart, but could not do your real task. That is the problem this course starts with.",
+          "src": [
+            "Have you ever used an AI chat that sounded very smart, but could not actually do your task?"
+          ]
+        },
+        {
+          "h": "The Downloads example",
+          "p": "A developer asks the first assistant to tidy the Downloads folder.",
+          "src": [
+            "The assistant writes a beautiful plan. But it cannot see the folder, so the plan is only words."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Too much, too fast",
+      "p": "The second can open the folder and move files. Nobody told it to ask first.",
+      "on": [
+        "a"
+      ],
+      "ed": [],
+      "pk": [
+        "a",
+        "a"
+      ],
+      "bub": [
+        "a",
+        "Deletes the tax papers",
+        "bad"
+      ],
+      "m": [
+        "Thinks",
+        "Too free",
+        "Unsafe"
+      ],
+      "src": "it deletes a folder of tax papers",
+      "d": "The developer gives a second assistant the same model and the same request. This one can open the folder and move files, and it deletes a folder of tax papers, because nobody told it to stop and ask first. Same model, two different problems: the first can do nothing, the second can do too much.",
+      "dsrc": [
+        "This one can open the folder and move files.",
+        "nobody told it to stop and ask first",
+        "The first can do nothing. The second can do too much."
+      ],
+      "deep": [
+        {
+          "h": "Too much, too fast",
+          "p": "It is fast and very sure of itself.",
+          "src": [
+            "It is fast and very sure of itself. And it deletes a folder of tax papers, because nobody told it to stop and ask first."
+          ]
+        },
+        {
+          "h": "Two problems, one model",
+          "p": "The model is the same in both cases. The first assistant can do nothing. Both problems come from what is around the model.",
+          "src": [
+            "Same model, two different problems. The first can do nothing. The second can do too much."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "A model that can act",
+      "p": "An agent reads a file, runs a command or calls a tool.",
+      "on": [
+        "m",
+        "a"
+      ],
+      "ed": [
+        "e1"
+      ],
+      "pk": [
+        "m",
+        "a"
+      ],
+      "bub": [
+        "a",
+        "Model that can also act",
+        "good"
+      ],
+      "m": [
+        "Thinks",
+        "Acts",
+        "Agent"
+      ],
+      "src": "An agent is a model that can also act",
+      "d": "An agent is a model that can also act: it can read a file, run a command or call a tool. It does this in a loop until the job is done.",
+      "dsrc": [
+        "An agent is a model that can also act: read a file, run a command, call a tool.",
+        "It does this in a loop until the job is done."
+      ],
+      "deep": [
+        {
+          "h": "Model and agent",
+          "p": "A model reads text and writes text.",
+          "src": [
+            "A model reads text and writes text.",
+            "An agent is a model that can also act"
+          ]
+        },
+        {
+          "h": "Agents you already see",
+          "p": "Many products today are agents.",
+          "li": [
+            "Coding helpers",
+            "Support agents",
+            "Research helpers",
+            "Assistants that run in the background"
+          ],
+          "src": [
+            "coding helpers, support agents, research helpers, assistants that run in the background"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "The harness is the rest",
+      "p": "The model thinks. The harness handles everything around it.",
+      "on": [
+        "h",
+        "a"
+      ],
+      "ed": [
+        "e2"
+      ],
+      "pk": [
+        "h",
+        "a"
+      ],
+      "bub": [
+        "a",
+        "Model + harness",
+        "good"
+      ],
+      "m": [
+        "Thinks",
+        "Safe",
+        "Agent"
+      ],
+      "src": "The harness lets it act, remember, and stay safe",
+      "d": "Everything built around the model to make that work is called the harness. The model thinks. The harness lets it act, remember, and stay safe. In this course, we build the harness.",
+      "dsrc": [
+        "Everything built around the model to make that work is called the harness.",
+        "The model thinks. The harness lets it act, remember, and stay safe. In this course, we build the harness."
+      ],
+      "deep": [
+        {
+          "h": "The short formula",
+          "p": "Agent = model + harness.",
+          "src": [
+            "Agent = model + harness"
+          ]
+        },
+        {
+          "h": "Who does what",
+          "p": "The model thinks.",
+          "src": [
+            "The model thinks. The harness lets it act, remember, and stay safe. In this course, we build the harness."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Loop until done",
+      "p": "It acts, looks at the result and acts again, until the job is finished.",
+      "on": [
+        "a",
+        "j"
+      ],
+      "ed": [
+        "e3"
+      ],
+      "pk": [
+        "a",
+        "j"
+      ],
+      "bub": [
+        "j",
+        "Job done",
+        "good"
+      ],
+      "m": [
+        "Thinks",
+        "Safe",
+        "Done"
+      ],
+      "src": "It does this in a loop until the job is done",
+      "d": "An agent does its work in a loop, and the loop ends when the job is done. Many products you may know are agents today: coding helpers, support agents, research helpers and assistants that run in the background.",
+      "dsrc": [
+        "It does this in a loop until the job is done.",
+        "Today many products are agents: coding helpers, support agents, research helpers, assistants that run in the background."
+      ],
+      "deep": [
+        {
+          "h": "Act, look, act again",
+          "p": "The agent acts, looks at the result, and acts again. It keeps going until the job is done.",
+          "src": [
+            "It does this in a loop until the job is done"
+          ]
+        },
+        {
+          "h": "What you will build",
+          "p": "At the end you have your own agent, for the job you care about. It can run for other people without you watching. It grows in six stages.",
+          "li": [
+            "The core: the model, the loop and good tools",
+            "Connect to other programs with MCP",
+            "Control what it knows: context, prompts and memory",
+            "Work as a team with helper agents",
+            "Make it safe and tested",
+            "Make it smarter and ready: skills, hooks, self-checking, streaming and production"
+          ],
+          "ordered": true,
+          "src": [
+            "At the end you have your own agent, for the job YOU care about, that can run for other people without you watching.",
+            "the model, the loop and good tools",
+            "Connect to other programs",
+            "context, prompts and memory",
+            "helper agents",
+            "safety and evaluation",
+            "skills, hooks, self-checking, streaming and production"
+          ]
+        },
+        {
+          "h": "How each lesson works",
+          "p": "Every lesson adds one ability to your agent. Your job is to be curious, guess before you run things, and say what you want next. When you finish a lesson, your progress is saved and the next one opens.",
+          "src": [
+            "Every lesson adds one ability to your agent.",
+            "Your job is to be curious, guess before you run things, and say what you want next."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Why the harness matters",
+      "p": "Almost everyone can use the same strong models. The harness is the difference.",
+      "on": [
+        "h"
+      ],
+      "ed": [],
+      "pk": [
+        "h",
+        "h"
+      ],
+      "bub": [
+        "h",
+        "This is what we build",
+        "good"
+      ],
+      "m": [
+        "Same",
+        "Differs",
+        "Product"
+      ],
+      "src": "What separates a toy from a real product is the harness around the model",
+      "d": "Almost everyone can use the same strong models, so the harness is what separates a toy from a real product. A basic agent can be built in an afternoon. In real use it loops forever, picks the wrong tool, forgets things, costs too much, or does something it should never do. The rare skill is building an agent that is reliable, safe and tested.",
+      "dsrc": [
+        "What separates a toy from a real product is the harness around the model.",
+        "A basic agent can be built in an afternoon.",
+        "In real use it loops forever, picks the wrong tool, forgets things, costs too much, or does something it should never do.",
+        "The rare skill is building an agent that is reliable, safe and tested."
+      ],
+      "deep": [
+        {
+          "h": "Why the harness matters",
+          "p": "What separates a toy from a real product is the harness around the model.",
+          "src": [
+            "Almost everyone can use the same strong models.",
+            "What separates a toy from a real product is the harness around the model."
+          ]
+        },
+        {
+          "h": "The honest part",
+          "p": "In real use it may loop forever, pick the wrong tool, forget things, cost too much, or do something it should never do. The rare skill is building an agent that is reliable, safe and tested. That is what this course teaches.",
+          "src": [
+            "A basic agent can be built in an afternoon.",
+            "The rare skill is building an agent that is reliable, safe and tested."
+          ]
+        },
+        {
+          "h": "Who this course is for",
+          "p": "This course is for developers, and for anyone who has a job they wish an AI agent could do for them.",
+          "li": [
+            "We build your agent together, step by step.",
+            "I build each part and explain why it is there. You run it and tell me what you see.",
+            "You need Python, a basic laptop, a free key from NVIDIA, and some curiosity.",
+            "It is not for training a model from scratch."
+          ],
+          "src": [
+            "This course is for developers, and for anyone who has a job they wish an AI agent could do for them.",
+            "We build your agent together, step by step.",
+            "It is not for training or fine-tuning a model from scratch."
+          ]
+        },
+        {
+          "h": "Before you build anything: the key and the question",
+          "p": "Two small things decide how well your first agent goes. The first is the key. Most model services give you an API key, and it works like a password: whoever holds it can spend your allowance. So a key never goes into your code or a public repository. It lives in a file named .env that stays on your own computer, and your program reads it when it starts.",
+          "code": "# .env  (never share this file, never commit it)\nAPI_KEY=your-secret-key-here\n\n# in your program\nimport os\nkey = os.environ[\"API_KEY\"]   # the code holds no secret",
+          "after": "The second thing is the question: what agent do you want to build? A clear answer such as \"an agent that reads my invoices and lists the ones that are late\" is worth more than any setting. It tells you which tools it needs, what it may touch, and how you will know it works. It also helps to check your setup with a small script that only looks at your computer and calls nothing. It costs nothing and finds missing keys and wrong versions before they confuse you."
+        }
+      ]
+    }
+  ],
+  "learn": [
+    "Why a smart chat can still be useless",
+    "Agent = model + harness",
+    "Why the harness is what we build"
+  ],
+  "Q": [
+    {
+      "q": "What is an agent?",
+      "o": [
+        "A model that can also act, in a loop",
+        "A bigger language model",
+        "A chat window with a long prompt"
+      ],
+      "ok": 0,
+      "why": "Right. Agent = model + harness."
+    },
+    {
+      "q": "The second assistant deleted the tax papers. What was missing?",
+      "o": [
+        "A rule to stop and ask first",
+        "A stronger model",
+        "A longer answer"
+      ],
+      "ok": 0,
+      "why": "Right. Same model, but nobody told it to stop and ask first."
+    },
+    {
+      "q": "What does the harness do for the model?",
+      "o": [
+        "It replaces the model with a bigger one",
+        "It lets the model act, remember, and stay safe",
+        "It trains the model from scratch"
+      ],
+      "ok": 1,
+      "why": "Right. The model thinks. The harness lets it act, remember, and stay safe."
+    },
+    {
+      "q": "Which of these is this course NOT for?",
+      "o": [
+        "Building an agent that is reliable, safe and tested",
+        "Making a model do a job you care about",
+        "Training or fine-tuning a model from scratch"
+      ],
+      "ok": 2,
+      "why": "Right. The course is about the harness, not about training a model from scratch."
+    }
+  ],
+  "terms": [
+    {
+      "w": "Model",
+      "d": "The part that reads text and writes text. It does the thinking.",
+      "src": "A model reads text and writes text."
+    },
+    {
+      "w": "Agent",
+      "d": "A model that can also act: read a file, run a command or call a tool, in a loop until the job is done.",
+      "src": "An agent is a model that can also act: read a file, run a command, call a tool."
+    },
+    {
+      "w": "Harness",
+      "d": "Everything built around the model so it can act, remember and stay safe. This course builds it.",
+      "src": "The harness lets it act, remember, and stay safe."
+    },
+    {
+      "w": "API key",
+      "d": "A free key from NVIDIA. It is a secret password, so it lives in a .env file that git leaves out and never goes into code.",
+      "src": "so it never leaves your computer by mistake, and it never goes into code"
+    },
+    {
+      "w": "Virtual environment",
+      "d": "A private place for this project's packages, switched on before you install anything.",
+      "src": "a private place for this project's packages (a virtual environment)"
+    }
+  ]
+}

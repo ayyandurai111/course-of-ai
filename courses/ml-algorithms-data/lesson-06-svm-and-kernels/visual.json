@@ -1,0 +1,671 @@
+{
+ "t": "SVM and Kernels",
+ "sub": "The widest gap between classes",
+ "min": 12,
+ "learn": [
+  "Margin",
+  "Support vectors",
+  "Kernel"
+ ],
+ "ml": [
+  "Score",
+  "Class",
+  "Margin"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "q",
+   "Margin",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "d",
+   "Support",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "a",
+   "Score",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "m",
+   "Soft",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "o",
+   "Kernel",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "star",
+   "Used",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "Many lines, one best",
+   "p": "Several lines can separate two classes.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Pick the widest gap",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Several lines can separate two classes.",
+   "viz": {
+    "k": "scatter",
+    "xl": "x₁",
+    "yl": "x₂",
+    "x": [
+     0,
+     5
+    ],
+    "y": [
+     0,
+     5
+    ],
+    "pts": [
+     [
+      1,
+      1
+     ],
+     [
+      3,
+      3
+     ]
+    ],
+    "lines": [
+     {
+      "p": [
+       [
+        0,
+        4
+       ],
+       [
+        4,
+        0
+       ]
+      ],
+      "c": "good"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Many lines, one best",
+     "p": "Several lines can separate two classes. A support vector machine, SVM, picks the one with the widest empty strip between them."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "Support vectors",
+   "p": "The points on the edge of the strip are the support vectors, and they alone fix the line.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Edge points fix the line",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "The points on the edge of the strip are the support vectors, and they alone fix the line.",
+   "viz": {
+    "k": "scatter",
+    "xl": "x₁",
+    "yl": "x₂",
+    "x": [
+     0,
+     5
+    ],
+    "y": [
+     0,
+     5
+    ],
+    "pts": [
+     [
+      1,
+      1
+     ],
+     [
+      3,
+      3
+     ]
+    ],
+    "lines": [
+     {
+      "p": [
+       [
+        0,
+        2
+       ],
+       [
+        2,
+        0
+       ]
+      ],
+      "c": "act"
+     },
+     {
+      "p": [
+       [
+        1,
+        5
+       ],
+       [
+        5,
+        1
+       ]
+      ],
+      "c": "act"
+     },
+     {
+      "p": [
+       [
+        0,
+        4
+       ],
+       [
+        4,
+        0
+       ]
+      ],
+      "c": "good"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Support vectors",
+     "p": "The points on the edge of the strip are the support vectors, and they alone fix the line. Here they are (1, 1) and (3, 3)."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "Score a new point",
+   "p": "The sign of the score gives the class.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "(4, 1) scores 0.5",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "The sign of the score gives the class.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "size of score (4, 1)",
+      "v": [
+       {
+        "n": "score",
+        "v": 0.5,
+        "c": "good"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Score a new point",
+     "p": "The sign of the score gives the class. For (4, 1) the score is 0.5, so it is on the positive side."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "Soft margin",
+   "p": "Real data overlaps, so some mistakes are allowed.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "C sets the trade",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Real data overlaps, so some mistakes are allowed.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Small C",
+      "l": [
+       "Wider strip"
+      ],
+      "a": "More errors allowed",
+      "c": "yel"
+     },
+     {
+      "h": "Large C",
+      "l": [
+       "Narrow strip"
+      ],
+      "a": "Fits tightly",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Soft margin",
+     "p": "Real data overlaps, so some mistakes are allowed. A setting called C balances a wide strip against training errors."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Kernels",
+   "p": "Points −2 and 2 of one class around 0 of another cannot be split by one cut.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "Bend the space",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Points −2 and 2 of one class around 0 of another cannot be split by one cut.",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Square the value",
+      "cols": [
+       "x",
+       "x²",
+       "class"
+      ],
+      "rows": [
+       [
+        -2,
+        4,
+        "A"
+       ],
+       [
+        0,
+        0,
+        "B"
+       ],
+       [
+        2,
+        4,
+        "A"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Kernels",
+     "p": "Points −2 and 2 of one class around 0 of another cannot be split by one cut. Squaring gives 4, 0 and 4, which can be split, and a kernel achieves such effects without building the new columns."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "SVMs are used on small to medium datasets with many features, such as text.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Text and small data",
+    ""
+   ],
+   "m": [
+    "0.5",
+    "positive",
+    "2.83"
+   ],
+   "src": "SVMs are used on small to medium datasets with many features, such as text.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Text",
+      "l": [
+       "Many features"
+      ],
+      "a": "Linear SVM",
+      "c": "yel"
+     },
+     {
+      "h": "Small curved data",
+      "l": [
+       "Few rows"
+      ],
+      "a": "RBF kernel",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "SVMs are used on small to medium datasets with many features, such as text."
+    }
+   ]
+  },
+  {
+   "t": "Scores and margin",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "0.5",
+    "positive",
+    "2.83"
+   ],
+   "src": "(1, 1): 0.5 + 0.5 − 2 = −1",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Scores",
+      "cols": [
+       "point",
+       "f",
+       "class"
+      ],
+      "rows": [
+       [
+        "(1, 1)",
+        "-1",
+        "−"
+       ],
+       [
+        "(3, 3)",
+        "1",
+        "+"
+       ],
+       [
+        "(4, 1)",
+        "0.5",
+        "+"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Scores and margin",
+     "li": [
+      "(1, 1): 0.5 + 0.5 − 2 = −1",
+      "(3, 3): 1.5 + 1.5 − 2 = 1",
+      "(4, 1): 2 + 0.5 − 2 = 0.5",
+      "Length of w = √(0.25 + 0.25) = 0.707",
+      "Width = 2 ÷ 0.707 = 2.83"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The formula",
+   "p": "Multiply the point by the weights and add b.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "One line, same steps",
+    ""
+   ],
+   "m": [
+    "0.5",
+    "positive",
+    "2.83"
+   ],
+   "src": "f(x) = w · x + b.",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "f(x)",
+      "rhs": "w · x + b"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "f(x) = score. Sign gives the class.",
+      "w = weight vector. (0.5, 0.5).",
+      "x = point. (4, 1).",
+      "b = bias. −2.",
+      "· = dot product. 0.5 × 4 + 0.5 × 1 = 2.5."
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Multiply the point by the weights and add b. The strip width is 2 divided by the length of w."
+    }
+   ]
+  },
+  {
+   "t": "Formula explanation",
+   "p": "One line for each symbol, with the lesson numbers.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Open each symbol",
+    ""
+   ],
+   "m": [
+    "0.5",
+    "positive",
+    "2.83"
+   ],
+   "src": "f(x) = score (read as: f of x).",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "f(x)",
+      "n": "score",
+      "r": "f of x",
+      "d": "The model's score for a point. Its sign gives the class: positive on one side, negative on the other. For (4, 1) the score is 0.5"
+     },
+     {
+      "s": "w",
+      "n": "weight vector",
+      "d": "The numbers that set the direction of the dividing line. Here w = (0.5, 0.5)"
+     },
+     {
+      "s": "x",
+      "n": "point",
+      "d": "The point we score, written as its features. Here x = (4, 1)"
+     },
+     {
+      "s": "b",
+      "n": "bias",
+      "d": "Moves the dividing line without turning it. Here b = −2"
+     },
+     {
+      "s": "·",
+      "n": "dot product",
+      "r": "dot",
+      "d": "Multiply matching numbers and add the results. w · x = 0.5 × 4 + 0.5 × 1 = 2.5"
+     },
+     {
+      "s": "‖w‖",
+      "n": "length of w",
+      "r": "norm of w",
+      "d": "How long the weight vector is. The strip between the classes has width 2 ÷ ‖w‖. √(0.25 + 0.25) = 0.707, so the width is 2 ÷ 0.707 = 2.83"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "f(x) = score (read as: f of x). The model's score for a point. Its sign gives the class: positive on one side, negative on the other. For (4, 1) the score is 0.5",
+      "w = weight vector. The numbers that set the direction of the dividing line. Here w = (0.5, 0.5)",
+      "x = point. The point we score, written as its features. Here x = (4, 1)",
+      "b = bias. Moves the dividing line without turning it. Here b = −2",
+      "· = dot product (read as: dot). Multiply matching numbers and add the results. w · x = 0.5 × 4 + 0.5 × 1 = 2.5",
+      "‖w‖ = length of w (read as: norm of w). How long the weight vector is. The strip between the classes has width 2 ÷ ‖w‖. √(0.25 + 0.25) = 0.707, so the width is 2 ÷ 0.707 = 2.83"
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Multiply the point by the weights and add b. The strip width is 2 divided by the length of w."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Which points decide the SVM line?",
+   "o": [
+    "The first",
+    "All equally",
+    "Support vectors",
+    "The farthest"
+   ],
+   "ok": 2,
+   "why": "Edge points fix it."
+  },
+  {
+   "q": "A score of −0.7 means",
+   "o": [
+    "on the line",
+    "no answer",
+    "positive side",
+    "negative side"
+   ],
+   "ok": 3,
+   "why": "The sign gives the class."
+  },
+  {
+   "q": "A larger margin width means the weight length is",
+   "o": [
+    "smaller",
+    "zero",
+    "unrelated",
+    "larger"
+   ],
+   "ok": 0,
+   "why": "Width is 2 divided by the length."
+  }
+ ]
+}

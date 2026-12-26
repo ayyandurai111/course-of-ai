@@ -1,0 +1,1650 @@
+{
+ "t": "Logistic Regression",
+ "sub": "From a score to a probability",
+ "min": 20,
+ "learn": [
+  "Why not a line?",
+  "The sigmoid",
+  "Probability and threshold"
+ ],
+ "ml": [
+  "Score z",
+  "Probability",
+  "Decision"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "d",
+   "A yes or no",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "m",
+   "Why a straig",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "cross",
+   "The score",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "boom",
+   "The sigmoid",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "a",
+   "Probability",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "trophy",
+   "Where it is",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "A yes or no question",
+   "p": "Classification predicts a category, here buy or not buy.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "An online shop records for 12 visitors the hours they spent on the site and whether they bought (1) or not (0).",
+   "viz": {
+    "k": "scatter",
+    "xl": "hours on site",
+    "yl": "bought (1) or not (0)",
+    "x": [
+     0,
+     7
+    ],
+    "y": [
+     -0.1,
+     1.1
+    ],
+    "pts": [
+     [
+      0.5,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.5,
+      0.0
+     ],
+     [
+      2.0,
+      0.0
+     ],
+     [
+      2.5,
+      1.0
+     ],
+     [
+      3.0,
+      0.0
+     ],
+     [
+      3.5,
+      1.0
+     ],
+     [
+      4.0,
+      1.0
+     ],
+     [
+      4.5,
+      0.0
+     ],
+     [
+      5.0,
+      1.0
+     ],
+     [
+      5.5,
+      1.0
+     ],
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "note": "Longer visits buy more"
+   },
+   "deep": [
+    {
+     "h": "The data",
+     "p": "An online shop records for 12 visitors the hours they spent on the site and whether they bought (1) or not (0)."
+    },
+    {
+     "h": "A new kind of label",
+     "p": "The label is no longer a number on a scale but a category with two values. Predicting such a label is binary classification."
+    },
+    {
+     "h": "The wish",
+     "p": "We want a model that says how likely a visitor is to buy, from the hours spent."
+    }
+   ],
+   "on": [
+    "b0"
+   ],
+   "ed": []
+  },
+  {
+   "t": "Why a straight line fails",
+   "p": "A line goes below 0 and above 1, which makes no sense for a probability.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A straight line keeps going.",
+   "viz": {
+    "k": "scatter",
+    "xl": "hours on site",
+    "yl": "bought",
+    "x": [
+     0,
+     7
+    ],
+    "y": [
+     -0.5,
+     1.5
+    ],
+    "pts": [
+     [
+      0.5,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.5,
+      0.0
+     ],
+     [
+      2.0,
+      0.0
+     ],
+     [
+      2.5,
+      1.0
+     ],
+     [
+      3.0,
+      0.0
+     ],
+     [
+      3.5,
+      1.0
+     ],
+     [
+      4.0,
+      1.0
+     ],
+     [
+      4.5,
+      0.0
+     ],
+     [
+      5.0,
+      1.0
+     ],
+     [
+      5.5,
+      1.0
+     ],
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "lines": [
+     {
+      "p": [
+       [
+        0.0,
+        -0.1
+       ],
+       [
+        0.119,
+        -0.074
+       ],
+       [
+        0.237,
+        -0.048
+       ],
+       [
+        0.356,
+        -0.022
+       ],
+       [
+        0.475,
+        0.004
+       ],
+       [
+        0.593,
+        0.031
+       ],
+       [
+        0.712,
+        0.057
+       ],
+       [
+        0.831,
+        0.083
+       ],
+       [
+        0.949,
+        0.109
+       ],
+       [
+        1.068,
+        0.135
+       ],
+       [
+        1.186,
+        0.161
+       ],
+       [
+        1.305,
+        0.187
+       ],
+       [
+        1.424,
+        0.213
+       ],
+       [
+        1.542,
+        0.239
+       ],
+       [
+        1.661,
+        0.265
+       ],
+       [
+        1.78,
+        0.292
+       ],
+       [
+        1.898,
+        0.318
+       ],
+       [
+        2.017,
+        0.344
+       ],
+       [
+        2.136,
+        0.37
+       ],
+       [
+        2.254,
+        0.396
+       ],
+       [
+        2.373,
+        0.422
+       ],
+       [
+        2.492,
+        0.448
+       ],
+       [
+        2.61,
+        0.474
+       ],
+       [
+        2.729,
+        0.5
+       ],
+       [
+        2.847,
+        0.526
+       ],
+       [
+        2.966,
+        0.553
+       ],
+       [
+        3.085,
+        0.579
+       ],
+       [
+        3.203,
+        0.605
+       ],
+       [
+        3.322,
+        0.631
+       ],
+       [
+        3.441,
+        0.657
+       ],
+       [
+        3.559,
+        0.683
+       ],
+       [
+        3.678,
+        0.709
+       ],
+       [
+        3.797,
+        0.735
+       ],
+       [
+        3.915,
+        0.761
+       ],
+       [
+        4.034,
+        0.787
+       ],
+       [
+        4.153,
+        0.814
+       ],
+       [
+        4.271,
+        0.84
+       ],
+       [
+        4.39,
+        0.866
+       ],
+       [
+        4.508,
+        0.892
+       ],
+       [
+        4.627,
+        0.918
+       ],
+       [
+        4.746,
+        0.944
+       ],
+       [
+        4.864,
+        0.97
+       ],
+       [
+        4.983,
+        0.996
+       ],
+       [
+        5.102,
+        1.022
+       ],
+       [
+        5.22,
+        1.048
+       ],
+       [
+        5.339,
+        1.075
+       ],
+       [
+        5.458,
+        1.101
+       ],
+       [
+        5.576,
+        1.127
+       ],
+       [
+        5.695,
+        1.153
+       ],
+       [
+        5.814,
+        1.179
+       ],
+       [
+        5.932,
+        1.205
+       ],
+       [
+        6.051,
+        1.231
+       ],
+       [
+        6.169,
+        1.257
+       ],
+       [
+        6.288,
+        1.283
+       ],
+       [
+        6.407,
+        1.309
+       ],
+       [
+        6.525,
+        1.336
+       ],
+       [
+        6.644,
+        1.362
+       ],
+       [
+        6.763,
+        1.388
+       ],
+       [
+        6.881,
+        1.414
+       ],
+       [
+        7.0,
+        1.44
+       ]
+      ],
+      "c": "bad",
+      "dash": true
+     }
+    ],
+    "note": "A line leaves the 0 to 1 range"
+   },
+   "deep": [
+    {
+     "h": "The trouble",
+     "p": "A straight line keeps going. For a long enough visit it predicts a probability above 1, and for a very short visit a negative one."
+    },
+    {
+     "h": "What we need",
+     "p": "We need a smooth curve that stays between 0 and 1 and rises as the visit gets longer."
+    }
+   ],
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "The score",
+   "p": "First compute a score z from the features, as in linear regression.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "The model computes z = w × x + b, exactly as in lesson 4.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Hours x",
+     "z = w × x + b",
+     "Sigmoid",
+     "Probability"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Linear score",
+     "p": "The model computes z = w × x + b, exactly as in lesson 4. Here the fitted values are w = 1.19 and b = −3.85."
+    },
+    {
+     "h": "Meaning",
+     "p": "A large positive z means a very likely purchase, a large negative z a very unlikely one, and z = 0 means a coin toss."
+    }
+   ],
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "The sigmoid squeezes z into 0 to 1",
+   "p": "The sigmoid function turns any score into a probability.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "σ(z) = 1 ÷ (1 + e^(−z)).",
+   "viz": {
+    "k": "scatter",
+    "xl": "hours on site",
+    "yl": "probability of buying",
+    "x": [
+     0,
+     7
+    ],
+    "y": [
+     -0.1,
+     1.1
+    ],
+    "pts": [
+     [
+      0.5,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.5,
+      0.0
+     ],
+     [
+      2.0,
+      0.0
+     ],
+     [
+      2.5,
+      1.0
+     ],
+     [
+      3.0,
+      0.0
+     ],
+     [
+      3.5,
+      1.0
+     ],
+     [
+      4.0,
+      1.0
+     ],
+     [
+      4.5,
+      0.0
+     ],
+     [
+      5.0,
+      1.0
+     ],
+     [
+      5.5,
+      1.0
+     ],
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "lines": [
+     {
+      "p": [
+       [
+        0.0,
+        0.021
+       ],
+       [
+        0.101,
+        0.023
+       ],
+       [
+        0.203,
+        0.026
+       ],
+       [
+        0.304,
+        0.03
+       ],
+       [
+        0.406,
+        0.033
+       ],
+       [
+        0.507,
+        0.037
+       ],
+       [
+        0.609,
+        0.042
+       ],
+       [
+        0.71,
+        0.047
+       ],
+       [
+        0.812,
+        0.053
+       ],
+       [
+        0.913,
+        0.059
+       ],
+       [
+        1.014,
+        0.066
+       ],
+       [
+        1.116,
+        0.074
+       ],
+       [
+        1.217,
+        0.083
+       ],
+       [
+        1.319,
+        0.093
+       ],
+       [
+        1.42,
+        0.103
+       ],
+       [
+        1.522,
+        0.115
+       ],
+       [
+        1.623,
+        0.128
+       ],
+       [
+        1.725,
+        0.142
+       ],
+       [
+        1.826,
+        0.157
+       ],
+       [
+        1.928,
+        0.174
+       ],
+       [
+        2.029,
+        0.192
+       ],
+       [
+        2.13,
+        0.212
+       ],
+       [
+        2.232,
+        0.233
+       ],
+       [
+        2.333,
+        0.255
+       ],
+       [
+        2.435,
+        0.278
+       ],
+       [
+        2.536,
+        0.303
+       ],
+       [
+        2.638,
+        0.329
+       ],
+       [
+        2.739,
+        0.357
+       ],
+       [
+        2.841,
+        0.385
+       ],
+       [
+        2.942,
+        0.414
+       ],
+       [
+        3.043,
+        0.443
+       ],
+       [
+        3.145,
+        0.473
+       ],
+       [
+        3.246,
+        0.503
+       ],
+       [
+        3.348,
+        0.533
+       ],
+       [
+        3.449,
+        0.563
+       ],
+       [
+        3.551,
+        0.593
+       ],
+       [
+        3.652,
+        0.622
+       ],
+       [
+        3.754,
+        0.649
+       ],
+       [
+        3.855,
+        0.676
+       ],
+       [
+        3.957,
+        0.702
+       ],
+       [
+        4.058,
+        0.727
+       ],
+       [
+        4.159,
+        0.75
+       ],
+       [
+        4.261,
+        0.772
+       ],
+       [
+        4.362,
+        0.793
+       ],
+       [
+        4.464,
+        0.812
+       ],
+       [
+        4.565,
+        0.83
+       ],
+       [
+        4.667,
+        0.846
+       ],
+       [
+        4.768,
+        0.861
+       ],
+       [
+        4.87,
+        0.875
+       ],
+       [
+        4.971,
+        0.888
+       ],
+       [
+        5.072,
+        0.899
+       ],
+       [
+        5.174,
+        0.909
+       ],
+       [
+        5.275,
+        0.919
+       ],
+       [
+        5.377,
+        0.927
+       ],
+       [
+        5.478,
+        0.935
+       ],
+       [
+        5.58,
+        0.942
+       ],
+       [
+        5.681,
+        0.948
+       ],
+       [
+        5.783,
+        0.954
+       ],
+       [
+        5.884,
+        0.959
+       ],
+       [
+        5.986,
+        0.963
+       ],
+       [
+        6.087,
+        0.968
+       ],
+       [
+        6.188,
+        0.971
+       ],
+       [
+        6.29,
+        0.974
+       ],
+       [
+        6.391,
+        0.977
+       ],
+       [
+        6.493,
+        0.98
+       ],
+       [
+        6.594,
+        0.982
+       ],
+       [
+        6.696,
+        0.984
+       ],
+       [
+        6.797,
+        0.986
+       ],
+       [
+        6.899,
+        0.987
+       ],
+       [
+        7.0,
+        0.989
+       ]
+      ],
+      "c": "good"
+     }
+    ],
+    "note": "Probability curve"
+   },
+   "deep": [
+    {
+     "h": "The function",
+     "p": "σ(z) = 1 ÷ (1 + e^(−z)). Here e is the number 2.718…. It maps every z to a number strictly between 0 and 1."
+    },
+    {
+     "h": "Its shape",
+     "li": [
+      "For a very negative z the result is close to 0",
+      "For z = 0 the result is exactly 0.5",
+      "For a very positive z the result is close to 1"
+     ]
+    },
+    {
+     "h": "The fitted curve",
+     "p": "Drawn over the data, the curve rises smoothly from near 0 to near 1."
+    }
+   ],
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "Probability and the threshold",
+   "p": "A probability becomes a decision when it is compared with a threshold.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "The usual threshold is 0.5: predict buy when the probability is above 0.5, otherwise no buy.",
+   "viz": {
+    "k": "scatter",
+    "xl": "hours on site",
+    "yl": "probability",
+    "x": [
+     0,
+     7
+    ],
+    "y": [
+     -0.1,
+     1.1
+    ],
+    "pts": [
+     [
+      0.5,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.5,
+      0.0
+     ],
+     [
+      2.0,
+      0.0
+     ],
+     [
+      2.5,
+      1.0
+     ],
+     [
+      3.0,
+      0.0
+     ],
+     [
+      3.5,
+      1.0
+     ],
+     [
+      4.0,
+      1.0
+     ],
+     [
+      4.5,
+      0.0
+     ],
+     [
+      5.0,
+      1.0
+     ],
+     [
+      5.5,
+      1.0
+     ],
+     [
+      6.0,
+      1.0
+     ]
+    ],
+    "lines": [
+     {
+      "p": [
+       [
+        0.0,
+        0.021
+       ],
+       [
+        0.101,
+        0.023
+       ],
+       [
+        0.203,
+        0.026
+       ],
+       [
+        0.304,
+        0.03
+       ],
+       [
+        0.406,
+        0.033
+       ],
+       [
+        0.507,
+        0.037
+       ],
+       [
+        0.609,
+        0.042
+       ],
+       [
+        0.71,
+        0.047
+       ],
+       [
+        0.812,
+        0.053
+       ],
+       [
+        0.913,
+        0.059
+       ],
+       [
+        1.014,
+        0.066
+       ],
+       [
+        1.116,
+        0.074
+       ],
+       [
+        1.217,
+        0.083
+       ],
+       [
+        1.319,
+        0.093
+       ],
+       [
+        1.42,
+        0.103
+       ],
+       [
+        1.522,
+        0.115
+       ],
+       [
+        1.623,
+        0.128
+       ],
+       [
+        1.725,
+        0.142
+       ],
+       [
+        1.826,
+        0.157
+       ],
+       [
+        1.928,
+        0.174
+       ],
+       [
+        2.029,
+        0.192
+       ],
+       [
+        2.13,
+        0.212
+       ],
+       [
+        2.232,
+        0.233
+       ],
+       [
+        2.333,
+        0.255
+       ],
+       [
+        2.435,
+        0.278
+       ],
+       [
+        2.536,
+        0.303
+       ],
+       [
+        2.638,
+        0.329
+       ],
+       [
+        2.739,
+        0.357
+       ],
+       [
+        2.841,
+        0.385
+       ],
+       [
+        2.942,
+        0.414
+       ],
+       [
+        3.043,
+        0.443
+       ],
+       [
+        3.145,
+        0.473
+       ],
+       [
+        3.246,
+        0.503
+       ],
+       [
+        3.348,
+        0.533
+       ],
+       [
+        3.449,
+        0.563
+       ],
+       [
+        3.551,
+        0.593
+       ],
+       [
+        3.652,
+        0.622
+       ],
+       [
+        3.754,
+        0.649
+       ],
+       [
+        3.855,
+        0.676
+       ],
+       [
+        3.957,
+        0.702
+       ],
+       [
+        4.058,
+        0.727
+       ],
+       [
+        4.159,
+        0.75
+       ],
+       [
+        4.261,
+        0.772
+       ],
+       [
+        4.362,
+        0.793
+       ],
+       [
+        4.464,
+        0.812
+       ],
+       [
+        4.565,
+        0.83
+       ],
+       [
+        4.667,
+        0.846
+       ],
+       [
+        4.768,
+        0.861
+       ],
+       [
+        4.87,
+        0.875
+       ],
+       [
+        4.971,
+        0.888
+       ],
+       [
+        5.072,
+        0.899
+       ],
+       [
+        5.174,
+        0.909
+       ],
+       [
+        5.275,
+        0.919
+       ],
+       [
+        5.377,
+        0.927
+       ],
+       [
+        5.478,
+        0.935
+       ],
+       [
+        5.58,
+        0.942
+       ],
+       [
+        5.681,
+        0.948
+       ],
+       [
+        5.783,
+        0.954
+       ],
+       [
+        5.884,
+        0.959
+       ],
+       [
+        5.986,
+        0.963
+       ],
+       [
+        6.087,
+        0.968
+       ],
+       [
+        6.188,
+        0.971
+       ],
+       [
+        6.29,
+        0.974
+       ],
+       [
+        6.391,
+        0.977
+       ],
+       [
+        6.493,
+        0.98
+       ],
+       [
+        6.594,
+        0.982
+       ],
+       [
+        6.696,
+        0.984
+       ],
+       [
+        6.797,
+        0.986
+       ],
+       [
+        6.899,
+        0.987
+       ],
+       [
+        7.0,
+        0.989
+       ]
+      ],
+      "c": "good"
+     },
+     {
+      "p": [
+       [
+        0,
+        0.5
+       ],
+       [
+        7,
+        0.5
+       ]
+      ],
+      "c": "pred",
+      "dash": true
+     }
+    ],
+    "note": "Dashed: threshold 0.5"
+   },
+   "deep": [
+    {
+     "h": "Threshold",
+     "p": "The usual threshold is 0.5: predict buy when the probability is above 0.5, otherwise no buy."
+    },
+    {
+     "h": "The boundary",
+     "p": "The probability is 0.5 exactly when z = 0, that is when x = −b ÷ w = 3.85 ÷ 1.19 = 3.24 hours. Visits longer than 3.24 hours are predicted as a purchase."
+    },
+    {
+     "h": "Not always 0.5",
+     "p": "A bank that wants to avoid risky loans may use a stricter threshold. Lesson 13 shows how to choose one."
+    }
+   ],
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "Logistic regression is a basic tool for yes or no predictions.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Will a customer leave (churn)?",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Churn",
+      "l": [
+       "leave or stay"
+      ],
+      "a": "Retention offer",
+      "c": "blue"
+     },
+     {
+      "h": "Fraud",
+      "l": [
+       "fraud or fine"
+      ],
+      "a": "Block payment",
+      "c": "org"
+     },
+     {
+      "h": "Loan",
+      "l": [
+       "repay or default"
+      ],
+      "a": "Approve or decline",
+      "c": "yel"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Uses",
+     "li": [
+      "Will a customer leave (churn)?",
+      "Is this payment fraud?",
+      "Will a loan be repaid?"
+     ]
+    },
+    {
+     "h": "Despite the name",
+     "p": "It is used for classification, not regression. The name comes from the logistic (sigmoid) curve."
+    }
+   ],
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Formulas",
+   "p": "A score, then the sigmoid.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "z = w × x + b",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "z",
+      "rhs": "w × x + b",
+      "note": "score"
+     },
+     {
+      "lhs": "p",
+      "rhs": "1 ÷ (1 + e^(−z))",
+      "note": "sigmoid"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Score",
+     "p": "z = w × x + b"
+    },
+    {
+     "h": "Probability",
+     "p": "p = σ(z) = 1 ÷ (1 + e^(−z))"
+    },
+    {
+     "h": "Decision",
+     "p": "predict yes if p > 0.5, which means z > 0"
+    },
+    {
+     "h": "How to read it",
+     "li": [
+      "Compute z",
+      "Compute e^(−z)",
+      "Add 1",
+      "Divide 1 by the result"
+     ]
+    }
+   ],
+   "on": [
+    "b5"
+   ],
+   "ed": []
+  },
+  {
+   "t": "Symbol guide",
+   "p": "Read this only if some symbols are unclear.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "x = feature. Hours on the site. For a visitor x = 3",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "x",
+      "n": "feature",
+      "d": "Hours on the site. For a visitor x = 3"
+     },
+     {
+      "s": "w",
+      "n": "weight",
+      "d": "The slope of the score. Here w = 1.19"
+     },
+     {
+      "s": "b",
+      "n": "intercept",
+      "d": "The constant of the score. Here b = −3.85"
+     },
+     {
+      "s": "z",
+      "n": "score",
+      "d": "w × x + b. For x = 3: z = −0.28"
+     },
+     {
+      "s": "e",
+      "n": "Euler's number",
+      "r": "e",
+      "d": "A constant, about 2.718. e^(−z) means e raised to the power minus z"
+     },
+     {
+      "s": "σ(z)",
+      "n": "sigmoid",
+      "r": "sigma of z",
+      "d": "1 ÷ (1 + e^(−z)). For x = 3 it is 0.43"
+     },
+     {
+      "s": "p",
+      "n": "probability",
+      "d": "The model's chance of a yes, between 0 and 1"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Symbols",
+     "li": [
+      "x = feature. Hours on the site. For a visitor x = 3",
+      "w = weight. The slope of the score. Here w = 1.19",
+      "b = intercept. The constant of the score. Here b = −3.85",
+      "z = score. w × x + b. For x = 3: z = −0.28",
+      "e = Euler's number (read as: e). A constant, about 2.718. e^(−z) means e raised to the power minus z",
+      "σ(z) = sigmoid (read as: sigma of z). 1 ÷ (1 + e^(−z)). For x = 3 it is 0.43",
+      "p = probability. The model's chance of a yes, between 0 and 1"
+     ]
+    }
+   ],
+   "on": [
+    "b5"
+   ],
+   "ed": []
+  },
+  {
+   "t": "Worked probabilities",
+   "p": "Using w = 1.19 and b = −3.85 for visitors of 1, 3 and 5 hours.",
+   "m": [
+    "−0.28",
+    "0.43",
+    "-"
+   ],
+   "src": "z = 1.19 × 1 + (−3.85) = −2.66",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Probabilities",
+      "cols": [
+       "hours",
+       "z",
+       "e^(−z)",
+       "1 + e^(−z)",
+       "p"
+      ],
+      "rows": [
+       [
+        "1",
+        "−2.66",
+        "14.296",
+        "15.296",
+        "0.065"
+       ],
+       [
+        "3",
+        "−0.28",
+        "1.323",
+        "2.323",
+        "0.43"
+       ],
+       [
+        "5",
+        "2.1",
+        "0.122",
+        "1.122",
+        "0.891"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Visitor of 1 hour",
+     "li": [
+      "z = 1.19 × 1 + (−3.85) = −2.66",
+      "e^(−z) = e^(2.66) = 14.296",
+      "1 + 14.296 = 15.296",
+      "p = 1 ÷ 15.296 = 0.065, so no purchase"
+     ]
+    },
+    {
+     "h": "Visitor of 3 hours",
+     "li": [
+      "z = 1.19 × 3 + (−3.85) = −0.28",
+      "e^(−z) = 1.323",
+      "1 + 1.323 = 2.323",
+      "p = 1 ÷ 2.323 = 0.43"
+     ]
+    },
+    {
+     "h": "Visitor of 5 hours",
+     "li": [
+      "z = 1.19 × 5 + (−3.85) = 2.1",
+      "e^(−z) = 0.122",
+      "1 + 0.122 = 1.122",
+      "p = 1 ÷ 1.122 = 0.891, so purchase"
+     ]
+    }
+   ],
+   "on": [
+    "b5"
+   ],
+   "ed": []
+  }
+ ],
+ "Q": [
+  {
+   "q": "What is σ(0)?",
+   "o": [
+    "0",
+    "0.5",
+    "1",
+    "−1"
+   ],
+   "ok": 1,
+   "why": "1 ÷ (1 + e⁰) = 1 ÷ 2 = 0.5."
+  },
+  {
+   "q": "Why use the sigmoid instead of a straight line for probabilities?",
+   "o": [
+    "It is faster",
+    "It stays between 0 and 1",
+    "It has no parameters",
+    "It removes noise"
+   ],
+   "ok": 1,
+   "why": "A probability must lie between 0 and 1."
+  },
+  {
+   "q": "A model gives p = 0.8 with a threshold of 0.5. What does it predict?",
+   "o": [
+    "No",
+    "Yes",
+    "Unsure",
+    "Error"
+   ],
+   "ok": 1,
+   "why": "0.8 is above 0.5, so it predicts yes."
+  }
+ ]
+}

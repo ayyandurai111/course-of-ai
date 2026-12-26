@@ -1,0 +1,493 @@
+{
+  "t": "Multi-agent systems",
+  "sub": "A lead plans. Helpers work in clean rooms and report back short.",
+  "min": 7,
+  "ml": [
+    "Lead",
+    "Helpers",
+    "Report"
+  ],
+  "N": {
+    "t": [
+      75,
+      160,
+      "q",
+      "Big job",
+      "blue"
+    ],
+    "l": [
+      235,
+      160,
+      "m",
+      "Lead",
+      "pur"
+    ],
+    "a": [
+      390,
+      70,
+      "m",
+      "Helper A",
+      "org"
+    ],
+    "b": [
+      390,
+      250,
+      "m",
+      "Helper B",
+      "org"
+    ],
+    "r": [
+      520,
+      160,
+      "a",
+      "Report",
+      "acc2"
+    ]
+  },
+  "E": {
+    "e1": [
+      "t",
+      "l"
+    ],
+    "e2": [
+      "l",
+      "a"
+    ],
+    "e3": [
+      "l",
+      "b"
+    ],
+    "e4": [
+      "a",
+      "r"
+    ],
+    "e5": [
+      "b",
+      "r"
+    ]
+  },
+  "S": [
+    {
+      "t": "Forty files, one crowded mind",
+      "p": "By file twenty-five the context is full and the report is thin.",
+      "on": [
+        "t",
+        "l"
+      ],
+      "ed": [],
+      "pk": [
+        "l",
+        "l"
+      ],
+      "bub": [
+        "l",
+        "Context full, report thin",
+        "bad"
+      ],
+      "m": [
+        "One",
+        "Crowded",
+        "Thin"
+      ],
+      "src": "By file twenty-five its context is full of code it no longer needs",
+      "d": "A developer asks her agent to review a project with forty files. By file twenty-five its context is full of code it no longer needs, and the report is thin and vague.",
+      "dsrc": [
+        "By file twenty-five its context is full of code it no longer needs, and the report is thin and vague."
+      ],
+      "deep": [
+        {
+          "h": "The single-agent problem",
+          "p": "One agent reads file after file. Code it no longer needs stays in its context. The report comes out thin and vague. Big jobs need a plan, and sometimes more than one agent.",
+          "src": [
+            "the report is thin and vague",
+            "Big jobs need a plan, and sometimes more than one agent"
+          ]
+        },
+        {
+          "h": "Planning, the simple ways",
+          "li": [
+            "Do nothing special: the model thinks a little before each action. Try this first for short jobs.",
+            "Write the plan first: a short numbered list kept in a task list or notes file."
+          ],
+          "src": [
+            "For short jobs this is enough, and you should try it first",
+            "write the plan first"
+          ]
+        },
+        {
+          "h": "Why write the plan down",
+          "p": "A written plan survives trimming and compaction and keeps the agent from drifting. Plans can be wrong, so let the agent change the plan when it learns something new.",
+          "src": [
+            "keeps the agent from drifting",
+            "so let the agent change the plan when it learns something new"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "A plan, then helpers",
+      "p": "The lead splits the job into four parts.",
+      "on": [
+        "t",
+        "l"
+      ],
+      "ed": [
+        "e1"
+      ],
+      "pk": [
+        "t",
+        "l"
+      ],
+      "bub": [
+        "l",
+        "Split into four parts",
+        "good"
+      ],
+      "m": [
+        "Planned",
+        "Four",
+        "—"
+      ],
+      "src": "A lead agent splits the project into four parts and hands each to a helper",
+      "d": "A lead agent splits the project into four parts and hands each part to a helper. This is the orchestrator-worker pattern: the lead makes the plan and gives parts of it to helpers.",
+      "dsrc": [
+        "A lead agent splits the project into four parts and hands each to a helper.",
+        "a lead agent makes the plan and gives parts of it to helpers. This is the orchestrator-worker pattern."
+      ],
+      "deep": [
+        {
+          "h": "Lead and helpers",
+          "p": "The third way to plan is to split the job. A lead agent makes the plan and gives parts to helpers.",
+          "src": [
+            "This is the orchestrator-worker pattern"
+          ]
+        },
+        {
+          "h": "Workflows and agents",
+          "p": "Two words are often mixed up, and the difference is who decides the path. In a workflow, your code decides the path in advance. In an agent, the model decides as it goes.",
+          "code": "# workflow: the path is fixed by your code\ntext = read(path)\nsummary = ask_model(\"Summarize:\\n\" + text)\nsend_email(summary)\n\n# agent: the model chooses the next step each time\nrun_agent(\"Find the late invoices and tell the owners\")",
+          "after": "A workflow is predictable, cheap and easy to test. An agent is flexible but can wander. Good products often mix both: a fixed outline, with an agent step inside the parts that really need judgment."
+        },
+        {
+          "h": "Handing over work well",
+          "p": "A helper knows only what you put in the task. A good task says:",
+          "li": [
+            "What to look at",
+            "What to find out",
+            "What to return, and how long",
+            "When to stop"
+          ],
+          "src": [
+            "A helper cannot see your conversation",
+            "A good task says what to look at, what to find out, what to return, and when to stop"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Helper A reads",
+      "p": "In its own clean room, with its own tools.",
+      "on": [
+        "l",
+        "a"
+      ],
+      "ed": [
+        "e2"
+      ],
+      "pk": [
+        "l",
+        "a"
+      ],
+      "bub": [
+        "a",
+        "Reads its own files",
+        ""
+      ],
+      "m": [
+        "Planned",
+        "Working",
+        "—"
+      ],
+      "src": "Each helper reads its files and sends back five lines",
+      "d": "A helper, also called a subagent, is not magic. It is the same loop, started with a fresh messages list. It works with its own tools and its own context, and each helper reads its files and sends back five lines.",
+      "dsrc": [
+        "started with a fresh messages list",
+        "it works with its own tools and its own context, and it returns an answer",
+        "Each helper reads its files and sends back five lines."
+      ],
+      "deep": [
+        {
+          "h": "What a helper is",
+          "p": "A helper, or subagent, is the same agent loop started with a fresh messages list. It has its own tools and context and returns an answer.",
+          "src": [
+            "It is the same loop you built in",
+            "started with a fresh messages list"
+          ]
+        },
+        {
+          "h": "How a lead and helpers are built",
+          "p": "A multi-agent system is smaller than it sounds. The loop is one function, and it is used both by the lead and by the helpers. Only the settings differ.",
+          "li": [
+            "The lead has one extra tool, ask_helper, which starts a helper with a small job and returns its short report.",
+            "A helper gets read-only tools and a small step limit, so it cannot change anything and cannot wander for long.",
+            "A helper starts with a clean, empty context. It sees only its job, not the lead's whole history, and that keeps its work fast and focused.",
+            "Keep the helper-running code next to the loop, and keep descriptions of each helper's role in a separate place, so you can change a role without touching the loop."
+          ],
+          "code": "def ask_helper(job: str) -> str:\n    \"\"\"Give one small reading job to a helper. It returns a short report.\"\"\"\n    return run_loop(goal=job, tools=READ_ONLY_TOOLS, max_steps=6)"
+        },
+        {
+          "h": "Try it yourself",
+          "p": "Shorten the ask_helper description to Ask a helper. Look at the task the lead sends. The helper cannot ask questions, so it works with what it has.",
+          "src": [
+            "It cannot ask the lead a question, so it does its best with what it has"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Helper B works at the same time",
+      "p": "Helpers that do not depend on each other can run in parallel.",
+      "on": [
+        "l",
+        "b"
+      ],
+      "ed": [
+        "e3"
+      ],
+      "pk": [
+        "l",
+        "b"
+      ],
+      "bub": [
+        "b",
+        "Runs in parallel",
+        ""
+      ],
+      "m": [
+        "Planned",
+        "Both",
+        "—"
+      ],
+      "src": "helpers that do not depend on each other can run at the same time",
+      "d": "Helpers that do not depend on each other can run at the same time. That is the second thing helpers give you: parallel work.",
+      "dsrc": [
+        "parallel work, because helpers that do not depend on each other can run at the same time"
+      ],
+      "deep": [
+        {
+          "h": "Parallel work",
+          "p": "Helpers that do not depend on each other can run at the same time. This is the second gift of helpers, after clean context.",
+          "src": [
+            "helpers that do not depend on each other can run at the same time"
+          ]
+        },
+        {
+          "h": "Readers are low risk",
+          "p": "Helpers that only read and report are low risk, because two readers cannot conflict. Start with them.",
+          "src": [
+            "helpers that read and report are low risk, because two readers cannot conflict"
+          ]
+        },
+        {
+          "h": "Writers are riskier",
+          "p": "Cognition gave an example: one agent builds a game background and another builds the bird. Their styles may not fit. If you need several writers, give each a clear part and make one agent own the result.",
+          "src": [
+            "Each makes its own choices about style, and the two parts do not fit together",
+            "make one agent the owner of the final result"
+          ]
+        },
+        {
+          "h": "Still not settled",
+          "p": "Cognition later reported multi-agent systems that work in practice. A review agent worked best without sharing context with the coding agent. Advice may change again.",
+          "src": [
+            "the field has not settled this, and the advice may change again"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Only short answers return",
+      "p": "The lead never sees the helper steps, only the final answer.",
+      "on": [
+        "a",
+        "r"
+      ],
+      "ed": [
+        "e4"
+      ],
+      "pk": [
+        "a",
+        "r"
+      ],
+      "bub": [
+        "r",
+        "Five lines from A",
+        ""
+      ],
+      "m": [
+        "Clean",
+        "Done",
+        "Growing"
+      ],
+      "src": "The lead never sees the helper's steps, only its final answer",
+      "d": "The lead never sees the helper's steps, only its final answer. That gives clean context: a helper can read twenty files and the lead only receives a short summary.",
+      "dsrc": [
+        "The lead never sees the helper's steps, only its final answer.",
+        "a helper can read twenty files and the lead only receives a short summary"
+      ],
+      "deep": [
+        {
+          "h": "Clean context",
+          "p": "A helper can read many files and the lead receives only a short summary. Watch the output: lines marked helper are steps the lead does not see.",
+          "src": [
+            "a helper can read twenty files and the lead only receives a short summary"
+          ]
+        },
+        {
+          "h": "Answer size matters",
+          "p": "The answer goes into the lead's context, so say how long it should be. Remove the eight-line limit and a long answer brings the context problem back.",
+          "src": [
+            "say how long the answer should be",
+            "coming back through a side door"
+          ]
+        },
+        {
+          "h": "Step limit",
+          "p": "Set the helper step limit to one. It takes one action and stops. See what the lead receives and does next.",
+          "src": [
+            "The helper has time for one action and then stops"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "A better report",
+      "p": "The lead writes from short summaries, so its own context stays clean.",
+      "on": [
+        "b",
+        "r"
+      ],
+      "ed": [
+        "e5"
+      ],
+      "pk": [
+        "b",
+        "r"
+      ],
+      "bub": [
+        "r",
+        "Clean context, better report",
+        "good"
+      ],
+      "m": [
+        "Clean",
+        "Done",
+        "Better"
+      ],
+      "src": "The report is better, and the lead's context never got crowded",
+      "d": "The lead writes the report from four short summaries. The helpers did not know more than the first agent. They just did the reading in separate rooms.",
+      "dsrc": [
+        "The lead writes the report from four short summaries.",
+        "The helpers did not know more than the first agent. They just did the reading in separate rooms."
+      ],
+      "deep": [
+        {
+          "h": "Why the report improves",
+          "p": "The helpers did not know more. They did the reading in separate rooms, so the lead stayed uncrowded.",
+          "src": [
+            "They just did the reading in separate rooms"
+          ]
+        },
+        {
+          "h": "The price",
+          "p": "In Anthropic's internal research test, a lead-and-helper setup beat a single agent, mostly on broad questions with many parts. It used about fifteen times more tokens than an ordinary chat. This is one company's test.",
+          "src": [
+            "mostly on broad questions with many independent parts",
+            "more agents means more tokens, and so more money"
+          ]
+        },
+        {
+          "h": "Compare for yourself",
+          "p": "Run the same task again with the instruction not to use helpers. Compare total token counts.",
+          "src": [
+            "Compare the total token count at the end"
+          ]
+        },
+        {
+          "h": "More power asks for more care",
+          "p": "A single agent that can read, write and call helpers already has a lot of power. Every new ability is also a new way to go wrong, such as deleting the wrong file or spending too much money.",
+          "after": "So the next question is not what the agent can do, but what it should be allowed to do. That is the subject of the lesson on safety and sandboxing."
+        }
+      ]
+    }
+  ],
+  "learn": [
+    "Why one crowded mind gives a thin report",
+    "A helper is the same loop with a fresh list",
+    "Start with helpers that only read"
+  ],
+  "Q": [
+    {
+      "q": "What does a helper send back to the lead?",
+      "o": [
+        "Only its final answer",
+        "Every step it took",
+        "Its whole context"
+      ],
+      "ok": 0,
+      "why": "Right. That is how the lead's context stays clean."
+    },
+    {
+      "q": "Which helpers are lower risk?",
+      "o": [
+        "Ones that read and report",
+        "Ones that write files",
+        "Ones with no task"
+      ],
+      "ok": 0,
+      "why": "Right. Two readers cannot conflict. Writers can make clashing choices."
+    },
+    {
+      "q": "Why start with helpers that only read?",
+      "o": [
+        "Readers are faster",
+        "Two readers cannot conflict",
+        "Writers cannot use tools"
+      ],
+      "ok": 1,
+      "why": "Right. Helpers that read and report are low risk, because two readers cannot conflict."
+    },
+    {
+      "q": "What should a good task for a helper include?",
+      "o": [
+        "Only a short title",
+        "The lead's whole conversation",
+        "What to look at, what to find out, what to return, and when to stop"
+      ],
+      "ok": 2,
+      "why": "Right. A helper cannot see your conversation. It knows only what you put in the task."
+    }
+  ],
+  "terms": [
+    {
+      "w": "Helper",
+      "d": "Also called a subagent. The same loop, started with a fresh messages list and its own tools.",
+      "src": "started with a fresh messages list"
+    },
+    {
+      "w": "Orchestrator-worker",
+      "d": "A lead agent makes the plan and gives parts of it to helpers.",
+      "src": "a lead agent makes the plan and gives parts of it to helpers"
+    },
+    {
+      "w": "Workflow",
+      "d": "A path that your code decides in advance. An agent, by contrast, lets the model decide the path as it goes.",
+      "src": "a workflow is a path that your code decides in advance"
+    },
+    {
+      "w": "Written plan",
+      "d": "A short numbered list the model writes before it starts, kept in view so it survives trimming.",
+      "src": "Ask the model for a short numbered list before it starts, and keep the list in view"
+    }
+  ]
+}

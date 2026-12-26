@@ -1,0 +1,442 @@
+{
+ "t": "Forecasts and Scenarios: Show Your Assumptions",
+ "sub": "Run base, upside and downside on one driver tree and log every assumption you changed.",
+ "min": 5,
+ "learn": [
+  "Source: Latest closed actuals",
+  "Same tree: One tree, three cases",
+  "Log: What changed, by how much"
+ ],
+ "ml": [
+  "Evidence",
+  "Checks",
+  "Risk"
+ ],
+ "N": {
+  "b0": [
+   70,
+   160,
+   "g",
+   "Source",
+   "yel"
+  ],
+  "b1": [
+   220,
+   160,
+   "p",
+   "Same tree",
+   "blue"
+  ],
+  "b2": [
+   370,
+   160,
+   "a",
+   "Log",
+   "org"
+  ],
+  "b3": [
+   520,
+   160,
+   "lock",
+   "Official",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Source",
+   "p": "Start from the latest closed actuals.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Latest closed actuals",
+    ""
+   ],
+   "m": [
+    "Low",
+    "Low",
+    "High"
+   ],
+   "src": "Start from the latest closed actuals.",
+   "d": "Anthropic says pulling them into the driver model rebases the forecast on what just closed, so every scenario starts from the same true-up.",
+   "dsrc": [
+    "Anthropic says pulling them into the driver model rebases the forecast on what just closed, so every scenario starts from the same true-up."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "Karthik's director asks what happens if volume drops 10%. He changes the model in three places and forgets one. Now the base, upside and downside cases are not built on the same drivers.",
+     "src": [
+      "Karthik's director asks what happens if volume drops 10%. He changes the model in three places and forgets one. Now the base, upside and downside cases are not built on the same drivers."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "Inputs. Anthropic's example folder holds a driver model, a headcount plan and last quarter's assumptions memo. For monthly re-forecasts, make a project from the folder so the model and memory stay attached.",
+      "The prompt in five parts. It asks Cowork to pull in the latest actuals, extend the model through the next four quarters, run base, upside and downside cases, list each assumption changed and by how much, and write a one-page plain-English memo."
+     ],
+     "src": [
+      "Inputs. Anthropic's example folder holds a driver model, a headcount plan and last quarter's assumptions memo. For monthly re-forecasts, make a project from the folder so the model and memory stay attached.",
+      "The prompt in five parts. It asks Cowork to pull in the latest actuals, extend the model through the next four quarters, run base, upside and downside cases, list each assumption changed and by how much, and write a one-page plain-English memo."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Method. Write the driver list once. Change only drivers, never formulas. Record each change in a log with the old value, the new value and the reason.",
+      "Worked example (made up). Base volume is 10,000 units. The downside case sets volume to 9,000, a fall of 10%, and keeps price at 50. Revenue falls from 500,000 to 450,000, a drop of 50,000. Only one driver changed.",
+      "Common mistake. Changing a number in a result cell in one case. The cases then differ for a reason nobody logged."
+     ],
+     "src": [
+      "Method. Write the driver list once. Change only drivers, never formulas. Record each change in a log with the old value, the new value and the reason.",
+      "Worked example (made up). Base volume is 10,000 units. The downside case sets volume to 9,000, a fall of 10%, and keeps price at 50. Revenue falls from 500,000 to 450,000, a drop of 50,000. Only one driver changed.",
+      "Common mistake. Changing a number in a result cell in one case. The cases then differ for a reason nobody logged."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Same tree",
+   "p": "Ask for base, upside and downside in one run.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "One tree, three cases",
+    ""
+   ],
+   "m": [
+    "Some",
+    "Fair",
+    "Medium"
+   ],
+   "src": "Ask for base, upside and downside in one run.",
+   "d": "Anthropic says this keeps the three cases on the same driver tree, so the only thing that differs is the assumptions you can defend.",
+   "dsrc": [
+    "Anthropic says this keeps the three cases on the same driver tree, so the only thing that differs is the assumptions you can defend."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Write-back. Anthropic says new periods and scenario tabs are written as working formulas beside the originals in the folder.",
+      "Outputs. The page lists an extended model with four new quarters, three scenario tabs with live formulas, an assumptions list and a one-page leadership memo."
+     ],
+     "src": [
+      "Write-back. Anthropic says new periods and scenario tabs are written as working formulas beside the originals in the folder.",
+      "Outputs. The page lists an extended model with four new quarters, three scenario tabs with live formulas, an assumptions list and a one-page leadership memo."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Ask yourself. If I give the log to a colleague, can they rebuild the downside case without me?",
+      "Red flags. Stop if the cases start from different actuals. Stop if a scenario is saved over the official forecast."
+     ],
+     "src": [
+      "Ask yourself. If I give the log to a colleague, can they rebuild the downside case without me?",
+      "Red flags. Stop if the cases start from different actuals. Stop if a scenario is saved over the official forecast."
+     ]
+    },
+    {
+     "h": "The demo",
+     "li": [
+      "Weak: Make a forecast with scenarios.",
+      "Strong: Using the baseline drivers below, create base, upside and downside scenarios for the next four quarters. Keep the same driver tree in all three. For each scenario list the assumptions you changed and by how much, the impact on revenue and gross margin, and 3 early warning indicators. Then write a one-page memo in plain English. Mark anything you are not confident about. This is a working scenario, not the official forecast."
+     ],
+     "src": [
+      "Weak: Make a forecast with scenarios.",
+      "Strong: Using the baseline drivers below, create base, upside and downside scenarios for the next four quarters. Keep the same driver tree in all three. For each scenario list the assumptions you changed and by how much, the impact on revenue and gross margin, and 3 early warning indicators. Then write a one-page memo in plain English. Mark anything you are not confident about. This is a working scenario, not the official forecast."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Log",
+   "p": "Ask for the assumptions you changed and by how much.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "What changed, by how much",
+    ""
+   ],
+   "m": [
+    "Good",
+    "Clear",
+    "Lower"
+   ],
+   "src": "Ask for the assumptions you changed and by how much.",
+   "d": "Anthropic says this produces the audit trail leadership asks for first: the memo explains the why and the log shows the what.",
+   "dsrc": [
+    "Anthropic says this produces the audit trail leadership asks for first: the memo explains the why and the log shows the what."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Ask for doubts. Anthropic says adding a line like 'flag anything you are not confident about' shows where to focus your review.",
+      "Pick your own cadence. The page's schedule example runs every Monday at 9:00am, but the page's own text says the re-forecast is due on the same day each month. Choose a schedule that fits your close."
+     ],
+     "src": [
+      "Ask for doubts. Anthropic says adding a line like 'flag anything you are not confident about' shows where to focus your review.",
+      "Pick your own cadence. The page's schedule example runs every Monday at 9:00am, but the page's own text says the re-forecast is due on the same day each month. Choose a schedule that fits your close."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Defensible ranges. For each driver, write the reason for the upside and downside values. A range with no reason is a guess.",
+      "Variation: cost case. The same steps work for a cost-cutting case. Change the cost drivers and keep volume and price fixed."
+     ],
+     "src": [
+      "Defensible ranges. For each driver, write the reason for the upside and downside values. A range with no reason is a guess.",
+      "Variation: cost case. The same steps work for a cost-cutting case. Change the cost drivers and keep volume and price fixed."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Run the strong prompt in a new chat with no earlier messages. Then rebuild one quarter of the downside by hand: units times price, minus units times unit cost. Save the scenario table, the assumptions log and your hand check.",
+     "src": [
+      "Your turn: Run the strong prompt in a new chat without this course connected. Then rebuild one quarter of the downside by hand: units times price, minus units times unit cost. Paste the scenario table, the assumptions log and your hand check."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: Your hand check must use the changed assumptions, not the base ones.",
+     "src": [
+      "Hint if stuck: Your hand check must use the changed assumptions, not the base ones."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Official",
+   "p": "Keep working scenarios separate from the official forecast.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Scenario is not forecast",
+    ""
+   ],
+   "m": [
+    "Strong",
+    "Clear",
+    "Low"
+   ],
+   "src": "Keep working scenarios separate from the official forecast.",
+   "d": "OpenAI's finance team says a working scenario never changes the approved forecast on its own.",
+   "dsrc": [
+    "OpenAI's finance team says a working scenario never changes the approved forecast on its own."
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "More from OpenAI. OpenAI lists assumption checklists, driver frameworks, scenario tables and input-validation questions for forecasting. Its headcount plan check looks for math errors, inconsistent start dates and missing assumptions."
+     ],
+     "src": [
+      "More from OpenAI. OpenAI lists assumption checklists, driver frameworks, scenario tables and input-validation questions for forecasting. Its headcount plan check looks for math errors, inconsistent start dates and missing assumptions."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Mini-exercise. Pick two drivers in a made-up model. Write base, upside and downside values and one early warning sign for each case.",
+      "Checklist. Same actuals, same driver tree, three cases in one run, log complete, memo matches log, official forecast untouched, reviewer named."
+     ],
+     "src": [
+      "Mini-exercise. Pick two drivers in a made-up model. Write base, upside and downside values and one early warning sign for each case.",
+      "Checklist. Same actuals, same driver tree, three cases in one run, log complete, memo matches log, official forecast untouched, reviewer named."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "All three scenarios use the same drivers",
+      "Every change is logged with its size",
+      "One quarter was rebuilt by hand"
+     ],
+     "src": [
+      "All three scenarios use the same drivers",
+      "Every change is logged with its size",
+      "One quarter was rebuilt by hand"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: your scenario prompt and assumptions log.",
+     "src": [
+      "Keep in your work kit: your scenario prompt and assumptions log."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "What makes three scenarios comparable?",
+   "o": [
+    "A different tool for each",
+    "The same chart colours",
+    "The same driver tree with only the assumptions changed"
+   ],
+   "ok": 2,
+   "why": "If only assumptions differ, the difference between cases can be defended."
+  },
+  {
+   "q": "Can a scenario change the official forecast?",
+   "o": [
+    "No, only an approved update can",
+    "Yes, if it is the base case",
+    "Yes, if the AI agrees"
+   ],
+   "ok": 0,
+   "why": "Working scenarios stay separate until a named reviewer approves."
+  }
+ ],
+ "sk": {
+  "tpl": "cycle",
+  "N": [
+   [
+    "Source",
+    "yel",
+    "Latest closed actuals"
+   ],
+   [
+    "Same tree",
+    "blue",
+    "One tree, three cases"
+   ],
+   [
+    "Log",
+    "org",
+    ""
+   ],
+   [
+    "Official",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Latest closed actuals",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "One tree, three cases",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "What changed, by how much",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2,
+     3
+    ],
+    "pk": [
+     2,
+     3
+    ],
+    "tag": [
+     3,
+     "Scenario is not forecast",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

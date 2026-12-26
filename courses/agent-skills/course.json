@@ -1,0 +1,7 @@
+{
+  "title": "Agent Skills: Teach Your Agent a Job",
+  "description": "Write skills that agents can find, follow and trust. Build a toolkit that checks the format, tests descriptions, measures what instructions change, compares models, handles agents that can do less, and audits skills you did not write.",
+  "category": "developer",
+  "published": false,
+  "sort": 5
+}

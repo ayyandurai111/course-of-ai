@@ -409,16 +409,32 @@ describe("AI apps: our own OAuth server and the /mcp door", () => {
     // is invalid, not just "sign in required", so it throws the token away and signs in again.
     const noToken = await rpc(null);
     assert.equal(noToken.status, 401);
-    assert.ok(!/invalid_token/.test(noToken.headers.get("www-authenticate")), "no token sent: not 'invalid'");
+    assert.ok(
+      !/invalid_token/.test(noToken.headers.get("www-authenticate")),
+      "no token sent: not 'invalid'",
+    );
     const stale = await rpc(tokens.access_token);
     assert.equal(stale.status, 200, "still valid before the wipe");
     env.DB.sqlite.prepare("DELETE FROM users").run();
     const afterWipe = await rpc(tokens.access_token);
-    assert.equal(afterWipe.status, 401, "a token of a deleted learner is refused");
-    assert.match(afterWipe.headers.get("www-authenticate"), /error="invalid_token"/);
-    assert.match(afterWipe.headers.get("www-authenticate"), /resource_metadata=/);
+    assert.equal(
+      afterWipe.status,
+      401,
+      "a token of a deleted learner is refused",
+    );
+    assert.match(
+      afterWipe.headers.get("www-authenticate"),
+      /error="invalid_token"/,
+    );
+    assert.match(
+      afterWipe.headers.get("www-authenticate"),
+      /resource_metadata=/,
+    );
     const garbage = await rpc("not.a.token");
-    assert.match(garbage.headers.get("www-authenticate"), /error="invalid_token"/);
+    assert.match(
+      garbage.headers.get("www-authenticate"),
+      /error="invalid_token"/,
+    );
   });
 
   test("Deny sends the app back with an error, and no token", async () => {
@@ -449,78 +465,10 @@ describe("AI apps: our own OAuth server and the /mcp door", () => {
     assert.equal(back.searchParams.get("code"), null);
   });
 
-  // Cloudflare error 1101 on /api/auth/oauth2/authorize and on /.well-known/oauth-authorization-server:
-  // a cached Better Auth object kept a promise from a request that had ended, and newer runtimes THROW when
-  // another request awaits it ("This promise was created by a request that has since ended"). Same answer as for
-  // a hang: drop the object, build a fresh one, answer.
-  const STALE =
-    "This promise was created by a request that has since ended, so it can never settle.";
-  const poison = () => {
-    const auth = getAuth(env, SITE);
-    const real = auth.handler;
-    auth.handler = async () => {
-      throw new Error(STALE);
-    };
-    return { auth, restore: () => (auth.handler = real) };
-  };
-
-  test("the discovery document survives a stale cached Better Auth object", async () => {
-    const { auth, restore } = poison();
-    try {
-      const res = await handleWellKnown(
-        new Request(SITE + "/.well-known/oauth-authorization-server/api/auth"),
-        env,
-        "oauth-authorization-server",
-      );
-      assert.equal(res.status, 200);
-      assert.equal((await res.json()).issuer, SITE + "/api/auth");
-      assert.notEqual(
-        getAuth(env, SITE),
-        auth,
-        "the stale object is thrown away",
-      );
-    } finally {
-      restore();
-    }
-  });
-
-  test("a GET to /api/auth (authorize...) survives a stale object by retrying on a fresh one", async () => {
-    const { auth, restore } = poison();
-    try {
-      const res = await handleAuthRoute(
-        new Request(SITE + "/api/auth/.well-known/oauth-authorization-server"),
-        env,
-      );
-      assert.equal(res.status, 200);
-      assert.notEqual(getAuth(env, SITE), auth);
-    } finally {
-      restore();
-    }
-  });
-
-  test("a POST on a stale object answers 503 (not an exception), and the next request is fine", async () => {
-    const { auth, restore } = poison();
-    try {
-      const res = await handleAuthRoute(
-        new Request(SITE + "/api/auth/sign-out", {
-          method: "POST",
-          headers: { "content-type": "application/json", origin: SITE },
-          body: "{}",
-        }),
-        env,
-      );
-      assert.equal(res.status, 503);
-      assert.equal((await res.json()).error, "auth_timeout");
-      assert.notEqual(getAuth(env, SITE), auth);
-    } finally {
-      restore();
-    }
-    const again = await handleWellKnown(
-      new Request(SITE + "/.well-known/oauth-authorization-server/api/auth"),
-      env,
-      "oauth-authorization-server",
-    );
-    assert.equal(again.status, 200);
+  // Production: "This promise was created by a request that has since ended" broke Google sign-in, because one
+  // Better Auth object was shared between requests. Every request must get its own.
+  test("no Better Auth object is shared between requests", () => {
+    assert.notEqual(getAuth(env, SITE), getAuth(env, SITE));
   });
 
   test("discovery documents point at our own server", async () => {
@@ -543,6 +491,127 @@ describe("AI apps: our own OAuth server and the /mcp door", () => {
     assert.deepEqual((await res.json()).authorization_servers, [
       SITE + "/api/auth",
     ]);
+  });
+});
+
+describe("AI apps: one MCP address per category (RFC 8707 resource)", () => {
+  const b64u = (b) => Buffer.from(b).toString("base64url");
+  const redirectUri = "http://127.0.0.1:33419/callback";
+
+  // The whole sign-in of an AI app, asking for a token for ONE address.
+  async function tokenFor(resource, who) {
+    const reg = await handleAuthRoute(
+      new Request(SITE + "/api/auth/oauth2/register", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          client_name: "Category app",
+          redirect_uris: [redirectUri],
+          token_endpoint_auth_method: "none",
+          grant_types: ["authorization_code", "refresh_token"],
+          response_types: ["code"],
+        }),
+      }),
+      env,
+    );
+    assert.equal(reg.status, 201, await reg.clone().text());
+    const client = await reg.json();
+    const verifier = b64u(randomBytes(32));
+    const authorize = new URL(SITE + "/api/auth/oauth2/authorize");
+    for (const [k, v] of Object.entries({
+      client_id: client.client_id,
+      redirect_uri: redirectUri,
+      response_type: "code",
+      scope: "openid offline_access",
+      state: "s",
+      code_challenge: b64u(createHash("sha256").update(verifier).digest()),
+      code_challenge_method: "S256",
+      resource,
+    }))
+      authorize.searchParams.set(k, v);
+    const toConsent = await handleAuthRoute(
+      new Request(authorize, { headers: { cookie: who.cookie } }),
+      env,
+    );
+    assert.equal(toConsent.status, 302, await toConsent.clone().text());
+    const consentUrl = new URL(toConsent.headers.get("location"), SITE);
+    const allow = await handleAuthRoute(
+      new Request(SITE + "/api/auth/oauth2/consent", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          cookie: who.cookie,
+          origin: SITE,
+        },
+        body: JSON.stringify({
+          accept: true,
+          oauth_query: consentUrl.search.slice(1),
+        }),
+      }),
+      env,
+    );
+    assert.equal(allow.status, 200, await allow.clone().text());
+    const code = new URL((await allow.json()).url).searchParams.get("code");
+    const tokenRes = await handleAuthRoute(
+      new Request(SITE + "/api/auth/oauth2/token", {
+        method: "POST",
+        headers: { "content-type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({
+          grant_type: "authorization_code",
+          code,
+          redirect_uri: redirectUri,
+          client_id: client.client_id,
+          code_verifier: verifier,
+          resource,
+        }),
+      }),
+      env,
+    );
+    assert.equal(tokenRes.status, 200, await tokenRes.clone().text());
+    return (await tokenRes.json()).access_token;
+  }
+
+  const rpcAt = (path, token) =>
+    handleMcp(
+      new Request(SITE + path, {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          accept: "application/json, text/event-stream",
+          authorization: "Bearer " + token,
+        },
+        body: JSON.stringify({
+          jsonrpc: "2.0",
+          id: 1,
+          method: "tools/list",
+          params: {},
+        }),
+      }),
+      env,
+    );
+
+  test("a token for /developer/mcp opens /developer/mcp, and is refused at the old /mcp", async () => {
+    const zed = await learner("zed@example.com");
+    const token = await tokenFor(SITE + "/developer/mcp", zed);
+    assert.equal((await rpcAt("/developer/mcp", token)).status, 200);
+    assert.equal((await rpcAt("/developer/mcp/x", token)).status, 200);
+    assert.equal(
+      (await rpcAt("/mcp", token)).status,
+      401,
+      "its audience is /developer/mcp, not /mcp",
+    );
+  });
+
+  test("a token for the old /mcp address keeps working there and is refused at /developer/mcp", async () => {
+    const amy = await learner("amy@example.com");
+    const token = await tokenFor(SITE + "/mcp", amy);
+    assert.equal((await rpcAt("/mcp", token)).status, 200);
+    assert.equal((await rpcAt("/developer/mcp", token)).status, 401);
+  });
+
+  test("an app cannot ask for a token for an address that is not one of ours", async () => {
+    const kim = await learner("kim@example.com");
+    await assert.rejects(() => tokenFor(SITE + "/marketing/mcp", kim));
   });
 });
 
@@ -733,7 +802,12 @@ describe("ATTACK: a website session token must never open /mcp", () => {
           accept: "application/json, text/event-stream",
           authorization: "Bearer " + token,
         },
-        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list", params: {} }),
+        body: JSON.stringify({
+          jsonrpc: "2.0",
+          id: 1,
+          method: "tools/list",
+          params: {},
+        }),
       }),
       env,
     );
@@ -742,7 +816,9 @@ describe("ATTACK: a website session token must never open /mcp", () => {
   test("the website does not hand a JWT to the page (no set-auth-jwt header on /get-session)", async () => {
     const zed = await learner("zed@example.com");
     const res = await handleAuthRoute(
-      new Request(SITE + "/api/auth/get-session", { headers: { cookie: zed.cookie } }),
+      new Request(SITE + "/api/auth/get-session", {
+        headers: { cookie: zed.cookie },
+      }),
       env,
     );
     assert.equal(res.status, 200);
@@ -752,7 +828,9 @@ describe("ATTACK: a website session token must never open /mcp", () => {
   test("a JWT minted for a signed-in website session is refused at /mcp", async () => {
     const yan = await learner("yan@example.com");
     const res = await handleAuthRoute(
-      new Request(SITE + "/api/auth/token", { headers: { cookie: yan.cookie } }),
+      new Request(SITE + "/api/auth/token", {
+        headers: { cookie: yan.cookie },
+      }),
       env,
     );
     assert.equal(res.status, 200, await res.clone().text());

@@ -1,0 +1,680 @@
+{
+ "t": "PCA, t-SNE and UMAP",
+ "sub": "Fewer columns, most of the information",
+ "min": 12,
+ "learn": [
+  "Spread",
+  "PCA direction",
+  "t-SNE and UMAP"
+ ],
+ "ml": [
+  "Variance",
+  "Direction",
+  "Kept"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "d",
+   "Data",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "a",
+   "Direction",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "o",
+   "Project",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "p",
+   "Curved",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "star",
+   "Used",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "a",
+   "Calculate",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "Too many columns",
+   "p": "Real data can have hundreds of columns, which are hard to plot and slow to use.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Two columns, four rows",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Real data can have hundreds of columns, which are hard to plot and slow to use.",
+   "viz": {
+    "k": "scatter",
+    "xl": "Hours of study",
+    "yl": "Practice score",
+    "x": [
+     0,
+     8
+    ],
+    "y": [
+     0,
+     10
+    ],
+    "pts": [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      5,
+      7
+     ],
+     [
+      7,
+      8
+     ]
+    ]
+   },
+   "deep": [
+    {
+     "h": "Too many columns",
+     "p": "Real data can have hundreds of columns, which are hard to plot and slow to use. Dimensionality reduction makes fewer columns that keep most of the information. Our four students have hours of study and practice score: (1, 2), (3, 3), (5, 7) and (7, 8)."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "Direction of most spread",
+   "p": "PCA, principal component analysis, finds the direction along which the data is most spread out.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "The line of most spread",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "PCA, principal component analysis, finds the direction along which the data is most spread out.",
+   "viz": {
+    "k": "scatter",
+    "xl": "Hours of study",
+    "yl": "Practice score",
+    "x": [
+     0,
+     8
+    ],
+    "y": [
+     0,
+     10
+    ],
+    "pts": [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      5,
+      7
+     ],
+     [
+      7,
+      8
+     ]
+    ],
+    "lines": [
+     {
+      "p": [
+       [
+        0.7,
+        1.23
+       ],
+       [
+        7.3,
+        8.77
+       ]
+      ],
+      "c": "pred"
+     }
+    ],
+    "note": "First principal component"
+   },
+   "deep": [
+    {
+     "h": "Direction of most spread",
+     "p": "PCA, principal component analysis, finds the direction along which the data is most spread out. That direction is the first principal component. The points lie almost on one slanted line."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "Projection",
+   "p": "Projection means dropping each point onto that line and keeping only its position along it.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Keeps 98.3 percent",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Projection means dropping each point onto that line and keeping only its position along it.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "Component 1",
+      "v": [
+       {
+        "n": "spread",
+        "v": 11.3,
+        "c": "good"
+       }
+      ]
+     },
+     {
+      "l": "Component 2",
+      "v": [
+       {
+        "n": "spread",
+        "v": 0.2,
+        "c": "bad"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Projection",
+     "p": "Projection means dropping each point onto that line and keeping only its position along it. Two numbers per student become one, about −4.23, −2.16, 2.16 and 4.23. This keeps 98.3 percent of the spread."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "t-SNE and UMAP",
+   "p": "t-SNE and UMAP are curved methods made mainly for drawing data in two dimensions.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "For pictures",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "t-SNE and UMAP are curved methods made mainly for drawing data in two dimensions.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "PCA",
+      "l": [
+       "Straight directions",
+       "Same result each run"
+      ],
+      "a": "Compress features",
+      "c": "yel"
+     },
+     {
+      "h": "t-SNE",
+      "l": [
+       "Keeps neighbours"
+      ],
+      "a": "Visualise",
+      "c": "blue"
+     },
+     {
+      "h": "UMAP",
+      "l": [
+       "Keeps neighbours",
+       "Usually faster"
+      ],
+      "a": "Visualise",
+      "c": "org"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "t-SNE and UMAP",
+     "p": "t-SNE and UMAP are curved methods made mainly for drawing data in two dimensions. They try to keep near neighbours near. In their plots the gaps between far groups and the group sizes should not be trusted, and results change with settings."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "PCA is used to compress features and remove noise, while t-SNE and UMAP are used to look at embeddings.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "Compress or view",
+    ""
+   ],
+   "m": [
+    "11.30",
+    "(0.66, 0.75)",
+    "98.3"
+   ],
+   "src": "PCA is used to compress features and remove noise, while t-SNE and UMAP are used to look at embeddings.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Model input",
+      "l": [
+       "Too many columns"
+      ],
+      "a": "PCA",
+      "c": "yel"
+     },
+     {
+      "h": "Exploration",
+      "l": [
+       "See groups"
+      ],
+      "a": "UMAP or t-SNE",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "PCA is used to compress features and remove noise, while t-SNE and UMAP are used to look at embeddings."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Centre the data and build the covariance matrix",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "11.30",
+    "(0.66, 0.75)",
+    "98.3"
+   ],
+   "src": "Means: (1 + 3 + 5 + 7) ÷ 4 = 4 and (2 + 3 + 7 + 8) ÷ 4 = 5",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Centred",
+      "cols": [
+       "hours",
+       "score",
+       "product"
+      ],
+      "rows": [
+       [
+        -3,
+        -3,
+        9
+       ],
+       [
+        -1,
+        -2,
+        2
+       ],
+       [
+        1,
+        2,
+        2
+       ],
+       [
+        3,
+        3,
+        9
+       ]
+      ],
+      "foot": "Covariance = 22 ÷ 4 = 5.5"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Centre the data and build the covariance matrix",
+     "li": [
+      "Means: (1 + 3 + 5 + 7) ÷ 4 = 4 and (2 + 3 + 7 + 8) ÷ 4 = 5",
+      "Centred rows: (−3, −3), (−1, −2), (1, 2), (3, 3)",
+      "Variance of hours = (9 + 1 + 1 + 9) ÷ 4 = 5",
+      "Variance of score = (9 + 4 + 4 + 9) ÷ 4 = 6.5",
+      "Covariance = (9 + 2 + 2 + 9) ÷ 4 = 5.5",
+      "The covariance matrix has rows (5, 5.5) and (5.5, 6.5)"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Direction and projection",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "11.30",
+    "(0.66, 0.75)",
+    "98.3"
+   ],
+   "src": "The matrix keeps the direction of v and only stretches it by a number λ: C v = λ v",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Scores",
+      "cols": [
+       "row",
+       "z"
+      ],
+      "rows": [
+       [
+        "(1, 2)",
+        "-4.23"
+       ],
+       [
+        "(3, 3)",
+        "-2.16"
+       ],
+       [
+        "(5, 7)",
+        "2.16"
+       ],
+       [
+        "(7, 8)",
+        "4.23"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Direction and projection",
+     "li": [
+      "The matrix keeps the direction of v and only stretches it by a number λ: C v = λ v",
+      "λ solves λ² − 11.5λ + 2.25 = 0, giving 11.30 and 0.20",
+      "For λ = 11.30 the direction is (5.5, 6.30), and dividing by its length 8.36 gives v = (0.66, 0.75)",
+      "Scores use unrounded v: −4.23, −2.16, 2.16, 4.23",
+      "Kept spread = 11.30 ÷ 11.5 = 0.983, which is 98.3 percent"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The formula",
+   "p": "Subtract the mean from a row, multiply part by part with the direction and add.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "One line, same steps",
+    ""
+   ],
+   "m": [
+    "11.30",
+    "(0.66, 0.75)",
+    "98.3"
+   ],
+   "src": "z = (x − x̄) · v.",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "z",
+      "rhs": "(x − x̄) · v"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "z = component score. The new single number. Student 4 has z = 4.23.",
+      "x = data row. One student, for example (7, 8).",
+      "x̄ = mean vector. Mean of each column: (4, 5).",
+      "v = principal component. Direction of length 1: (0.66, 0.75).",
+      "· = dot product. 3 × 0.66 + 3 × 0.75 = 4.23."
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Subtract the mean from a row, multiply part by part with the direction and add."
+    }
+   ]
+  },
+  {
+   "t": "Formula explanation",
+   "p": "One line for each symbol, with the lesson numbers.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Open each symbol",
+    ""
+   ],
+   "m": [
+    "11.30",
+    "(0.66, 0.75)",
+    "98.3"
+   ],
+   "src": "z = component score (read as: z).",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "z",
+      "n": "component score",
+      "r": "z",
+      "d": "The new single number that replaces the two original ones. Student 4 has z = 4.23"
+     },
+     {
+      "s": "x",
+      "n": "data row",
+      "d": "One student's numbers, for example (7, 8) for hours studied and score"
+     },
+     {
+      "s": "x̄",
+      "n": "mean vector",
+      "r": "x-bar",
+      "d": "The average of each column: (4, 5). Subtracting it centres the data on zero"
+     },
+     {
+      "s": "v",
+      "n": "principal component",
+      "d": "The direction along which the data is most spread out, with length 1. Here v = (0.66, 0.75)"
+     },
+     {
+      "s": "·",
+      "n": "dot product",
+      "r": "dot",
+      "d": "Multiply matching numbers and add: 3 × 0.66 + 3 × 0.75 = 4.23. It measures how far a row lies along v"
+     },
+     {
+      "s": "C",
+      "n": "covariance matrix",
+      "d": "The table (5, 5.5) and (5.5, 6.5) that records how spread out each column is and how they move together. v is its strongest direction"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "z = component score (read as: z). The new single number that replaces the two original ones. Student 4 has z = 4.23",
+      "x = data row. One student's numbers, for example (7, 8) for hours studied and score",
+      "x̄ = mean vector (read as: x-bar). The average of each column: (4, 5). Subtracting it centres the data on zero",
+      "v = principal component. The direction along which the data is most spread out, with length 1. Here v = (0.66, 0.75)",
+      "· = dot product (read as: dot). Multiply matching numbers and add: 3 × 0.66 + 3 × 0.75 = 4.23. It measures how far a row lies along v",
+      "C = covariance matrix. The table (5, 5.5) and (5.5, 6.5) that records how spread out each column is and how they move together. v is its strongest direction"
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Subtract the mean from a row, multiply part by part with the direction and add."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "What is the first principal component?",
+   "o": [
+    "The direction of most spread",
+    "The mean",
+    "A cluster",
+    "The first column"
+   ],
+   "ok": 0,
+   "why": "It is the direction with the largest variance."
+  },
+  {
+   "q": "In a t-SNE plot, what should you not trust?",
+   "o": [
+    "Near neighbours",
+    "Distances between far groups",
+    "That points exist",
+    "The number of points"
+   ],
+   "ok": 1,
+   "why": "Far distances are not preserved."
+  },
+  {
+   "q": "Why scale columns before PCA?",
+   "o": [
+    "To pick k",
+    "To add rows",
+    "So a large unit does not dominate",
+    "To remove the mean only"
+   ],
+   "ok": 2,
+   "why": "PCA follows variance, which depends on units."
+  }
+ ]
+}

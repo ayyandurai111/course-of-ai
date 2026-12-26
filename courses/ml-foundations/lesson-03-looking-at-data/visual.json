@@ -1,0 +1,982 @@
+{
+ "t": "Looking at Your Data",
+ "sub": "Know your data before you model it",
+ "min": 12,
+ "learn": [
+  "Rows and columns",
+  "Mean and spread",
+  "Spotting outliers"
+ ],
+ "ml": [
+  "Mean size",
+  "Mean price",
+  "Range"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "d",
+   "Look before",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "m",
+   "Rows and col",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "cross",
+   "The average",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "boom",
+   "The spread",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "a",
+   "Draw the dat",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "trophy",
+   "Outliers",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "Look before you model",
+   "p": "Every project starts by looking at the data.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A model can only learn what is in the data.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Rows",
+     "Average",
+     "Spread",
+     "Odd values"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Why first?",
+     "p": "A model can only learn what is in the data. If a column is empty, mistyped or strange, the model learns the mistake. Looking at the data first takes minutes and prevents days of confusion."
+    },
+    {
+     "h": "A short checklist",
+     "li": [
+      "How many rows and columns are there?",
+      "What does a typical value look like?",
+      "How far apart are the smallest and the largest?",
+      "Is any value odd?"
+     ]
+    }
+   ],
+   "on": [
+    "b0"
+   ],
+   "ed": []
+  },
+  {
+   "t": "Rows and columns",
+   "p": "Data is a table: each row is an example and each column is a feature or the label.",
+   "m": [
+    "n = 8",
+    "-",
+    "-"
+   ],
+   "src": "Our data has 8 rows (houses) and 2 columns (size and price).",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Our data",
+      "cols": [
+       "house",
+       "size",
+       "price"
+      ],
+      "rows": [
+       [
+        "1",
+        "6",
+        "30"
+       ],
+       [
+        "2",
+        "9",
+        "30"
+       ],
+       [
+        "3",
+        "11",
+        "47"
+       ],
+       [
+        "4",
+        "14",
+        "46"
+       ],
+       [
+        "5",
+        "16",
+        "61"
+       ],
+       [
+        "6",
+        "19",
+        "59"
+       ],
+       [
+        "7",
+        "22",
+        "78"
+       ],
+       [
+        "8",
+        "25",
+        "80"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "The table",
+     "p": "Our data has 8 rows (houses) and 2 columns (size and price). Size is the feature and price is the label."
+    },
+    {
+     "h": "Rows and columns",
+     "li": [
+      "A row is one example, one house",
+      "A column is one measurement for every example",
+      "The number of rows is n, here n = 8"
+     ]
+    }
+   ],
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "The average (mean)",
+   "p": "The mean is the typical value: the total divided by the count.",
+   "m": [
+    "15.25",
+    53.9,
+    "-"
+   ],
+   "src": "The mean is the average.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "Mean size",
+      "v": [
+       {
+        "n": "mean",
+        "v": 15.25,
+        "c": "act"
+       }
+      ]
+     },
+     {
+      "l": "Mean price",
+      "v": [
+       {
+        "n": "mean",
+        "v": 53.875,
+        "c": "pred"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Mean",
+     "p": "The mean is the average. Add all the values and divide by how many there are. For the sizes: (6 + 9 + 11 + 14 + 16 + 19 + 22 + 25) ÷ 8 = 122 ÷ 8 = 15.25."
+    },
+    {
+     "h": "The mean price",
+     "p": "For the prices: (30 + 30 + 47 + 46 + 61 + 59 + 78 + 80) ÷ 8 = 431 ÷ 8 = 53.875, about 53.9 lakh."
+    },
+    {
+     "h": "What it tells us",
+     "p": "A typical house in this data has size 15.25 and sells for about 53.9 lakh. Remember 53.9: it is the answer of the constant model from lesson 2."
+    }
+   ],
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "The spread",
+   "p": "The smallest, the largest and the range show how spread out the values are.",
+   "m": [
+    "15.25",
+    53.9,
+    "19"
+   ],
+   "src": "The smallest size is 6 and the largest is 25.",
+   "viz": {
+    "k": "scatter",
+    "xl": "House size (100 sq ft)",
+    "yl": "Price (lakh)",
+    "x": [
+     4,
+     26
+    ],
+    "y": [
+     0,
+     100
+    ],
+    "pts": [
+     [
+      6.0,
+      30.0
+     ],
+     [
+      9.0,
+      30.0
+     ],
+     [
+      11.0,
+      47.0
+     ],
+     [
+      14.0,
+      46.0
+     ],
+     [
+      16.0,
+      61.0
+     ],
+     [
+      19.0,
+      59.0
+     ],
+     [
+      22.0,
+      78.0
+     ],
+     [
+      25.0,
+      80.0
+     ]
+    ],
+    "lines": [
+     {
+      "p": [
+       [
+        5.0,
+        53.875
+       ],
+       [
+        5.356,
+        53.875
+       ],
+       [
+        5.712,
+        53.875
+       ],
+       [
+        6.068,
+        53.875
+       ],
+       [
+        6.424,
+        53.875
+       ],
+       [
+        6.78,
+        53.875
+       ],
+       [
+        7.136,
+        53.875
+       ],
+       [
+        7.492,
+        53.875
+       ],
+       [
+        7.847,
+        53.875
+       ],
+       [
+        8.203,
+        53.875
+       ],
+       [
+        8.559,
+        53.875
+       ],
+       [
+        8.915,
+        53.875
+       ],
+       [
+        9.271,
+        53.875
+       ],
+       [
+        9.627,
+        53.875
+       ],
+       [
+        9.983,
+        53.875
+       ],
+       [
+        10.339,
+        53.875
+       ],
+       [
+        10.695,
+        53.875
+       ],
+       [
+        11.051,
+        53.875
+       ],
+       [
+        11.407,
+        53.875
+       ],
+       [
+        11.763,
+        53.875
+       ],
+       [
+        12.119,
+        53.875
+       ],
+       [
+        12.475,
+        53.875
+       ],
+       [
+        12.831,
+        53.875
+       ],
+       [
+        13.186,
+        53.875
+       ],
+       [
+        13.542,
+        53.875
+       ],
+       [
+        13.898,
+        53.875
+       ],
+       [
+        14.254,
+        53.875
+       ],
+       [
+        14.61,
+        53.875
+       ],
+       [
+        14.966,
+        53.875
+       ],
+       [
+        15.322,
+        53.875
+       ],
+       [
+        15.678,
+        53.875
+       ],
+       [
+        16.034,
+        53.875
+       ],
+       [
+        16.39,
+        53.875
+       ],
+       [
+        16.746,
+        53.875
+       ],
+       [
+        17.102,
+        53.875
+       ],
+       [
+        17.458,
+        53.875
+       ],
+       [
+        17.814,
+        53.875
+       ],
+       [
+        18.169,
+        53.875
+       ],
+       [
+        18.525,
+        53.875
+       ],
+       [
+        18.881,
+        53.875
+       ],
+       [
+        19.237,
+        53.875
+       ],
+       [
+        19.593,
+        53.875
+       ],
+       [
+        19.949,
+        53.875
+       ],
+       [
+        20.305,
+        53.875
+       ],
+       [
+        20.661,
+        53.875
+       ],
+       [
+        21.017,
+        53.875
+       ],
+       [
+        21.373,
+        53.875
+       ],
+       [
+        21.729,
+        53.875
+       ],
+       [
+        22.085,
+        53.875
+       ],
+       [
+        22.441,
+        53.875
+       ],
+       [
+        22.797,
+        53.875
+       ],
+       [
+        23.153,
+        53.875
+       ],
+       [
+        23.508,
+        53.875
+       ],
+       [
+        23.864,
+        53.875
+       ],
+       [
+        24.22,
+        53.875
+       ],
+       [
+        24.576,
+        53.875
+       ],
+       [
+        24.932,
+        53.875
+       ],
+       [
+        25.288,
+        53.875
+       ],
+       [
+        25.644,
+        53.875
+       ],
+       [
+        26.0,
+        53.875
+       ]
+      ],
+      "c": "pred",
+      "dash": true
+     }
+    ],
+    "note": "Dashed line: the mean price"
+   },
+   "deep": [
+    {
+     "h": "Minimum and maximum",
+     "p": "The smallest size is 6 and the largest is 25. The smallest price is 30 and the largest is 80."
+    },
+    {
+     "h": "Range",
+     "p": "The range is the largest value minus the smallest. For size: 25 − 6 = 19. For price: 80 − 30 = 50."
+    },
+    {
+     "h": "Why it matters",
+     "p": "Two data sets can have the same mean and very different spreads. A model trained on sizes between 6 and 25 should not be trusted for a size of 100."
+    }
+   ],
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "Draw the data",
+   "p": "A plot shows patterns that numbers hide.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A scatter plot puts one dot per example, with the feature on the horizontal axis and the label on the vertical axis.",
+   "viz": {
+    "k": "scatter",
+    "xl": "House size (100 sq ft)",
+    "yl": "Price (lakh)",
+    "x": [
+     4,
+     26
+    ],
+    "y": [
+     0,
+     100
+    ],
+    "pts": [
+     [
+      6.0,
+      30.0
+     ],
+     [
+      9.0,
+      30.0
+     ],
+     [
+      11.0,
+      47.0
+     ],
+     [
+      14.0,
+      46.0
+     ],
+     [
+      16.0,
+      61.0
+     ],
+     [
+      19.0,
+      59.0
+     ],
+     [
+      22.0,
+      78.0
+     ],
+     [
+      25.0,
+      80.0
+     ]
+    ],
+    "note": "The dots rise together"
+   },
+   "deep": [
+    {
+     "h": "Scatter plot",
+     "p": "A scatter plot puts one dot per example, with the feature on the horizontal axis and the label on the vertical axis."
+    },
+    {
+     "h": "What to look for",
+     "li": [
+      "A trend: do the dots rise or fall together?",
+      "Clusters: are there groups?",
+      "Dots far away from the rest"
+     ]
+    }
+   ],
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Outliers",
+   "p": "An outlier is a value far from the rest, and it can pull the mean away.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Suppose a ninth house of size 15 is recorded with a price of 200 lakh, perhaps a typing mistake.",
+   "viz": {
+    "k": "scatter",
+    "xl": "House size (100 sq ft)",
+    "yl": "Price (lakh)",
+    "x": [
+     4,
+     26
+    ],
+    "y": [
+     0,
+     220
+    ],
+    "pts": [
+     [
+      6.0,
+      30.0
+     ],
+     [
+      9.0,
+      30.0
+     ],
+     [
+      11.0,
+      47.0
+     ],
+     [
+      14.0,
+      46.0
+     ],
+     [
+      16.0,
+      61.0
+     ],
+     [
+      19.0,
+      59.0
+     ],
+     [
+      22.0,
+      78.0
+     ],
+     [
+      25.0,
+      80.0
+     ]
+    ],
+    "test": [
+     [
+      15.0,
+      200.0
+     ]
+    ],
+    "note": "The hollow point is the outlier"
+   },
+   "deep": [
+    {
+     "h": "An odd house",
+     "p": "Suppose a ninth house of size 15 is recorded with a price of 200 lakh, perhaps a typing mistake. The new mean price is (431 + 200) ÷ 9 = 70.1 lakh."
+    },
+    {
+     "h": "The effect",
+     "p": "One entry moved the mean from 53.9 to 70.1. Always check outliers: a mistake should be fixed or removed, and a real unusual case should be understood."
+    },
+    {
+     "h": "Where it is used",
+     "p": "Checking the data like this is the first step of every project, before any model is trained."
+    }
+   ],
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Formula",
+   "p": "The mean in one line.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "x̄ = (1/n) × Σ xᵢ.",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "x̄",
+      "rhs": "(1/n) × Σ xᵢ",
+      "note": "mean of the sizes"
+     },
+     {
+      "lhs": "ȳ",
+      "rhs": "(1/n) × Σ yᵢ",
+      "note": "mean of the prices"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Formula",
+     "p": "x̄ = (1/n) × Σ xᵢ. The same formula gives ȳ, the mean of the prices."
+    },
+    {
+     "h": "How to read it",
+     "li": [
+      "Take the value of every example",
+      "Add them up with Σ",
+      "Divide by n with 1/n"
+     ]
+    }
+   ],
+   "on": [
+    "b5"
+   ],
+   "ed": []
+  },
+  {
+   "t": "Symbol guide",
+   "p": "Read this only if some symbols are unclear.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "xᵢ = value of the feature (read as: x-i).",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "xᵢ",
+      "n": "value of the feature",
+      "r": "x-i",
+      "d": "The size of house i. x₃ = 11"
+     },
+     {
+      "s": "x̄",
+      "n": "mean of x",
+      "r": "x-bar",
+      "d": "The average size. x̄ = 15.25"
+     },
+     {
+      "s": "Σ",
+      "n": "summation",
+      "r": "sigma",
+      "d": "Add up everything that follows. Σ xᵢ = 6 + 9 + 11 + 14 + 16 + 19 + 22 + 25 = 122. With i = 1 below and n above, let i go from 1 to n and add every term"
+     },
+     {
+      "s": "n",
+      "n": "number of samples",
+      "d": "How many examples there are. n = 8"
+     },
+     {
+      "s": "1/n",
+      "n": "mean",
+      "d": "Divide by n. 122 ÷ 8 = 15.25"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Symbols",
+     "li": [
+      "xᵢ = value of the feature (read as: x-i). The size of house i. x₃ = 11",
+      "x̄ = mean of x (read as: x-bar). The average size. x̄ = 15.25",
+      "Σ = summation (read as: sigma). Add up everything that follows. Σ xᵢ = 6 + 9 + 11 + 14 + 16 + 19 + 22 + 25 = 122. With i = 1 below and n above, let i go from 1 to n and add every term",
+      "n = number of samples. How many examples there are. n = 8",
+      "1/n = mean. Divide by n. 122 ÷ 8 = 15.25"
+     ]
+    }
+   ],
+   "on": [
+    "b5"
+   ],
+   "ed": []
+  },
+  {
+   "t": "Worked means",
+   "p": "Both means, with every number.",
+   "m": [
+    "15.25",
+    "53.875",
+    "-"
+   ],
+   "src": "Add: 6 + 9 + 11 + 14 + 16 + 19 + 22 + 25 = 122",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Sums",
+      "cols": [
+       "quantity",
+       "sum",
+       "n",
+       "mean"
+      ],
+      "rows": [
+       [
+        "size",
+        "122",
+        "8",
+        "15.25"
+       ],
+       [
+        "price",
+        "431",
+        "8",
+        "53.875"
+       ],
+       [
+        "price + outlier",
+        "631",
+        "9",
+        "70.1"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Mean size",
+     "li": [
+      "Add: 6 + 9 + 11 + 14 + 16 + 19 + 22 + 25 = 122",
+      "Divide: 122 ÷ 8 = 15.25"
+     ]
+    },
+    {
+     "h": "Mean price",
+     "li": [
+      "Add: 30 + 30 + 47 + 46 + 61 + 59 + 78 + 80 = 431",
+      "Divide: 431 ÷ 8 = 53.875"
+     ]
+    },
+    {
+     "h": "Mean with the outlier",
+     "li": [
+      "Add: 431 + 200 = 631",
+      "Divide: 631 ÷ 9 = 70.1"
+     ]
+    }
+   ],
+   "on": [
+    "b5"
+   ],
+   "ed": []
+  }
+ ],
+ "Q": [
+  {
+   "q": "The sizes are 4, 6 and 8. What is the mean?",
+   "o": [
+    "4",
+    "6",
+    "8",
+    "18"
+   ],
+   "ok": 1,
+   "why": "(4 + 6 + 8) ÷ 3 = 18 ÷ 3 = 6."
+  },
+  {
+   "q": "What is an outlier?",
+   "o": [
+    "The mean of the data",
+    "A value far from the rest",
+    "A column name",
+    "The label"
+   ],
+   "ok": 1,
+   "why": "An outlier is a value that sits far away from the others."
+  },
+  {
+   "q": "In the formula x̄ = (1/n) × Σ xᵢ, what is n?",
+   "o": [
+    "The mean",
+    "The number of samples",
+    "The largest value",
+    "The sum"
+   ],
+   "ok": 1,
+   "why": "n is the number of examples."
+  }
+ ]
+}

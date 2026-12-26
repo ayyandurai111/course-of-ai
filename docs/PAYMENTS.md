@@ -1,8 +1,8 @@
-# Paid courses with Razorpay
+# Subscription plans with Razorpay
 
-Pages: course page `/courses/<id>`, checkout `/checkout/<id>`, `/payment/success`, `/payment/failed`, `/purchases` (my purchases), `/contact`, `/faq`, `/refund`, `/privacy`, `/terms`. In the admin panel: **Orders & prices**.
+Pages: public `/pricing`, checkout `/checkout/<plan-id>`, `/payment/success`, `/payment/failed`, `/purchases` (my purchases), `/contact`, `/faq`, `/refund`, `/privacy`, `/terms`. In the admin panel: **Plans** and **Orders**.
 
-Policy built in: **one payment per course, no refunds, no GST.** If you register for GST later, change the checkout lines and the Refund page.
+Policy built in: **a plan is paid for a fixed period (1, 3, 6 or 12 months), no auto-renew, no refunds, no GST.** If you register for GST later, change the checkout lines and the Refund page.
 
 ## 1. Set it up (about 20 minutes)
 
@@ -19,42 +19,31 @@ Policy built in: **one payment per course, no refunds, no GST.** If you register
    - URL: `https://YOUR-SITE/api/razorpay-webhook`
    - Secret: the text from step 4
    - Events: `payment.captured`, `order.paid`, `refund.processed`
-6. Apply the database migrations: `npm run db:migrate` (they add the `orders` table, and `course_prices` for country prices).
+6. Apply the database migrations: `npm run db:migrate` (0012 adds `plans`, `plan_courses`, `subscriptions` and drops the old per-course prices: read it first, it deletes data).
 7. Fill in `apps/web/src/config/site.ts`: `CONTACT_EMAIL`, `BUSINESS_NAME`, `BUSINESS_PLACE`, `LEGAL_UPDATED`.
-8. Admin → **Orders & prices** → set the default price for a course (499 means ₹499). Price 0 means free. To charge a country differently, see section 4.
+8. Admin → **Plans** → **New plan**: name, price (499 means ₹499), period, features (one per line) and the courses it covers. Put it on sale when it is ready. There is one price and currency per plan (no country prices); the currency must be enabled in your Razorpay account.
 9. Deploy, then pay once in Test Mode with Razorpay's test card or UPI details (see their docs). Check: the course opens, the order shows in My purchases, the order shows in the admin Orders tab.
 10. Go live: switch to Live keys (new Key Id and secret), and add the webhook again in Live mode.
 
 ## 2. How a payment flows
 
-1. Learner clicks Buy → `/checkout/<id>` → the server makes an order using the price in the `courses` table.
+1. Learner clicks Subscribe on `/pricing` → `/checkout/<plan-id>` → the server makes an order using the price in the `plans` table.
 2. Razorpay's box opens. The learner pays.
-3. The browser sends Razorpay's three values to the server. The server checks the signature, asks Razorpay's API if the payment is **captured** for **this order, amount and currency**, then opens the course.
+3. The browser sends Razorpay's three values to the server. The server checks the signature, asks Razorpay's API if the payment is **captured** for **this order, amount and currency**, then starts the subscription.
 4. If the learner closes the tab early, Razorpay's webhook does the same job.
-5. A full refund made in the Razorpay dashboard closes the course by itself (webhook `refund.processed`). A part refund keeps it open.
+5. A full refund made in the Razorpay dashboard ends the subscription (webhook `refund.processed`). A part refund keeps it.
 
 ## 3. Things to know
 
-- Razorpay Checkout needs `checkout.razorpay.com` and `api.razorpay.com` in the Content Security Policy. This is already in `apps/web/public/_headers`. If the payment box does not open, check the browser console for blocked addresses and compare with Razorpay's current CSP notes.
-- Auto-capture must be on in Razorpay (the default). A payment that is only "authorized" does not open the course.
-- Price changes never touch people who already bought.
-- Razorpay must have each currency you use switched on (INR, USD, EUR, GBP, AED, SGD, AUD, CAD are allowed in the admin). An order in a currency your account does not support fails at Razorpay, and the learner sees "Could not start the payment". Test every currency once in Test Mode.
-- To give a course to someone without payment, use Admin → Learners → Grant.
-- Taxes: you said you are not GST registered. Watch your yearly sales and ask an accountant when to register.
-- Not built yet: coupon codes, GST billing, and refunds from inside the admin panel.
+- A plan gives access for its period. After it ends, the learner can pay again to renew (renewal is allowed only after the period has ended; replays of old payments never extend it).
+- Access is computed live from the plan's course list: courses you add to a plan open for current subscribers, removed ones close. Price changes never touch people who already paid.
+- A plan someone has subscribed to cannot be deleted, only taken off sale.
+- Old single-course purchases and admin grants keep working.
+- Razorpay Checkout needs `checkout.razorpay.com` and `api.razorpay.com` in the Content Security Policy (already in `apps/web/public/_headers`).
+- Auto-capture must be on in Razorpay (the default).
 
-## 4. Prices per country
+## Team seats
 
-Every course has one **default price**. In admin → Orders & prices every course has two prices: **India in rupees (INR)** and **all other countries in US dollars (USD)**, for example India ₹499 and everyone else $9.99. The dollar price is the course's default price; the India price is a country price for `IN`. Remove the India price to make India pay the dollar price. Razorpay must have international payments (USD) switched on.
-
-How it works:
-
-- The country is the one **Cloudflare** sees for the visitor's IP address (`request.cf.country`, with the `cf-ipcountry` header only as a fallback for local runs). The browser cannot choose it, so nobody can pick a cheaper country from the page. If Cloudflare does not know the country (`XX`, `T1` for Tor), the default price is used.
-- One function decides the price (`server/pricing.ts`) for the course list, the course page, the dashboard, the free "enroll" door and the checkout. What is shown is what is charged.
-- At checkout the page also sends the price it showed. If an admin changed the price in the meantime, the server refuses (409) and the page shows the new price. The server's price is always the one charged.
-- The order saves the amount, the currency and the visitor's country (`orders.country`). Paying is checked against the order's own amount, so a later price change never breaks or changes a payment in progress.
-- A country price is never free and never below 1.00. "Free" is a choice for the whole course (default price 0). A course that is free by default can still have a price in one country: the free "enroll" button is closed there.
-- If the country prices cannot be read, screens show the default price, but the **checkout and the free enroll button stop** (they never guess).
-- Public answers (`/api/courses`) are `Cache-Control: private`, so Cloudflare's cache cannot show one country's price to everyone. Do not add a Cache Rule that caches `/api/courses`.
-- Turn on **IP Geolocation** for your site (Cloudflare dashboard → Network). It is on by default.
-- A visitor on a VPN gets the price of the VPN's country. That cannot be fully stopped. Keep country prices reasonable, so it is not worth the trouble.
+A plan has `seats` (accounts, the buyer included; 1 = single person). The buyer adds members by their Google email
+on the dashboard. Members get access through the buyer's subscription: when it ends or is revoked, theirs ends too.
+Run `npm run db:migrate` before deploying (migrations 0015 and 0016). The buyer can remove 2 members in any 30 days. Every removal counts.

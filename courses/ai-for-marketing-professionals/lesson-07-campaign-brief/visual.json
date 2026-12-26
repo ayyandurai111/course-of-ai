@@ -1,0 +1,462 @@
+{
+ "t": "The Campaign Brief",
+ "sub": "One clear brief gives everyone the same goal, audience, message, dates and measures.",
+ "min": 8,
+ "learn": [
+  "Name the sections: Eight clear headings",
+  "Let the AI ask: Questions first",
+  "You choose: Humans decide"
+ ],
+ "ml": [
+  "Context",
+  "Clarity",
+  "Risk"
+ ],
+ "N": {
+  "b0": [
+   70,
+   160,
+   "p",
+   "Sections",
+   "yel"
+  ],
+  "b1": [
+   220,
+   160,
+   "q",
+   "Questions",
+   "blue"
+  ],
+  "b2": [
+   370,
+   160,
+   "star",
+   "Choice",
+   "org"
+  ],
+  "b3": [
+   520,
+   160,
+   "g",
+   "Template",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Name the sections",
+   "p": "Ask for goal, audience, lead message, channels, dates, budget, owners and success measure, each under its own heading.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Eight clear headings",
+    ""
+   ],
+   "m": [
+    "Low",
+    "Low",
+    "High"
+   ],
+   "src": "Ask for goal, audience, lead message, channels, dates, budget, owners and success measure, each under its own heading.",
+   "d": "Ask for goal, audience, lead message, channels, dates, budget, owners and success measure, each under its own heading.",
+   "dsrc": [
+    "Ask for goal, audience, lead message, channels, dates, budget, owners and success measure, each under its own heading."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "After the planning call everyone remembers a different launch. Lucia wants 200 orders and Kenji thinks 150 is realistic. Dev said the date might move by a week. Nisha asks the AI to write the brief from her notes. It comes back confident: 175 orders, a fixed date and a budget of ten thousand euros. The 175 is an average, and the budget was never said. A good brief shows the open decisions instead of hiding them.",
+     "src": [
+      "After the planning call everyone remembers a different launch. Lucia wants 200 orders and Kenji thinks 150 is realistic. Dev said the date might move by a week. Nisha asks the AI to write the brief from her notes. It comes back confident: 175 orders, a fixed date and a budget of ten thousand euros. The 175 is an average, and the budget was never said. A good brief shows the open decisions instead of hiding them."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "Briefs and projects. The Claude Academy marketing guide lists a campaign brief made to your brand guidelines among the things Claude can help create.",
+      "One project per launch. The same guide says you can make a project for a single launch or for a long-running campaign."
+     ],
+     "src": [
+      "Briefs and projects. The Claude Academy marketing guide lists a campaign brief made to your brand guidelines among the things Claude can help create.",
+      "One project per launch. The same guide says you can make a project for a single launch or for a long-running campaign."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Notes are not decisions. The sample has three conflicts: the date may move, the target is 200 or 150, and the audience is maybe parents. A brief resolves them or marks them open.",
+      "Open decisions. Write open next to anything unresolved, with who decides and by when.",
+      "One main measure. Pick one measure and say how you count it, for example orders from the landing page in the first month."
+     ],
+     "src": [
+      "Notes are not decisions. The sample has three conflicts: the date may move, the target is 200 or 150, and the audience is maybe parents. A brief resolves them or marks them open.",
+      "Open decisions. Write open next to anything unresolved, with who decides and by when.",
+      "One main measure. Pick one measure and say how you count it, for example orders from the landing page in the first month."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Let the AI ask",
+   "p": "Ask it to list gaps and ask you three questions before it writes.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Questions first",
+    ""
+   ],
+   "m": [
+    "Some",
+    "Fair",
+    "Medium"
+   ],
+   "src": "Ask it to list gaps and ask you three questions before it writes.",
+   "d": "Ask it to list gaps and ask you three questions before it writes.",
+   "dsrc": [
+    "Ask it to list gaps and ask you three questions before it writes."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Launch chats inside. The Claude Academy guide says to start launch-related chats inside the project, so a saved brief is found by every chat."
+     ],
+     "src": [
+      "Launch chats inside. The Claude Academy guide says to start launch-related chats inside the project, so a saved brief is found by every chat."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Message options. Ask for three lead messages, then pick one and explain the choice in one sentence.",
+      "No invented numbers. bigger than last time is not a budget. If no number was given, the brief says open."
+     ],
+     "src": [
+      "Message options. Ask for three lead messages, then pick one and explain the choice in one sentence.",
+      "No invented numbers. bigger than last time is not a budget. If no number was given, the brief says open."
+     ]
+    },
+    {
+     "h": "The demo",
+     "li": [
+      "Weak: Write a campaign brief.",
+      "Strong: Write a one-page campaign brief from the notes below with these headings: Goal, Audience, Lead message, Channels, Dates, Budget, Owners, Success measure. First ask me three questions about gaps or conflicts. Where the notes disagree or give no number, write open decision instead of choosing. Offer three lead message options. Notes: [paste the notes]",
+      "What changed: The strong prompt sets the headings, asks questions first, forbids choosing for you, and asks for options."
+     ],
+     "src": [
+      "Weak: Write a campaign brief.",
+      "Strong: Write a one-page campaign brief from the notes below with these headings: Goal, Audience, Lead message, Channels, Dates, Budget, Owners, Success measure. First ask me three questions about gaps or conflicts. Where the notes disagree or give no number, write open decision instead of choosing. Offer three lead message options. Notes: [paste the notes]",
+      "What changed: The strong prompt sets the headings, asks questions first, forbids choosing for you, and asks for options."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "You choose",
+   "p": "Where the notes disagree or give no number, you decide and write the reason.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Humans decide",
+    ""
+   ],
+   "m": [
+    "Good",
+    "Clear",
+    "Lower"
+   ],
+   "src": "Where the notes disagree or give no number, you decide and write the reason.",
+   "d": "Where the notes disagree or give no number, you decide and write the reason.",
+   "dsrc": [
+    "Where the notes disagree or give no number, you decide and write the reason."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "State assumptions. The guide says to ask Claude to state its assumptions, so you can see where context may be missing. In a brief, assumptions are where open decisions hide."
+     ],
+     "src": [
+      "State assumptions. The guide says to ask Claude to state its assumptions, so you can see where context may be missing. In a brief, assumptions are where open decisions hide."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "One page. If the brief is longer than a page, people stop reading it.",
+      "Worked example (made up). Lucia says 200 orders and Kenji says 150. The brief writes: target open; planning range 150 to 200; Nisha decides by Friday. It does not write 175."
+     ],
+     "src": [
+      "One page. If the brief is longer than a page, people stop reading it.",
+      "Worked example (made up). Lucia says 200 orders and Kenji says 150. The brief writes: target open; planning range 150 to 200; Nisha decides by Friday. It does not write 175."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Run the strong prompt on the sample notes and answer the AI's questions. Choose one lead message and explain your choice in one sentence. Mark who decides each open item. Save the brief, your choice, your reason and your list of open items.",
+     "src": [
+      "Your turn: Run the strong prompt on the sample notes and answer the AI's questions. Choose one lead message and explain your choice in one sentence. Mark who decides each open item. Paste the brief, your choice, your reason and your list of open items."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: Which numbers in the brief did nobody say in the notes?",
+     "src": [
+      "Hint if stuck: Which numbers in the brief did nobody say in the notes?"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Reuse it",
+   "p": "Save the final brief in your project so every later piece starts from it.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "One brief for all",
+    ""
+   ],
+   "m": [
+    "Strong",
+    "Clear",
+    "Low"
+   ],
+   "src": "Save the final brief in your project so every later piece starts from it.",
+   "d": "Save the final brief in your project so every later piece starts from it.",
+   "dsrc": [
+    "Save the final brief in your project so every later piece starts from it."
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Give limits. The campaign-performance use case gives Claude a target, a benchmark and a cap on how much budget may move. A brief can carry the same kinds of limits."
+     ],
+     "src": [
+      "Give limits. The campaign-performance use case gives Claude a target, a benchmark and a cap on how much budget may move. A brief can carry the same kinds of limits."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Ask yourself. Could a new colleague act on this brief without asking me anything? Each question they would ask is a gap.",
+      "Common mistake. Letting the AI settle a disagreement by averaging the two numbers."
+     ],
+     "src": [
+      "Ask yourself. Could a new colleague act on this brief without asking me anything? Each question they would ask is a gap.",
+      "Common mistake. Letting the AI settle a disagreement by averaging the two numbers."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "The brief has all eight headings",
+      "Conflicts and missing numbers are marked open",
+      "One lead message is chosen with a reason",
+      "No number appears that is not in the notes"
+     ],
+     "src": [
+      "The brief has all eight headings",
+      "Conflicts and missing numbers are marked open",
+      "One lead message is chosen with a reason",
+      "No number appears that is not in the notes"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: your campaign brief with the open items marked.",
+     "src": [
+      "Keep in your work kit: your campaign brief with the open items marked."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "What should the AI do before it writes the brief?",
+   "o": [
+    "Ask you about gaps and conflicts.",
+    "Pick the best numbers",
+    "Write it very long"
+   ],
+   "ok": 0,
+   "why": "Ask you about gaps and conflicts."
+  },
+  {
+   "q": "What should the brief show for a missing budget number?",
+   "o": [
+    "A likely budget",
+    "Open decision.",
+    "Nothing"
+   ],
+   "ok": 1,
+   "why": "Open decision."
+  },
+  {
+   "q": "Who settles a disagreement between two goals?",
+   "o": [
+    "The AI by averaging",
+    "Whoever wrote last",
+    "A person who owns the decision."
+   ],
+   "ok": 2,
+   "why": "A person who owns the decision."
+  },
+  {
+   "q": "Where do you save the final brief?",
+   "o": [
+    "In your project, so later pieces start from it.",
+    "On the desktop",
+    "In a chat you may delete"
+   ],
+   "ok": 0,
+   "why": "In your project, so later pieces start from it."
+  }
+ ],
+ "sk": {
+  "tpl": "kit",
+  "N": [
+   [
+    "Sections",
+    "yel",
+    "Eight clear headings"
+   ],
+   [
+    "Questions",
+    "blue",
+    "Questions first"
+   ],
+   [
+    "Choice",
+    "org",
+    "Humans decide"
+   ],
+   [
+    "Template",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Eight clear headings",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Questions first",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Humans decide",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2,
+     3
+    ],
+    "pk": [
+     2,
+     3
+    ],
+    "tag": [
+     3,
+     "One brief for all",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

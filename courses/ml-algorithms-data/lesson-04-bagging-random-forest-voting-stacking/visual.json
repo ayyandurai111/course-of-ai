@@ -1,0 +1,600 @@
+{
+ "t": "Bagging, Random Forest, Voting, Stacking",
+ "sub": "Many models together",
+ "min": 12,
+ "learn": [
+  "Bagging",
+  "Voting",
+  "Stacking"
+ ],
+ "ml": [
+  "Models",
+  "Vote",
+  "Accuracy"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "d",
+   "Many",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "r",
+   "Bagging",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "a",
+   "Vote",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "trophy",
+   "Gain",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "m",
+   "Stack",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "star",
+   "Used",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "Why combine",
+   "p": "One model can be wrong in its own way.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Mistakes can cancel",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "One model can be wrong in its own way.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Model 1",
+     "Model 2",
+     "Model 3",
+     "Combine"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Why combine",
+     "p": "One model can be wrong in its own way. Several different models can cancel some of each other’s mistakes."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "Bagging",
+   "p": "Bagging trains each model on a random sample of the rows drawn with repeats.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Random rows and features",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Bagging trains each model on a random sample of the rows drawn with repeats.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Bagging",
+      "l": [
+       "Random rows"
+      ],
+      "a": "Many trees",
+      "c": "yel"
+     },
+     {
+      "h": "Random forest",
+      "l": [
+       "Random rows",
+       "Random features"
+      ],
+      "a": "Less alike",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Bagging",
+     "p": "Bagging trains each model on a random sample of the rows drawn with repeats. A random forest also lets each split inside a tree look at only a random part of the features."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "Voting and averaging",
+   "p": "For classes the models vote, and for numbers we average.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Average is 23",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "For classes the models vote, and for numbers we average.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "model 1",
+      "v": [
+       {
+        "n": "value",
+        "v": 20,
+        "c": "act"
+       }
+      ]
+     },
+     {
+      "l": "model 2",
+      "v": [
+       {
+        "n": "value",
+        "v": 22,
+        "c": "act"
+       }
+      ]
+     },
+     {
+      "l": "model 3",
+      "v": [
+       {
+        "n": "value",
+        "v": 27,
+        "c": "act"
+       }
+      ]
+     },
+     {
+      "l": "average",
+      "v": [
+       {
+        "n": "value",
+        "v": 23,
+        "c": "good"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Voting and averaging",
+     "p": "For classes the models vote, and for numbers we average. Votes yes, yes, no give yes, and predictions 20, 22 and 27 average to 23."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "Independence matters",
+   "p": "If three models are each right 80 percent of the time and err independently, the majority is right 89.6 percent of the time.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "80 to 89.6 percent",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "If three models are each right 80 percent of the time and err independently, the majority is right 89.6 percent of the time.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "one model",
+      "v": [
+       {
+        "n": "percent",
+        "v": 80,
+        "c": "act"
+       }
+      ]
+     },
+     {
+      "l": "majority of 3",
+      "v": [
+       {
+        "n": "percent",
+        "v": 89.6,
+        "c": "good"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Independence matters",
+     "p": "If three models are each right 80 percent of the time and err independently, the majority is right 89.6 percent of the time. Real models share mistakes, so the gain is smaller."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Stacking",
+   "p": "Stacking trains a final model on the predictions of the others.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "A model over models",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Stacking trains a final model on the predictions of the others.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Base models",
+     "Held-out predictions",
+     "Final model"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Stacking",
+     "p": "Stacking trains a final model on the predictions of the others. Those predictions must come from data each model did not train on."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "Random forests are a strong and easy baseline for table data.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Strong table baseline",
+    ""
+   ],
+   "m": [
+    "3",
+    "majority",
+    "89.6"
+   ],
+   "src": "Random forests are a strong and easy baseline for table data.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Tables",
+      "l": [
+       "Churn, credit"
+      ],
+      "a": "Random forest",
+      "c": "yel"
+     },
+     {
+      "h": "Competitions",
+      "l": [
+       "Mixed models"
+      ],
+      "a": "Stacking",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "Random forests are a strong and easy baseline for table data."
+    }
+   ]
+  },
+  {
+   "t": "Majority of three",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "3",
+    "majority",
+    "89.6"
+   ],
+   "src": "All right: 0.8 × 0.8 × 0.8 = 0.512",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Cases",
+      "cols": [
+       "case",
+       "chance"
+      ],
+      "rows": [
+       [
+        "3 right",
+        "0.512"
+       ],
+       [
+        "2 right",
+        "0.384"
+       ],
+       [
+        "total",
+        "0.896"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Majority of three",
+     "li": [
+      "All right: 0.8 × 0.8 × 0.8 = 0.512",
+      "Exactly two right: 3 × 0.64 × 0.2 = 0.384",
+      "Total: 0.512 + 0.384 = 0.896",
+      "This assumes independent mistakes"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The formula",
+   "p": "Add the chance that all three are right and the chance that exactly two are right.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "One line, same steps",
+    ""
+   ],
+   "m": [
+    "3",
+    "majority",
+    "89.6"
+   ],
+   "src": "P(majority right) = p³ + 3 p² (1 − p).",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "P(majority right)",
+      "rhs": "p³ + 3 p² (1 − p)"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "P(maj) = majority accuracy. 0.896.",
+      "p = accuracy of one model. 0.8.",
+      "p³ = all three right. 0.512.",
+      "3 = ways to pick the wrong one. Three choices.",
+      "1 − p = error of one model. 0.2."
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Add the chance that all three are right and the chance that exactly two are right."
+    }
+   ]
+  },
+  {
+   "t": "Formula explanation",
+   "p": "One line for each symbol, with the lesson numbers.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Open each symbol",
+    ""
+   ],
+   "m": [
+    "3",
+    "majority",
+    "89.6"
+   ],
+   "src": "P(maj) = majority accuracy (read as: P of majority right).",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "P(maj)",
+      "n": "majority accuracy",
+      "r": "P of majority right",
+      "d": "The chance that at least two of the three models are right, so the vote is right. With p = 0.8 it is 0.896"
+     },
+     {
+      "s": "p",
+      "n": "accuracy of one model",
+      "d": "How often a single model is right. Here every model has p = 0.8"
+     },
+     {
+      "s": "p³",
+      "n": "all three right",
+      "r": "p cubed",
+      "d": "p × p × p, the chance that all three models are right together. 0.8 × 0.8 × 0.8 = 0.512"
+     },
+     {
+      "s": "3 p² (1 − p)",
+      "n": "exactly two right",
+      "d": "There are 3 ways to choose which model is wrong, and each way has chance p × p × (1 − p). 3 × 0.64 × 0.2 = 0.384"
+     },
+     {
+      "s": "1 − p",
+      "n": "error of one model",
+      "d": "How often a single model is wrong. 1 − 0.8 = 0.2"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "P(maj) = majority accuracy (read as: P of majority right). The chance that at least two of the three models are right, so the vote is right. With p = 0.8 it is 0.896",
+      "p = accuracy of one model. How often a single model is right. Here every model has p = 0.8",
+      "p³ = all three right (read as: p cubed). p × p × p, the chance that all three models are right together. 0.8 × 0.8 × 0.8 = 0.512",
+      "3 p² (1 − p) = exactly two right. There are 3 ways to choose which model is wrong, and each way has chance p × p × (1 − p). 3 × 0.64 × 0.2 = 0.384",
+      "1 − p = error of one model. How often a single model is wrong. 1 − 0.8 = 0.2"
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Add the chance that all three are right and the chance that exactly two are right."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Votes are A, B, B. Majority?",
+   "o": [
+    "B",
+    "tie",
+    "none",
+    "A"
+   ],
+   "ok": 0,
+   "why": "Two of three."
+  },
+  {
+   "q": "What makes ensembles gain most?",
+   "o": [
+    "Identical models",
+    "Models with different mistakes",
+    "Fewer rows",
+    "One feature"
+   ],
+   "ok": 1,
+   "why": "Different errors cancel."
+  },
+  {
+   "q": "Average of 10, 14 and 18?",
+   "o": [
+    "12",
+    "42",
+    "14",
+    "18"
+   ],
+   "ok": 2,
+   "why": "42 ÷ 3 = 14."
+  }
+ ]
+}

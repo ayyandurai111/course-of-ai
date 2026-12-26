@@ -1,0 +1,378 @@
+{
+  "t": "Follow-up questions",
+  "sub": "Search needs a question that makes sense alone.",
+  "min": 6,
+  "learn": [
+    "Why a follow-up fails alone",
+    "Rewrite it as a standalone question",
+    "See what you searched for"
+  ],
+  "ml": [
+    "History",
+    "Rewrite",
+    "Search"
+  ],
+  "N": {
+    "0": [
+      75,
+      70,
+      "d",
+      "Chat history",
+      "blue"
+    ],
+    "1": [
+      75,
+      250,
+      "q",
+      "Follow-up",
+      "yel"
+    ],
+    "2": [
+      270,
+      160,
+      "m",
+      "Rewrite",
+      "pur"
+    ],
+    "3": [
+      460,
+      160,
+      "r",
+      "Search",
+      "org"
+    ]
+  },
+  "E": {
+    "a": [
+      "0",
+      "2"
+    ],
+    "b": [
+      "1",
+      "2"
+    ],
+    "c": [
+      "2",
+      "3"
+    ]
+  },
+  "S": [
+    {
+      "t": "A lone follow-up",
+      "p": "It has no meaning on its own.",
+      "on": [
+        "1"
+      ],
+      "ed": [],
+      "pk": [
+        "1",
+        "1"
+      ],
+      "bub": [
+        "1",
+        "And for shoes?",
+        "bad"
+      ],
+      "m": [
+        "—",
+        "—",
+        "Finds nothing"
+      ],
+      "src": "Alone, the second question has no meaning.",
+      "d": "A customer asks how long they have to return a tent, then asks a short follow-up about shoes. Alone, the second question has no meaning, so search finds nothing useful.",
+      "dsrc": [
+        "Alone, the second question has no meaning.",
+        "Search finds nothing useful, because"
+      ],
+      "deep": [
+        {
+          "h": "A question with no meaning",
+          "p": "A customer asks how long they have to return a tent. Then they ask: and for shoes? Alone, the second question has no meaning.",
+          "src": [
+            "Alone, the second question has no meaning."
+          ]
+        },
+        {
+          "h": "Why search fails",
+          "p": "Search finds nothing useful, because the short question does not say what is being asked.",
+          "src": [
+            "Search finds nothing useful"
+          ]
+        },
+        {
+          "h": "The idea",
+          "p": "Search needs a question that makes sense alone.",
+          "src": [
+            "Search needs a question that makes sense alone."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Send the chat",
+      "p": "The model reads the last 3 turns.",
+      "on": [
+        "0",
+        "2"
+      ],
+      "ed": [
+        "a"
+      ],
+      "pk": [
+        "0",
+        "2"
+      ],
+      "bub": [
+        "2",
+        "Last 3 turns",
+        ""
+      ],
+      "m": [
+        "Read",
+        "—",
+        "—"
+      ],
+      "src": "the model reads the last 3 turns of the chat",
+      "d": "Before searching, the model gets the last 3 turns of the chat. This is the history it needs to understand the short question.",
+      "dsrc": [
+        "the model reads the last 3 turns of the chat",
+        "The model gets the last 3 turns of the chat and the new question."
+      ],
+      "deep": [
+        {
+          "h": "An example",
+          "p": "The earlier chat is about returning a tent. The new question is And for shoes? The model rewrites it as How long do I have to return shoes?",
+          "src": [
+            "after a tent question becomes",
+            "How long do I have to return shoes"
+          ]
+        },
+        {
+          "h": "Limit: only 3 turns",
+          "p": "It looks only at the last 3 turns, so something said ten turns ago is lost.",
+          "src": [
+            "It looks only at the last 3 turns, so something said ten turns ago is lost."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Send the follow-up",
+      "p": "The model rewrites it as a standalone question.",
+      "on": [
+        "1",
+        "2"
+      ],
+      "ed": [
+        "b"
+      ],
+      "pk": [
+        "1",
+        "2"
+      ],
+      "bub": [
+        "2",
+        "And for shoes?",
+        ""
+      ],
+      "m": [
+        "Read",
+        "Rewriting",
+        "—"
+      ],
+      "src": "rewrites the follow-up as a standalone question",
+      "d": "The model reads the follow-up with that history and rewrites it as a standalone question about returning shoes. If the question is already clear, it stays the same.",
+      "dsrc": [
+        "rewrites the follow-up as a standalone question",
+        "If the question already makes sense alone, it comes back unchanged."
+      ],
+      "deep": [
+        {
+          "h": "Rewrite it",
+          "p": "The model rewrites the follow-up as a standalone question. It writes back one standalone question.",
+          "src": [
+            "rewrites the follow-up as a standalone question",
+            "It writes back one standalone question."
+          ]
+        },
+        {
+          "h": "Already clear",
+          "p": "If the question already makes sense alone, it comes back unchanged.",
+          "src": [
+            "it comes back unchanged."
+          ]
+        },
+        {
+          "h": "The cost",
+          "p": "It costs one extra model call for every follow-up.",
+          "src": [
+            "It costs one extra model call for every follow-up."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Search with it",
+      "p": "We search with the rewritten question.",
+      "on": [
+        "2",
+        "3"
+      ],
+      "ed": [
+        "c"
+      ],
+      "pk": [
+        "2",
+        "3"
+      ],
+      "bub": [
+        "3",
+        "How long to return shoes?",
+        "good"
+      ],
+      "m": [
+        "Read",
+        "Done",
+        "Clear"
+      ],
+      "src": "We search with that one.",
+      "d": "We search with the rewritten question, not with the short one. Search needs a question that makes sense alone.",
+      "dsrc": [
+        "We search with that one.",
+        "Search needs a question that makes sense alone."
+      ],
+      "deep": [
+        {
+          "h": "Search with the rewrite",
+          "p": "We search with the standalone question, not with the short follow-up.",
+          "src": [
+            "We search with that one."
+          ]
+        },
+        {
+          "h": "Rewrite a follow-up into a full question",
+          "p": "A follow-up such as And for sale items? makes no sense to a search engine, because it has no words about returns. So, before searching, ask the model to rewrite the follow-up into a question that stands alone, using the chat history.",
+          "code": "def rewrite(history, follow_up):\n    prompt = (\"Rewrite the last question so it can be understood without the chat.\\n\"\n              f\"Chat:\\n{history}\\n\\nLast question: {follow_up}\\n\"\n              \"Reply with the rewritten question only.\")\n    return ask_model(prompt)\n\n# history: Q: What is the return window?  A: 30 days.\nrewrite(history, \"And for sale items?\")\n# -> \"What is the return window for sale items?\"",
+          "after": "A chat command keeps the history and calls this function before every search. Skip the rewrite when there is no history, because the first question is already complete."
+        },
+        {
+          "h": "Break it: no earlier turn",
+          "p": "Start a new chat and begin with a short follow-up. There is no earlier turn, so there is nothing to fix.",
+          "src": [
+            "There is no earlier turn, so there is nothing to fix."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Check the rewrite",
+      "p": "The app prints what it searched for.",
+      "on": [
+        "3"
+      ],
+      "ed": [],
+      "pk": [
+        "3",
+        "3"
+      ],
+      "bub": [
+        "3",
+        "Prints: searching for:",
+        "good"
+      ],
+      "m": [
+        "Read",
+        "Done",
+        "Checked"
+      ],
+      "src": "so you can see the rewrite and spot mistakes",
+      "d": "The app prints what it searched for, so you can see the rewrite and spot mistakes. The rewrite can be wrong, for example when the topic changed and the model mixes the old topic into the new question.",
+      "dsrc": [
+        "so you can see the rewrite and spot mistakes",
+        "when the topic changed and the model mixes the old topic into the new question"
+      ],
+      "deep": [
+        {
+          "h": "Print what you searched for",
+          "p": "Always show the rewritten question to yourself while you build. A line such as searching for: What is the return window for sale items? tells you at once whether the rewrite worked. Most follow-up failures are bad rewrites, not bad searches.",
+          "li": [
+            "If the rewrite is wrong, fix the rewrite prompt, not the search.",
+            "If the rewrite changes the meaning, tell the model to keep the question's meaning and add only missing context.",
+            "Search with the rewritten question, but show the user their own words."
+          ]
+        },
+        {
+          "h": "Break it: change topic",
+          "p": "Change the topic in the middle.",
+          "src": [
+            "Does the rewrite mix the old topic into the new question?"
+          ]
+        }
+      ]
+    }
+  ],
+  "Q": [
+    {
+      "q": "What does the rewrite step do?",
+      "o": [
+        "Makes a follow-up a question that makes sense alone",
+        "Deletes old chat",
+        "Translates the answer"
+      ],
+      "ok": 0,
+      "why": "Right. Then we search with the rewritten question."
+    },
+    {
+      "q": "How many chat turns does the rewrite look at?",
+      "o": [
+        "10",
+        "3",
+        "All of them"
+      ],
+      "ok": 1,
+      "why": "Right. Things said earlier are lost."
+    },
+    {
+      "q": "What happens if the question is already clear?",
+      "o": [
+        "It comes back unchanged",
+        "It is deleted",
+        "It is made longer"
+      ],
+      "ok": 0,
+      "why": "Right. If the question already makes sense alone, it comes back unchanged."
+    },
+    {
+      "q": "Something was said ten turns ago. Does the rewrite see it?",
+      "o": [
+        "Yes, always",
+        "No, it looks only at the last 3 turns",
+        "Only on a paid plan"
+      ],
+      "ok": 1,
+      "why": "Right. It looks only at the last 3 turns, so something said ten turns ago is lost."
+    }
+  ],
+  "terms": [
+    {
+      "w": "Follow-up question",
+      "d": "A short question, such as a question about shoes after a tent question, that has no meaning alone.",
+      "src": "Alone, the second question has no meaning."
+    },
+    {
+      "w": "Standalone question",
+      "d": "A question that makes sense without the chat around it. The model writes it from the follow-up.",
+      "src": "rewrites the follow-up as a standalone question"
+    },
+    {
+      "w": "Rewrite step",
+      "d": "The step before search where the model reads the last 3 turns and rewrites the follow-up.",
+      "src": "The fix is a rewrite step."
+    },
+    {
+      "w": "Searching for line",
+      "d": "The app prints it so you can see the rewrite and spot mistakes.",
+      "src": "so you can see the rewrite and spot mistakes"
+    }
+  ]
+}

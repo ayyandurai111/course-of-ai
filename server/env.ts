@@ -35,6 +35,9 @@ export function setEnv(env: Env): void {
 }
 
 export function getEnv(): Env {
-  if (!current) throw new Error("The environment was not set. Call setEnv(env) at the start of a request.");
+  if (!current)
+    throw new Error(
+      "The environment was not set. Call setEnv(env) at the start of a request.",
+    );
   return current;
 }

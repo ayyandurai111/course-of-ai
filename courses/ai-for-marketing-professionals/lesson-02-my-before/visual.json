@@ -1,0 +1,466 @@
+{
+ "t": "Marketing With an AI Helper",
+ "sub": "Your own approved facts and your own checks make AI useful for marketing.",
+ "min": 8,
+ "learn": [
+  "Three kinds of work: Words, pictures, numbers",
+  "The path: Idea to results",
+  "Your facts: Approved facts only"
+ ],
+ "ml": [
+  "Context",
+  "Clarity",
+  "Risk"
+ ],
+ "N": {
+  "b0": [
+   70,
+   160,
+   "d",
+   "Work",
+   "yel"
+  ],
+  "b1": [
+   220,
+   160,
+   "p",
+   "Path",
+   "blue"
+  ],
+  "b2": [
+   370,
+   160,
+   "lock",
+   "Facts",
+   "org"
+  ],
+  "b3": [
+   520,
+   160,
+   "star",
+   "You",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Three kinds of work",
+   "p": "A launch needs copy, graphics and a readout of results, and AI can help with all three.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Words, pictures, numbers",
+    ""
+   ],
+   "m": [
+    "Low",
+    "Low",
+    "High"
+   ],
+   "src": "A launch needs copy, graphics and a readout of results, and AI can help with all three.",
+   "d": "A launch needs copy, graphics and a readout of results, and AI can help with all three.",
+   "dsrc": [
+    "A launch needs copy, graphics and a readout of results, and AI can help with all three."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "Nisha runs marketing at Brightloop, a small company that sells steel water bottles. Brightloop is made up, like every name and number in this course. A new bottle launches next month. On a busy morning she types one line into an AI chat: \"Write a launch post for our new bottle.\" The post comes back in seconds. It is friendly and well written. It also says the bottle keeps drinks cold for 48 hours. Nobody at Brightloop ever said that. Tomas, the writer, is about to schedule the post when Nisha asks one question: where did that number come from?",
+     "src": [
+      "Nisha runs marketing at Brightloop, a small company that sells steel water bottles. Brightloop is made up, like every name and number in this course. A new bottle launches next month. On a busy morning she types one line into an AI chat: \"Write a launch post for our new bottle.\" The post comes back in seconds. It is friendly and well written. It also says the bottle keeps drinks cold for 48 hours. Nobody at Brightloop ever said that. Tomas, the writer, is about to schedule the post when Nisha asks one question: where did that number come from?"
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "Setup. The Claude Academy marketing guide says a project can hold your brand guidelines and approved claims, so chats start from the same facts.",
+      "Facts only from files. The same guide gives a rule to copy: take quotes, figures and customer names only from the project files, and say when the files lack what a piece needs."
+     ],
+     "src": [
+      "Setup. The Claude Academy marketing guide says a project can hold your brand guidelines and approved claims, so chats start from the same facts.",
+      "Facts only from files. The same guide gives a rule to copy: take quotes, figures and customer names only from the project files, and say when the files lack what a piece needs."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Why it invents. An AI writes the text that usually appears in such posts. If your facts are missing, it fills the gap with a likely number. 48 hours sounds believable, and that is the danger.",
+      "Three kinds of claim. Numbers (6 hours), comparisons (lightest) and promises (lasts all day). Mark each one in a draft. Each needs a source.",
+      "A fact sheet line. For every fact write four things: the claim, where it comes from, who approved it and the date. A fact without a source stays out."
+     ],
+     "src": [
+      "Why it invents. An AI writes the text that usually appears in such posts. If your facts are missing, it fills the gap with a likely number. 48 hours sounds believable, and that is the danger.",
+      "Three kinds of claim. Numbers (6 hours), comparisons (lightest) and promises (lasts all day). Mark each one in a draft. Each needs a source.",
+      "A fact sheet line. For every fact write four things: the claim, where it comes from, who approved it and the date. A fact without a source stays out."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The path",
+   "p": "You follow one launch from research to brief to content to launch, then measure and learn.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Idea to results",
+    ""
+   ],
+   "m": [
+    "Some",
+    "Fair",
+    "Medium"
+   ],
+   "src": "You follow one launch from research to brief to content to launch, then measure and learn.",
+   "d": "You follow one launch from research to brief to content to launch, then measure and learn.",
+   "dsrc": [
+    "You follow one launch from research to brief to content to launch, then measure and learn."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Your team decides. The guide says your team decides what the company claims in public.",
+      "The law. The FTC says advertisers need a reasonable basis for objective claims before the ad runs."
+     ],
+     "src": [
+      "Your team decides. The guide says your team decides what the company claims in public.",
+      "The law. The FTC says advertisers need a reasonable basis for objective claims before the ad runs."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Not tested is also a fact. Write not tested next to things like hot drinks. Then the AI cannot quietly assume them.",
+      "Private data. Practice with made-up data. Check your company's AI rules before you paste real customer or staff data."
+     ],
+     "src": [
+      "Not tested is also a fact. Write not tested next to things like hot drinks. Then the AI cannot quietly assume them.",
+      "Private data. Practice with made-up data. Check your company's AI rules before you paste real customer or staff data."
+     ]
+    },
+    {
+     "h": "The demo",
+     "li": [
+      "Weak: Write a launch post for our new bottle.",
+      "Strong: Write a short launch post for the Loop Bottle Mini. Use only the facts in the notes below. If a fact is missing, write the word missing instead of guessing. Friendly tone, under 70 words. Notes: [paste the sample notes here]",
+      "What changed: The strong prompt names the product, limits the facts, says what to do about gaps, and sets the tone and length."
+     ],
+     "src": [
+      "Weak: Write a launch post for our new bottle.",
+      "Strong: Write a short launch post for the Loop Bottle Mini. Use only the facts in the notes below. If a fact is missing, write the word missing instead of guessing. Friendly tone, under 70 words. Notes: [paste the sample notes here]",
+      "What changed: The strong prompt names the product, limits the facts, says what to do about gaps, and sets the tone and length."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Your facts",
+   "p": "The AI knows only what you give it. Give approved facts and tell it to write the word missing when a fact is not there.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Approved facts only",
+    ""
+   ],
+   "m": [
+    "Good",
+    "Clear",
+    "Lower"
+   ],
+   "src": "The AI knows only what you give it. Give approved facts and tell it to write the word missing when a fact is not there.",
+   "d": "The AI knows only what you give it. Give approved facts and tell it to write the word missing when a fact is not there.",
+   "dsrc": [
+    "The AI knows only what you give it. Give approved facts and tell it to write the word missing when a fact is not there."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Proof comes first. The FTC small business guide says advertisers need proof before an ad runs, not after, and FTC staff cannot approve ads in advance.",
+      "Agencies too. The same guide says an ad agency can also be responsible, so it must check the proof itself and not only trust the advertiser."
+     ],
+     "src": [
+      "Proof comes first. The FTC small business guide says advertisers need proof before an ad runs, not after, and FTC staff cannot approve ads in advance.",
+      "Agencies too. The same guide says an ad agency can also be responsible, so it must check the proof itself and not only trust the advertiser."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Worked example (made up). A fact sheet line: claim, holds 350 ml; source, product spec sheet version 3; approved by Lucia; date, 3 March. If any of the four parts is empty, the fact stays out.",
+      "Ask yourself. If a customer asked me for proof of this line today, which file would I open? If I cannot name one, the line is not ready."
+     ],
+     "src": [
+      "Worked example (made up). A fact sheet line: claim, holds 350 ml; source, product spec sheet version 3; approved by Lucia; date, 3 March. If any of the four parts is empty, the fact stays out.",
+      "Ask yourself. If a customer asked me for proof of this line today, which file would I open? If I cannot name one, the line is not ready."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Think of one marketing piece you write often, such as a post, an email or a product description. Open a new chat with no earlier messages and ask for it the way you do today. Save your prompt and the answer as My Before. Mark every claim in the answer that you cannot prove from your own notes. Save My Before and your marks.",
+     "src": [
+      "Your turn: Think of one marketing piece you write often, such as a post, an email or a product description. Open a new chat without this course connected and ask for it the way you do today. Save your prompt and the answer as My Before. Mark every claim in the answer that you cannot prove from your own notes. Paste My Before and your marks."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: No task in mind? Use the sample notes and ask for a launch post.",
+     "src": [
+      "Hint if stuck: No task in mind? Use the sample notes and ask for a launch post."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "You decide",
+   "p": "You check every claim against your own files, and your team decides what the company says in public.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "You check, you decide",
+    ""
+   ],
+   "m": [
+    "Strong",
+    "Clear",
+    "Low"
+   ],
+   "src": "You check every claim against your own files, and your team decides what the company says in public.",
+   "d": "You check every claim against your own files, and your team decides what the company says in public.",
+   "dsrc": [
+    "You check every claim against your own files, and your team decides what the company says in public."
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Read and evaluate. The Claude Academy guide says to read and evaluate every result before you use or share it, and to ask Claude to cite sources and state assumptions."
+     ],
+     "src": [
+      "Read and evaluate. The Claude Academy guide says to read and evaluate every result before you use or share it, and to ask Claude to cite sources and state assumptions."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Red flags. Stop when a number is in no file, when a word like best or every appears, or when a draft promises a result for all customers.",
+      "Common mistake. Reading the draft for style and missing the one number that nobody gave."
+     ],
+     "src": [
+      "Red flags. Stop when a number is in no file, when a word like best or every appears, or when a draft promises a result for all customers.",
+      "Common mistake. Reading the draft for style and missing the one number that nobody gave."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "A real marketing task was used",
+      "The prompt and the answer are both saved as My Before",
+      "Claims that cannot be proved are marked",
+      "Only made-up names and numbers are used"
+     ],
+     "src": [
+      "A real marketing task was used",
+      "The prompt and the answer are both saved as My Before",
+      "Claims that cannot be proved are marked",
+      "Only made-up names and numbers are used"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: the My Before note, with the unproved claims marked.",
+     "src": [
+      "Keep in your work kit: the My Before note, with the unproved claims marked."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "What can the AI not know by itself?",
+   "o": [
+    "Your approved facts, such as what the company may claim.",
+    "What day it is",
+    "How long your post should be"
+   ],
+   "ok": 0,
+   "why": "Your approved facts, such as what the company may claim."
+  },
+  {
+   "q": "Why keep My Before?",
+   "o": [
+    "To send it to customers",
+    "To compare it with the same task at the end of the course.",
+    "To train the AI"
+   ],
+   "ok": 1,
+   "why": "To compare it with the same task at the end of the course."
+  },
+  {
+   "q": "What do you do with a claim that has no source?",
+   "o": [
+    "Keep it if it sounds likely",
+    "Ask the AI to say it again",
+    "Leave it out until you find the source."
+   ],
+   "ok": 2,
+   "why": "Leave it out until you find the source."
+  },
+  {
+   "q": "A draft says the bottle lasts all day. What kind of claim is it?",
+   "o": [
+    "A promise that needs a source before it goes public.",
+    "A style choice",
+    "A harmless detail"
+   ],
+   "ok": 0,
+   "why": "A promise that needs a source before it goes public."
+  }
+ ],
+ "sk": {
+  "tpl": "pyramid",
+  "N": [
+   [
+    "Work",
+    "yel",
+    "Words, pictures, numbers"
+   ],
+   [
+    "Path",
+    "blue",
+    "Idea to results"
+   ],
+   [
+    "Facts",
+    "org",
+    "Approved facts only"
+   ],
+   [
+    "You",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Words, pictures, numbers",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Idea to results",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Approved facts only",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2,
+     3
+    ],
+    "pk": [
+     2,
+     3
+    ],
+    "tag": [
+     3,
+     "You check, you decide",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

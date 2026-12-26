@@ -1,0 +1,8 @@
+{
+  "title": "Transformers, LLM and Generative AI",
+  "description": "Attention, Transformers, language models, multimodal and generative models, fine-tuning, alignment and efficiency, explained from zero with small numbers.",
+  "category": "ml-dl-engineer",
+  "topics": ["Transformers", "LLM", "Generative AI", "Alignment"],
+  "published": false,
+  "sort": 5
+}

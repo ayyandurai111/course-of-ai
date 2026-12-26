@@ -1,0 +1,392 @@
+{
+ "t": "Write each tool once",
+ "sub": "One function makes the schema, the manual, and works with MCP too.",
+ "min": 7,
+ "learn": [
+  "Why three copies of a tool drift apart",
+  "How a registry makes the schema and the stub",
+  "How the bridge turns MCP tools into the same registry"
+ ],
+ "ml": [
+  "Copies",
+  "Outputs",
+  "Sources"
+ ],
+ "N": {
+  "f": [
+   70,
+   70,
+   "o",
+   "Function",
+   "org"
+  ],
+  "r": [
+   210,
+   160,
+   "g",
+   "Registry",
+   "pur"
+  ],
+  "s": [
+   350,
+   70,
+   "p",
+   "Schema",
+   "blue"
+  ],
+  "m": [
+   350,
+   250,
+   "d",
+   "Manual",
+   "yel"
+  ],
+  "x": [
+   70,
+   250,
+   "o",
+   "MCP tool",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e1": [
+   "f",
+   "r"
+  ],
+  "e2": [
+   "r",
+   "s"
+  ],
+  "e3": [
+   "r",
+   "m"
+  ],
+  "e4": [
+   "x",
+   "r"
+  ]
+ },
+ "S": [
+  {
+   "t": "Write the function once",
+   "p": "The registry reads it.",
+   "on": [
+    "f",
+    "r"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "pk": [
+    "f",
+    "r"
+   ],
+   "bub": [
+    "r",
+    "Name, types, docstring",
+    "good"
+   ],
+   "m": [
+    "One",
+    "None",
+    "One"
+   ],
+   "src": "Write the function once, and make everything else from it.",
+   "d": "A registry reads the function once: the name, the arguments, their types, the default values and the docstring.",
+   "dsrc": [
+    "Write the function once, and make everything else from it."
+   ],
+   "deep": [
+    {
+     "h": "Three copies of one idea",
+     "p": "A developer adds a new tool called get_stock. She writes the function. Then she writes the schema for normal tool calling. Then she writes the line of the manual for Code Mode. Three copies of one idea. A month later someone changes the function so that it needs a second argument. The schema is updated. The manual is not. Now the model writes code that calls the function the old way, and it fails in a way that is hard to see.",
+     "src": [
+      "Three copies of one idea."
+     ]
+    },
+    {
+     "h": "Why copies drift apart",
+     "p": "Each copy is edited by hand, at a different time, by a different person. Nothing checks that the three still match. So they slowly drift apart, and the first sign is a failure that looks like a model mistake when it is really an out-of-date line of text."
+    },
+    {
+     "h": "Write the function once",
+     "p": "Python functions already say a lot: the name, the arguments, their types, the default values and the docstring. Write the function once, and make everything else from it.",
+     "src": [
+      "Write the function once, and make everything else from it."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "A schema for normal calling",
+   "p": "What the model service wants.",
+   "on": [
+    "r",
+    "s"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "pk": [
+    "r",
+    "s"
+   ],
+   "bub": [
+    "s",
+    "For normal tool calling",
+    "good"
+   ],
+   "m": [
+    "One",
+    "One",
+    "One"
+   ],
+   "src": "the schema, which the model service wants for normal tool calling",
+   "d": "The first output is the schema. The model service wants it for normal tool calling.",
+   "dsrc": [
+    "the schema, which the model service wants for normal tool calling"
+   ],
+   "deep": [
+    {
+     "h": "The registry builds a Tool",
+     "p": "A registry reads all of that once and builds a Tool object. From the Tool we make two things for the model, and a third for the sandbox.",
+     "li": [
+      "The schema, which the model service wants for normal tool calling.",
+      "The stub, which is what the model reads in Code Mode.",
+      "The plain function, which the sandbox calls."
+     ],
+     "src": [
+      "A registry reads all of that once and builds a Tool object."
+     ]
+    },
+    {
+     "h": "What a schema is",
+     "p": "A schema is a structured description of a tool: its name, its arguments, and the type of each argument. The model service wants it for normal tool calling. It is built from the function, so nobody types it by hand and nobody can forget to update it.",
+     "src": [
+      "the schema, which the model service wants for normal tool calling, and"
+     ]
+    },
+    {
+     "h": "One description, two outputs",
+     "p": "Because both outputs come from the same function, they cannot disagree. Change the function and both change with it. That is the whole point of a registry."
+    }
+   ]
+  },
+  {
+   "t": "A manual for Code Mode",
+   "p": "The model reads it in the prompt.",
+   "on": [
+    "r",
+    "m"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "pk": [
+    "r",
+    "m"
+   ],
+   "bub": [
+    "m",
+    "A typed API",
+    "good"
+   ],
+   "m": [
+    "One",
+    "Two",
+    "One"
+   ],
+   "src": "the stub, a function signature with a one-line explanation",
+   "d": "The second output is the stub, a function signature with a one-line explanation. It is what the model reads in Code Mode.",
+   "dsrc": [
+    "the stub, a function signature with a one-line explanation"
+   ],
+   "deep": [
+    {
+     "h": "The stub: what the model reads",
+     "p": "A stub is a function signature with a one-line explanation. To the model it is a typed API, like the documentation a person would read before using a library.",
+     "code": "def get_customer(customer_id: int) -> dict:\n    \"\"\"Get one customer by id: name, email, city.\"\"\"",
+     "src": [
+      "To the model it is a typed API, like the documentation a person would read before using a library."
+     ]
+    },
+    {
+     "h": "Why type hints matter",
+     "p": "A type hint tells the model what to pass: a whole number, a piece of text, a list. Without a hint, the stub shows no type, and the model has to guess. A wrong guess means a failing call. Types are cheap to write and they remove a whole class of mistakes."
+    },
+    {
+     "h": "The docstring is the only help",
+     "p": "The model has nothing else to learn what a tool does. A docstring such as 'Gets data' tells it nothing, and it will use the tool badly or not at all. Write one clear line: what the tool does, and what it returns. Treat it as the documentation of the tool, because it is.",
+     "src": [
+      "The docstring is the only help the model gets."
+     ]
+    },
+    {
+     "h": "A new tool needs no extra text",
+     "p": "Add a seventh tool as a plain function with type hints and a docstring, and the manual builds itself. You write no manual text. That is the benefit of making everything from one place."
+    }
+   ]
+  },
+  {
+   "t": "Tools from an MCP server",
+   "p": "The bridge wraps each one.",
+   "on": [
+    "x",
+    "r"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "pk": [
+    "x",
+    "r"
+   ],
+   "bub": [
+    "r",
+    "Same registry",
+    "good"
+   ],
+   "m": [
+    "One",
+    "Two",
+    "Two"
+   ],
+   "src": "The bridge in the middle takes each MCP tool and turns it into a Tool in the same registry",
+   "d": "Not every tool is your own function. The bridge takes each MCP tool and turns it into a Tool in the same registry.",
+   "dsrc": [
+    "The bridge in the middle takes each MCP tool and turns it into a Tool in the same registry"
+   ],
+   "deep": [
+    {
+     "h": "What MCP is",
+     "p": "The Model Context Protocol, or MCP, is a standard way for a program to offer tools to any agent. Your agent starts the server, asks it for its list of tools, and calls them. Not every tool is your own function: someone else may have written the server.",
+     "src": [
+      "The Model Context Protocol, or MCP, is a standard way for a program to offer tools to any agent."
+     ]
+    },
+    {
+     "h": "The bridge",
+     "p": "The bridge in the middle takes each MCP tool and turns it into a Tool in the same registry, with a plain Python function that calls the server. It reads what the server says about each tool: the name, the arguments and the description. Then it builds the same stub it would build from your own function.",
+     "src": [
+      "The bridge in the middle takes each MCP tool and turns it into a Tool in the same registry, with a plain Python function that calls the server."
+     ]
+    },
+    {
+     "h": "Why this is useful",
+     "p": "Tools written by other people can sit next to your own tools in one manual. You do not rewrite them. You connect to the server once, and the bridge does the rest."
+    }
+   ]
+  },
+  {
+   "t": "Same picture for the model",
+   "p": "It cannot tell where a tool lives.",
+   "on": [
+    "r"
+   ],
+   "ed": [],
+   "pk": [
+    "r",
+    "r"
+   ],
+   "bub": [
+    "r",
+    "Any source, same use",
+    "good"
+   ],
+   "m": [
+    "One",
+    "Two",
+    "Two"
+   ],
+   "src": "Code Mode does not care where a tool comes from.",
+   "d": "After the bridge, the sandbox and the model cannot tell where a tool lives.",
+   "dsrc": [
+    "Code Mode does not care where a tool comes from."
+   ],
+   "deep": [
+    {
+     "h": "Code Mode does not care where a tool comes from",
+     "p": "After the bridge, the sandbox and the model cannot tell where a tool lives. A tool in your own file and a tool on an MCP server look the same: a name, a typed signature and a docstring. Code Mode does not care where a tool comes from.",
+     "src": [
+      "After that, the sandbox and the model cannot tell where a tool lives."
+     ]
+    },
+    {
+     "h": "One detail: two kinds of waiting",
+     "p": "The MCP client is built for async code, which waits without blocking. The sandbox waits for answers in normal blocking code. The two do not mix well. So the model call and the sandbox run in a worker thread, and the MCP client stays in the main loop and answers the thread's requests. You do not need to remember the details. You only need to know that the two kinds of waiting are kept apart.",
+     "src": [
+      "The MCP client is built for async code, and the sandbox waits for answers in normal blocking code."
+     ]
+    },
+    {
+     "h": "What you gain",
+     "li": [
+      "One place that holds every tool.",
+      "A new tool is one function, written once.",
+      "Your own tools and MCP tools share one manual."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "What two things are made from one tool definition?",
+   "o": [
+    "A schema and a stub",
+    "A prompt and a key",
+    "A test and a log"
+   ],
+   "ok": 0,
+   "why": "The schema is for normal tool calling. The stub is the manual the model reads in Code Mode."
+  },
+  {
+   "q": "Why does a registry help?",
+   "o": [
+    "It makes the model smarter",
+    "It stops copies of a tool from drifting apart",
+    "It runs code faster"
+   ],
+   "ok": 1,
+   "why": "Three hand-written copies can drift apart. One function makes everything else."
+  },
+  {
+   "q": "Does the model need to know a tool comes from MCP?",
+   "o": [
+    "Yes, it must",
+    "No, the bridge makes it a normal Tool",
+    "Only for write tools"
+   ],
+   "ok": 1,
+   "why": "Code Mode does not care where a tool comes from."
+  }
+ ],
+ "terms": [
+  {
+   "w": "Registry",
+   "d": "Reads each function once and builds a Tool: name, arguments, types, defaults and docstring.",
+   "src": "A registry reads all of that once and builds a Tool object."
+  },
+  {
+   "w": "Schema",
+   "d": "What the model service wants for normal tool calling. It is made from the function, not typed by hand.",
+   "src": "the schema, which the model service wants for normal tool calling, and"
+  },
+  {
+   "w": "Stub",
+   "d": "A function signature with a one-line explanation. It is what the model reads in Code Mode.",
+   "src": "the stub, a function signature with a one-line explanation, which is what the model reads in Code Mode."
+  },
+  {
+   "w": "MCP",
+   "d": "The Model Context Protocol. A standard way for a program to offer tools to any agent.",
+   "src": "The Model Context Protocol, or MCP, is a standard way for a program to offer tools to any agent."
+  },
+  {
+   "w": "Bridge",
+   "d": "Turns each MCP tool into a Tool in the same registry, with a plain Python function that calls the server.",
+   "src": "The bridge in the middle takes each MCP tool and turns it into a Tool in the same registry, with a plain Python function that calls the server."
+  }
+ ]
+}

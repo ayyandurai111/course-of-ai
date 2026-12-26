@@ -1,0 +1,437 @@
+{
+ "t": "Judge the Answer With Care",
+ "sub": "Ask if the tone fits the person who will read it.",
+ "min": 5,
+ "learn": [
+  "Facts: True or not?",
+  "Numbers: Add them again",
+  "Gaps: What is missing?"
+ ],
+ "ml": [
+  "Context",
+  "Clarity",
+  "Risk"
+ ],
+ "N": {
+  "b0": [
+   80,
+   160,
+   "r",
+   "Facts",
+   "yel"
+  ],
+  "b1": [
+   270,
+   160,
+   "p",
+   "Numbers",
+   "blue"
+  ],
+  "b2": [
+   480,
+   70,
+   "broken",
+   "Gaps",
+   "org"
+  ],
+  "b3": [
+   480,
+   250,
+   "heart",
+   "Fit",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b1",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Facts",
+   "p": "Check facts against a source you trust.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "True or not?",
+    ""
+   ],
+   "m": [
+    "Low",
+    "Low",
+    "High"
+   ],
+   "src": "Check facts against a source you trust.",
+   "d": "Check facts against a source you trust.",
+   "dsrc": [
+    "Check facts against a source you trust."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "Lakshmi forwards a summary. Her manager finds a total that does not match and a name spelled wrong.",
+     "src": [
+      "Lakshmi forwards a summary. Her manager finds a total that does not match and a name spelled wrong."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "Judging is a skill. Claude Academy names Discernment as critically judging what the AI produces and how it behaves.",
+      "Specifics need checks. The course says the more exact a claim is, such as a name, date, figure, quote or link, the more it needs to be checked."
+     ],
+     "src": [
+      "Judging is a skill. Claude Academy names Discernment as critically judging what the AI produces and how it behaves.",
+      "Specifics need checks. The course says the more exact a claim is, such as a name, date, figure, quote or link, the more it needs to be checked."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Method. Check in this order: the facts against a source, the numbers by your own sum, what is missing, and the tone for the reader.",
+      "Worked example (made up). Lakshmi's summary says the total is 1,250. The source table adds up to 1,520. The AI had swapped two digits. She fixes it and checks the spelling of one name."
+     ],
+     "src": [
+      "Method. Check in this order: the facts against a source, the numbers by your own sum, what is missing, and the tone for the reader.",
+      "Worked example (made up). Lakshmi's summary says the total is 1,250. The source table adds up to 1,520. The AI had swapped two digits. She fixes it and checks the spelling of one name."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Numbers",
+   "p": "Work out important numbers again yourself.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Add them again",
+    ""
+   ],
+   "m": [
+    "Some",
+    "Fair",
+    "Medium"
+   ],
+   "src": "Work out important numbers again yourself.",
+   "d": "Work out important numbers again yourself.",
+   "dsrc": [
+    "Work out important numbers again yourself."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Ask for support. Claude 101 says to check key facts yourself. You can also ask the AI for sources or how sure it is, and use web search for current facts.",
+      "Describe and judge. The AI Fluency course teaches a loop of describing, evaluating and refining, again and again."
+     ],
+     "src": [
+      "Ask for support. Claude 101 says to check key facts yourself. You can also ask the AI for sources or how sure it is, and use web search for current facts.",
+      "Describe and judge. The AI Fluency course teaches a loop of describing, evaluating and refining, again and again."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Common mistake. Asking \"are you sure?\" and trusting the yes.",
+      "Ask yourself. What would embarrass me if it were wrong? Check that first."
+     ],
+     "src": [
+      "Common mistake. Asking \"are you sure?\" and trusting the yes.",
+      "Ask yourself. What would embarrass me if it were wrong? Check that first."
+     ]
+    },
+    {
+     "h": "The demo",
+     "li": [
+      "Weak: Is this correct?",
+      "Strong: Compare the summary with the source below. List every number, name and date that differs, and anything important that is missing."
+     ],
+     "src": [
+      "Weak: Is this correct?",
+      "Strong: Compare the summary with the source below. List every number, name and date that differs, and anything important that is missing."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Gaps",
+   "p": "Look for what was left out, not only what is wrong.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "What is missing?",
+    ""
+   ],
+   "m": [
+    "Good",
+    "Clear",
+    "Lower"
+   ],
+   "src": "Look for what was left out, not only what is wrong.",
+   "d": "Look for what was left out, not only what is wrong.",
+   "dsrc": [
+    "Look for what was left out, not only what is wrong."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Still your duty. In a Claude 101 example, checking against known results built trust but did not remove the person's responsibility. The user also asked for explanations of formulas to understand them."
+     ],
+     "src": [
+      "Still your duty. In a Claude 101 example, checking against known results built trust but did not remove the person's responsibility. The user also asked for explanations of formulas to understand them."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Red flags. A smooth summary with no mention of any doubt, or numbers that do not match the source.",
+      "Variation: emails. Read it once as the person who will receive it and ask if the tone fits."
+     ],
+     "src": [
+      "Red flags. A smooth summary with no mention of any doubt, or numbers that do not match the source.",
+      "Variation: emails. Read it once as the person who will receive it and ask if the tone fits."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Find the planted mistakes in the sample summary by yourself first. Then ask the AI to compare. Save both lists.",
+     "src": [
+      "Your turn: Find the planted mistakes in the sample summary by yourself first. Then ask the AI to compare. Paste both lists."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: Check the total and the date.",
+     "src": [
+      "Hint if stuck: Check the total and the date."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Fit",
+   "p": "Ask if the tone fits the person who will read it.",
+   "on": [
+    "b1",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Right for them?",
+    ""
+   ],
+   "m": [
+    "Strong",
+    "Clear",
+    "Low"
+   ],
+   "src": "Ask if the tone fits the person who will read it.",
+   "d": "Ask if the tone fits the person who will read it.",
+   "dsrc": [
+    "Ask if the tone fits the person who will read it."
+   ],
+   "pk": [
+    "b1",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Watch for bias. OpenAI's guide says models may not be free of bias. Read output with a critical eye."
+     ],
+     "src": [
+      "Watch for bias. OpenAI's guide says models may not be free of bias. Read output with a critical eye."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Mini-exercise. Take a summary and find one thing left out. Add it to your next prompt.",
+      "Checklist. Facts, numbers, gaps, tone. Check all four."
+     ],
+     "src": [
+      "Mini-exercise. Take a summary and find one thing left out. Add it to your next prompt.",
+      "Checklist. Facts, numbers, gaps, tone. Check all four."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "You checked before asking the AI",
+      "Numbers were added again",
+      "A missing item was noticed"
+     ],
+     "src": [
+      "You checked before asking the AI",
+      "Numbers were added again",
+      "A missing item was noticed"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: your list of error types found.",
+     "src": [
+      "Keep in your work kit: your list of error types found."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "A summary reads smoothly. What should you do?",
+   "o": [
+    "Send it, it reads well",
+    "Ask if it is sure and trust the reply",
+    "Still compare it with the source"
+   ],
+   "ok": 2,
+   "why": "Smooth writing can hide errors."
+  },
+  {
+   "q": "Why look for what is missing?",
+   "o": [
+    "A missing point can mislead too",
+    "Longer summaries are better",
+    "It hides errors"
+   ],
+   "ok": 0,
+   "why": "A missing point can mislead too."
+  }
+ ],
+ "sk": {
+  "tpl": "check",
+  "N": [
+   [
+    "Facts",
+    "yel",
+    "True or not?"
+   ],
+   [
+    "Numbers",
+    "blue",
+    "Add them again"
+   ],
+   [
+    "Gaps",
+    "org",
+    "What is missing?"
+   ],
+   [
+    "Fit",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "True or not?",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Add them again",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "What is missing?",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     3
+    ],
+    "pk": [
+     1,
+     3
+    ],
+    "tag": [
+     3,
+     "Right for them?",
+     ""
+    ]
+   }
+  ]
+ }
+}

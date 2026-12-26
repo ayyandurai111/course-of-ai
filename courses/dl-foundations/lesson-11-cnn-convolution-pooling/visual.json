@@ -1,0 +1,572 @@
+{
+ "t": "CNN: Convolution and Pooling",
+ "sub": "Finding patterns in images",
+ "min": 14,
+ "learn": [
+  "Filter",
+  "Feature map",
+  "Pooling"
+ ],
+ "ml": [
+  "Filter",
+  "Feature map",
+  "Pooled"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "d",
+   "Pixels",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "q",
+   "Filter",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "a",
+   "Edge",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "o",
+   "Pooling",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "star",
+   "Used",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "a",
+   "Calculate",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "Why not connect every pixel",
+   "p": "A small colour image of 224 by 224 has 150528 numbers, so connecting each to many neurons needs a huge number of weights.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Too many weights",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A small colour image of 224 by 224 has 150528 numbers, so connecting each to many neurons needs a huge number of weights.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "Numbers",
+      "v": [
+       {
+        "n": "input values",
+        "v": 150528,
+        "c": "bad"
+       },
+       {
+        "n": "filter weights",
+        "v": 9,
+        "c": "good"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Why not connect every pixel",
+     "p": "A small colour image of 224 by 224 has 150528 numbers, so connecting each to many neurons needs a huge number of weights. Nearby pixels belong together, and the same pattern can appear anywhere."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "A filter",
+   "p": "A filter is a small grid of weights that slides over the image.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "One small grid, reused",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A filter is a small grid of weights that slides over the image.",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Image",
+      "cols": [
+       "c1",
+       "c2",
+       "c3",
+       "c4"
+      ],
+      "rows": [
+       [
+        0,
+        0,
+        9,
+        9
+       ],
+       [
+        0,
+        0,
+        9,
+        9
+       ],
+       [
+        0,
+        0,
+        9,
+        9
+       ],
+       [
+        0,
+        0,
+        9,
+        9
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "A filter",
+     "p": "A filter is a small grid of weights that slides over the image. The same weights are used at every place. Our 4 by 4 image is dark (0) on the left and bright (9) on the right."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "The feature map",
+   "p": "At each place we multiply filter and pixels and add, and the results form a feature map.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "18 at the edge",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "At each place we multiply filter and pixels and add, and the results form a feature map.",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Feature map",
+      "cols": [
+       "c1",
+       "c2",
+       "c3"
+      ],
+      "rows": [
+       [
+        0,
+        18,
+        0
+       ],
+       [
+        0,
+        18,
+        0
+       ],
+       [
+        0,
+        18,
+        0
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "The feature map",
+     "p": "At each place we multiply filter and pixels and add, and the results form a feature map. Our filter gives 18 exactly where dark meets bright."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "Pooling",
+   "p": "Max pooling keeps the largest value in each small window.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "Keep the largest",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Max pooling keeps the largest value in each small window.",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Max pool 2 × 2",
+      "cols": [
+       "c1",
+       "c2"
+      ],
+      "rows": [
+       [
+        18,
+        18
+       ],
+       [
+        18,
+        18
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Pooling",
+     "p": "Max pooling keeps the largest value in each small window. It makes the map smaller and less sensitive to small shifts."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "CNNs are used for quality inspection, medical images and document scanning.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "Edges to objects",
+    ""
+   ],
+   "m": [
+    "2 × 2",
+    "0, 18, 0",
+    "18"
+   ],
+   "src": "CNNs are used for quality inspection, medical images and document scanning.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Edges",
+     "Shapes",
+     "Parts",
+     "Class"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "CNNs are used for quality inspection, medical images and document scanning."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Slide the filter",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "2 × 2",
+    "0, 18, 0",
+    "18"
+   ],
+   "src": "The filter has rows (−1, 1) and (−1, 1)",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "One row",
+      "cols": [
+       "window",
+       "sum"
+      ],
+      "rows": [
+       [
+        "left",
+        0
+       ],
+       [
+        "middle",
+        18
+       ],
+       [
+        "right",
+        0
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Slide the filter",
+     "li": [
+      "The filter has rows (−1, 1) and (−1, 1)",
+      "Left window: (0 × −1) + (0 × 1) + (0 × −1) + (0 × 1) = 0",
+      "Middle window: (0 × −1) + (9 × 1) + (0 × −1) + (9 × 1) = 18",
+      "Right window: (9 × −1) + (9 × 1) + (9 × −1) + (9 × 1) = 0",
+      "Each of the 3 rows is the same",
+      "Output size = (4 − 2 + 0) ÷ 1 + 1 = 3"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The formula",
+   "p": "Take the input size, remove the filter size, add padding, divide by the stride and add 1.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "One line, same steps",
+    ""
+   ],
+   "m": [
+    "2 × 2",
+    "0, 18, 0",
+    "18"
+   ],
+   "src": "O = (n − k + 2p) ÷ s + 1.",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "O",
+      "rhs": "(n − k + 2p) ÷ s + 1"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "O = output size. 3.",
+      "n = input size. 4.",
+      "k = filter size. 2.",
+      "p = padding. 0.",
+      "s = stride. Step of the filter, 1."
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Take the input size, remove the filter size, add padding, divide by the stride and add 1."
+    }
+   ]
+  },
+  {
+   "t": "Formula explanation",
+   "p": "One line for each symbol, with the lesson numbers.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Open each symbol",
+    ""
+   ],
+   "m": [
+    "2 × 2",
+    "0, 18, 0",
+    "18"
+   ],
+   "src": "O = output size.",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "O",
+      "n": "output size",
+      "d": "The width of the output feature map. Here O = 3"
+     },
+     {
+      "s": "n",
+      "n": "input size",
+      "d": "The width of the input image. Here n = 4"
+     },
+     {
+      "s": "k",
+      "n": "filter size",
+      "d": "The width of the sliding filter. Here k = 2"
+     },
+     {
+      "s": "p",
+      "n": "padding",
+      "d": "Zeros added around the border so the output can stay large. Here p = 0"
+     },
+     {
+      "s": "s",
+      "n": "stride",
+      "d": "How many pixels the filter moves each step. Here s = 1"
+     },
+     {
+      "s": "O rule",
+      "n": "output size formula",
+      "d": "O = (n − k + 2p) ÷ s + 1 counts how many positions the filter fits. (4 − 2 + 0) ÷ 1 + 1 = 3"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "O = output size. The width of the output feature map. Here O = 3",
+      "n = input size. The width of the input image. Here n = 4",
+      "k = filter size. The width of the sliding filter. Here k = 2",
+      "p = padding. Zeros added around the border so the output can stay large. Here p = 0",
+      "s = stride. How many pixels the filter moves each step. Here s = 1",
+      "O rule = output size formula. O = (n − k + 2p) ÷ s + 1 counts how many positions the filter fits. (4 − 2 + 0) ÷ 1 + 1 = 3"
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Take the input size, remove the filter size, add padding, divide by the stride and add 1."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "A 3 by 3 filter on one channel has how many weights, without bias?",
+   "o": [
+    "3",
+    "27",
+    "6",
+    "9"
+   ],
+   "ok": 3,
+   "why": "3 × 3 = 9."
+  },
+  {
+   "q": "Image 6, filter 3, stride 1, no padding. Output size?",
+   "o": [
+    "4",
+    "3",
+    "2",
+    "6"
+   ],
+   "ok": 0,
+   "why": "6 − 3 + 1 = 4."
+  },
+  {
+   "q": "Max of (1, 7, 2, 4)?",
+   "o": [
+    "14",
+    "7",
+    "4",
+    "1"
+   ],
+   "ok": 1,
+   "why": "Max pooling keeps 7."
+  }
+ ]
+}

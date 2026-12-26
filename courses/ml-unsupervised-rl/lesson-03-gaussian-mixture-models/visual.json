@@ -1,0 +1,2302 @@
+{
+ "t": "Gaussian Mixture Models",
+ "sub": "Soft clustering with bell curves",
+ "min": 12,
+ "learn": [
+  "Mean and variance",
+  "Responsibility",
+  "EM"
+ ],
+ "ml": [
+  "Mean",
+  "Variance",
+  "Probability"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "d",
+   "Data",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "m",
+   "Curves",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "a",
+   "Weights",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "r",
+   "EM",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "star",
+   "Used",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "a",
+   "Calculate",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "Hard and soft groups",
+   "p": "k-means puts each point in exactly one group.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Probabilities, not labels",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "k-means puts each point in exactly one group.",
+   "viz": {
+    "k": "scatter",
+    "xl": "Delivery time (minutes)",
+    "yl": "density",
+    "x": [
+     10,
+     60
+    ],
+    "y": [
+     0,
+     0.26
+    ],
+    "pts": [
+     [
+      18,
+      0.005
+     ],
+     [
+      20,
+      0.005
+     ],
+     [
+      22,
+      0.005
+     ],
+     [
+      34,
+      0.005
+     ],
+     [
+      40,
+      0.005
+     ],
+     [
+      46,
+      0.005
+     ]
+    ],
+    "lines": [
+     {
+      "p": [
+       [
+        10.0,
+        0.0
+       ],
+       [
+        10.5,
+        0.0
+       ],
+       [
+        11.0,
+        0.0
+       ],
+       [
+        11.5,
+        0.0
+       ],
+       [
+        12.0,
+        0.0
+       ],
+       [
+        12.5,
+        0.0
+       ],
+       [
+        13.0,
+        0.0
+       ],
+       [
+        13.5,
+        0.0001
+       ],
+       [
+        14.0,
+        0.0003
+       ],
+       [
+        14.5,
+        0.0008
+       ],
+       [
+        15.0,
+        0.0022
+       ],
+       [
+        15.5,
+        0.0055
+       ],
+       [
+        16.0,
+        0.0122
+       ],
+       [
+        16.5,
+        0.0246
+       ],
+       [
+        17.0,
+        0.0452
+       ],
+       [
+        17.5,
+        0.0757
+       ],
+       [
+        18.0,
+        0.1154
+       ],
+       [
+        18.5,
+        0.1602
+       ],
+       [
+        19.0,
+        0.2025
+       ],
+       [
+        19.5,
+        0.2331
+       ],
+       [
+        20.0,
+        0.2443
+       ],
+       [
+        20.5,
+        0.2331
+       ],
+       [
+        21.0,
+        0.2025
+       ],
+       [
+        21.5,
+        0.1602
+       ],
+       [
+        22.0,
+        0.1154
+       ],
+       [
+        22.5,
+        0.0757
+       ],
+       [
+        23.0,
+        0.0452
+       ],
+       [
+        23.5,
+        0.0246
+       ],
+       [
+        24.0,
+        0.0122
+       ],
+       [
+        24.5,
+        0.0055
+       ],
+       [
+        25.0,
+        0.0022
+       ],
+       [
+        25.5,
+        0.0008
+       ],
+       [
+        26.0,
+        0.0003
+       ],
+       [
+        26.5,
+        0.0001
+       ],
+       [
+        27.0,
+        0.0
+       ],
+       [
+        27.5,
+        0.0
+       ],
+       [
+        28.0,
+        0.0
+       ],
+       [
+        28.5,
+        0.0
+       ],
+       [
+        29.0,
+        0.0
+       ],
+       [
+        29.5,
+        0.0
+       ],
+       [
+        30.0,
+        0.0
+       ],
+       [
+        30.5,
+        0.0
+       ],
+       [
+        31.0,
+        0.0
+       ],
+       [
+        31.5,
+        0.0
+       ],
+       [
+        32.0,
+        0.0
+       ],
+       [
+        32.5,
+        0.0
+       ],
+       [
+        33.0,
+        0.0
+       ],
+       [
+        33.5,
+        0.0
+       ],
+       [
+        34.0,
+        0.0
+       ],
+       [
+        34.5,
+        0.0
+       ],
+       [
+        35.0,
+        0.0
+       ],
+       [
+        35.5,
+        0.0
+       ],
+       [
+        36.0,
+        0.0
+       ],
+       [
+        36.5,
+        0.0
+       ],
+       [
+        37.0,
+        0.0
+       ],
+       [
+        37.5,
+        0.0
+       ],
+       [
+        38.0,
+        0.0
+       ],
+       [
+        38.5,
+        0.0
+       ],
+       [
+        39.0,
+        0.0
+       ],
+       [
+        39.5,
+        0.0
+       ],
+       [
+        40.0,
+        0.0
+       ],
+       [
+        40.5,
+        0.0
+       ],
+       [
+        41.0,
+        0.0
+       ],
+       [
+        41.5,
+        0.0
+       ],
+       [
+        42.0,
+        0.0
+       ],
+       [
+        42.5,
+        0.0
+       ],
+       [
+        43.0,
+        0.0
+       ],
+       [
+        43.5,
+        0.0
+       ],
+       [
+        44.0,
+        0.0
+       ],
+       [
+        44.5,
+        0.0
+       ],
+       [
+        45.0,
+        0.0
+       ],
+       [
+        45.5,
+        0.0
+       ],
+       [
+        46.0,
+        0.0
+       ],
+       [
+        46.5,
+        0.0
+       ],
+       [
+        47.0,
+        0.0
+       ],
+       [
+        47.5,
+        0.0
+       ],
+       [
+        48.0,
+        0.0
+       ],
+       [
+        48.5,
+        0.0
+       ],
+       [
+        49.0,
+        0.0
+       ],
+       [
+        49.5,
+        0.0
+       ],
+       [
+        50.0,
+        0.0
+       ],
+       [
+        50.5,
+        0.0
+       ],
+       [
+        51.0,
+        0.0
+       ],
+       [
+        51.5,
+        0.0
+       ],
+       [
+        52.0,
+        0.0
+       ],
+       [
+        52.5,
+        0.0
+       ],
+       [
+        53.0,
+        0.0
+       ],
+       [
+        53.5,
+        0.0
+       ],
+       [
+        54.0,
+        0.0
+       ],
+       [
+        54.5,
+        0.0
+       ],
+       [
+        55.0,
+        0.0
+       ],
+       [
+        55.5,
+        0.0
+       ],
+       [
+        56.0,
+        0.0
+       ],
+       [
+        56.5,
+        0.0
+       ],
+       [
+        57.0,
+        0.0
+       ],
+       [
+        57.5,
+        0.0
+       ],
+       [
+        58.0,
+        0.0
+       ],
+       [
+        58.5,
+        0.0
+       ],
+       [
+        59.0,
+        0.0
+       ],
+       [
+        59.5,
+        0.0
+       ],
+       [
+        60.0,
+        0.0
+       ]
+      ],
+      "c": "good"
+     },
+     {
+      "p": [
+       [
+        10.0,
+        0.0
+       ],
+       [
+        10.5,
+        0.0
+       ],
+       [
+        11.0,
+        0.0
+       ],
+       [
+        11.5,
+        0.0
+       ],
+       [
+        12.0,
+        0.0
+       ],
+       [
+        12.5,
+        0.0
+       ],
+       [
+        13.0,
+        0.0
+       ],
+       [
+        13.5,
+        0.0
+       ],
+       [
+        14.0,
+        0.0
+       ],
+       [
+        14.5,
+        0.0
+       ],
+       [
+        15.0,
+        0.0
+       ],
+       [
+        15.5,
+        0.0
+       ],
+       [
+        16.0,
+        0.0
+       ],
+       [
+        16.5,
+        0.0
+       ],
+       [
+        17.0,
+        0.0
+       ],
+       [
+        17.5,
+        0.0
+       ],
+       [
+        18.0,
+        0.0
+       ],
+       [
+        18.5,
+        0.0
+       ],
+       [
+        19.0,
+        0.0
+       ],
+       [
+        19.5,
+        0.0
+       ],
+       [
+        20.0,
+        0.0
+       ],
+       [
+        20.5,
+        0.0
+       ],
+       [
+        21.0,
+        0.0
+       ],
+       [
+        21.5,
+        0.0001
+       ],
+       [
+        22.0,
+        0.0001
+       ],
+       [
+        22.5,
+        0.0001
+       ],
+       [
+        23.0,
+        0.0002
+       ],
+       [
+        23.5,
+        0.0003
+       ],
+       [
+        24.0,
+        0.0004
+       ],
+       [
+        24.5,
+        0.0005
+       ],
+       [
+        25.0,
+        0.0007
+       ],
+       [
+        25.5,
+        0.001
+       ],
+       [
+        26.0,
+        0.0014
+       ],
+       [
+        26.5,
+        0.0018
+       ],
+       [
+        27.0,
+        0.0024
+       ],
+       [
+        27.5,
+        0.0031
+       ],
+       [
+        28.0,
+        0.0041
+       ],
+       [
+        28.5,
+        0.0052
+       ],
+       [
+        29.0,
+        0.0065
+       ],
+       [
+        29.5,
+        0.0082
+       ],
+       [
+        30.0,
+        0.0101
+       ],
+       [
+        30.5,
+        0.0124
+       ],
+       [
+        31.0,
+        0.0151
+       ],
+       [
+        31.5,
+        0.0181
+       ],
+       [
+        32.0,
+        0.0215
+       ],
+       [
+        32.5,
+        0.0252
+       ],
+       [
+        33.0,
+        0.0293
+       ],
+       [
+        33.5,
+        0.0338
+       ],
+       [
+        34.0,
+        0.0385
+       ],
+       [
+        34.5,
+        0.0434
+       ],
+       [
+        35.0,
+        0.0484
+       ],
+       [
+        35.5,
+        0.0534
+       ],
+       [
+        36.0,
+        0.0583
+       ],
+       [
+        36.5,
+        0.0631
+       ],
+       [
+        37.0,
+        0.0675
+       ],
+       [
+        37.5,
+        0.0715
+       ],
+       [
+        38.0,
+        0.0749
+       ],
+       [
+        38.5,
+        0.0777
+       ],
+       [
+        39.0,
+        0.0798
+       ],
+       [
+        39.5,
+        0.081
+       ],
+       [
+        40.0,
+        0.0814
+       ],
+       [
+        40.5,
+        0.081
+       ],
+       [
+        41.0,
+        0.0798
+       ],
+       [
+        41.5,
+        0.0777
+       ],
+       [
+        42.0,
+        0.0749
+       ],
+       [
+        42.5,
+        0.0715
+       ],
+       [
+        43.0,
+        0.0675
+       ],
+       [
+        43.5,
+        0.0631
+       ],
+       [
+        44.0,
+        0.0583
+       ],
+       [
+        44.5,
+        0.0534
+       ],
+       [
+        45.0,
+        0.0484
+       ],
+       [
+        45.5,
+        0.0434
+       ],
+       [
+        46.0,
+        0.0385
+       ],
+       [
+        46.5,
+        0.0338
+       ],
+       [
+        47.0,
+        0.0293
+       ],
+       [
+        47.5,
+        0.0252
+       ],
+       [
+        48.0,
+        0.0215
+       ],
+       [
+        48.5,
+        0.0181
+       ],
+       [
+        49.0,
+        0.0151
+       ],
+       [
+        49.5,
+        0.0124
+       ],
+       [
+        50.0,
+        0.0101
+       ],
+       [
+        50.5,
+        0.0082
+       ],
+       [
+        51.0,
+        0.0065
+       ],
+       [
+        51.5,
+        0.0052
+       ],
+       [
+        52.0,
+        0.0041
+       ],
+       [
+        52.5,
+        0.0031
+       ],
+       [
+        53.0,
+        0.0024
+       ],
+       [
+        53.5,
+        0.0018
+       ],
+       [
+        54.0,
+        0.0014
+       ],
+       [
+        54.5,
+        0.001
+       ],
+       [
+        55.0,
+        0.0007
+       ],
+       [
+        55.5,
+        0.0005
+       ],
+       [
+        56.0,
+        0.0004
+       ],
+       [
+        56.5,
+        0.0003
+       ],
+       [
+        57.0,
+        0.0002
+       ],
+       [
+        57.5,
+        0.0001
+       ],
+       [
+        58.0,
+        0.0001
+       ],
+       [
+        58.5,
+        0.0001
+       ],
+       [
+        59.0,
+        0.0
+       ],
+       [
+        59.5,
+        0.0
+       ],
+       [
+        60.0,
+        0.0
+       ]
+      ],
+      "c": "pred"
+     }
+    ],
+    "note": "Two groups of delivery times"
+   },
+   "deep": [
+    {
+     "h": "Hard and soft groups",
+     "p": "k-means puts each point in exactly one group. A Gaussian mixture model instead gives a probability for every group. Six delivery times in minutes are 18, 20, 22 from nearby orders and 34, 40, 46 from far orders."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "A Gaussian is a bell curve",
+   "p": "A Gaussian is a bell shaped curve set by a mean and a variance.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Mean and width",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A Gaussian is a bell shaped curve set by a mean and a variance.",
+   "viz": {
+    "k": "scatter",
+    "xl": "Delivery time (minutes)",
+    "yl": "density",
+    "x": [
+     10,
+     60
+    ],
+    "y": [
+     0,
+     0.26
+    ],
+    "pts": [
+     [
+      18,
+      0.005
+     ],
+     [
+      20,
+      0.005
+     ],
+     [
+      22,
+      0.005
+     ],
+     [
+      34,
+      0.005
+     ],
+     [
+      40,
+      0.005
+     ],
+     [
+      46,
+      0.005
+     ]
+    ],
+    "lines": [
+     {
+      "p": [
+       [
+        10.0,
+        0.0
+       ],
+       [
+        10.5,
+        0.0
+       ],
+       [
+        11.0,
+        0.0
+       ],
+       [
+        11.5,
+        0.0
+       ],
+       [
+        12.0,
+        0.0
+       ],
+       [
+        12.5,
+        0.0
+       ],
+       [
+        13.0,
+        0.0
+       ],
+       [
+        13.5,
+        0.0001
+       ],
+       [
+        14.0,
+        0.0003
+       ],
+       [
+        14.5,
+        0.0008
+       ],
+       [
+        15.0,
+        0.0022
+       ],
+       [
+        15.5,
+        0.0055
+       ],
+       [
+        16.0,
+        0.0122
+       ],
+       [
+        16.5,
+        0.0246
+       ],
+       [
+        17.0,
+        0.0452
+       ],
+       [
+        17.5,
+        0.0757
+       ],
+       [
+        18.0,
+        0.1154
+       ],
+       [
+        18.5,
+        0.1602
+       ],
+       [
+        19.0,
+        0.2025
+       ],
+       [
+        19.5,
+        0.2331
+       ],
+       [
+        20.0,
+        0.2443
+       ],
+       [
+        20.5,
+        0.2331
+       ],
+       [
+        21.0,
+        0.2025
+       ],
+       [
+        21.5,
+        0.1602
+       ],
+       [
+        22.0,
+        0.1154
+       ],
+       [
+        22.5,
+        0.0757
+       ],
+       [
+        23.0,
+        0.0452
+       ],
+       [
+        23.5,
+        0.0246
+       ],
+       [
+        24.0,
+        0.0122
+       ],
+       [
+        24.5,
+        0.0055
+       ],
+       [
+        25.0,
+        0.0022
+       ],
+       [
+        25.5,
+        0.0008
+       ],
+       [
+        26.0,
+        0.0003
+       ],
+       [
+        26.5,
+        0.0001
+       ],
+       [
+        27.0,
+        0.0
+       ],
+       [
+        27.5,
+        0.0
+       ],
+       [
+        28.0,
+        0.0
+       ],
+       [
+        28.5,
+        0.0
+       ],
+       [
+        29.0,
+        0.0
+       ],
+       [
+        29.5,
+        0.0
+       ],
+       [
+        30.0,
+        0.0
+       ],
+       [
+        30.5,
+        0.0
+       ],
+       [
+        31.0,
+        0.0
+       ],
+       [
+        31.5,
+        0.0
+       ],
+       [
+        32.0,
+        0.0
+       ],
+       [
+        32.5,
+        0.0
+       ],
+       [
+        33.0,
+        0.0
+       ],
+       [
+        33.5,
+        0.0
+       ],
+       [
+        34.0,
+        0.0
+       ],
+       [
+        34.5,
+        0.0
+       ],
+       [
+        35.0,
+        0.0
+       ],
+       [
+        35.5,
+        0.0
+       ],
+       [
+        36.0,
+        0.0
+       ],
+       [
+        36.5,
+        0.0
+       ],
+       [
+        37.0,
+        0.0
+       ],
+       [
+        37.5,
+        0.0
+       ],
+       [
+        38.0,
+        0.0
+       ],
+       [
+        38.5,
+        0.0
+       ],
+       [
+        39.0,
+        0.0
+       ],
+       [
+        39.5,
+        0.0
+       ],
+       [
+        40.0,
+        0.0
+       ],
+       [
+        40.5,
+        0.0
+       ],
+       [
+        41.0,
+        0.0
+       ],
+       [
+        41.5,
+        0.0
+       ],
+       [
+        42.0,
+        0.0
+       ],
+       [
+        42.5,
+        0.0
+       ],
+       [
+        43.0,
+        0.0
+       ],
+       [
+        43.5,
+        0.0
+       ],
+       [
+        44.0,
+        0.0
+       ],
+       [
+        44.5,
+        0.0
+       ],
+       [
+        45.0,
+        0.0
+       ],
+       [
+        45.5,
+        0.0
+       ],
+       [
+        46.0,
+        0.0
+       ],
+       [
+        46.5,
+        0.0
+       ],
+       [
+        47.0,
+        0.0
+       ],
+       [
+        47.5,
+        0.0
+       ],
+       [
+        48.0,
+        0.0
+       ],
+       [
+        48.5,
+        0.0
+       ],
+       [
+        49.0,
+        0.0
+       ],
+       [
+        49.5,
+        0.0
+       ],
+       [
+        50.0,
+        0.0
+       ],
+       [
+        50.5,
+        0.0
+       ],
+       [
+        51.0,
+        0.0
+       ],
+       [
+        51.5,
+        0.0
+       ],
+       [
+        52.0,
+        0.0
+       ],
+       [
+        52.5,
+        0.0
+       ],
+       [
+        53.0,
+        0.0
+       ],
+       [
+        53.5,
+        0.0
+       ],
+       [
+        54.0,
+        0.0
+       ],
+       [
+        54.5,
+        0.0
+       ],
+       [
+        55.0,
+        0.0
+       ],
+       [
+        55.5,
+        0.0
+       ],
+       [
+        56.0,
+        0.0
+       ],
+       [
+        56.5,
+        0.0
+       ],
+       [
+        57.0,
+        0.0
+       ],
+       [
+        57.5,
+        0.0
+       ],
+       [
+        58.0,
+        0.0
+       ],
+       [
+        58.5,
+        0.0
+       ],
+       [
+        59.0,
+        0.0
+       ],
+       [
+        59.5,
+        0.0
+       ],
+       [
+        60.0,
+        0.0
+       ]
+      ],
+      "c": "good"
+     },
+     {
+      "p": [
+       [
+        10.0,
+        0.0
+       ],
+       [
+        10.5,
+        0.0
+       ],
+       [
+        11.0,
+        0.0
+       ],
+       [
+        11.5,
+        0.0
+       ],
+       [
+        12.0,
+        0.0
+       ],
+       [
+        12.5,
+        0.0
+       ],
+       [
+        13.0,
+        0.0
+       ],
+       [
+        13.5,
+        0.0
+       ],
+       [
+        14.0,
+        0.0
+       ],
+       [
+        14.5,
+        0.0
+       ],
+       [
+        15.0,
+        0.0
+       ],
+       [
+        15.5,
+        0.0
+       ],
+       [
+        16.0,
+        0.0
+       ],
+       [
+        16.5,
+        0.0
+       ],
+       [
+        17.0,
+        0.0
+       ],
+       [
+        17.5,
+        0.0
+       ],
+       [
+        18.0,
+        0.0
+       ],
+       [
+        18.5,
+        0.0
+       ],
+       [
+        19.0,
+        0.0
+       ],
+       [
+        19.5,
+        0.0
+       ],
+       [
+        20.0,
+        0.0
+       ],
+       [
+        20.5,
+        0.0
+       ],
+       [
+        21.0,
+        0.0
+       ],
+       [
+        21.5,
+        0.0001
+       ],
+       [
+        22.0,
+        0.0001
+       ],
+       [
+        22.5,
+        0.0001
+       ],
+       [
+        23.0,
+        0.0002
+       ],
+       [
+        23.5,
+        0.0003
+       ],
+       [
+        24.0,
+        0.0004
+       ],
+       [
+        24.5,
+        0.0005
+       ],
+       [
+        25.0,
+        0.0007
+       ],
+       [
+        25.5,
+        0.001
+       ],
+       [
+        26.0,
+        0.0014
+       ],
+       [
+        26.5,
+        0.0018
+       ],
+       [
+        27.0,
+        0.0024
+       ],
+       [
+        27.5,
+        0.0031
+       ],
+       [
+        28.0,
+        0.0041
+       ],
+       [
+        28.5,
+        0.0052
+       ],
+       [
+        29.0,
+        0.0065
+       ],
+       [
+        29.5,
+        0.0082
+       ],
+       [
+        30.0,
+        0.0101
+       ],
+       [
+        30.5,
+        0.0124
+       ],
+       [
+        31.0,
+        0.0151
+       ],
+       [
+        31.5,
+        0.0181
+       ],
+       [
+        32.0,
+        0.0215
+       ],
+       [
+        32.5,
+        0.0252
+       ],
+       [
+        33.0,
+        0.0293
+       ],
+       [
+        33.5,
+        0.0338
+       ],
+       [
+        34.0,
+        0.0385
+       ],
+       [
+        34.5,
+        0.0434
+       ],
+       [
+        35.0,
+        0.0484
+       ],
+       [
+        35.5,
+        0.0534
+       ],
+       [
+        36.0,
+        0.0583
+       ],
+       [
+        36.5,
+        0.0631
+       ],
+       [
+        37.0,
+        0.0675
+       ],
+       [
+        37.5,
+        0.0715
+       ],
+       [
+        38.0,
+        0.0749
+       ],
+       [
+        38.5,
+        0.0777
+       ],
+       [
+        39.0,
+        0.0798
+       ],
+       [
+        39.5,
+        0.081
+       ],
+       [
+        40.0,
+        0.0814
+       ],
+       [
+        40.5,
+        0.081
+       ],
+       [
+        41.0,
+        0.0798
+       ],
+       [
+        41.5,
+        0.0777
+       ],
+       [
+        42.0,
+        0.0749
+       ],
+       [
+        42.5,
+        0.0715
+       ],
+       [
+        43.0,
+        0.0675
+       ],
+       [
+        43.5,
+        0.0631
+       ],
+       [
+        44.0,
+        0.0583
+       ],
+       [
+        44.5,
+        0.0534
+       ],
+       [
+        45.0,
+        0.0484
+       ],
+       [
+        45.5,
+        0.0434
+       ],
+       [
+        46.0,
+        0.0385
+       ],
+       [
+        46.5,
+        0.0338
+       ],
+       [
+        47.0,
+        0.0293
+       ],
+       [
+        47.5,
+        0.0252
+       ],
+       [
+        48.0,
+        0.0215
+       ],
+       [
+        48.5,
+        0.0181
+       ],
+       [
+        49.0,
+        0.0151
+       ],
+       [
+        49.5,
+        0.0124
+       ],
+       [
+        50.0,
+        0.0101
+       ],
+       [
+        50.5,
+        0.0082
+       ],
+       [
+        51.0,
+        0.0065
+       ],
+       [
+        51.5,
+        0.0052
+       ],
+       [
+        52.0,
+        0.0041
+       ],
+       [
+        52.5,
+        0.0031
+       ],
+       [
+        53.0,
+        0.0024
+       ],
+       [
+        53.5,
+        0.0018
+       ],
+       [
+        54.0,
+        0.0014
+       ],
+       [
+        54.5,
+        0.001
+       ],
+       [
+        55.0,
+        0.0007
+       ],
+       [
+        55.5,
+        0.0005
+       ],
+       [
+        56.0,
+        0.0004
+       ],
+       [
+        56.5,
+        0.0003
+       ],
+       [
+        57.0,
+        0.0002
+       ],
+       [
+        57.5,
+        0.0001
+       ],
+       [
+        58.0,
+        0.0001
+       ],
+       [
+        58.5,
+        0.0001
+       ],
+       [
+        59.0,
+        0.0
+       ],
+       [
+        59.5,
+        0.0
+       ],
+       [
+        60.0,
+        0.0
+       ]
+      ],
+      "c": "pred"
+     }
+    ],
+    "note": "Narrow curve and wide curve"
+   },
+   "deep": [
+    {
+     "h": "A Gaussian is a bell curve",
+     "p": "A Gaussian is a bell shaped curve set by a mean and a variance. The mean is the centre and the variance says how wide the curve is. The near group has mean 20 and variance 2.67, and the far group has mean 40 and variance 24."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "The mixture",
+   "p": "A mixture adds the curves, each with a weight that says how common that group is.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Weight 0.5 each",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A mixture adds the curves, each with a weight that says how common that group is.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Near",
+      "l": [
+       "mean 20",
+       "variance 2.67",
+       "weight 0.5"
+      ],
+      "a": "Narrow",
+      "c": "yel"
+     },
+     {
+      "h": "Far",
+      "l": [
+       "mean 40",
+       "variance 24",
+       "weight 0.5"
+      ],
+      "a": "Wide",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "The mixture",
+     "p": "A mixture adds the curves, each with a weight that says how common that group is. Each group here holds 3 of the 6 orders, so each weight is 0.5."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "EM finds the curves",
+   "p": "We usually do not know which order belongs where, so the Expectation-Maximisation method alternates two actions.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "E step, M step",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "We usually do not know which order belongs where, so the Expectation-Maximisation method alternates two actions.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Guess the curves",
+     "E step: probabilities",
+     "M step: update curves",
+     "Repeat"
+    ]
+   },
+   "deep": [
+    {
+     "h": "EM finds the curves",
+     "p": "We usually do not know which order belongs where, so the Expectation-Maximisation method alternates two actions. The E step computes each point’s probability for each group. The M step recomputes means, variances and weights using those probabilities, and this repeats until they stop changing."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "Gaussian mixtures are used when groups overlap or have different widths, such as customer behaviour, sensor states and speaker sounds.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "Overlapping groups",
+    ""
+   ],
+   "m": [
+    "20 and 40",
+    "2.67 and 24",
+    "0.9996"
+   ],
+   "src": "Gaussian mixtures are used when groups overlap or have different widths, such as customer behaviour, sensor states and speaker sounds.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Overlap",
+      "l": [
+       "Uncertain points"
+      ],
+      "a": "Use probabilities",
+      "c": "yel"
+     },
+     {
+      "h": "Different widths",
+      "l": [
+       "Narrow and wide"
+      ],
+      "a": "Use variances",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "Gaussian mixtures are used when groups overlap or have different widths, such as customer behaviour, sensor states and speaker sounds."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Mean and variance",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "20 and 40",
+    "2.67 and 24",
+    "0.9996"
+   ],
+   "src": "Near mean = (18 + 20 + 22) ÷ 3 = 20",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Spread",
+      "cols": [
+       "x",
+       "mean",
+       "squared gap"
+      ],
+      "rows": [
+       [
+        18,
+        20,
+        4
+       ],
+       [
+        20,
+        20,
+        0
+       ],
+       [
+        22,
+        20,
+        4
+       ],
+       [
+        34,
+        40,
+        36
+       ],
+       [
+        40,
+        40,
+        0
+       ],
+       [
+        46,
+        40,
+        36
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Mean and variance",
+     "li": [
+      "Near mean = (18 + 20 + 22) ÷ 3 = 20",
+      "Near variance = (4 + 0 + 4) ÷ 3 = 2.67",
+      "Far mean = (34 + 40 + 46) ÷ 3 = 40",
+      "Far variance = (36 + 0 + 36) ÷ 3 = 24"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "A new order of 28 minutes",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "20 and 40",
+    "2.67 and 24",
+    "0.9996"
+   ],
+   "src": "The curve height is exp(−(x − mean)² ÷ (2 × variance)) ÷ √(2 × 3.1416 × variance)",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "At x = 28",
+      "cols": [
+       "group",
+       "height",
+       "× 0.5"
+      ],
+      "rows": [
+       [
+        "near",
+        "0.0000015",
+        "0.00000075"
+       ],
+       [
+        "far",
+        "0.00405",
+        "0.00203"
+       ]
+      ],
+      "foot": "P(far) = 0.9996"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "A new order of 28 minutes",
+     "li": [
+      "The curve height is exp(−(x − mean)² ÷ (2 × variance)) ÷ √(2 × 3.1416 × variance)",
+      "Near: (28 − 20)² = 64, 64 ÷ 5.33 = 12, exp(−12) = 0.0000061, divided by 4.09 gives 0.0000015",
+      "Far: (28 − 40)² = 144, 144 ÷ 48 = 3, exp(−3) = 0.0498, divided by 12.28 gives 0.00405",
+      "Weighted: 0.5 × 0.0000015 = 0.00000075 and 0.5 × 0.00405 = 0.00203",
+      "r = 0.00203 ÷ (0.00000075 + 0.00203) = 0.9996"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The formula",
+   "p": "Multiply each curve height by its weight, then divide the far value by the total.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "One line, same steps",
+    ""
+   ],
+   "m": [
+    "20 and 40",
+    "2.67 and 24",
+    "0.9996"
+   ],
+   "src": "r = w_far × N_far(x) ÷ (w_near × N_near(x) + w_far × N_far(x)).",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "r",
+      "rhs": "w_far × N_far(x) ÷ (w_near × N_near(x) + w_far × N_far(x))"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "r = responsibility. Probability that the point belongs to the far group. Here 0.9996.",
+      "w = mixture weight. Share of a group: 0.5.",
+      "N(x) = Gaussian density. Height of the curve at x. Far height at 28 is 0.00405.",
+      "x = data point. The new time, 28 minutes.",
+      "× = multiply. 0.5 × 0.00405 = 0.00203.",
+      "÷ = divide. Turns the two values into shares that add to 1."
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Multiply each curve height by its weight, then divide the far value by the total."
+    }
+   ]
+  },
+  {
+   "t": "Formula explanation",
+   "p": "One line for each symbol, with the lesson numbers.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Open each symbol",
+    ""
+   ],
+   "m": [
+    "20 and 40",
+    "2.67 and 24",
+    "0.9996"
+   ],
+   "src": "r = responsibility.",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "r",
+      "n": "responsibility",
+      "d": "The probability that a point belongs to one group. For a 28-minute order, r = 0.9996 for the far group"
+     },
+     {
+      "s": "w",
+      "n": "mixture weight",
+      "d": "The share of all the data that one group holds. Each group holds half the orders, so w = 0.5"
+     },
+     {
+      "s": "N(x)",
+      "n": "Gaussian density",
+      "r": "N of x",
+      "d": "The height of the group's bell curve at x: how typical x is for that group. At 28 minutes the far curve has height 0.00405"
+     },
+     {
+      "s": "x",
+      "n": "data point",
+      "d": "The new value we classify. Here x = 28 minutes"
+     },
+     {
+      "s": "×",
+      "n": "multiply",
+      "d": "Weight times curve height gives the group's claim on the point. 0.5 × 0.00405 = 0.00203"
+     },
+     {
+      "s": "÷",
+      "n": "divide",
+      "d": "Dividing the far claim by the total claim turns the two values into shares that add to 1"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "r = responsibility. The probability that a point belongs to one group. For a 28-minute order, r = 0.9996 for the far group",
+      "w = mixture weight. The share of all the data that one group holds. Each group holds half the orders, so w = 0.5",
+      "N(x) = Gaussian density (read as: N of x). The height of the group's bell curve at x: how typical x is for that group. At 28 minutes the far curve has height 0.00405",
+      "x = data point. The new value we classify. Here x = 28 minutes",
+      "× = multiply. Weight times curve height gives the group's claim on the point. 0.5 × 0.00405 = 0.00203",
+      "÷ = divide. Dividing the far claim by the total claim turns the two values into shares that add to 1"
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Multiply each curve height by its weight, then divide the far value by the total."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "What does the variance control?",
+   "o": [
+    "The weight",
+    "The number of groups",
+    "The centre",
+    "The width"
+   ],
+   "ok": 3,
+   "why": "Variance is spread."
+  },
+  {
+   "q": "A new order takes 28 minutes. Which group is more likely?",
+   "o": [
+    "Far, because its curve is wide",
+    "Both equal",
+    "Neither is possible",
+    "Near, because 28 is closer to 20"
+   ],
+   "ok": 0,
+   "why": "The narrow curve has almost no height at 28."
+  },
+  {
+   "q": "What does the E step compute?",
+   "o": [
+    "Distances only",
+    "Probabilities for each point",
+    "The value of k",
+    "A decision tree"
+   ],
+   "ok": 1,
+   "why": "The E step assigns responsibilities."
+  }
+ ]
+}

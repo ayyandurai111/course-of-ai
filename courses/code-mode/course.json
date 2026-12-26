@@ -1,0 +1,7 @@
+{
+  "title": "Code Mode: Agents That Write Code",
+  "description": "Build an AI agent that writes small programs to call its tools, runs them in a safe sandbox, and keeps a person in charge of every change. You measure it against normal tool calling, so you know when it helps.",
+  "category": "developer",
+  "published": false,
+  "sort": 4
+}

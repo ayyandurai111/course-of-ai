@@ -1,0 +1,349 @@
+/* Scenes 06 and 07 of the landing story. teamScenes.ts sets positions and opacity. */
+/* The words use .st-it, like every other scene, so their place and type size always match the page. */
+.tm {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+}
+.tm > .st-it {
+  --o: 1;
+}
+.tm .st-eb {
+  display: none;
+}
+.tm-scene {
+  position: absolute;
+  left: 43vw;
+  right: 3vw;
+  top: 84px;
+  bottom: 14px;
+}
+.tm-scene > * {
+  position: absolute;
+  margin: 0;
+}
+.tm-arun {
+  visibility: hidden;
+  overflow: hidden;
+  background: #c9bfa8;
+  border: 3px solid #fff;
+  border-radius: 20px;
+  box-shadow: var(--sh);
+}
+.tm-arun video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tm-arun figcaption {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  padding: 3px 10px;
+  border-radius: 8px;
+  background: rgba(10, 12, 24, 0.72);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.tm-lesson {
+  width: min(640px, 100%, 110svh);
+  padding: 12px;
+  background: #fff;
+  border: 1px solid var(--hair);
+  border-radius: 20px;
+  box-shadow: var(--sh);
+  transform-origin: 50% 0;
+  z-index: 3;
+}
+.tm-lesson svg {
+  display: block;
+  width: 100%;
+}
+.tm-lesson path {
+  fill: none;
+  stroke: var(--teal);
+  stroke-width: 3;
+  stroke-dasharray: 1;
+}
+.tm-lesson rect {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.tm-lesson text {
+  font-weight: 700;
+  font-size: 15px;
+  text-anchor: middle;
+  fill: var(--ink);
+}
+.tm-lesson .tm-on rect {
+  fill: #e7f4f0;
+  stroke: var(--teal);
+  stroke-width: 3;
+}
+.tm-lesson circle,
+.tm-links circle {
+  fill: var(--org);
+}
+.tm-cap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--hair);
+  font-weight: 700;
+}
+.tm-quiz {
+  padding: 3px 12px;
+  border-radius: 99px;
+  background: var(--teal);
+  color: #fff;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+.tm-links {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.tm-links path {
+  fill: none;
+  stroke: var(--teal);
+  stroke-width: 2;
+  stroke-dasharray: 5 6;
+  opacity: 0.7;
+}
+.tm-tile {
+  visibility: hidden;
+  overflow: hidden;
+  background: #14172a;
+  border: 3px solid #fff;
+  border-radius: 16px;
+  box-shadow: var(--sh);
+  z-index: 2;
+}
+.tm-tile video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tm-tile figcaption {
+  position: absolute;
+  left: 5px;
+  bottom: 5px;
+  padding: 2px 7px;
+  border-radius: 7px;
+  background: rgba(10, 12, 24, 0.72);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.tm-scene > .tm-toast {
+  left: 50%;
+  bottom: 76px;
+  transform: translateX(-50%);
+  visibility: hidden;
+  padding: 6px 14px;
+  border-radius: 99px;
+  background: #fff;
+  border: 1px solid var(--hair);
+  box-shadow: var(--sh);
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  z-index: 5;
+}
+.tm-dock {
+  left: 50%;
+  bottom: 2px;
+  display: flex;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 22px;
+  background: #fff;
+  border: 1px solid var(--hair);
+  box-shadow: var(--sh);
+  color: var(--ink);
+  visibility: hidden;
+  z-index: 4;
+}
+.tm-ctl {
+  width: 50px;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  font-size: 0.66rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.tm-ctl i {
+  width: 38px;
+  height: 38px;
+  border-radius: 99px;
+  display: grid;
+  place-items: center;
+  background: #e7f4f0;
+}
+.tm-leave i {
+  width: 46px;
+  background: var(--org);
+  color: #fff;
+}
+.tm-leading .tm-lead i {
+  background: var(--teal);
+  color: #fff;
+}
+.tm-av {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 24px;
+  height: 24px;
+  border-radius: 99px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 12, 24, 0.72);
+  color: #fff;
+}
+.tm-av-off,
+.tm-bars,
+.tm-muted .tm-av-on,
+.tm-talk .tm-av-on {
+  display: none;
+}
+.tm-muted .tm-av {
+  background: #d93025;
+}
+.tm-muted .tm-av-off {
+  display: block;
+}
+.tm-talk .tm-av {
+  background: var(--teal);
+}
+.tm-talk .tm-bars {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 14px;
+}
+.tm-bars b {
+  width: 3px;
+  height: 100%;
+  border-radius: 2px;
+  background: #fff;
+  animation: tm-bar 0.7s ease-in-out infinite alternate;
+}
+.tm-bars b:nth-child(2) {
+  animation-delay: -0.45s;
+}
+.tm-bars b:nth-child(3) {
+  animation-delay: -0.2s;
+}
+@keyframes tm-bar {
+  from {
+    transform: scaleY(0.25);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+/* green ring around the person who is speaking */
+.tm-scene > .tm-talk {
+  border-color: #22c55e;
+  animation: tm-ring 1.3s ease-out infinite;
+}
+@keyframes tm-ring {
+  from {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55);
+  }
+  to {
+    box-shadow: 0 0 0 9px rgba(34, 197, 94, 0);
+  }
+}
+
+.tm-foot {
+  position: absolute;
+  left: 7vw;
+  width: min(400px, 32vw);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.tm-foot .st-btn {
+  padding: 10px 22px;
+  visibility: hidden;
+}
+.tm-foot small {
+  color: var(--mut);
+  font-size: 0.78rem;
+  visibility: hidden;
+}
+@media (max-width: 720px), (orientation: portrait) {
+  .tm-scene {
+    left: 4vw;
+    right: 4vw;
+    bottom: 104px;
+  }
+  .tm-foot {
+    left: 4vw;
+    right: 4vw;
+    width: auto;
+    bottom: 50px; /* keeps the button where it was */
+    align-items: center;
+    gap: 4px;
+  }
+  .tm-foot small {
+    text-align: center;
+  }
+  .tm-tile figcaption {
+    font-size: 0.6rem;
+  }
+  /* smaller on short phones, so the button above never covers his head */
+  .story .st-hv {
+    height: clamp(200px, calc(100svh - 400px), 64svh);
+  }
+}
+/* short screens (small laptops): smaller call controls */
+@media (min-width: 721px) and (max-height: 720px) and (orientation: landscape) {
+  .tm-foot small {
+    display: none;
+  }
+  .tm-ctl {
+    width: 42px;
+    font-size: 0.6rem;
+  }
+  .tm-ctl i {
+    width: 30px;
+    height: 30px;
+  }
+  .tm-leave i {
+    width: 38px;
+  }
+  .tm-dock {
+    padding: 5px 7px;
+  }
+  .tm-scene > .tm-toast {
+    bottom: 60px;
+    font-size: 0.7rem;
+    padding: 3px 10px;
+  }
+}
+
+/* narrower landscape screens: the heading needs half the width, so the call stacks two on each side */
+@media (min-width: 721px) and (max-width: 1150px) and (orientation: landscape) {
+  .tm-scene {
+    left: 51vw;
+    right: 2vw;
+  }
+}

@@ -1,0 +1,464 @@
+{
+ "t": "One Piece, Many Channels",
+ "sub": "One finished piece can become several formats, as long as every fact stays the same.",
+ "min": 8,
+ "learn": [
+  "One core: One approved core",
+  "Channel shapes: Shape each channel",
+  "Same facts: Facts never change"
+ ],
+ "ml": [
+  "Fit",
+  "Accuracy",
+  "Risk"
+ ],
+ "N": {
+  "b0": [
+   100,
+   160,
+   "star",
+   "Core",
+   "yel"
+  ],
+  "b1": [
+   400,
+   60,
+   "o",
+   "Channels",
+   "blue"
+  ],
+  "b2": [
+   400,
+   160,
+   "lock",
+   "Facts",
+   "org"
+  ],
+  "b3": [
+   400,
+   260,
+   "heart",
+   "Your view",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b0",
+   "b2"
+  ],
+  "e2": [
+   "b0",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "One core",
+   "p": "Start from one finished piece whose facts are approved.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "One approved core",
+    ""
+   ],
+   "m": [
+    "Low",
+    "Low",
+    "High"
+   ],
+   "src": "Start from one finished piece whose facts are approved.",
+   "d": "Start from one finished piece whose facts are approved.",
+   "dsrc": [
+    "Start from one finished piece whose facts are approved."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "Aisha turns the launch blog post into an Instagram caption. To make it shorter and punchier, the AI writes that the bottle keeps drinks cold all day and is dishwasher safe. The post said six hours in an office test and said to wash by hand. Shorter versions put pressure on facts, and nobody noticed until Nisha compared the two.",
+     "src": [
+      "Aisha turns the launch blog post into an Instagram caption. To make it shorter and punchier, the AI writes that the bottle keeps drinks cold all day and is dishwasher safe. The post said six hours in an office test and said to wash by hand. Shorter versions put pressure on facts, and nobody noticed until Nisha compared the two."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "Adapting. The Claude Academy use case on adapting content is described as turning one piece of content into several formats for different platforms and audiences.",
+      "Word for word. The Claude Academy marketing guide says to compare each quote, number and line with the file it came from, word for word."
+     ],
+     "src": [
+      "Adapting. The Claude Academy use case on adapting content is described as turning one piece of content into several formats for different platforms and audiences.",
+      "Word for word. The Claude Academy marketing guide says to compare each quote, number and line with the file it came from, word for word."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Qualifiers get cut. When text gets shorter, in an office test is the first thing to go. Without it, six hours becomes a stronger claim.",
+      "Make a fact list. Pull six to eight facts from the core piece. Check each one in each version.",
+      "Check what is missing. A short version may drop a safety or care note, such as wash by hand. Decide which notes must travel with the product."
+     ],
+     "src": [
+      "Qualifiers get cut. When text gets shorter, in an office test is the first thing to go. Without it, six hours becomes a stronger claim.",
+      "Make a fact list. Pull six to eight facts from the core piece. Check each one in each version.",
+      "Check what is missing. A short version may drop a safety or care note, such as wash by hand. Decide which notes must travel with the product."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Channel shapes",
+   "p": "Each channel has its own length and style. Ask for each one and name the limits.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Shape each channel",
+    ""
+   ],
+   "m": [
+    "Some",
+    "Fair",
+    "Medium"
+   ],
+   "src": "Each channel has its own length and style. Ask for each one and name the limits.",
+   "d": "Each channel has its own length and style. Ask for each one and name the limits.",
+   "dsrc": [
+    "Each channel has its own length and style. Ask for each one and name the limits."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Start from a core. The Claude Academy use case says to give Claude a blog post, whitepaper or presentation and ask for the versions you need. Add reference files so copy fits your brand and audience.",
+      "Style from past work. It says to connect Google Drive so Claude can read earlier work and match your style."
+     ],
+     "src": [
+      "Start from a core. The Claude Academy use case says to give Claude a blog post, whitepaper or presentation and ask for the versions you need. Add reference files so copy fits your brand and audience.",
+      "Style from past work. It says to connect Google Drive so Claude can read earlier work and match your style."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Limits change. Platform limits and formats change. Check the platform's current limits yourself and give them to the AI.",
+      "Tone may change, facts may not. A caption can be playful. The number in it cannot be different."
+     ],
+     "src": [
+      "Limits change. Platform limits and formats change. Check the platform's current limits yourself and give them to the AI.",
+      "Tone may change, facts may not. A caption can be playful. The number in it cannot be different."
+     ]
+    },
+    {
+     "h": "The demo",
+     "li": [
+      "Weak: Make this post work for social media.",
+      "Strong: Turn the post below into: an Instagram caption under 40 words, an email subject line with preview text, and a three line LinkedIn post. Keep every fact, number and date exactly as in the post, including in our own office test. Keep the wash by hand note in the email. Do not add any fact. Post: [paste the post]",
+      "What changed: The strong prompt names each format and limit, protects the qualifier and the care note, and forbids new facts."
+     ],
+     "src": [
+      "Weak: Make this post work for social media.",
+      "Strong: Turn the post below into: an Instagram caption under 40 words, an email subject line with preview text, and a three line LinkedIn post. Keep every fact, number and date exactly as in the post, including in our own office test. Keep the wash by hand note in the email. Do not add any fact. Post: [paste the post]",
+      "What changed: The strong prompt names each format and limit, protects the qualifier and the care note, and forbids new facts."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Same facts",
+   "p": "Facts, numbers and dates stay identical in every version.",
+   "on": [
+    "b0",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Facts never change",
+    ""
+   ],
+   "m": [
+    "Good",
+    "Clear",
+    "Lower"
+   ],
+   "src": "Facts, numbers and dates stay identical in every version.",
+   "d": "Facts, numbers and dates stay identical in every version.",
+   "dsrc": [
+    "Facts, numbers and dates stay identical in every version."
+   ],
+   "pk": [
+    "b0",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Variations. The page suggests asking for several versions of a post, such as safe, debatable and contrarian, and simplifying the tone for a different audience."
+     ],
+     "src": [
+      "Variations. The page suggests asking for several versions of a post, such as safe, debatable and contrarian, and simplifying the tone for a different audience."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "House rules still apply. The brand guide rules on emoji, exclamation marks and banned words apply in every channel.",
+      "Worked example (made up). The core piece has six facts. Check each fact in three versions: that is 18 checks. The caption drops in an office test, so one check fails and gets fixed."
+     ],
+     "src": [
+      "House rules still apply. The brand guide rules on emoji, exclamation marks and banned words apply in every channel.",
+      "Worked example (made up). The core piece has six facts. Check each fact in three versions: that is 18 checks. The caption drops in an office test, so one check fails and gets fixed."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Run the strong prompt on the sample post. Build a check table with three columns: fact in the post, fact in the version, same or different. Check at least three facts in each format, and note any fact that is missing. Save the table.",
+     "src": [
+      "Your turn: Run the strong prompt on the sample post. Build a check table with three columns: fact in the post, fact in the version, same or different. Check at least three facts in each format, and note any fact that is missing. Paste the table."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: Look for six hours, the colours, the launch date and the price in every version.",
+     "src": [
+      "Hint if stuck: Look for six hours, the colours, the launch date and the price in every version."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Add your view",
+   "p": "You read every version and add the human touch the AI cannot.",
+   "on": [
+    "b0",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Your voice last",
+    ""
+   ],
+   "m": [
+    "Strong",
+    "Clear",
+    "Low"
+   ],
+   "src": "You read every version and add the human touch the AI cannot.",
+   "d": "You read every version and add the human touch the AI cannot.",
+   "dsrc": [
+    "You read every version and add the human touch the AI cannot."
+   ],
+   "pk": [
+    "b0",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Takes time. It says each file is created separately, so several deliverables take a few minutes."
+     ],
+     "src": [
+      "Takes time. It says each file is created separately, so several deliverables take a few minutes."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Mini-exercise. Take one paragraph, shorten it to 20 words, and list which facts or qualifiers disappeared.",
+      "Common mistake. Reading each version for style and not for facts."
+     ],
+     "src": [
+      "Mini-exercise. Take one paragraph, shorten it to 20 words, and list which facts or qualifiers disappeared.",
+      "Common mistake. Reading each version for style and not for facts."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "Every format was checked fact by fact",
+      "Missing facts were noted, not only wrong ones",
+      "The qualifier in our own office test survived where it matters",
+      "Nothing new was added by the AI"
+     ],
+     "src": [
+      "Every format was checked fact by fact",
+      "Missing facts were noted, not only wrong ones",
+      "The qualifier in our own office test survived where it matters",
+      "Nothing new was added by the AI"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: your fact check table.",
+     "src": [
+      "Keep in your work kit: your fact check table."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Which small words often disappear in shorter versions?",
+   "o": [
+    "Qualifiers such as in our own office test.",
+    "Hashtags",
+    "Colours"
+   ],
+   "ok": 0,
+   "why": "Qualifiers such as in our own office test."
+  },
+  {
+   "q": "What is the safest way to check three versions?",
+   "o": [
+    "Read for style",
+    "A table: fact in the post, fact in the version, same or different.",
+    "Ask the AI if they match"
+   ],
+   "ok": 1,
+   "why": "A table: fact in the post, fact in the version, same or different."
+  },
+  {
+   "q": "Can tone change between channels?",
+   "o": [
+    "No, never",
+    "Only in email",
+    "Yes, but the facts cannot."
+   ],
+   "ok": 2,
+   "why": "Yes, but the facts cannot."
+  },
+  {
+   "q": "Who gives the platform limits?",
+   "o": [
+    "You check the current limits and tell the AI.",
+    "The AI always knows",
+    "Nobody"
+   ],
+   "ok": 0,
+   "why": "You check the current limits and tell the AI."
+  }
+ ],
+ "sk": {
+  "tpl": "hub",
+  "N": [
+   [
+    "Core",
+    "yel",
+    "One approved core"
+   ],
+   [
+    "Channels",
+    "blue",
+    "Shape each channel"
+   ],
+   [
+    "Facts",
+    "org",
+    "Facts never change"
+   ],
+   [
+    "Your view",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "One approved core",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Shape each channel",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     2
+    ],
+    "pk": [
+     0,
+     2
+    ],
+    "tag": [
+     2,
+     "Facts never change",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     3
+    ],
+    "pk": [
+     0,
+     3
+    ],
+    "tag": [
+     3,
+     "Your voice last",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

@@ -1,0 +1,444 @@
+{
+ "t": "Claude in Excel: Work Inside the Workbook",
+ "sub": "Ask questions and make edits inside the workbook, on a copy, and check what changed.",
+ "min": 5,
+ "learn": [
+  "Ask: Questions with cell links",
+  "Change: Edits on a trusted copy",
+  "Debug: Find the root cause"
+ ],
+ "ml": [
+  "Evidence",
+  "Checks",
+  "Risk"
+ ],
+ "N": {
+  "b0": [
+   70,
+   160,
+   "q",
+   "Ask",
+   "yel"
+  ],
+  "b1": [
+   220,
+   160,
+   "g",
+   "Change",
+   "blue"
+  ],
+  "b2": [
+   370,
+   160,
+   "r",
+   "Debug",
+   "org"
+  ],
+  "b3": [
+   520,
+   160,
+   "lock",
+   "Limits",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Ask",
+   "p": "Claude for Excel answers questions about your open workbook, and the answers carry cell-level citations you can click.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Questions with cell links",
+    ""
+   ],
+   "m": [
+    "Low",
+    "Low",
+    "High"
+   ],
+   "src": "Claude for Excel answers questions about your open workbook, and the answers carry cell-level citations you can click.",
+   "d": "Anthropic's examples are \"Walk me through how the revenue number in cell C42 is calculated\" and \"What assumptions drive the gross margin forecast?\"",
+   "dsrc": [
+    "Anthropic's examples are \"Walk me through how the revenue number in cell C42 is calculated\" and \"What assumptions drive the gross margin forecast?\""
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "Lakshmi inherits a budget workbook with several tabs. The total on the summary tab looks too high, and one cell shows #DIV/0!. Before, she clicked through formulas for an hour.",
+     "src": [
+      "Lakshmi inherits a budget workbook with several tabs. The total on the summary tab looks too high, and one cell shows #DIV/0!. Before, she clicked through formulas for an hour."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "Plans. Anthropic's page says Claude for Excel is generally available on Pro, Max, Team and Enterprise plans.",
+      "Supported Excel. It runs on Excel for the web, on Windows with Microsoft 365 build 16.0.13127.20296 or later, and on Mac version 16.46 or later with build 21011600 or later."
+     ],
+     "src": [
+      "Plans. Anthropic's page says Claude for Excel is generally available on Pro, Max, Team and Enterprise plans.",
+      "Supported Excel. It runs on Excel for the web, on Windows with Microsoft 365 build 16.0.13127.20296 or later, and on Mac version 16.46 or later with build 21011600 or later."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Method. Save a copy, ask one question about the workbook, click the citation to check the cell, then ask for one small change. Review the change before the next one.",
+      "Worked example (made up). Lakshmi's summary shows 1,250,000 but the tabs add to 1,190,000. She asks where the summary total comes from. The citation points to a cell that also counts a subtotal row. She asks for the fix on her copy only.",
+      "Common mistake. Asking for a wide edit on the live file. If the result is wrong, there is no clean version to return to."
+     ],
+     "src": [
+      "Method. Save a copy, ask one question about the workbook, click the citation to check the cell, then ask for one small change. Review the change before the next one.",
+      "Worked example (made up). Lakshmi's summary shows 1,250,000 but the tabs add to 1,190,000. She asks where the summary total comes from. The citation points to a cell that also counts a subtotal row. She asks for the fix on her copy only.",
+      "Common mistake. Asking for a wide edit on the live file. If the result is wrong, there is no clean version to return to."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Change",
+   "p": "Claude updates cell values while keeping formula relationships intact, so downstream cells recompute.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Edits on a trusted copy",
+    ""
+   ],
+   "m": [
+    "Some",
+    "Fair",
+    "Medium"
+   ],
+   "src": "Claude updates cell values while keeping formula relationships intact, so downstream cells recompute.",
+   "d": "It warns you before it overwrites existing data.",
+   "dsrc": [
+    "It warns you before it overwrites existing data."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Unsupported Excel. It does not run on Excel 2016 or 2019 perpetual or volume licences, on iPad, or on Android. Check your version before you plan a workflow around it.",
+      "Standing instructions. In the add-in sidebar, open Settings and use the Instructions field. What you write there applies to every Excel conversation, such as number format or currency. It does not carry over to PowerPoint or Word."
+     ],
+     "src": [
+      "Unsupported Excel. It does not run on Excel 2016 or 2019 perpetual or volume licences, on iPad, or on Android. Check your version before you plan a workflow around it.",
+      "Standing instructions. In the add-in sidebar, open Settings and use the Instructions field. What you write there applies to every Excel conversation, such as number format or currency. It does not carry over to PowerPoint or Word."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Ask yourself. Did I click the citation, or did I trust the sentence? Open the cell every time.",
+      "Red flags. Stop if the file came from a vendor or from the web and you did not check it. Stop if a confirmation asks for something you did not request."
+     ],
+     "src": [
+      "Ask yourself. Did I click the citation, or did I trust the sentence? Open the cell every time.",
+      "Red flags. Stop if the file came from a vendor or from the web and you did not check it. Stop if a confirmation asks for something you did not request."
+     ]
+    },
+    {
+     "h": "The demo",
+     "li": [
+      "Weak: Fix this workbook.",
+      "Strong: Walk me through how the total in the Actual column is calculated. Then tell me where the #DIV/0! in the variance percent column comes from. Do not change anything yet. After I confirm, build a pivot of Actual by department."
+     ],
+     "src": [
+      "Weak: Fix this workbook.",
+      "Strong: Walk me through how the total in the Actual column is calculated. Then tell me where the #DIV/0! in the variance percent column comes from. Do not change anything yet. After I confirm, build a pivot of Actual by department."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Debug",
+   "p": "Select the problem and ask for the root cause.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Find the root cause",
+    ""
+   ],
+   "m": [
+    "Good",
+    "Clear",
+    "Lower"
+   ],
+   "src": "Select the problem and ask for the root cause.",
+   "d": "Anthropic's examples ask where a #REF! error comes from and why a cell returns #DIV/0.",
+   "dsrc": [
+    "Anthropic's examples ask where a #REF! error comes from and why a cell returns #DIV/0."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Long chats. Anthropic says long conversations are compacted automatically into new ones, so the chat does not run out of context.",
+      "Where history is kept. Chat history is stored in your browser on your own device, not on Anthropic's servers. Anthropic also says inputs and outputs are deleted on the backend within 30 days, with some exceptions."
+     ],
+     "src": [
+      "Long chats. Anthropic says long conversations are compacted automatically into new ones, so the chat does not run out of context.",
+      "Where history is kept. Chat history is stored in your browser on your own device, not on Anthropic's servers. Anthropic also says inputs and outputs are deleted on the backend within 30 days, with some exceptions."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Be specific. 'Change the discount rate to 8% and update dependent calculations' is better than 'fix the model'. Say which cell, which value and what must not move.",
+      "Variation: debugging. For an error, ask for the root cause first and the fix second. Then ask what other cells depend on the changed cell."
+     ],
+     "src": [
+      "Be specific. 'Change the discount rate to 8% and update dependent calculations' is better than 'fix the model'. Say which cell, which value and what must not move.",
+      "Variation: debugging. For an error, ask for the root cause first and the fix second. Then ask what other cells depend on the changed cell."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Paste the sample table into a copy of a workbook. Add two columns: variance (actual minus budget) and percent (variance divided by budget). Use Claude for Excel on that copy. If you do not have it, upload the sheet to your chat app and ask the same questions. Then check whether the pivot total equals the SUM of the Actual column. Save the answers and your check.",
+     "src": [
+      "Your turn: Paste the sample table into a copy of a workbook. Add two columns: variance (actual minus budget) and percent (variance divided by budget). Use Claude for Excel on that copy. If you do not have it, upload the sheet to your chat app and ask the same questions. Then check whether the pivot total equals the SUM of the Actual column. Paste the answers and your check."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: A pivot that does not match the column total is a finding, not a failure.",
+     "src": [
+      "Hint if stuck: A pivot that does not match the column total is a finding, not a failure."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Limits",
+   "p": "Anthropic does not recommend Claude for Excel for audit-critical calculations without verification, for final client deliverables without human review, or for highly sensitive data without proper controls.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Know the limits",
+    ""
+   ],
+   "m": [
+    "Strong",
+    "Clear",
+    "Low"
+   ],
+   "src": "Anthropic does not recommend Claude for Excel for audit-critical calculations without verification, for final client deliverables without human review, or for highly sensitive data without proper controls.",
+   "d": "Data tables, macros and VBA are not supported.",
+   "dsrc": [
+    "Data tables, macros and VBA are not supported."
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Connectors. Anthropic names S&P Global, LSEG and Daloopa as examples of connectors that bring outside context into the workbook.",
+      "The tutorial page is short. The Claude Academy tutorial is a 7-minute video page with few written details, so use the documentation page for facts."
+     ],
+     "src": [
+      "Connectors. Anthropic names S&P Global, LSEG and Daloopa as examples of connectors that bring outside context into the workbook.",
+      "The tutorial page is short. The Claude Academy tutorial is a 7-minute video page with few written details, so use the documentation page for facts."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Mini-exercise. On a copy of a small workbook, ask Claude to explain one total. Follow the citation. Write whether the explanation matched what you see.",
+      "Checklist. Copy made, file trusted, version supported, question specific, citation opened, change reviewed, original untouched."
+     ],
+     "src": [
+      "Mini-exercise. On a copy of a small workbook, ask Claude to explain one total. Follow the citation. Write whether the explanation matched what you see.",
+      "Checklist. Copy made, file trusted, version supported, question specific, citation opened, change reviewed, original untouched."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "Work was done on a copy",
+      "The cause of the #DIV/0! was named",
+      "The pivot total was compared with the column total"
+     ],
+     "src": [
+      "Work was done on a copy",
+      "The cause of the #DIV/0! was named",
+      "The pivot total was compared with the column total"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: your workbook review steps.",
+     "src": [
+      "Keep in your work kit: your workbook review steps."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Before asking Claude to edit a workbook widely, what should you do?",
+   "o": [
+    "Work on the live file to save time",
+    "Turn off all warnings",
+    "Start with a trusted copy"
+   ],
+   "ok": 2,
+   "why": "Anthropic's guide says to start with a trusted copy before asking for wide edits."
+  },
+  {
+   "q": "A pivot total differs from the SUM of the Actual column. What is it?",
+   "o": [
+    "A finding to investigate",
+    "A failure of the tool",
+    "Normal rounding"
+   ],
+   "ok": 0,
+   "why": "A mismatch is a finding, so trace it."
+  }
+ ],
+ "sk": {
+  "tpl": "belt",
+  "N": [
+   [
+    "Ask",
+    "yel",
+    ""
+   ],
+   [
+    "Change",
+    "blue",
+    "Edits on a trusted copy"
+   ],
+   [
+    "Debug",
+    "org",
+    "Find the root cause"
+   ],
+   [
+    "Limits",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Questions with cell links",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Edits on a trusted copy",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Find the root cause",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2,
+     3
+    ],
+    "pk": [
+     2,
+     3
+    ],
+    "tag": [
+     3,
+     "Know the limits",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

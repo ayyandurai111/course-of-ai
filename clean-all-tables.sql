@@ -22,6 +22,8 @@ DELETE FROM "jwks";
 -- 2. Learner data
 DELETE FROM progress;
 DELETE FROM lesson_state;
+DELETE FROM visual_state;
+DELETE FROM visual_progress;
 DELETE FROM learner_goals;
 DELETE FROM trial_enrollments;
 DELETE FROM enrollments;

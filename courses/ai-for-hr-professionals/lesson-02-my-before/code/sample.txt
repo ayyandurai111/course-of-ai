@@ -1,0 +1,4 @@
+SAMPLE DATA (made up)
+- Interview schedule: three slots on Friday (made up)
+- Leave request: one day, waiting for the manager (made up)
+- New joiner form: two fields still empty (made up)

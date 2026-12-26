@@ -1,0 +1,435 @@
+{
+ "t": "The Four Parts of a Clear Prompt",
+ "sub": "Show a small example of a good result.",
+ "min": 5,
+ "learn": [
+  "Role: You support HR",
+  "Background: What happened",
+  "Format: A table please"
+ ],
+ "ml": [
+  "Context",
+  "Clarity",
+  "Risk"
+ ],
+ "N": {
+  "b0": [
+   70,
+   160,
+   "heart",
+   "Role",
+   "yel"
+  ],
+  "b1": [
+   220,
+   160,
+   "d",
+   "Background",
+   "blue"
+  ],
+  "b2": [
+   370,
+   160,
+   "p",
+   "Format",
+   "org"
+  ],
+  "b3": [
+   520,
+   160,
+   "star",
+   "Example",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Role",
+   "p": "Say what role the AI should take.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "You support HR",
+    ""
+   ],
+   "m": [
+    "Low",
+    "Low",
+    "High"
+   ],
+   "src": "Say what role the AI should take.",
+   "d": "Say what role the AI should take.",
+   "dsrc": [
+    "Say what role the AI should take."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "Deepa asks for \"meeting points\". She wanted a table with owners and dates, and got a long story.",
+     "src": [
+      "Deepa asks for \"meeting points\". She wanted a table with owners and dates, and got a long story."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "Generic answer. Claude 101 says a bland reply usually means missing context. Add your audience, your role and your limits.",
+      "Wrong length. The AI guesses the length unless you say it. State a count of paragraphs or words, or say that length does not matter."
+     ],
+     "src": [
+      "Generic answer. Claude 101 says a bland reply usually means missing context. Add your audience, your role and your limits.",
+      "Wrong length. The AI guesses the length unless you say it. State a count of paragraphs or words, or say that length does not matter."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Method. Write the prompt in four lines: role, background, format and length, and one small example of a good result.",
+      "Worked example (made up). Deepa asks: You are my meeting assistant. Notes from today's budget call follow. Make a table with Owner, Task and Date, max 6 rows. Example row: Ravi, send quote, 12 May."
+     ],
+     "src": [
+      "Method. Write the prompt in four lines: role, background, format and length, and one small example of a good result.",
+      "Worked example (made up). Deepa asks: You are my meeting assistant. Notes from today's budget call follow. Make a table with Owner, Task and Date, max 6 rows. Example row: Ravi, send quote, 12 May."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Background",
+   "p": "Give the background it cannot know.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "What happened",
+    ""
+   ],
+   "m": [
+    "Some",
+    "Fair",
+    "Medium"
+   ],
+   "src": "Give the background it cannot know.",
+   "d": "Give the background it cannot know.",
+   "dsrc": [
+    "Give the background it cannot know."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Wrong format. Show an example of the format, or describe its structure clearly."
+     ],
+     "src": [
+      "Wrong format. Show an example of the format, or describe its structure clearly."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Common mistake. Giving a long background but no format, so the answer is a story.",
+      "Ask yourself. Could a stranger read my prompt and know what a good answer looks like?"
+     ],
+     "src": [
+      "Common mistake. Giving a long background but no format, so the answer is a story.",
+      "Ask yourself. Could a stranger read my prompt and know what a good answer looks like?"
+     ]
+    },
+    {
+     "h": "The demo",
+     "li": [
+      "Weak: meeting points",
+      "Strong: You are helping an office coordinator. Below are rough notes from a team meeting. Make a table with Action, Owner and Date. Example row: Book hall | Deepa | 3 May. Write \"not said\" if missing."
+     ],
+     "src": [
+      "Weak: meeting points",
+      "Strong: You are helping an office coordinator. Below are rough notes from a team meeting. Make a table with Action, Owner and Date. Example row: Book hall | Deepa | 3 May. Write \"not said\" if missing."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Format",
+   "p": "Name the format and length you want.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "A table please",
+    ""
+   ],
+   "m": [
+    "Good",
+    "Clear",
+    "Lower"
+   ],
+   "src": "Name the format and length you want.",
+   "d": "Name the format and length you want.",
+   "dsrc": [
+    "Name the format and length you want."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Wrong tone. Describe the tone in plain words, or give a sample of your own writing."
+     ],
+     "src": [
+      "Wrong tone. Describe the tone in plain words, or give a sample of your own writing."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Red flags. A very short prompt for a job that has rules, readers and a deadline.",
+      "Variation: email. Role: friendly support agent. Format: three sentences. Example: your best past reply with names removed."
+     ],
+     "src": [
+      "Red flags. A very short prompt for a job that has rules, readers and a deadline.",
+      "Variation: email. Role: friendly support agent. Format: three sentences. Example: your best past reply with names removed."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Rewrite one of your weak prompts with all four parts. Run both and paste the results.",
+     "src": [
+      "Your turn: Rewrite one of your weak prompts with all four parts. Run both and paste the results."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: Missing facts should show as \"not said\", not as guesses.",
+     "src": [
+      "Hint if stuck: Missing facts should show as \"not said\", not as guesses."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Example",
+   "p": "Show a small example of a good result.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Like this one",
+    ""
+   ],
+   "m": [
+    "Strong",
+    "Clear",
+    "Low"
+   ],
+   "src": "Show a small example of a good result.",
+   "d": "Show a small example of a good result.",
+   "dsrc": [
+    "Show a small example of a good result."
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Stage, task, rules. The Claude Academy first-conversation lesson groups a good prompt into three parts. These are the stage you set, the task you define and the rules you give."
+     ],
+     "src": [
+      "Stage, task, rules. The Claude Academy first-conversation lesson groups a good prompt into three parts. These are the stage you set, the task you define and the rules you give."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Mini-exercise. Take a weak prompt you used lately. Add the four parts and compare the answers.",
+      "Checklist. Role named, background given, format and length set, example shown."
+     ],
+     "src": [
+      "Mini-exercise. Take a weak prompt you used lately. Add the four parts and compare the answers.",
+      "Checklist. Role named, background given, format and length set, example shown."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "All four parts are present",
+      "Missing items are not invented",
+      "Results were compared"
+     ],
+     "src": [
+      "All four parts are present",
+      "Missing items are not invented",
+      "Results were compared"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: a four-part prompt template.",
+     "src": [
+      "Keep in your work kit: a four-part prompt template."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Which addition helps most when you need a table?",
+   "o": [
+    "Name the columns and give one sample row",
+    "Say please twice",
+    "Use a longer greeting"
+   ],
+   "ok": 0,
+   "why": "A named format and example remove guessing."
+  },
+  {
+   "q": "Why let the AI write \"not said\" for gaps?",
+   "o": [
+    "So the table looks longer",
+    "So it does not invent facts",
+    "So it answers faster"
+   ],
+   "ok": 1,
+   "why": "So it does not invent facts."
+  }
+ ],
+ "sk": {
+  "tpl": "kit",
+  "N": [
+   [
+    "Role",
+    "yel",
+    "You support HR"
+   ],
+   [
+    "Background",
+    "blue",
+    "What happened"
+   ],
+   [
+    "Format",
+    "org",
+    "A table please"
+   ],
+   [
+    "Example",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "You support HR",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "What happened",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "A table please",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2,
+     3
+    ],
+    "pk": [
+     2,
+     3
+    ],
+    "tag": [
+     3,
+     "Like this one",
+     ""
+    ]
+   }
+  ]
+ }
+}

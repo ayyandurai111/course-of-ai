@@ -21,7 +21,9 @@ export async function buildWeb(origin, { name = "web" } = {}) {
     loader: { ".woff": "dataurl", ".woff2": "dataurl" },
     logLevel: "error",
     // Root-absolute urls in CSS (url("/story/x.png")) point into apps/web/public, which Vite serves as is.
-    external: readdirSync(join(repoRoot, "apps", "web", "public"), { withFileTypes: true })
+    external: readdirSync(join(repoRoot, "apps", "web", "public"), {
+      withFileTypes: true,
+    })
       .filter((d) => d.isDirectory())
       .map((d) => `/${d.name}/*`),
     define: {
@@ -33,9 +35,15 @@ export async function buildWeb(origin, { name = "web" } = {}) {
       {
         name: "fake-sign-in",
         setup(b) {
-          b.onResolve({ filter: /^(better-auth\/react|@better-auth\/oauth-provider\/client)$/ }, () => ({
-            path: join(here, "..", "shims", "better-auth-browser.mjs"),
-          }));
+          b.onResolve(
+            {
+              filter:
+                /^(better-auth\/react|@better-auth\/oauth-provider\/client)$/,
+            },
+            () => ({
+              path: join(here, "..", "shims", "better-auth-browser.mjs"),
+            }),
+          );
         },
       },
     ],

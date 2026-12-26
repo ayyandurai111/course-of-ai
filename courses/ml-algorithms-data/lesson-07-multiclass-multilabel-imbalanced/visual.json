@@ -1,0 +1,543 @@
+{
+ "t": "Multiclass, Multilabel, Imbalanced Data",
+ "sub": "Harder label shapes",
+ "min": 12,
+ "learn": [
+  "Label types",
+  "Accuracy trap",
+  "Class weights"
+ ],
+ "ml": [
+  "Fraud",
+  "Normal",
+  "Recall"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "d",
+   "Shapes",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "boom",
+   "Trap",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "q",
+   "Measure",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "a",
+   "Weights",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "star",
+   "Used",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "a",
+   "Calculate",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "Two label shapes",
+   "p": "Multiclass means exactly one of several classes, such as the department for a ticket.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "One label or many",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Multiclass means exactly one of several classes, such as the department for a ticket.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Multiclass",
+      "l": [
+       "exactly one"
+      ],
+      "a": "Department",
+      "c": "yel"
+     },
+     {
+      "h": "Multilabel",
+      "l": [
+       "zero or more"
+      ],
+      "a": "Tags",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Two label shapes",
+     "p": "Multiclass means exactly one of several classes, such as the department for a ticket. Multilabel means any number of tags, such as urgent and billing together."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "The accuracy trap",
+   "p": "Of 1000 payments only 10 are fraud.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "99 percent but useless",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Of 1000 payments only 10 are fraud.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "accuracy",
+      "v": [
+       {
+        "n": "percent",
+        "v": 99,
+        "c": "pred"
+       }
+      ]
+     },
+     {
+      "l": "fraud found",
+      "v": [
+       {
+        "n": "percent",
+        "v": 0,
+        "c": "bad"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "The accuracy trap",
+     "p": "Of 1000 payments only 10 are fraud. A model that always says normal is 99 percent accurate and finds no fraud."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "Better measures",
+   "p": "Look at recall and precision for the rare class.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Recall and precision",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Look at recall and precision for the rare class.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Recall",
+      "l": [
+       "caught ÷ real"
+      ],
+      "a": "Misses matter",
+      "c": "yel"
+     },
+     {
+      "h": "Precision",
+      "l": [
+       "right ÷ alerts"
+      ],
+      "a": "False alarms",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Better measures",
+     "p": "Look at recall and precision for the rare class. Recall is the share of real frauds that are caught, and precision is the share of alerts that are real."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "Ways to help",
+   "p": "We can give rare rows more weight, resample the training data only, or move the decision threshold.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "Rare class counts more",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "We can give rare rows more weight, resample the training data only, or move the decision threshold.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "normal",
+      "v": [
+       {
+        "n": "weight",
+        "v": 0.505,
+        "c": "act"
+       }
+      ]
+     },
+     {
+      "l": "fraud",
+      "v": [
+       {
+        "n": "weight",
+        "v": 50,
+        "c": "bad"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Ways to help",
+     "p": "We can give rare rows more weight, resample the training data only, or move the decision threshold. The weights here are about 0.505 for normal and 50 for fraud."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "Imbalance is common in fraud, disease and fault detection.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "Fraud, disease, faults",
+    ""
+   ],
+   "m": [
+    "10",
+    "990",
+    "0"
+   ],
+   "src": "Imbalance is common in fraud, disease and fault detection.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Rare event",
+     "Right measure",
+     "Weights",
+     "Threshold"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "Imbalance is common in fraud, disease and fault detection."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Accuracy, recall and weights",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "10",
+    "990",
+    "0"
+   ],
+   "src": "Correct rows: 990, accuracy = 990 ÷ 1000 = 0.99",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Weights",
+      "cols": [
+       "class",
+       "rows",
+       "weight"
+      ],
+      "rows": [
+       [
+        "normal",
+        990,
+        "0.505"
+       ],
+       [
+        "fraud",
+        10,
+        "50"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Accuracy, recall and weights",
+     "li": [
+      "Correct rows: 990, accuracy = 990 ÷ 1000 = 0.99",
+      "Recall = 0 ÷ 10 = 0",
+      "Normal weight = 1000 ÷ (2 × 990) = 0.505",
+      "Fraud weight = 1000 ÷ (2 × 10) = 50"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The formula",
+   "p": "Divide all rows by the number of classes times the rows in that class.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "One line, same steps",
+    ""
+   ],
+   "m": [
+    "10",
+    "990",
+    "0"
+   ],
+   "src": "w = n ÷ (k × n_c).",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "w",
+      "rhs": "n ÷ (k × n_c)"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "w = class weight. 50 for fraud.",
+      "n = total rows. 1000.",
+      "k = number of classes. 2.",
+      "n_c = rows in the class. 10 or 990."
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Divide all rows by the number of classes times the rows in that class."
+    }
+   ]
+  },
+  {
+   "t": "Formula explanation",
+   "p": "One line for each symbol, with the lesson numbers.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Open each symbol",
+    ""
+   ],
+   "m": [
+    "10",
+    "990",
+    "0"
+   ],
+   "src": "w = class weight.",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "w",
+      "n": "class weight",
+      "d": "How much one row of a class counts during training. A fraud row gets w = 50, a normal row w = 0.505, so the rare class is not ignored"
+     },
+     {
+      "s": "n",
+      "n": "total number of rows",
+      "d": "All the rows in the data. Here n = 1,000"
+     },
+     {
+      "s": "k",
+      "n": "number of classes",
+      "d": "How many different labels there are. Fraud and normal make k = 2"
+     },
+     {
+      "s": "n_c",
+      "n": "rows in the class",
+      "r": "n sub c",
+      "d": "How many rows have this label. 10 rows are fraud and 990 are normal"
+     },
+     {
+      "s": "÷",
+      "n": "divide",
+      "d": "n ÷ (k × n_c) shares the total evenly between the classes. For fraud: 1,000 ÷ (2 × 10) = 50"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "w = class weight. How much one row of a class counts during training. A fraud row gets w = 50, a normal row w = 0.505, so the rare class is not ignored",
+      "n = total number of rows. All the rows in the data. Here n = 1,000",
+      "k = number of classes. How many different labels there are. Fraud and normal make k = 2",
+      "n_c = rows in the class (read as: n sub c). How many rows have this label. 10 rows are fraud and 990 are normal",
+      "÷ = divide. n ÷ (k × n_c) shares the total evenly between the classes. For fraud: 1,000 ÷ (2 × 10) = 50"
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Divide all rows by the number of classes times the rows in that class."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Caught 6 of 10 frauds. Recall?",
+   "o": [
+    "0.4",
+    "0.99",
+    "6",
+    "0.6"
+   ],
+   "ok": 3,
+   "why": "6 ÷ 10 = 0.6."
+  },
+  {
+   "q": "A film tagged comedy and romance is",
+   "o": [
+    "multilabel",
+    "regression",
+    "clustering",
+    "multiclass"
+   ],
+   "ok": 0,
+   "why": "It has two tags."
+  },
+  {
+   "q": "Where should resampling be applied?",
+   "o": [
+    "Test data",
+    "Training data only",
+    "All data first",
+    "Nowhere ever"
+   ],
+   "ok": 1,
+   "why": "The test set must stay real."
+  }
+ ]
+}

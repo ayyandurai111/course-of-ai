@@ -1,0 +1,466 @@
+{
+ "t": "A Test You Can Learn From",
+ "sub": "Decide the rule before you see the result, and let the AI check the data but not make the final call.",
+ "min": 8,
+ "learn": [
+  "Plan first: Rule before result",
+  "Different angles: Test different ideas",
+  "Read with checks: Data check, then rule"
+ ],
+ "ml": [
+  "Data",
+  "Clarity",
+  "Risk"
+ ],
+ "N": {
+  "b0": [
+   70,
+   160,
+   "p",
+   "Plan",
+   "yel"
+  ],
+  "b1": [
+   220,
+   160,
+   "d",
+   "Versions",
+   "blue"
+  ],
+  "b2": [
+   370,
+   160,
+   "r",
+   "Readout",
+   "org"
+  ],
+  "b3": [
+   520,
+   160,
+   "star",
+   "Next test",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Plan first",
+   "p": "Write the test plan first: what you change, what you expect and the result that will decide it.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Rule before result",
+    ""
+   ],
+   "m": [
+    "Low",
+    "Low",
+    "High"
+   ],
+   "src": "Write the test plan first: what you change, what you expect and the result that will decide it.",
+   "d": "Write the test plan first: what you change, what you expect and the result that will decide it.",
+   "dsrc": [
+    "Write the test plan first: what you change, what you expect and the result that will decide it."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "Tomas writes two subject lines for the launch email. Version A uses the approved line and Version B uses a line about fitting in a bag. The team sends both and waits. When the numbers arrive, B has more opens and A has more clicks, and everyone says their favourite won. Nisha asks a better question: what did we agree would decide it, before we sent anything?",
+     "src": [
+      "Tomas writes two subject lines for the launch email. Version A uses the approved line and Version B uses a line about fitting in a bag. The team sends both and waits. When the numbers arrive, B has more opens and A has more clicks, and everyone says their favourite won. Nisha asks a better question: what did we agree would decide it, before we sent anything?"
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "Assumptions. The Claude Academy marketing guide says to ask Claude to state its assumptions so you can see where context may be missing.",
+      "Limits. Its sample Monday readout asks Claude to say what the data cannot explain."
+     ],
+     "src": [
+      "Assumptions. The Claude Academy marketing guide says to ask Claude to state its assumptions so you can see where context may be missing.",
+      "Limits. Its sample Monday readout asks Claude to say what the data cannot explain."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Do the sums. A got 80 clicks from 2,000 sends, which is 4.0 percent. B got 70, which is 3.5 percent. The gap is 10 clicks. Your rule needs 20, so the plan already says run a follow-up test.",
+      "Timing is a trap. A went out on Monday and B on Tuesday. A different day can change results, so the two are not a fair comparison.",
+      "Missing data has a direction. B's click report is missing its last 12 hours. So B's true clicks are 70 or more, and A's small lead could shrink or vanish."
+     ],
+     "src": [
+      "Do the sums. A got 80 clicks from 2,000 sends, which is 4.0 percent. B got 70, which is 3.5 percent. The gap is 10 clicks. Your rule needs 20, so the plan already says run a follow-up test.",
+      "Timing is a trap. A went out on Monday and B on Tuesday. A different day can change results, so the two are not a fair comparison.",
+      "Missing data has a direction. B's click report is missing its last 12 hours. So B's true clicks are 70 or more, and A's small lead could shrink or vanish."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Different angles",
+   "p": "Ask for versions that each test a different hook or tone, not near copies.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Test different ideas",
+    ""
+   ],
+   "m": [
+    "Some",
+    "Fair",
+    "Medium"
+   ],
+   "src": "Ask for versions that each test a different hook or tone, not near copies.",
+   "d": "Ask for versions that each test a different hook or tone, not near copies.",
+   "dsrc": [
+    "Ask for versions that each test a different hook or tone, not near copies."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Check the numbers. The guide says to check numbers against the reports before you present them.",
+      "Definitions file. The Claude Academy sample readout uses a metric definitions file kept in a Drive marketing folder. Your test rule belongs in a file like that."
+     ],
+     "src": [
+      "Check the numbers. The guide says to check numbers against the reports before you present them.",
+      "Definitions file. The Claude Academy sample readout uses a metric definitions file kept in a Drive marketing folder. Your test rule belongs in a file like that."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Opens are not the measure. B had more opens, 560 against 500. But you agreed in advance that clicks decide. Stay with the agreed measure.",
+      "Chance. With counts this size, a gap of 10 clicks is about the size of ordinary random swings. That is why the rule asks for a bigger lead."
+     ],
+     "src": [
+      "Opens are not the measure. B had more opens, 560 against 500. But you agreed in advance that clicks decide. Stay with the agreed measure.",
+      "Chance. With counts this size, a gap of 10 clicks is about the size of ordinary random swings. That is why the rule asks for a bigger lead."
+     ]
+    },
+    {
+     "h": "The demo",
+     "li": [
+      "Weak: Which subject line won?",
+      "Strong: Check this test. First list data problems: missing data, timing differences, and anything that stops a fair comparison, and say which way each could move the result. Then apply the decision rule exactly as written. Do not decide beyond the rule. Tell me which next test you would run and what it would change. Plan and results: [paste the plan and results]",
+      "What changed: The strong prompt asks for data problems first, applies the written rule, forbids deciding beyond it, and asks for a next test."
+     ],
+     "src": [
+      "Weak: Which subject line won?",
+      "Strong: Check this test. First list data problems: missing data, timing differences, and anything that stops a fair comparison, and say which way each could move the result. Then apply the decision rule exactly as written. Do not decide beyond the rule. Tell me which next test you would run and what it would change. Plan and results: [paste the plan and results]",
+      "What changed: The strong prompt asks for data problems first, applies the written rule, forbids deciding beyond it, and asks for a next test."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Read with checks",
+   "p": "Ask the AI to check the data first, then apply your rule exactly.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Data check, then rule",
+    ""
+   ],
+   "m": [
+    "Good",
+    "Clear",
+    "Lower"
+   ],
+   "src": "Ask the AI to check the data first, then apply your rule exactly.",
+   "d": "Ask the AI to check the data first, then apply your rule exactly.",
+   "dsrc": [
+    "Ask the AI to check the data first, then apply your rule exactly."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Label every number. The same sample asks Claude to label each number with the report it came from.",
+      "Segments. The feedback use case says some groups can be over or under represented, so ask for a breakdown by segment. Do the same for who received each email."
+     ],
+     "src": [
+      "Label every number. The same sample asks Claude to label each number with the report it came from.",
+      "Segments. The feedback use case says some groups can be over or under represented, so ask for a breakdown by segment. Do the same for who received each email."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Change one thing. Only the subject line differed. If the body had also changed, you could not say why the result moved.",
+      "Write the outcomes. Before you send, write what you will do if A wins, if B wins and if it is close."
+     ],
+     "src": [
+      "Change one thing. Only the subject line differed. If the body had also changed, you could not say why the result moved.",
+      "Write the outcomes. Before you send, write what you will do if A wins, if B wins and if it is close."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Run the strong prompt on the sample plan and results. List every data issue the AI found and every one it missed. Then say whether you agree with its view and why. Save the AI's answer and your own one sentence decision.",
+     "src": [
+      "Your turn: Run the strong prompt on the sample plan and results. List every data issue the AI found and every one it missed. Then say whether you agree with its view and why. Paste the AI's answer and your own one sentence decision."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: Compare the two send days, then the note about B's click report. Which way does each issue push the result?",
+     "src": [
+      "Hint if stuck: Compare the two send days, then the note about B's click report. Which way does each issue push the result?"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Next test",
+   "p": "Every result, even no clear winner, ends with one next test.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "One next test",
+    ""
+   ],
+   "m": [
+    "Strong",
+    "Clear",
+    "Low"
+   ],
+   "src": "Every result, even no clear winner, ends with one next test.",
+   "d": "Every result, even no clear winner, ends with one next test.",
+   "dsrc": [
+    "Every result, even no clear winner, ends with one next test."
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Open the real file. The performance use case says to open the actual spreadsheet, since the chat preview leaves out formulas and formatting."
+     ],
+     "src": [
+      "Open the real file. The performance use case says to open the actual spreadsheet, since the chat preview leaves out formulas and formatting."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Red flags. Stop on a winner announced before the rule was written, on groups of different sizes or days, or on a result described with the word proves.",
+      "Common mistake. Choosing the favourite after you see the numbers."
+     ],
+     "src": [
+      "Red flags. Stop on a winner announced before the rule was written, on groups of different sizes or days, or on a result described with the word proves.",
+      "Common mistake. Choosing the favourite after you see the numbers."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "Every data issue was listed, including any the AI missed",
+      "The decision rule was applied exactly as written",
+      "You wrote your own one sentence decision",
+      "A next test was named"
+     ],
+     "src": [
+      "Every data issue was listed, including any the AI missed",
+      "The decision rule was applied exactly as written",
+      "You wrote your own one sentence decision",
+      "A next test was named"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: the AI's data check and your one sentence decision.",
+     "src": [
+      "Keep in your work kit: the AI's data check and your one sentence decision."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "When do you write the decision rule?",
+   "o": [
+    "Before you send.",
+    "After the results",
+    "When the team argues"
+   ],
+   "ok": 0,
+   "why": "Before you send."
+  },
+  {
+   "q": "The rule needs a lead of 20 clicks. A leads by 10. What now?",
+   "o": [
+    "Ship A",
+    "Run a follow-up test.",
+    "Ship B because it has more opens"
+   ],
+   "ok": 1,
+   "why": "Run a follow-up test."
+  },
+  {
+   "q": "B's click report is missing 12 hours. What does that do to B?",
+   "o": [
+    "B's clicks are lower",
+    "Nothing",
+    "B's true clicks are 70 or more."
+   ],
+   "ok": 2,
+   "why": "B's true clicks are 70 or more."
+  },
+  {
+   "q": "Why does sending on different days matter?",
+   "o": [
+    "The day itself can change the results.",
+    "Mondays are best",
+    "It does not matter"
+   ],
+   "ok": 0,
+   "why": "The day itself can change the results."
+  }
+ ],
+ "sk": {
+  "tpl": "cycle",
+  "N": [
+   [
+    "Plan",
+    "yel",
+    "Rule before result"
+   ],
+   [
+    "Versions",
+    "blue",
+    "Test different ideas"
+   ],
+   [
+    "Readout",
+    "org",
+    "Data check, then rule"
+   ],
+   [
+    "Next test",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Rule before result",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Test different ideas",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Data check, then rule",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2,
+     3
+    ],
+    "pk": [
+     2,
+     3
+    ],
+    "tag": [
+     3,
+     "One next test",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

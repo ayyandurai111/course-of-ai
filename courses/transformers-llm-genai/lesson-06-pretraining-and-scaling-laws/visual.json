@@ -1,0 +1,585 @@
+{
+ "t": "Pretraining and Scaling Laws",
+ "sub": "Why size and data matter",
+ "min": 12,
+ "learn": [
+  "Pretraining",
+  "Power law",
+  "Balance"
+ ],
+ "ml": [
+  "Size",
+  "Loss",
+  "Gain"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "d",
+   "Pretrain",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "a",
+   "Curve",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "o",
+   "Returns",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "q",
+   "Balance",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "star",
+   "Used",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "a",
+   "Calculate",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "Pretraining",
+   "p": "Pretraining trains a model on a very large amount of text to predict the next token.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "The text is the label",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Pretraining trains a model on a very large amount of text to predict the next token.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Huge text",
+     "Predict next token",
+     "Base model"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Pretraining",
+     "p": "Pretraining trains a model on a very large amount of text to predict the next token. No person labels the data, because the next token is already in the text."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "Scaling laws",
+   "p": "Experiments show that loss falls in a fairly regular way as models, data and computation grow.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Loss falls with size",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Experiments show that loss falls in a fairly regular way as models, data and computation grow.",
+   "viz": {
+    "k": "scatter",
+    "xl": "size step",
+    "yl": "loss (illustration)",
+    "x": [
+     0,
+     5
+    ],
+    "y": [
+     0,
+     9
+    ],
+    "pts": [
+     [
+      1,
+      8
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      1
+     ]
+    ],
+    "lines": [
+     {
+      "p": [
+       [
+        1,
+        8
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        4,
+        1
+       ]
+      ],
+      "c": "pred"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Scaling laws",
+     "p": "Experiments show that loss falls in a fairly regular way as models, data and computation grow. The curve is close to a power law, which lets teams estimate results from small runs."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "Diminishing returns",
+   "p": "In our made-up curve the model must grow 16 times to halve the loss.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "16 times size, half loss",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "In our made-up curve the model must grow 16 times to halve the loss.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "1 M",
+      "v": [
+       {
+        "n": "loss",
+        "v": 8,
+        "c": "bad"
+       }
+      ]
+     },
+     {
+      "l": "16 M",
+      "v": [
+       {
+        "n": "loss",
+        "v": 4,
+        "c": "pred"
+       }
+      ]
+     },
+     {
+      "l": "256 M",
+      "v": [
+       {
+        "n": "loss",
+        "v": 2,
+        "c": "pred"
+       }
+      ]
+     },
+     {
+      "l": "4096 M",
+      "v": [
+       {
+        "n": "loss",
+        "v": 1,
+        "c": "good"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Diminishing returns",
+     "p": "In our made-up curve the model must grow 16 times to halve the loss. Sizes 1, 16, 256 and 4096 million give losses 8, 4, 2 and 1."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "Balance data and size",
+   "p": "For a fixed computing budget, model size and training data must grow together.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "Grow both together",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "For a fixed computing budget, model size and training data must grow together.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Too little data",
+      "l": [
+       "Large model starved"
+      ],
+      "a": "Add data",
+      "c": "yel"
+     },
+     {
+      "h": "Too small model",
+      "l": [
+       "Data wasted"
+      ],
+      "a": "Grow model",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Balance data and size",
+     "p": "For a fixed computing budget, model size and training data must grow together. A base model continues text and needs further training to follow instructions well."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "Scaling estimates are used to plan training budgets before a large run.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "Planning budgets",
+    ""
+   ],
+   "m": [
+    "4096",
+    "1",
+    "half per 16×"
+   ],
+   "src": "Scaling estimates are used to plan training budgets before a large run.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Small runs",
+     "Fit curve",
+     "Estimate",
+     "Decide budget"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "Scaling estimates are used to plan training budgets before a large run."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Four sizes",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "4096",
+    "1",
+    "half per 16×"
+   ],
+   "src": "1^(−0.25) = 1, so L = 8",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Curve",
+      "cols": [
+       "N (million)",
+       "L"
+      ],
+      "rows": [
+       [
+        1,
+        8
+       ],
+       [
+        16,
+        4
+       ],
+       [
+        256,
+        2
+       ],
+       [
+        4096,
+        1
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Four sizes",
+     "li": [
+      "1^(−0.25) = 1, so L = 8",
+      "16^(−0.25) = 0.5, so L = 4",
+      "256^(−0.25) = 0.25, so L = 2",
+      "4096^(−0.25) = 0.125, so L = 1",
+      "These constants are made up to keep the arithmetic simple"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The formula",
+   "p": "Raise the size to a negative power and multiply by a constant.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "One line, same steps",
+    ""
+   ],
+   "m": [
+    "4096",
+    "1",
+    "half per 16×"
+   ],
+   "src": "L = a × N^(−b).",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "L",
+      "rhs": "a × N^(−b)"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "L = loss. 4 at N = 16.",
+      "a = starting constant. 8.",
+      "N = model size. In millions.",
+      "b = scaling exponent. 0.25.",
+      "^ = power. 16^(−0.25) = 1 ÷ 2."
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Raise the size to a negative power and multiply by a constant. Real fits also include a floor that loss cannot go below."
+    }
+   ]
+  },
+  {
+   "t": "Formula explanation",
+   "p": "One line for each symbol, with the lesson numbers.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Open each symbol",
+    ""
+   ],
+   "m": [
+    "4096",
+    "1",
+    "half per 16×"
+   ],
+   "src": "L = loss. How wrong the model is on new text. It falls as the model grows: 4 at N = 16 million parameters",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "L",
+      "n": "loss",
+      "d": "How wrong the model is on new text. It falls as the model grows: 4 at N = 16 million parameters"
+     },
+     {
+      "s": "a",
+      "n": "starting constant",
+      "d": "Sets the loss of the smallest model. Here a = 8, so L = 8 at N = 1"
+     },
+     {
+      "s": "N",
+      "n": "model size",
+      "d": "The number of parameters, in millions. The lesson uses 1, 16, 256 and 4,096"
+     },
+     {
+      "s": "b",
+      "n": "scaling exponent",
+      "d": "How fast the loss falls as the model grows. Here b = 0.25, so every 16 times more parameters halves the loss"
+     },
+     {
+      "s": "^",
+      "n": "power",
+      "d": "Raise a number to an exponent. A negative exponent divides: 16^(−0.25) = 1 ÷ 16^0.25 = 1 ÷ 2 = 0.5"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "L = loss. How wrong the model is on new text. It falls as the model grows: 4 at N = 16 million parameters",
+      "a = starting constant. Sets the loss of the smallest model. Here a = 8, so L = 8 at N = 1",
+      "N = model size. The number of parameters, in millions. The lesson uses 1, 16, 256 and 4,096",
+      "b = scaling exponent. How fast the loss falls as the model grows. Here b = 0.25, so every 16 times more parameters halves the loss",
+      "^ = power. Raise a number to an exponent. A negative exponent divides: 16^(−0.25) = 1 ÷ 16^0.25 = 1 ÷ 2 = 0.5"
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Raise the size to a negative power and multiply by a constant. Real fits also include a floor that loss cannot go below."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Where do pretraining targets come from?",
+   "o": [
+    "Users",
+    "Human labels",
+    "The text itself",
+    "A database"
+   ],
+   "ok": 2,
+   "why": "The next token is the target."
+  },
+  {
+   "q": "In our curve, size 16 million gives loss",
+   "o": [
+    "2",
+    "1",
+    "8",
+    "4"
+   ],
+   "ok": 3,
+   "why": "8 × 16 to the power −0.25 = 4."
+  },
+  {
+   "q": "A base model mainly",
+   "o": [
+    "continues text",
+    "sorts tables",
+    "stores files",
+    "follows instructions"
+   ],
+   "ok": 0,
+   "why": "Instruction following comes from later training."
+  }
+ ]
+}

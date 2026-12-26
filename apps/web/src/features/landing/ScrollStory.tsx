@@ -15,7 +15,6 @@ import { StorySkeleton } from "../../components/Skeleton";
 import AuthForm from "../auth/AuthForm";
 import CourseThumb from "../../components/CourseThumb";
 import type { PublicCourse } from "../../lib/api";
-import { formatMoney } from "../../lib/money";
 import {
   COMPARE,
   ERAS,
@@ -27,12 +26,9 @@ import {
 } from "./landingContent";
 import { createStoryEngine } from "./storyEngine";
 import type { StoryEngine } from "./storyEngine";
-import { ANCHORS, progressAtStoryTime } from "./storyTimeline";
-import type { AnchorName } from "./storyTimeline";
-
-// The visitor's real price, already worked out for their country by the server (the same number the course page and checkout use).
-const price = (c: PublicCourse) =>
-  c.price_cents > 0 ? formatMoney(c.price_cents, c.currency) : "Free";
+import TeamScenes from "./TeamScenes";
+import { ANCHORS, HOLD_ANCHORS, anchorProgress } from "./storyTimeline";
+import type { AnchorName, HoldAnchorName } from "./storyTimeline";
 
 // How many real courses fit on the "Pick your path" scene.
 const MAX_STAGE_COURSES = 4;
@@ -51,7 +47,9 @@ const CLOUDS: [string, string, string, string, string][] = [
 // Signposts on the road: [x as % of the screen width]. One per era in ERAS.
 const SIGN_X = [60, 92, 124, 156, 188];
 
-const ANCHOR_NAMES = Object.keys(ANCHORS) as AnchorName[];
+const ANCHOR_NAMES = Object.keys({ ...ANCHORS, ...HOLD_ANCHORS }) as (
+  AnchorName | HoldAnchorName
+)[];
 
 export default function ScrollStory({
   courses,
@@ -77,7 +75,7 @@ export default function ScrollStory({
       // A link like /#how must land on its scene, not on the first one.
       beforeFirstFrame() {
         const id = window.location.hash.slice(1);
-        const target = ANCHOR_NAMES.includes(id as AnchorName)
+        const target = (ANCHOR_NAMES as string[]).includes(id)
           ? document.getElementById(id)
           : null;
         if (target)
@@ -99,11 +97,12 @@ export default function ScrollStory({
     engine.current?.collect();
   }, [courses, error]);
 
-  const goTo = (name: AnchorName) => (ev: React.MouseEvent) => {
-    if (!engine.current) return; // the link's own #anchor still works
-    ev.preventDefault();
-    engine.current.goTo(name);
-  };
+  const goTo =
+    (name: AnchorName | HoldAnchorName) => (ev: React.MouseEvent) => {
+      if (!engine.current) return; // the link's own #anchor still works
+      ev.preventDefault();
+      engine.current.goTo(name);
+    };
 
   const shown = (courses ?? []).slice(0, MAX_STAGE_COURSES);
 
@@ -118,9 +117,7 @@ export default function ScrollStory({
             key={name}
             id={name}
             className="st-anchor"
-            style={
-              { "--p": progressAtStoryTime(ANCHORS[name]) } as CSSProperties
-            }
+            style={{ "--p": anchorProgress(name) } as CSSProperties}
           />
         ))}
 
@@ -135,31 +132,26 @@ export default function ScrollStory({
             data-st="hero"
             data-act=""
             data-fx="hv"
-            data-w="-1,0,0.88,1"
+            data-w="-1,0,0.99,1"
             width={1000}
             height={852}
             role="img"
             aria-label="Arun walks to his desk and sits down"
           />
 
-          <img
-            className="st-act st-a-tired"
-            data-pre=""
+          {/* 02, 03 — the books pile up around him. Its first frame is the hero's last one. */}
+          <canvas
+            className="st-act st-pile"
+            data-st="pile"
             data-act=""
-            data-fx="tired"
-            data-w="1,1.12,1.98,2.1"
-            src="/story/arun-tired.webp"
-            alt="Arun tired at his laptop"
+            data-fx="pile"
+            data-w="0.99,1,4.08,4.2"
+            width={1200}
+            height={720}
+            role="img"
+            aria-label="Books stack up beside Arun at his table until he looks discouraged"
           />
-          <img
-            className="st-act st-a-conf"
-            data-pre=""
-            data-act=""
-            data-fx="conf"
-            data-w="2.1,2.22,4.08,4.2"
-            src="/story/arun-confused.webp"
-            alt="Arun shrugging, confused"
-          />
+
           <img
             className="st-act st-a-teach"
             data-pre=""
@@ -222,9 +214,9 @@ export default function ScrollStory({
           </div>
 
           {/* 02 — The pile */}
-          <div className="st-it st-top" data-ix="" data-w="1,1.12,1.98,2.1">
+          <div className="st-it st-pb" data-ix="" data-w="1.18,1.3,1.98,2.1">
             <span className="st-eb">02 — The pile</span>
-            <h2 className="st-sm">
+            <h2>
               <span className="st-l">
                 <span>Two courses bought.</span>
               </span>
@@ -232,29 +224,22 @@ export default function ScrollStory({
                 <span className="st-grad">Almost none finished.</span>
               </span>
             </h2>
-            <p>
-              Hours of video. Notes he never opened again. Each course left him
-              stuck near the start.
+            <p className="st-src">
+              About 4% of people who sign up for a massive open online course
+              finish it (University of Pennsylvania study, via{" "}
+              <a
+                href="https://www.highereddive.com/news/mooc-completion-rate-just-4-study-says/202425/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Higher Ed Dive
+              </a>
+              ).
             </p>
-            <div className="st-stat">
-              <b>~4%</b>
-              <span>
-                of people who sign up for a massive open online course finish it
-                (University of Pennsylvania study, via{" "}
-                <a
-                  href="https://www.highereddive.com/news/mooc-completion-rate-just-4-study-says/202425/"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Higher Ed Dive
-                </a>
-                ).
-              </span>
-            </div>
           </div>
 
           {/* 03 — Why he stopped */}
-          <div className="st-it" data-w="2.1,2.22,2.63,2.75">
+          <div className="st-it st-pb" data-w="2.1,2.22,2.63,2.75">
             <span className="st-eb">03 — Why he stopped · 1 of 4</span>
             <h2>
               <span className="st-l">
@@ -262,45 +247,36 @@ export default function ScrollStory({
               </span>
             </h2>
             <p>
-              Same examples, same pace, same level for every reader. Fast moving
-              AI topics are out of date by the time the book is printed.
+              Same examples and pace for everyone, out of date by the time it is
+              printed.
             </p>
           </div>
-          <div className="st-it" data-w="2.75,2.87,3.18,3.3">
+          <div className="st-it st-pb" data-w="2.75,2.87,3.18,3.3">
             <span className="st-eb">03 — Why he stopped · 2 of 4</span>
             <h2>
               <span className="st-l">
                 <span>Videos are easy to forget.</span>
               </span>
             </h2>
-            <p>
-              You copy along, it works, and you feel clever. Then you try alone
-              and nothing sticks. That is tutorial hell.
-            </p>
+            <p>You copy along and it works. Alone, nothing sticks.</p>
           </div>
-          <div className="st-it" data-w="3.3,3.42,3.73,3.85">
+          <div className="st-it st-pb" data-w="3.3,3.42,3.73,3.85">
             <span className="st-eb">03 — Why he stopped · 3 of 4</span>
             <h2>
               <span className="st-l">
                 <span>Nobody to ask.</span>
               </span>
             </h2>
-            <p>
-              A forum answer takes a day, if it comes. One confusing step and
-              many learners simply stop.
-            </p>
+            <p>A forum answer takes a day, if it comes.</p>
           </div>
-          <div className="st-it" data-w="3.85,3.97,4.08,4.2">
+          <div className="st-it st-pb" data-w="3.85,3.97,4.08,4.2">
             <span className="st-eb">03 — Why he stopped · 4 of 4</span>
             <h2>
               <span className="st-l">
                 <span>Notes, not something built.</span>
               </span>
             </h2>
-            <p>
-              A certificate does not run. Most courses end with a toy example
-              that has nothing to do with your own goals.
-            </p>
+            <p>A certificate does not run.</p>
           </div>
 
           {/* 04 — The teacher arrives */}
@@ -366,13 +342,11 @@ export default function ScrollStory({
                 <a
                   key={c.id}
                   className="st-cc"
-                  href={`/courses/${c.id}`}
-                  aria-label={`${c.title}, ${price(c)}, lessons 1 and 2 free`}
+                  href={`/learn/${c.id}`}
+                  aria-label={`${c.title}, lessons 1 and 2 free`}
                 >
                   <CourseThumb courseId={c.id} title={c.title} />
-                  <div>
-                    {c.title} <b>{price(c)}</b>
-                  </div>
+                  <div>{c.title}</div>
                 </a>
               ))}
               {courses && courses.length === 0 && !error && (
@@ -386,9 +360,12 @@ export default function ScrollStory({
             </div>
           </div>
 
-          {/* 06 — The road keeps moving: Arun walks past the eras of AI */}
+          {/* 06, 07 — Visual lessons and group study (see TeamScenes.tsx) */}
+          <TeamScenes />
+
+          {/* 08 — The road keeps moving: Arun walks past the eras of AI */}
           <div className="st-it st-top" data-w="7.7,7.82,10.73,10.85">
-            <span className="st-eb">06 — The road keeps moving</span>
+            <span className="st-eb">08 — The road keeps moving</span>
             <h2 className="st-sm">
               <span className="st-l">
                 <span>AI moves fast.</span>
@@ -446,18 +423,20 @@ export default function ScrollStory({
             ))}
           </ol>
 
-          {/* 07 — Three taps */}
+          {/* 09 — Three taps */}
           <div className="st-it" data-w="10.85,10.97,11.33,11.45">
-            <span className="st-eb">07 — Three taps · 1</span>
+            <span className="st-eb">09 — Three taps · 1</span>
             <h2>
               <span className="st-l">
-                <span>Enroll.</span>
+                <span>Subscribe.</span>
               </span>
             </h2>
-            <p>Create an account and enroll in the courses you want.</p>
+            <p>
+              Create an account and pick a plan. One plan opens many courses.
+            </p>
           </div>
           <div className="st-it" data-w="11.45,11.57,11.98,12.1">
-            <span className="st-eb">07 — Three taps · 2</span>
+            <span className="st-eb">09 — Three taps · 2</span>
             <h2>
               <span className="st-l">
                 <span>Connect.</span>
@@ -469,7 +448,7 @@ export default function ScrollStory({
             </p>
           </div>
           <div className="st-it" data-w="12.1,12.22,12.68,12.8">
-            <span className="st-eb">07 — Three taps · 3</span>
+            <span className="st-eb">09 — Three taps · 3</span>
             <h2>
               <span className="st-l">
                 <span>Learn.</span>
@@ -483,8 +462,10 @@ export default function ScrollStory({
           </div>
           <ol className="st-stp">
             <li data-w="10.85,10.97,12.68,12.8">
-              <strong>Enroll</strong>
-              <span>Create an account and enroll in the courses you want.</span>
+              <strong>Subscribe</strong>
+              <span>
+                Create an account and pick a plan. One plan opens many courses.
+              </span>
             </li>
             <li data-w="11.45,11.57,12.68,12.8">
               <strong>Connect</strong>
@@ -502,9 +483,9 @@ export default function ScrollStory({
             </li>
           </ol>
 
-          {/* 08 — Thirty days later */}
+          {/* 10 — Thirty days later */}
           <div className="st-it" data-w="12.8,12.92,14.18,14.3">
-            <span className="st-eb">08 — Thirty days later</span>
+            <span className="st-eb">10 — Thirty days later</span>
             <h2 className="st-sm">
               <span className="st-l">
                 <span>One small step,</span>
@@ -516,9 +497,9 @@ export default function ScrollStory({
             <p>Lesson by lesson, a working agent takes shape.</p>
           </div>
 
-          {/* 13 — Your turn: the real Google sign-in. It is the last scene in time but sits before 09–12 in the page, as in the demo. */}
+          {/* 15 — Your turn: the real Google sign-in. It is the last scene in time but sits before 11–14 in the page, as in the demo. */}
           <div className="st-it" data-ix="" data-w="20.3,20.42,23.6,24.6">
-            <span className="st-eb">13 — Your turn</span>
+            <span className="st-eb">15 — Your turn</span>
             <h2>
               <span className="st-l">
                 <span>Arun built it.</span>
@@ -536,9 +517,9 @@ export default function ScrollStory({
             </div>
           </div>
 
-          {/* 09 — What you get */}
+          {/* 11 — What you get */}
           <div className="st-it st-top st-hp" data-w="14.3,14.42,15.88,16">
-            <span className="st-eb">09 — What you get</span>
+            <span className="st-eb">11 — What you get</span>
             <h2 className="st-sm">
               <span className="st-l">
                 <span>A personal AI teacher</span>
@@ -565,9 +546,9 @@ export default function ScrollStory({
             ))}
           </div>
 
-          {/* 10 — Compare */}
+          {/* 12 — Compare */}
           <div className="st-it st-top" data-w="16,16.12,17.33,17.45">
-            <span className="st-eb">10 — Compare</span>
+            <span className="st-eb">12 — Compare</span>
             <h2 className="st-sm">
               <span className="st-l">
                 <span>Books and videos,</span>
@@ -596,9 +577,9 @@ export default function ScrollStory({
             ))}
           </div>
 
-          {/* 11 — Is this for you? */}
+          {/* 13 — Is this for you? */}
           <div className="st-it st-top" data-w="17.45,17.57,18.78,18.9">
-            <span className="st-eb">11 — Is this for you?</span>
+            <span className="st-eb">13 — Is this for you?</span>
             <h2 className="st-sm">
               <span className="st-l">
                 <span>Is this</span>
@@ -631,9 +612,9 @@ export default function ScrollStory({
             ))}
           </div>
 
-          {/* 12 — Questions */}
+          {/* 14 — Questions */}
           <div className="st-it st-top" data-w="18.9,19.02,20.18,20.3">
-            <span className="st-eb">12 — Questions</span>
+            <span className="st-eb">14 — Questions</span>
             <h2 className="st-sm">
               <span className="st-l">
                 <span>Frequently asked</span>

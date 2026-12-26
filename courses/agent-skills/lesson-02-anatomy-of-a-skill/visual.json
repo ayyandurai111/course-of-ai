@@ -1,0 +1,440 @@
+{
+ "t": "The anatomy of a skill",
+ "sub": "A folder, one required file, and a few strict rules.",
+ "min": 6,
+ "learn": [
+  "What goes in a skill folder",
+  "The two required fields and their limits",
+  "Why a checker saves time"
+ ],
+ "ml": [
+  "Files",
+  "Fields",
+  "Findings"
+ ],
+ "N": {
+  "f": [
+   70,
+   160,
+   "g",
+   "Folder",
+   "pur"
+  ],
+  "m": [
+   210,
+   160,
+   "d",
+   "SKILL.md",
+   "blue"
+  ],
+  "t": [
+   350,
+   70,
+   "r",
+   "Frontmatter",
+   "yel"
+  ],
+  "b": [
+   350,
+   250,
+   "p",
+   "Body",
+   "org"
+  ],
+  "c": [
+   490,
+   160,
+   "a",
+   "Checker",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e1": [
+   "f",
+   "m"
+  ],
+  "e2": [
+   "m",
+   "t"
+  ],
+  "e3": [
+   "m",
+   "b"
+  ],
+  "e4": [
+   "t",
+   "c"
+  ],
+  "e5": [
+   "b",
+   "c"
+  ]
+ },
+ "S": [
+  {
+   "t": "A folder with one file",
+   "p": "The file name must be exact.",
+   "on": [
+    "f",
+    "m"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "pk": [
+    "f",
+    "m"
+   ],
+   "bub": [
+    "m",
+    "Exactly SKILL.md",
+    "good"
+   ],
+   "m": [
+    "One",
+    "None",
+    "None"
+   ],
+   "src": "Inside is one required file, named exactly SKILL.md.",
+   "d": "A skill is a folder. Inside is one required file, named exactly SKILL.md.",
+   "dsrc": [
+    "Inside is one required file, named exactly SKILL.md."
+   ],
+   "deep": [
+    {
+     "h": "A skill that fails without a sound",
+     "p": "One developer puts a skill in her agent's skills folder. Nothing happens. The agent never uses it, and there is no error. An hour later she finds the cause: the file is named skill.md with a small letter. The format wants SKILL.md. A skill is simple, but its rules are strict, and a broken skill often fails silently.",
+     "src": [
+      "A skill is simple, but the rules are strict, and a broken skill often fails silently."
+     ]
+    },
+    {
+     "h": "The shape of a skill folder",
+     "code": "pdf-tools/\n  SKILL.md        required, named exactly like this\n  scripts/        optional: small programs the skill can run\n  references/     optional: longer notes, read when needed\n  assets/         optional: templates and other files",
+     "after": "Only SKILL.md is required. The three folders are there when the job needs them."
+    },
+    {
+     "h": "What each optional folder is for",
+     "li": [
+      "scripts/ - a small program, for example one that adds up a column of numbers. Code is better at arithmetic than a model.",
+      "references/ - a long guide that would crowd the main file, such as a full style guide. It is read only when it is needed.",
+      "assets/ - a template or another file the skill hands back or fills in."
+     ],
+     "src": [
+      "for longer notes the skill can read when needed,"
+     ]
+    },
+    {
+     "h": "Why the exact name matters",
+     "p": "Many computers treat a capital letter and a small letter as different. SKILL.md and skill.md are two different names, and an agent that looks for one will not find the other. Because there is no error message, the only protection is to check."
+    }
+   ]
+  },
+  {
+   "t": "Settings on top",
+   "p": "The frontmatter.",
+   "on": [
+    "m",
+    "t"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "pk": [
+    "m",
+    "t"
+   ],
+   "bub": [
+    "t",
+    "A few settings",
+    "good"
+   ],
+   "m": [
+    "One",
+    "Some",
+    "None"
+   ],
+   "src": "At the top, between two lines that say ---, is the frontmatter: a few settings.",
+   "d": "At the top of the file, between two lines that say ---, is the frontmatter: a few settings.",
+   "dsrc": [
+    "At the top, between two lines that say ---, is the frontmatter: a few settings."
+   ],
+   "deep": [
+    {
+     "h": "What frontmatter looks like",
+     "code": "---\nname: meeting-notes\ndescription: Turns meeting notes into a short summary with decisions and owners. Use when the user shares notes or a transcript.\n---\n\nThe body starts here, in plain text.",
+     "after": "Frontmatter sits between the two lines of three dashes. Everything after the second line is the body."
+    },
+    {
+     "h": "Why settings and instructions are split",
+     "p": "The agent reads the settings of every skill at the start, because they are short. It reads the body only after a skill is chosen. If the two were mixed together, the agent would have to read all the long instructions just to find the names. The split keeps the start small.",
+     "src": [
+      "At the top, between two lines that say ---, is the frontmatter:"
+     ]
+    },
+    {
+     "h": "The optional fields",
+     "li": [
+      "license - says how others may use the skill.",
+      "compatibility - says what the skill needs, such as a program or a network. It has a limit of 500 characters.",
+      "metadata - a small map for anything else, such as an author or a version.",
+      "allowed-tools - a list of tools the skill may use, written as one line with spaces between the names. It is experimental, and agents treat it differently."
+     ],
+     "src": [
+      "allowed-tools is a list of tools the skill may use, written as one line of text with spaces between the names."
+     ]
+    },
+    {
+     "h": "Specs change, so read the current one",
+     "p": "The rules in this lesson are the ones at the time of writing. Before you build something real, read the current version at agentskills.io. A reference checker from the same project can also validate a skill for you.",
+     "src": [
+      "Specs change, so when you build something real, read the current version at agentskills.io."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Instructions below",
+   "p": "The body, in plain text.",
+   "on": [
+    "m",
+    "b"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "pk": [
+    "m",
+    "b"
+   ],
+   "bub": [
+    "b",
+    "Your instructions",
+    "good"
+   ],
+   "m": [
+    "One",
+    "Some",
+    "None"
+   ],
+   "src": "Below it is the body: your instructions, in plain text.",
+   "d": "Below the frontmatter is the body: your instructions, in plain text.",
+   "dsrc": [
+    "Below it is the body: your instructions, in plain text."
+   ],
+   "deep": [
+    {
+     "h": "The body is yours",
+     "p": "The frontmatter has strict rules. The body is where your own way of working goes: the steps, the format and the mistakes to avoid. Lesson 4 is about writing it well.",
+     "src": [
+      "Below it is the body: your instructions, in plain text."
+     ]
+    },
+    {
+     "h": "What a good body will contain",
+     "li": [
+      "The steps, in the order you want them done.",
+      "The format of the result.",
+      "The mistakes to warn about.",
+      "A pointer to a longer file in references/ when the detail is too long for the body."
+     ]
+    },
+    {
+     "h": "Keep long material out of the body",
+     "p": "A long guide inside the body is read every time the skill loads, even when the job does not need it. Put it in references/ and say in the body when to open it. The body stays short and the detail is still one step away.",
+     "src": [
+      "for longer notes the skill can read when needed,"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Two required fields",
+   "p": "Name and description.",
+   "on": [
+    "t",
+    "c"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "pk": [
+    "t",
+    "c"
+   ],
+   "bub": [
+    "c",
+    "Name: 64 characters",
+    "good"
+   ],
+   "m": [
+    "One",
+    "Two",
+    "Some"
+   ],
+   "src": "at most 64 characters, only lowercase letters, digits and hyphens",
+   "d": "The name has at most 64 characters, only lowercase letters, digits and hyphens, and it must match the folder name.",
+   "dsrc": [
+    "at most 64 characters, only lowercase letters, digits and hyphens"
+   ],
+   "deep": [
+    {
+     "h": "The name rules, one by one",
+     "li": [
+      "At most 64 characters.",
+      "Only lowercase letters, digits and hyphens.",
+      "No hyphen at the start or at the end.",
+      "No two hyphens in a row.",
+      "It must match the name of the folder."
+     ],
+     "after": "Good: pdf-tools, release-notes. Not good: PDF_Tools (capital letters and an underscore), -pdf (hyphen at the start), pdf--tools (two hyphens), and any name longer than 64 characters.",
+     "src": [
+      "at most 64 characters, only lowercase letters, digits and hyphens, no hyphen at the start or the end, and no two hyphens in a row."
+     ]
+    },
+    {
+     "h": "The description rules",
+     "p": "The description may have at most 1,024 characters. It says what the skill does and when to use it. The next lesson shows why this one field decides whether the skill is ever used.",
+     "src": [
+      "at most 1,024 characters."
+     ]
+    },
+    {
+     "h": "A name that does not match its folder",
+     "p": "A second developer has a folder named pdf-tools, but inside the file the name says PDF_Tools. Some agents quietly skip a skill like that. There is no warning on screen, so the skill just looks broken. A one-second check would have caught it.",
+     "src": [
+      "Some agents quietly skip a skill like that."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The checker reads both",
+   "p": "Errors and warnings.",
+   "on": [
+    "b",
+    "c"
+   ],
+   "ed": [
+    "e5"
+   ],
+   "pk": [
+    "b",
+    "c"
+   ],
+   "bub": [
+    "c",
+    "Errors and warnings",
+    ""
+   ],
+   "m": [
+    "One",
+    "Two",
+    "Some"
+   ],
+   "src": "A checker that runs in a second saves you the hour that the first developer lost.",
+   "d": "A broken skill often fails silently, so a checker that runs in a second saves you a lot of time.",
+   "dsrc": [
+    "A checker that runs in a second saves you the hour that the first developer lost."
+   ],
+   "deep": [
+    {
+     "h": "Check early",
+     "p": "A checker that runs in a second saves the hour the first developer lost. A checker has a simple job.",
+     "li": [
+      "Read the SKILL.md file.",
+      "Split it into frontmatter and body.",
+      "Apply the rules.",
+      "Say each problem in plain words."
+     ],
+     "ordered": true,
+     "src": [
+      "A checker that runs in a second saves you the hour that the first developer lost."
+     ]
+    },
+    {
+     "h": "Error or warning?",
+     "li": [
+      "An error means the skill is broken. It must be fixed.",
+      "A warning means the skill works but is weak.",
+      "An unknown field such as colour: red is only a warning. Some agents ignore fields they do not know, and some may refuse the skill, so it is worth a look but not a stop."
+     ],
+     "src": [
+      "an error means the skill is broken, and a warning means it works but is weak."
+     ]
+    },
+    {
+     "h": "Test your checker with broken skills",
+     "p": "Write three skills that are broken on purpose, each for a different reason: a wrong file name, a wrong name, a missing description. Each one should fail with a different message. Then fix them one at a time and check again. Notice which error was easiest to fix, and which was easiest to miss by eye. Those are the ones that will fool you later."
+    },
+    {
+     "h": "Following the format is not enough",
+     "p": "A skill that follows every rule can still be useless. The agent decides to use a skill by reading one thing, the description. That is the next lesson.",
+     "src": [
+      "a skill that follows the format can still be useless, because the agent has to decide to use it, and it decides by reading one thing:"
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "The folder is pdf-tools but the name field says PDF_Tools. What happens?",
+   "o": [
+    "It works",
+    "It is an error: wrong characters and no match",
+    "It is a warning only"
+   ],
+   "ok": 1,
+   "why": "The name must use lowercase letters, digits and single hyphens, and match the folder name."
+  },
+  {
+   "q": "What is an error and what is a warning in the checker?",
+   "o": [
+    "Error: broken. Warning: works but weak",
+    "They mean the same",
+    "Error: slow. Warning: fast"
+   ],
+   "ok": 0,
+   "why": "An error means the skill is broken. A warning means it works but is weak."
+  },
+  {
+   "q": "Where does a long reference note belong?",
+   "o": [
+    "In the name",
+    "In a references folder",
+    "In the license field"
+   ],
+   "ok": 1,
+   "why": "An optional references folder holds longer notes the skill can read when needed."
+  }
+ ],
+ "terms": [
+  {
+   "w": "Frontmatter",
+   "d": "The settings at the top of SKILL.md, between two lines of three dashes.",
+   "src": "is the frontmatter: a few settings."
+  },
+  {
+   "w": "Body",
+   "d": "Everything below the frontmatter: your instructions, in plain text.",
+   "src": "Below it is the body: your instructions, in plain text."
+  },
+  {
+   "w": "Name",
+   "d": "A required field. At most 64 characters, only lowercase letters, digits and hyphens, and it must match the folder name.",
+   "src": "at most 64 characters, only lowercase letters, digits and hyphens, no hyphen at the start or the end, and no two hyphens in a row."
+  },
+  {
+   "w": "Description",
+   "d": "A required field of at most 1,024 characters. It says what the skill does and when to use it.",
+   "src": "It says what the skill does and when to use it."
+  },
+  {
+   "w": "Error and warning",
+   "d": "An error means the skill is broken. A warning means it works but is weak.",
+   "src": "an error means the skill is broken, and a warning means it works but is weak."
+  }
+ ]
+}

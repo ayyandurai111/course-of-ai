@@ -1,0 +1,435 @@
+{
+ "t": "Improve the Answer Step by Step",
+ "sub": "Say which parts must stay the same.",
+ "min": 5,
+ "learn": [
+  "Vague no: Not good",
+  "Point: The opening",
+  "Ask: Start with date"
+ ],
+ "ml": [
+  "Context",
+  "Clarity",
+  "Risk"
+ ],
+ "N": {
+  "b0": [
+   80,
+   80,
+   "cross",
+   "Vague no",
+   "yel"
+  ],
+  "b1": [
+   230,
+   220,
+   "r",
+   "Point",
+   "blue"
+  ],
+  "b2": [
+   380,
+   80,
+   "p",
+   "Ask",
+   "org"
+  ],
+  "b3": [
+   520,
+   220,
+   "lock",
+   "Keep",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Vague no",
+   "p": "Saying it is not good gives no direction.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Not good",
+    ""
+   ],
+   "m": [
+    "Low",
+    "Low",
+    "High"
+   ],
+   "src": "Saying it is not good gives no direction.",
+   "d": "Saying it is not good gives no direction.",
+   "dsrc": [
+    "Saying it is not good gives no direction."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "Hari says \"not good, redo\" three times. Each new version is different and still not right.",
+     "src": [
+      "Hari says \"not good, redo\" three times. Each new version is different and still not right."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "Draft first. Claude 101 says to treat your first prompt as the start of a conversation. Read the first draft, note what works and refine.",
+      "Be specific. Give feedback such as which paragraphs to cut and what to change. Vague feedback gives vague changes."
+     ],
+     "src": [
+      "Draft first. Claude 101 says to treat your first prompt as the start of a conversation. Read the first draft, note what works and refine.",
+      "Be specific. Give feedback such as which paragraphs to cut and what to change. Vague feedback gives vague changes."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Method. Change one thing at a time: point to the part, say the fix, say what stays.",
+      "Worked example (made up). Hari writes: Keep the list of five items. Replace the opening line with the new date, 3 June. Cut the last paragraph. The next version is close."
+     ],
+     "src": [
+      "Method. Change one thing at a time: point to the part, say the fix, say what stays.",
+      "Worked example (made up). Hari writes: Keep the list of five items. Replace the opening line with the new date, 3 June. Cut the last paragraph. The next version is close."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Point",
+   "p": "Point to the exact part that is wrong.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "The opening",
+    ""
+   ],
+   "m": [
+    "Some",
+    "Fair",
+    "Medium"
+   ],
+   "src": "Point to the exact part that is wrong.",
+   "d": "Point to the exact part that is wrong.",
+   "dsrc": [
+    "Point to the exact part that is wrong."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Reset when needed. If the conversation has drifted, start a new chat with a clearer prompt."
+     ],
+     "src": [
+      "Reset when needed. If the conversation has drifted, start a new chat with a clearer prompt."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Common mistake. Saying redo or not good, so the AI changes everything.",
+      "Ask yourself. Did I say what to keep, what to change and why?"
+     ],
+     "src": [
+      "Common mistake. Saying redo or not good, so the AI changes everything.",
+      "Ask yourself. Did I say what to keep, what to change and why?"
+     ]
+    },
+    {
+     "h": "The demo",
+     "li": [
+      "Weak: Not good, redo.",
+      "Strong: Keep the bullet list. Change the opening: start with the new date, not with an apology. Cut the last line."
+     ],
+     "src": [
+      "Weak: Not good, redo.",
+      "Strong: Keep the bullet list. Change the opening: start with the new date, not with an apology. Cut the last line."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Ask",
+   "p": "Say what you want in its place.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Start with date",
+    ""
+   ],
+   "m": [
+    "Good",
+    "Clear",
+    "Lower"
+   ],
+   "src": "Say what you want in its place.",
+   "d": "Say what you want in its place.",
+   "dsrc": [
+    "Say what you want in its place."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Small test set. The lesson suggests gathering 5 to 10 examples of a task you do regularly. Run your prompts on them and compare with your own versions."
+     ],
+     "src": [
+      "Small test set. The lesson suggests gathering 5 to 10 examples of a task you do regularly. Run your prompts on them and compare with your own versions."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Red flags. Three versions in a row that are all different and all wrong. Stop and rewrite the prompt.",
+      "Variation: tone. Say which sentence feels too stiff and give a warmer version of that one sentence."
+     ],
+     "src": [
+      "Red flags. Three versions in a row that are all different and all wrong. Stop and rewrite the prompt.",
+      "Variation: tone. Say which sentence feels too stiff and give a warmer version of that one sentence."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Take one draft through three rounds of feedback. Save round one and round three, plus your three messages.",
+     "src": [
+      "Your turn: Take one draft through three rounds of feedback. Paste round one and round three, plus your three messages."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: One clear change per message is easy to check.",
+     "src": [
+      "Hint if stuck: One clear change per message is easy to check."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Keep",
+   "p": "Say which parts must stay the same.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Keep the rest",
+    ""
+   ],
+   "m": [
+    "Strong",
+    "Clear",
+    "Low"
+   ],
+   "src": "Say which parts must stay the same.",
+   "d": "Say which parts must stay the same.",
+   "dsrc": [
+    "Say which parts must stay the same."
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Learn from gaps. In the lesson's example, naming the program type fixed a missed result. The user then added that detail to future prompts."
+     ],
+     "src": [
+      "Learn from gaps. In the lesson's example, naming the program type fixed a missed result. The user then added that detail to future prompts."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Mini-exercise. Take a draft you dislike. Write one feedback message with a keep, a change and a reason.",
+      "Checklist. Part named, replacement named, keep list given, new chat if drifted."
+     ],
+     "src": [
+      "Mini-exercise. Take a draft you dislike. Write one feedback message with a keep, a change and a reason.",
+      "Checklist. Part named, replacement named, keep list given, new chat if drifted."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "Each message names a part",
+      "Each says what is wanted",
+      "Good parts were protected"
+     ],
+     "src": [
+      "Each message names a part",
+      "Each says what is wanted",
+      "Good parts were protected"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: your three best feedback lines.",
+     "src": [
+      "Keep in your work kit: your three best feedback lines."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Which feedback is best?",
+   "o": [
+    "Redo it",
+    "Keep the list, but open with the new date",
+    "This is bad"
+   ],
+   "ok": 1,
+   "why": "It says what stays and what changes."
+  },
+  {
+   "q": "Why say which parts to keep?",
+   "o": [
+    "So the reply is longer",
+    "So the chat closes",
+    "So good parts are not lost"
+   ],
+   "ok": 2,
+   "why": "So good parts are not lost."
+  }
+ ],
+ "sk": {
+  "tpl": "cycle",
+  "N": [
+   [
+    "Vague no",
+    "yel",
+    "Not good"
+   ],
+   [
+    "Point",
+    "blue",
+    "The opening"
+   ],
+   [
+    "Ask",
+    "org",
+    "Start with date"
+   ],
+   [
+    "Keep",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Not good",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "The opening",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Start with date",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2,
+     3
+    ],
+    "pk": [
+     2,
+     3
+    ],
+    "tag": [
+     3,
+     "Keep the rest",
+     ""
+    ]
+   }
+  ]
+ }
+}

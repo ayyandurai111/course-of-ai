@@ -1,0 +1,643 @@
+{
+ "t": "Boosting (XGBoost, LightGBM, CatBoost, AdaBoost)",
+ "sub": "Fix the leftover errors step by step",
+ "min": 12,
+ "learn": [
+  "Residual",
+  "Learning rate",
+  "Libraries"
+ ],
+ "ml": [
+  "Start",
+  "Round 1",
+  "Round 2"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "r",
+   "Sequence",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "d",
+   "Start",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "q",
+   "Residual",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "a",
+   "Steps",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "m",
+   "Family",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "star",
+   "Used",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "One after another",
+   "p": "Boosting builds models in order, and each new one works on what is still wrong.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Each fixes the last",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Boosting builds models in order, and each new one works on what is still wrong.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Model 1",
+     "Its errors",
+     "Model 2",
+     "Its errors"
+    ]
+   },
+   "deep": [
+    {
+     "h": "One after another",
+     "p": "Boosting builds models in order, and each new one works on what is still wrong. Bagging by contrast builds them independently."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "Start simple",
+   "p": "Our three delivery times are 10, 14 and 18 minutes.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Predict the mean, 14",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Our three delivery times are 10, 14 and 18 minutes.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "row 1",
+      "v": [
+       {
+        "n": "actual",
+        "v": 10,
+        "c": "good"
+       },
+       {
+        "n": "start",
+        "v": 14,
+        "c": "pred"
+       }
+      ]
+     },
+     {
+      "l": "row 2",
+      "v": [
+       {
+        "n": "actual",
+        "v": 14,
+        "c": "good"
+       },
+       {
+        "n": "start",
+        "v": 14,
+        "c": "pred"
+       }
+      ]
+     },
+     {
+      "l": "row 3",
+      "v": [
+       {
+        "n": "actual",
+        "v": 18,
+        "c": "good"
+       },
+       {
+        "n": "start",
+        "v": 14,
+        "c": "pred"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Start simple",
+     "p": "Our three delivery times are 10, 14 and 18 minutes. The first prediction is their mean, 14."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "Fit the residuals",
+   "p": "A residual is the actual value minus the prediction, here −4, 0 and 4.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Leftovers: −4, 0, 4",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A residual is the actual value minus the prediction, here −4, 0 and 4.",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Residuals",
+      "cols": [
+       "actual",
+       "predicted",
+       "left"
+      ],
+      "rows": [
+       [
+        10,
+        14,
+        -4
+       ],
+       [
+        14,
+        14,
+        0
+       ],
+       [
+        18,
+        14,
+        4
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Fit the residuals",
+     "p": "A residual is the actual value minus the prediction, here −4, 0 and 4. A small tree learns to predict these leftovers."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "Take small steps",
+   "p": "Only part of each correction is added, set by the learning rate.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "11, 14, 17",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Only part of each correction is added, set by the learning rate.",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Predictions",
+      "cols": [
+       "actual",
+       "round 1",
+       "round 2"
+      ],
+      "rows": [
+       [
+        10,
+        12,
+        11
+       ],
+       [
+        14,
+        14,
+        14
+       ],
+       [
+        18,
+        16,
+        17
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Take small steps",
+     "p": "Only part of each correction is added, set by the learning rate. With rate 0.5 the predictions become 12, 14, 16 and after another round 11, 14, 17."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "The family",
+   "p": "AdaBoost gives more weight to rows it got wrong.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "Fast boosting libraries",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "AdaBoost gives more weight to rows it got wrong.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "XGBoost",
+      "l": [
+       "Regularised"
+      ],
+      "a": "Widely used",
+      "c": "yel"
+     },
+     {
+      "h": "LightGBM",
+      "l": [
+       "Fast on large data"
+      ],
+      "a": "Leaf-wise",
+      "c": "blue"
+     },
+     {
+      "h": "CatBoost",
+      "l": [
+       "Categories"
+      ],
+      "a": "Less encoding",
+      "c": "org"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "The family",
+     "p": "AdaBoost gives more weight to rows it got wrong. XGBoost, LightGBM and CatBoost are fast gradient boosting libraries, and CatBoost has special handling for categories."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "Gradient boosting is often among the strongest choices for table data.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Strong on tables",
+    ""
+   ],
+   "m": [
+    "14",
+    "12,14,16",
+    "11,14,17"
+   ],
+   "src": "Gradient boosting is often among the strongest choices for table data.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Risk",
+      "l": [
+       "Credit, fraud"
+      ],
+      "a": "Boosting",
+      "c": "yel"
+     },
+     {
+      "h": "Demand",
+      "l": [
+       "Sales forecast"
+      ],
+      "a": "Boosting",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "Gradient boosting is often among the strongest choices for table data."
+    }
+   ]
+  },
+  {
+   "t": "Two rounds",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "14",
+    "12,14,16",
+    "11,14,17"
+   ],
+   "src": "Round 1: 14 + 0.5 × (−4) = 12, 14 + 0 = 14, 14 + 0.5 × 4 = 16",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Errors",
+      "cols": [
+       "stage",
+       "residuals",
+       "squared sum"
+      ],
+      "rows": [
+       [
+        "start",
+        "-4, 0, 4",
+        32
+       ],
+       [
+        "round 1",
+        "-2, 0, 2",
+        8
+       ],
+       [
+        "round 2",
+        "-1, 0, 1",
+        2
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Two rounds",
+     "li": [
+      "Round 1: 14 + 0.5 × (−4) = 12, 14 + 0 = 14, 14 + 0.5 × 4 = 16",
+      "New residuals: −2, 0, 2",
+      "Round 2: 12 + 0.5 × (−2) = 11, 14, 16 + 0.5 × 2 = 17",
+      "Squared error sum goes 32, then 8, then 2"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The formula",
+   "p": "Add a fraction of the new tree’s output to the current prediction.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "One line, same steps",
+    ""
+   ],
+   "m": [
+    "14",
+    "12,14,16",
+    "11,14,17"
+   ],
+   "src": "F_new = F_old + η × h.",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "F_new",
+      "rhs": "F_old + η × h"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "F_new = updated prediction. 12 for row 1.",
+      "F_old = current prediction. 14.",
+      "η = learning rate. 0.5.",
+      "h = new tree’s output. −4 for row 1."
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Add a fraction of the new tree’s output to the current prediction."
+    }
+   ]
+  },
+  {
+   "t": "Formula explanation",
+   "p": "One line for each symbol, with the lesson numbers.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Open each symbol",
+    ""
+   ],
+   "m": [
+    "14",
+    "12,14,16",
+    "11,14,17"
+   ],
+   "src": "F_new = updated prediction (read as: F new).",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "F_new",
+      "n": "updated prediction",
+      "r": "F new",
+      "d": "The prediction after adding the new tree. For row 1 it is 12"
+     },
+     {
+      "s": "F_old",
+      "n": "current prediction",
+      "r": "F old",
+      "d": "The prediction before this round. For row 1 it is 14, the average of the three targets"
+     },
+     {
+      "s": "η",
+      "n": "learning rate",
+      "r": "eta",
+      "d": "How much of the new tree we trust. A small η makes safe, slow steps. Here η = 0.5"
+     },
+     {
+      "s": "h",
+      "n": "output of the new tree",
+      "d": "The tree is trained to predict the current mistakes (the residuals). For row 1 it says −4, meaning the prediction is 4 too high"
+     },
+     {
+      "s": "η × h",
+      "n": "the step",
+      "d": "The correction added this round. 0.5 × (−4) = −2, so 14 + (−2) = 12"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "F_new = updated prediction (read as: F new). The prediction after adding the new tree. For row 1 it is 12",
+      "F_old = current prediction (read as: F old). The prediction before this round. For row 1 it is 14, the average of the three targets",
+      "η = learning rate (read as: eta). How much of the new tree we trust. A small η makes safe, slow steps. Here η = 0.5",
+      "h = output of the new tree. The tree is trained to predict the current mistakes (the residuals). For row 1 it says −4, meaning the prediction is 4 too high",
+      "η × h = the step. The correction added this round. 0.5 × (−4) = −2, so 14 + (−2) = 12"
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Add a fraction of the new tree’s output to the current prediction."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Actual 20, prediction 15. Residual?",
+   "o": [
+    "−5",
+    "5",
+    "35",
+    "15"
+   ],
+   "ok": 1,
+   "why": "20 − 15 = 5."
+  },
+  {
+   "q": "Boosting builds models",
+   "o": [
+    "without data",
+    "all at once independently",
+    "one after another",
+    "only once"
+   ],
+   "ok": 2,
+   "why": "Each uses earlier errors."
+  },
+  {
+   "q": "Too many rounds can",
+   "o": [
+    "delete rows",
+    "remove features",
+    "never harm",
+    "overfit"
+   ],
+   "ok": 3,
+   "why": "Stop using validation results."
+  }
+ ]
+}

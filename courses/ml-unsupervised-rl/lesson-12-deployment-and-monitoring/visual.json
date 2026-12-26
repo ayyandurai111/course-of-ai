@@ -1,0 +1,619 @@
+{
+ "t": "Using the Model and Monitoring (Data Drift)",
+ "sub": "Keeping a live model healthy",
+ "min": 12,
+ "learn": [
+  "Deployment",
+  "Data drift",
+  "PSI"
+ ],
+ "ml": [
+  "Train mix",
+  "Live mix",
+  "PSI"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "d",
+   "Deploy",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "timer",
+   "Drift",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "a",
+   "Compare",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "o",
+   "Act",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "star",
+   "Used",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "a",
+   "Calculate",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "Putting a model to work",
+   "p": "Deployment means making a model available to real users.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Batch or online",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Deployment means making a model available to real users.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Batch",
+      "l": [
+       "Score many rows"
+      ],
+      "a": "Nightly reports",
+      "c": "yel"
+     },
+     {
+      "h": "Online",
+      "l": [
+       "One request"
+      ],
+      "a": "Instant answer",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Putting a model to work",
+     "p": "Deployment means making a model available to real users. It can score in batches, for example each night, or answer one request at a time through a service."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "The world changes",
+   "p": "Data drift means live inputs no longer look like training inputs.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Silent decline",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Data drift means live inputs no longer look like training inputs.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Training data",
+     "Deploy",
+     "Customers change",
+     "Quality drops"
+    ]
+   },
+   "deep": [
+    {
+     "h": "The world changes",
+     "p": "Data drift means live inputs no longer look like training inputs. Concept drift means the link between inputs and the right answer has changed. Either can make a good model worse without any error message."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "Compare two distributions",
+   "p": "A shop splits order value into low, mid and high.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Low fell, high rose",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A shop splits order value into low, mid and high.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "Low",
+      "v": [
+       {
+        "n": "train",
+        "v": 50,
+        "c": "act"
+       },
+       {
+        "n": "live",
+        "v": 20,
+        "c": "pred"
+       }
+      ]
+     },
+     {
+      "l": "Mid",
+      "v": [
+       {
+        "n": "train",
+        "v": 30,
+        "c": "act"
+       },
+       {
+        "n": "live",
+        "v": 30,
+        "c": "pred"
+       }
+      ]
+     },
+     {
+      "l": "High",
+      "v": [
+       {
+        "n": "train",
+        "v": 20,
+        "c": "act"
+       },
+       {
+        "n": "live",
+        "v": 50,
+        "c": "pred"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Compare two distributions",
+     "p": "A shop splits order value into low, mid and high. In training the shares were 50, 30 and 20 percent. Live they are 20, 30 and 50 percent."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "What to watch and do",
+   "p": "Watch input shares, prediction shares, errors once true answers arrive, and service speed.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "Check, retrain, compare",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Watch input shares, prediction shares, errors once true answers arrive, and service speed.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Alert",
+     "Check pipeline",
+     "Retrain",
+     "Compare",
+     "Release or roll back"
+    ]
+   },
+   "deep": [
+    {
+     "h": "What to watch and do",
+     "p": "Watch input shares, prediction shares, errors once true answers arrive, and service speed. When drift is found, check the data pipeline first, then retrain on recent data and keep the old model ready to restore."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "Monitoring is needed for every live model, such as demand forecasts, fraud scores and recommendations.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "Every live model",
+    ""
+   ],
+   "m": [
+    "50/30/20",
+    "20/30/50",
+    "0.55"
+   ],
+   "src": "Monitoring is needed for every live model, such as demand forecasts, fraud scores and recommendations.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Answers late",
+      "l": [
+       "Loan default"
+      ],
+      "a": "Watch inputs",
+      "c": "yel"
+     },
+     {
+      "h": "Answers fast",
+      "l": [
+       "Clicks"
+      ],
+      "a": "Watch errors",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "Monitoring is needed for every live model, such as demand forecasts, fraud scores and recommendations."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Term for each bin",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "50/30/20",
+    "20/30/50",
+    "0.55"
+   ],
+   "src": "Low: (0.2 − 0.5) × ln(0.2 ÷ 0.5) = −0.3 × −0.916 = 0.275",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Bins",
+      "cols": [
+       "bin",
+       "train",
+       "live",
+       "term"
+      ],
+      "rows": [
+       [
+        "low",
+        "0.5",
+        "0.2",
+        "0.275"
+       ],
+       [
+        "mid",
+        "0.3",
+        "0.3",
+        "0"
+       ],
+       [
+        "high",
+        "0.2",
+        "0.5",
+        "0.275"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Term for each bin",
+     "li": [
+      "Low: (0.2 − 0.5) × ln(0.2 ÷ 0.5) = −0.3 × −0.916 = 0.275",
+      "Mid: (0.3 − 0.3) × ln(1) = 0",
+      "High: (0.5 − 0.2) × ln(0.5 ÷ 0.2) = 0.3 × 0.916 = 0.275"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Add and decide",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "50/30/20",
+    "20/30/50",
+    "0.55"
+   ],
+   "src": "PSI = 0.275 + 0 + 0.275 = 0.55",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Decision",
+      "cols": [
+       "PSI",
+       "action"
+      ],
+      "rows": [
+       [
+        "below 0.1",
+        "keep watching"
+       ],
+       [
+        "0.1 to 0.25",
+        "look closer"
+       ],
+       [
+        "above 0.25",
+        "investigate"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Add and decide",
+     "li": [
+      "PSI = 0.275 + 0 + 0.275 = 0.55",
+      "0.55 is above 0.25, so this is a large shift",
+      "Investigate before trusting new predictions"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The formula",
+   "p": "For each bin multiply the change in share by the natural log of the share ratio, then add the bins.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "One line, same steps",
+    ""
+   ],
+   "m": [
+    "50/30/20",
+    "20/30/50",
+    "0.55"
+   ],
+   "src": "PSI = Σ (live − train) × ln(live ÷ train).",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "PSI",
+      "rhs": "Σ (live − train) × ln(live ÷ train)"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "PSI = population stability index. Size of the shift. Here 0.55. Common rule of thumb: below 0.1 stable, above 0.25 large. It also depends on sample size.",
+      "Σ = summation. 0.27 + 0 + 0.27.",
+      "live = live share. Low bin: 0.2.",
+      "train = training share. Low bin: 0.5.",
+      "ln = natural logarithm. ln(1) = 0, so an unchanged bin adds nothing."
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "For each bin multiply the change in share by the natural log of the share ratio, then add the bins."
+    }
+   ]
+  },
+  {
+   "t": "Formula explanation",
+   "p": "One line for each symbol, with the lesson numbers.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Open each symbol",
+    ""
+   ],
+   "m": [
+    "50/30/20",
+    "20/30/50",
+    "0.55"
+   ],
+   "src": "PSI = population stability index (read as: P S I).",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "PSI",
+      "n": "population stability index",
+      "r": "P S I",
+      "d": "One number for how much a feature's distribution moved. Here 0.55. Common rule of thumb: below 0.1 stable, above 0.25 a large shift; it also depends on sample size"
+     },
+     {
+      "s": "Σ",
+      "n": "summation",
+      "r": "sigma",
+      "d": "Add the term of every bin: 0.275 + 0 + 0.275 = 0.55"
+     },
+     {
+      "s": "live",
+      "n": "live share",
+      "d": "The share of today's data that falls in a bin. Low bin: 0.2"
+     },
+     {
+      "s": "train",
+      "n": "training share",
+      "d": "The share of the training data in the same bin. Low bin: 0.5"
+     },
+     {
+      "s": "ln",
+      "n": "natural logarithm",
+      "r": "L N",
+      "d": "Measures how many times bigger one share is than the other. ln(1) = 0, so an unchanged bin adds nothing. ln(0.2 ÷ 0.5) = −0.916"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "PSI = population stability index (read as: P S I). One number for how much a feature's distribution moved. Here 0.55. Common rule of thumb: below 0.1 stable, above 0.25 a large shift; it also depends on sample size",
+      "Σ = summation (read as: sigma). Add the term of every bin: 0.275 + 0 + 0.275 = 0.55",
+      "live = live share. The share of today's data that falls in a bin. Low bin: 0.2",
+      "train = training share. The share of the training data in the same bin. Low bin: 0.5",
+      "ln = natural logarithm (read as: L N). Measures how many times bigger one share is than the other. ln(1) = 0, so an unchanged bin adds nothing. ln(0.2 ÷ 0.5) = −0.916"
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "For each bin multiply the change in share by the natural log of the share ratio, then add the bins."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Inputs shift but no true answers have arrived. What can you watch?",
+   "o": [
+    "Input distributions",
+    "Nothing",
+    "Profit only",
+    "Accuracy"
+   ],
+   "ok": 0,
+   "why": "Distributions need no answers."
+  },
+  {
+   "q": "PSI of 0.55 is",
+   "o": [
+    "stable",
+    "a large shift",
+    "impossible",
+    "zero"
+   ],
+   "ok": 1,
+   "why": "It is well above 0.25."
+  },
+  {
+   "q": "What should you check first after a drift alert?",
+   "o": [
+    "Add layers",
+    "Lower the threshold",
+    "The data pipeline",
+    "Delete the model"
+   ],
+   "ok": 2,
+   "why": "A broken column can look like drift."
+  }
+ ]
+}

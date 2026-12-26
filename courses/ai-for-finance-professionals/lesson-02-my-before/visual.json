@@ -1,0 +1,442 @@
+{
+ "t": "Your Finance Work, With an AI Helper",
+ "sub": "When you give your own sources and rules, the answer can fit your finance work.",
+ "min": 5,
+ "learn": [
+  "Numbers: Reads numbers",
+  "Guesses: Writes a likely story",
+  "Rules: Your own rules"
+ ],
+ "ml": [
+  "Evidence",
+  "Checks",
+  "Risk"
+ ],
+ "N": {
+  "b0": [
+   70,
+   160,
+   "g",
+   "Numbers",
+   "yel"
+  ],
+  "b1": [
+   220,
+   160,
+   "boom",
+   "Guesses",
+   "blue"
+  ],
+  "b2": [
+   370,
+   160,
+   "p",
+   "Rules",
+   "org"
+  ],
+  "b3": [
+   520,
+   160,
+   "a",
+   "Sign-off",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Numbers",
+   "p": "The AI can read the numbers you paste.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Reads numbers",
+    ""
+   ],
+   "m": [
+    "Low",
+    "Low",
+    "High"
+   ],
+   "src": "The AI can read the numbers you paste.",
+   "d": "It cannot know why they moved.",
+   "dsrc": [
+    "It cannot know why they moved."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "Anitha pastes three lines of budget against actual into an AI chat and types \"write variance commentary\". The reply is neat. It says Travel rose because of more client visits and higher fares. Nobody told the AI that. It guessed.",
+     "src": [
+      "Anitha pastes three lines of budget against actual into an AI chat and types \"write variance commentary\". The reply is neat. It says Travel rose because of more client visits and higher fares. Nobody told the AI that. It guessed."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "Your own access. Anthropic's finance tutorial says Claude works through your own account. In each connected tool it has the same access you have.",
+      "Test on a closed month. The tutorial suggests a first run on a month you already closed, where you know the reasons. Leave that month's approved commentary out of the project."
+     ],
+     "src": [
+      "Your own access. Anthropic's finance tutorial says Claude works through your own account. In each connected tool it has the same access you have.",
+      "Test on a closed month. The tutorial suggests a first run on a month you already closed, where you know the reasons. Leave that month's approved commentary out of the project."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Method. Before you prompt, write three lines: the numbers you will paste, the rules you will state, and who signs off. If one line is empty, fix that first.",
+      "Worked example (made up). Anitha pastes Travel: budget 40,000, actual 46,000. That is +6,000, or +15%. With her rule \"material over 10% or 5,000\", it is material. She asks for \"To confirm\" next to the reason.",
+      "Common mistake. Asking for commentary and reading only whether it sounds good. A smooth text can hide a reason nobody gave. Look for every \"because\" and ask where it came from."
+     ],
+     "src": [
+      "Method. Before you prompt, write three lines: the numbers you will paste, the rules you will state, and who signs off. If one line is empty, fix that first.",
+      "Worked example (made up). Anitha pastes Travel: budget 40,000, actual 46,000. That is +6,000, or +15%. With her rule \"material over 10% or 5,000\", it is material. She asks for \"To confirm\" next to the reason.",
+      "Common mistake. Asking for commentary and reading only whether it sounds good. A smooth text can hide a reason nobody gave. Look for every \"because\" and ask where it came from."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Guesses",
+   "p": "When a reason is missing, the AI fills the gap with a likely story.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Writes a likely story",
+    ""
+   ],
+   "m": [
+    "Some",
+    "Fair",
+    "Medium"
+   ],
+   "src": "When a reason is missing, the AI fills the gap with a likely story.",
+   "d": "A reviewer then reads a smooth explanation that nobody confirmed.",
+   "dsrc": [
+    "A reviewer then reads a smooth explanation that nobody confirmed."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Check in order. The tutorial gives an order: match totals to the export, then each figure to its cited row, then each explanation to the reasons you know.",
+      "Sign rule example. The tutorial's example setting says a positive variance on an expense line is unfavorable. It is an example, so set your own."
+     ],
+     "src": [
+      "Check in order. The tutorial gives an order: match totals to the export, then each figure to its cited row, then each explanation to the reasons you know.",
+      "Sign rule example. The tutorial's example setting says a positive variance on an expense line is unfavorable. It is an example, so set your own."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Ask yourself. For each sentence in the draft: did I give this fact, or did the AI add it? Mark the added ones \"To confirm\".",
+      "Red flags. Stop and check if the reply names a customer, a project or a cause you never mentioned. Also stop if the numbers in the text differ from your table."
+     ],
+     "src": [
+      "Ask yourself. For each sentence in the draft: did I give this fact, or did the AI add it? Mark the added ones \"To confirm\".",
+      "Red flags. Stop and check if the reply names a customer, a project or a cause you never mentioned. Also stop if the numbers in the text differ from your table."
+     ]
+    },
+    {
+     "h": "The demo",
+     "li": [
+      "Weak: write variance commentary",
+      "Strong: Here are Travel, Software and Marketing, budget against actual for November (made up). Draft variance commentary for my manager. Explain only what the numbers show. For any reason I did not give, write \"To confirm\". Keep it under 120 words."
+     ],
+     "src": [
+      "Weak: write variance commentary",
+      "Strong: Here are Travel, Software and Marketing, budget against actual for November (made up). Draft variance commentary for my manager. Explain only what the numbers show. For any reason I did not give, write \"To confirm\". Keep it under 120 words."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Rules",
+   "p": "Give the AI your own rules in the prompt.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Your own rules",
+    ""
+   ],
+   "m": [
+    "Good",
+    "Clear",
+    "Lower"
+   ],
+   "src": "Give the AI your own rules in the prompt.",
+   "d": "These are your materiality line, your sign rule and your format.",
+   "dsrc": [
+    "These are your materiality line, your sign rule and your format."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Sharing a project. The tutorial says sharing a project needs a Team or Enterprise plan. Anyone it is shared with can open its files, so leave out sensitive data such as payroll.",
+      "Unattended tasks. The tutorial warns against scheduling tasks that touch sensitive files, because they run without you watching."
+     ],
+     "src": [
+      "Sharing a project. The tutorial says sharing a project needs a Team or Enterprise plan. Anyone it is shared with can open its files, so leave out sensitive data such as payroll.",
+      "Unattended tasks. The tutorial warns against scheduling tasks that touch sensitive files, because they run without you watching."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Variation: cash summary. The same idea works for a cash note. Give the opening balance, the movements and your rule for what is large. Ask the AI to leave the cause blank when you did not give one.",
+      "Name the reviewer. Write the reviewer's role at the top of every draft, for example \"Reviewer: Controller (made up)\". A draft with no named reviewer is not ready."
+     ],
+     "src": [
+      "Variation: cash summary. The same idea works for a cash note. Give the opening balance, the movements and your rule for what is large. Ask the AI to leave the cause blank when you did not give one.",
+      "Name the reviewer. Write the reviewer's role at the top of every draft, for example \"Reviewer: Controller (made up)\". A draft with no named reviewer is not ready."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Think of one finance task you repeat every month, such as variance notes, a cash summary or a close update. Open a new chat with no earlier messages, ask for it the way you would today, and save the prompt and answer as \"My Before\". Use made-up numbers.",
+     "src": [
+      "Your turn: Think of one finance task you repeat every month, such as variance notes, a cash summary or a close update. Open a new chat without this course connected, ask for it the way you would today, and save the prompt and answer as \"My Before\". Use made-up numbers. Paste both here."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: No task in mind? Use the sample numbers.",
+     "src": [
+      "Hint if stuck: No task in mind? Use the sample numbers."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Sign-off",
+   "p": "The AI drafts and you decide.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "A named reviewer",
+    ""
+   ],
+   "m": [
+    "Strong",
+    "Clear",
+    "Low"
+   ],
+   "src": "The AI drafts and you decide.",
+   "d": "OpenAI's finance guide says ChatGPT does not replace finance judgment, and Anthropic's guide says you and your reviewer sign off.",
+   "dsrc": [
+    "OpenAI's finance guide says ChatGPT does not replace finance judgment, and Anthropic's guide says you and your reviewer sign off."
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Real source material. OpenAI's finance page says results are strongest when ChatGPT works from real source files and a specific, data-based request. That page does not cover data privacy, so check privacy rules separately."
+     ],
+     "src": [
+      "Real source material. OpenAI's finance page says results are strongest when ChatGPT works from real source files and a specific, data-based request. That page does not cover data privacy, so check privacy rules separately."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Mini-exercise. Take one line from the sample numbers. Write your own rule for it and two reasons you do not know. Ask the AI to draft one sentence and mark the unknown reasons.",
+      "Checklist. Before sending a draft: numbers match the table, every reason is yours, rules are stated, reviewer is named."
+     ],
+     "src": [
+      "Mini-exercise. Take one line from the sample numbers. Write your own rule for it and two reasons you do not know. Ask the AI to draft one sentence and mark the unknown reasons.",
+      "Checklist. Before sending a draft: numbers match the table, every reason is yours, rules are stated, reviewer is named."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "A real finance task was used",
+      "The prompt and answer are both saved",
+      "Only made-up names and numbers are used"
+     ],
+     "src": [
+      "A real finance task was used",
+      "The prompt and answer are both saved",
+      "Only made-up names and numbers are used"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: the My Before note.",
+     "src": [
+      "Keep in your work kit: the My Before note."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Why did Anitha's commentary contain reasons nobody gave?",
+   "o": [
+    "The AI read her manager's email",
+    "The AI had the numbers but not the reasons, so it guessed",
+    "Her table was too short"
+   ],
+   "ok": 1,
+   "why": "Without a reason in the data, the AI writes what usually appears in such notes."
+  },
+  {
+   "q": "What should the AI write when a reason is missing?",
+   "o": [
+    "A likely reason",
+    "Nothing, skip the line",
+    "\"To confirm\" next to the line"
+   ],
+   "ok": 2,
+   "why": "A missing reason should be marked, not invented."
+  }
+ ],
+ "sk": {
+  "tpl": "versus",
+  "N": [
+   [
+    "Numbers",
+    "yel",
+    "Reads numbers"
+   ],
+   [
+    "Guesses",
+    "blue",
+    "Writes a likely story"
+   ],
+   [
+    "Rules",
+    "org",
+    "Your own rules"
+   ],
+   [
+    "Sign-off",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Reads numbers",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Writes a likely story",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Your own rules",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2,
+     3
+    ],
+    "pk": [
+     2,
+     3
+    ],
+    "tag": [
+     3,
+     "A named reviewer",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

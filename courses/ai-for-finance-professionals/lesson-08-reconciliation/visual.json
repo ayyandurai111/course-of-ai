@@ -1,0 +1,442 @@
+{
+ "t": "Reconciliation: Match, Flag, Explain",
+ "sub": "Match two sources, list every exception, and prove your result by hand.",
+ "min": 5,
+ "learn": [
+  "Match: Both sides together",
+  "Exceptions: Date, amount, side",
+  "Entries: Review, never post"
+ ],
+ "ml": [
+  "Evidence",
+  "Checks",
+  "Risk"
+ ],
+ "N": {
+  "b0": [
+   70,
+   160,
+   "g",
+   "Match",
+   "yel"
+  ],
+  "b1": [
+   220,
+   160,
+   "r",
+   "Exceptions",
+   "blue"
+  ],
+  "b2": [
+   370,
+   160,
+   "p",
+   "Entries",
+   "org"
+  ],
+  "b3": [
+   520,
+   160,
+   "a",
+   "Checklist",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Match",
+   "p": "Give the AI both sides: the bank export and the ledger file.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Both sides together",
+    ""
+   ],
+   "m": [
+    "Low",
+    "Low",
+    "High"
+   ],
+   "src": "Give the AI both sides: the bank export and the ledger file.",
+   "d": "In Anthropic's example it matches each transaction and reports how many matched, how many need a new category and how many have discrepancies.",
+   "dsrc": [
+    "In Anthropic's example it matches each transaction and reports how many matched, how many need a new category and how many have discrepancies."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "Divya's bank statement shows 487095 on 30 November. Her ledger shows 464600. She has a day to explain the gap of 22495.",
+     "src": [
+      "Divya's bank statement shows 487095 on 30 November. Her ledger shows 464600. She has a day to explain the gap of 22495."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "What you need. Anthropic's example uses the Claude Desktop app with a Cowork session. Give it a folder with Work in a folder, or add single files with the plus button. The page estimates about 15 minutes.",
+      "Where files go. Anthropic says the app reads local files only while it is open, and the files are processed on Anthropic's servers."
+     ],
+     "src": [
+      "What you need. Anthropic's example uses the Claude Desktop app with a Cowork session. Give it a folder with Work in a folder, or add single files with the plus button. The page estimates about 15 minutes.",
+      "Where files go. Anthropic says the app reads local files only while it is open, and the files are processed on Anthropic's servers."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Method. Compare the two closing balances. Write the gap. List items on one side only. Mark each as timing or fix. The listed items must add up to the gap.",
+      "Worked example (made up). Divya's gap is 22,495. Items: an unrecorded bank fee of 495, a cheque not yet cleared of 20,000, and interest of 2,000 missing from the ledger. 495 plus 20,000 plus 2,000 is 22,495. The gap is explained.",
+      "Common mistake. Accepting an exceptions list that does not add up to the gap. If the sum differs, an item is missing or wrong."
+     ],
+     "src": [
+      "Method. Compare the two closing balances. Write the gap. List items on one side only. Mark each as timing or fix. The listed items must add up to the gap.",
+      "Worked example (made up). Divya's gap is 22,495. Items: an unrecorded bank fee of 495, a cheque not yet cleared of 20,000, and interest of 2,000 missing from the ledger. 495 plus 20,000 plus 2,000 is 22,495. The gap is explained.",
+      "Common mistake. Accepting an exceptions list that does not add up to the gap. If the sum differs, an item is missing or wrong."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Exceptions",
+   "p": "Ask for an exceptions list with the date, the amount, which side has it and what it probably is.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Date, amount, side",
+    ""
+   ],
+   "m": [
+    "Some",
+    "Fair",
+    "Medium"
+   ],
+   "src": "Ask for an exceptions list with the date, the amount, which side has it and what it probably is.",
+   "d": "In Anthropic's example the discrepancies were a bank fee not recorded, interest income missing and a duplicate payment.",
+   "dsrc": [
+    "In Anthropic's example the discrepancies were a bank fee not recorded, interest income missing and a duplicate payment."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "The method is not stated. The page does not give date windows, amount tolerances or duplicate rules. If you need them, ask Claude to explain its matching logic.",
+      "Example counts do not add up. In the page's sample, 128 matched plus 13 needing a category is 141, but it reports 147 transactions. It also reports 6 discrepancies and 13 journal entries. Treat it as an illustration and tie your own counts."
+     ],
+     "src": [
+      "The method is not stated. The page does not give date windows, amount tolerances or duplicate rules. If you need them, ask Claude to explain its matching logic.",
+      "Example counts do not add up. In the page's sample, 128 matched plus 13 needing a category is 141, but it reports 147 transactions. It also reports 6 discrepancies and 13 journal entries. Treat it as an illustration and tie your own counts."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Ask yourself. Which of these items needs an entry and which only needs time?",
+      "Red flags. Stop if the AI matches two different payments because the amounts look alike. Stop if it counts a transaction twice."
+     ],
+     "src": [
+      "Ask yourself. Which of these items needs an entry and which only needs time?",
+      "Red flags. Stop if the AI matches two different payments because the amounts look alike. Stop if it counts a transaction twice."
+     ]
+    },
+    {
+     "h": "The demo",
+     "li": [
+      "Weak: Reconcile these.",
+      "Strong: Below are my November bank statement lines and my ledger cash book lines (made up). Match them. List every exception with date, amount, which side has it and what you think it is. Separate items that only look late, because they appear next month, from items that need a fix. Then propose correcting journal entries for review only. Do not assume anything that is not shown. Write \"To confirm\" instead."
+     ],
+     "src": [
+      "Weak: Reconcile these.",
+      "Strong: Below are my November bank statement lines and my ledger cash book lines (made up). Match them. List every exception with date, amount, which side has it and what you think it is. Separate items that only look late, because they appear next month, from items that need a fix. Then propose correcting journal entries for review only. Do not assume anything that is not shown. Write \"To confirm\" instead."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Entries",
+   "p": "Ask for correcting journal entries as a proposal for review.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Review, never post",
+    ""
+   ],
+   "m": [
+    "Good",
+    "Clear",
+    "Lower"
+   ],
+   "src": "Ask for correcting journal entries as a proposal for review.",
+   "d": "Anthropic's example says the entries balance and use your chart of accounts IDs, and you should check both yourself.",
+   "dsrc": [
+    "Anthropic's example says the entries balance and use your chart of accounts IDs, and you should check both yourself."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Useful follow-ups. Anthropic suggests asking for the entries as a CSV for import, for a formal reconciliation summary for your records or an auditor, and for which categories needed the most adjustments.",
+      "Several months. Claude can run parallel workstreams, such as January and February together. Give it access to your output folder first so it can save results there."
+     ],
+     "src": [
+      "Useful follow-ups. Anthropic suggests asking for the entries as a CSV for import, for a formal reconciliation summary for your records or an auditor, and for which categories needed the most adjustments.",
+      "Several months. Claude can run parallel workstreams, such as January and February together. Give it access to your output folder first so it can save results there."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Sign matters. Write each exception with its sign. A fee reduces the ledger balance and interest increases it. Wrong signs can still look like they add up.",
+      "Variation: card statement. For a card account, the two sides are the card statement and the expense file. The same steps apply."
+     ],
+     "src": [
+      "Sign matters. Write each exception with its sign. A fee reduces the ledger balance and interest increases it. Wrong signs can still look like they add up.",
+      "Variation: card statement. For a card account, the two sides are the card statement and the expense file. The same steps apply."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Run the strong prompt in a new chat with no earlier messages. Then prove the AI's result yourself: start from the ledger balance, apply its exceptions, and see whether you reach the bank balance. Save the exceptions list and your proof.",
+     "src": [
+      "Your turn: Run the strong prompt in a new chat without this course connected. Then prove the AI's result yourself: start from the ledger balance, apply its exceptions, and see whether you reach the bank balance. Paste the exceptions list and your proof."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: If your proof does not reach the bank balance, an exception is missing or wrong.",
+     "src": [
+      "Hint if stuck: If your proof does not reach the bank balance, an exception is missing or wrong."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Checklist",
+   "p": "For any account, ask for a reconciliation checklist.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "A checklist to keep",
+    ""
+   ],
+   "m": [
+    "Strong",
+    "Clear",
+    "Low"
+   ],
+   "src": "For any account, ask for a reconciliation checklist.",
+   "d": "OpenAI's prompt asks for the required support, the tie-out steps, the review questions and what to do when the account does not balance.",
+   "dsrc": [
+    "OpenAI's prompt asks for the required support, the tie-out steps, the review questions and what to do when the account does not balance."
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Check the totals. Confirm that the statement's deposit and withdrawal totals match the summary. Review every entry before posting, especially duplicates and fees."
+     ],
+     "src": [
+      "Check the totals. Confirm that the statement's deposit and withdrawal totals match the summary. Review every entry before posting, especially duplicates and fees."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Mini-exercise. Make up eight bank lines and eight ledger lines with three differences. Ask for an exceptions list and check that it adds up to the gap.",
+      "Checklist. Both balances written, gap stated, each item has a side and a type, sum equals gap, entries proposed not posted, reviewer named."
+     ],
+     "src": [
+      "Mini-exercise. Make up eight bank lines and eight ledger lines with three differences. Ask for an exceptions list and check that it adds up to the gap.",
+      "Checklist. Both balances written, gap stated, each item has a side and a type, sum equals gap, entries proposed not posted, reviewer named."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "Every exception has a date, an amount and a side",
+      "Late items and fix items were kept apart",
+      "The proof reaches the bank balance"
+     ],
+     "src": [
+      "Every exception has a date, an amount and a side",
+      "Late items and fix items were kept apart",
+      "The proof reaches the bank balance"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: your reconciliation proof steps.",
+     "src": [
+      "Keep in your work kit: your reconciliation proof steps."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "What should you do with the AI's proposed correcting entries?",
+   "o": [
+    "Post them straight away",
+    "Check that they balance and review them before anyone posts",
+    "Delete them"
+   ],
+   "ok": 1,
+   "why": "The AI proposes. A person reviews and posts."
+  },
+  {
+   "q": "How do you prove a reconciliation?",
+   "o": [
+    "Ask the AI if it is right",
+    "Count the lines",
+    "Adjust one balance by the exceptions and reach the other"
+   ],
+   "ok": 2,
+   "why": "If the adjusted balance equals the other, the exceptions explain the gap."
+  }
+ ],
+ "sk": {
+  "tpl": "arc",
+  "N": [
+   [
+    "Match",
+    "yel",
+    "Both sides together"
+   ],
+   [
+    "Exceptions",
+    "blue",
+    "Date, amount, side"
+   ],
+   [
+    "Entries",
+    "org",
+    "Review, never post"
+   ],
+   [
+    "Checklist",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Both sides together",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Date, amount, side",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Review, never post",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2,
+     3
+    ],
+    "pk": [
+     2,
+     3
+    ],
+    "tag": [
+     3,
+     "A checklist to keep",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

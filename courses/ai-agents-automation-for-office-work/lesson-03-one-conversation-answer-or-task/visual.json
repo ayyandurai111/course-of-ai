@@ -1,0 +1,406 @@
+{
+ "t": "One Conversation: A Quick Answer or a Whole Task",
+ "sub": "Tell a quick question from a whole task and write a brief that names the outcome, the format and the inputs.",
+ "min": 5,
+ "learn": [
+  "Quick answer",
+  "Whole task",
+  "Files back"
+ ],
+ "ml": [
+  "Idea",
+  "Practice",
+  "Check"
+ ],
+ "N": {
+  "b0": [
+   70,
+   160,
+   "d",
+   "Quick answer",
+   "blue"
+  ],
+  "b1": [
+   220,
+   160,
+   "m",
+   "Whole task",
+   "yel"
+  ],
+  "b2": [
+   370,
+   160,
+   "r",
+   "Files back",
+   "org"
+  ],
+  "b3": [
+   520,
+   160,
+   "a",
+   "Brief it",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Quick answer",
+   "p": "Quick answer. A quick question still gets a quick answer. You do not need a special mode.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Quick answer",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Open",
+    "Open"
+   ],
+   "src": "Quick answer. A quick question still gets a quick answer. You do not need a special mode.",
+   "d": "Quick answer. A quick question still gets a quick answer. You do not need a special mode.",
+   "dsrc": [
+    "Quick answer. A quick question still gets a quick answer. You do not need a special mode."
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Where it runs. The Help Center says more involved tasks keep running in the cloud even if you close your laptop. Tasks that use files or apps on your computer need Claude Desktop open.",
+      "Several at once. The article says you can have several tasks running at the same time."
+     ],
+     "src": [
+      "Where it runs. The Help Center says more involved tasks keep running in the cloud even if you close your laptop. Tasks that use files or apps on your computer need Claude Desktop open.",
+      "Several at once. The article says you can have several tasks running at the same time."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Answer or thing? Ask yourself: do I want an answer, or a finished thing? An answer is chat. A finished thing with steps is a task.",
+      "Count the steps. If you would open two or more files or apps to do it, treat it as a task.",
+      "Do not over-delegate. Sending a one-line question as a big task wastes usage and time."
+     ],
+     "src": [
+      "Answer or thing? Ask yourself: do I want an answer, or a finished thing? An answer is chat. A finished thing with steps is a task.",
+      "Count the steps. If you would open two or more files or apps to do it, treat it as a task.",
+      "Do not over-delegate. Sending a one-line question as a big task wastes usage and time."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Whole task",
+   "p": "Whole task. Describe the outcome you want and Claude works through the steps on its own, such as searching the web, reading your files, running code and putting the result together.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Whole task",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Open"
+   ],
+   "src": "Whole task. Describe the outcome you want and Claude works through the steps on its own, such as searching the web, reading your files, running code and putting the result together.",
+   "d": "Whole task. Describe the outcome you want and Claude works through the steps on its own, such as searching the web, reading your files, running code and putting the result together.",
+   "dsrc": [
+    "Whole task. Describe the outcome you want and Claude works through the steps on its own, such as searching the web, reading your files, running code and putting the result together."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Usage. Everything counts toward your plan's usage limits. Longer tasks that search the web, run code or create files generally use more than a quick question."
+     ],
+     "src": [
+      "Usage. Everything counts toward your plan's usage limits. Longer tasks that search the web, run code or create files generally use more than a quick question."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Worked example (made up). \"What is a variance?\" is an answer. \"Compare the two sample sheets and list every line that differs, with the size of the difference\" is a task.",
+      "Common mistake. A brief with no format. Then you get something, but not the thing you can send."
+     ],
+     "src": [
+      "Worked example (made up). \"What is a variance?\" is an answer. \"Compare the two sample sheets and list every line that differs, with the size of the difference\" is a task.",
+      "Common mistake. A brief with no format. Then you get something, but not the thing you can send."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Files back",
+   "p": "Files back. Claude can return documents, spreadsheets with working formulas and presentations that open in PowerPoint, and you can ask it to keep refining them.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Files back",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "Files back. Claude can return documents, spreadsheets with working formulas and presentations that open in PowerPoint, and you can ask it to keep refining them.",
+   "d": "Files back. Claude can return documents, spreadsheets with working formulas and presentations that open in PowerPoint, and you can ask it to keep refining them.",
+   "dsrc": [
+    "Files back. Claude can return documents, spreadsheets with working formulas and presentations that open in PowerPoint, and you can ask it to keep refining them."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Chat versus delegating. The Academy says the biggest shift is to hand over work you would normally do yourself, not only work you would normally ask about."
+     ],
+     "src": [
+      "Chat versus delegating. The Academy says the biggest shift is to hand over work you would normally do yourself, not only work you would normally ask about."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Brief template. Outcome, Format, Inputs, Limits. Four short lines you can reuse for any task.",
+      "Say what done looks like. One page, five bullets, or a sheet with three columns. A clear finish line avoids long rewrites."
+     ],
+     "src": [
+      "Brief template. Outcome, Format, Inputs, Limits. Four short lines you can reuse for any task.",
+      "Say what done looks like. One page, five bullets, or a sheet with three columns. A clear finish line avoids long rewrites."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Brief it",
+   "p": "Brief it. A good brief names the outcome you want, the format you want it in, and the inputs Claude should work from.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Brief it",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "Brief it. A good brief names the outcome you want, the format you want it in, and the inputs Claude should work from.",
+   "d": "Brief it. A good brief names the outcome you want, the format you want it in, and the inputs Claude should work from.",
+   "dsrc": [
+    "Brief it. A good brief names the outcome you want, the format you want it in, and the inputs Claude should work from."
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Reaching your computer. The safety guide says that when a task needs a local file or your browser, Claude reaches your computer through the Claude Desktop app, only for the folders you connected. If the desktop app is offline, the session cannot reach your computer."
+     ],
+     "src": [
+      "Reaching your computer. The safety guide says that when a task needs a local file or your browser, Claude reaches your computer through the Claude Desktop app, only for the folders you connected. If the desktop app is offline, the session cannot reach your computer."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Ask for the source. End the brief with: list which input each point came from.",
+      "Split big asks. Two small tasks usually beat one giant one, because you can review each result."
+     ],
+     "src": [
+      "Ask for the source. End the brief with: list which input each point came from.",
+      "Split big asks. Two small tasks usually beat one giant one, because you can review each result."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Sort the eight sample requests into \"quick answer\" and \"whole task\". Then write a strong brief for one whole task and run it on the sample notes in a new chat with no earlier messages. Save your sorting and your brief.",
+     "src": [
+      "Sort the eight sample requests into \"quick answer\" and \"whole task\". Then write a strong brief for one whole task and run it on the sample notes in a new chat without this course connected. Paste your sorting and your brief."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "Each of the eight requests is sorted",
+      "The brief names outcome, format and inputs",
+      "The brief says do not send anything"
+     ],
+     "src": [
+      "Each of the eight requests is sorted",
+      "The brief names outcome, format and inputs",
+      "The brief says do not send anything"
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Which request is a whole task?",
+   "o": [
+    "What does variance mean?",
+    "Spell one word",
+    "Group the sample notes into themes and make a one-page summary"
+   ],
+   "ok": 2,
+   "why": "It has several steps and ends in a finished file."
+  },
+  {
+   "q": "What does a quick question still get?",
+   "o": [
+    "A quick answer",
+    "A refusal",
+    "A long report"
+   ],
+   "ok": 0,
+   "why": "A quick question still gets a quick answer."
+  }
+ ],
+ "sk": {
+  "tpl": "versus",
+  "N": [
+   [
+    "Quick answer",
+    "blue",
+    ""
+   ],
+   [
+    "Whole task",
+    "yel",
+    ""
+   ],
+   [
+    "Files back",
+    "org",
+    ""
+   ],
+   [
+    "Brief it",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Quick answer",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Whole task",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Files back",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2,
+     3
+    ],
+    "pk": [
+     2,
+     3
+    ],
+    "tag": [
+     3,
+     "Brief it",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

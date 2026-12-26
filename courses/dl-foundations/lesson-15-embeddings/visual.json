@@ -1,0 +1,552 @@
+{
+ "t": "Embeddings",
+ "sub": "Meaning as a list of numbers",
+ "min": 12,
+ "learn": [
+  "Vector",
+  "Similarity",
+  "Learned"
+ ],
+ "ml": [
+  "Vector",
+  "Cosine",
+  "Nearest"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "q",
+   "Words",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "d",
+   "Vectors",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "a",
+   "Cosine",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "m",
+   "Items",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "star",
+   "Used",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "a",
+   "Calculate",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "Numbers for words",
+   "p": "A network needs numbers, not words.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "An id has no meaning",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A network needs numbers, not words.",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Index only",
+      "cols": [
+       "word",
+       "id"
+      ],
+      "rows": [
+       [
+        "invoice",
+        1
+       ],
+       [
+        "holiday",
+        2
+       ],
+       [
+        "bill",
+        3
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Numbers for words",
+     "p": "A network needs numbers, not words. Giving each word only an index number says nothing about meaning."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "An embedding",
+   "p": "An embedding is a list of numbers that represents an item, learned during training.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Similar use, near points",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "An embedding is a list of numbers that represents an item, learned during training.",
+   "viz": {
+    "k": "scatter",
+    "xl": "number 1",
+    "yl": "number 2",
+    "x": [
+     -5,
+     5
+    ],
+    "y": [
+     0,
+     5
+    ],
+    "pts": [
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      -4,
+      3
+     ]
+    ]
+   },
+   "deep": [
+    {
+     "h": "An embedding",
+     "p": "An embedding is a list of numbers that represents an item, learned during training. Items used in similar ways get similar lists. Ours are invoice (3, 4), bill (4, 3) and holiday (−4, 3)."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "Similarity",
+   "p": "Cosine similarity compares directions.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "0.96 and 0",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Cosine similarity compares directions.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "invoice, bill",
+      "v": [
+       {
+        "n": "cosine",
+        "v": 0.96,
+        "c": "good"
+       }
+      ]
+     },
+     {
+      "l": "invoice, holiday",
+      "v": [
+       {
+        "n": "cosine",
+        "v": 0,
+        "c": "bad"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Similarity",
+     "p": "Cosine similarity compares directions. Invoice and bill score 0.96, while invoice and holiday score 0."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "More than words",
+   "p": "Products, users, images and documents can all have embeddings.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "Anything can be embedded",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Products, users, images and documents can all have embeddings.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Search",
+      "l": [
+       "Nearest documents"
+      ],
+      "a": "By meaning",
+      "c": "yel"
+     },
+     {
+      "h": "Recommend",
+      "l": [
+       "Nearest products"
+      ],
+      "a": "By behaviour",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "More than words",
+     "p": "Products, users, images and documents can all have embeddings. Real ones have hundreds of numbers whose single meanings are usually unclear, and they can carry bias from the training data."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "Embeddings power semantic search, recommendations and retrieval for language models.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "Search by meaning",
+    ""
+   ],
+   "m": [
+    "(3, 4)",
+    "0.96",
+    "bill"
+   ],
+   "src": "Embeddings power semantic search, recommendations and retrieval for language models.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Question",
+     "Embed",
+     "Find nearest",
+     "Return texts"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "Embeddings power semantic search, recommendations and retrieval for language models."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Two comparisons",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "(3, 4)",
+    "0.96",
+    "bill"
+   ],
+   "src": "Every vector here has length √25 = 5",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Cosine",
+      "cols": [
+       "pair",
+       "dot",
+       "cos"
+      ],
+      "rows": [
+       [
+        "invoice, bill",
+        24,
+        "0.96"
+       ],
+       [
+        "invoice, holiday",
+        0,
+        "0"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Two comparisons",
+     "li": [
+      "Every vector here has length √25 = 5",
+      "invoice · bill = 12 + 12 = 24, cos = 24 ÷ 25 = 0.96",
+      "invoice · holiday = −12 + 12 = 0, cos = 0 ÷ 25 = 0"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The formula",
+   "p": "Take the dot product and divide by both lengths.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "One line, same steps",
+    ""
+   ],
+   "m": [
+    "(3, 4)",
+    "0.96",
+    "bill"
+   ],
+   "src": "cos = (a · b) ÷ (|a| × |b|).",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "cos",
+      "rhs": "(a · b) ÷ (|a| × |b|)"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "cos = cosine similarity. 0.96.",
+      "a = first embedding. invoice (3, 4).",
+      "b = second embedding. bill (4, 3).",
+      "· = dot product. 3 × 4 + 4 × 3 = 24.",
+      "|a| = vector length. 5."
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Take the dot product and divide by both lengths."
+    }
+   ]
+  },
+  {
+   "t": "Formula explanation",
+   "p": "One line for each symbol, with the lesson numbers.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Open each symbol",
+    ""
+   ],
+   "m": [
+    "(3, 4)",
+    "0.96",
+    "bill"
+   ],
+   "src": "cos = cosine similarity (read as: cosine).",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "cos",
+      "n": "cosine similarity",
+      "r": "cosine",
+      "d": "How close two embeddings point in the same direction, from −1 to 1. invoice and bill give 0.96"
+     },
+     {
+      "s": "a",
+      "n": "first embedding",
+      "d": "The list of numbers for the first word: invoice = (3, 4)"
+     },
+     {
+      "s": "b",
+      "n": "second embedding",
+      "d": "The list of numbers for the second word: bill = (4, 3)"
+     },
+     {
+      "s": "·",
+      "n": "dot product",
+      "r": "dot",
+      "d": "Multiply matching numbers and add: 3 × 4 + 4 × 3 = 24"
+     },
+     {
+      "s": "|a|",
+      "n": "vector length",
+      "r": "length of a",
+      "d": "√(3² + 4²) = 5. Dividing by the lengths compares direction only: 24 ÷ (5 × 5) = 0.96"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "cos = cosine similarity (read as: cosine). How close two embeddings point in the same direction, from −1 to 1. invoice and bill give 0.96",
+      "a = first embedding. The list of numbers for the first word: invoice = (3, 4)",
+      "b = second embedding. The list of numbers for the second word: bill = (4, 3)",
+      "· = dot product (read as: dot). Multiply matching numbers and add: 3 × 4 + 4 × 3 = 24",
+      "|a| = vector length (read as: length of a). √(3² + 4²) = 5. Dividing by the lengths compares direction only: 24 ÷ (5 × 5) = 0.96"
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Take the dot product and divide by both lengths."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Cosine of (1, 0) and (1, 0)?",
+   "o": [
+    "2",
+    "−1",
+    "0",
+    "1"
+   ],
+   "ok": 3,
+   "why": "Same direction."
+  },
+  {
+   "q": "Where do embedding values come from?",
+   "o": [
+    "Learned in training",
+    "Random forever",
+    "Alphabet order",
+    "Typed by hand"
+   ],
+   "ok": 0,
+   "why": "Training adjusts them."
+  },
+  {
+   "q": "A layer for 1000 words with 50 numbers each holds",
+   "o": [
+    "1050",
+    "50000",
+    "1000",
+    "20"
+   ],
+   "ok": 1,
+   "why": "1000 × 50."
+  }
+ ]
+}

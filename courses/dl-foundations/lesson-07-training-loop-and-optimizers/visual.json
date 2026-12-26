@@ -1,0 +1,539 @@
+{
+ "t": "Training Loop and Optimizers",
+ "sub": "How weights get updated",
+ "min": 12,
+ "learn": [
+  "Batch",
+  "Epoch",
+  "Momentum"
+ ],
+ "ml": [
+  "Gradient",
+  "Velocity",
+  "Weight"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "d",
+   "Batches",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "q",
+   "Rate",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "a",
+   "Momentum",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "m",
+   "Adam",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "star",
+   "Used",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "a",
+   "Calculate",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "Batches and epochs",
+   "p": "Instead of using all data for one update, we use a small batch.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "10 updates per epoch",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Instead of using all data for one update, we use a small batch.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "1000 rows",
+     "batches of 100",
+     "10 updates",
+     "1 epoch"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Batches and epochs",
+     "p": "Instead of using all data for one update, we use a small batch. One full pass over the data is an epoch. With 1000 rows and batch size 100 there are 10 updates per epoch."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "The learning rate",
+   "p": "The learning rate is the size of each step.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Step size matters",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "The learning rate is the size of each step.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Too large",
+      "l": [
+       "Loss jumps"
+      ],
+      "a": "Lower it",
+      "c": "yel"
+     },
+     {
+      "h": "Too small",
+      "l": [
+       "Very slow"
+      ],
+      "a": "Raise it",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "The learning rate",
+     "p": "The learning rate is the size of each step. Too large and the loss jumps or grows, too small and training crawls."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "Momentum",
+   "p": "Momentum keeps a running velocity of past gradients.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Velocity 4, then 5.6",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Momentum keeps a running velocity of past gradients.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "Step 1",
+      "v": [
+       {
+        "n": "velocity",
+        "v": 4,
+        "c": "pred"
+       }
+      ]
+     },
+     {
+      "l": "Step 2",
+      "v": [
+       {
+        "n": "velocity",
+        "v": 5.6,
+        "c": "good"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Momentum",
+     "p": "Momentum keeps a running velocity of past gradients. Steps in a steady direction grow, and back-and-forth noise partly cancels."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "Adam",
+   "p": "Adam keeps momentum and also scales each weight’s step by the recent size of its gradients.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "AdamW: common default",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Adam keeps momentum and also scales each weight’s step by the recent size of its gradients.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "SGD",
+      "l": [
+       "Plain step"
+      ],
+      "a": "Simple",
+      "c": "yel"
+     },
+     {
+      "h": "Momentum",
+      "l": [
+       "Adds velocity"
+      ],
+      "a": "Smoother",
+      "c": "blue"
+     },
+     {
+      "h": "AdamW",
+      "l": [
+       "Per-weight scale"
+      ],
+      "a": "Common default",
+      "c": "org"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Adam",
+     "p": "Adam keeps momentum and also scales each weight’s step by the recent size of its gradients. AdamW applies weight decay separately and is a common default."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "Every training run chooses an optimizer, a learning rate, a batch size and often a schedule that lowers the rate.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "Every training run",
+    ""
+   ],
+   "m": [
+    "2",
+    "5.6",
+    "9.04"
+   ],
+   "src": "Every training run chooses an optimizer, a learning rate, a batch size and often a schedule that lowers the rate.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Batch",
+     "Forward",
+     "Backward",
+     "Optimizer step",
+     "Validate"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "Every training run chooses an optimizer, a learning rate, a batch size and often a schedule that lowers the rate."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Two updates",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "2",
+    "5.6",
+    "9.04"
+   ],
+   "src": "Step 1: v = 0.9 × 0 + 4 = 4, w = 10 − 0.1 × 4 = 9.6",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Momentum",
+      "cols": [
+       "step",
+       "g",
+       "v",
+       "w"
+      ],
+      "rows": [
+       [
+        1,
+        4,
+        "4",
+        "9.6"
+       ],
+       [
+        2,
+        2,
+        "5.6",
+        "9.04"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Two updates",
+     "li": [
+      "Step 1: v = 0.9 × 0 + 4 = 4, w = 10 − 0.1 × 4 = 9.6",
+      "Step 2: v = 0.9 × 4 + 2 = 5.6, w = 9.6 − 0.1 × 5.6 = 9.04"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The formula",
+   "p": "Add the new gradient to a share of the old velocity, then move the weight against it.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "One line, same steps",
+    ""
+   ],
+   "m": [
+    "2",
+    "5.6",
+    "9.04"
+   ],
+   "src": "v = β × v + g, then w = w − η × v.",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "v",
+      "rhs": "β × v + g, then w = w − η × v"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "v = velocity. 4, then 5.6.",
+      "β = momentum factor. 0.9.",
+      "g = gradient. 4, then 2.",
+      "w = weight. Starts at 10.",
+      "η = learning rate. 0.1."
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Add the new gradient to a share of the old velocity, then move the weight against it."
+    }
+   ]
+  },
+  {
+   "t": "Formula explanation",
+   "p": "One line for each symbol, with the lesson numbers.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Open each symbol",
+    ""
+   ],
+   "m": [
+    "2",
+    "5.6",
+    "9.04"
+   ],
+   "src": "v = velocity.",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "v",
+      "n": "velocity",
+      "d": "A running memory of recent gradients, so the weight keeps moving in a steady direction. It is 4 after step 1 and 5.6 after step 2"
+     },
+     {
+      "s": "β",
+      "n": "momentum factor",
+      "r": "beta",
+      "d": "How much of the old velocity is kept. β = 0.9 keeps 90 percent. In step 2: 0.9 × 4 = 3.6 is carried over"
+     },
+     {
+      "s": "g",
+      "n": "gradient",
+      "d": "The slope of the loss for this step. It is 4 in step 1 and 2 in step 2"
+     },
+     {
+      "s": "w",
+      "n": "weight",
+      "d": "The parameter being trained. It starts at 10 and becomes 9.6 and then 9.04"
+     },
+     {
+      "s": "η",
+      "n": "learning rate",
+      "r": "eta",
+      "d": "The step size. The weight moves by η × v: 0.1 × 4 = 0.4 in step 1"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "v = velocity. A running memory of recent gradients, so the weight keeps moving in a steady direction. It is 4 after step 1 and 5.6 after step 2",
+      "β = momentum factor (read as: beta). How much of the old velocity is kept. β = 0.9 keeps 90 percent. In step 2: 0.9 × 4 = 3.6 is carried over",
+      "g = gradient. The slope of the loss for this step. It is 4 in step 1 and 2 in step 2",
+      "w = weight. The parameter being trained. It starts at 10 and becomes 9.6 and then 9.04",
+      "η = learning rate (read as: eta). The step size. The weight moves by η × v: 0.1 × 4 = 0.4 in step 1"
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Add the new gradient to a share of the old velocity, then move the weight against it."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "500 rows, batch size 50. Updates per epoch?",
+   "o": [
+    "500",
+    "5",
+    "50",
+    "10"
+   ],
+   "ok": 3,
+   "why": "500 ÷ 50 = 10."
+  },
+  {
+   "q": "The loss grows without limit. First thing to try?",
+   "o": [
+    "A lower learning rate",
+    "Bigger batches only",
+    "Delete data",
+    "More epochs"
+   ],
+   "ok": 0,
+   "why": "Steps are too large."
+  },
+  {
+   "q": "v = 0.9 × 10 + 2 equals",
+   "o": [
+    "12",
+    "11",
+    "2.9",
+    "20"
+   ],
+   "ok": 1,
+   "why": "9 + 2 = 11."
+  }
+ ]
+}

@@ -8,13 +8,15 @@ import LearnerPanel from "./LearnerPanel";
 import Learners from "./Learners";
 import { ErrorBox, Loading } from "./Notice";
 import Orders from "./Orders";
+import Plans from "./Plans";
 import Overview from "./Overview";
 
 const TABS = [
   { id: "overview", label: "Overview" },
   { id: "learners", label: "Learners" },
   { id: "courses", label: "Courses" },
-  { id: "orders", label: "Orders & prices" },
+  { id: "plans", label: "Plans" },
+  { id: "orders", label: "Orders" },
   { id: "activity", label: "Activity" },
 ] as const;
 type TabId = (typeof TABS)[number]["id"];
@@ -98,6 +100,8 @@ export default function Admin() {
       >
         {tab === "activity" ? (
           <Activity version={version} />
+        ) : tab === "plans" ? (
+          <Plans version={version} onChanged={changed} />
         ) : tab === "orders" ? (
           <Orders version={version} />
         ) : error && !overview ? (
@@ -108,7 +112,7 @@ export default function Admin() {
               tab === "courses"
                 ? "courses"
                 : tab === "learners"
-                  ? "table"
+                  ? "learners"
                   : "overview"
             }
           />

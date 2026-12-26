@@ -1,0 +1,464 @@
+{
+ "t": "A Messaging Framework Everyone Can Use",
+ "sub": "One agreed table of benefits and proof stops the team from writing five different promises.",
+ "min": 8,
+ "learn": [
+  "One table: Benefit, proof, feeling",
+  "Proof first: Facts before words",
+  "Can and cannot: Two honest lists"
+ ],
+ "ml": [
+  "Proof",
+  "Clarity",
+  "Risk"
+ ],
+ "N": {
+  "b0": [
+   70,
+   160,
+   "p",
+   "Table",
+   "yel"
+  ],
+  "b1": [
+   230,
+   160,
+   "lock",
+   "Proof",
+   "blue"
+  ],
+  "b2": [
+   400,
+   70,
+   "cross",
+   "Can say",
+   "org"
+  ],
+  "b3": [
+   400,
+   250,
+   "star",
+   "Position",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b1",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "One table",
+   "p": "A table with benefit, proof and feeling is the one source the whole team writes from.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Benefit, proof, feeling",
+    ""
+   ],
+   "m": [
+    "Low",
+    "Low",
+    "High"
+   ],
+   "src": "A table with benefit, proof and feeling is the one source the whole team writes from.",
+   "d": "A table with benefit, proof and feeling is the one source the whole team writes from.",
+   "dsrc": [
+    "A table with benefit, proof and feeling is the one source the whole team writes from."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "In one week Tomas writes that the bottle keeps drinks cold all day, Aisha writes that it fits every bag, and Kenji writes that it is eco-friendly. None of this is in the tested facts. Nisha builds one table: each benefit sits next to the proof for it, and below the table is a list of things the team cannot say yet. Now all three write from the same page.",
+     "src": [
+      "In one week Tomas writes that the bottle keeps drinks cold all day, Aisha writes that it fits every bag, and Kenji writes that it is eco-friendly. None of this is in the tested facts. Nisha builds one table: each benefit sits next to the proof for it, and below the table is a list of things the team cannot say yet. Now all three write from the same page."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "Before it runs. The FTC says advertisers need a reasonable basis for objective claims before they publish them.",
+      "Said and implied. The FTC says both express and implied claims need support, and an ad can imply more than its words say."
+     ],
+     "src": [
+      "Before it runs. The FTC says advertisers need a reasonable basis for objective claims before they publish them.",
+      "Said and implied. The FTC says both express and implied claims need support, and an ad can imply more than its words say."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "What counts as a claim. Any objective statement about the product: a number, tested, lightest, lasts. Each one needs a fact behind it.",
+      "Match strength to evidence. The side pocket was tested on five bags. Say \"fits the side pocket of the five bags we tested\". The word most claims more than five bags show.",
+      "Survey wording. 31 of 40 surveyed office users said they use it every day. Say exactly that. Do not turn it into most customers."
+     ],
+     "src": [
+      "What counts as a claim. Any objective statement about the product: a number, tested, lightest, lasts. Each one needs a fact behind it.",
+      "Match strength to evidence. The side pocket was tested on five bags. Say \"fits the side pocket of the five bags we tested\". The word most claims more than five bags show.",
+      "Survey wording. 31 of 40 surveyed office users said they use it every day. Say exactly that. Do not turn it into most customers."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Proof first",
+   "p": "Start from the tested facts and build each benefit from them, never the other way round.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Facts before words",
+    ""
+   ],
+   "m": [
+    "Some",
+    "Fair",
+    "Medium"
+   ],
+   "src": "Start from the tested facts and build each benefit from them, never the other way round.",
+   "d": "Start from the tested facts and build each benefit from them, never the other way round.",
+   "dsrc": [
+    "Start from the tested facts and build each benefit from them, never the other way round."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Not proof. The FTC says testimonials are not substantiation, and a money-back guarantee does not replace proof.",
+      "How much proof. The FTC policy statement lists what shapes the amount of proof that is reasonable: the type of claim, the product, the cost of a false claim, the benefit of a true one, the cost of getting proof, and what experts think reasonable."
+     ],
+     "src": [
+      "Not proof. The FTC says testimonials are not substantiation, and a money-back guarantee does not replace proof.",
+      "How much proof. The FTC policy statement lists what shapes the amount of proof that is reasonable: the type of claim, the product, the cost of a false claim, the benefit of a true one, the cost of getting proof, and what experts think reasonable."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Keep the qualifier. Six hours in our own office test is not all day. Drop in our own office test and the claim changes.",
+      "Implied claims. A line about your morning coffee suggests hot drinks work. Hot drinks are not tested."
+     ],
+     "src": [
+      "Keep the qualifier. Six hours in our own office test is not all day. Drop in our own office test and the claim changes.",
+      "Implied claims. A line about your morning coffee suggests hot drinks work. Hot drinks are not tested."
+     ]
+    },
+    {
+     "h": "The demo",
+     "li": [
+      "Weak: Write the key messages for our bottle.",
+      "Strong: Using only the facts below, build a messaging table with columns: Benefit, Proof (copy the fact word for word), Feeling. Then write a one-sentence positioning statement. Then list what we can say and what we cannot say yet. If a benefit has no proof in the facts, leave it out. Facts: [paste the facts]",
+      "What changed: The strong prompt limits the facts, demands the proof word for word, and asks for a cannot-say list."
+     ],
+     "src": [
+      "Weak: Write the key messages for our bottle.",
+      "Strong: Using only the facts below, build a messaging table with columns: Benefit, Proof (copy the fact word for word), Feeling. Then write a one-sentence positioning statement. Then list what we can say and what we cannot say yet. If a benefit has no proof in the facts, leave it out. Facts: [paste the facts]",
+      "What changed: The strong prompt limits the facts, demands the proof word for word, and asks for a cannot-say list."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Can and cannot",
+   "p": "Write two lists: what you can say now and what you cannot say yet.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Two honest lists",
+    ""
+   ],
+   "m": [
+    "Good",
+    "Clear",
+    "Lower"
+   ],
+   "src": "Write two lists: what you can say now and what you cannot say yet.",
+   "d": "Write two lists: what you can say now and what you cannot say yet.",
+   "dsrc": [
+    "Write two lists: what you can say now and what you cannot say yet."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Late proof. The same statement says proof found after the ad runs does not repair a missing basis. Get it before you publish."
+     ],
+     "src": [
+      "Late proof. The same statement says proof found after the ad runs does not repair a missing basis. Get it before you publish."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "A quote is not a number. Priya's approved quote can be used as her quote. It does not prove that the bottle saves money.",
+      "Positioning shape. For [audience] who [need], the Loop Bottle Mini is [what it is] that [benefit], because [proof]."
+     ],
+     "src": [
+      "A quote is not a number. Priya's approved quote can be used as her quote. It does not prove that the bottle saves money.",
+      "Positioning shape. For [audience] who [need], the Loop Bottle Mini is [what it is] that [benefit], because [proof]."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Run the strong prompt with the sample product facts. Check each proof point against the facts. Find any word in the table that claims more than the evidence shows. Save the table, the positioning statement, the can and cannot list and the word you changed.",
+     "src": [
+      "Your turn: Run the strong prompt with the sample product facts. Check each proof point against the facts. Find any word in the table that claims more than the evidence shows. Paste the table, the positioning statement, the can and cannot list and the word you changed."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: Look at the side pocket fact. How many bags were tested, and what word does the table use?",
+     "src": [
+      "Hint if stuck: Look at the side pocket fact. How many bags were tested, and what word does the table use?"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Say it aloud",
+   "p": "Read the positioning statement aloud. If it needs a long explanation, it is not clear yet.",
+   "on": [
+    "b1",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Read it aloud",
+    ""
+   ],
+   "m": [
+    "Strong",
+    "Clear",
+    "Low"
+   ],
+   "src": "Read the positioning statement aloud. If it needs a long explanation, it is not clear yet.",
+   "d": "Read the positioning statement aloud. If it needs a long explanation, it is not clear yet.",
+   "dsrc": [
+    "Read the positioning statement aloud. If it needs a long explanation, it is not clear yet."
+   ],
+   "pk": [
+    "b1",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Quotes cannot carry claims. The FTC small business guide says an advertiser cannot use an endorsement to make a claim it could not make directly."
+     ],
+     "src": [
+      "Quotes cannot carry claims. The FTC small business guide says an advertiser cannot use an endorsement to make a claim it could not make directly."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Ask yourself. If a reader remembers only the headline, what will they think we promised? Is that covered by a fact in the table?",
+      "Common mistake. Keeping a word like most because it sounds natural."
+     ],
+     "src": [
+      "Ask yourself. If a reader remembers only the headline, what will they think we promised? Is that covered by a fact in the table?",
+      "Common mistake. Keeping a word like most because it sounds natural."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "Each proof point matches the facts word for word",
+      "A word that claims too much was found and changed",
+      "The cannot list includes hot drinks, dishwasher, recycled steel and weight",
+      "The positioning statement was read aloud"
+     ],
+     "src": [
+      "Each proof point matches the facts word for word",
+      "A word that claims too much was found and changed",
+      "The cannot list includes hot drinks, dishwasher, recycled steel and weight",
+      "The positioning statement was read aloud"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: your messaging table, positioning statement and can and cannot list.",
+     "src": [
+      "Keep in your work kit: your messaging table, positioning statement and can and cannot list."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "What must stand next to every benefit?",
+   "o": [
+    "The proof for it.",
+    "A slogan",
+    "A competitor's claim"
+   ],
+   "ok": 0,
+   "why": "The proof for it."
+  },
+  {
+   "q": "The pocket fit was tested on five bags. What is the safest wording?",
+   "o": [
+    "Fits every bag",
+    "Fits the side pocket of the five bags we tested.",
+    "Fits most bags"
+   ],
+   "ok": 1,
+   "why": "Fits the side pocket of the five bags we tested."
+  },
+  {
+   "q": "Does an approved customer quote prove a performance claim?",
+   "o": [
+    "Yes, always",
+    "Only if it is short",
+    "No. It is her opinion and needs its own proof."
+   ],
+   "ok": 2,
+   "why": "No. It is her opinion and needs its own proof."
+  },
+  {
+   "q": "Why can a line about morning coffee be a problem?",
+   "o": [
+    "It suggests hot drinks work, and that is not tested.",
+    "It is too long",
+    "Coffee is not a brand word"
+   ],
+   "ok": 0,
+   "why": "It suggests hot drinks work, and that is not tested."
+  }
+ ],
+ "sk": {
+  "tpl": "matrix",
+  "N": [
+   [
+    "Table",
+    "yel",
+    "Benefit, proof, feeling"
+   ],
+   [
+    "Proof",
+    "blue",
+    "Facts before words"
+   ],
+   [
+    "Can say",
+    "org",
+    "Two honest lists"
+   ],
+   [
+    "Position",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Benefit, proof, feeling",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Facts before words",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Two honest lists",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     3
+    ],
+    "pk": [
+     1,
+     3
+    ],
+    "tag": [
+     3,
+     "Read it aloud",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

@@ -4,5 +4,7 @@ import type { Env } from "../../../server/env.ts";
 
 export const onRequest: PagesFunction<Env> = ({ request, env, waitUntil }) =>
   request.method === "GET" || request.method === "HEAD"
-    ? handleWellKnown(request, env, "oauth-authorization-server", { waitUntil: (p) => waitUntil(p) })
+    ? handleWellKnown(request, env, "oauth-authorization-server", {
+        waitUntil: (p) => waitUntil(p),
+      })
     : new Response("Use GET.", { status: 405 });

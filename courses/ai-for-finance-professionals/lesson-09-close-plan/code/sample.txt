@@ -1,0 +1,10 @@
+SAMPLE CLOSE TASKS (made up). Day 0 = 30 November. Team: Controller, AP executive, AR executive, FP&A analyst.
+Tasks:
+- AP payments final (needs invoices approved)
+- AR cut-off and revenue review
+- Accruals (needs inputs from budget owners)
+- Bank reconciliation (needs AP payments final)
+- Variance commentary (needs accruals and reconciliation)
+- Controller review and sign-off
+- Management report issued
+Last month's notes: close took 9 days. Bank reconciliation started on Day 6. Two budget owners sent accrual inputs after Day 4. Controller review was squeezed into one afternoon.

@@ -14,7 +14,7 @@
   --teal: #0b9479;
   --org: #ff6a2b;
   --hair: rgba(13, 27, 26, 0.09);
-  --U: 16.225;
+  --U: 19.725;
   --hc: 11, 148, 121;
   --sh:
     0 1px 2px rgba(8, 60, 52, 0.06), 0 14px 30px -14px rgba(8, 60, 52, 0.18),
@@ -101,6 +101,17 @@
   overflow: hidden;
   background: #fbfaf7;
 }
+/* Phones: the stage follows the live visible height, so when the address bar hides on scroll the picture
+   reaches the bottom of the screen (no blank strip). The track gets the (lvh - svh) difference added so the
+   pinned distance stays the same; storyEngine.ts subtracts 100lvh to match. */
+@supports (height: 100dvh) and (height: 100lvh) {
+  .st-track {
+    height: calc(var(--U) * 100svh + 100lvh - 100svh);
+  }
+  .st-stage {
+    height: 100dvh;
+  }
+}
 .st-orb {
   position: absolute;
   right: 9vw;
@@ -170,15 +181,6 @@
     opacity: 0;
     transform: translateY(44px) scale(0.96);
   }
-}
-.st-a-tired {
-  right: 2vw;
-  width: min(800px, 60vw);
-}
-.st-a-conf {
-  right: 2vw;
-  width: min(780px, 58vw);
-  transform-origin: 50% 100%;
 }
 .st-a-teach {
   right: 5vw;
@@ -458,8 +460,6 @@
     -webkit-mask-composite: source-in;
     mask-composite: intersect;
   }
-  .st-a-tired,
-  .st-a-conf,
   .st-a-focus,
   .st-cel {
     width: min(94vw, 540px);
@@ -647,16 +647,6 @@
 }
 .st-c0 {
   width: min(640px, 50vw);
-}
-.st-a-tired {
-  -webkit-mask-image:
-    linear-gradient(to right, transparent, #000 10%, #000 90%, transparent),
-    linear-gradient(#000 90%, transparent);
-  mask-image:
-    linear-gradient(to right, transparent, #000 10%, #000 90%, transparent),
-    linear-gradient(#000 90%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
 }
 /* signposts above Arun's head so nothing collides */
 .st-walkc {
@@ -1188,8 +1178,6 @@
 
 /* v10: no dead frames, no overlaps, fuller layout */
 .st-hv,
-.st-a-tired,
-.st-a-conf,
 .st-a-teach,
 .st-a-focus,
 .st-cel {
@@ -1585,12 +1573,6 @@ html.story-dark .topbar .menu-btn {
     --cm: calc(var(--g) * 2.2);
     --cf: max(0.8rem, calc(var(--g) * 0.95));
   }
-  .st-a-tired {
-    width: min(calc(var(--g) * 55.5), 60vw);
-  }
-  .st-a-conf {
-    width: min(calc(var(--g) * 54), 58vw);
-  }
   .st-a-focus {
     width: min(calc(var(--g) * 51.5), 55vw);
   }
@@ -1624,8 +1606,6 @@ html.story-dark .topbar .menu-btn {
     right: 6vw;
     width: auto;
   }
-  .st-a-tired,
-  .st-a-conf,
   .st-a-focus,
   .st-cel {
     width: min(140vw, 105svh);
@@ -1707,8 +1687,6 @@ html.story-dark .topbar .menu-btn {
 
 /* tablets held upright: Arun a little smaller so he never covers the words, panels fill the height */
 @media (min-width: 600px) and (orientation: portrait) {
-  .st-a-tired,
-  .st-a-conf,
   .st-a-focus,
   .st-cel {
     width: min(118vw, 90svh);
@@ -1886,4 +1864,61 @@ html.story-dark .topbar .menu-btn {
   .st-ghost {
     display: none;
   }
+}
+
+/* 02 and 03: one quiet, centred headline, with the books below it. */
+.story .st-it.st-pb {
+  left: 50%;
+  top: max(13svh, 112px);
+  width: min(760px, 88vw);
+  text-align: center;
+  transform: translate(-50%, calc((1 - var(--o, 0)) * 20px));
+}
+.story .st-it.st-pb h2 {
+  font-size: clamp(2rem, 4.6vw, 3.8rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+.story .st-it.st-pb p {
+  max-width: 34rem;
+  margin-inline: auto;
+}
+.story .st-it.st-pb p.st-src {
+  font-size: 0.8rem;
+  opacity: 0.65;
+}
+.st-pile {
+  --ph: min(62svh, 60vw);
+  left: calc(50% - var(--ph) * 5 / 6);
+  bottom: 0;
+  width: calc(var(--ph) * 5 / 3);
+  height: var(--ph);
+  transform-origin: 0 0;
+  mix-blend-mode: multiply;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 6%, #000 94%, transparent),
+    linear-gradient(transparent, #000 16%);
+  mask-image:
+    linear-gradient(to right, transparent, #000 6%, #000 94%, transparent),
+    linear-gradient(transparent, #000 16%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+@media (orientation: portrait) {
+  .story .st-it.st-pb {
+    top: max(17svh, 128px);
+  }
+  .st-pile {
+    bottom: 11svh;
+    -webkit-mask-image:
+      linear-gradient(to right, transparent, #000 4%, #000 96%, transparent),
+      linear-gradient(transparent, #000 18%, #000 90%, transparent);
+    mask-image:
+      linear-gradient(to right, transparent, #000 4%, #000 96%, transparent),
+      linear-gradient(transparent, #000 18%, #000 90%, transparent);
+  }
+}
+/* the floating sticker steps aside, so this part stays clean */
+.st-lab.st-hide {
+  visibility: hidden;
 }

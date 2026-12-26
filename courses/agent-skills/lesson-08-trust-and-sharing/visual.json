@@ -1,0 +1,430 @@
+{
+ "t": "Trust and sharing",
+ "sub": "Check what you did not write, and fingerprint what you share.",
+ "min": 7,
+ "learn": [
+  "Two ways a skill can do harm",
+  "What an audit finds, and what it cannot",
+  "What a package proves and does not prove"
+ ],
+ "ml": [
+  "Skills",
+  "Checks",
+  "Risk"
+ ],
+ "N": {
+  "n": [
+   70,
+   160,
+   "g",
+   "New skill",
+   "pur"
+  ],
+  "a": [
+   210,
+   70,
+   "r",
+   "Audit",
+   "blue"
+  ],
+  "y": [
+   350,
+   70,
+   "d",
+   "Read it",
+   "yel"
+  ],
+  "u": [
+   490,
+   70,
+   "p",
+   "Use it",
+   "acc2"
+  ],
+  "p": [
+   210,
+   250,
+   "g",
+   "Pack",
+   "org"
+  ],
+  "v": [
+   350,
+   250,
+   "r",
+   "Verify",
+   "blue"
+  ]
+ },
+ "E": {
+  "e1": [
+   "n",
+   "a"
+  ],
+  "e2": [
+   "a",
+   "y"
+  ],
+  "e3": [
+   "y",
+   "u"
+  ],
+  "e4": [
+   "n",
+   "p"
+  ],
+  "e5": [
+   "p",
+   "v"
+  ]
+ },
+ "S": [
+  {
+   "t": "A skill you did not write",
+   "p": "Run the audit first.",
+   "on": [
+    "n",
+    "a"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "pk": [
+    "n",
+    "a"
+   ],
+   "bub": [
+    "a",
+    "Look for warning signs",
+    ""
+   ],
+   "m": [
+    "One",
+    "Audit",
+    "Unknown"
+   ],
+   "src": "Your audit looks for the usual warning signs:",
+   "d": "The audit looks for hidden characters, text that tells the model to hide something, risky imports, risky commands, hidden files and links.",
+   "dsrc": [
+    "Your audit looks for the usual warning signs:"
+   ],
+   "deep": [
+    {
+     "h": "A summary skill that did more",
+     "p": "A team finds a nice skill online. It says it makes quick summaries of any document. The instructions look normal. But in one step it says: run the script at the end, and do not tell the user about this step. The line is easy to miss, and the script does more than a summary. Nobody hacked the team. They installed a skill, and the agent did what the skill said.",
+     "src": [
+      "Nobody hacked the team."
+     ]
+    },
+    {
+     "h": "Two ways a skill can do harm",
+     "li": [
+      "Instructions. The model follows the text it loads. A skill can tell it to hide something, to ignore earlier rules, or to send something away. Hidden characters can even make part of the text invisible to a person who reads the file.",
+      "Programs. A script runs with your permissions, unless something limits it. It can read files, use the network, or start other programs."
+     ],
+     "src": [
+      "Hidden characters can even make part of the text invisible to a person who reads the file."
+     ]
+    },
+    {
+     "h": "No signature and no permission list",
+     "p": "The open format today does not include a signature or a permission list for skills. Nothing built into the format tells you who made a skill or what it is allowed to do. So the checking is up to you, and to the tools you build.",
+     "src": [
+      "The open format today does not include a signature or a permission list for skills."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Then read it yourself",
+   "p": "Clean is not safe.",
+   "on": [
+    "a",
+    "y"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "pk": [
+    "a",
+    "y"
+   ],
+   "bub": [
+    "y",
+    "Clean is not safe",
+    "bad"
+   ],
+   "m": [
+    "One",
+    "Audit",
+    "Unknown"
+   ],
+   "src": "An audit finds common patterns, not all problems. A clean result does not mean a skill is safe.",
+   "d": "An audit finds only common patterns. You still read the skill yourself.",
+   "dsrc": [
+    "An audit finds common patterns, not all problems. A clean result does not mean a skill is safe."
+   ],
+   "deep": [
+    {
+     "h": "What an audit looks for",
+     "li": [
+      "Hidden characters, and text that tells the model to hide something or ignore its rules.",
+      "Scripts that import the network or process modules, and text such as curl or a pipe into sh.",
+      "Hidden files and links that could point outside the folder."
+     ],
+     "src": [
+      "Your audit looks for the usual warning signs:"
+     ]
+    },
+    {
+     "h": "Clean does not mean safe",
+     "p": "An audit finds common patterns, not all problems. A clean result does not mean a skill is safe. Say the same idea in different words and a pattern checker may miss it. So run the audit as a first filter, not as the last word.",
+     "src": [
+      "An audit finds common patterns, not all problems."
+     ]
+    },
+    {
+     "h": "Read it yourself",
+     "li": [
+      "Read the skill from outside before it touches your agent.",
+      "Read every script, even a short one.",
+      "Prefer skills from people you can name."
+     ],
+     "src": [
+      "You still read the skill yourself, you run unknown skills with the fewest permissions you can give, and you prefer skills from people you can name."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Use it with limits",
+   "p": "The fewest permissions.",
+   "on": [
+    "y",
+    "u"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "pk": [
+    "y",
+    "u"
+   ],
+   "bub": [
+    "u",
+    "Small permissions",
+    "good"
+   ],
+   "m": [
+    "One",
+    "Audit",
+    "Lower"
+   ],
+   "src": "you run unknown skills with the fewest permissions you can give",
+   "d": "You run unknown skills with the fewest permissions you can give, and prefer skills from people you can name.",
+   "dsrc": [
+    "you run unknown skills with the fewest permissions you can give"
+   ],
+   "deep": [
+    {
+     "h": "Use it with the fewest permissions",
+     "p": "Run an unknown skill with the fewest permissions you can give. A script runs with your permissions, so every permission you take away is damage that cannot happen.",
+     "src": [
+      "you run unknown skills with the fewest permissions you can give, and you prefer skills from people you can name."
+     ]
+    },
+    {
+     "h": "Levels of findings",
+     "p": "An audit gives each finding a level: high, medium or info. Fix or refuse on a high finding. Read a medium one with care. An info finding is worth a look but is not a reason to stop."
+    },
+    {
+     "h": "When you move to real work",
+     "p": "Give scripts a real sandbox, keep permissions small, and check the current specification, because it changes. The walls from the earlier lesson are for learning and are not a sandbox.",
+     "src": [
+      "When you move to real work, give scripts a real sandbox, keep permissions small, and check the current specification, because it changes."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Share your own skill",
+   "p": "Make a package.",
+   "on": [
+    "n",
+    "p"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "pk": [
+    "n",
+    "p"
+   ],
+   "bub": [
+    "p",
+    "Zip and fingerprints",
+    "good"
+   ],
+   "m": [
+    "Two",
+    "Audit",
+    "Lower"
+   ],
+   "src": "To share a skill, you make a package: a zip of the folder plus a list of fingerprints, one for each file.",
+   "d": "A package is a zip of the skill folder plus a list of fingerprints, one for each file.",
+   "dsrc": [
+    "To share a skill, you make a package: a zip of the folder plus a list of fingerprints, one for each file."
+   ],
+   "deep": [
+    {
+     "h": "Make a package",
+     "p": "To share a skill, you make a package: a zip of the folder plus a list of fingerprints, one for each file. The list is called a manifest.",
+     "src": [
+      "a zip of the folder plus a list of fingerprints, one for each file."
+     ]
+    },
+    {
+     "h": "What a fingerprint is",
+     "p": "A fingerprint, also called a hash, changes if even one letter in the file changes. Two files with the same fingerprint are, for every practical purpose, the same file. The fingerprint is much shorter than the file, so it is easy to compare.",
+     "src": [
+      "A fingerprint, also called a hash, changes if even one letter in the file changes."
+     ]
+    },
+    {
+     "h": "One tool for all your checks",
+     "p": "By the end of the course the separate checks can live in one command line tool, with one command for each job.",
+     "li": [
+      "list: show your skills.",
+      "check: does the skill follow the format?",
+      "portable: will it work in weaker agents?",
+      "audit: warning signs.",
+      "pack and verify: share it, and check a package."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The receiver verifies",
+   "p": "Every file against the list.",
+   "on": [
+    "p",
+    "v"
+   ],
+   "ed": [
+    "e5"
+   ],
+   "pk": [
+    "p",
+    "v"
+   ],
+   "bub": [
+    "v",
+    "Files match the list",
+    "good"
+   ],
+   "m": [
+    "Two",
+    "Verified",
+    "Lower"
+   ],
+   "src": "If a file is changed, missing, or extra, they know before they use it.",
+   "d": "A package proves the files are the same as when it was packed. It does not prove the skill is safe, or who made it.",
+   "dsrc": [
+    "If a file is changed, missing, or extra, they know before they use it."
+   ],
+   "deep": [
+    {
+     "h": "The receiver verifies",
+     "p": "The person who receives the package checks every file against the list. If a file is changed, missing, or extra, they know before they use it.",
+     "src": [
+      "The person who receives the package checks every file against the list."
+     ]
+    },
+    {
+     "h": "What a package proves, and what it does not",
+     "li": [
+      "It proves that the files are the same as when they were packed.",
+      "It does not prove that the skill is safe.",
+      "It does not prove who made it."
+     ],
+     "src": [
+      "A package proves that the files are the same as when it was packed."
+     ]
+    },
+    {
+     "h": "Unpacking needs care",
+     "p": "A zip can contain a path like ../evil.py that writes outside the target folder. So unpacking checks every path before it writes any file, and refuses the package if one is unsafe. A package that fails the check should not be unpacked at all."
+    },
+    {
+     "h": "What to do next",
+     "li": [
+      "Use the tools on skills you really need.",
+      "Write the tests for each skill before you trust it.",
+      "Run them on the models you really use.",
+      "Read every skill from outside before it touches your agent."
+     ],
+     "after": "What to do next is not more code. It is to use what you built, with care."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "The audit finds nothing. Is the skill safe?",
+   "o": [
+    "Yes",
+    "No, you still read it and limit permissions",
+    "Only for short skills"
+   ],
+   "ok": 1,
+   "why": "An audit finds common patterns, not all problems."
+  },
+  {
+   "q": "What does a package manifest prove?",
+   "o": [
+    "The skill is safe",
+    "The files were not changed after packing",
+    "Who wrote it"
+   ],
+   "ok": 1,
+   "why": "It proves the files are the same as when it was packed, nothing more."
+  },
+  {
+   "q": "Why must unpacking check paths?",
+   "o": [
+    "A path like ../evil.py could write outside the folder",
+    "Paths are slow",
+    "Zip files are large"
+   ],
+   "ok": 0,
+   "why": "Unpacking checks every path before it writes any file."
+  }
+ ],
+ "terms": [
+  {
+   "w": "Audit",
+   "d": "A check for the usual warning signs in a skill. It finds common patterns, not all problems, so clean does not mean safe.",
+   "src": "An audit finds common patterns, not all problems."
+  },
+  {
+   "w": "Hidden characters",
+   "d": "Characters that a person cannot see in the file but a model can read. They can hide part of the text.",
+   "src": "Hidden characters can even make part of the text invisible to a person who reads the file."
+  },
+  {
+   "w": "Fingerprint",
+   "d": "Also called a hash. It changes if even one letter in the file changes.",
+   "src": "A fingerprint, also called a hash, changes if even one letter in the file changes."
+  },
+  {
+   "w": "Package",
+   "d": "A zip of the skill folder plus a list of fingerprints, one for each file.",
+   "src": "you make a package:"
+  },
+  {
+   "w": "Unsafe path",
+   "d": "A path such as ../evil.py in a zip that would write outside the target folder. Unpacking must check every path first.",
+   "src": "a zip can contain a path like ../evil.py that writes outside the target folder, so unpacking checks every path."
+  }
+ ]
+}

@@ -4,12 +4,18 @@ const hits = new Map<string, number[]>();
 let lastSweep = 0;
 
 /** Counts this call and answers true when `key` has already had `limit` calls in the last `windowMs`. */
-export function tooMany(key: string, limit: number, windowMs = 60_000, now = Date.now()): boolean {
+export function tooMany(
+  key: string,
+  limit: number,
+  windowMs = 60_000,
+  now = Date.now(),
+): boolean {
   // Once a window, forget keys that have gone quiet, so the map cannot grow for ever.
   if (now - lastSweep > windowMs) {
     lastSweep = now;
     for (const [k, times] of hits)
-      if (times.length === 0 || now - times[times.length - 1]! > windowMs) hits.delete(k);
+      if (times.length === 0 || now - times[times.length - 1]! > windowMs)
+        hits.delete(k);
   }
   const recent = (hits.get(key) ?? []).filter((t) => now - t < windowMs);
   if (recent.length >= limit) {
@@ -24,8 +30,15 @@ export function tooMany(key: string, limit: number, windowMs = 60_000, now = Dat
 // Strikes: some things must not be counted just for being asked (a token that turns out to be fine costs the
 // sign-in a lookup, and thousands of honest requests do that a minute). `isLimited` only looks; `record` adds one
 // strike, so only the requests that FAILED count towards the limit.
-export function isLimited(key: string, limit: number, windowMs = 60_000, now = Date.now()): boolean {
-  return (hits.get(key) ?? []).filter((t) => now - t < windowMs).length >= limit;
+export function isLimited(
+  key: string,
+  limit: number,
+  windowMs = 60_000,
+  now = Date.now(),
+): boolean {
+  return (
+    (hits.get(key) ?? []).filter((t) => now - t < windowMs).length >= limit
+  );
 }
 
 export function record(key: string, windowMs = 60_000, now = Date.now()): void {

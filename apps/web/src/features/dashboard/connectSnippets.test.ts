@@ -3,7 +3,7 @@ import { MCP_NAME } from "../../config/site";
 import { connectDetails, connectText } from "./connectSnippets";
 import type { Tab } from "./connectSnippets";
 
-const URL = "https://example.pages.dev/mcp";
+const URL = "https://example.pages.dev/developer/mcp";
 const TABS: Tab[] = [
   "claude-code",
   "copilot",

@@ -1,0 +1,185 @@
+{
+ "t": "Embeddings",
+ "sub": "Close meaning means close numbers.",
+ "N": {
+  "0": [
+   90,
+   60,
+   "q",
+   "Text",
+   "blue"
+  ],
+  "1": [
+   90,
+   250,
+   "r",
+   "Model",
+   "yel"
+  ],
+  "2": [
+   500,
+   250,
+   "m",
+   "Vector",
+   "org"
+  ],
+  "3": [
+   500,
+   60,
+   "a",
+   "Compare",
+   "pur"
+  ]
+ },
+ "E": {
+  "12": [
+   "1",
+   "2"
+  ],
+  "23": [
+   "2",
+   "3"
+  ],
+  "01": [
+   "0",
+   "1"
+  ]
+ },
+ "S": [
+  {
+   "t": "Different words",
+   "p": "The question says “send back”. The document says “returned”.",
+   "on": [
+    "0",
+    "0"
+   ],
+   "ed": [],
+   "pk": [
+    "0",
+    "0"
+   ],
+   "bub": [
+    "0",
+    "Can I send back a tent?",
+    ""
+   ],
+   "m": [
+    "Question",
+    "—",
+    "—"
+   ],
+   "src": "They share almost no words"
+  },
+  {
+   "t": "Ask the model",
+   "p": "The embedding model reads the text for meaning.",
+   "on": [
+    "0",
+    "1"
+   ],
+   "ed": [
+    "01"
+   ],
+   "pk": [
+    "0",
+    "1"
+   ],
+   "bub": [
+    "1",
+    "“send back a tent”",
+    ""
+   ],
+   "m": [
+    "Text",
+    "Reading",
+    "—"
+   ],
+   "src": "made by a model from a text"
+  },
+  {
+   "t": "Text becomes numbers",
+   "p": "This list of numbers is called a vector.",
+   "on": [
+    "1",
+    "2"
+   ],
+   "ed": [
+    "12"
+   ],
+   "pk": [
+    "1",
+    "2"
+   ],
+   "bub": [
+    "2",
+    "[a long list of numbers]",
+    ""
+   ],
+   "m": [
+    "Text",
+    "Vector",
+    "—"
+   ],
+   "src": "a list of numbers (a vector)"
+  },
+  {
+   "t": "Measure closeness",
+   "p": "Cosine similarity near 1 means similar. Near 0 means unrelated.",
+   "on": [
+    "2",
+    "3"
+   ],
+   "ed": [
+    "23"
+   ],
+   "pk": [
+    "2",
+    "3"
+   ],
+   "bub": [
+    "3",
+    "Tents can be returned ✓",
+    "good"
+   ],
+   "m": [
+    "2 vectors",
+    "Score",
+    "Close"
+   ],
+   "src": "Cosine similarity** compares two vectors"
+  }
+ ],
+ "Q": [
+  {
+   "q": "What does an embedding capture?",
+   "o": [
+    "The meaning of the text",
+    "The font of the text",
+    "Only the first word"
+   ],
+   "ok": 0,
+   "why": "Right. That is why different words can still match."
+  },
+  {
+   "q": "Cosine similarity near 0 means…",
+   "o": [
+    "The same meaning",
+    "A spelling error",
+    "The texts are unrelated"
+   ],
+   "ok": 2,
+   "why": "Right."
+  }
+ ],
+ "min": 6,
+ "ml": [
+  "Input",
+  "Output",
+  "Match"
+ ],
+ "learn": [
+  "Ask the model",
+  "Text becomes numbers",
+  "Measure closeness"
+ ]
+}

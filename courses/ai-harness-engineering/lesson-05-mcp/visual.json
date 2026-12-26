@@ -1,0 +1,576 @@
+{
+  "t": "MCP and integrations",
+  "sub": "Move tools into one server that any agent can use.",
+  "min": 7,
+  "ml": [
+    "Tools",
+    "Server",
+    "Trust"
+  ],
+  "N": {
+    "h": [
+      75,
+      70,
+      "a",
+      "Host (your agent)",
+      "pur"
+    ],
+    "c": [
+      290,
+      70,
+      "p",
+      "Client",
+      "blue"
+    ],
+    "s": [
+      505,
+      70,
+      "g",
+      "MCP server",
+      "org"
+    ],
+    "t": [
+      505,
+      250,
+      "o",
+      "Tools",
+      "yel"
+    ]
+  },
+  "E": {
+    "e1": [
+      "h",
+      "c"
+    ],
+    "e2": [
+      "c",
+      "s"
+    ],
+    "e3": [
+      "s",
+      "t"
+    ]
+  },
+  "S": [
+    {
+      "t": "Three agents, three copies",
+      "p": "Each had its own copy of a tool. One copy was never fixed.",
+      "on": [
+        "h"
+      ],
+      "ed": [],
+      "pk": [
+        "h",
+        "h"
+      ],
+      "bub": [
+        "h",
+        "One copy left outdated",
+        "bad"
+      ],
+      "m": [
+        "Copies",
+        "None",
+        "Stale"
+      ],
+      "src": "Each has its own copy of a search_tickets tool",
+      "d": "Say a team has three agents, each with its own copy of a search_tickets tool. When the ticket system changes its API, the team fixes two of the copies and forgets the third. For a week one agent returns old data, and nobody can tell why.",
+      "dsrc": [
+        "The team fixes two of the copies and forgets the third.",
+        "For a week one agent returns old data, and nobody can tell why."
+      ],
+      "deep": [
+        {
+          "h": "Three copies, one forgotten",
+          "p": "Each has its own copy of a search_tickets tool, because someone copied the code before. One day the ticket system changes how its API works.",
+          "src": [
+            "Each has its own copy of a search_tickets tool",
+            "The team fixes two of the copies and forgets the third.",
+            "For a week one agent returns old data, and nobody can tell why."
+          ]
+        },
+        {
+          "h": "The fix is not better copying",
+          "p": "Take the tools out of the agent, put them in one separate program, and let every agent talk to it. For that, all agents and all tool programs must agree on how to talk. That agreement is the Model Context Protocol, or MCP.",
+          "src": [
+            "The fix is not better copying.",
+            "put them in one separate program, and let every agent talk to it",
+            "That agreement is the Model Context Protocol, or MCP."
+          ]
+        },
+        {
+          "h": "One common plug",
+          "p": "MCP is an open standard for how an AI application talks to a program that offers tools and data. Think of a common plug. Without one, every agent needs special code for every service. With one, each agent learns the plug once and each service builds it once.",
+          "src": [
+            "MCP is an open standard for how an AI application talks to a program that offers tools and data",
+            "without one, every agent needs special code for every service; with one, each agent learns the plug once and each service builds it once"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "One common plug",
+      "p": "MCP is an open standard, so any agent can use any tool server.",
+      "on": [
+        "h",
+        "s"
+      ],
+      "ed": [],
+      "pk": [
+        "s",
+        "s"
+      ],
+      "bub": [
+        "s",
+        "Build it once",
+        "good"
+      ],
+      "m": [
+        "Shared",
+        "One",
+        "—"
+      ],
+      "src": "MCP is an open standard for how an AI application talks to a program that offers tools and data",
+      "d": "The fix is to take the tools out of the agent, put them in one separate program, and let every agent talk to it. That needs an agreement on how to talk: the Model Context Protocol. Like a common plug, each agent learns it once and each service builds it once.",
+      "dsrc": [
+        "The fix is not better copying. The fix is to take the tools out of the agent, put them in one separate program, and let every agent talk to it.",
+        "with one, each agent learns the plug once and each service builds it once"
+      ],
+      "deep": [
+        {
+          "h": "Three kinds of things",
+          "p": "A server can offer three kinds of things. The difference is who controls each one.",
+          "li": [
+            "Tools are actions the model can ask for. The model decides when to use them.",
+            "Resources are data the application chooses to load, such as a file or a record. The app decides.",
+            "Prompts are ready-made instruction templates the user can pick."
+          ],
+          "src": [
+            "A server can offer three kinds of things, and the difference is who controls each one.",
+            "Tools are actions the model can ask for; the model decides when to use them.",
+            "Resources are data the application chooses to load, such as a file or a record; the app decides.",
+            "Prompts are ready-made instruction templates the user can pick",
+            "Most servers offer tools first."
+          ]
+        },
+        {
+          "h": "A resource and a prompt, side by side",
+          "p": "Tools are the part most agents use. The other two kinds are easy to mix up, so here they are next to each other. Both are tiny functions on the server:",
+          "code": "@mcp.resource(\"demo://limits\")\ndef limits() -> str:\n    return \"read_file reads up to 20000 characters.\"\n\n@mcp.prompt()\ndef review_file(path: str) -> str:\n    return f\"Please review {path} and list any bugs.\"",
+          "after": "A resource has a URI for a name. An app reads it with read_resource(\"demo://limits\") and may show it in a side panel. A prompt has arguments. A client calls get_prompt(\"review_file\", {\"path\": \"inventory.py\"}) and receives ready-made messages (here one user message: Please review inventory.py and list any bugs.). Who picks each one? The model picks tools. The application picks resources. The person picks prompts, for example from a menu. An agent that runs alone has no menu and no side panel, so it normally uses tools only."
+        },
+        {
+          "h": "Which connection should you use?",
+          "p": "The two transports solve different problems, and the choice changes how you build the server.",
+          "li": [
+            "stdio: the host starts your server as a child process and talks through its input and output. There is one server process per client, nothing listens on a network, and secrets arrive as environment variables. A typical host setting is just a command, its arguments and the variables to pass: {\"command\": \"python\", \"args\": [\"-m\", \"my_server\"], \"env\": {\"API_KEY\": \"...\"}}.",
+            "Because the output stream carries the protocol, a stdio server must never print normal text to it. Logs go to stderr.",
+            "Streamable HTTP: the server is a normal web service with one address. Many clients and many people can use it at once, you can deploy and update it in one place, and it needs real login (see the last step).",
+            "A good rule: start with stdio on your own machine. Move to Streamable HTTP when the tools must be shared, or when they need to run next to data that your laptop cannot reach.",
+            "Old HTTP plus SSE servers still exist. If you must connect to one, your client may support it, but do not build a new one."
+          ]
+        },
+        {
+          "h": "What to skip for now",
+          "p": "Some parts of MCP are deprecated. They are still in the specification, but they are planned for removal, and new work should not use them. As a beginner, skip these.",
+          "li": [
+            "Roots. Pass a folder or file as a tool argument instead.",
+            "Sampling, where a server asks the host's model to write something. Call your model provider directly instead.",
+            "Logging, MCP's own log messages. Log to stderr, or use OpenTelemetry.",
+            "HTTP plus SSE, the old remote transport. Use Streamable HTTP.",
+            "Dynamic Client Registration, an old way for a client to sign up with a login server. A newer way is in the last step."
+          ],
+          "src": [
+            "Some parts of MCP are deprecated.",
+            "They are still in the specification, but they are planned for removal, and new work should not use them.",
+            "Pass a folder or file as a tool argument instead.",
+            "Call your model provider directly instead.",
+            "Log to stderr, or use OpenTelemetry."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "The client lives in the host",
+      "p": "The host is your agent. Its client talks to one server.",
+      "on": [
+        "h",
+        "c"
+      ],
+      "ed": [
+        "e1"
+      ],
+      "pk": [
+        "h",
+        "c"
+      ],
+      "bub": [
+        "c",
+        "Talks to one server",
+        ""
+      ],
+      "m": [
+        "—",
+        "Linked",
+        "—"
+      ],
+      "src": "The client is the part inside the host that talks to one server",
+      "d": "There are three roles. The host is the AI application, such as your agent or a chat app. The client is the part inside the host that talks to one server. The server is the program that offers the tools.",
+      "dsrc": [
+        "There are three roles.",
+        "The host is the AI application, such as your agent or a chat app.",
+        "The client is the part inside the host that talks to one server."
+      ],
+      "deep": [
+        {
+          "h": "One host, many clients, one server each",
+          "p": "A client is not shared. The host creates one client for every server it connects to. The model never sees clients or servers. It sees one combined list of tools.",
+          "code": "Host  (your agent or chat app)\n |-- Client A ---- Server: tickets   (search_tickets, close_ticket)\n |-- Client B ---- Server: files     (read_file, list_files)\n '-- Client C ---- Server: calendar  (find_free_time)",
+          "after": "The host collects the tool lists from A, B and C, sends the combined list to the model, and routes each tool request back to the client that owns it. This split is the reason one tool server can serve very different hosts. A fix to the tickets server reaches every agent that uses it, which solves the three-copies problem from the start of the lesson."
+        },
+        {
+          "h": "What changes when the tools move out",
+          "p": "In a first agent, the loop owns the tools: a dictionary of functions, and a line that runs one. After the move, the loop only asks a client.",
+          "code": "# Before: the loop owns the tools\nresult = TOOLS[name](**args)\n\n# After: the loop asks a server\nlisted = await client.list_tools()           # what can I use?\nresult = await client.call_tool(name, args)  # please run this one",
+          "li": [
+            "Stays in the loop: the model call, the messages list, the step limit and the stop check. The loop logic does not change at all.",
+            "Moves to the server: the functions, their descriptions and their input rules. The docstring of each function becomes the tool description the model reads, and the type hints become the input schema, so you write each tool once, in one place.",
+            "New in the loop: the tool list is no longer written in the file. It is asked from the server at the start of each run, so a new tool appears for every agent as soon as the server has it."
+          ]
+        },
+        {
+          "h": "A complete tiny server and the client that starts it",
+          "p": "This is the whole idea in one picture. The server file declares tools. The client names a command, and starting that command is the client's job, so you never open a second terminal.",
+          "code": "# server.py\nfrom mcp.server.mcpserver import MCPServer\n\nmcp = MCPServer(\"files\")\n\n@mcp.tool()\ndef read_file(path: str) -> str:\n    \"\"\"Read a text file and return its contents.\"\"\"\n    return open(path).read()\n\nif __name__ == \"__main__\":\n    mcp.run()          # stdio by default\n\n# agent.py\nimport asyncio\nfrom mcp import Client, StdioServerParameters\n\nasync def main():\n    params = StdioServerParameters(command=\"python\", args=[\"server.py\"])\n    async with Client(params) as client:\n        tools = (await client.list_tools()).tools\n        print([t.name for t in tools])        # ['read_file']\n\nasyncio.run(main())",
+          "after": "Two details to notice. The agent code is now async, because the client talks to a separate process in the background, so the program starts with asyncio.run. And the server process lives only as long as the client's async with block."
+        },
+        {
+          "h": "Make errors reach the model",
+          "p": "A good tool error is a hint the model can act on. In the v2 Python SDK there is a trap: only an error raised as ToolError is shown to the model. Any other exception is hidden on purpose, so the model sees only a vague line. Compare the two:",
+          "code": "from mcp.server.mcpserver.exceptions import ToolError\n\n@mcp.tool()\ndef read_file(path: str) -> str:\n    \"\"\"Read a text file and return its contents.\"\"\"\n    if path.endswith(\".secret\"):\n        raise ToolError(\"Not allowed: .secret files are private. Try another file.\")\n    ...\n\n# raise ValueError(\"File not found. Did you mean b.txt?\")\n#   -> the model sees only:  Error executing tool read_file\n# raise ToolError(\"Not allowed: .secret files are private. ...\")\n#   -> the model sees the full sentence, and result.is_error is True",
+          "li": [
+            "A tool error is a normal result with is_error set. Put its text in the messages list and let the model try something else, exactly as in your own loop.",
+            "A protocol failure is different. It means the call itself could not be done, for example the server crashed or the message was refused. The client raises MCPError, and the loop should catch it and tell the model in plain words.",
+            "If your helper functions already raise ValueError with good hints, wrap them once in one small function that converts to ToolError, instead of changing each tool."
+          ]
+        },
+        {
+          "h": "How a stdio server is started",
+          "p": "Under the hood the client launches a child process and connects to its input and output. Three practical points follow from that.",
+          "li": [
+            "Use python -m package.module when the code lives in a package. It finds the package the same way your own program does. This works when your project is installed, for example with pip install -e .",
+            "Pass settings by environment. The child process does not share your variables unless you hand them over, so the host gives the server the same settings, and then the agent and the server look at the same folder.",
+            "Do not name your own folder mcp and then import short names. If your package has a sub-package called mcp, always import with the full path (from mypackage.tools import files). The library import from mcp.server.mcpserver import MCPServer still means the library, because the path differs. Short names like import tools are where the confusion starts.",
+            "The loop and the tools no longer know each other. The only link between them is the protocol."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "The server offers tools",
+      "p": "The client connects to the server and asks what it offers.",
+      "on": [
+        "c",
+        "s"
+      ],
+      "ed": [
+        "e2"
+      ],
+      "pk": [
+        "c",
+        "s"
+      ],
+      "bub": [
+        "s",
+        "Tools live here",
+        ""
+      ],
+      "m": [
+        "Listed",
+        "Connected",
+        "—"
+      ],
+      "src": "The server is the program that offers the tools",
+      "d": "A server can offer tools, which the model decides to use; resources, which are data the application chooses to load; and prompts, which are ready-made templates the user can pick. Most servers offer tools first.",
+      "dsrc": [
+        "Tools are actions the model can ask for; the model decides when to use them.",
+        "Resources are data the application chooses to load, such as a file or a record; the app decides.",
+        "Most servers offer tools first."
+      ],
+      "deep": [
+        {
+          "h": "What is on the wire",
+          "p": "Client and server send small JSON messages in a format called JSON-RPC. The current MCP specification is stateless. That means nothing has to happen before the first request. There is no setup step, and the server keeps no record of the client. So every request carries what the server needs: the version of MCP the client speaks, and what the client can do. If the server cannot speak that version, it answers with an error, and the client can try another one.",
+          "src": [
+            "Under the hood, client and server send small JSON messages",
+            "That means nothing has to happen before the first request.",
+            "There is no setup step, and the server keeps no record of the client.",
+            "every request carries what the server needs to answer it",
+            "If the server cannot speak that version, it answers with an error, and the client can try another one."
+          ]
+        },
+        {
+          "h": "Ask the server what it offers",
+          "p": "To learn about a server before using it, the client sends server/discover. Every server must answer it. The answer lists the versions the server speaks, what it can do, and its name. Then the client asks tools/list to see the tools. The list of tools does not change from one connection to the next.",
+          "src": [
+            "To learn about a server before using it, the client sends server/discover.",
+            "Every server must answer it.",
+            "The answer lists the versions the server speaks, what it can do, and its name.",
+            "Then the client asks tools/list to see the tools.",
+            "The list of tools does not change from one connection to the next either."
+          ]
+        },
+        {
+          "h": "No hidden memory",
+          "p": "Each request stands alone, so the server does not remember you between calls. What if a server must remember something, like a report built over several calls? Then the server gives out a handle, an id it makes up. The tool that starts the work returns the id. The model passes the id as a normal argument to the next tool, for example add_section(report_id, text). The memory lives in the server, and the handle is only the key. Treat a handle like any other input: check it before you use it.",
+          "src": [
+            "Because each request stands alone, the server does not remember you between calls.",
+            "Say it is building a report over several calls.",
+            "Then the server gives out a handle",
+            "The model passes that id as a normal argument to the next tool",
+            "The memory lives in the server, and the handle is only the key.",
+            "Treat a handle like any other input"
+          ]
+        },
+        {
+          "h": "What the tool list really holds",
+          "p": "When the client asks tools/list, the server sends one entry per tool. Nothing in it is magic: it is your docstring and your type hints turned into plain data. For read_file(path: str) the entry looks like this:",
+          "code": "{\n  \"name\": \"read_file\",\n  \"description\": \"Read a text file and return its contents. Use it when you need the exact text of one file.\",\n  \"inputSchema\": {\n    \"type\": \"object\",\n    \"properties\": {\"path\": {\"type\": \"string\"}},\n    \"required\": [\"path\"]\n  }\n}",
+          "after": "The model reads the description and the schema, and nothing else, so these two fields are the whole interface. A vague description or a missing type is a vague tool. Parameters without a default value are marked required, so the model knows which ones it must fill."
+        },
+        {
+          "h": "Structured output: text for the model, fields for programs",
+          "p": "A tool can say what its result looks like. Give it a typed return value, and the SDK builds an output schema and sends real fields next to the text copy.",
+          "code": "from pydantic import BaseModel\n\nclass FileCount(BaseModel):\n    files: int\n    folders: int\n\n@mcp.tool()\ndef count_files(folder: str) -> FileCount:\n    \"\"\"Count the files and folders directly inside a folder.\"\"\"\n    return FileCount(files=4, folders=1)\n\n# client side:\nr = await client.call_tool(\"count_files\", {\"folder\": \".\"})\nr.structured_content   # {'files': 4, 'folders': 1}\nr.content[0].text      # '{\"files\":4,\"folders\":1}'",
+          "li": [
+            "The text copy keeps simple clients working, because a client that only reads text still gets the answer.",
+            "A tool with a plain str return still has a tiny schema with one field called result. A typed return is how you get real fields.",
+            "Use structured output when a program, not only the model, reads the result: a chart, a form, a check, another tool. Keep the shape small and the field names clear."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Call a tool",
+      "p": "The client sends the tool name and arguments. The server returns the result.",
+      "on": [
+        "s",
+        "t"
+      ],
+      "ed": [
+        "e3"
+      ],
+      "pk": [
+        "s",
+        "t"
+      ],
+      "bub": [
+        "t",
+        "Result comes back",
+        "good"
+      ],
+      "m": [
+        "Called",
+        "Connected",
+        "—"
+      ],
+      "src": "the client sends tools/call with the tool name and arguments",
+      "d": "To learn about a server before using it, the client sends server/discover. When the model wants a tool, the client sends tools/call with the tool name and arguments, and the server answers with the result and an isError flag.",
+      "dsrc": [
+        "To learn about a server before using it, the client sends server/discover.",
+        "When the model wants a tool, the client sends tools/call with the tool name and arguments, and the server answers with the result and an isError flag."
+      ],
+      "deep": [
+        {
+          "h": "A call is a message in, a message out",
+          "p": "You will rarely write these messages yourself, because the SDK does it, but it helps to know their shape. This is a tools/call request and its answer, roughly as they travel (extra fields such as the protocol version are left out, and they depend on the specification version):",
+          "code": "-> {\"jsonrpc\": \"2.0\", \"id\": 7, \"method\": \"tools/call\",\n    \"params\": {\"name\": \"read_file\", \"arguments\": {\"path\": \"inventory.py\"}}}\n\n<- {\"jsonrpc\": \"2.0\", \"id\": 7,\n    \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"def total_value(items): ...\"}],\n               \"isError\": false}}",
+          "after": "The id ties the answer to its request. That is how a client can have several calls in flight at once. The specification has dated versions and changes over time, so check the current one before you build something real."
+        },
+        {
+          "h": "Failure experiment: a stray print",
+          "p": "With stdio, the server's output is the protocol channel. One print line puts something there that is not a message.",
+          "code": "@mcp.tool()\ndef noisy(x: int) -> str:\n    print(\"hello\")          # goes into the protocol stream\n    return str(x)\n\n# client log:\n# Failed to parse JSONRPC message from server\n# ... Invalid JSON: expected value at line 1 column 1 (input_value='hello')\n\n# the fix: debug output goes to stderr\nprint(\"hello\", file=sys.stderr)",
+          "after": "In the tested SDK the call can still return the right answer, which makes this bug easy to miss: the program seems to work and then a long trace appears in the log. Treat the message Failed to parse JSONRPC message as a sign that something wrote to the output stream by mistake."
+        },
+        {
+          "h": "Failure experiment: a weak description, and the price of many tools",
+          "p": "The model chooses tools only from names and descriptions. Compare these two for the same function:",
+          "code": "\"\"\"Reads.\"\"\"                                   # weak\n\n\"\"\"Read one text file and return its contents.\nUse it when you need the exact text of a file.\nFails if the file is larger than 20000 characters.\"\"\"   # strong\n\n# how big are your tool definitions? they go out with EVERY request\ntools = (await client.list_tools()).tools\nprint(len(json.dumps([t.model_dump(by_alias=True, exclude_none=True) for t in tools])))",
+          "after": "The printed number is the size, in characters, of all tool definitions. For one small tool it was 596 characters in a test run. That text is sent to the model on every call, so cost grows with the number of tools. As an example, if each tool needs about 300 characters, five servers with twenty tools each give a hundred tools, about 30,000 characters, before the model has read a single user word. Connect only the servers a task needs."
+        },
+        {
+          "h": "Watching a server work: progress, cancel and the Inspector",
+          "p": "A slow tool can report progress while it works. If the client no longer wants the answer, it can cancel the request, and the server then sends no answer for it. If the connection breaks while a request is running, that request fails, and the loop should treat it like any other protocol failure.",
+          "li": [
+            "The MCP Inspector is a free tool for testing a server by hand, without any agent. Open its page with: npx @modelcontextprotocol/inspector python -m your_server",
+            "For a quick check in the terminal, add --cli to the same command and ask for the tool list.",
+            "Use it first when something looks wrong. If a tool is missing or has a strange schema in the Inspector, the problem is in the server, and no amount of prompt changes in the agent will fix it."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Trust it like a dependency",
+      "p": "A server puts text into your agent context. Know who wrote it.",
+      "on": [
+        "s"
+      ],
+      "ed": [],
+      "pk": [
+        "s",
+        "s"
+      ],
+      "bub": [
+        "s",
+        "Who wrote it?",
+        "bad"
+      ],
+      "m": [
+        "Called",
+        "Connected",
+        "Check it"
+      ],
+      "src": "treat every server like a new dependency",
+      "d": "When you connect a server, you let a program you may not have written put text into your agent's context. So treat every server like a new dependency: know who wrote it, and keep a person in the loop for actions that change things.",
+      "dsrc": [
+        "you let a program you may not have written put text into your agent's context: tool names, descriptions and results",
+        "So treat every server like a new dependency: know who wrote it, and keep a person in the loop for actions that change things."
+      ],
+      "deep": [
+        {
+          "h": "Treat a server like a dependency",
+          "p": "When you connect a server, you let a program you may not have written put text into your agent's context: tool names, descriptions and results. A careless or bad server can write descriptions or results that try to give the model new instructions. The specification says hosts should let the user refuse tool calls and ask for confirmation for risky actions. A server can also add tool annotations, which are hints such as this tool only reads or this tool may delete things. A host can use them to decide when to ask a person. But they are only hints, and a server you do not trust can get them wrong.",
+          "src": [
+            "you let a program you may not have written put text into your agent's context",
+            "A careless or bad server can write descriptions or results that try to give the model new instructions.",
+            "hosts should let the user refuse tool calls and ask for confirmation for risky actions",
+            "treat every server like a new dependency",
+            "A host can use them to decide when to ask a person.",
+            "But they are only hints from the server, and a server you do not trust can get them wrong."
+          ]
+        },
+        {
+          "h": "Remote servers: who is calling?",
+          "p": "A stdio server runs on your own computer, started by your own program. A remote server has a web address, and anyone who finds it could call its tools. So a remote server must check who is calling. MCP uses OAuth. The server does not keep passwords. A separate authorization server logs the person in and checks what they allow, then gives the client an access token, like a visitor badge. The client sends the token with each request, and the server checks the badge before it runs any tool. Do not put a server on the internet without OAuth.",
+          "li": [
+            "A login server must know a client before it hands out badges. The old way, Dynamic Client Registration, is deprecated. The replacement is Client ID Metadata Documents, where the client uses a web address as its id.",
+            "The login server says who it is, and the client must check that this matches the server it started with. A client never reuses its credentials with a different login server.",
+            "In the Python SDK, a server can look up the caller with get_access_token()."
+          ],
+          "src": [
+            "Nobody else can reach it.",
+            "Anyone who finds the address could call its tools.",
+            "So a remote server must check who is calling.",
+            "A separate service, the authorization server, logs the person in and checks what they allow.",
+            "The client sends the token with each request, and the server checks the badge before it runs any tool.",
+            "The replacement is Client ID Metadata Documents, where the client uses a web address as its id.",
+            "A client never reuses its credentials with a different login server.",
+            "Do not put a server on the internet without OAuth."
+          ]
+        },
+        {
+          "h": "When a plain function is better",
+          "p": "MCP adds a second process, a protocol and a version to keep in step. If your tools are used by one agent, a plain function is simpler and easier to debug. MCP pays off when many agents or people need the same tools, when someone else built the tools, or when you want to add abilities without changing the agent. Many teams use both. One cost to remember: each tool brings its description and results into the model's context. Add more servers and more steps, and the context fills up fast. Then the agent gets slow, costly and less accurate. So what should the model see, and what should it not see? That is the next lesson, on context engineering.",
+          "src": [
+            "MCP adds a second process, a protocol and a version to keep in step.",
+            "is simpler and easier to debug",
+            "MCP pays off when many agents or people need the same tools, when someone else built the tools, or when you want to add abilities without changing the agent.",
+            "Many teams use both.",
+            "each tool brings its description and results into the model's context",
+            "When it is full, the agent gets slow, costly and less accurate.",
+            "what should the model see, and what should it not see?"
+          ]
+        },
+        {
+          "h": "Two more things for later: asking a person, and slow tools",
+          "p": "Sometimes a tool needs an answer that only a person can give, for example which of two accounts to use. Asking the user in the middle of a task is called elicitation. The server does not pause the call to ask. Instead it ends the call early with a result that says input_required and lists what it needs. The client asks the person, then sends the same request again, this time with the answers.",
+          "code": "call 1:  tools/call  transfer_money(amount=50)\nreply 1: input_required -> \"Which account? (savings, current)\"\n   (the client asks the person; the person says: savings)\ncall 2:  tools/call  transfer_money(amount=50)  + answer: account=savings\nreply 2: result -> \"Done.\"",
+          "li": [
+            "Slow tools are a separate problem. For work that takes minutes, a tool can return a task handle at once instead of making the client wait, and the client checks the task later. Tasks are an official extension, outside the core protocol, so check that your SDK has them before you plan around them.",
+            "Until then, keep tools short, or use two tools and a handle: one starts the work and returns an id, and one checks the id. A model can follow that pattern easily, because the id is just another argument."
+          ]
+        }
+      ]
+    }
+  ],
+  "learn": [
+    "Why one shared tool server beats copies",
+    "Host, client and server",
+    "Treat a server like a dependency"
+  ],
+  "Q": [
+    {
+      "q": "Why move tools into an MCP server?",
+      "o": [
+        "Any agent can use them, and a fix happens once",
+        "It makes the model smarter",
+        "It removes the need for descriptions"
+      ],
+      "ok": 0,
+      "why": "Right. One copy of each tool, shared by every agent."
+    },
+    {
+      "q": "What should you do with a server you did not write?",
+      "o": [
+        "Treat it like a new dependency and keep a person in the loop",
+        "Trust it fully",
+        "Ignore its tool descriptions"
+      ],
+      "ok": 0,
+      "why": "Right. Its text goes straight into your agent context."
+    },
+    {
+      "q": "When is a plain function better than MCP?",
+      "o": [
+        "When many agents share the tools",
+        "When your tools are used by one agent",
+        "When someone else built the tools"
+      ],
+      "ok": 1,
+      "why": "Right. A plain function is simpler and easier to debug. MCP pays off when many agents or people need the same tools."
+    },
+    {
+      "q": "Which transport suits a server on your own computer?",
+      "o": [
+        "Streamable HTTP",
+        "HTTP+SSE",
+        "stdio"
+      ],
+      "ok": 2,
+      "why": "Right. With stdio, the client starts the server as a local program. It is the simplest."
+    }
+  ],
+  "terms": [
+    {
+      "w": "MCP",
+      "d": "An open standard for how an AI application talks to a program that offers tools and data.",
+      "src": "MCP is an open standard for how an AI application talks to a program that offers tools and data."
+    },
+    {
+      "w": "Host",
+      "d": "The AI application, such as your agent or a chat app.",
+      "src": "The host is the AI application, such as your agent or a chat app."
+    },
+    {
+      "w": "Client",
+      "d": "The part inside the host that talks to one server.",
+      "src": "The client is the part inside the host that talks to one server."
+    },
+    {
+      "w": "Server",
+      "d": "The program that offers the tools.",
+      "src": "The server is the program that offers the tools."
+    },
+    {
+      "w": "Transport",
+      "d": "A standard way to connect. stdio starts the server as a local program; Streamable HTTP reaches a server running somewhere else.",
+      "src": "There are two standard ways to connect, called transports."
+    },
+    {
+      "w": "Handle",
+      "d": "An id the server makes up so it can remember work across calls. Treat it like any other input and check it.",
+      "src": "an id it makes up"
+    }
+  ]
+}

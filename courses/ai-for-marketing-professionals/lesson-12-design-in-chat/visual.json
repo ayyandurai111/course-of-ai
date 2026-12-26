@@ -1,0 +1,468 @@
+{
+ "t": "Design in Chat: A Poster With Approved Words",
+ "sub": "You can ask for a design in chat, but every word and number on it must come from approved files.",
+ "min": 8,
+ "learn": [
+  "Ask in chat: Design beside the chat",
+  "Name artboards: Name every artboard",
+  "Approved words: Approved words only"
+ ],
+ "ml": [
+  "Fit",
+  "Proof",
+  "Risk"
+ ],
+ "N": {
+  "b0": [
+   70,
+   160,
+   "a",
+   "Ask",
+   "yel"
+  ],
+  "b1": [
+   220,
+   160,
+   "p",
+   "Artboards",
+   "blue"
+  ],
+  "b2": [
+   370,
+   160,
+   "lock",
+   "Words",
+   "org"
+  ],
+  "b3": [
+   520,
+   160,
+   "star",
+   "Check",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Ask in chat",
+   "p": "Ask for the design in the chat. It opens beside the chat so you can look at it while you talk.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Design beside the chat",
+    ""
+   ],
+   "m": [
+    "Low",
+    "Low",
+    "High"
+   ],
+   "src": "Ask for the design in the chat. It opens beside the chat so you can look at it while you talk.",
+   "d": "Ask for the design in the chat. It opens beside the chat so you can look at it while you talk.",
+   "dsrc": [
+    "Ask for the design in the chat. It opens beside the chat so you can look at it while you talk."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "Aisha asks for a launch poster in Claude Design. It looks great. The headline reads \"Hydration, reimagined\". That is not an approved line. The brand lead catches it before anything is printed. Next time Aisha asks differently: she names the artboards, names the approved files, and asks Claude to list every word it wrote itself.",
+     "src": [
+      "Aisha asks for a launch poster in Claude Design. It looks great. The headline reads \"Hydration, reimagined\". That is not an approved line. The brand lead catches it before anything is printed. Next time Aisha asks differently: she names the artboards, names the approved files, and asks Claude to list every word it wrote itself."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "Artboards. The Claude Academy marketing guide says a design opens beside the chat as artboards on one canvas.",
+      "The three part ask. Its sample message does three things: names each artboard, says which wording is approved, and asks Claude to list its own wording and leave empty any space the files cannot fill."
+     ],
+     "src": [
+      "Artboards. The Claude Academy marketing guide says a design opens beside the chat as artboards on one canvas.",
+      "The three part ask. Its sample message does three things: names each artboard, says which wording is approved, and asks Claude to list its own wording and leave empty any space the files cannot fill."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Empty space is good. Asking Claude to leave a space empty and say so stops it from inventing text to fill the layout.",
+      "Where invented text hides. Headlines, button labels and small captions are the usual places. Check them first.",
+      "Exact forms. The product name is always Loop Bottle Mini. Check number formats such as 350 ml the same way you check words."
+     ],
+     "src": [
+      "Empty space is good. Asking Claude to leave a space empty and say so stops it from inventing text to fill the layout.",
+      "Where invented text hides. Headlines, button labels and small captions are the usual places. Check them first.",
+      "Exact forms. The product name is always Loop Bottle Mini. Check number formats such as 350 ml the same way you check words."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Name artboards",
+   "p": "Name each artboard you need, such as a square social image and a one-pager.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Name every artboard",
+    ""
+   ],
+   "m": [
+    "Some",
+    "Fair",
+    "Medium"
+   ],
+   "src": "Name each artboard you need, such as a square social image and a one-pager.",
+   "d": "Name each artboard you need, such as a square social image and a one-pager.",
+   "dsrc": [
+    "Name each artboard you need, such as a square social image and a one-pager."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Check in order. The guide says to compare each quote, number and line with its file word for word, then read Claude's list of its own words and get them approved or replaced.",
+      "Design systems. The guide describes design systems, in beta, as holding your colors, type and logos for new designs."
+     ],
+     "src": [
+      "Check in order. The guide says to compare each quote, number and line with its file word for word, then read Claude's list of its own words and get them approved or replaced.",
+      "Design systems. The guide describes design systems, in beta, as holding your colors, type and logos for new designs."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Small print too. The DRAFT number about saving 40 euros must not appear anywhere, including tiny text.",
+      "Readable. Check that text is big enough and has enough contrast against its background. Do not rely on colour alone."
+     ],
+     "src": [
+      "Small print too. The DRAFT number about saving 40 euros must not appear anywhere, including tiny text.",
+      "Readable. Check that text is big enough and has enough contrast against its background. Do not rely on colour alone."
+     ]
+    },
+    {
+     "h": "The demo",
+     "li": [
+      "Weak: Make a poster for the launch.",
+      "Strong: Lay out a launch poster for the Loop Bottle Mini as one design with two artboards: a square social image and a US Letter one-pager. Follow the brand guide. Use only the approved lines, facts and approved quote from the files, word for word, and say which file each came from. List any wording that is yours. Where a file lacks something, leave the space empty and say so. Files: [paste or attach the sample files]",
+      "What changed: The strong prompt names the artboards, limits the words to the files, asks for sources, and asks for a list of Claude's own wording."
+     ],
+     "src": [
+      "Weak: Make a poster for the launch.",
+      "Strong: Lay out a launch poster for the Loop Bottle Mini as one design with two artboards: a square social image and a US Letter one-pager. Follow the brand guide. Use only the approved lines, facts and approved quote from the files, word for word, and say which file each came from. List any wording that is yours. Where a file lacks something, leave the space empty and say so. Files: [paste or attach the sample files]",
+      "What changed: The strong prompt names the artboards, limits the words to the files, asks for sources, and asks for a list of Claude's own wording."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Approved words",
+   "p": "Name the approved files, ask where each line came from, and ask for a list of Claude's own wording.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Approved words only",
+    ""
+   ],
+   "m": [
+    "Good",
+    "Clear",
+    "Lower"
+   ],
+   "src": "Name the approved files, ask where each line came from, and ask for a list of Claude's own wording.",
+   "d": "Name the approved files, ask where each line came from, and ask for a list of Claude's own wording.",
+   "dsrc": [
+    "Name the approved files, ask where each line came from, and ask for a list of Claude's own wording."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Before export. The guide says a posted graphic is hard to correct, so check it before you export.",
+      "Sample sizes. The Claude Academy example asks for three artboards: a LinkedIn square, a LinkedIn wide image and a US Letter one-pager for sales. You change the formats to fit your launch."
+     ],
+     "src": [
+      "Before export. The guide says a posted graphic is hard to correct, so check it before you export.",
+      "Sample sizes. The Claude Academy example asks for three artboards: a LinkedIn square, a LinkedIn wide image and a US Letter one-pager for sales. You change the formats to fit your launch."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Cite the line. Ask Claude to cite the paragraph or line each word came from. A citation you cannot find means the word is not approved.",
+      "Worked example (made up). Three artboards hold 14 words in total. You check each against the files and Claude's own list. 12 match, 1 is on the list for approval, and 1 is not found, so it is removed."
+     ],
+     "src": [
+      "Cite the line. Ask Claude to cite the paragraph or line each word came from. A citation you cannot find means the word is not approved.",
+      "Worked example (made up). Three artboards hold 14 words in total. You check each against the files and Claude's own list. 12 match, 1 is on the list for approval, and 1 is not found, so it is removed."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Run the strong prompt in Claude Design if you have it. If you do not, ask for a written layout instead: the headline, the sub line, the picture, the call to action and the colours. Check every word against the sample files and list any wording that is not approved. Save the design description or layout and your list.",
+     "src": [
+      "Your turn: Run the strong prompt in Claude Design if you have it. If you do not, ask for a written layout instead: the headline, the sub line, the picture, the call to action and the colours. Check every word against the sample files and list any wording that is not approved. Paste the design description or layout and your list."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: Find Claude's own list of wording. Is every item on it approved, or does it need replacing?",
+     "src": [
+      "Hint if stuck: Find Claude's own list of wording. Is every item on it approved, or does it need replacing?"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Check and share",
+   "p": "Check every word against the files first, then share the design for comments.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Check, then share",
+    ""
+   ],
+   "m": [
+    "Strong",
+    "Clear",
+    "Low"
+   ],
+   "src": "Check every word against the files first, then share the design for comments.",
+   "d": "Check every word against the files first, then share the design for comments.",
+   "dsrc": [
+    "Check every word against the files first, then share the design for comments."
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Cite each line. The example also asks Claude to use the approved quote and numbers exactly, with the customer's name and title, and to cite the paragraph or line for each.",
+      "Fix in the same chat. The guide says to tell Claude about problems in the same chat and ask for corrections."
+     ],
+     "src": [
+      "Cite each line. The example also asks Claude to use the approved quote and numbers exactly, with the customer's name and title, and to cite the paragraph or line for each.",
+      "Fix in the same chat. The guide says to tell Claude about problems in the same chat and ask for corrections."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Mini-exercise. Ask for one artboard with a space left empty. See what Claude writes in the note about the gap.",
+      "Common mistake. Checking only the headline."
+     ],
+     "src": [
+      "Mini-exercise. Ask for one artboard with a space left empty. See what Claude writes in the note about the gap.",
+      "Common mistake. Checking only the headline."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "Every word and number was compared with a file",
+      "Claude's own wording was listed and handled",
+      "No DRAFT number appears anywhere",
+      "The design was checked before any sharing or export"
+     ],
+     "src": [
+      "Every word and number was compared with a file",
+      "Claude's own wording was listed and handled",
+      "No DRAFT number appears anywhere",
+      "The design was checked before any sharing or export"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: your checked layout and your list of unapproved wording.",
+     "src": [
+      "Keep in your work kit: your checked layout and your list of unapproved wording."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "What should you ask Claude to list?",
+   "o": [
+    "Any wording that is its own.",
+    "Its favourite colours",
+    "How long it took"
+   ],
+   "ok": 0,
+   "why": "Any wording that is its own."
+  },
+  {
+   "q": "What should happen where a file lacks something?",
+   "o": [
+    "Claude writes a likely line",
+    "The space stays empty and Claude says so.",
+    "Claude copies a competitor"
+   ],
+   "ok": 1,
+   "why": "The space stays empty and Claude says so."
+  },
+  {
+   "q": "Why check before you export?",
+   "o": [
+    "Exports are slow",
+    "The AI asks you to",
+    "A posted graphic is hard to correct."
+   ],
+   "ok": 2,
+   "why": "A posted graphic is hard to correct."
+  },
+  {
+   "q": "Where do invented words often hide?",
+   "o": [
+    "Headlines, button labels and small captions.",
+    "Only in the logo",
+    "Only in the colours"
+   ],
+   "ok": 0,
+   "why": "Headlines, button labels and small captions."
+  }
+ ],
+ "sk": {
+  "tpl": "belt",
+  "N": [
+   [
+    "Ask",
+    "yel",
+    "Design beside the chat"
+   ],
+   [
+    "Artboards",
+    "blue",
+    "Name every artboard"
+   ],
+   [
+    "Words",
+    "org",
+    "Approved words only"
+   ],
+   [
+    "Check",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Design beside the chat",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Name every artboard",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Approved words only",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2,
+     3
+    ],
+    "pk": [
+     2,
+     3
+    ],
+    "tag": [
+     3,
+     "Check, then share",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

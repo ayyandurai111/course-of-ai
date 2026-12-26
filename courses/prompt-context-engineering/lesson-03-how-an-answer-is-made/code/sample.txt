@@ -1,0 +1,4 @@
+SAMPLE DATA (made up)
+Event: fire drill
+Date and time: 22 January, 11 am
+Meet at: front car park

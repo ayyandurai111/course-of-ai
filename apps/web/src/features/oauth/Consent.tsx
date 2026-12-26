@@ -1,10 +1,15 @@
 import { useEffect, useState } from "react";
-import { authClient } from "../../lib/auth";
+import { authClient, useSession } from "../../lib/auth";
 import { ConsentSkeleton } from "../../components/Skeleton";
 import { safeRedirect } from "../../lib/safeUrl";
 import Icon from "../../components/Icon";
 
-type Details = { client: string; email: string; destination: string; onThisComputer: boolean };
+type Details = {
+  client: string;
+  email: string;
+  destination: string;
+  onThisComputer: boolean;
+};
 
 // "claude.ai", "localhost:54321" or "cursor://" : where the browser goes after Allow. Unsafe addresses show as such.
 function destinationOf(redirect: unknown): string {
@@ -32,7 +37,7 @@ export default function Consent() {
   // Where the app will be sent back to. It is part of the query our server signed, so the app cannot change it
   // after this page opens, and the server refuses a consent whose query was altered.
   const redirectUri = query.get("redirect_uri");
-  const { data: session } = authClient.useSession();
+  const { data: session } = useSession();
   const [details, setDetails] = useState<Details | null>(null);
   const [error, setError] = useState<string | null>(
     clientId && redirectUri ? null : "This link is missing its request ID.",

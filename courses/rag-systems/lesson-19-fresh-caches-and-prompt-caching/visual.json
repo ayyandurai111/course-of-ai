@@ -1,0 +1,466 @@
+{
+  "t": "Fresh caches",
+  "sub": "Old entries should stop matching by themselves.",
+  "min": 6,
+  "learn": [
+    "Put a version in every key",
+    "Old entries just stop matching",
+    "Provider prompt caching"
+  ],
+  "ml": [
+    "Docs",
+    "Cache",
+    "Provider"
+  ],
+  "N": {
+    "0": [
+      75,
+      70,
+      "d",
+      "Docs",
+      "blue"
+    ],
+    "1": [
+      265,
+      70,
+      "p",
+      "Version",
+      "yel"
+    ],
+    "2": [
+      455,
+      70,
+      "g",
+      "Cache key",
+      "pur"
+    ],
+    "3": [
+      455,
+      250,
+      "timer",
+      "Old answer",
+      "org"
+    ],
+    "4": [
+      75,
+      250,
+      "q",
+      "Prompt",
+      "acc2"
+    ],
+    "5": [
+      265,
+      250,
+      "m",
+      "Provider",
+      "yel"
+    ]
+  },
+  "E": {
+    "a": [
+      "0",
+      "1"
+    ],
+    "b": [
+      "1",
+      "2"
+    ],
+    "c": [
+      "2",
+      "3"
+    ],
+    "d": [
+      "4",
+      "5"
+    ]
+  },
+  "S": [
+    {
+      "t": "The rule changes",
+      "p": "The documents are updated.",
+      "on": [
+        "0"
+      ],
+      "ed": [],
+      "pk": [
+        "0",
+        "0"
+      ],
+      "bub": [
+        "0",
+        "30 days becomes 60",
+        ""
+      ],
+      "m": [
+        "Changed",
+        "—",
+        "—"
+      ],
+      "src": "A team changes its return rule from 30 days to 60",
+      "d": "A team changes its return rule from 30 days to 60 and updates the documents.",
+      "dsrc": [
+        "A team changes its return rule from 30 days to 60."
+      ],
+      "deep": [
+        {
+          "h": "The rule changes",
+          "p": "The documents are updated.",
+          "src": [
+            "A team changes its return rule from 30 days to 60. The documents are updated."
+          ]
+        },
+        {
+          "h": "The cache keeps the old answer",
+          "p": "The cache still holds yesterday's answer and keeps serving it.",
+          "src": [
+            "But the cache still holds yesterday's answer",
+            "and keeps serving it."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "The cache is stale",
+      "p": "Nothing is broken. The cache does not know.",
+      "on": [
+        "3"
+      ],
+      "ed": [],
+      "pk": [
+        "3",
+        "3"
+      ],
+      "bub": [
+        "3",
+        "Still says 30 days",
+        "bad"
+      ],
+      "m": [
+        "Changed",
+        "Stale",
+        "—"
+      ],
+      "src": "the cache still holds",
+      "d": "But the cache still holds yesterday's answer, 30 days, and keeps serving it. Nothing is broken. The cache simply does not know.",
+      "dsrc": [
+        "But the cache still holds yesterday's answer",
+        "Nothing is broken. The cache simply does not know."
+      ],
+      "deep": [
+        {
+          "h": "Nothing is broken",
+          "p": "Nothing is broken.",
+          "src": [
+            "Nothing is broken. The cache simply does not know."
+          ]
+        },
+        {
+          "h": "No warning",
+          "p": "Without a version, nothing is broken and nothing warns you. The app just gives old answers.",
+          "src": [
+            "Without a version, nothing is broken and nothing warns you. The app just gives old answers."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "A new fingerprint",
+      "p": "A short code made from all chunk ids.",
+      "on": [
+        "0",
+        "1"
+      ],
+      "ed": [
+        "a"
+      ],
+      "pk": [
+        "0",
+        "1"
+      ],
+      "bub": [
+        "1",
+        "Hash of all chunk ids",
+        ""
+      ],
+      "m": [
+        "Changed",
+        "Stale",
+        "—"
+      ],
+      "src": "makes a short fingerprint from all chunk ids",
+      "d": "The fix is a short fingerprint of the whole index, called the corpus version.",
+      "dsrc": [
+        "makes a short fingerprint from all chunk ids",
+        "If any chunk is added, removed or edited, the version changes."
+      ],
+      "deep": [
+        {
+          "h": "What the version is",
+          "p": "store.corpus_version() makes a short fingerprint from all chunk ids.",
+          "src": [
+            "`store.corpus_version()` makes a short fingerprint from all chunk ids."
+          ]
+        },
+        {
+          "h": "When it changes",
+          "p": "If any chunk is added, removed or edited, the version changes.",
+          "src": [
+            "If any chunk is added, removed or edited, the version changes."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Version in the key",
+      "p": "It goes in every cache key.",
+      "on": [
+        "1",
+        "2"
+      ],
+      "ed": [
+        "b"
+      ],
+      "pk": [
+        "1",
+        "2"
+      ],
+      "bub": [
+        "2",
+        "Version in every cache key",
+        "good"
+      ],
+      "m": [
+        "Changed",
+        "New key",
+        "—"
+      ],
+      "src": "We put it in every cache key",
+      "d": "Next, the version is added to the cache keys.",
+      "dsrc": [
+        "We put it in every cache key and in the semantic cache scope."
+      ],
+      "deep": [
+        {
+          "h": "Put it in every key",
+          "p": "We put the version in every cache key and in the semantic cache scope.",
+          "src": [
+            "We put it in every cache key and in the semantic cache scope."
+          ]
+        },
+        {
+          "h": "Start from the first day",
+          "p": "That is why the version goes into every key from the start.",
+          "src": [
+            "That is why the version goes into every key from the start."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Old entries stop",
+      "p": "No need to delete by hand.",
+      "on": [
+        "2",
+        "3"
+      ],
+      "ed": [
+        "c"
+      ],
+      "pk": [
+        "2",
+        "3"
+      ],
+      "bub": [
+        "3",
+        "Old entries just stop matching",
+        "good"
+      ],
+      "m": [
+        "Changed",
+        "Fresh",
+        "—"
+      ],
+      "src": "They just stop matching",
+      "d": "Old entries are never deleted by hand. They just stop matching.",
+      "dsrc": [
+        "Old entries are never deleted by hand. They just stop matching."
+      ],
+      "deep": [
+        {
+          "h": "Never delete by hand",
+          "p": "Old entries are never deleted by hand. They just stop matching.",
+          "src": [
+            "Old entries are never deleted by hand. They just stop matching."
+          ]
+        },
+        {
+          "h": "Why they stop matching",
+          "p": "The version is part of every key. When it changes, the keys change, so old entries just stop matching.",
+          "src": [
+            "We put it in every cache key",
+            "They just stop matching."
+          ]
+        },
+        {
+          "h": "Try it: edit, rebuild, ask again",
+          "p": "A stale cache is invisible until it hurts, so test the fix. The standard method is to make the cache key include a fingerprint of the index. When the documents change and you rebuild, the fingerprint changes, and every old entry stops matching.",
+          "code": "import hashlib\n\ndef index_version(chunks):\n    h = hashlib.sha256()\n    for c in chunks:\n        h.update(c[\"text\"].encode())\n    return h.hexdigest()[:12]\n\ncache_key = index_version(chunks) + \":\" + hashlib.sha256(question.encode()).hexdigest()",
+          "after": "The test: ask a question, edit one document, rebuild the index, and ask again. You should get a fresh answer, not the cached one. Old entries become dead weight, so delete them by age or by version."
+        },
+        {
+          "h": "A known gap",
+          "p": "Old chunks of an edited file stay in the index until a later lesson, Ingestion Pipelines, fixes that.",
+          "src": [
+            "old chunks of an edited file stay in the index until the lesson"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Provider caching",
+      "p": "A different cache that belongs to the provider.",
+      "on": [
+        "4",
+        "5"
+      ],
+      "ed": [
+        "d"
+      ],
+      "pk": [
+        "4",
+        "5"
+      ],
+      "bub": [
+        "5",
+        "Keep the start identical",
+        "good"
+      ],
+      "m": [
+        "Changed",
+        "Fresh",
+        "Cached"
+      ],
+      "src": "keeping the start of your prompt identical",
+      "d": "Provider prompt caching is a different cache that belongs to the provider. You can only help it by keeping the start of your prompt identical.",
+      "dsrc": [
+        "That cache belongs to the provider.",
+        "You can only help it by keeping the start of your prompt identical."
+      ],
+      "deep": [
+        {
+          "h": "Provider prompt caching is something else",
+          "p": "Some providers store the processed start of your prompt (the prefix) and charge less when the next prompt starts the same way.",
+          "src": [
+            "Some providers store the processed start of your prompt (the prefix) and charge less when the next prompt starts the same way."
+          ]
+        },
+        {
+          "h": "What you can and cannot do",
+          "li": [
+            "That cache belongs to the provider.",
+            "You cannot read it.",
+            "Some providers need a minimum length and drop entries after a few minutes.",
+            "Not every model supports it."
+          ],
+          "src": [
+            "That cache belongs to the provider.",
+            "You cannot read it.",
+            "You can only help it by keeping the start of your prompt identical.",
+            "some providers need a minimum length and drop entries after a few minutes",
+            "Not every model supports it."
+          ]
+        },
+        {
+          "h": "How to order your prompt",
+          "li": [
+            "Put stable parts first, such as system rules.",
+            "Put changing parts last, such as context and the question.",
+            "Never put a timestamp or a user ID at the start."
+          ],
+          "src": [
+            "So put stable parts first (system rules) and changing parts last (context, question).",
+            "Never put a timestamp or a user ID at the start."
+          ]
+        },
+        {
+          "h": "Provider prompt caching: try it",
+          "p": "Providers can also cache for you. If the start of your prompt is identical to an earlier call, the provider reuses its work for that part, which is cheaper and faster. It only works on an exact prefix, so keep the long, stable text at the start.",
+          "li": [
+            "Send the same long system prompt twice and look at the usage numbers in the reply for a field such as cached_tokens.",
+            "If it is missing or zero, this model or endpoint does not report it, or the prompt is below the minimum size. That is a fine result, not an error.",
+            "Now put the current time at the very start of the system prompt. Why would that defeat a prefix cache? Because the first characters change on every call, so no earlier prefix ever matches. Put changing text at the end."
+          ]
+        }
+      ]
+    }
+  ],
+  "Q": [
+    {
+      "q": "How do old cache entries stop being used?",
+      "o": [
+        "The version in the key changes",
+        "You delete them by hand",
+        "They are never used"
+      ],
+      "ok": 0,
+      "why": "Right. They just stop matching."
+    },
+    {
+      "q": "What goes first in a prompt for provider caching?",
+      "o": [
+        "A timestamp",
+        "The question",
+        "Stable parts like the system rules"
+      ],
+      "ok": 2,
+      "why": "Right. Never put a timestamp or a user ID at the start."
+    },
+    {
+      "q": "What should never go at the start of a prompt?",
+      "o": [
+        "System rules",
+        "A timestamp or a user ID",
+        "The question"
+      ],
+      "ok": 1,
+      "why": "Right. Never put a timestamp or a user ID at the start."
+    },
+    {
+      "q": "A document is edited. Why are old cache entries not used?",
+      "o": [
+        "They were deleted by hand",
+        "They are never read",
+        "The version changed, so they stop matching"
+      ],
+      "ok": 2,
+      "why": "Right. The version changes, and old entries just stop matching."
+    }
+  ],
+  "terms": [
+    {
+      "w": "Corpus version",
+      "d": "A short fingerprint made from all chunk ids. It changes when any chunk is added, removed or edited.",
+      "src": "makes a short fingerprint from all chunk ids"
+    },
+    {
+      "w": "Stale cache",
+      "d": "A cache that still serves an old answer after the documents changed. Nothing warns you.",
+      "src": "Nothing is broken and nothing warns you."
+    },
+    {
+      "w": "Prompt caching",
+      "d": "A cache that belongs to the provider. It stores the processed start of your prompt.",
+      "src": "Some providers store the processed start of your prompt (the prefix)"
+    },
+    {
+      "w": "Prefix",
+      "d": "The start of the prompt. It must be identical for the provider cache to help.",
+      "src": "It needs an identical start"
+    },
+    {
+      "w": "cached_tokens",
+      "d": "A number in the usage output. If it is missing or zero, the model or endpoint does not report it.",
+      "src": "If it is missing or zero, this model or endpoint does not report it."
+    }
+  ]
+}

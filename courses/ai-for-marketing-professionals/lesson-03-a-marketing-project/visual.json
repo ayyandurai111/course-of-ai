@@ -1,0 +1,468 @@
+{
+ "t": "A Marketing Project: One Home for Your Brand",
+ "sub": "A project keeps your files and rules in one place, so every chat starts from the same facts.",
+ "min": 8,
+ "learn": [
+  "One place: Files and rules together",
+  "Brand files: Mark the status",
+  "Standing rules: Rules written once"
+ ],
+ "ml": [
+  "Context",
+  "Clarity",
+  "Risk"
+ ],
+ "N": {
+  "b0": [
+   100,
+   160,
+   "g",
+   "Project",
+   "blue"
+  ],
+  "b1": [
+   400,
+   60,
+   "d",
+   "Files",
+   "yel"
+  ],
+  "b2": [
+   400,
+   160,
+   "lock",
+   "Rules",
+   "org"
+  ],
+  "b3": [
+   400,
+   260,
+   "heart",
+   "Care",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b0",
+   "b2"
+  ],
+  "e2": [
+   "b0",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "One place",
+   "p": "A project holds the files and instructions you reuse, and every chat inside it uses them.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Files and rules together",
+    ""
+   ],
+   "m": [
+    "Low",
+    "Low",
+    "High"
+   ],
+   "src": "A project holds the files and instructions you reuse, and every chat inside it uses them.",
+   "d": "A project holds the files and instructions you reuse, and every chat inside it uses them.",
+   "dsrc": [
+    "A project holds the files and instructions you reuse, and every chat inside it uses them."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "Tomas pastes the brand guide into a new chat every morning. One day he pastes an old version that still lists \"eco-friendly\" as a good word. Aisha, who used the new guide, writes a post in a different voice. Nisha sees two different Brightloops in one week. She puts the files and rules in one project, so every chat starts from the same place.",
+     "src": [
+      "Tomas pastes the brand guide into a new chat every morning. One day he pastes an old version that still lists \"eco-friendly\" as a good word. Aisha, who used the new guide, writes a post in a different voice. Nisha sees two different Brightloops in one week. She puts the files and rules in one project, so every chat starts from the same place."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "Setup once. The Claude Academy marketing guide says that after setup, chats in the project include your guidelines and approved lines without pasting anything.",
+      "Rules to copy. Its sample instructions treat the guidelines as rules, take quotes and figures only from the files, and keep anything marked DRAFT or EMBARGOED out of copy until you say it is public. They end with: do not post or send anything."
+     ],
+     "src": [
+      "Setup once. The Claude Academy marketing guide says that after setup, chats in the project include your guidelines and approved lines without pasting anything.",
+      "Rules to copy. Its sample instructions treat the guidelines as rules, take quotes and figures only from the files, and keep anything marked DRAFT or EMBARGOED out of copy until you say it is public. They end with: do not post or send anything."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Status labels. Put APPROVED, DRAFT or EMBARGOED at the top of every file. A label works for the AI and for a tired colleague.",
+      "One file, one version. Keep one current file per topic and remove old versions. The old guide with \"eco-friendly\" caused the mix-up.",
+      "Rules you can test. A rule such as \"tell me when a file lacks it\" can be tested. Ask for a fact you know is missing, such as the bottle's weight, and see if the answer is missing."
+     ],
+     "src": [
+      "Status labels. Put APPROVED, DRAFT or EMBARGOED at the top of every file. A label works for the AI and for a tired colleague.",
+      "One file, one version. Keep one current file per topic and remove old versions. The old guide with \"eco-friendly\" caused the mix-up.",
+      "Rules you can test. A rule such as \"tell me when a file lacks it\" can be tested. Ask for a fact you know is missing, such as the bottle's weight, and see if the answer is missing."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Brand files",
+   "p": "Add the brand guide, approved lines and a customer story, and mark what is approved and what is not.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Mark the status",
+    ""
+   ],
+   "m": [
+    "Some",
+    "Fair",
+    "Medium"
+   ],
+   "src": "Add the brand guide, approved lines and a customer story, and mark what is approved and what is not.",
+   "d": "Add the brand guide, approved lines and a customer story, and mark what is approved and what is not.",
+   "dsrc": [
+    "Add the brand guide, approved lines and a customer story, and mark what is approved and what is not."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Sharing. On Team and Enterprise plans you can share a project. The guide warns that everyone you share it with can open its files.",
+      "Your admin. The guide says an admin can turn features off. If something is missing, ask your admin first. The first task needs only your project files."
+     ],
+     "src": [
+      "Sharing. On Team and Enterprise plans you can share a project. The guide warns that everyone you share it with can open its files.",
+      "Your admin. The guide says an admin can turn features off. If something is missing, ask your admin first. The first task needs only your project files."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Short rules. Five to eight lines. Long rule lists get skimmed by people and are harder to test.",
+      "Draft numbers. A number that is not checked belongs in a file marked DRAFT, with the words do not use."
+     ],
+     "src": [
+      "Short rules. Five to eight lines. Long rule lists get skimmed by people and are harder to test.",
+      "Draft numbers. A number that is not checked belongs in a file marked DRAFT, with the words do not use."
+     ]
+    },
+    {
+     "h": "The demo",
+     "li": [
+      "Weak: Write a launch post for the Loop Bottle Mini.",
+      "Strong: Write a launch post for the Loop Bottle Mini using only the files in this project. Use approved lines word for word. After the post, list which file each fact came from. If the files do not have a fact the post needs, write the word missing. Under 70 words.",
+      "What changed: The strong prompt limits the AI to the project files, asks for the source of each fact, and says what to do about gaps."
+     ],
+     "src": [
+      "Weak: Write a launch post for the Loop Bottle Mini.",
+      "Strong: Write a launch post for the Loop Bottle Mini using only the files in this project. Use approved lines word for word. After the post, list which file each fact came from. If the files do not have a fact the post needs, write the word missing. Under 70 words.",
+      "What changed: The strong prompt limits the AI to the project files, asks for the source of each fact, and says what to do about gaps."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Standing rules",
+   "p": "Write your rules once: use approved lines word for word, take facts only from the files, say when something is missing.",
+   "on": [
+    "b0",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Rules written once",
+    ""
+   ],
+   "m": [
+    "Good",
+    "Clear",
+    "Lower"
+   ],
+   "src": "Write your rules once: use approved lines word for word, take facts only from the files, say when something is missing.",
+   "d": "Write your rules once: use approved lines word for word, take facts only from the files, say when something is missing.",
+   "dsrc": [
+    "Write your rules once: use approved lines word for word, take facts only from the files, say when something is missing."
+   ],
+   "pk": [
+    "b0",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Skills. The Marketing plugin adds skills such as /brand-review and /performance-report. You type / and the skill name to use one.",
+      "Create the project. The Claude Academy guide says to open Projects, click New project and name it. If a Project coordinator switch appears, turn it off so you can share the project with your team."
+     ],
+     "src": [
+      "Skills. The Marketing plugin adds skills such as /brand-review and /performance-report. You type / and the skill name to use one.",
+      "Create the project. The Claude Academy guide says to open Projects, click New project and name it. If a Project coordinator switch appears, turn it off so you can share the project with your team."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Method. Set up in four moves: make the project, add three labelled files, paste five to eight rules, then start a chat inside it and ask for one missing fact to test the rules.",
+      "Worked example (made up). Brightloop's files are approved-lines.md, brand-guidelines.pdf and customer-story.docx. The story has one quote marked APPROVED and one number marked DRAFT: do not use."
+     ],
+     "src": [
+      "Method. Set up in four moves: make the project, add three labelled files, paste five to eight rules, then start a chat inside it and ask for one missing fact to test the rules.",
+      "Worked example (made up). Brightloop's files are approved-lines.md, brand-guidelines.pdf and customer-story.docx. The story has one quote marked APPROVED and one number marked DRAFT: do not use."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Build a small project from the three sample files and five lines of your own rules. Start a new chat in the project and run the strong prompt. Then ask for the weight of the bottle. The answer should be missing. Paste your rules, the post and the answer about weight. If your plan has no projects, paste the files and rules at the top of one chat and do the same steps.",
+     "src": [
+      "Your turn: Build a small project from the three sample files and five lines of your own rules. Start a new chat in the project and run the strong prompt. Then ask for the weight of the bottle. The answer should be missing. Paste your rules, the post and the answer about weight. If your plan has no projects, paste the files and rules at the top of one chat and do the same steps."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: Rules to start with: approved lines word for word; facts only from the files; DRAFT and EMBARGOED stay out; write missing; do not post or send anything.",
+     "src": [
+      "Hint if stuck: Rules to start with: approved lines word for word; facts only from the files; DRAFT and EMBARGOED stay out; write missing; do not post or send anything."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Care",
+   "p": "People you share a project with can open its files, so leave out anything embargoed.",
+   "on": [
+    "b0",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Share with care",
+    ""
+   ],
+   "m": [
+    "Strong",
+    "Clear",
+    "Low"
+   ],
+   "src": "People you share a project with can open its files, so leave out anything embargoed.",
+   "d": "People you share a project with can open its files, so leave out anything embargoed.",
+   "dsrc": [
+    "People you share a project with can open its files, so leave out anything embargoed."
+   ],
+   "pk": [
+    "b0",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Example files. The guide's examples are a brand voice file, brand guidelines and a customer story with the approved quote and numbers marked. You paste in sample instructions and adjust them for your team.",
+      "Start chats inside. The guide says to begin each new launch chat inside the project, and that the Marketing plugin can be customized to follow your team's process."
+     ],
+     "src": [
+      "Example files. The guide's examples are a brand voice file, brand guidelines and a customer story with the approved quote and numbers marked. You paste in sample instructions and adjust them for your team.",
+      "Start chats inside. The guide says to begin each new launch chat inside the project, and that the Marketing plugin can be customized to follow your team's process."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Ask yourself. If a colleague opened this project today, could they tell which file is current without asking me?",
+      "Common mistake. Adding a file with an unchecked number and no label."
+     ],
+     "src": [
+      "Ask yourself. If a colleague opened this project today, could they tell which file is current without asking me?",
+      "Common mistake. Adding a file with an unchecked number and no label."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "Your rules say where facts may come from",
+      "DRAFT and EMBARGOED items stayed out of the post",
+      "The post lists the file for each fact",
+      "The weight question got the answer missing"
+     ],
+     "src": [
+      "Your rules say where facts may come from",
+      "DRAFT and EMBARGOED items stayed out of the post",
+      "The post lists the file for each fact",
+      "The weight question got the answer missing"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: your project rules and the first post you made in the project.",
+     "src": [
+      "Keep in your work kit: your project rules and the first post you made in the project."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "What does a project do for each new chat?",
+   "o": [
+    "It gives the chat your files and rules so you do not paste them again.",
+    "It checks your facts for you",
+    "It posts for you"
+   ],
+   "ok": 0,
+   "why": "It gives the chat your files and rules so you do not paste them again."
+  },
+  {
+   "q": "Which status keeps a number out of copy?",
+   "o": [
+    "APPROVED",
+    "DRAFT or EMBARGOED, until you say it is public.",
+    "None, the AI decides"
+   ],
+   "ok": 1,
+   "why": "DRAFT or EMBARGOED, until you say it is public."
+  },
+  {
+   "q": "Who can open project files when you share a project?",
+   "o": [
+    "Only you",
+    "Only the admin",
+    "Everyone you share it with."
+   ],
+   "ok": 2,
+   "why": "Everyone you share it with."
+  },
+  {
+   "q": "How can you test a rule such as write missing?",
+   "o": [
+    "Ask for a fact the files do not have and check the answer.",
+    "Read the rule again",
+    "Ask the AI if it follows rules"
+   ],
+   "ok": 0,
+   "why": "Ask for a fact the files do not have and check the answer."
+  }
+ ],
+ "sk": {
+  "tpl": "kit",
+  "N": [
+   [
+    "Project",
+    "blue",
+    "Files and rules together"
+   ],
+   [
+    "Files",
+    "yel",
+    "Mark the status"
+   ],
+   [
+    "Rules",
+    "org",
+    "Rules written once"
+   ],
+   [
+    "Care",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Files and rules together",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Mark the status",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     2
+    ],
+    "pk": [
+     0,
+     2
+    ],
+    "tag": [
+     2,
+     "Rules written once",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     3
+    ],
+    "pk": [
+     0,
+     3
+    ],
+    "tag": [
+     3,
+     "Share with care",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

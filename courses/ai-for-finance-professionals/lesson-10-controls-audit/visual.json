@@ -1,0 +1,442 @@
+{
+ "t": "Internal Controls and Audit Support",
+ "sub": "Write controls and audit lists in a shape a reviewer can sign, with gaps marked To confirm.",
+ "min": 5,
+ "learn": [
+  "Narrative: Plain language, six parts",
+  "Tracker: Owner and status",
+  "Memo: Structure, not the answer"
+ ],
+ "ml": [
+  "Evidence",
+  "Checks",
+  "Risk"
+ ],
+ "N": {
+  "b0": [
+   70,
+   160,
+   "p",
+   "Narrative",
+   "yel"
+  ],
+  "b1": [
+   220,
+   160,
+   "g",
+   "Tracker",
+   "blue"
+  ],
+  "b2": [
+   370,
+   160,
+   "d",
+   "Memo",
+   "org"
+  ],
+  "b3": [
+   520,
+   160,
+   "a",
+   "Sign-off",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Narrative",
+   "p": "Ask the AI to document a control in plain language.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Plain language, six parts",
+    ""
+   ],
+   "m": [
+    "Low",
+    "Low",
+    "High"
+   ],
+   "src": "Ask the AI to document a control in plain language.",
+   "d": "OpenAI's prompt asks for the objective, frequency, owner, evidence, review steps and common failure modes.",
+   "dsrc": [
+    "OpenAI's prompt asks for the objective, frequency, owner, evidence, review steps and common failure modes."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "The auditors send a list of six requests. Suresh knows the vendor payment control exists, but nobody wrote it down: who approves, how often, and where the evidence is.",
+     "src": [
+      "The auditors send a list of six requests. Suresh knows the vendor payment control exists, but nobody wrote it down: who approves, how often, and where the evidence is."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "Use case name. OpenAI lists accounting and audit support as a use case. It covers memo drafting, policy summaries, control narratives and PBC coordination.",
+      "Outputs it names. For this use case, OpenAI lists memo outlines, policy summaries, control descriptions and audit question-and-answer prep."
+     ],
+     "src": [
+      "Use case name. OpenAI lists accounting and audit support as a use case. It covers memo drafting, policy summaries, control narratives and PBC coordination.",
+      "Outputs it names. For this use case, OpenAI lists memo outlines, policy summaries, control descriptions and audit question-and-answer prep."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Method. For each control, collect your process notes, then ask for a narrative. Compare each sentence with the notes. Delete any sentence the notes do not support.",
+      "Worked example (made up). Suresh's notes say the Finance Manager approves payments over 50,000 each Friday and saves the approval email. The draft adds 'a second approver for large amounts'. His notes say nothing about this, so he removes it.",
+      "Common mistake. Letting the AI describe a typical control. An auditor tests your control, not a typical one."
+     ],
+     "src": [
+      "Method. For each control, collect your process notes, then ask for a narrative. Compare each sentence with the notes. Delete any sentence the notes do not support.",
+      "Worked example (made up). Suresh's notes say the Finance Manager approves payments over 50,000 each Friday and saves the approval email. The draft adds 'a second approver for large amounts'. His notes say nothing about this, so he removes it.",
+      "Common mistake. Letting the AI describe a typical control. An auditor tests your control, not a typical one."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Tracker",
+   "p": "For an audit, ask for a tracker of the requests.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Owner and status",
+    ""
+   ],
+   "m": [
+    "Some",
+    "Fair",
+    "Medium"
+   ],
+   "src": "For an audit, ask for a tracker of the requests.",
+   "d": "OpenAI's prompt asks for suggested columns, status values, owner assignment rules and a weekly cadence to keep requests moving.",
+   "dsrc": [
+    "OpenAI's prompt asks for suggested columns, status values, owner assignment rules and a weekly cadence to keep requests moving."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Not a licensed professional. OpenAI says ChatGPT is not a licensed professional. Do not rely on it alone for legal or financial decisions.",
+      "Bias. OpenAI says outputs may contain bias. Review them carefully and judge the conclusions yourself."
+     ],
+     "src": [
+      "Not a licensed professional. OpenAI says ChatGPT is not a licensed professional. Do not rely on it alone for legal or financial decisions.",
+      "Bias. OpenAI says outputs may contain bias. Review them carefully and judge the conclusions yourself."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Ask yourself. Can I show evidence for each sentence in the narrative?",
+      "Red flags. Stop if the draft names an approver who does not exist. Stop if a frequency differs from your calendar."
+     ],
+     "src": [
+      "Ask yourself. Can I show evidence for each sentence in the narrative?",
+      "Red flags. Stop if the draft names an approver who does not exist. Stop if a frequency differs from your calendar."
+     ]
+    },
+    {
+     "h": "The demo",
+     "li": [
+      "Weak: Write controls.",
+      "Strong: Help me document the vendor payment approval control in plain language. Use only the process notes below. Include objective, frequency, owner, evidence, review steps and common failure modes. Where the notes do not say, write \"To confirm\". Then build a tracker for the six audit requests below with columns, status values, owner rules and a weekly cadence."
+     ],
+     "src": [
+      "Weak: Write controls.",
+      "Strong: Help me document the vendor payment approval control in plain language. Use only the process notes below. Include objective, frequency, owner, evidence, review steps and common failure modes. Where the notes do not say, write \"To confirm\". Then build a tracker for the six audit requests below with columns, status values, owner rules and a weekly cadence."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Memo",
+   "p": "For a judgment area, ask for a memo outline.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Structure, not the answer",
+    ""
+   ],
+   "m": [
+    "Good",
+    "Clear",
+    "Lower"
+   ],
+   "src": "For a judgment area, ask for a memo outline.",
+   "d": "OpenAI's prompt uses these sections: facts, guidance, analysis, conclusion, key judgments and documentation to retain.",
+   "dsrc": [
+    "OpenAI's prompt uses these sections: facts, guidance, analysis, conclusion, key judgments and documentation to retain."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Verify and review. OpenAI says to double-check critical facts against trusted sources and to have a person review important work.",
+      "Keep logs. If your employer expects disclosure of AI use, keep conversation links or logs. This helps if an auditor asks how a draft was made."
+     ],
+     "src": [
+      "Verify and review. OpenAI says to double-check critical facts against trusted sources and to have a person review important work.",
+      "Keep logs. If your employer expects disclosure of AI use, keep conversation links or logs. This helps if an auditor asks how a draft was made."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "One owner, one status. In the tracker, no request may have two owners. A request with two owners is often done by neither.",
+      "Variation: policy summary. For a policy summary, ask for the rules in short lines and mark any rule you cannot find in the policy text."
+     ],
+     "src": [
+      "One owner, one status. In the tracker, no request may have two owners. A request with two owners is often done by neither.",
+      "Variation: policy summary. For a policy summary, ask for the rules in short lines and mark any rule you cannot find in the policy text."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Run the strong prompt with the sample notes in a new chat with no earlier messages. Then write an evidence checklist for that control: what a reviewer must see, and who signs. Save the control description, the tracker and your checklist.",
+     "src": [
+      "Your turn: Run the strong prompt with the sample notes in a new chat without this course connected. Then write an evidence checklist for that control: what a reviewer must see, and who signs. Paste the control description, the tracker and your checklist."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: If the notes do not say who approves, the draft must say To confirm.",
+     "src": [
+      "Hint if stuck: If the notes do not say who approves, the draft must say To confirm."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Sign-off",
+   "p": "Evidence and approval stay with named people.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "A named signer",
+    ""
+   ],
+   "m": [
+    "Strong",
+    "Clear",
+    "Low"
+   ],
+   "src": "Evidence and approval stay with named people.",
+   "d": "Anthropic says not to rely on Claude for Excel for audit-critical calculations without verification, and its finance guide has the controller and reviewer sign off.",
+   "dsrc": [
+    "Anthropic says not to rely on Claude for Excel for audit-critical calculations without verification, and its finance guide has the controller and reviewer sign off."
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Company policy first. OpenAI says to check your organization's AI policies before you use ChatGPT for work."
+     ],
+     "src": [
+      "Company policy first. OpenAI says to check your organization's AI policies before you use ChatGPT for work."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Mini-exercise. Write four lines of notes about one control. Ask for a narrative. Mark each sentence as supported or added.",
+      "Checklist. Notes only, objective stated, frequency stated, owner named, evidence location named, failure modes listed, reviewer signed."
+     ],
+     "src": [
+      "Mini-exercise. Write four lines of notes about one control. Ask for a narrative. Mark each sentence as supported or added.",
+      "Checklist. Notes only, objective stated, frequency stated, owner named, evidence location named, failure modes listed, reviewer signed."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "Gaps in the notes are marked To confirm",
+      "Every request has an owner and a status",
+      "The checklist names who signs"
+     ],
+     "src": [
+      "Gaps in the notes are marked To confirm",
+      "Every request has an owner and a status",
+      "The checklist names who signs"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: your control evidence checklist.",
+     "src": [
+      "Keep in your work kit: your control evidence checklist."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Who signs off an AI-drafted control description?",
+   "o": [
+    "A named human reviewer",
+    "The AI",
+    "Nobody, it goes straight to the auditor"
+   ],
+   "ok": 0,
+   "why": "Finance keeps the decision and the sign-off."
+  },
+  {
+   "q": "The process notes do not say how often a control runs. What should the draft say?",
+   "o": [
+    "Monthly",
+    "To confirm",
+    "Daily"
+   ],
+   "ok": 1,
+   "why": "Do not guess a frequency that is not in the notes."
+  }
+ ],
+ "sk": {
+  "tpl": "spine",
+  "N": [
+   [
+    "Narrative",
+    "yel",
+    ""
+   ],
+   [
+    "Tracker",
+    "blue",
+    "Owner and status"
+   ],
+   [
+    "Memo",
+    "org",
+    ""
+   ],
+   [
+    "Sign-off",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Plain language, six parts",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Owner and status",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Structure, not the answer",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2,
+     3
+    ],
+    "pk": [
+     2,
+     3
+    ],
+    "tag": [
+     3,
+     "A named signer",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

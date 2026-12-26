@@ -1,0 +1,4 @@
+SAMPLE PLUGINS (made up)
+A. Month-end helper: reads the ledger sheet, drafts a variance summary. No changes.
+B. Invoice mover: reads invoices, creates payment records, can mark invoices paid.
+C. Meeting notes helper: reads calendar and notes, drafts follow-up emails for review.

@@ -1,0 +1,11 @@
+SAMPLE DATA (made up). Brightloop is a made-up company.
+
+Product notes: Loop Bottle Mini
+- Steel bottle, small size, holds 350 ml
+- Colours: sand, forest, night
+- The lid screws on and is made of plastic
+- Launch price: 18 euros
+- Launch date: first Monday of next month
+- Tested for cold drinks: kept cold for 6 hours in our own office test
+- Not tested: hot drinks, dishwasher
+- Approved line: "One bottle. Every day."

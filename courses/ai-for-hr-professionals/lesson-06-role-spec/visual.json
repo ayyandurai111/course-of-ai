@@ -1,0 +1,445 @@
+{
+ "t": "Role Spec",
+ "sub": "A consistent role spec without the kickoff meeting.",
+ "min": 5,
+ "learn": [
+  "Folder: Template, guide, charter",
+  "Intake: What the role needs",
+  "Open items: For the recruiter"
+ ],
+ "ml": [
+  "Folder",
+  "Intake",
+  "Push back"
+ ],
+ "N": {
+  "b0": [
+   80,
+   160,
+   "d",
+   "Folder",
+   "yel"
+  ],
+  "b1": [
+   270,
+   160,
+   "q",
+   "Intake",
+   "blue"
+  ],
+  "b2": [
+   480,
+   70,
+   "cross",
+   "Push back",
+   "org"
+  ],
+  "b3": [
+   480,
+   250,
+   "p",
+   "Open items",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b1",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Folder",
+   "p": "Drag the files you'll use (your role spec template, the leveling guide, the team charter) into one folder",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Files in one folder",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Open",
+    "Open"
+   ],
+   "src": "Drag the files you'll use (your role spec template, the leveling guide, the team charter) into one folder",
+   "d": "Drag the files you'll use (your role spec template, the leveling guide, the team charter) into one folder",
+   "dsrc": [
+    "Drag the files you'll use (your role spec template, the leveling guide, the team charter) into one folder"
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "Claude is more powerful when it works directly with your systems. You control permissions and access.",
+     "src": [
+      "Claude is more powerful when it works directly with your systems. You control permissions and access."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "New employee. Think of Claude as a brilliant but new employee who lacks context on your norms and workflows.",
+      "Test it. Show your prompt to a colleague with minimal context on the task and ask them to follow it. If they'd be confused, Claude will be too."
+     ],
+     "src": [
+      "New employee. Think of Claude as a brilliant but new employee who lacks context on your norms and workflows.",
+      "Test it. Show your prompt to a colleague with minimal context on the task and ask them to follow it. If they'd be confused, Claude will be too."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "A good role spec answers five questions. Why does this role exist? What results are expected in 90 days and 12 months? Which skills are must-have and which nice-to-have? Who does it work with? What does success look like?",
+      "Replace the kickoff meeting with questions. Ask the AI to interview you: \"Ask me one question at a time until you can write the role spec.\" Answer briefly, then let it draft.",
+      "Separate must-have from nice-to-have. A long must-have list quietly screens out strong people. Keep must-haves to what the person truly cannot learn on the job quickly."
+     ],
+     "src": [
+      "A good role spec answers five questions. Why does this role exist? What results are expected in 90 days and 12 months? Which skills are must-have and which nice-to-have? Who does it work with? What does success look like?",
+      "Replace the kickoff meeting with questions. Ask the AI to interview you: \"Ask me one question at a time until you can write the role spec.\" Answer briefly, then let it draft.",
+      "Separate must-have from nice-to-have. A long must-have list quietly screens out strong people. Keep must-haves to what the person truly cannot learn on the job quickly."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Intake",
+   "p": "The intake covers what this person will own, the must-have versus nice-to-have skills, the level and reporting line, and what good looks like at 90 days.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Questions for the manager",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Open"
+   ],
+   "src": "The intake covers what this person will own, the must-have versus nice-to-have skills, the level and reporting line, and what good looks like at 90 days.",
+   "d": "The intake covers what this person will own, the must-have versus nice-to-have skills, the level and reporting line, and what good looks like at 90 days.",
+   "dsrc": [
+    "The intake covers what this person will own, the must-have versus nice-to-have skills, the level and reporting line, and what good looks like at 90 days."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Say it clearly. Anthropic's prompting guide says to be specific about the output format and the limits you want.",
+      "Give the reason. The guide says that explaining why an instruction matters helps Claude follow it better than a bare rule."
+     ],
+     "src": [
+      "Say it clearly. Anthropic's prompting guide says to be specific about the output format and the limits you want.",
+      "Give the reason. The guide says that explaining why an instruction matters helps Claude follow it better than a bare rule."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Check the spec. Remove degree or years-of-experience demands that the work does not need. Make sure the title, level and pay band match.",
+      "Worked example (made up). Role: Payroll Executive. Must-have: accuracy with monthly payroll. Nice-to-have: knowledge of one specific software.",
+      "Common mistake. Copying a vague old job description, then wondering why applicants are wrong."
+     ],
+     "src": [
+      "Check the spec. Remove degree or years-of-experience demands that the work does not need. Make sure the title, level and pay band match.",
+      "Worked example (made up). Role: Payroll Executive. Must-have: accuracy with monthly payroll. Nice-to-have: knowledge of one specific software.",
+      "Common mistake. Copying a vague old job description, then wondering why applicants are wrong."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Push back",
+   "p": "Push back where I'm vague.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Claude questions vague answers",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "Push back where I'm vague.",
+   "d": "Push back where I'm vague.",
+   "dsrc": [
+    "Push back where I'm vague."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Use steps. When order or completeness matters, write instructions as numbered or bulleted steps.",
+      "Quote first. For tasks on documents, the guide suggests asking Claude to quote the relevant passages first. For a role spec, ask it to quote the leveling guide line it used."
+     ],
+     "src": [
+      "Use steps. When order or completeness matters, write instructions as numbered or bulleted steps.",
+      "Quote first. For tasks on documents, the guide suggests asking Claude to quote the relevant passages first. For a role spec, ask it to quote the leveling guide line it used."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Method: the intake in five questions. Ask the AI to ask you, one at a time: Why does the role exist? What will the person own? What is must-have? Who do they work with? What does good look like at 90 days?",
+      "Worked example (made up). Vague answer: \"Someone good with people.\" Push back result: \"Handles 20 employee queries a day and answers within one working day.\""
+     ],
+     "src": [
+      "Method: the intake in five questions. Ask the AI to ask you, one at a time: Why does the role exist? What will the person own? What is must-have? Who do they work with? What does good look like at 90 days?",
+      "Worked example (made up). Vague answer: \"Someone good with people.\" Push back result: \"Handles 20 employee queries a day and answers within one working day.\""
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Pick a role for a made-up team. Use the prompt above and answer the intake questions as the hiring manager. Save the role spec you get.",
+     "src": [
+      "Your turn: Pick a role for a made-up team. Use the prompt above and answer the intake questions as the hiring manager. Paste the role spec you get."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: If you are vague, the prompt tells Claude to push back. Answer again with more detail.",
+     "src": [
+      "Hint if stuck: If you are vague, the prompt tells Claude to push back. Answer again with more detail."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Open items",
+   "p": "Then write the role spec in our standard format and list what's still open for the recruiter.",
+   "on": [
+    "b1",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "A list for the recruiter",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "Then write the role spec in our standard format and list what's still open for the recruiter.",
+   "d": "Then write the role spec in our standard format and list what's still open for the recruiter.",
+   "dsrc": [
+    "Then write the role spec in our standard format and list what's still open for the recruiter."
+   ],
+   "pk": [
+    "b1",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Say what to do. The guide says to tell Claude what to do instead of only what not to do."
+     ],
+     "src": [
+      "Say what to do. The guide says to tell Claude what to do instead of only what not to do."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Self-check. Ask yourself: \"Would a recruiter who never met me understand every line?\" Give the spec to a colleague and watch where they stop.",
+      "Red flags. A must-have list longer than eight lines. A title that does not match the level. An open item nobody owns."
+     ],
+     "src": [
+      "Self-check. Ask yourself: \"Would a recruiter who never met me understand every line?\" Give the spec to a colleague and watch where they stop.",
+      "Red flags. A must-have list longer than eight lines. A title that does not match the level. An open item nobody owns."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "What the person will own is covered",
+      "Must-have and nice-to-have skills are separate",
+      "Level, reporting line and 90 days are covered",
+      "What is still open is listed for the recruiter"
+     ],
+     "src": [
+      "What the person will own is covered",
+      "Must-have and nice-to-have skills are separate",
+      "Level, reporting line and 90 days are covered",
+      "What is still open is listed for the recruiter"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: your role spec.",
+     "src": [
+      "Keep in your work kit: your role spec."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "What does the prompt tell Claude to do where you are vague?",
+   "o": [
+    "Guess.",
+    "Stop the chat.",
+    "Push back."
+   ],
+   "ok": 2,
+   "why": "Push back where I'm vague."
+  },
+  {
+   "q": "What does the prompt ask Claude to list for the recruiter?",
+   "o": [
+    "Salary offers",
+    "What's still open",
+    "Interview dates"
+   ],
+   "ok": 1,
+   "why": "Then write the role spec in our standard format and list what's still open for the recruiter."
+  },
+  {
+   "q": "Which list should stay short in a role spec?",
+   "o": [
+    "Must-have skills",
+    "Nice-to-have skills",
+    "Team names"
+   ],
+   "ok": 0,
+   "why": "A long must-have list quietly screens out strong people."
+  }
+ ],
+ "sk": {
+  "tpl": "belt",
+  "N": [
+   [
+    "Folder",
+    "yel",
+    "Files in one folder"
+   ],
+   [
+    "Intake",
+    "blue",
+    ""
+   ],
+   [
+    "Push back",
+    "org",
+    ""
+   ],
+   [
+    "Open items",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Files in one folder",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Questions for the manager",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Claude questions vague answers",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     3
+    ],
+    "pk": [
+     1,
+     3
+    ],
+    "tag": [
+     3,
+     "A list for the recruiter",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

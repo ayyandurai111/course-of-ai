@@ -1,0 +1,17 @@
+SAMPLE VENDOR EXTRACT (made up, amounts in rupees)
+invoice,date,vendor,category,amount
+INV-2201,14-Nov-2026,Sri Lakshmi Stationers,Stationery,8450
+INV-2202,2026-11-15,Sri Laxmi Stationers,Stationery,6200
+INV-2203,16/11/2026,Kaveri Couriers,Courier,3100
+INV-2204,14-Nov-2026,Anand Travels,Travel,45000
+INV-2205,17-Nov-2026,Anand Travels,Travel,38500
+INV-2206,2026-11-18,Metro IT Services,Software,52000
+INV-2207,18-Nov-2026,Metro IT Services,Software,
+INV-2208,19-Nov-2026,SRI LAKSHMI STATIONERS,Stationery,5300
+INV-2209,20-Nov-2026,Kaveri Couriers,Courier,"2,900"
+INV-2210,21-Nov-2026,Brightside Print,Marketing,27500
+INV-2211,22-Nov-2026,Hari Laptops,Stationery,64000
+INV-2212,23-Nov-2026,Anand Travels,Travel,21000
+INV-2205,24-Nov-2026,Anand Travels,Travel,38500
+INV-2214,25-Nov-2026,Brightside Print,Marketing,12500
+INV-2215,26-Nov-2026,Metro IT Services,Software,18000

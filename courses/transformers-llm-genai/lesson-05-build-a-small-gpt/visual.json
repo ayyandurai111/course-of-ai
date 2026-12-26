@@ -1,0 +1,514 @@
+{
+ "t": "Building a Small GPT",
+ "sub": "Put the parts together",
+ "min": 12,
+ "learn": [
+  "Embeddings",
+  "Causal blocks",
+  "Next token"
+ ],
+ "ml": [
+  "Length",
+  "Width",
+  "Vocabulary"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "d",
+   "Goal",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "m",
+   "Embed",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "a",
+   "Output",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "r",
+   "Train",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "star",
+   "Used",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "a",
+   "Calculate",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "The goal",
+   "p": "A GPT style model predicts the next token from the tokens before it.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Predict the next token",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A GPT style model predicts the next token from the tokens before it.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "The",
+     "cat",
+     "sat",
+     "next?"
+    ]
+   },
+   "deep": [
+    {
+     "h": "The goal",
+     "p": "A GPT style model predicts the next token from the tokens before it. Every position in a text gives one training example."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "Input layers",
+   "p": "Each token id looks up an embedding, and a position embedding is added.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Shape (8, 32)",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Each token id looks up an embedding, and a position embedding is added.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "8 ids",
+     "token + position",
+     "(8, 32)"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Input layers",
+     "p": "Each token id looks up an embedding, and a position embedding is added. Our tiny model has a vocabulary of 100, a width of 32 and a length of 8."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "Blocks and output",
+   "p": "Several causal Transformer blocks keep the shape (8, 32).",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "100 scores per position",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Several causal Transformer blocks keep the shape (8, 32).",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "(8, 32)",
+     "blocks",
+     "linear",
+     "(8, 100)"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Blocks and output",
+     "p": "Several causal Transformer blocks keep the shape (8, 32). A final linear layer turns it into (8, 100), one score for every vocabulary token at every position."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "Training",
+   "p": "The target is the input shifted by one token, and the loss is cross-entropy.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "Start loss near 4.61",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "The target is the input shifted by one token, and the loss is cross-entropy.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "start",
+      "v": [
+       {
+        "n": "loss",
+        "v": 4.61,
+        "c": "bad"
+       }
+      ]
+     },
+     {
+      "l": "later",
+      "v": [
+       {
+        "n": "loss goes down",
+        "v": 2,
+        "c": "good"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Training",
+     "p": "The target is the input shifted by one token, and the loss is cross-entropy. At the start the loss should be near 4.61."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "The same design, made far larger and trained on far more text, underlies many chat models.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "Small and large",
+    ""
+   ],
+   "m": [
+    "8",
+    "32",
+    "100"
+   ],
+   "src": "The same design, made far larger and trained on far more text, underlies many chat models.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Small",
+      "l": [
+       "Learns patterns"
+      ],
+      "a": "For study",
+      "c": "yel"
+     },
+     {
+      "h": "Large",
+      "l": [
+       "Much more data"
+      ],
+      "a": "Products",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "The same design, made far larger and trained on far more text, underlies many chat models."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Count and check",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "8",
+    "32",
+    "100"
+   ],
+   "src": "Token table: 100 × 32 = 3200",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Tables",
+      "cols": [
+       "table",
+       "numbers"
+      ],
+      "rows": [
+       [
+        "token",
+        3200
+       ],
+       [
+        "position",
+        256
+       ],
+       [
+        "total",
+        3456
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Count and check",
+     "li": [
+      "Token table: 100 × 32 = 3200",
+      "Position table: 8 × 32 = 256",
+      "Together: 3200 + 256 = 3456",
+      "An untrained model spreads probability evenly: 1 ÷ 100 each, so loss = ln 100 = 4.61"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The formula",
+   "p": "Count the token table and the position table.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "One line, same steps",
+    ""
+   ],
+   "m": [
+    "8",
+    "32",
+    "100"
+   ],
+   "src": "embedding numbers = V × D + T × D.",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "embedding numbers",
+      "rhs": "V × D + T × D"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "V = vocabulary size. 100. The blocks and output layer have more numbers, not counted here.",
+      "D = model width. 32.",
+      "T = context length. 8.",
+      "× = multiply. 100 × 32 = 3200."
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Count the token table and the position table."
+    }
+   ]
+  },
+  {
+   "t": "Formula explanation",
+   "p": "One line for each symbol, with the lesson numbers.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Open each symbol",
+    ""
+   ],
+   "m": [
+    "8",
+    "32",
+    "100"
+   ],
+   "src": "V = vocabulary size.",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "V",
+      "n": "vocabulary size",
+      "d": "The number of different tokens the model knows. Here V = 100. The blocks and the output layer have more numbers, not counted here"
+     },
+     {
+      "s": "D",
+      "n": "model width",
+      "d": "The number of numbers used for each token. Here D = 32"
+     },
+     {
+      "s": "T",
+      "n": "context length",
+      "d": "How many tokens the model can look at at once. Here T = 8"
+     },
+     {
+      "s": "V × D",
+      "n": "token table",
+      "d": "One row of D numbers for every token. 100 × 32 = 3,200"
+     },
+     {
+      "s": "T × D",
+      "n": "position table",
+      "d": "One row of D numbers for every position. 8 × 32 = 256, so the two tables hold 3,456 numbers"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "V = vocabulary size. The number of different tokens the model knows. Here V = 100. The blocks and the output layer have more numbers, not counted here",
+      "D = model width. The number of numbers used for each token. Here D = 32",
+      "T = context length. How many tokens the model can look at at once. Here T = 8",
+      "V × D = token table. One row of D numbers for every token. 100 × 32 = 3,200",
+      "T × D = position table. One row of D numbers for every position. 8 × 32 = 256, so the two tables hold 3,456 numbers"
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Count the token table and the position table."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Input tokens are A B C. Targets are",
+   "o": [
+    "A B C",
+    "B C D",
+    "C B A",
+    "A A A"
+   ],
+   "ok": 1,
+   "why": "Each position predicts the next token."
+  },
+  {
+   "q": "Which mask does a GPT use?",
+   "o": [
+    "Label",
+    "None",
+    "Causal",
+    "Random"
+   ],
+   "ok": 2,
+   "why": "It may not see the future."
+  },
+  {
+   "q": "Vocabulary 100, width 32. Embedding table size?",
+   "o": [
+    "68",
+    "800",
+    "132",
+    "3200"
+   ],
+   "ok": 3,
+   "why": "100 × 32."
+  }
+ ]
+}

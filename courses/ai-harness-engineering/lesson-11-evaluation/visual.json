@@ -1,0 +1,531 @@
+{
+  "t": "Evaluation and debugging",
+  "sub": "Run tasks several times, grade the outcome, read the trace.",
+  "min": 7,
+  "ml": [
+    "Trials",
+    "Trace",
+    "Grade"
+  ],
+  "N": {
+    "t": [
+      75,
+      70,
+      "q",
+      "Task",
+      "blue"
+    ],
+    "r": [
+      290,
+      70,
+      "timer",
+      "Trials",
+      "org"
+    ],
+    "g": [
+      505,
+      70,
+      "g",
+      "Grader",
+      "pur"
+    ],
+    "s": [
+      505,
+      250,
+      "trophy",
+      "Pass rate",
+      "acc2"
+    ],
+    "e": [
+      290,
+      250,
+      "d",
+      "Trace",
+      "yel"
+    ]
+  },
+  "E": {
+    "e1": [
+      "t",
+      "r"
+    ],
+    "e2": [
+      "r",
+      "e"
+    ],
+    "e3": [
+      "r",
+      "g"
+    ],
+    "e4": [
+      "g",
+      "s"
+    ]
+  },
+  "S": [
+    {
+      "t": "The harmless line",
+      "p": "One small prompt change, and users say answers got worse. No tests, no record.",
+      "on": [
+        "t"
+      ],
+      "ed": [],
+      "pk": [
+        "t",
+        "t"
+      ],
+      "bub": [
+        "t",
+        "Keep answers short.",
+        ""
+      ],
+      "m": [
+        "—",
+        "None",
+        "—"
+      ],
+      "src": "A few days later users say the agent gives worse answers",
+      "d": "She adds a short-answers line to the system prompt. A few days later users say the agent gives worse answers, and she has no tests to rerun and no record to read. The line had made the agent skip reading files, so it answered from guesses.",
+      "dsrc": [
+        "A few days later users say the agent gives worse answers.",
+        "She has no tests to rerun and no record to read, so she can only guess.",
+        "had made the agent skip reading files, so it answered from guesses"
+      ],
+      "deep": [
+        {
+          "h": "The story",
+          "p": "A developer adds Keep answers short to the system prompt. Users say answers got worse. She cannot say when or why.",
+          "src": [
+            "She adds",
+            "so it answered from guesses"
+          ]
+        },
+        {
+          "h": "The fix is tests",
+          "p": "She writes ten small test tasks and runs them after every change. The next break shows up in minutes.",
+          "src": [
+            "She writes ten small test tasks and runs them after every change"
+          ]
+        },
+        {
+          "h": "Three parts",
+          "li": [
+            "Evaluation: tests.",
+            "Observability: a record of what happened.",
+            "Debugging: a method for finding the cause."
+          ],
+          "src": [
+            "Three parts: tests (evaluation), a record of what happened (observability), and a method for finding the cause (debugging)"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Run each task several times",
+      "p": "A task is one test. A trial is one run of it.",
+      "on": [
+        "t",
+        "r"
+      ],
+      "ed": [
+        "e1"
+      ],
+      "pk": [
+        "t",
+        "r"
+      ],
+      "bub": [
+        "r",
+        "Results vary, so repeat",
+        ""
+      ],
+      "m": [
+        "Several",
+        "—",
+        "—"
+      ],
+      "src": "A trial is one run of a task, and because results vary, you run each task several times",
+      "d": "A task is one test: an input and a rule for success. A trial is one run of a task, and because results vary, you run each task several times.",
+      "dsrc": [
+        "A task is one test: an input and a rule for success.",
+        "A trial is one run of a task, and because results vary, you run each task several times."
+      ],
+      "deep": [
+        {
+          "h": "Why agents are hard to test",
+          "li": [
+            "They take many steps, so there are many places to go wrong.",
+            "Results change from run to run.",
+            "Correct has several parts: the answer, the actions and what was left behind."
+          ],
+          "src": [
+            "so there are many places to go wrong",
+            "so one success proves little"
+          ]
+        },
+        {
+          "h": "Words to know",
+          "li": [
+            "Grader: the logic that says pass or fail.",
+            "Transcript: all the agent said and did.",
+            "Outcome: the final state of the world."
+          ],
+          "src": [
+            "A task is one test: an input and a rule for success",
+            "the outcome is the final state of the world"
+          ]
+        },
+        {
+          "h": "How to run trials properly",
+          "p": "A model can give a different answer each time, so one run proves little. Run each task several times, for example three, and count how often it passes. Each trial must be isolated: its own process, its own work folder and its own folder for notes and traces. Otherwise one trial can leave files that make the next one easier or harder, and your numbers lie.",
+          "code": "task: find the file that defines total_value\ntrial 1: pass   (4 steps, 3,100 tokens)\ntrial 2: pass   (4 steps, 3,200 tokens)\ntrial 3: fail   (10 steps, stopped: too many steps)\nresult: 2 of 3",
+          "after": "The pattern in the failure is more useful than the pass rate. Look at the failed trial first."
+        }
+      ]
+    },
+    {
+      "t": "Keep a trace",
+      "p": "A record of every step: tools, tokens, time.",
+      "on": [
+        "r",
+        "e"
+      ],
+      "ed": [
+        "e2"
+      ],
+      "pk": [
+        "r",
+        "e"
+      ],
+      "bub": [
+        "e",
+        "Every step recorded",
+        "good"
+      ],
+      "m": [
+        "Several",
+        "Kept",
+        "—"
+      ],
+      "src": "You cannot debug what you cannot see",
+      "d": "You cannot debug what you cannot see. The tool is a trace: a record of every step, with the model calls, the tool calls, their inputs and the size of the results.",
+      "dsrc": [
+        "You cannot debug what you cannot see.",
+        "a record of every step, with the model calls, the tool calls, their inputs and the size of the results"
+      ],
+      "deep": [
+        {
+          "h": "What a trace holds",
+          "p": "A trace is the record of one run, step by step: every model call, every tool call with its inputs, and the size of every result. It is the first thing to read when an agent fails. A simple format is one JSON object per line, which is easy to write and easy to search.",
+          "code": "{\"step\":1,\"type\":\"model\",\"tokens_in\":820,\"tokens_out\":41}\n{\"step\":1,\"type\":\"tool\",\"name\":\"search_text\",\"args\":{\"q\":\"total_value\"},\"result_chars\":96}\n{\"step\":2,\"type\":\"tool\",\"name\":\"read_file\",\"args\":{\"path\":\"inventory.py\"},\"result_chars\":1400}",
+          "after": "If you already keep an audit log of actions for safety, a trace is the same idea with more detail, so extend the log instead of building a second one. Store the size of a result and not the whole result, unless you need it, so traces stay small and do not leak private text."
+        },
+        {
+          "h": "Questions it answers",
+          "li": [
+            "Which tools ran, and in what order?",
+            "How many tokens per step?",
+            "Which result was huge?",
+            "Did the agent repeat itself?",
+            "Where did the time go?"
+          ],
+          "src": [
+            "which tools in what order, how many tokens per step, which result was huge"
+          ]
+        },
+        {
+          "h": "Finding the cause",
+          "li": [
+            "Reproduce: run it again and see how often it fails.",
+            "Read the trace and find the first step that looks wrong.",
+            "Name the failure."
+          ],
+          "ordered": true,
+          "src": [
+            "run it again and see whether it fails again, and how often",
+            "find the first step that looks wrong"
+          ]
+        },
+        {
+          "h": "Common failures",
+          "li": [
+            "Wrong tool or strange input: unclear name or description.",
+            "Same call repeated: no stop rule or an unreadable result.",
+            "Worse later in a run: context full of old results.",
+            "Forgotten decision: notes not saved or cut off.",
+            "Poor helper results: vague tasks.",
+            "Too much or too little action: fence or gate set wrong."
+          ],
+          "src": [
+            "unclear tool name or description",
+            "fence or gate too loose or too tight"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "A grader decides",
+      "p": "Plain code checks something exact, then says pass or fail.",
+      "on": [
+        "r",
+        "g"
+      ],
+      "ed": [
+        "e3"
+      ],
+      "pk": [
+        "r",
+        "g"
+      ],
+      "bub": [
+        "g",
+        "Contains Friday?",
+        ""
+      ],
+      "m": [
+        "Several",
+        "Kept",
+        "Checking"
+      ],
+      "src": "A grader is the logic that decides pass or fail",
+      "d": "A grader is the logic that decides pass or fail. A code-based grader checks something exact. It is fast, cheap and always gives the same verdict, but it is brittle for open-ended answers. Start with code-based graders.",
+      "dsrc": [
+        "A grader is the logic that decides pass or fail.",
+        "It is fast, cheap and always gives the same verdict, but it is brittle for open-ended answers.",
+        "Start with code-based graders."
+      ],
+      "deep": [
+        {
+          "h": "Three kinds of graders",
+          "li": [
+            "Code-based: exact checks, fast and cheap, but brittle for open answers.",
+            "Model-based: judges against a rubric, and must be checked against people.",
+            "Human: most trusted and slowest, mainly to check model graders."
+          ],
+          "src": [
+            "It is fast, cheap and always gives the same verdict, but it is brittle for open-ended answers",
+            "must be checked against human judgment"
+          ]
+        },
+        {
+          "h": "Start simple",
+          "p": "Examples: the answer contains a word, a certain tool was called, or the run finished in under five steps.",
+          "src": [
+            "Start with code-based graders"
+          ]
+        },
+        {
+          "h": "Too strict is a problem",
+          "p": "A check that looks for one exact phrase fails a correct answer worded differently. Read transcripts and do not trust a score blindly.",
+          "src": [
+            "Brittle graders create false alarms"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Grade the outcome",
+      "p": "An agent can say it fixed the bug while the tests still fail.",
+      "on": [
+        "g",
+        "s"
+      ],
+      "ed": [
+        "e4"
+      ],
+      "pk": [
+        "g",
+        "s"
+      ],
+      "bub": [
+        "s",
+        "Final state, not the claim",
+        "good"
+      ],
+      "m": [
+        "Several",
+        "Kept",
+        "Outcome"
+      ],
+      "src": "Grade the outcome when you can, then read transcripts to see how the agent got there",
+      "d": "The transcript is everything the agent said and did, and the outcome is the final state of the world. An agent can claim success while the tests still fail. Grade the outcome when you can, then read transcripts to see how the agent got there.",
+      "dsrc": [
+        "The transcript is everything the agent said and did, and the outcome is the final state of the world",
+        "while the tests still fail in the outcome",
+        "Grade the outcome when you can, then read transcripts to see how the agent got there."
+      ],
+      "deep": [
+        {
+          "h": "Claim against reality",
+          "p": "An agent can say it fixed the bug while the tests still fail. The words are in the transcript. The truth is in the outcome.",
+          "src": [
+            "in its transcript while the tests still fail in the outcome"
+          ]
+        },
+        {
+          "h": "Two kinds of suites",
+          "li": [
+            "Capability evals: hard tasks with a low pass rate that show weak spots.",
+            "Regression evals: tasks that already pass and should keep passing."
+          ],
+          "src": [
+            "they show where the agent is weak and give you something to climb",
+            "they tell you when a change broke something that worked"
+          ]
+        },
+        {
+          "h": "Turn failures into tests",
+          "p": "When you find a cause, add a test task so it stays fixed. Blame the model only after ruling out the harness.",
+          "src": [
+            "turn the failure into a new test task so it stays fixed",
+            "Only after you rule these out should you blame the model"
+          ]
+        },
+        {
+          "h": "Do not fit to the tests",
+          "p": "Write clear tasks so two experts agree. Keep a few tasks aside that you never tune against. No single method catches everything.",
+          "src": [
+            "Keep a few tasks aside that you never tune against",
+            "No single method catches everything"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "One run proves little",
+      "p": "A 90% agent passes ten runs in a row only about 35% of the time.",
+      "on": [
+        "s"
+      ],
+      "ed": [],
+      "pk": [
+        "s",
+        "s"
+      ],
+      "bub": [
+        "s",
+        "Reliability: about 35%",
+        "bad"
+      ],
+      "m": [
+        "Ten",
+        "Kept",
+        "35%"
+      ],
+      "src": "the chance that it succeeds every time is only about 35%",
+      "d": "Because agents are not the same every time, one run tells you little. An agent that succeeds 90% of the time on each run succeeds on all ten runs only about 35% of the time, if the runs are independent.",
+      "dsrc": [
+        "Because agents are not the same every time, one run tells you little.",
+        "the chance that it succeeds every time is only about 35%, if the runs are independent"
+      ],
+      "deep": [
+        {
+          "h": "Two numbers",
+          "li": [
+            "pass@k: the chance that at least one of k runs succeeds. It matters when retrying is cheap.",
+            "pass^k: the chance that all k runs succeed. It measures reliability."
+          ],
+          "src": [
+            "is the chance that at least one of k runs succeeds",
+            "is the chance that all k runs succeed"
+          ]
+        },
+        {
+          "h": "The example",
+          "p": "An agent that passes 90% of runs will almost surely pass at least once in ten. It passes all ten only about 35% of the time, if runs are independent.",
+          "src": [
+            "if the runs are independent"
+          ]
+        },
+        {
+          "h": "Try it yourself",
+          "p": "Set TRIALS to one and run twice. Compare the tables. Then set it to five and see how much more you learn.",
+          "src": [
+            "Do the same tasks pass both times?"
+          ]
+        },
+        {
+          "h": "What comes next",
+          "p": "Next is Skills: small folders of instructions loaded only when a task matches. Your tests will help check them.",
+          "src": [
+            "small folders of instructions that the agent loads only when a task matches"
+          ]
+        }
+      ]
+    }
+  ],
+  "learn": [
+    "Tasks, trials and graders",
+    "Why one run proves little",
+    "Reproduce, read the trace, name the failure"
+  ],
+  "Q": [
+    {
+      "q": "An agent says it fixed the bug, but the tests fail. What do you grade?",
+      "o": [
+        "The outcome",
+        "The transcript only",
+        "The tone"
+      ],
+      "ok": 0,
+      "why": "Right. Grade the final state, then read the transcript to see how it got there."
+    },
+    {
+      "q": "Why run each task several times?",
+      "o": [
+        "Results change from run to run",
+        "The model needs warming up",
+        "To use more tokens"
+      ],
+      "ok": 0,
+      "why": "Right. One success proves little."
+    },
+    {
+      "q": "What does pass^k measure?",
+      "o": [
+        "How long a run takes",
+        "What the agent can do in one lucky run",
+        "Reliability: all k runs succeed"
+      ],
+      "ok": 2,
+      "why": "Right. pass^k is the chance that all k runs succeed. It measures reliability."
+    },
+    {
+      "q": "What should you do with a failure once you find its cause?",
+      "o": [
+        "Raise the step limit",
+        "Delete the trace",
+        "Turn it into a new test task so it stays fixed"
+      ],
+      "ok": 2,
+      "why": "Right. When you find the cause, turn the failure into a new test task so it stays fixed."
+    }
+  ],
+  "terms": [
+    {
+      "w": "Task",
+      "d": "One test: an input and a rule for success.",
+      "src": "A task is one test: an input and a rule for success."
+    },
+    {
+      "w": "Trial",
+      "d": "One run of a task. Because results vary, you run each task several times.",
+      "src": "A trial is one run of a task, and because results vary, you run each task several times."
+    },
+    {
+      "w": "Grader",
+      "d": "The logic that decides pass or fail.",
+      "src": "A grader is the logic that decides pass or fail."
+    },
+    {
+      "w": "Trace",
+      "d": "A record of every step: model calls, tool calls, their inputs and the size of the results.",
+      "src": "a record of every step, with the model calls, the tool calls, their inputs and the size of the results"
+    },
+    {
+      "w": "Regression eval",
+      "d": "A task the agent already passes. It tells you when a change broke something that worked.",
+      "src": "they tell you when a change broke something that worked"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+SAMPLE DATA (made up)
+Ramesh Iyer, staff number 4471, salary 52000, phone 90000 00000 (all made up)

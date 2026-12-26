@@ -1,0 +1,404 @@
+{
+ "t": "Code Mode in one picture",
+ "sub": "The model writes a short program, and the program does the heavy work.",
+ "min": 5,
+ "learn": [
+  "Why one tool that runs code can beat many tool calls",
+  "What the model sees: only what the program prints",
+  "When Code Mode is not the right choice"
+ ],
+ "ml": [
+  "Trips",
+  "Data seen",
+  "Work done"
+ ],
+ "N": {
+  "q": [
+   70,
+   160,
+   "q",
+   "Question",
+   "yel"
+  ],
+  "m": [
+   210,
+   160,
+   "m",
+   "Model",
+   "blue"
+  ],
+  "p": [
+   350,
+   70,
+   "p",
+   "Program",
+   "pur"
+  ],
+  "t": [
+   490,
+   70,
+   "o",
+   "Tools",
+   "org"
+  ],
+  "a": [
+   350,
+   250,
+   "a",
+   "Result",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e1": [
+   "q",
+   "m"
+  ],
+  "e2": [
+   "m",
+   "p"
+  ],
+  "e3": [
+   "p",
+   "t"
+  ],
+  "e4": [
+   "p",
+   "a"
+  ],
+  "e5": [
+   "a",
+   "m"
+  ]
+ },
+ "S": [
+  {
+   "t": "A question comes in",
+   "p": "It needs a lot of data before it can be answered.",
+   "on": [
+    "q",
+    "m"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "pk": [
+    "q",
+    "m"
+   ],
+   "bub": [
+    "m",
+    "Needs lots of data",
+    ""
+   ],
+   "m": [
+    "One",
+    "Lots",
+    "None"
+   ],
+   "src": "Which three customers have the highest total in cancelled orders?",
+   "d": "Someone asks a shop agent which three customers have the highest total in cancelled orders.",
+   "dsrc": [
+    "Which three customers have the highest total in cancelled orders?"
+   ],
+   "deep": [
+    {
+     "h": "A story: six tools and one question",
+     "p": "A developer builds an agent for a shop team. It has six tools: list orders, get one order, list customers, get one customer, and two more for products. Someone asks: which three customers have the highest total in cancelled orders? The agent asks for page 1 of the orders. Twenty orders come back, with every detail. It asks for page 2. Twenty more. It keeps going, and every result stays in the conversation. At the next call the model must read all of it again. After a dozen calls the conversation is huge, the answer is slow and costly, and sometimes the model adds up a number wrong.",
+     "src": [
+      "After a dozen calls the conversation is huge, the answer is slow and costly, and sometimes the model adds up a number wrong."
+     ]
+    },
+    {
+     "h": "Why this question is hard one call at a time",
+     "p": "The answer needs data from many pages, and then a calculation: keep the cancelled orders, add up the total for each customer, and rank them. Each of those steps is easy for a program. The model is asked to do all of them in its head, over thousands of tokens of results."
+    },
+    {
+     "h": "Same model, same tools, same question",
+     "p": "Now imagine the same model and the same six tools, used in a different way. Nothing about the model changes. The only thing that changes is where the work happens. That one idea is the whole course.",
+     "src": [
+      "The difference is where the work happens."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The model writes a program",
+   "p": "One tool: run this program.",
+   "on": [
+    "m",
+    "p"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "pk": [
+    "m",
+    "p"
+   ],
+   "bub": [
+    "p",
+    "About ten lines",
+    "good"
+   ],
+   "m": [
+    "One",
+    "Lots",
+    "Started"
+   ],
+   "src": "It writes a short program, about ten lines",
+   "d": "The second developer gives the model one tool that runs a program. The model writes a short program of about ten lines.",
+   "dsrc": [
+    "It writes a short program, about ten lines",
+    "The model gets ONE tool: \"run this program\"."
+   ],
+   "deep": [
+    {
+     "h": "A second way: one tool that runs a program",
+     "p": "A second developer gives the same model the same six tools, but in a different way. The model gets one tool: run this program. It writes a short program, about ten lines: loop over the pages, keep the cancelled orders, add up the totals, and print three lines.",
+     "src": [
+      "It writes a short program, about ten lines:"
+     ]
+    },
+    {
+     "h": "What Code Mode is",
+     "p": "In normal tool calling, the model asks for one tool at a time, and every result comes back to the model. In Code Mode, the tools become functions in a programming language, and the model writes a short program that calls them. The program runs in a safe place called a sandbox. Only what the program prints goes back to the model.",
+     "src": [
+      "In normal tool calling, the model asks for one tool at a time, and every result comes back to the model."
+     ]
+    },
+    {
+     "h": "The idea in one line",
+     "p": "The model plans in code, and the code does the heavy work. The model is good at deciding what to do. The program is good at doing it exactly, many times.",
+     "src": [
+      "The model plans in code, and the code does the heavy work."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The program calls the tools",
+   "p": "Many calls happen without going back to the model.",
+   "on": [
+    "p",
+    "t"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "pk": [
+    "p",
+    "t"
+   ],
+   "bub": [
+    "t",
+    "Many calls, one go",
+    "good"
+   ],
+   "m": [
+    "One",
+    "Hidden",
+    "Working"
+   ],
+   "src": "calls the six functions as many times as it needs",
+   "d": "The program calls the six functions as many times as it needs. The model is not asked each time.",
+   "dsrc": [
+    "calls the six functions as many times as it needs"
+   ],
+   "deep": [
+    {
+     "h": "Many steps in one go",
+     "p": "The program calls the six functions as many times as it needs. It can call ten tools without going back to the model ten times. Each trip to the model that you skip saves time, and saves sending the whole conversation again.",
+     "src": [
+      "The program calls ten tools without going back to the model ten times."
+     ]
+    },
+    {
+     "h": "Why models are good at this",
+     "p": "Models are very good at writing code. A loop, a filter or a sum is easy for code and awkward for a model that has to do it in its head. Code Mode lets each side do what it does best.",
+     "src": [
+      "Models are very good at writing code."
+     ]
+    },
+    {
+     "h": "The program runs in a sandbox",
+     "p": "A model wrote this program, so you do not trust it blindly. It runs in a sandbox: a safe place with limits, so a mistake or a trick cannot harm your computer or your data. How to build one is a full lesson later in this course."
+    }
+   ]
+  },
+  {
+   "t": "Only the prints come back",
+   "p": "The big data stays inside the program.",
+   "on": [
+    "p",
+    "a"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "pk": [
+    "p",
+    "a"
+   ],
+   "bub": [
+    "a",
+    "Three lines",
+    "good"
+   ],
+   "m": [
+    "One",
+    "Three lines",
+    "Working"
+   ],
+   "src": "gives back only those three lines",
+   "d": "The program runs and gives back only three lines. The rest of the data never reaches the model.",
+   "dsrc": [
+    "gives back only those three lines"
+   ],
+   "deep": [
+    {
+     "h": "What the model sees",
+     "p": "Only what the program prints goes back to the model. The big results stay inside the program. In the shop story, 120 orders stay inside, and the model sees three lines.",
+     "src": [
+      "Big results stay inside the program."
+     ]
+    },
+    {
+     "h": "You choose what comes back",
+     "p": "The saving depends on printing little. If the program prints every order, the conversation is as big as before. The model must decide what the answer needs, and print exactly that."
+    },
+    {
+     "h": "The price of seeing less",
+     "p": "The model cannot see what the program did not print. So the program must print enough to answer, and enough to let a person check the work. Later lessons show how to trim results without hiding what matters."
+    }
+   ]
+  },
+  {
+   "t": "The model answers",
+   "p": "Same model, same tools, same question.",
+   "on": [
+    "a",
+    "m"
+   ],
+   "ed": [
+    "e5"
+   ],
+   "pk": [
+    "a",
+    "m"
+   ],
+   "bub": [
+    "m",
+    "Reads three lines",
+    "good"
+   ],
+   "m": [
+    "Two",
+    "Three lines",
+    "Done"
+   ],
+   "src": "The model reads three lines and answers.",
+   "d": "The model reads three lines and answers. The difference is where the work happens.",
+   "dsrc": [
+    "The model reads three lines and answers.",
+    "The difference is where the work happens."
+   ],
+   "deep": [
+    {
+     "h": "With many tools",
+     "p": "With many tools, the model does not have to read a long list of descriptions before it starts. It can look up the few it needs. This matters more as the number of tools grows.",
+     "src": [
+      "With many tools, the model does not have to read a long list of descriptions before it starts."
+     ]
+    },
+    {
+     "h": "Where the idea comes from",
+     "p": "Several teams found this idea at about the same time. At the time of writing, Cloudflare describes giving an agent a whole API in about 1,000 tokens, and Anthropic describes an example where tool definitions and results shrank from about 150,000 tokens to about 2,000. Check their own posts for the details, because the numbers depend on the job.",
+     "src": [
+      "Several teams found this idea at about the same time."
+     ]
+    },
+    {
+     "h": "When Code Mode is not the right choice",
+     "p": "Code Mode is not always better. For an agent with two or three tools, where each question needs one call, normal tool calling is simpler. The last lesson shows how to choose with real numbers, not with a feeling.",
+     "src": [
+      "Code Mode is not always better."
+     ]
+    },
+    {
+     "h": "Who this course is for, and what you build",
+     "p": "It is for developers, and for anyone who has a job they wish an AI agent could do with many tools. It is not about training a model. It is about the program around the model, called the harness. In eight small steps you build an agent that is safe, tested and measured.",
+     "li": [
+      "What Code Mode is, and the goal.",
+      "The cost of one-by-one tool calls, in real numbers.",
+      "Write code, not calls.",
+      "A safe room for code: the sandbox.",
+      "Tools as a typed API, and tools from an MCP server.",
+      "Find tools and trim results.",
+      "Approvals and attacks.",
+      "Measure it, and know when to skip it."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "In Code Mode, what goes back to the model?",
+   "o": [
+    "Every order the program read",
+    "Only what the program prints",
+    "The whole list of tools"
+   ],
+   "ok": 1,
+   "why": "The program runs in a sandbox. Only what it prints goes back to the model."
+  },
+  {
+   "q": "When is normal tool calling a good choice?",
+   "o": [
+    "With few tools and one call per question",
+    "With very many tools",
+    "With big results to filter"
+   ],
+   "ok": 0,
+   "why": "For two or three tools, where each question needs one call, normal tool calling is simpler."
+  },
+  {
+   "q": "Where does the heavy work happen in Code Mode?",
+   "o": [
+    "Inside the model's head",
+    "In the program the model wrote",
+    "In the prompt"
+   ],
+   "ok": 1,
+   "why": "The model plans in code, and the code does the heavy work."
+  }
+ ],
+ "terms": [
+  {
+   "w": "Code Mode",
+   "d": "The tools become functions, and the model writes a short program that calls them. Only what the program prints goes back to the model.",
+   "src": "In Code Mode, the tools become functions in a programming language, and the model writes a short program that calls them."
+  },
+  {
+   "w": "Normal tool calling",
+   "d": "The model asks for one tool at a time, and every result comes back to the model.",
+   "src": "In normal tool calling, the model asks for one tool at a time, and every result comes back to the model."
+  },
+  {
+   "w": "Sandbox",
+   "d": "A safe place where the model's program runs, with limits.",
+   "src": "The program runs in a safe place called a sandbox."
+  },
+  {
+   "w": "Harness",
+   "d": "The program around the model. This course is about the harness, not about training a model.",
+   "src": "It is about the program around the model, called the harness."
+  },
+  {
+   "w": "What gets printed",
+   "d": "The only thing the model sees from the program. Big results stay inside.",
+   "src": "Only what the program prints goes back to the model."
+  }
+ ]
+}

@@ -1,0 +1,364 @@
+{
+  "t": "Embeddings",
+  "sub": "Close meaning means close numbers.",
+  "N": {
+    "0": [
+      90,
+      60,
+      "d",
+      "Text",
+      "blue"
+    ],
+    "1": [
+      90,
+      250,
+      "m",
+      "Model",
+      "yel"
+    ],
+    "2": [
+      500,
+      250,
+      "p",
+      "Vector",
+      "org"
+    ],
+    "3": [
+      500,
+      60,
+      "r",
+      "Compare",
+      "pur"
+    ]
+  },
+  "E": {
+    "12": [
+      "1",
+      "2"
+    ],
+    "23": [
+      "2",
+      "3"
+    ],
+    "01": [
+      "0",
+      "1"
+    ]
+  },
+  "S": [
+    {
+      "t": "Different words",
+      "p": "The question says “send back”. The document says “returned”.",
+      "on": [
+        "0",
+        "0"
+      ],
+      "ed": [],
+      "pk": [
+        "0",
+        "0"
+      ],
+      "bub": [
+        "0",
+        "Can I send back a tent?",
+        ""
+      ],
+      "m": [
+        "Question",
+        "—",
+        "—"
+      ],
+      "src": "They share almost no words",
+      "d": "A customer asks whether they can send back a tent they do not like, and the document says tents can be returned. They share almost no words, so word matching fails. We need to match meaning.",
+      "dsrc": [
+        "They share almost no words. Word matching fails. We need to match meaning."
+      ],
+      "deep": [
+        {
+          "h": "Two texts, almost no shared words",
+          "p": "A customer asks about sending back a tent they do not like. The document says tents can be returned within 60 days.",
+          "src": [
+            "They share almost no words.",
+            "Tents can be returned within 60 days"
+          ]
+        },
+        {
+          "h": "Word matching fails",
+          "p": "Word matching fails.",
+          "src": [
+            "Word matching fails. We need to match meaning."
+          ]
+        },
+        {
+          "h": "The idea in one line",
+          "p": "Close meaning means close numbers.",
+          "src": [
+            "Close meaning means close numbers."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Ask the model",
+      "p": "The embedding model reads the text for meaning.",
+      "on": [
+        "0",
+        "1"
+      ],
+      "ed": [
+        "01"
+      ],
+      "pk": [
+        "0",
+        "1"
+      ],
+      "bub": [
+        "1",
+        "“send back a tent”",
+        ""
+      ],
+      "m": [
+        "Text",
+        "Reading",
+        "—"
+      ],
+      "src": "made by a model from a text",
+      "d": "An embedding is a list of numbers made by a model from a text. Texts with similar meaning get similar numbers.",
+      "dsrc": [
+        "An embedding is a list of numbers (a vector) made by a model from a text. Texts with similar meaning get similar numbers."
+      ],
+      "deep": [
+        {
+          "h": "Tell the model the kind of text",
+          "li": [
+            "Use passage for text you store.",
+            "Use query for the question.",
+            "The wrong one lowers quality."
+          ],
+          "src": [
+            "This model family wants to know the kind of text.",
+            "The wrong one lowers quality."
+          ]
+        },
+        {
+          "h": "Batches and limits",
+          "p": "Texts go in batches of 32, and text longer than the model limit is cut at the end.",
+          "src": [
+            "Texts go in batches of 32, and text longer than the model limit is cut at the end."
+          ]
+        },
+        {
+          "h": "Cost",
+          "p": "Embedding the same text twice costs twice. A later lesson adds a cache.",
+          "src": [
+            "Embedding the same text twice costs twice. A later lesson adds a cache."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Text becomes numbers",
+      "p": "This list of numbers is called a vector.",
+      "on": [
+        "1",
+        "2"
+      ],
+      "ed": [
+        "12"
+      ],
+      "pk": [
+        "1",
+        "2"
+      ],
+      "bub": [
+        "2",
+        "[a long list of numbers]",
+        ""
+      ],
+      "m": [
+        "Text",
+        "Vector",
+        "—"
+      ],
+      "src": "a list of numbers (a vector)",
+      "d": "This model family wants to know the kind of text. One label is for text you store and another is for the question, and the wrong one lowers quality.",
+      "dsrc": [
+        "This model family wants to know the kind of text.",
+        "The wrong one lowers quality."
+      ],
+      "deep": [
+        {
+          "h": "A small picture",
+          "p": "Imagine a map where every text is a dot. Texts about returns sit in one area. Texts about shipping sit in another. A question is also a dot, and the nearest dots are the best matches.",
+          "src": [
+            "Imagine a map where every text is a dot.",
+            "A question is also a dot, and the nearest dots are the best matches."
+          ]
+        },
+        {
+          "h": "The real thing has many directions",
+          "p": "A real embedding is a map with many more directions than two. It has hundreds or thousands of numbers, and the demo prints how many. The idea is the same: near means similar.",
+          "src": [
+            "It has hundreds or thousands of numbers, and the demo prints how many."
+          ]
+        },
+        {
+          "h": "How similarity is measured",
+          "p": "An embedding is a list of numbers that represents the meaning of a text. Texts with similar meaning get vectors that point in a similar direction. The usual way to measure that is cosine similarity: close to 1 means the same direction, close to 0 means unrelated.",
+          "code": "import numpy as np\n\ndef cosine(a, b):\n    a, b = np.array(a), np.array(b)\n    return float(a @ b / (np.linalg.norm(a) * np.linalg.norm(b)))\n\ncosine([0.9, 0.1, 0.0], [0.8, 0.2, 0.1])   # 0.984  similar meaning\ncosine([0.9, 0.1, 0.0], [0.0, 0.2, 0.9])   # 0.024  unrelated",
+          "after": "Real embeddings have hundreds or thousands of numbers, not three, but the idea is the same. Finding the right chunk is a different job from reading files, so keep this code in its own folder. Embeddings, the store, keyword search and reranking can all live there. Always embed the question with the same model that embedded the chunks, because vectors from different models cannot be compared."
+        }
+      ]
+    },
+    {
+      "t": "Measure closeness",
+      "p": "Cosine similarity near 1 means similar. Near 0 means unrelated.",
+      "on": [
+        "2",
+        "3"
+      ],
+      "ed": [
+        "23"
+      ],
+      "pk": [
+        "2",
+        "3"
+      ],
+      "bub": [
+        "3",
+        "Tents can be returned ✓",
+        "good"
+      ],
+      "m": [
+        "2 vectors",
+        "Score",
+        "Close"
+      ],
+      "src": "Cosine similarity** compares two vectors",
+      "d": "Cosine similarity compares two vectors: 1 means the same direction, near 0 means unrelated. Imagine a map where every text is a dot, and the nearest dots are the best matches.",
+      "dsrc": [
+        "compares two vectors: 1 means the same direction, near 0 means unrelated",
+        "A question is also a dot, and the nearest dots are the best matches."
+      ],
+      "deep": [
+        {
+          "h": "Cosine similarity",
+          "p": "A score of 1 means the same direction. A score near 0 means unrelated.",
+          "src": [
+            "compares two vectors",
+            "1 means the same direction, near 0 means unrelated."
+          ]
+        },
+        {
+          "h": "Measure it",
+          "p": "You see the vector length and the sentences from highest to lowest score. Is the top one what you guessed?",
+          "src": [
+            "You see the vector length and the sentences from highest to lowest score."
+          ]
+        },
+        {
+          "h": "What embeddings are not",
+          "li": [
+            "They do not understand like a person.",
+            "They catch the general meaning, so they can miss exact things such as codes, names and numbers.",
+            "They can put within 14 days and after 14 days close together, because the topic is the same.",
+            "Scores from one model cannot be compared with scores from another model."
+          ],
+          "src": [
+            "They do not understand like a person.",
+            "so they can miss exact things such as codes, names and numbers",
+            "because the topic is the same",
+            "scores from one model cannot be compared with scores from another model."
+          ]
+        },
+        {
+          "h": "Break it",
+          "li": [
+            "Ask the question in another language.",
+            "Use a question with one rare word.",
+            "Swap passage and query and compare the scores."
+          ],
+          "src": [
+            "Ask the question in another language.",
+            "Use a question with one rare word."
+          ]
+        }
+      ]
+    }
+  ],
+  "Q": [
+    {
+      "q": "What does an embedding capture?",
+      "o": [
+        "The meaning of the text",
+        "The font of the text",
+        "Only the first word"
+      ],
+      "ok": 0,
+      "why": "Right. That is why different words can still match."
+    },
+    {
+      "q": "Cosine similarity near 0 means…",
+      "o": [
+        "The same meaning",
+        "A spelling error",
+        "The texts are unrelated"
+      ],
+      "ok": 2,
+      "why": "Right."
+    },
+    {
+      "q": "Why does word matching fail for send back and returned?",
+      "o": [
+        "The files are too big",
+        "They share almost no words",
+        "Cosine similarity is one"
+      ],
+      "ok": 1,
+      "why": "Right. They share almost no words, so we need to match meaning."
+    },
+    {
+      "q": "Which kind of text uses the query label?",
+      "o": [
+        "The question",
+        "Stored text",
+        "The file name"
+      ],
+      "ok": 0,
+      "why": "Right. Use query for the question and passage for text you store."
+    }
+  ],
+  "min": 6,
+  "ml": [
+    "Input",
+    "Output",
+    "Match"
+  ],
+  "learn": [
+    "Ask the model",
+    "Text becomes numbers",
+    "Measure closeness"
+  ],
+  "terms": [
+    {
+      "w": "Embedding",
+      "d": "A list of numbers, a vector, made by a model from a text. Texts with similar meaning get similar numbers.",
+      "src": "An embedding is a list of numbers (a vector) made by a model from a text."
+    },
+    {
+      "w": "Vector",
+      "d": "The list of numbers an embedding model makes from a text.",
+      "src": "a list of numbers (a vector)"
+    },
+    {
+      "w": "Cosine similarity",
+      "d": "Compares two vectors: 1 means the same direction, near 0 means unrelated.",
+      "src": "Cosine similarity compares two vectors: 1 means the same direction, near 0 means unrelated."
+    },
+    {
+      "w": "Passage and query",
+      "d": "Two kinds of text for this model family: text you store, and the question. The wrong one lowers quality.",
+      "src": "The wrong one lowers quality."
+    }
+  ]
+}

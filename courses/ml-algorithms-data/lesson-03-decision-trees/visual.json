@@ -1,0 +1,561 @@
+{
+ "t": "Decision Trees",
+ "sub": "A chain of questions",
+ "min": 12,
+ "learn": [
+  "Split",
+  "Gini",
+  "Depth"
+ ],
+ "ml": [
+  "Before",
+  "After",
+  "Gain"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "d",
+   "Tree",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "q",
+   "Split",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "a",
+   "Gini",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "cross",
+   "Depth",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "star",
+   "Used",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "a",
+   "Calculate",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "Questions in order",
+   "p": "A decision tree asks one question after another until it reaches an answer.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Questions lead to answers",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A decision tree asks one question after another until it reaches an answer.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Income high?",
+     "yes: likely repaid",
+     "no: likely not"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Questions in order",
+     "p": "A decision tree asks one question after another until it reaches an answer. A bank has 10 past loans, 5 repaid and 5 not."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "A good question separates",
+   "p": "The best question makes each branch as pure as possible.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Make branches pure",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "The best question makes each branch as pure as possible.",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Split on income",
+      "cols": [
+       "branch",
+       "repaid",
+       "not"
+      ],
+      "rows": [
+       [
+        "high",
+        5,
+        1
+       ],
+       [
+        "low",
+        0,
+        4
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "A good question separates",
+     "p": "The best question makes each branch as pure as possible. High income holds 6 loans with 5 repaid, and low income holds 4 loans with none repaid."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "Gini impurity",
+   "p": "Gini impurity is 0 for a pure group and 0.5 for a two class group split evenly.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "0 means pure",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Gini impurity is 0 for a pure group and 0.5 for a two class group split evenly.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "root",
+      "v": [
+       {
+        "n": "gini",
+        "v": 0.5,
+        "c": "bad"
+       }
+      ]
+     },
+     {
+      "l": "high",
+      "v": [
+       {
+        "n": "gini",
+        "v": 0.278,
+        "c": "pred"
+       }
+      ]
+     },
+     {
+      "l": "low",
+      "v": [
+       {
+        "n": "gini",
+        "v": 0,
+        "c": "good"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Gini impurity",
+     "p": "Gini impurity is 0 for a pure group and 0.5 for a two class group split evenly. The root has 0.5 and the two branches have 0.278 and 0."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "Stop early",
+   "p": "A tree that keeps splitting can memorise every row.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "Limit the depth",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A tree that keeps splitting can memorise every row.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Deep tree",
+      "l": [
+       "Many leaves"
+      ],
+      "a": "Overfits",
+      "c": "yel"
+     },
+     {
+      "h": "Limited tree",
+      "l": [
+       "Max depth"
+      ],
+      "a": "Generalises better",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Stop early",
+     "p": "A tree that keeps splitting can memorise every row. Limiting depth or the minimum rows in a leaf controls this."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "Trees are used where the reason must be readable, and as parts of larger ensembles.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "Rules and ensembles",
+    ""
+   ],
+   "m": [
+    "0.5",
+    "0.167",
+    "0.333"
+   ],
+   "src": "Trees are used where the reason must be readable, and as parts of larger ensembles.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Readable rules",
+      "l": [
+       "Loan check"
+      ],
+      "a": "Single tree",
+      "c": "yel"
+     },
+     {
+      "h": "Accuracy",
+      "l": [
+       "Many trees"
+      ],
+      "a": "Ensemble",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "Trees are used where the reason must be readable, and as parts of larger ensembles."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Compare before and after",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "0.5",
+    "0.167",
+    "0.333"
+   ],
+   "src": "Root: 1 − (0.25 + 0.25) = 0.5",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Gini",
+      "cols": [
+       "group",
+       "rows",
+       "gini"
+      ],
+      "rows": [
+       [
+        "root",
+        10,
+        "0.5"
+       ],
+       [
+        "high",
+        6,
+        "0.278"
+       ],
+       [
+        "low",
+        4,
+        "0"
+       ]
+      ],
+      "foot": "weighted 0.167"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Compare before and after",
+     "li": [
+      "Root: 1 − (0.25 + 0.25) = 0.5",
+      "High: 1 − (25 ÷ 36 + 1 ÷ 36) = 0.278",
+      "Low: 1 − (0 + 1) = 0",
+      "Weighted: 6 ÷ 10 × 0.278 + 4 ÷ 10 × 0 = 0.167",
+      "Gain: 0.5 − 0.167 = 0.333"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The formula",
+   "p": "Square each class share, add them and subtract from 1.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "One line, same steps",
+    ""
+   ],
+   "m": [
+    "0.5",
+    "0.167",
+    "0.333"
+   ],
+   "src": "Gini = 1 − (p₁² + p₂²).",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "Gini",
+      "rhs": "1 − (p₁² + p₂²)"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "Gini = impurity. 0.5 at the root.",
+      "p₁ = share of class 1. Repaid share.",
+      "p₂ = share of class 2. Not repaid share.",
+      "² = square. 0.5² = 0.25."
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Square each class share, add them and subtract from 1."
+    }
+   ]
+  },
+  {
+   "t": "Formula explanation",
+   "p": "One line for each symbol, with the lesson numbers.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Open each symbol",
+    ""
+   ],
+   "m": [
+    "0.5",
+    "0.167",
+    "0.333"
+   ],
+   "src": "Gini = Gini impurity (read as: jee-nee).",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "Gini",
+      "n": "Gini impurity",
+      "r": "jee-nee",
+      "d": "How mixed a group is. 0 means every case is the same class, and 0.5 is a perfect 50-50 mix of two classes. At the root, Gini = 0.5"
+     },
+     {
+      "s": "p₁",
+      "n": "share of class 1",
+      "r": "p-one",
+      "d": "The fraction of cases in the group that repaid. At the root 5 of 10 repaid, so p₁ = 0.5"
+     },
+     {
+      "s": "p₂",
+      "n": "share of class 2",
+      "r": "p-two",
+      "d": "The fraction that did not repay. At the root p₂ = 0.5, and p₁ + p₂ is always 1"
+     },
+     {
+      "s": "²",
+      "n": "square",
+      "d": "Multiply a number by itself. 0.5² = 0.5 × 0.5 = 0.25"
+     },
+     {
+      "s": "1 − (…)",
+      "n": "one minus the sum of squares",
+      "d": "Turns 'how pure' into 'how impure'. For the root: 1 − (0.25 + 0.25) = 0.5"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "Gini = Gini impurity (read as: jee-nee). How mixed a group is. 0 means every case is the same class, and 0.5 is a perfect 50-50 mix of two classes. At the root, Gini = 0.5",
+      "p₁ = share of class 1 (read as: p-one). The fraction of cases in the group that repaid. At the root 5 of 10 repaid, so p₁ = 0.5",
+      "p₂ = share of class 2 (read as: p-two). The fraction that did not repay. At the root p₂ = 0.5, and p₁ + p₂ is always 1",
+      "² = square. Multiply a number by itself. 0.5² = 0.5 × 0.5 = 0.25",
+      "1 − (…) = one minus the sum of squares. Turns 'how pure' into 'how impure'. For the root: 1 − (0.25 + 0.25) = 0.5"
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Square each class share, add them and subtract from 1."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Gini of a group with all one class?",
+   "o": [
+    "1",
+    "0.25",
+    "0.5",
+    "0"
+   ],
+   "ok": 3,
+   "why": "It is pure."
+  },
+  {
+   "q": "Which split is better?",
+   "o": [
+    "Weighted gini 0.1",
+    "Both equal",
+    "Neither",
+    "Weighted gini 0.4"
+   ],
+   "ok": 0,
+   "why": "Lower impurity is better."
+  },
+  {
+   "q": "What helps against overfitting?",
+   "o": [
+    "More depth",
+    "A depth limit",
+    "One row per leaf",
+    "No validation"
+   ],
+   "ok": 1,
+   "why": "It stops memorising."
+  }
+ ]
+}

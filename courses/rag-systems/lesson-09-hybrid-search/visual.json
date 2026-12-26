@@ -1,0 +1,405 @@
+{
+  "t": "Hybrid search",
+  "sub": "Search by meaning and by exact words, then merge.",
+  "min": 6,
+  "learn": [
+    "Why meaning search misses codes",
+    "Keyword search (BM25)",
+    "Merge by rank (RRF)"
+  ],
+  "ml": [
+    "Meaning",
+    "Keywords",
+    "Merge"
+  ],
+  "N": {
+    "0": [
+      75,
+      160,
+      "q",
+      "Question",
+      "blue"
+    ],
+    "1": [
+      270,
+      70,
+      "m",
+      "By meaning",
+      "yel"
+    ],
+    "2": [
+      270,
+      250,
+      "r",
+      "Keywords",
+      "org"
+    ],
+    "3": [
+      460,
+      160,
+      "p",
+      "Merge",
+      "pur"
+    ]
+  },
+  "E": {
+    "a": [
+      "0",
+      "1"
+    ],
+    "b": [
+      "0",
+      "2"
+    ],
+    "c": [
+      "1",
+      "3"
+    ],
+    "d": [
+      "2",
+      "3"
+    ]
+  },
+  "S": [
+    {
+      "t": "The code is missed",
+      "p": "A code has no meaning to compare.",
+      "on": [
+        "0",
+        "1"
+      ],
+      "ed": [
+        "a"
+      ],
+      "pk": [
+        "0",
+        "1"
+      ],
+      "bub": [
+        "1",
+        "SKU 4471-B",
+        "bad"
+      ],
+      "m": [
+        "Missed",
+        "—",
+        "—"
+      ],
+      "src": "search by meaning turns that into numbers",
+      "d": "A customer types a product code. Search by meaning turns it into numbers and returns general text about orders and products. The chunk with the exact code is not at the top, because a code has no meaning to compare.",
+      "dsrc": [
+        "Search by meaning turns that into numbers and returns general text about orders and products.",
+        "The one chunk that holds the exact code is not at the top"
+      ],
+      "deep": [
+        {
+          "h": "The aim of this lesson",
+          "p": "Search by meaning and by exact keywords at the same time, and merge the two result lists.",
+          "src": [
+            "Search by meaning and by exact keywords at the same time, and merge the two result lists"
+          ]
+        },
+        {
+          "h": "Where meaning search is strong",
+          "p": "A question that says give back can find a chunk that says return. This is what search by meaning does well.",
+          "src": [
+            "Search by meaning is good with paraphrases"
+          ]
+        },
+        {
+          "h": "Two searches, two strengths",
+          "li": [
+            "Search by meaning is good with paraphrases. It is weak with exact names, codes and acronyms.",
+            "Keyword search is the opposite."
+          ],
+          "src": [
+            "Search by meaning is good with paraphrases",
+            "It is weak with exact names, codes and acronyms.",
+            "Keyword search is the opposite."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Try keywords",
+      "p": "A rare word counts for more.",
+      "on": [
+        "0",
+        "2"
+      ],
+      "ed": [
+        "b"
+      ],
+      "pk": [
+        "0",
+        "2"
+      ],
+      "bub": [
+        "2",
+        "Rare words score more",
+        "good"
+      ],
+      "m": [
+        "Missed",
+        "Found",
+        "—"
+      ],
+      "src": "a rare word, such as a product code, counts for more than a common word",
+      "d": "Keyword search is the opposite of meaning search. BM25 counts how often the words of the question appear in a chunk, and a rare word, such as a product code, counts for more than a common word.",
+      "dsrc": [
+        "Keyword search is the opposite.",
+        "A rare word, such as a product code, counts for more than a common word like"
+      ],
+      "deep": [
+        {
+          "h": "BM25 in plain words",
+          "p": "BM25 is a classic scoring method. A chunk scores higher when it contains the question's rare words.",
+          "src": [
+            "We use BM25, a classic scoring method",
+            "a chunk scores higher when it contains the question's rare words."
+          ]
+        },
+        {
+          "h": "How it scores",
+          "li": [
+            "A short chunk that holds the word scores higher than a long chunk that mentions it once."
+          ],
+          "src": [
+            "BM25 counts how often the words of the question appear in a chunk.",
+            "A rare word, such as a product code, counts for more than a common word",
+            "A short chunk that holds the word scores higher than a long chunk that mentions it once."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Meaning list goes in",
+      "p": "Chunk A is 1st in this list.",
+      "on": [
+        "1",
+        "3"
+      ],
+      "ed": [
+        "c"
+      ],
+      "pk": [
+        "1",
+        "3"
+      ],
+      "bub": [
+        "3",
+        "A: 1st in meaning",
+        ""
+      ],
+      "m": [
+        "Ranked",
+        "Found",
+        "Waiting"
+      ],
+      "src": "Chunk A is 1st in the meaning list and 5th in the keyword list",
+      "d": "In the example, chunk A is first in the meaning list. The two searches give scores on different scales, so you cannot just add them.",
+      "dsrc": [
+        "Chunk A is 1st in the meaning list and 5th in the keyword list.",
+        "The two searches give scores on different scales, so you cannot just add them."
+      ],
+      "deep": [
+        {
+          "h": "Reciprocal rank fusion",
+          "p": "RRF uses only the position. A chunk that is high in either list wins.",
+          "src": [
+            "uses only the position",
+            "A chunk that is high in either list wins."
+          ]
+        },
+        {
+          "h": "The example starts",
+          "p": "Chunk A is 1st in the meaning list and 5th in the keyword list. Chunk B is 2nd in both lists.",
+          "src": [
+            "Chunk A is 1st in the meaning list and 5th in the keyword list. Chunk B is 2nd in both lists."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Keyword list goes in",
+      "p": "Chunk A is 5th in this list.",
+      "on": [
+        "2",
+        "3"
+      ],
+      "ed": [
+        "d"
+      ],
+      "pk": [
+        "2",
+        "3"
+      ],
+      "bub": [
+        "3",
+        "A: 5th in keywords",
+        ""
+      ],
+      "m": [
+        "Ranked",
+        "Ranked",
+        "Waiting"
+      ],
+      "src": "Chunk A is 1st in the meaning list and 5th in the keyword list",
+      "d": "Chunk A is fifth in the keyword list, and chunk B is second in both lists. Reciprocal rank fusion uses only the position.",
+      "dsrc": [
+        "Chunk B is 2nd in both lists.",
+        "Reciprocal rank fusion (RRF) uses only the position"
+      ],
+      "deep": [
+        {
+          "h": "The keyword list",
+          "p": "The same chunk A is 5th in this list, and chunk B is 2nd.",
+          "src": [
+            "Chunk B is 2nd in both lists."
+          ]
+        },
+        {
+          "h": "Cost of BM25 here",
+          "p": "BM25 is rebuilt for every question. That is fine for a small collection.",
+          "src": [
+            "BM25 is rebuilt for every question. That is fine for a small collection."
+          ]
+        },
+        {
+          "h": "Adding keyword search to the pipeline",
+          "p": "The keyword side is a small module that scores every chunk against the question with BM25, a classic formula that rewards rare matching words. The pipeline then runs both searches and merges the two ranked lists by rank, as in the previous step.",
+          "code": "from rank_bm25 import BM25Okapi\n\nbm25 = BM25Okapi([c[\"text\"].lower().split() for c in all_chunks])\n\ndef keyword_search(question, top_k=20):\n    scores = bm25.get_scores(question.lower().split())\n    best = sorted(range(len(all_chunks)), key=lambda i: -scores[i])[:top_k]\n    return [all_chunks[i][\"id\"] for i in best]\n\nmerged = rrf([vector_search_ids(question), keyword_search(question)])[:4]",
+          "after": "Test with a question that holds a rare exact word, such as a product code or an error number. Vector search alone often misses it, while the keyword side finds it at once."
+        },
+        {
+          "h": "When hybrid helps",
+          "p": "It helps when users type codes, names or acronyms. It also helps when they use their own words. If all your documents and questions are plain, natural sentences, the gain is small, but so is the cost.",
+          "src": [
+            "It helps when users type codes, names or acronyms.",
+            "the gain is small, but so is the cost."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Add points by rank",
+      "p": "Each list gives 1/(60 + rank) points.",
+      "on": [
+        "3"
+      ],
+      "ed": [],
+      "pk": [
+        "3",
+        "3"
+      ],
+      "bub": [
+        "3",
+        "B wins, 0.0323 vs 0.0318",
+        "good"
+      ],
+      "m": [
+        "Ranked",
+        "Ranked",
+        "B wins"
+      ],
+      "src": "B wins, because it is high in both lists",
+      "d": "Each list gives a chunk 1/(60 + rank) points, and the points are added. A gets about 0.0318 and B gets about 0.0323, so B wins, because it is high in both lists.",
+      "dsrc": [
+        "each list gives a chunk 1/(60 + rank) points, and the points are added",
+        "B wins, because it is high in both lists."
+      ],
+      "deep": [
+        {
+          "h": "Add points by rank",
+          "p": "Each list gives a chunk 1 divided by (60 plus its rank), and the points are added.",
+          "src": [
+            "Each list gives a chunk 1 divided by (60 plus its rank)."
+          ]
+        },
+        {
+          "h": "The default",
+          "p": "Hybrid search, meaning plus keywords, is the usual default in production.",
+          "src": [
+            "is the usual default in production."
+          ]
+        },
+        {
+          "h": "Break it",
+          "p": "Ask for a made-up code word that appears in only one of your files. Then ask a question that shares no words with your documents. Only search by meaning can answer.",
+          "src": [
+            "Only search by meaning can answer"
+          ]
+        }
+      ]
+    }
+  ],
+  "Q": [
+    {
+      "q": "Why merge by rank, not by score?",
+      "o": [
+        "Rank is shorter to write",
+        "The two scores are on different scales",
+        "Scores are secret"
+      ],
+      "ok": 1,
+      "why": "Right. RRF uses only the position in each list."
+    },
+    {
+      "q": "Which search finds an exact product code best?",
+      "o": [
+        "Search by meaning",
+        "Neither",
+        "Keyword search (BM25)"
+      ],
+      "ok": 2,
+      "why": "Right. A rare word like a code counts for more in BM25."
+    },
+    {
+      "q": "Why can you not just add the two scores?",
+      "o": [
+        "They are the same",
+        "They are on different scales",
+        "Scores are secret"
+      ],
+      "ok": 1,
+      "why": "Right. The two searches give scores on different scales, so you merge by rank."
+    },
+    {
+      "q": "Which chunk wins in reciprocal rank fusion?",
+      "o": [
+        "The longest one",
+        "The one high in one list only",
+        "One that is high in both lists"
+      ],
+      "ok": 2,
+      "why": "Right. A chunk that is high in both lists wins."
+    }
+  ],
+  "terms": [
+    {
+      "w": "Search by meaning",
+      "d": "Good with paraphrases such as give back and return. Weak with exact names, codes and acronyms.",
+      "src": "Search by meaning is good with paraphrases"
+    },
+    {
+      "w": "Keyword search",
+      "d": "The opposite of search by meaning: strong on exact names, codes and acronyms.",
+      "src": "Keyword search is the opposite."
+    },
+    {
+      "w": "BM25",
+      "d": "A classic scoring method: a chunk scores higher when it contains the question's rare words.",
+      "src": "We use BM25, a classic scoring method: a chunk scores higher when it contains the question's rare words."
+    },
+    {
+      "w": "Reciprocal rank fusion",
+      "d": "Merges two lists using only the position: each list gives a chunk points by its rank, and the points are added.",
+      "src": "Reciprocal rank fusion (RRF) uses only the position"
+    },
+    {
+      "w": "Hybrid search",
+      "d": "Meaning plus keywords. It is the usual default in production.",
+      "src": "Hybrid search, meaning plus keywords, is the usual default in production."
+    }
+  ]
+}

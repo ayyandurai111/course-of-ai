@@ -1,0 +1,448 @@
+{
+  "t": "Your first agent",
+  "sub": "create_agent runs the loop for you.",
+  "min": 7,
+  "ml": [
+    "Step",
+    "Loop",
+    "Limit"
+  ],
+  "N": {
+    "u": [
+      80,
+      70,
+      "q",
+      "Question",
+      "blue"
+    ],
+    "m": [
+      300,
+      70,
+      "m",
+      "Model",
+      "pur"
+    ],
+    "t": [
+      520,
+      70,
+      "o",
+      "Tools",
+      "org"
+    ],
+    "a": [
+      430,
+      250,
+      "a",
+      "Answer",
+      "acc2"
+    ],
+    "r": [
+      170,
+      250,
+      "d",
+      "ToolMessage",
+      "yel"
+    ]
+  },
+  "E": {
+    "e1": [
+      "u",
+      "m"
+    ],
+    "e2": [
+      "m",
+      "t"
+    ],
+    "e3": [
+      "t",
+      "r"
+    ],
+    "e4": [
+      "r",
+      "m"
+    ],
+    "e5": [
+      "m",
+      "a"
+    ]
+  },
+  "S": [
+    {
+      "t": "invoke the agent",
+      "p": "Input is a dictionary with a list of messages.",
+      "on": [
+        "u",
+        "m"
+      ],
+      "ed": [
+        "e1"
+      ],
+      "pk": [
+        "u",
+        "m"
+      ],
+      "bub": [
+        "m",
+        "Four step question",
+        ""
+      ],
+      "m": [
+        "Start",
+        "Running",
+        "Set"
+      ],
+      "src": "The input is a dictionary with a list of messages",
+      "d": "The input is a dictionary with a list of messages under the key messages. The messages can be dictionaries or message objects.",
+      "dsrc": [
+        "The input is a dictionary with a list of messages under the key",
+        "The messages can be dictionaries or message objects"
+      ],
+      "deep": [
+        {
+          "h": "Why create_agent",
+          "p": "The developer now has five tools and a question that needs four steps. A hand-made loop needs a for, a message list, a tool lookup and a stop check, again for every project.",
+          "src": [
+            "is that loop, written once, tested by many people"
+          ]
+        },
+        {
+          "h": "Main parameters",
+          "li": [
+            "model: a chat model object or a provider string",
+            "tools: the list it may use, which can be empty",
+            "system_prompt: the instructions. The old name prompt is gone",
+            "middleware, checkpointer and response_format come in later lessons"
+          ],
+          "src": [
+            "The list of tools it may use",
+            "that name is gone"
+          ]
+        },
+        {
+          "h": "The input",
+          "p": "You call the agent object. You do not run a server.",
+          "src": [
+            "The messages can be dictionaries or message objects",
+            "You call it, you do not run a server"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Tools requested",
+      "p": "The agent runs the tools the model asked for.",
+      "on": [
+        "m",
+        "t"
+      ],
+      "ed": [
+        "e2"
+      ],
+      "pk": [
+        "m",
+        "t"
+      ],
+      "bub": [
+        "t",
+        "Search the files",
+        ""
+      ],
+      "m": [
+        "Model",
+        "Running",
+        "Counting"
+      ],
+      "src": "if the model asked for tools, run them",
+      "d": "The agent repeats these steps: call the model, and if the model asked for tools, run them and add the results as ToolMessages.",
+      "dsrc": [
+        "The agent repeats these steps: call the model, and if the model asked for tools, run them and add the results as ToolMessages."
+      ],
+      "deep": [
+        {
+          "h": "Same loop as before",
+          "p": "This is the loop you did by hand, with the same messages.",
+          "src": [
+            "This is the same loop you did by hand"
+          ]
+        },
+        {
+          "h": "Write a good system prompt",
+          "p": "Keep it short and concrete. A model follows a short, clear prompt better than a long essay.",
+          "li": [
+            "Who the agent is",
+            "What to do first, such as look before answering",
+            "Where facts must come from: only the tools",
+            "How long the answer should be"
+          ],
+          "src": [
+            "Keep it short and concrete"
+          ]
+        },
+        {
+          "h": "The two pieces of a working agent",
+          "p": "Building the agent takes one small function. Running it takes a small script that streams every message as it happens, so you can watch the loop work.",
+          "code": "from langchain.agents import create_agent\n\ndef build_agent():\n    return create_agent(get_model(), TOOLS, system_prompt=SYSTEM_PROMPT)\n\nagent = build_agent()\nfor state in agent.stream({\"messages\": [(\"user\", GOAL)]}, stream_mode=\"values\"):\n    state[\"messages\"][-1].pretty_print()    # the newest message after each step",
+          "after": "Each printed message tells the story: the user's goal, the model's tool request, the tool's result, and finally the answer. Watching this stream is the fastest way to understand what your agent really does."
+        }
+      ]
+    },
+    {
+      "t": "Results are saved",
+      "p": "Each result is added as a ToolMessage.",
+      "on": [
+        "t",
+        "r"
+      ],
+      "ed": [
+        "e3"
+      ],
+      "pk": [
+        "t",
+        "r"
+      ],
+      "bub": [
+        "r",
+        "Results added",
+        "good"
+      ],
+      "m": [
+        "Tools",
+        "Running",
+        "Counting"
+      ],
+      "src": "add the results as `ToolMessage`s",
+      "d": "The result holds the full list of messages: your question, every tool request, every tool result and the final answer.",
+      "dsrc": [
+        "holds the full list: your question, every tool request, every tool result and the final answer"
+      ],
+      "deep": [
+        {
+          "h": "Watch the steps",
+          "p": "invoke gives only the end. To watch the work, stream with stream_mode set to updates.",
+          "li": [
+            "You get one chunk for each step",
+            "The key names the step: model or tools",
+            "pretty_print shows a message nicely",
+            "With values you get the whole state after each step"
+          ],
+          "src": [
+            "gives you one chunk for each step"
+          ]
+        },
+        {
+          "h": "Read it top to bottom",
+          "p": "You see your question, the tool request, the tool result and then the answer. You built these same messages by hand.",
+          "src": [
+            "These are the same messages you built by hand"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Call the model again",
+      "p": "The model reads the results.",
+      "on": [
+        "r",
+        "m"
+      ],
+      "ed": [
+        "e4"
+      ],
+      "pk": [
+        "r",
+        "m"
+      ],
+      "bub": [
+        "m",
+        "Reads results",
+        ""
+      ],
+      "m": [
+        "Model",
+        "Running",
+        "Counting"
+      ],
+      "src": "call the model, and if the model asked for tools",
+      "d": "This is the same loop you did by hand, with the same messages. After the tools run, the model is called again so it can read the results.",
+      "dsrc": [
+        "This is the same loop you did by hand, with the same messages."
+      ],
+      "deep": [
+        {
+          "h": "The result",
+          "p": "The result is a dictionary. result messages holds the full list: your question, each tool request, each tool result and the final answer.",
+          "src": [
+            "holds the full list"
+          ]
+        },
+        {
+          "h": "Find the answer",
+          "p": "The final answer is the content of the last message in that list.",
+          "src": [
+            "The final answer is the content of the last message"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "No more tools",
+      "p": "The loop stops when the model just answers.",
+      "on": [
+        "m",
+        "a"
+      ],
+      "ed": [
+        "e5"
+      ],
+      "pk": [
+        "m",
+        "a"
+      ],
+      "bub": [
+        "a",
+        "Final answer",
+        "good"
+      ],
+      "m": [
+        "Model",
+        "Stopped",
+        "Not reached"
+      ],
+      "src": "It stops when the model answers without asking for a tool",
+      "d": "The agent stops when the model answers without asking for a tool. The final answer is the content of the last message.",
+      "dsrc": [
+        "It stops when the model answers without asking for a tool.",
+        "The final answer is the content of the last message"
+      ],
+      "deep": [
+        {
+          "h": "No tool needed",
+          "p": "Ask what 12 times 12 is. Does the agent use a tool? The loop ends at once, because the model asked for none.",
+          "src": [
+            "The loop ended at once, because the model asked for no tool"
+          ]
+        },
+        {
+          "h": "A missing file",
+          "p": "Ask what is in secrets.txt. Watch the tool return its hint and see what the agent does with it.",
+          "src": [
+            "Watch the tool return its hint"
+          ]
+        },
+        {
+          "h": "What you have now",
+          "p": "You now have all four parts of an agent: a model, tools, a system prompt and a loop. It answers in text. Text is fine for a person to read, but a program that wants to use the answer, for example to fill a form, has to guess where the facts are. The next stage makes the agent answer in data with a fixed shape."
+        }
+      ]
+    },
+    {
+      "t": "If it gets stuck",
+      "p": "A recursion limit raises an error you can catch.",
+      "on": [
+        "t"
+      ],
+      "ed": [],
+      "pk": [
+        "t",
+        "t"
+      ],
+      "bub": [
+        "t",
+        "Fails again and again",
+        "bad"
+      ],
+      "m": [
+        "Stuck",
+        "Brake",
+        "Reached"
+      ],
+      "src": "When the limit is reached, LangChain raises `GraphRecursionError`",
+      "d": "An agent can get stuck, for example by calling a tool that always fails. Set a limit: every step counts as one, and when the limit is reached LangChain raises GraphRecursionError. Catch it and tell the user nicely. Always set your own limit.",
+      "dsrc": [
+        "An agent can get stuck: for example, it keeps calling a tool that always fails.",
+        "Every step (a model call, or a run of tools) counts as one.",
+        "Catch it and tell the user nicely. Always set your own limit."
+      ],
+      "deep": [
+        {
+          "h": "Set the limit",
+          "p": "A loop needs a brake. Pass a recursion limit in the run configuration, which is the second argument of the call. It counts steps in the graph: each model step and each tool step is one. When the limit is reached, LangChain raises an error instead of running forever.",
+          "code": "from langgraph.errors import GraphRecursionError\n\ntry:\n    agent.invoke({\"messages\": [(\"user\", GOAL)]}, {\"recursion_limit\": 12})\nexcept GraphRecursionError:\n    print(\"The agent stopped: it needed too many steps.\")",
+          "after": "Keep the number in your config file, so it is easy to change. A tool round needs about three steps (model, tool, model), so a limit of 12 allows a few tool rounds. Start small and raise it only when real tasks need more."
+        },
+        {
+          "h": "How the limit counts",
+          "p": "A model call counts as one step, and so does a run of tools. Catch the GraphRecursionError from langgraph.errors and tell the user nicely.",
+          "src": [
+            "Every step (a model call, or a run of tools) counts as one",
+            "Catch it and tell the user nicely"
+          ]
+        },
+        {
+          "h": "Try the brake",
+          "p": "Set the limit to a very small number, such as 2, and run the same goal again. The agent stops before it can finish, and you see the recursion error. Then set it back to a sensible value such as 12.",
+          "after": "This is worth trying once on purpose. A limit protects money and time, and you should know what it looks like when it triggers, so that you recognize it in the field. Also decide what your program should tell the user when it happens. A good message says that the task was too big for one run and suggests a smaller one."
+        }
+      ]
+    }
+  ],
+  "learn": [
+    "What create_agent needs",
+    "When the loop ends",
+    "Why to set your own limit"
+  ],
+  "Q": [
+    {
+      "q": "When does the agent loop end normally?",
+      "o": [
+        "After the first tool runs",
+        "When the user closes the file",
+        "When the model answers without asking for a tool"
+      ],
+      "ok": 2,
+      "why": "Right. No tool request means done."
+    },
+    {
+      "q": "Which key holds the list of messages in the agent's input?",
+      "o": [
+        "history",
+        "messages",
+        "chat"
+      ],
+      "ok": 1,
+      "why": "Right. The input is a dictionary with a list of messages under the key messages."
+    },
+    {
+      "q": "What is the safest way to stop a stuck agent?",
+      "o": [
+        "Set your own recursion limit",
+        "Wait and see",
+        "Remove all tools"
+      ],
+      "ok": 0,
+      "why": "Right. Always set your own limit, and catch the error."
+    }
+  ],
+  "terms": [
+    {
+      "w": "create_agent",
+      "d": "The agent loop, written once, tested by many people, and ready to use.",
+      "src": "create_agent is that loop, written once, tested by many people, and ready to use."
+    },
+    {
+      "w": "System prompt",
+      "d": "The agent's instructions, as text.",
+      "src": "The agent's instructions, as text."
+    },
+    {
+      "w": "Recursion limit",
+      "d": "A cap on steps. Every model call or run of tools counts as one.",
+      "src": "Every step (a model call, or a run of tools) counts as one."
+    },
+    {
+      "w": "Checkpointer",
+      "d": "Saves the conversation so the agent can remember.",
+      "src": "Saves the conversation so the agent can remember"
+    }
+  ]
+}

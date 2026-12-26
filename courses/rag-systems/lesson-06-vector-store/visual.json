@@ -1,0 +1,337 @@
+{
+  "t": "Vector store",
+  "sub": "At small size, rows plus a loop.",
+  "N": {
+    "0": [
+      90,
+      60,
+      "d",
+      "Chunks",
+      "blue"
+    ],
+    "1": [
+      300,
+      160,
+      "g",
+      "SQLite",
+      "yel"
+    ],
+    "2": [
+      90,
+      260,
+      "q",
+      "Question",
+      "org"
+    ],
+    "3": [
+      510,
+      160,
+      "trophy",
+      "Top k",
+      "pur"
+    ]
+  },
+  "E": {
+    "13": [
+      "1",
+      "3"
+    ],
+    "21": [
+      "2",
+      "1"
+    ],
+    "01": [
+      "0",
+      "1"
+    ]
+  },
+  "S": [
+    {
+      "t": "Save the rows",
+      "p": "Each row has the text, its vector and its source.",
+      "on": [
+        "0",
+        "1"
+      ],
+      "ed": [
+        "01"
+      ],
+      "pk": [
+        "0",
+        "1"
+      ],
+      "bub": [
+        "1",
+        "text + vector + source",
+        ""
+      ],
+      "m": [
+        "Saving",
+        "0",
+        "0"
+      ],
+      "src": "Each row holds an id, the chunk text, its vector",
+      "d": "Each row holds an id, the chunk text, its vector and some details such as the source and page. We use SQLite, a small database in one file.",
+      "dsrc": [
+        "Each row holds an id, the chunk text, its vector (the list of numbers) and some details such as the source and page.",
+        "We use SQLite, a small database in one file"
+      ],
+      "deep": [
+        {
+          "h": "Rows in a file",
+          "p": "A team thinks they need a big special vector database. At this size they do not. A vector store is rows in a file.",
+          "src": [
+            "A team thinks they need a big special",
+            "A vector store is rows in a file"
+          ]
+        },
+        {
+          "h": "The tools",
+          "p": "We use SQLite, a small database in one file, and numpy for the maths. Extra details of a chunk are saved as JSON in a meta column.",
+          "src": [
+            "We use SQLite, a small database in one file",
+            "Extra details of a chunk are saved as JSON in a `meta` column."
+          ]
+        },
+        {
+          "h": "The index is a file the program makes",
+          "p": "The vector store is a file that the program creates from your documents, so it is not source code. Do not keep it beside your code, and do not put it in version control. Give such files a folder of their own for the database, logs and caches, and list that folder in .gitignore.",
+          "code": "import sqlite3, numpy as np\n\ndb = sqlite3.connect(\"var/index.db\")\ndb.execute(\"create table if not exists chunks(id integer primary key, source text, page int, text text, vec blob)\")\n\ndef save(chunk, vector):\n    db.execute(\"insert into chunks(source, page, text, vec) values (?, ?, ?, ?)\",\n               (chunk[\"source\"], chunk[\"page\"], chunk[\"text\"],\n                np.array(vector, dtype=\"float32\").tobytes()))\n    db.commit()\n\n# reading a vector back\nvec = np.frombuffer(row_blob, dtype=\"float32\")",
+          "after": "Saving the vector as bytes keeps the file small. Because the index can always be rebuilt from the documents, it is safe to delete, and it should be rebuilt whenever the documents or the embedding model change."
+        }
+      ]
+    },
+    {
+      "t": "A question arrives",
+      "p": "The question is turned into a vector too.",
+      "on": [
+        "2",
+        "2"
+      ],
+      "ed": [],
+      "pk": [
+        "2",
+        "2"
+      ],
+      "bub": [
+        "2",
+        "Tent returns?",
+        ""
+      ],
+      "m": [
+        "Stored",
+        "0",
+        "0"
+      ],
+      "src": "embed the question",
+      "d": "To search, you first embed the question, so it becomes a vector just like the chunks. Then you compare it with every stored vector.",
+      "dsrc": [
+        "To search: embed the question, compare it with every stored vector, sort by score and keep the top k."
+      ],
+      "deep": [
+        {
+          "h": "A question arrives",
+          "p": "To search: embed the question. The question is turned into a vector, in the same way as the chunks.",
+          "src": [
+            "embed the question"
+          ]
+        },
+        {
+          "h": "Index and search",
+          "p": "The first command prints how many chunks were stored. The second shows the top 3 with their scores and sources.",
+          "src": [
+            "The first prints how many chunks were stored.",
+            "The second shows the top 3 with their scores and sources."
+          ]
+        },
+        {
+          "h": "Run it twice",
+          "p": "Run the build command twice. The total stays the same, because chunks are saved with INSERT OR REPLACE by id. No duplicates.",
+          "src": [
+            "The total stays the same",
+            "No duplicates."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Compare with every row",
+      "p": "A simple loop scores each stored chunk.",
+      "on": [
+        "2",
+        "1"
+      ],
+      "ed": [
+        "21"
+      ],
+      "pk": [
+        "2",
+        "1"
+      ],
+      "bub": [
+        "1",
+        "Scoring all rows",
+        ""
+      ],
+      "m": [
+        "Stored",
+        "All",
+        "0"
+      ],
+      "src": "compare it with every stored vector",
+      "d": "A vector store is rows in a file, and search is a loop that compares the question vector with every chunk vector. For thousands of chunks, a loop is fast enough and easy to read.",
+      "dsrc": [
+        "A vector store is rows in a file, and search is a loop: compare the question vector with every chunk vector and take the top k (the best few).",
+        "For thousands of chunks, a loop is fast enough and easy to read."
+      ],
+      "deep": [
+        {
+          "h": "Why a loop is fine",
+          "p": "You can open the SQLite file and see every row.",
+          "src": [
+            "For thousands of chunks, a loop is fast enough and easy to read.",
+            "You can open the SQLite file and see every row."
+          ]
+        },
+        {
+          "h": "Why not a big vector database yet",
+          "p": "Big databases add special indexes for speed, but they also add more to run and to learn. If you start simple, you will know exactly what a vector database does for you when you need one.",
+          "src": [
+            "Big databases add special indexes for speed, but they also add more to run and to learn.",
+            "If you start simple, you will know exactly what a vector database does for you when you need one."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Keep the best few",
+      "p": "Sort by score and keep the top k. Very large data needs a real vector database.",
+      "on": [
+        "1",
+        "3"
+      ],
+      "ed": [
+        "13"
+      ],
+      "pk": [
+        "1",
+        "3"
+      ],
+      "bub": [
+        "3",
+        "Best 3 chunks",
+        "good"
+      ],
+      "m": [
+        "Stored",
+        "All",
+        "3"
+      ],
+      "src": "sort by score and keep the top k",
+      "d": "Sort by score and keep the top k. This is fine for thousands of chunks. With hundreds of thousands, use a real vector database.",
+      "dsrc": [
+        "This is fine for thousands of chunks. With hundreds of thousands, use a real vector database, for example FAISS, Chroma or pgvector."
+      ],
+      "deep": [
+        {
+          "h": "Keep the best few",
+          "p": "The top k is the best few.",
+          "src": [
+            "sort by score and keep the top k"
+          ]
+        },
+        {
+          "h": "The honest limit",
+          "p": "With hundreds of thousands, use a real vector database, for example FAISS, Chroma or pgvector.",
+          "src": [
+            "This is fine for thousands of chunks.",
+            "use a real vector database, for example FAISS, Chroma or pgvector."
+          ]
+        },
+        {
+          "h": "Watch out",
+          "p": "Search always returns k results, even for a question that has nothing to do with your documents. The score is the only hint. Search something not in your documents and look at the scores.",
+          "src": [
+            "Search always returns k results, even for a question that has nothing to do with your documents.",
+            "The score is the only hint."
+          ]
+        }
+      ]
+    }
+  ],
+  "Q": [
+    {
+      "q": "What is in each row?",
+      "o": [
+        "Text, vector and details",
+        "Only the answer",
+        "The whole model"
+      ],
+      "ok": 0,
+      "why": "Yes. A store is just rows."
+    },
+    {
+      "q": "When do you need a real vector database?",
+      "o": [
+        "For ten chunks",
+        "For hundreds of thousands of chunks",
+        "Never"
+      ],
+      "ok": 1,
+      "why": "Right."
+    },
+    {
+      "q": "What does search always do?",
+      "o": [
+        "Refuse unrelated questions",
+        "Return nothing",
+        "Return k results, even for an unrelated question"
+      ],
+      "ok": 2,
+      "why": "Right. The score is the only hint."
+    },
+    {
+      "q": "Why does building the index twice create no duplicates?",
+      "o": [
+        "Chunks are saved by id and replaced",
+        "The file is deleted first",
+        "Search removes copies"
+      ],
+      "ok": 0,
+      "why": "Right. Chunks are saved by id, so they are replaced."
+    }
+  ],
+  "min": 6,
+  "ml": [
+    "Rows",
+    "Searched",
+    "Kept"
+  ],
+  "learn": [
+    "A question arrives",
+    "Compare with every row",
+    "Keep the best few"
+  ],
+  "terms": [
+    {
+      "w": "Vector store",
+      "d": "Rows in a file, plus a loop that compares the question vector with every chunk vector.",
+      "src": "A vector store is rows in a file"
+    },
+    {
+      "w": "Top k",
+      "d": "The best few chunks, kept after sorting by score.",
+      "src": "take the top k (the best few)"
+    },
+    {
+      "w": "SQLite",
+      "d": "A small database in one file.",
+      "src": "SQLite, a small database in one file"
+    },
+    {
+      "w": "meta column",
+      "d": "Where extra details of a chunk are saved, as JSON.",
+      "src": "Extra details of a chunk are saved as JSON in a"
+    }
+  ]
+}

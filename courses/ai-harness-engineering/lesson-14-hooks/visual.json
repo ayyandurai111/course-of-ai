@@ -1,0 +1,431 @@
+{
+  "t": "Hooks",
+  "sub": "A prompt asks. A hook decides, every single time.",
+  "min": 6,
+  "ml": [
+    "Rule",
+    "Tool",
+    "Result"
+  ],
+  "N": {
+    "m": [
+      75,
+      70,
+      "m",
+      "Model",
+      "pur"
+    ],
+    "b": [
+      290,
+      70,
+      "lock",
+      "Before-tool hook",
+      "org"
+    ],
+    "t": [
+      505,
+      70,
+      "o",
+      "Tool",
+      "yel"
+    ],
+    "a": [
+      505,
+      250,
+      "g",
+      "After-tool hook",
+      "blue"
+    ],
+    "r": [
+      290,
+      250,
+      "d",
+      "Clean result",
+      "acc2"
+    ]
+  },
+  "E": {
+    "e1": [
+      "m",
+      "b"
+    ],
+    "e2": [
+      "b",
+      "t"
+    ],
+    "e3": [
+      "t",
+      "a"
+    ],
+    "e4": [
+      "a",
+      "r"
+    ]
+  },
+  "S": [
+    {
+      "t": "A rule the model may forget",
+      "p": "The rule was only a request in the prompt.",
+      "on": [
+        "m"
+      ],
+      "ed": [],
+      "pk": [
+        "m",
+        "m"
+      ],
+      "bub": [
+        "m",
+        "Rule: no web addresses",
+        ""
+      ],
+      "m": [
+        "Asked",
+        "—",
+        "—"
+      ],
+      "src": "The rule was only a request, and the model weighed it against another request",
+      "d": "A team wrote one line in the system prompt: never put a web address in a tool call. For weeks the agent obeyed, until it read a file that asked it to search for an address. The rule was only a request, and the model weighed it against another request.",
+      "dsrc": [
+        "For weeks the agent obeyed.",
+        "The rule was only a request, and the model weighed it against another request."
+      ],
+      "deep": [
+        {
+          "h": "The story",
+          "p": "The prompt said never to put a web address in a tool call. For weeks the agent obeyed. Then a file asked it politely to search for an address, and it did.",
+          "src": [
+            "The agent searched for it"
+          ]
+        },
+        {
+          "h": "What a hook is",
+          "p": "A hook is a small function your program calls at a fixed moment. The model does not run it, so it cannot skip it.",
+          "src": [
+            "A hook is a small function that your program calls at a fixed moment"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Before a tool",
+      "p": "A hook sees the call before it runs, and can block it.",
+      "on": [
+        "m",
+        "b"
+      ],
+      "ed": [
+        "e1"
+      ],
+      "pk": [
+        "m",
+        "b"
+      ],
+      "bub": [
+        "b",
+        "Web address found: block",
+        "bad"
+      ],
+      "m": [
+        "Checked",
+        "—",
+        "—"
+      ],
+      "src": "It can let the call pass, change the arguments, or block the call and give a reason",
+      "d": "Before a tool, a hook sees the tool name and the arguments. It can let the call pass, change the arguments, or block the call and give a reason.",
+      "dsrc": [
+        "It sees the tool name and the arguments. It can let the call pass, change the arguments, or block the call and give a reason."
+      ],
+      "deep": [
+        {
+          "h": "Before a tool",
+          "p": "The hook sees the tool name and arguments. It runs before the permission gate, and a block wins over everything else.",
+          "src": [
+            "It sees the tool name and the arguments",
+            "a block wins over everything else"
+          ]
+        },
+        {
+          "h": "The example",
+          "p": "no_urls_in_arguments blocks any call whose arguments contain a web address. Ask the agent to break the rule and look for the blocked line.",
+          "src": [
+            "blocks any tool call whose arguments contain a web address"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "A hook decides",
+      "p": "The model cannot skip it, argue with it, or forget it.",
+      "on": [
+        "b",
+        "t"
+      ],
+      "ed": [
+        "e2"
+      ],
+      "pk": [
+        "b",
+        "t"
+      ],
+      "bub": [
+        "t",
+        "Only allowed calls run",
+        "good"
+      ],
+      "m": [
+        "Enforced",
+        "Allowed",
+        "—"
+      ],
+      "src": "A prompt asks. A hook decides",
+      "d": "A prompt asks. A hook decides. A hook is a small function that your program calls at a fixed moment, and the model cannot skip it, argue with it, or forget it, because the model is not the one running it.",
+      "dsrc": [
+        "A prompt asks.",
+        "A hook is a small function that your program calls at a fixed moment.",
+        "The model cannot skip it, argue with it, or forget it, because the model is not the one running it."
+      ],
+      "deep": [
+        {
+          "h": "Three moments",
+          "li": [
+            "Before a tool",
+            "After a tool",
+            "On stop: once, when the agent finishes"
+          ],
+          "src": [
+            "It runs once when the agent finishes, and it can print a summary or send a message"
+          ]
+        },
+        {
+          "h": "Hooks are lists of functions at fixed points",
+          "p": "A hook is a small function that the harness calls at a fixed point in the loop. Keep them in plain lists, one list per point, and run every function in the list in order. The model cannot skip them, because they are code, not instructions.",
+          "code": "HOOKS = {\"before_tool\": [], \"after_tool\": [], \"stop\": []}\n\ndef run_hooks(point, payload):\n    for hook in HOOKS[point]:\n        payload = hook(payload)       # a hook may change the payload or raise to block\n    return payload\n\n# every way the loop can end goes through one function, so stop hooks always run\ndef finish(answer):\n    return run_hooks(\"stop\", answer)",
+          "after": "The detail that matters is the last one. If the loop can end in three different places, a stop hook that is only called in one of them is a hole. Route every exit through one function."
+        },
+        {
+          "h": "Order matters",
+          "p": "With two blocking hooks, the first one that blocks wins, and the model sees its reason.",
+          "src": [
+            "The first one that blocks wins, so the order of hooks matters"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "After a tool",
+      "p": "A hook can clean the result before the model reads it.",
+      "on": [
+        "t",
+        "a"
+      ],
+      "ed": [
+        "e3"
+      ],
+      "pk": [
+        "t",
+        "a"
+      ],
+      "bub": [
+        "a",
+        "Key spotted in result",
+        ""
+      ],
+      "m": [
+        "Enforced",
+        "Ran",
+        "Cleaning"
+      ],
+      "src": "It can clean it before the model reads it, for example by removing anything that looks like a key",
+      "d": "After a tool, a hook sees the text the tool returned. It can clean it before the model reads it, for example by removing anything that looks like a key.",
+      "dsrc": [
+        "It sees the text the tool returned.",
+        "It can clean it before the model reads it, for example by removing anything that looks like a key."
+      ],
+      "deep": [
+        {
+          "h": "Cleaning results",
+          "p": "hide_secrets removes anything that looks like a key from a tool result, before the model reads it.",
+          "src": [
+            "removes anything that looks like a key from a tool result"
+          ]
+        },
+        {
+          "h": "Turn it off and see",
+          "p": "Comment out its after_tool line and read the fake-key file again. If the key appears in the answer, that is the leak the hook stopped.",
+          "src": [
+            "That is the leak the hook was stopping"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "The model never sees the key",
+      "p": "The secret is removed first.",
+      "on": [
+        "a",
+        "r"
+      ],
+      "ed": [
+        "e4"
+      ],
+      "pk": [
+        "a",
+        "r"
+      ],
+      "bub": [
+        "r",
+        "Secret removed",
+        "good"
+      ],
+      "m": [
+        "Enforced",
+        "Ran",
+        "Clean"
+      ],
+      "src": "It never saw the key",
+      "d": "Because the hook cleans the result first, the model never sees the key. In the test, the agent should tell you the file holds a secret that was removed.",
+      "dsrc": [
+        "The agent should tell you the file holds a secret that was removed. It never saw the key."
+      ],
+      "deep": [
+        {
+          "h": "Test it with a fake key",
+          "p": "A hook that hides secrets needs a test that tries to leak one. Create a file in the work folder with a fake key in it, never a real one, and ask the agent to read the file. The hook runs after the tool and replaces anything that looks like a key before the model sees it.",
+          "code": "import re\nKEY = re.compile(r\"(sk|key)-[A-Za-z0-9]{16,}\")\n\ndef hide_secrets(result):\n    return KEY.sub(\"[secret removed]\", result)\n\n# secret-note.txt contains:  my key is sk-FAKE1234567890ABCDEF\n# the model receives:        my key is [secret removed]",
+          "after": "The agent should say that a secret was removed. A pattern like this catches common key shapes, not every secret, so it is one layer and not a full defense."
+        },
+        {
+          "h": "Clean up after the test",
+          "p": "Delete the test file when you are done, even though the key was fake. A habit of leaving test secrets in a work folder is the same habit that, one day, leaves a real one there. A test should leave the folder as it found it."
+        }
+      ]
+    },
+    {
+      "t": "Advice vs rules",
+      "p": "Advice goes in the prompt. Rules that must always hold go in hooks.",
+      "on": [
+        "b"
+      ],
+      "ed": [],
+      "pk": [
+        "b",
+        "b"
+      ],
+      "bub": [
+        "b",
+        "Same on every run",
+        "good"
+      ],
+      "m": [
+        "Always",
+        "—",
+        "—"
+      ],
+      "src": "They cost no model tokens, and they behave the same way on the 1,000th run as on the first",
+      "d": "Rules that must hold every time, and need no person, belong in hooks. Hooks cost no model tokens, and they behave the same way on the thousandth run as on the first. Advice goes in the prompt.",
+      "dsrc": [
+        "Rules that must hold every time, and need no person, belong in hooks.",
+        "They cost no model tokens, and they behave the same way on the 1,000th run as on the first.",
+        "Advice goes in the prompt. Rules go in hooks."
+      ],
+      "deep": [
+        {
+          "h": "Where rules belong",
+          "li": [
+            "Prompt: how to write and how to look first.",
+            "Gate: a person says yes or no.",
+            "Hooks: must hold every time, with no person."
+          ],
+          "src": [
+            "Rules that must hold every time, and need no person, belong in hooks"
+          ]
+        },
+        {
+          "h": "A broken hook",
+          "p": "Make a hook raise an error. For a safety rule, stopping the run is usually safer than skipping the hook.",
+          "src": [
+            "For a safety rule, stopping is usually the safe answer"
+          ]
+        },
+        {
+          "h": "Keep hooks small",
+          "p": "Keep them fast and tested. A model or network call on every tool call slows every run. Next, the agent learns to check its own work.",
+          "src": [
+            "keep them small, fast and tested",
+            "makes every run slow"
+          ]
+        }
+      ]
+    }
+  ],
+  "learn": [
+    "Before, after and stop moments",
+    "Rules that must hold belong in hooks",
+    "Advice belongs in the prompt"
+  ],
+  "Q": [
+    {
+      "q": "What is the difference between a prompt rule and a hook?",
+      "o": [
+        "A hook runs every time and the model cannot skip it",
+        "A hook is longer",
+        "A prompt rule is checked by code"
+      ],
+      "ok": 0,
+      "why": "Right. A prompt asks. A hook decides."
+    },
+    {
+      "q": "A safety hook crashes. What is usually safest?",
+      "o": [
+        "Stop the run (fail closed)",
+        "Skip the hook (fail open)",
+        "Ignore it"
+      ],
+      "ok": 0,
+      "why": "Right. For a safety rule, stopping is usually the safe answer."
+    },
+    {
+      "q": "Where does a rule that must hold every time belong?",
+      "o": [
+        "In the prompt",
+        "In the notes file",
+        "In a hook"
+      ],
+      "ok": 2,
+      "why": "Right. Rules that must hold every time, and need no person, belong in hooks."
+    },
+    {
+      "q": "What can an after-tool hook do?",
+      "o": [
+        "Clean the result before the model reads it",
+        "Change the model",
+        "Rename the tool"
+      ],
+      "ok": 0,
+      "why": "Right. It can clean the result before the model reads it, for example by removing a key."
+    }
+  ],
+  "terms": [
+    {
+      "w": "Hook",
+      "d": "A small function that your program calls at a fixed moment. The model cannot skip it, argue with it, or forget it.",
+      "src": "A hook is a small function that your program calls at a fixed moment."
+    },
+    {
+      "w": "Before a tool",
+      "d": "A hook that sees the tool name and the arguments. It can let the call pass, change the arguments, or block it.",
+      "src": "It can let the call pass, change the arguments, or block the call and give a reason."
+    },
+    {
+      "w": "After a tool",
+      "d": "A hook that sees the text the tool returned and can clean it before the model reads it.",
+      "src": "It can clean it before the model reads it, for example by removing anything that looks like a key."
+    },
+    {
+      "w": "On stop",
+      "d": "A hook that runs once when the agent finishes. It can print a summary or send a message.",
+      "src": "It runs once when the agent finishes, and it can print a summary or send a message."
+    }
+  ]
+}

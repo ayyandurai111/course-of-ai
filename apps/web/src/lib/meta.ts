@@ -31,7 +31,8 @@ const ICONS: { rel: string; href: string; type?: string; sizes?: string }[] = [
 
 function ensureIcons() {
   for (const i of ICONS) {
-    if (document.head.querySelector(`link[rel="${i.rel}"][href="${i.href}"]`)) continue;
+    if (document.head.querySelector(`link[rel="${i.rel}"][href="${i.href}"]`))
+      continue;
     const el = document.createElement("link");
     el.setAttribute("rel", i.rel);
     el.setAttribute("href", i.href);
@@ -41,7 +42,12 @@ function ensureIcons() {
   }
 }
 
-function setTag(selector: string, create: () => HTMLElement, attr: string, value: string) {
+function setTag(
+  selector: string,
+  create: () => HTMLElement,
+  attr: string,
+  value: string,
+) {
   let el = document.head.querySelector<HTMLElement>(selector);
   if (!el) {
     el = create();
@@ -70,7 +76,9 @@ const SITE_ORIGIN = (() => {
   // No page at all (unit tests in Node): nothing to read.
   if (typeof document === "undefined") return "";
   try {
-    const href = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href;
+    const href = document.head.querySelector<HTMLLinkElement>(
+      'link[rel="canonical"]',
+    )?.href;
     return href ? new URL(href).origin : window.location.origin;
   } catch {
     return window.location.origin;
@@ -87,14 +95,21 @@ export function absoluteUrl(pathOrUrl: string): string {
 
 export function setPageMeta(m: PageMeta): void {
   const title = `${m.title} · ${SITE_NAME}`;
-  const description = (m.description ?? DEFAULT_DESCRIPTION).replace(/\s+/g, " ").trim().slice(0, 300);
+  const description = (m.description ?? DEFAULT_DESCRIPTION)
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 300);
   const url = absoluteUrl(m.path ?? window.location.pathname);
   const image = absoluteUrl(m.image ?? DEFAULT_IMAGE);
 
   document.title = title;
   ensureIcons();
   meta("name", "description", description);
-  meta("name", "robots", m.noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large");
+  meta(
+    "name",
+    "robots",
+    m.noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large",
+  );
   setTag(
     'link[rel="canonical"]',
     () => {
@@ -121,7 +136,17 @@ export function setPageMeta(m: PageMeta): void {
 }
 
 // Pages nobody should find in a search engine.
-const PRIVATE = ["/admin", "/dashboard", "/checkout", "/payment", "/purchases", "/oauth", "/login"];
+const PRIVATE = [
+  "/admin",
+  "/dashboard",
+  "/checkout",
+  "/payment",
+  "/purchases",
+  "/oauth",
+  "/login",
+  "/learn",
+  "/study",
+];
 export function isPrivatePath(path: string): boolean {
   return PRIVATE.some((p) => path === p || path.startsWith(p + "/"));
 }

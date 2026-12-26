@@ -1,0 +1,437 @@
+{
+ "t": "Your First Real Conversation",
+ "sub": "Stop when it fits the reader, then check it.",
+ "min": 5,
+ "learn": [
+  "Start: Here is my goal",
+  "Draft: First version",
+  "Reply: Make it warmer"
+ ],
+ "ml": [
+  "Context",
+  "Clarity",
+  "Risk"
+ ],
+ "N": {
+  "b0": [
+   80,
+   70,
+   "p",
+   "Start",
+   "yel"
+  ],
+  "b1": [
+   80,
+   250,
+   "d",
+   "Draft",
+   "blue"
+  ],
+  "b2": [
+   300,
+   160,
+   "o",
+   "Reply",
+   "org"
+  ],
+  "b3": [
+   510,
+   160,
+   "a",
+   "Done",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b2"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Start",
+   "p": "Start by saying what you want and who it is for.",
+   "on": [
+    "b0",
+    "b2"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b2",
+    "Here is my goal",
+    ""
+   ],
+   "m": [
+    "Low",
+    "Low",
+    "High"
+   ],
+   "src": "Start by saying what you want and who it is for.",
+   "d": "Start by saying what you want and who it is for.",
+   "dsrc": [
+    "Start by saying what you want and who it is for."
+   ],
+   "pk": [
+    "b0",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "Imran types one line, takes the first answer and closes the chat. The second message would have fixed it.",
+     "src": [
+      "Imran types one line, takes the first answer and closes the chat. The second message would have fixed it."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "Three things first. Claude Academy says to set the stage with your role, goal and background, define the task, and name the rules such as style, tone or format. Add an example if you have one.",
+      "Talk like a coworker. The lesson says to write naturally, briefly and in a conversational way."
+     ],
+     "src": [
+      "Three things first. Claude Academy says to set the stage with your role, goal and background, define the task, and name the rules such as style, tone or format. Add an example if you have one.",
+      "Talk like a coworker. The lesson says to write naturally, briefly and in a conversational way."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Method. Send a first message with who you are, what you need and who will read it. Then use the second message to fix it.",
+      "Worked example (made up). Imran writes: I am a team lead. I need a 3 line notice for staff about Friday's fire drill. Plain tone. The reply is close. His second message: Add the meeting point and cut the last line."
+     ],
+     "src": [
+      "Method. Send a first message with who you are, what you need and who will read it. Then use the second message to fix it.",
+      "Worked example (made up). Imran writes: I am a team lead. I need a 3 line notice for staff about Friday's fire drill. Plain tone. The reply is close. His second message: Add the meeting point and cut the last line."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Draft",
+   "p": "Treat the first answer as a draft.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "First version",
+    ""
+   ],
+   "m": [
+    "Some",
+    "Fair",
+    "Medium"
+   ],
+   "src": "Treat the first answer as a draft.",
+   "d": "Treat the first answer as a draft.",
+   "dsrc": [
+    "Treat the first answer as a draft."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Follow up. Ask for more detail, another angle or a clearer point. Tell the AI what worked and what did not.",
+      "Fix a drifting chat. If the chat drifts, steer it back. You can also start a new chat to reset the context, or edit a message with the pencil icon and send it again."
+     ],
+     "src": [
+      "Follow up. Ask for more detail, another angle or a clearer point. Tell the AI what worked and what did not.",
+      "Fix a drifting chat. If the chat drifts, steer it back. You can also start a new chat to reset the context, or edit a message with the pencil icon and send it again."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Common mistake. Closing the chat after one answer because it was not perfect.",
+      "Ask yourself. What is the one change that would make this fit the reader?"
+     ],
+     "src": [
+      "Common mistake. Closing the chat after one answer because it was not perfect.",
+      "Ask yourself. What is the one change that would make this fit the reader?"
+     ]
+    },
+    {
+     "h": "The demo",
+     "li": [
+      "Weak: email vendor",
+      "Strong: Draft an email to our stationery vendor. Goal: ask why the order of 20 files is late and get a new date. Polite and firm, under 90 words."
+     ],
+     "src": [
+      "Weak: email vendor",
+      "Strong: Draft an email to our stationery vendor. Goal: ask why the order of 20 files is late and get a new date. Polite and firm, under 90 words."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Reply",
+   "p": "Reply like you would to a helper, saying what to change.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Make it warmer",
+    ""
+   ],
+   "m": [
+    "Good",
+    "Clear",
+    "Lower"
+   ],
+   "src": "Reply like you would to a helper, saying what to change.",
+   "d": "Reply like you would to a helper, saying what to change.",
+   "dsrc": [
+    "Reply like you would to a helper, saying what to change."
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Add files. You can upload PDFs, Word files, CSV and text files and images. The AI can read charts as well as text."
+     ],
+     "src": [
+      "Add files. You can upload PDFs, Word files, CSV and text files and images. The AI can read charts as well as text."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Red flags. The answer ignores your first message, or keeps repeating an old mistake. Try a fresh chat.",
+      "Variation: with a file. Upload the document and say what to do with it, such as list the dates."
+     ],
+     "src": [
+      "Red flags. The answer ignores your first message, or keeps repeating an old mistake. Try a fresh chat.",
+      "Variation: with a file. Upload the document and say what to do with it, such as list the dates."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Draft one real work email with made-up names. Send at least two follow-up changes. Save the first and last versions.",
+     "src": [
+      "Your turn: Draft one real work email with made-up names. Send at least two follow-up changes. Paste the first and last versions."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: Say what is wrong and what you want instead.",
+     "src": [
+      "Hint if stuck: Say what is wrong and what you want instead."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Done",
+   "p": "Stop when it fits the reader, then check it.",
+   "on": [
+    "b3"
+   ],
+   "ed": [],
+   "bub": [
+    "b3",
+    "Ready to check",
+    ""
+   ],
+   "m": [
+    "Strong",
+    "Clear",
+    "Low"
+   ],
+   "src": "Stop when it fits the reader, then check it.",
+   "d": "Stop when it fits the reader, then check it.",
+   "dsrc": [
+    "Stop when it fits the reader, then check it."
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Standing preferences. In Settings, under Instructions, you can write preferences that apply to every conversation."
+     ],
+     "src": [
+      "Standing preferences. In Settings, under Instructions, you can write preferences that apply to every conversation."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Mini-exercise. Ask for a short email. Then send two follow-ups, each with one change. Compare the first and last.",
+      "Checklist. Role, task, rules, example if any, then at least one follow-up."
+     ],
+     "src": [
+      "Mini-exercise. Ask for a short email. Then send two follow-ups, each with one change. Compare the first and last.",
+      "Checklist. Role, task, rules, example if any, then at least one follow-up."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "The goal and reader were stated",
+      "At least two changes were asked",
+      "Names and numbers were checked"
+     ],
+     "src": [
+      "The goal and reader were stated",
+      "At least two changes were asked",
+      "Names and numbers were checked"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: the final email as a template.",
+     "src": [
+      "Keep in your work kit: the final email as a template."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "What should you do with the first answer?",
+   "o": [
+    "Send it at once",
+    "Delete the chat",
+    "Treat it as a draft and say what to change"
+   ],
+   "ok": 2,
+   "why": "The conversation is where it gets better."
+  },
+  {
+   "q": "Before sending an AI draft, what do you do?",
+   "o": [
+    "Check names, dates and numbers",
+    "Check only the length",
+    "Nothing"
+   ],
+   "ok": 0,
+   "why": "Check names, dates and numbers."
+  }
+ ],
+ "sk": {
+  "tpl": "funnel",
+  "N": [
+   [
+    "Start",
+    "yel",
+    "Here is my goal"
+   ],
+   [
+    "Draft",
+    "blue",
+    "First version"
+   ],
+   [
+    "Reply",
+    "org",
+    "Make it warmer"
+   ],
+   [
+    "Done",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    2
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0,
+     2
+    ],
+    "pk": [
+     0,
+     2
+    ],
+    "tag": [
+     2,
+     "Here is my goal",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "First version",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2,
+     3
+    ],
+    "pk": [
+     2,
+     3
+    ],
+    "tag": [
+     3,
+     "Make it warmer",
+     ""
+    ]
+   },
+   {
+    "on": [
+     3
+    ],
+    "pk": null,
+    "tag": [
+     3,
+     "Ready to check",
+     ""
+    ]
+   }
+  ]
+ }
+}

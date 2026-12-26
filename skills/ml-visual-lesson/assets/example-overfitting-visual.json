@@ -1,0 +1,2517 @@
+{
+ "t": "Overfitting, Underfitting and Bias-Variance",
+ "sub": "Too simple, just right, too clever",
+ "min": 22,
+ "learn": [
+  "Underfit, good fit, overfit",
+  "Train error against test error",
+  "Bias and variance"
+ ],
+ "ml": [
+  "Train error",
+  "Test error",
+  "Verdict"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "d",
+   "Fit and what",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "m",
+   "Underfitting",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "cross",
+   "A good fit",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "boom",
+   "Overfitting",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "a",
+   "New data exp",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "trophy",
+   "Compare the",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "Fit, and what can go wrong",
+   "p": "Fitting adjusts a model to the data; the question is how closely.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Fitting a model means choosing its parameters so that it matches the training data.",
+   "viz": {
+    "k": "scatter",
+    "xl": "House size (100 sq ft)",
+    "yl": "Price (lakh)",
+    "x": [
+     4,
+     26
+    ],
+    "y": [
+     0,
+     100
+    ],
+    "pts": [
+     [
+      6.0,
+      30.0
+     ],
+     [
+      9.0,
+      30.0
+     ],
+     [
+      11.0,
+      47.0
+     ],
+     [
+      14.0,
+      46.0
+     ],
+     [
+      16.0,
+      61.0
+     ],
+     [
+      19.0,
+      59.0
+     ],
+     [
+      22.0,
+      78.0
+     ],
+     [
+      25.0,
+      80.0
+     ]
+    ],
+    "test": [
+     [
+      7.5,
+      28.0
+     ],
+     [
+      12.5,
+      50.0
+     ],
+     [
+      17.5,
+      56.0
+     ],
+     [
+      23.5,
+      82.0
+     ]
+    ]
+   },
+   "deep": [
+    {
+     "h": "Fit",
+     "p": "Fitting a model means choosing its parameters so that it matches the training data. A model can match too little, about right, or too much."
+    },
+    {
+     "h": "Our data",
+     "p": "We use the 8 training houses and the 4 test houses from this course. The test houses are never used for fitting."
+    }
+   ],
+   "on": [
+    "b0"
+   ],
+   "ed": []
+  },
+  {
+   "t": "Underfitting",
+   "p": "An underfit model is too simple to see the pattern.",
+   "m": [
+    "323.9",
+    "370.0",
+    "Underfit"
+   ],
+   "src": "A model that gives every house the same price ignores the size.",
+   "viz": {
+    "k": "scatter",
+    "xl": "House size (100 sq ft)",
+    "yl": "Price (lakh)",
+    "x": [
+     4,
+     26
+    ],
+    "y": [
+     0,
+     100
+    ],
+    "pts": [
+     [
+      6.0,
+      30.0
+     ],
+     [
+      9.0,
+      30.0
+     ],
+     [
+      11.0,
+      47.0
+     ],
+     [
+      14.0,
+      46.0
+     ],
+     [
+      16.0,
+      61.0
+     ],
+     [
+      19.0,
+      59.0
+     ],
+     [
+      22.0,
+      78.0
+     ],
+     [
+      25.0,
+      80.0
+     ]
+    ],
+    "lines": [
+     {
+      "p": [
+       [
+        5.0,
+        53.875
+       ],
+       [
+        5.356,
+        53.875
+       ],
+       [
+        5.712,
+        53.875
+       ],
+       [
+        6.068,
+        53.875
+       ],
+       [
+        6.424,
+        53.875
+       ],
+       [
+        6.78,
+        53.875
+       ],
+       [
+        7.136,
+        53.875
+       ],
+       [
+        7.492,
+        53.875
+       ],
+       [
+        7.847,
+        53.875
+       ],
+       [
+        8.203,
+        53.875
+       ],
+       [
+        8.559,
+        53.875
+       ],
+       [
+        8.915,
+        53.875
+       ],
+       [
+        9.271,
+        53.875
+       ],
+       [
+        9.627,
+        53.875
+       ],
+       [
+        9.983,
+        53.875
+       ],
+       [
+        10.339,
+        53.875
+       ],
+       [
+        10.695,
+        53.875
+       ],
+       [
+        11.051,
+        53.875
+       ],
+       [
+        11.407,
+        53.875
+       ],
+       [
+        11.763,
+        53.875
+       ],
+       [
+        12.119,
+        53.875
+       ],
+       [
+        12.475,
+        53.875
+       ],
+       [
+        12.831,
+        53.875
+       ],
+       [
+        13.186,
+        53.875
+       ],
+       [
+        13.542,
+        53.875
+       ],
+       [
+        13.898,
+        53.875
+       ],
+       [
+        14.254,
+        53.875
+       ],
+       [
+        14.61,
+        53.875
+       ],
+       [
+        14.966,
+        53.875
+       ],
+       [
+        15.322,
+        53.875
+       ],
+       [
+        15.678,
+        53.875
+       ],
+       [
+        16.034,
+        53.875
+       ],
+       [
+        16.39,
+        53.875
+       ],
+       [
+        16.746,
+        53.875
+       ],
+       [
+        17.102,
+        53.875
+       ],
+       [
+        17.458,
+        53.875
+       ],
+       [
+        17.814,
+        53.875
+       ],
+       [
+        18.169,
+        53.875
+       ],
+       [
+        18.525,
+        53.875
+       ],
+       [
+        18.881,
+        53.875
+       ],
+       [
+        19.237,
+        53.875
+       ],
+       [
+        19.593,
+        53.875
+       ],
+       [
+        19.949,
+        53.875
+       ],
+       [
+        20.305,
+        53.875
+       ],
+       [
+        20.661,
+        53.875
+       ],
+       [
+        21.017,
+        53.875
+       ],
+       [
+        21.373,
+        53.875
+       ],
+       [
+        21.729,
+        53.875
+       ],
+       [
+        22.085,
+        53.875
+       ],
+       [
+        22.441,
+        53.875
+       ],
+       [
+        22.797,
+        53.875
+       ],
+       [
+        23.153,
+        53.875
+       ],
+       [
+        23.508,
+        53.875
+       ],
+       [
+        23.864,
+        53.875
+       ],
+       [
+        24.22,
+        53.875
+       ],
+       [
+        24.576,
+        53.875
+       ],
+       [
+        24.932,
+        53.875
+       ],
+       [
+        25.288,
+        53.875
+       ],
+       [
+        25.644,
+        53.875
+       ],
+       [
+        26.0,
+        53.875
+       ]
+      ],
+      "c": "pred"
+     }
+    ],
+    "bars": {
+     "p": [
+      [
+       6.0,
+       30.0,
+       53.9
+      ],
+      [
+       9.0,
+       30.0,
+       53.9
+      ],
+      [
+       11.0,
+       47.0,
+       53.9
+      ],
+      [
+       14.0,
+       46.0,
+       53.9
+      ],
+      [
+       16.0,
+       61.0,
+       53.9
+      ],
+      [
+       19.0,
+       59.0,
+       53.9
+      ],
+      [
+       22.0,
+       78.0,
+       53.9
+      ],
+      [
+       25.0,
+       80.0,
+       53.9
+      ]
+     ],
+     "c": "bad"
+    },
+    "note": "The model sees no pattern"
+   },
+   "deep": [
+    {
+     "h": "What happens",
+     "p": "A model that gives every house the same price ignores the size. The error is large on the training houses and equally large on the test houses."
+    },
+    {
+     "h": "Signs",
+     "li": [
+      "Training MSE is high: 323.9",
+      "Test MSE is high too: 370.0"
+     ]
+    },
+    {
+     "h": "Cure",
+     "p": "Use a more flexible model or add useful features."
+    }
+   ],
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "A good fit",
+   "p": "A good fit follows the trend and ignores the noise.",
+   "m": [
+    "21.3",
+    "17.6",
+    "Good fit"
+   ],
+   "src": "The straight line follows the rise in price with size.",
+   "viz": {
+    "k": "scatter",
+    "xl": "House size (100 sq ft)",
+    "yl": "Price (lakh)",
+    "x": [
+     4,
+     26
+    ],
+    "y": [
+     0,
+     100
+    ],
+    "pts": [
+     [
+      6.0,
+      30.0
+     ],
+     [
+      9.0,
+      30.0
+     ],
+     [
+      11.0,
+      47.0
+     ],
+     [
+      14.0,
+      46.0
+     ],
+     [
+      16.0,
+      61.0
+     ],
+     [
+      19.0,
+      59.0
+     ],
+     [
+      22.0,
+      78.0
+     ],
+     [
+      25.0,
+      80.0
+     ]
+    ],
+    "lines": [
+     {
+      "p": [
+       [
+        5.0,
+        24.742
+       ],
+       [
+        5.356,
+        25.754
+       ],
+       [
+        5.712,
+        26.765
+       ],
+       [
+        6.068,
+        27.777
+       ],
+       [
+        6.424,
+        28.789
+       ],
+       [
+        6.78,
+        29.8
+       ],
+       [
+        7.136,
+        30.812
+       ],
+       [
+        7.492,
+        31.824
+       ],
+       [
+        7.847,
+        32.835
+       ],
+       [
+        8.203,
+        33.847
+       ],
+       [
+        8.559,
+        34.859
+       ],
+       [
+        8.915,
+        35.87
+       ],
+       [
+        9.271,
+        36.882
+       ],
+       [
+        9.627,
+        37.893
+       ],
+       [
+        9.983,
+        38.905
+       ],
+       [
+        10.339,
+        39.917
+       ],
+       [
+        10.695,
+        40.928
+       ],
+       [
+        11.051,
+        41.94
+       ],
+       [
+        11.407,
+        42.952
+       ],
+       [
+        11.763,
+        43.963
+       ],
+       [
+        12.119,
+        44.975
+       ],
+       [
+        12.475,
+        45.987
+       ],
+       [
+        12.831,
+        46.998
+       ],
+       [
+        13.186,
+        48.01
+       ],
+       [
+        13.542,
+        49.022
+       ],
+       [
+        13.898,
+        50.033
+       ],
+       [
+        14.254,
+        51.045
+       ],
+       [
+        14.61,
+        52.056
+       ],
+       [
+        14.966,
+        53.068
+       ],
+       [
+        15.322,
+        54.08
+       ],
+       [
+        15.678,
+        55.091
+       ],
+       [
+        16.034,
+        56.103
+       ],
+       [
+        16.39,
+        57.115
+       ],
+       [
+        16.746,
+        58.126
+       ],
+       [
+        17.102,
+        59.138
+       ],
+       [
+        17.458,
+        60.15
+       ],
+       [
+        17.814,
+        61.161
+       ],
+       [
+        18.169,
+        62.173
+       ],
+       [
+        18.525,
+        63.185
+       ],
+       [
+        18.881,
+        64.196
+       ],
+       [
+        19.237,
+        65.208
+       ],
+       [
+        19.593,
+        66.219
+       ],
+       [
+        19.949,
+        67.231
+       ],
+       [
+        20.305,
+        68.243
+       ],
+       [
+        20.661,
+        69.254
+       ],
+       [
+        21.017,
+        70.266
+       ],
+       [
+        21.373,
+        71.278
+       ],
+       [
+        21.729,
+        72.289
+       ],
+       [
+        22.085,
+        73.301
+       ],
+       [
+        22.441,
+        74.313
+       ],
+       [
+        22.797,
+        75.324
+       ],
+       [
+        23.153,
+        76.336
+       ],
+       [
+        23.508,
+        77.348
+       ],
+       [
+        23.864,
+        78.359
+       ],
+       [
+        24.22,
+        79.371
+       ],
+       [
+        24.576,
+        80.382
+       ],
+       [
+        24.932,
+        81.394
+       ],
+       [
+        25.288,
+        82.406
+       ],
+       [
+        25.644,
+        83.417
+       ],
+       [
+        26.0,
+        84.429
+       ]
+      ],
+      "c": "good"
+     }
+    ],
+    "bars": {
+     "p": [
+      [
+       6.0,
+       30.0,
+       27.6
+      ],
+      [
+       9.0,
+       30.0,
+       36.1
+      ],
+      [
+       11.0,
+       47.0,
+       41.8
+      ],
+      [
+       14.0,
+       46.0,
+       50.3
+      ],
+      [
+       16.0,
+       61.0,
+       56.0
+      ],
+      [
+       19.0,
+       59.0,
+       64.5
+      ],
+      [
+       22.0,
+       78.0,
+       73.1
+      ],
+      [
+       25.0,
+       80.0,
+       81.6
+      ]
+     ],
+     "c": "bad"
+    },
+    "note": "Close to the trend"
+   },
+   "deep": [
+    {
+     "h": "What happens",
+     "p": "The straight line follows the rise in price with size. It does not pass through every point, and it should not: the small wiggles are noise."
+    },
+    {
+     "h": "Signs",
+     "li": [
+      "Training MSE is low: 21.3",
+      "Test MSE is just as low: 17.6"
+     ]
+    }
+   ],
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "Overfitting",
+   "p": "An overfit model memorizes the training data, noise included.",
+   "m": [
+    "0.0",
+    "-",
+    "Overfit"
+   ],
+   "src": "A degree 7 curve can pass through all 8 training points exactly, so its training error is 0.",
+   "viz": {
+    "k": "scatter",
+    "xl": "House size (100 sq ft)",
+    "yl": "Price (lakh)",
+    "x": [
+     4,
+     26
+    ],
+    "y": [
+     0,
+     100
+    ],
+    "pts": [
+     [
+      6.0,
+      30.0
+     ],
+     [
+      9.0,
+      30.0
+     ],
+     [
+      11.0,
+      47.0
+     ],
+     [
+      14.0,
+      46.0
+     ],
+     [
+      16.0,
+      61.0
+     ],
+     [
+      19.0,
+      59.0
+     ],
+     [
+      22.0,
+      78.0
+     ],
+     [
+      25.0,
+      80.0
+     ]
+    ],
+    "lines": [
+     {
+      "p": [
+       [
+        5.0,
+        239.216
+       ],
+       [
+        5.356,
+        135.84
+       ],
+       [
+        5.712,
+        66.657
+       ],
+       [
+        6.068,
+        23.435
+       ],
+       [
+        6.424,
+        -0.599
+       ],
+       [
+        6.78,
+        -10.942
+       ],
+       [
+        7.136,
+        -11.98
+       ],
+       [
+        7.492,
+        -7.144
+       ],
+       [
+        7.847,
+        0.947
+       ],
+       [
+        8.203,
+        10.363
+       ],
+       [
+        8.559,
+        19.741
+       ],
+       [
+        8.915,
+        28.189
+       ],
+       [
+        9.271,
+        35.188
+       ],
+       [
+        9.627,
+        40.508
+       ],
+       [
+        9.983,
+        44.144
+       ],
+       [
+        10.339,
+        46.247
+       ],
+       [
+        10.695,
+        47.072
+       ],
+       [
+        11.051,
+        46.934
+       ],
+       [
+        11.407,
+        46.17
+       ],
+       [
+        11.763,
+        45.111
+       ],
+       [
+        12.119,
+        44.055
+       ],
+       [
+        12.475,
+        43.253
+       ],
+       [
+        12.831,
+        42.9
+       ],
+       [
+        13.186,
+        43.121
+       ],
+       [
+        13.542,
+        43.978
+       ],
+       [
+        13.898,
+        45.466
+       ],
+       [
+        14.254,
+        47.523
+       ],
+       [
+        14.61,
+        50.034
+       ],
+       [
+        14.966,
+        52.847
+       ],
+       [
+        15.322,
+        55.78
+       ],
+       [
+        15.678,
+        58.639
+       ],
+       [
+        16.034,
+        61.23
+       ],
+       [
+        16.39,
+        63.375
+       ],
+       [
+        16.746,
+        64.923
+       ],
+       [
+        17.102,
+        65.766
+       ],
+       [
+        17.458,
+        65.85
+       ],
+       [
+        17.814,
+        65.18
+       ],
+       [
+        18.169,
+        63.831
+       ],
+       [
+        18.525,
+        61.951
+       ],
+       [
+        18.881,
+        59.755
+       ],
+       [
+        19.237,
+        57.526
+       ],
+       [
+        19.593,
+        55.601
+       ],
+       [
+        19.949,
+        54.358
+       ],
+       [
+        20.305,
+        54.191
+       ],
+       [
+        20.661,
+        55.485
+       ],
+       [
+        21.017,
+        58.58
+       ],
+       [
+        21.373,
+        63.725
+       ],
+       [
+        21.729,
+        71.031
+       ],
+       [
+        22.085,
+        80.406
+       ],
+       [
+        22.441,
+        91.489
+       ],
+       [
+        22.797,
+        103.569
+       ],
+       [
+        23.153,
+        115.495
+       ],
+       [
+        23.508,
+        125.573
+       ],
+       [
+        23.864,
+        131.457
+       ],
+       [
+        24.22,
+        130.021
+       ],
+       [
+        24.576,
+        117.221
+       ],
+       [
+        24.932,
+        87.947
+       ],
+       [
+        25.288,
+        35.853
+       ],
+       [
+        25.644,
+        -46.815
+       ],
+       [
+        26.0,
+        -169.421
+       ]
+      ],
+      "c": "bad"
+     }
+    ],
+    "note": "Every point is memorized"
+   },
+   "deep": [
+    {
+     "h": "What happens",
+     "p": "A degree 7 curve can pass through all 8 training points exactly, so its training error is 0. But it has also memorized the noise, so it wiggles wildly between the points."
+    },
+    {
+     "h": "Sign",
+     "p": "Training MSE is 0.0. Test MSE is 812.7. A tiny training error with a big test error is the mark of overfitting."
+    }
+   ],
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "New data exposes it",
+   "p": "On houses the model has not seen, the overfit curve fails badly.",
+   "m": [
+    "0.0",
+    "812.7",
+    "Overfit"
+   ],
+   "src": "The curve predicts −7.0, 43.2, 65.8, 125.4 for houses whose actual prices are 28, 50, 56, 82.",
+   "viz": {
+    "k": "scatter",
+    "xl": "House size (100 sq ft)",
+    "yl": "Price (lakh)",
+    "x": [
+     4,
+     26
+    ],
+    "y": [
+     0,
+     100
+    ],
+    "pts": [
+     [
+      6.0,
+      30.0
+     ],
+     [
+      9.0,
+      30.0
+     ],
+     [
+      11.0,
+      47.0
+     ],
+     [
+      14.0,
+      46.0
+     ],
+     [
+      16.0,
+      61.0
+     ],
+     [
+      19.0,
+      59.0
+     ],
+     [
+      22.0,
+      78.0
+     ],
+     [
+      25.0,
+      80.0
+     ]
+    ],
+    "test": [
+     [
+      7.5,
+      28.0
+     ],
+     [
+      12.5,
+      50.0
+     ],
+     [
+      17.5,
+      56.0
+     ],
+     [
+      23.5,
+      82.0
+     ]
+    ],
+    "lines": [
+     {
+      "p": [
+       [
+        5.0,
+        24.742
+       ],
+       [
+        5.356,
+        25.754
+       ],
+       [
+        5.712,
+        26.765
+       ],
+       [
+        6.068,
+        27.777
+       ],
+       [
+        6.424,
+        28.789
+       ],
+       [
+        6.78,
+        29.8
+       ],
+       [
+        7.136,
+        30.812
+       ],
+       [
+        7.492,
+        31.824
+       ],
+       [
+        7.847,
+        32.835
+       ],
+       [
+        8.203,
+        33.847
+       ],
+       [
+        8.559,
+        34.859
+       ],
+       [
+        8.915,
+        35.87
+       ],
+       [
+        9.271,
+        36.882
+       ],
+       [
+        9.627,
+        37.893
+       ],
+       [
+        9.983,
+        38.905
+       ],
+       [
+        10.339,
+        39.917
+       ],
+       [
+        10.695,
+        40.928
+       ],
+       [
+        11.051,
+        41.94
+       ],
+       [
+        11.407,
+        42.952
+       ],
+       [
+        11.763,
+        43.963
+       ],
+       [
+        12.119,
+        44.975
+       ],
+       [
+        12.475,
+        45.987
+       ],
+       [
+        12.831,
+        46.998
+       ],
+       [
+        13.186,
+        48.01
+       ],
+       [
+        13.542,
+        49.022
+       ],
+       [
+        13.898,
+        50.033
+       ],
+       [
+        14.254,
+        51.045
+       ],
+       [
+        14.61,
+        52.056
+       ],
+       [
+        14.966,
+        53.068
+       ],
+       [
+        15.322,
+        54.08
+       ],
+       [
+        15.678,
+        55.091
+       ],
+       [
+        16.034,
+        56.103
+       ],
+       [
+        16.39,
+        57.115
+       ],
+       [
+        16.746,
+        58.126
+       ],
+       [
+        17.102,
+        59.138
+       ],
+       [
+        17.458,
+        60.15
+       ],
+       [
+        17.814,
+        61.161
+       ],
+       [
+        18.169,
+        62.173
+       ],
+       [
+        18.525,
+        63.185
+       ],
+       [
+        18.881,
+        64.196
+       ],
+       [
+        19.237,
+        65.208
+       ],
+       [
+        19.593,
+        66.219
+       ],
+       [
+        19.949,
+        67.231
+       ],
+       [
+        20.305,
+        68.243
+       ],
+       [
+        20.661,
+        69.254
+       ],
+       [
+        21.017,
+        70.266
+       ],
+       [
+        21.373,
+        71.278
+       ],
+       [
+        21.729,
+        72.289
+       ],
+       [
+        22.085,
+        73.301
+       ],
+       [
+        22.441,
+        74.313
+       ],
+       [
+        22.797,
+        75.324
+       ],
+       [
+        23.153,
+        76.336
+       ],
+       [
+        23.508,
+        77.348
+       ],
+       [
+        23.864,
+        78.359
+       ],
+       [
+        24.22,
+        79.371
+       ],
+       [
+        24.576,
+        80.382
+       ],
+       [
+        24.932,
+        81.394
+       ],
+       [
+        25.288,
+        82.406
+       ],
+       [
+        25.644,
+        83.417
+       ],
+       [
+        26.0,
+        84.429
+       ]
+      ],
+      "c": "good",
+      "dash": true
+     },
+     {
+      "p": [
+       [
+        5.0,
+        239.216
+       ],
+       [
+        5.356,
+        135.84
+       ],
+       [
+        5.712,
+        66.657
+       ],
+       [
+        6.068,
+        23.435
+       ],
+       [
+        6.424,
+        -0.599
+       ],
+       [
+        6.78,
+        -10.942
+       ],
+       [
+        7.136,
+        -11.98
+       ],
+       [
+        7.492,
+        -7.144
+       ],
+       [
+        7.847,
+        0.947
+       ],
+       [
+        8.203,
+        10.363
+       ],
+       [
+        8.559,
+        19.741
+       ],
+       [
+        8.915,
+        28.189
+       ],
+       [
+        9.271,
+        35.188
+       ],
+       [
+        9.627,
+        40.508
+       ],
+       [
+        9.983,
+        44.144
+       ],
+       [
+        10.339,
+        46.247
+       ],
+       [
+        10.695,
+        47.072
+       ],
+       [
+        11.051,
+        46.934
+       ],
+       [
+        11.407,
+        46.17
+       ],
+       [
+        11.763,
+        45.111
+       ],
+       [
+        12.119,
+        44.055
+       ],
+       [
+        12.475,
+        43.253
+       ],
+       [
+        12.831,
+        42.9
+       ],
+       [
+        13.186,
+        43.121
+       ],
+       [
+        13.542,
+        43.978
+       ],
+       [
+        13.898,
+        45.466
+       ],
+       [
+        14.254,
+        47.523
+       ],
+       [
+        14.61,
+        50.034
+       ],
+       [
+        14.966,
+        52.847
+       ],
+       [
+        15.322,
+        55.78
+       ],
+       [
+        15.678,
+        58.639
+       ],
+       [
+        16.034,
+        61.23
+       ],
+       [
+        16.39,
+        63.375
+       ],
+       [
+        16.746,
+        64.923
+       ],
+       [
+        17.102,
+        65.766
+       ],
+       [
+        17.458,
+        65.85
+       ],
+       [
+        17.814,
+        65.18
+       ],
+       [
+        18.169,
+        63.831
+       ],
+       [
+        18.525,
+        61.951
+       ],
+       [
+        18.881,
+        59.755
+       ],
+       [
+        19.237,
+        57.526
+       ],
+       [
+        19.593,
+        55.601
+       ],
+       [
+        19.949,
+        54.358
+       ],
+       [
+        20.305,
+        54.191
+       ],
+       [
+        20.661,
+        55.485
+       ],
+       [
+        21.017,
+        58.58
+       ],
+       [
+        21.373,
+        63.725
+       ],
+       [
+        21.729,
+        71.031
+       ],
+       [
+        22.085,
+        80.406
+       ],
+       [
+        22.441,
+        91.489
+       ],
+       [
+        22.797,
+        103.569
+       ],
+       [
+        23.153,
+        115.495
+       ],
+       [
+        23.508,
+        125.573
+       ],
+       [
+        23.864,
+        131.457
+       ],
+       [
+        24.22,
+        130.021
+       ],
+       [
+        24.576,
+        117.221
+       ],
+       [
+        24.932,
+        87.947
+       ],
+       [
+        25.288,
+        35.853
+       ],
+       [
+        25.644,
+        -46.815
+       ],
+       [
+        26.0,
+        -169.421
+       ]
+      ],
+      "c": "bad"
+     }
+    ],
+    "bars": {
+     "p": [
+      [
+       7.5,
+       28.0,
+       0.0
+      ],
+      [
+       12.5,
+       50.0,
+       43.2
+      ],
+      [
+       17.5,
+       56.0,
+       65.8
+      ],
+      [
+       23.5,
+       82.0,
+       100.0
+      ]
+     ],
+     "c": "bad"
+    },
+    "note": "Big errors on new houses"
+   },
+   "deep": [
+    {
+     "h": "The test houses",
+     "p": "The curve predicts −7.0, 43.2, 65.8, 125.4 for houses whose actual prices are 28, 50, 56, 82. The first prediction is a negative price."
+    },
+    {
+     "h": "The straight line",
+     "p": "The line predicts 31.8, 46.1, 60.3, 77.3, much closer."
+    }
+   ],
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Compare the three",
+   "p": "The gap between test and training error is the clue.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "The gap is the test MSE minus the training MSE.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "Underfit",
+      "v": [
+       {
+        "n": "train",
+        "v": 323.86,
+        "c": "act"
+       },
+       {
+        "n": "test",
+        "v": 370.01,
+        "c": "pred"
+       }
+      ]
+     },
+     {
+      "l": "Good fit",
+      "v": [
+       {
+        "n": "train",
+        "v": 21.290000000000006,
+        "c": "act"
+       },
+       {
+        "n": "test",
+        "v": 17.5575,
+        "c": "pred"
+       }
+      ]
+     },
+     {
+      "l": "Overfit",
+      "v": [
+       {
+        "n": "train",
+        "v": 0.0,
+        "c": "act"
+       },
+       {
+        "n": "test",
+        "v": 812.71,
+        "c": "pred"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "The table",
+     "p": "The gap is the test MSE minus the training MSE."
+    },
+    {
+     "h": "How to decide",
+     "li": [
+      "Both errors high: underfit, make the model more flexible",
+      "Both low and close: good fit, use it",
+      "Training low, test high: overfit, simplify or add data"
+     ]
+    }
+   ],
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Bias and variance",
+   "p": "Underfitting is high bias; overfitting is high variance.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Bias is the error from being too simple: the model is wrong in the same way whatever data it is trained on.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Too simple",
+      "l": [
+       "High bias",
+       "Low variance"
+      ],
+      "a": "Underfit",
+      "c": "org"
+     },
+     {
+      "h": "Balanced",
+      "l": [
+       "Low bias",
+       "Low variance"
+      ],
+      "a": "Good fit",
+      "c": "blue"
+     },
+     {
+      "h": "Too flexible",
+      "l": [
+       "Low bias",
+       "High variance"
+      ],
+      "a": "Overfit",
+      "c": "yel"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Bias",
+     "p": "Bias is the error from being too simple: the model is wrong in the same way whatever data it is trained on. An underfit model has high bias."
+    },
+    {
+     "h": "Variance",
+     "p": "Variance is how much the model changes when the training data changes a little. An overfit model chases the noise, so a new sample of data gives a very different curve."
+    },
+    {
+     "h": "The trade-off",
+     "p": "A more flexible model lowers bias but raises variance. The goal is the middle, where the total error is smallest."
+    }
+   ],
+   "on": [
+    "b5"
+   ],
+   "ed": []
+  },
+  {
+   "t": "Seeing variance",
+   "p": "Train the same model on five fresh samples and watch the prediction move.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "The true price rule is 3 × size + 8, so a house of size 12.5 truly costs 45.5 lakh.",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Prediction at size 12.5",
+      "cols": [
+       "training set",
+       "line",
+       "degree 7"
+      ],
+      "rows": [
+       [
+        "1",
+        "45.7",
+        "52.1"
+       ],
+       [
+        "2",
+        "44.6",
+        "52.1"
+       ],
+       [
+        "3",
+        "48.5",
+        "44"
+       ],
+       [
+        "4",
+        "44.8",
+        "40"
+       ],
+       [
+        "5",
+        "46.8",
+        "43.6"
+       ]
+      ],
+      "foot": "Variance: line 2.07, degree 7 23.91"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "The experiment",
+     "p": "The true price rule is 3 × size + 8, so a house of size 12.5 truly costs 45.5 lakh. We draw 5 noisy training sets from this rule and fit both models to each."
+    },
+    {
+     "h": "What we see",
+     "p": "The straight line predicts between 44.6 and 48.5. The degree 7 curve predicts between 40 and 52.1."
+    },
+    {
+     "h": "Where it is used",
+     "p": "Checking training against test error is the first thing to do whenever a model disappoints."
+    }
+   ],
+   "on": [
+    "b5"
+   ],
+   "ed": []
+  },
+  {
+   "t": "Formulas",
+   "p": "The same MSE, used twice, plus the gap.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Train MSE = (1/n) × Σ (yᵢ − ŷᵢ)², over the training houses",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "Train MSE",
+      "rhs": "(1/n) × Σ (yᵢ − ŷᵢ)²",
+      "note": "training houses, n = 8"
+     },
+     {
+      "lhs": "Test MSE",
+      "rhs": "(1/n) × Σ (yᵢ − ŷᵢ)²",
+      "note": "test houses, n = 4"
+     },
+     {
+      "lhs": "Gap",
+      "rhs": "Test MSE − Train MSE",
+      "note": "large means overfit"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Formulas",
+     "li": [
+      "Train MSE = (1/n) × Σ (yᵢ − ŷᵢ)², over the training houses",
+      "Test MSE = (1/n) × Σ (yᵢ − ŷᵢ)², over the test houses",
+      "Gap = Test MSE − Train MSE"
+     ]
+    },
+    {
+     "h": "How to read them",
+     "li": [
+      "Find the error of every house",
+      "Square it",
+      "Add with Σ",
+      "Divide by n",
+      "Do this once on the training houses and once on the test houses, then look at the gap"
+     ]
+    }
+   ],
+   "on": [
+    "b5"
+   ],
+   "ed": []
+  },
+  {
+   "t": "Symbol guide",
+   "p": "Read this only if some symbols are unclear.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "y = actual value.",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "y",
+      "n": "actual value",
+      "d": "The real price. For house 1, y = 30"
+     },
+     {
+      "s": "ŷ",
+      "n": "predicted value",
+      "r": "y-hat",
+      "d": "The model's price. For house 1 of the good fit, ŷ = 27.6"
+     },
+     {
+      "s": "i",
+      "n": "index",
+      "d": "Which house. y₂ = 30 is the actual price of the second house"
+     },
+     {
+      "s": "²",
+      "n": "square",
+      "d": "A number times itself. (−6.1)² = −6.1 × −6.1 = 37.21"
+     },
+     {
+      "s": "Σ",
+      "n": "summation",
+      "r": "sigma",
+      "d": "Add up everything that follows, for i from 1 to n"
+     },
+     {
+      "s": "n",
+      "n": "number of samples",
+      "d": "Examples in the set. Training: n = 8. Test: n = 4"
+     },
+     {
+      "s": "1/n",
+      "n": "mean",
+      "d": "Divide by n. 170.32 ÷ 8 = 21.29"
+     },
+     {
+      "s": "degree",
+      "n": "model complexity",
+      "d": "0 is a flat line, 1 a straight line, 7 a curve through 8 points"
+     },
+     {
+      "s": "Gap",
+      "n": "test MSE minus train MSE",
+      "d": "For the overfit model: 812.7 − 0.0 = 812.7"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Symbols",
+     "li": [
+      "y = actual value. The real price. For house 1, y = 30",
+      "ŷ = predicted value (read as: y-hat). The model's price. For house 1 of the good fit, ŷ = 27.6",
+      "i = index. Which house. y₂ = 30 is the actual price of the second house",
+      "² = square. A number times itself. (−6.1)² = −6.1 × −6.1 = 37.21",
+      "Σ = summation (read as: sigma). Add up everything that follows, for i from 1 to n",
+      "n = number of samples. Examples in the set. Training: n = 8. Test: n = 4",
+      "1/n = mean. Divide by n. 170.32 ÷ 8 = 21.29",
+      "degree = model complexity. 0 is a flat line, 1 a straight line, 7 a curve through 8 points",
+      "Gap = test MSE minus train MSE. For the overfit model: 812.7 − 0.0 = 812.7"
+     ]
+    }
+   ],
+   "on": [
+    "b5"
+   ],
+   "ed": []
+  },
+  {
+   "t": "Worked train MSE",
+   "p": "The good fit on the 8 training houses.",
+   "m": [
+    "21.3",
+    "-",
+    "-"
+   ],
+   "src": "Errors: 2.4, −6.1, 5.2, −4.3, 5, −5.5, 4.9, −1.6",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Good fit, training houses",
+      "cols": [
+       "y",
+       "ŷ",
+       "y − ŷ",
+       "(y − ŷ)²"
+      ],
+      "rows": [
+       [
+        "30",
+        "27.6",
+        "2.4",
+        "5.76"
+       ],
+       [
+        "30",
+        "36.1",
+        "−6.1",
+        "37.21"
+       ],
+       [
+        "47",
+        "41.8",
+        "5.2",
+        "27.04"
+       ],
+       [
+        "46",
+        "50.3",
+        "−4.3",
+        "18.49"
+       ],
+       [
+        "61",
+        "56.0",
+        "5",
+        "25"
+       ],
+       [
+        "59",
+        "64.5",
+        "−5.5",
+        "30.25"
+       ],
+       [
+        "78",
+        "73.1",
+        "4.9",
+        "24.01"
+       ],
+       [
+        "80",
+        "81.6",
+        "−1.6",
+        "2.56"
+       ]
+      ],
+      "foot": "Σ = 170.32 · n = 8 · Train MSE ≈ 21.3"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Steps",
+     "li": [
+      "Errors: 2.4, −6.1, 5.2, −4.3, 5, −5.5, 4.9, −1.6",
+      "Squares: 5.76, 37.21, 27.04, 18.49, 25, 30.25, 24.01, 2.56",
+      "Sum: 170.32",
+      "Divide by 8: 170.32 ÷ 8 = 21.29. Train MSE ≈ 21.3"
+     ]
+    },
+    {
+     "h": "Note",
+     "p": "The predictions are rounded to one decimal, so your own calculation gives the same result."
+    }
+   ],
+   "on": [
+    "b5"
+   ],
+   "ed": []
+  },
+  {
+   "t": "Worked test MSE",
+   "p": "The good fit and the overfit curve on the 4 test houses.",
+   "m": [
+    "-",
+    "17.6",
+    "812.7"
+   ],
+   "src": "Errors: −3.8, 3.9, −4.3, 4.7",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Good fit, test",
+      "cols": [
+       "y",
+       "ŷ",
+       "y − ŷ",
+       "(y − ŷ)²"
+      ],
+      "rows": [
+       [
+        "28",
+        "31.8",
+        "−3.8",
+        "14.44"
+       ],
+       [
+        "50",
+        "46.1",
+        "3.9",
+        "15.21"
+       ],
+       [
+        "56",
+        "60.3",
+        "−4.3",
+        "18.49"
+       ],
+       [
+        "82",
+        "77.3",
+        "4.7",
+        "22.09"
+       ]
+      ],
+      "foot": "Σ = 70.23 · Test MSE ≈ 17.6"
+     },
+     {
+      "title": "Overfit, test",
+      "cols": [
+       "y",
+       "ŷ",
+       "y − ŷ",
+       "(y − ŷ)²"
+      ],
+      "rows": [
+       [
+        "28",
+        "−7.0",
+        "35",
+        "1225"
+       ],
+       [
+        "50",
+        "43.2",
+        "6.8",
+        "46.24"
+       ],
+       [
+        "56",
+        "65.8",
+        "−9.8",
+        "96.04"
+       ],
+       [
+        "82",
+        "125.4",
+        "−43.4",
+        "1883.56"
+       ]
+      ],
+      "foot": "Σ = 3250.84 · Test MSE ≈ 812.7"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Good fit",
+     "li": [
+      "Errors: −3.8, 3.9, −4.3, 4.7",
+      "Squares: 14.44, 15.21, 18.49, 22.09",
+      "Sum: 70.23. Divide by 4: 17.56. Test MSE ≈ 17.6"
+     ]
+    },
+    {
+     "h": "Overfit",
+     "li": [
+      "Errors: 35, 6.8, −9.8, −43.4",
+      "Squares: 1225, 46.24, 96.04, 1883.56",
+      "Sum: 3250.84. Divide by 4: 812.71. Test MSE ≈ 812.7"
+     ]
+    },
+    {
+     "h": "Gaps",
+     "li": [
+      "Underfit: 370.0 − 323.9 = 46.1",
+      "Good fit: 17.6 − 21.3 = −3.7",
+      "Overfit: 812.7 − 0.0 = 812.7"
+     ]
+    }
+   ],
+   "on": [
+    "b5"
+   ],
+   "ed": []
+  },
+  {
+   "t": "Bias and variance in numbers",
+   "p": "Bias is the average miss; variance is the spread.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Bias = (average prediction) − (true value)",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "Line",
+      "v": [
+       {
+        "n": "variance",
+        "v": 2.0695999999999994,
+        "c": "good"
+       }
+      ]
+     },
+     {
+      "l": "Degree 7",
+      "v": [
+       {
+        "n": "variance",
+        "v": 23.9064,
+        "c": "bad"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Definitions",
+     "li": [
+      "Bias = (average prediction) − (true value)",
+      "Variance = average of (prediction − average prediction)²"
+     ]
+    },
+    {
+     "h": "The line",
+     "p": "Average prediction 46.08, true value 45.5, so bias = 0.58. Variance = 2.07."
+    },
+    {
+     "h": "Degree 7",
+     "p": "Average prediction 46.36, so bias = 0.86. Variance = 23.91, far larger."
+    }
+   ],
+   "on": [
+    "b5"
+   ],
+   "ed": []
+  }
+ ],
+ "Q": [
+  {
+   "q": "Training error is 0.0 and test error is 800. What is the model?",
+   "o": [
+    "Underfit",
+    "Overfit",
+    "Good fit",
+    "Cannot tell"
+   ],
+   "ok": 1,
+   "why": "Tiny training error with a huge test error means overfitting."
+  },
+  {
+   "q": "Both training and test errors are high. What should you do?",
+   "o": [
+    "Make the model simpler",
+    "Make the model more flexible",
+    "Delete the test set",
+    "Stop"
+   ],
+   "ok": 1,
+   "why": "That is underfitting, so give the model more flexibility."
+  },
+  {
+   "q": "Which pair describes an overfit model?",
+   "o": [
+    "High bias, low variance",
+    "Low bias, high variance",
+    "High bias, high variance",
+    "Low bias, low variance"
+   ],
+   "ok": 1,
+   "why": "Overfit models chase noise: low bias, high variance."
+  }
+ ]
+}

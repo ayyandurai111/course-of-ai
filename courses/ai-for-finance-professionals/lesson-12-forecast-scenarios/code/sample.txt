@@ -1,0 +1,11 @@
+SAMPLE DRIVER MODEL (made up, rupees)
+Quarter,Units,Price,Unit cost
+Q1,2000,500,320
+Q2,2100,500,320
+Q3,2200,500,320
+Q4,2300,500,320
+Gross margin = revenue minus (units times unit cost).
+
+Scenario ideas to test (you may change them):
+- Upside: units 10% higher in every quarter.
+- Downside: units 10% lower in every quarter and unit cost 5% higher.

@@ -1,0 +1,439 @@
+{
+ "t": "Skills: Save a Way of Working",
+ "sub": "Test it with a new example and fix what is weak.",
+ "min": 5,
+ "learn": [
+  "Task: Same job",
+  "Steps: Step by step",
+  "Skill: Saved"
+ ],
+ "ml": [
+  "Context",
+  "Clarity",
+  "Risk"
+ ],
+ "N": {
+  "b0": [
+   80,
+   160,
+   "q",
+   "Task",
+   "yel"
+  ],
+  "b1": [
+   270,
+   160,
+   "p",
+   "Steps",
+   "blue"
+  ],
+  "b2": [
+   480,
+   70,
+   "g",
+   "Skill",
+   "org"
+  ],
+  "b3": [
+   480,
+   250,
+   "r",
+   "Test",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b1",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Task",
+   "p": "Pick one task you repeat often.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Same job",
+    ""
+   ],
+   "m": [
+    "Low",
+    "Low",
+    "High"
+   ],
+   "src": "Pick one task you repeat often.",
+   "d": "Pick one task you repeat often.",
+   "dsrc": [
+    "Pick one task you repeat often."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "Joseph writes the same minutes format every week and corrects the same things every time.",
+     "src": [
+      "Joseph writes the same minutes format every week and corrects the same things every time."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "What a skill is. Claude 101 describes skills as folders of instructions and resources that Claude loads when a task calls for them, so a task is done the same way each time.",
+      "Two kinds. Anthropic's skills handle things like documents. Custom skills are yours, for your own steady workflows such as a brand voice review."
+     ],
+     "src": [
+      "What a skill is. Claude 101 describes skills as folders of instructions and resources that Claude loads when a task calls for them, so a task is done the same way each time.",
+      "Two kinds. Anthropic's skills handle things like documents. Custom skills are yours, for your own steady workflows such as a brand voice review."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Method. Write your task as steps. Add what good output looks like and one example. Then test it on a new case.",
+      "Worked example (made up). Joseph's minutes skill says: list decisions first, then actions with owner and date, then open questions. On a new meeting (made up) the skill misses owners, so he adds a rule."
+     ],
+     "src": [
+      "Method. Write your task as steps. Add what good output looks like and one example. Then test it on a new case.",
+      "Worked example (made up). Joseph's minutes skill says: list decisions first, then actions with owner and date, then open questions. On a new meeting (made up) the skill misses owners, so he adds a rule."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Steps",
+   "p": "Write the steps and rules you follow.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Step by step",
+    ""
+   ],
+   "m": [
+    "Some",
+    "Fair",
+    "Medium"
+   ],
+   "src": "Write the steps and rules you follow.",
+   "d": "Write the steps and rules you follow.",
+   "dsrc": [
+    "Write the steps and rules you follow."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Make one by chatting. You can build a skill in conversation. Describe it, answer Claude's questions about good output, add templates or examples, and save the file Claude gives you.",
+      "Edit later. You can view and change a skill on your skills page or ask Claude to revise it. Click Update to save the new version."
+     ],
+     "src": [
+      "Make one by chatting. You can build a skill in conversation. Describe it, answer Claude's questions about good output, add templates or examples, and save the file Claude gives you.",
+      "Edit later. You can view and change a skill on your skills page or ask Claude to revise it. Click Update to save the new version."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Common mistake. Saving a skill and never testing it on a fresh example.",
+      "Ask yourself. Would a new colleague produce the same result from these steps?"
+     ],
+     "src": [
+      "Common mistake. Saving a skill and never testing it on a fresh example.",
+      "Ask yourself. Would a new colleague produce the same result from these steps?"
+     ]
+    },
+    {
+     "h": "The demo",
+     "li": [
+      "Weak: Make minutes like last time.",
+      "Strong: Skill: meeting minutes. Steps: list decisions, then actions with owner and date, then open questions. Write \"not said\" for gaps. Under one page."
+     ],
+     "src": [
+      "Weak: Make minutes like last time.",
+      "Strong: Skill: meeting minutes. Steps: list decisions, then actions with owner and date, then open questions. Write \"not said\" for gaps. Under one page."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Skill",
+   "p": "A skill saves that way of working for reuse.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Saved",
+    ""
+   ],
+   "m": [
+    "Good",
+    "Clear",
+    "Lower"
+   ],
+   "src": "A skill saves that way of working for reuse.",
+   "d": "A skill saves that way of working for reuse.",
+   "dsrc": [
+    "A skill saves that way of working for reuse."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Project versus skill. A project holds knowledge. A skill defines how a task is done. They can work together.",
+      "Trust and sharing. Install custom skills only from trusted sources, because a skill can contain code. Skills you upload stay private until you share them."
+     ],
+     "src": [
+      "Project versus skill. A project holds knowledge. A skill defines how a task is done. They can work together.",
+      "Trust and sharing. Install custom skills only from trusted sources, because a skill can contain code. Skills you upload stay private until you share them."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Red flags. A skill from an unknown source, or one that asks for access it does not need.",
+      "Variation: reviews. Make a skill that checks a draft against your 4 line checklist."
+     ],
+     "src": [
+      "Red flags. A skill from an unknown source, or one that asks for access it does not need.",
+      "Variation: reviews. Make a skill that checks a draft against your 4 line checklist."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Write the steps of one repeated task and test them on the sample notes. If your app has no skills feature, save the steps as a note and paste them. Save your steps and the output.",
+     "src": [
+      "Your turn: Write the steps of one repeated task and test them on the sample notes. If your app has no skills feature, save the steps as a note and paste them. Paste your steps and the output."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: Write steps a new colleague could follow.",
+     "src": [
+      "Hint if stuck: Write steps a new colleague could follow."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Test",
+   "p": "Test it with a new example and fix what is weak.",
+   "on": [
+    "b1",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Try it",
+    ""
+   ],
+   "m": [
+    "Strong",
+    "Clear",
+    "Low"
+   ],
+   "src": "Test it with a new example and fix what is weak.",
+   "d": "Test it with a new example and fix what is weak.",
+   "dsrc": [
+    "Test it with a new example and fix what is weak."
+   ],
+   "pk": [
+    "b1",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Settings. Skills need the file creation setting on. On Team and Enterprise plans, an organization owner may control it."
+     ],
+     "src": [
+      "Settings. Skills need the file creation setting on. On Team and Enterprise plans, an organization owner may control it."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Mini-exercise. Pick one task you repeat monthly and list its steps in 5 lines.",
+      "Checklist. Repeated task, written steps, one example, tested, trusted source."
+     ],
+     "src": [
+      "Mini-exercise. Pick one task you repeat monthly and list its steps in 5 lines.",
+      "Checklist. Repeated task, written steps, one example, tested, trusted source."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "Steps are clear",
+      "Gaps are not invented",
+      "It was tested and improved"
+     ],
+     "src": [
+      "Steps are clear",
+      "Gaps are not invented",
+      "It was tested and improved"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: your first skill or saved steps.",
+     "src": [
+      "Keep in your work kit: your first skill or saved steps."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Which task is best for a skill?",
+   "o": [
+    "A weekly report with fixed steps",
+    "A one-time birthday wish",
+    "A question you will never ask again"
+   ],
+   "ok": 0,
+   "why": "Skills pay off when the steps repeat."
+  },
+  {
+   "q": "Why test a skill with a new example?",
+   "o": [
+    "To make it longer",
+    "To find weak steps",
+    "To avoid reading output"
+   ],
+   "ok": 1,
+   "why": "To find weak steps."
+  }
+ ],
+ "sk": {
+  "tpl": "tree",
+  "N": [
+   [
+    "Task",
+    "yel",
+    "Same job"
+   ],
+   [
+    "Steps",
+    "blue",
+    "Step by step"
+   ],
+   [
+    "Skill",
+    "org",
+    "Saved"
+   ],
+   [
+    "Test",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Same job",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Step by step",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Saved",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     3
+    ],
+    "pk": [
+     1,
+     3
+    ],
+    "tag": [
+     3,
+     "Try it",
+     ""
+    ]
+   }
+  ]
+ }
+}

@@ -51,14 +51,15 @@ export default function Purchases({ session }: { session: Session | null }) {
       {!orders && !error && <PurchasesSkeleton />}
       {orders && orders.length === 0 && (
         <p className="muted">
-          You have not bought a course yet. <a href="/">See the courses</a>.
+          You have not subscribed to a plan yet.{" "}
+          <a href="/pricing">See the plans</a>.
         </p>
       )}
       <div className="purchase-grid">
         {(orders ?? []).map((o) => (
           <section className="card purchase" key={o.id}>
             <div className="course-head">
-              <h2>{o.courseTitle}</h2>
+              <h2>{o.title}</h2>
               <span
                 className={`state-pill ${o.status === "paid" ? "live" : "draft"}`}
               >

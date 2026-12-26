@@ -1,0 +1,444 @@
+{
+ "t": "A Live Finance Dashboard",
+ "sub": "Build a private close review where every number shows its owner, source and refresh date.",
+ "min": 5,
+ "learn": [
+  "Site: Private, interactive page",
+  "Contents: Owner, source, refresh date",
+  "Rules: Sources and rules attached"
+ ],
+ "ml": [
+  "Evidence",
+  "Checks",
+  "Risk"
+ ],
+ "N": {
+  "b0": [
+   80,
+   160,
+   "g",
+   "Site",
+   "yel"
+  ],
+  "b1": [
+   270,
+   160,
+   "p",
+   "Contents",
+   "blue"
+  ],
+  "b2": [
+   480,
+   70,
+   "lock",
+   "Rules",
+   "org"
+  ],
+  "b3": [
+   480,
+   250,
+   "q",
+   "Build when",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b1",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Site",
+   "p": "A Site is a private, interactive webpage that ChatGPT can build from the context in a task.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Private, interactive page",
+    ""
+   ],
+   "m": [
+    "Low",
+    "Low",
+    "High"
+   ],
+   "src": "A Site is a private, interactive webpage that ChatGPT can build from the context in a task.",
+   "d": "OpenAI's finance team uses one for a dashboard, a report or an editable monthly close review.",
+   "dsrc": [
+    "OpenAI's finance team uses one for a dashboard, a report or an editable monthly close review."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "Every close, Ramesh emails a deck. By the time the CFO opens it, a late posting has changed two numbers. Nobody knows which slide is current.",
+     "src": [
+      "Every close, Ramesh emails a deck. By the time the CFO opens it, a late posting has changed two numbers. Nobody knows which slide is current."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "What ChatGPT Work is. OpenAI's page describes it as an agent that takes action across your apps and files. Sites let it turn work into an interactive site or web app, shared with a team or by URL.",
+      "The close Site. In OpenAI's finance example, the Site is private and editable. It shows actuals, plan and forecast with variances, section owners, source links and refresh dates. Owners edit their own commentary."
+     ],
+     "src": [
+      "What ChatGPT Work is. OpenAI's page describes it as an agent that takes action across your apps and files. Sites let it turn work into an interactive site or web app, shared with a team or by URL.",
+      "The close Site. In OpenAI's finance example, the Site is private and editable. It shows actuals, plan and forecast with variances, section owners, source links and refresh dates. Owners edit their own commentary."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Method. List the five metrics people ask about at every close. For each, decide the source, the owner and the refresh day. Build the page only for those.",
+      "Worked example (made up). Metric: Travel. Actual 46,000, plan 40,000, variance 6,000 or 15%. Owner: Operations lead. Source: ledger row link. Refreshed: day 3. The comment is by the owner, not by the AI.",
+      "Common mistake. Building a page nobody asked for. If the spreadsheet already works, the new page adds work, not value."
+     ],
+     "src": [
+      "Method. List the five metrics people ask about at every close. For each, decide the source, the owner and the refresh day. Build the page only for those.",
+      "Worked example (made up). Metric: Travel. Actual 46,000, plan 40,000, variance 6,000 or 15%. Owner: Operations lead. Source: ledger row link. Refreshed: day 3. The comment is by the owner, not by the AI.",
+      "Common mistake. Building a page nobody asked for. If the spreadsheet already works, the new page adds work, not value."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Contents",
+   "p": "For each metric, show the close-month actual, the plan and the variance in amount and percentage.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Owner, source, refresh date",
+    ""
+   ],
+   "m": [
+    "Some",
+    "Fair",
+    "Medium"
+   ],
+   "src": "For each metric, show the close-month actual, the plan and the variance in amount and percentage.",
+   "d": "OpenAI's prompt also asks for the approved outlook, the business driver, the section owner, a link to the source and when the report was last refreshed.",
+   "dsrc": [
+    "OpenAI's prompt also asks for the approved outlook, the business driver, the section owner, a link to the source and when the report was last refreshed."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Refreshing. Next close, the team runs a refresh prompt against the existing Site and the current sources. A saved Skill can hold the process once it is settled.",
+      "No finished template. OpenAI says a Site does not come as a finished template. Start from the close report the team already runs, then add views and commentary."
+     ],
+     "src": [
+      "Refreshing. Next close, the team runs a refresh prompt against the existing Site and the current sources. A saved Skill can hold the process once it is settled.",
+      "No finished template. OpenAI says a Site does not come as a finished template. Start from the close report the team already runs, then add views and commentary."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Ask yourself. Who needs to edit this, and who only needs to read it?",
+      "Red flags. Stop if the page shows data to people who should not see it. Stop if a number on the page has no source link."
+     ],
+     "src": [
+      "Ask yourself. Who needs to edit this, and who only needs to read it?",
+      "Red flags. Stop if the page shows data to people who should not see it. Stop if a number on the page has no source link."
+     ]
+    },
+    {
+     "h": "The demo",
+     "li": [
+      "Weak: Make me a finance dashboard.",
+      "Strong: Build a private monthly-close review for November from the table below. For each metric show actual, plan and variance in amount and percent. Add the owner, the source and when it was last refreshed. Add an editable commentary box for each owner. Mark sections that still need review. Keep working scenarios separate from the official forecast. Keep it private. Do not publish or change any source."
+     ],
+     "src": [
+      "Weak: Make me a finance dashboard.",
+      "Strong: Build a private monthly-close review for November from the table below. For each metric show actual, plan and variance in amount and percent. Add the owner, the source and when it was last refreshed. Add an editable commentary box for each owner. Mark sections that still need review. Keep working scenarios separate from the official forecast. Keep it private. Do not publish or change any source."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Rules",
+   "p": "Keep the sources and rules attached to the Site.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Sources and rules attached",
+    ""
+   ],
+   "m": [
+    "Good",
+    "Clear",
+    "Lower"
+   ],
+   "src": "Keep the sources and rules attached to the Site.",
+   "d": "Actuals come from posted accounting results, the forecast comes from the approved model, and working scenarios stay separate.",
+   "dsrc": [
+    "Actuals come from posted accounting results, the forecast comes from the approved model, and working scenarios stay separate."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Check the audience. Before approving wider sharing, confirm who the Site's audience is.",
+      "Admin controls. OpenAI says admins can manage plugin and tool access and restrict sensitive actions. It also names a Compliance API that gives visibility into Work conversations."
+     ],
+     "src": [
+      "Check the audience. Before approving wider sharing, confirm who the Site's audience is.",
+      "Admin controls. OpenAI says admins can manage plugin and tool access and restrict sensitive actions. It also names a Compliance API that gives visibility into Work conversations."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Stale text. After each refresh, read the commentary next to the new numbers. Flag any sentence that no longer matches.",
+      "Variation: cash page. A cash page shows opening balance, movements and closing balance. Each owner comments on their own movement."
+     ],
+     "src": [
+      "Stale text. After each refresh, read the commentary next to the new numbers. Flag any sentence that no longer matches.",
+      "Variation: cash page. A cash page shows opening balance, movements and closing balance. Each owner comments on their own movement."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: In a new chat with no earlier messages, run the strong prompt on the sample table. Check three things: the variance numbers against your own arithmetic, that every row shows owner, source and refresh date, and that it is private. If you cannot make a Site, ask for a one-page table instead, or use a dashboard in Claude. Save a description of the result and your three checks.",
+     "src": [
+      "Your turn: In a new chat without this course connected, run the strong prompt on the sample table. Check three things: the variance numbers against your own arithmetic, that every row shows owner, source and refresh date, and that it is private. If you cannot make a Site, ask for a one-page table instead, or use a dashboard in Claude. Paste a description of the result and your three checks."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: Do not publish anything. Private is the right setting for practice.",
+     "src": [
+      "Hint if stuck: Do not publish anything. Private is the right setting for practice."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Build when",
+   "p": "If an existing spreadsheet already does the job, keep it.",
+   "on": [
+    "b1",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Only when it helps",
+    ""
+   ],
+   "m": [
+    "Strong",
+    "Clear",
+    "Low"
+   ],
+   "src": "If an existing spreadsheet already does the job, keep it.",
+   "d": "OpenAI's team says to build a Site when a shared, editable review solves a problem the current materials do not.",
+   "dsrc": [
+    "OpenAI's team says to build a Site when a shared, editable review solves a problem the current materials do not."
+   ],
+   "pk": [
+    "b1",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Claude dashboards. Anthropic says a dashboard fits when the team checks numbers throughout the close. Name the ledger as the source, not the export. Live sharing is a beta where viewers see results through your connection, so check each chart's query first."
+     ],
+     "src": [
+      "Claude dashboards. Anthropic says a dashboard fits when the team checks numbers throughout the close. Name the ledger as the source, not the export. Live sharing is a beta where viewers see results through your connection, so check each chart's query first."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Mini-exercise. Sketch a made-up page with three metrics. For each, write the owner, the source and the refresh day. Mark who can edit.",
+      "Checklist. Need proven, sources fixed, owners named, permissions separate, page private until approved, refresh day set, reviewer named."
+     ],
+     "src": [
+      "Mini-exercise. Sketch a made-up page with three metrics. For each, write the owner, the source and the refresh day. Mark who can edit.",
+      "Checklist. Need proven, sources fixed, owners named, permissions separate, page private until approved, refresh day set, reviewer named."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "Variance amounts and percents were checked by hand",
+      "Every row shows owner, source and refresh date",
+      "Nothing was published",
+      "My Before and My After were compared"
+     ],
+     "src": [
+      "Variance amounts and percents were checked by hand",
+      "Every row shows owner, source and refresh date",
+      "Nothing was published",
+      "My Before and My After were compared"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: your dashboard prompt and checklist, and your My Before and My After comparison.",
+     "src": [
+      "Keep in your work kit: your dashboard prompt and checklist, and your My Before and My After comparison."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "When should you build a Site instead of keeping your spreadsheet?",
+   "o": [
+    "Always",
+    "Never",
+    "When a shared, editable review solves a problem the spreadsheet does not"
+   ],
+   "ok": 2,
+   "why": "OpenAI's finance team keeps a spreadsheet that already does the job."
+  },
+  {
+   "q": "Who approves wider access to the dashboard?",
+   "o": [
+    "A named reviewer",
+    "The AI",
+    "Anyone with the link"
+   ],
+   "ok": 0,
+   "why": "Access is approved by a person, not by the tool."
+  }
+ ],
+ "sk": {
+  "tpl": "hub",
+  "N": [
+   [
+    "Site",
+    "yel",
+    ""
+   ],
+   [
+    "Contents",
+    "blue",
+    ""
+   ],
+   [
+    "Rules",
+    "org",
+    ""
+   ],
+   [
+    "Build when",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Private, interactive page",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Owner, source, refresh date",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Sources and rules attached",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     3
+    ],
+    "pk": [
+     1,
+     3
+    ],
+    "tag": [
+     3,
+     "Only when it helps",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

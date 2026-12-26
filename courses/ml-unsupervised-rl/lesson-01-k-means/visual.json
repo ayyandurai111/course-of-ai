@@ -1,0 +1,911 @@
+{
+ "t": "k-Means",
+ "sub": "Grouping data that has no labels",
+ "min": 12,
+ "learn": [
+  "Cluster and centroid",
+  "Assign and update",
+  "Inertia"
+ ],
+ "ml": [
+  "Clusters",
+  "Centroids",
+  "Inertia"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "d",
+   "Data",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "p",
+   "Centroids",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "r",
+   "Move",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "o",
+   "Repeat",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "q",
+   "Choose k",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "star",
+   "Used",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "Data without labels",
+   "p": "A shop has the monthly spend of six customers but no group names.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Six customers, no labels",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A shop has the monthly spend of six customers but no group names.",
+   "viz": {
+    "k": "scatter",
+    "xl": "Monthly spend (thousand)",
+    "yl": "customers",
+    "x": [
+     0,
+     14
+    ],
+    "y": [
+     0,
+     2
+    ],
+    "pts": [
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      10,
+      1
+     ],
+     [
+      11,
+      1
+     ],
+     [
+      12,
+      1
+     ]
+    ]
+   },
+   "deep": [
+    {
+     "h": "Data without labels",
+     "p": "A shop has the monthly spend of six customers but no group names. The values in thousands are 2, 3, 4, 10, 11 and 12. Learning from data that has no actual values is called unsupervised learning. Finding groups of similar rows is called clustering."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "Centroid and k",
+   "p": "A centroid is the middle point of a group.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Start at 2 and 3",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A centroid is the middle point of a group.",
+   "viz": {
+    "k": "scatter",
+    "xl": "Monthly spend (thousand)",
+    "yl": "customers",
+    "x": [
+     0,
+     14
+    ],
+    "y": [
+     0,
+     2
+    ],
+    "pts": [
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      10,
+      1
+     ],
+     [
+      11,
+      1
+     ],
+     [
+      12,
+      1
+     ]
+    ],
+    "lines": [
+     {
+      "p": [
+       [
+        2,
+        0.4
+       ],
+       [
+        2,
+        1.6
+       ]
+      ],
+      "c": "good"
+     },
+     {
+      "p": [
+       [
+        3,
+        0.4
+       ],
+       [
+        3,
+        1.6
+       ]
+      ],
+      "c": "pred"
+     }
+    ],
+    "note": "Start: centroids at 2 and 3"
+   },
+   "deep": [
+    {
+     "h": "Centroid and k",
+     "p": "A centroid is the middle point of a group. The letter k is the number of groups we ask for, and here k = 2. We start the two centroids at 2 and 3."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "Assign, then move",
+   "p": "Each customer joins the nearest centroid.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "New centroids: 2 and 8",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Each customer joins the nearest centroid.",
+   "viz": {
+    "k": "scatter",
+    "xl": "Monthly spend (thousand)",
+    "yl": "customers",
+    "x": [
+     0,
+     14
+    ],
+    "y": [
+     0,
+     2
+    ],
+    "pts": [
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      10,
+      1
+     ],
+     [
+      11,
+      1
+     ],
+     [
+      12,
+      1
+     ]
+    ],
+    "lines": [
+     {
+      "p": [
+       [
+        2,
+        0.4
+       ],
+       [
+        2,
+        1.6
+       ]
+      ],
+      "c": "good",
+      "from": [
+       [
+        2,
+        0.4
+       ],
+       [
+        2,
+        1.6
+       ]
+      ]
+     },
+     {
+      "p": [
+       [
+        8,
+        0.4
+       ],
+       [
+        8,
+        1.6
+       ]
+      ],
+      "c": "pred",
+      "from": [
+       [
+        3,
+        0.4
+       ],
+       [
+        3,
+        1.6
+       ]
+      ]
+     }
+    ],
+    "note": "Centroids after round 1"
+   },
+   "deep": [
+    {
+     "h": "Assign, then move",
+     "p": "Each customer joins the nearest centroid. Then each centroid moves to the mean of its own group. First the groups are 2 alone and the other five, so the centroids become 2 and 8."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "Repeat until nothing changes",
+   "p": "The same two actions repeat until no customer changes group.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "Stable at 3 and 11",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "The same two actions repeat until no customer changes group.",
+   "viz": {
+    "k": "scatter",
+    "xl": "Monthly spend (thousand)",
+    "yl": "customers",
+    "x": [
+     0,
+     14
+    ],
+    "y": [
+     0,
+     2
+    ],
+    "pts": [
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      10,
+      1
+     ],
+     [
+      11,
+      1
+     ],
+     [
+      12,
+      1
+     ]
+    ],
+    "lines": [
+     {
+      "p": [
+       [
+        3,
+        0.4
+       ],
+       [
+        3,
+        1.6
+       ]
+      ],
+      "c": "good",
+      "from": [
+       [
+        2,
+        0.4
+       ],
+       [
+        2,
+        1.6
+       ]
+      ]
+     },
+     {
+      "p": [
+       [
+        11,
+        0.4
+       ],
+       [
+        11,
+        1.6
+       ]
+      ],
+      "c": "pred",
+      "from": [
+       [
+        8,
+        0.4
+       ],
+       [
+        8,
+        1.6
+       ]
+      ]
+     }
+    ],
+    "note": "Stable: 3 and 11"
+   },
+   "deep": [
+    {
+     "h": "Repeat until nothing changes",
+     "p": "The same two actions repeat until no customer changes group. In round 2 the groups become 2, 3, 4 and 10, 11, 12, with centroids 3 and 11. Round 3 changes nothing, so k-means stops."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Choosing k and the limits",
+   "p": "Inertia is the total squared distance from every point to its own centroid.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "Look for the elbow",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Inertia is the total squared distance from every point to its own centroid.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "k = 1",
+      "v": [
+       {
+        "n": "inertia",
+        "v": 100,
+        "c": "bad"
+       }
+      ]
+     },
+     {
+      "l": "k = 2",
+      "v": [
+       {
+        "n": "inertia",
+        "v": 4,
+        "c": "good"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Choosing k and the limits",
+     "p": "Inertia is the total squared distance from every point to its own centroid. Inertia always falls when k grows, so we look for the elbow, the k after which it falls only slowly. k-means suits round groups of similar size, and a bad start can give a bad result, so libraries try several starts."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "k-means is used to segment customers, group similar documents and reduce the colours in an image.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Segments and colours",
+    ""
+   ],
+   "m": [
+    "2",
+    "3 and 11",
+    "4"
+   ],
+   "src": "k-means is used to segment customers, group similar documents and reduce the colours in an image.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Marketing",
+      "l": [
+       "Customer segments"
+      ],
+      "a": "One offer per segment",
+      "c": "yel"
+     },
+     {
+      "h": "Images",
+      "l": [
+       "Similar pixel colours"
+      ],
+      "a": "Smaller palette",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "k-means is used to segment customers, group similar documents and reduce the colours in an image."
+    }
+   ]
+  },
+  {
+   "t": "Round 1 by hand",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "2",
+    "3 and 11",
+    "4"
+   ],
+   "src": "Distances to 2 and 3: point 2 gives 0 and 1, so it joins centroid 2",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Round 1",
+      "cols": [
+       "x",
+       "to 2",
+       "to 3",
+       "group"
+      ],
+      "rows": [
+       [
+        2,
+        0,
+        1,
+        "1"
+       ],
+       [
+        3,
+        1,
+        0,
+        "2"
+       ],
+       [
+        4,
+        2,
+        1,
+        "2"
+       ],
+       [
+        10,
+        8,
+        7,
+        "2"
+       ],
+       [
+        11,
+        9,
+        8,
+        "2"
+       ],
+       [
+        12,
+        10,
+        9,
+        "2"
+       ]
+      ],
+      "foot": "Centroids become 2 and 8"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Round 1 by hand",
+     "li": [
+      "Distances to 2 and 3: point 2 gives 0 and 1, so it joins centroid 2",
+      "Point 3 gives 1 and 0, point 4 gives 2 and 1, point 10 gives 8 and 7, point 11 gives 9 and 8, point 12 gives 10 and 9: all join centroid 3",
+      "New centroid 1 = 2 ÷ 1 = 2",
+      "New centroid 2 = (3 + 4 + 10 + 11 + 12) ÷ 5 = 40 ÷ 5 = 8"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Round 2 and inertia",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "2",
+    "3 and 11",
+    "4"
+   ],
+   "src": "Distances to 2 and 8: point 2 gives 0 and 6, point 3 gives 1 and 5, point 4 gives 2 and 4, so these join group 1",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Final groups",
+      "cols": [
+       "x",
+       "centroid",
+       "squared"
+      ],
+      "rows": [
+       [
+        2,
+        3,
+        1
+       ],
+       [
+        3,
+        3,
+        0
+       ],
+       [
+        4,
+        3,
+        1
+       ],
+       [
+        10,
+        11,
+        1
+       ],
+       [
+        11,
+        11,
+        0
+       ],
+       [
+        12,
+        11,
+        1
+       ]
+      ],
+      "foot": "J = 4"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Round 2 and inertia",
+     "li": [
+      "Distances to 2 and 8: point 2 gives 0 and 6, point 3 gives 1 and 5, point 4 gives 2 and 4, so these join group 1",
+      "Points 10, 11 and 12 give 8 and 2, 9 and 3, 10 and 4, so these join group 2",
+      "New centroids: (2 + 3 + 4) ÷ 3 = 3 and (10 + 11 + 12) ÷ 3 = 11",
+      "Squared distances: 1, 0, 1, 1, 0, 1, so J = 1 + 0 + 1 + 1 + 0 + 1 = 4",
+      "With one group the mean is 7 and J = 25 + 16 + 9 + 9 + 16 + 25 = 100"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The formula",
+   "p": "Take each point, subtract its own centroid, square the result and add all six.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "One line, same steps",
+    ""
+   ],
+   "m": [
+    "2",
+    "3 and 11",
+    "4"
+   ],
+   "src": "J = Σ (xᵢ − μ of its cluster)².",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "J",
+      "rhs": "Σ (xᵢ − μ of its cluster)²"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "J = inertia. The total that k-means makes small. Here J = 4.",
+      "Σ = summation. Add the term for every point: 1 + 0 + 1 + 1 + 0 + 1 = 4.",
+      "xᵢ = data point. Customer number i. x₁ = 2.",
+      "μ = centroid. Mean of the group. The first group has μ = 3.",
+      "² = square. A number times itself: (2 − 3)² = 1."
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Take each point, subtract its own centroid, square the result and add all six."
+    }
+   ]
+  },
+  {
+   "t": "Formula explanation",
+   "p": "One line for each symbol, with the lesson numbers.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Open each symbol",
+    ""
+   ],
+   "m": [
+    "2",
+    "3 and 11",
+    "4"
+   ],
+   "src": "J = inertia (read as: J).",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "J",
+      "n": "inertia",
+      "r": "J",
+      "d": "The total squared distance from every point to its own cluster centre. k-means tries to make it as small as possible. For our six customers J = 4"
+     },
+     {
+      "s": "Σ",
+      "n": "summation",
+      "r": "sigma",
+      "d": "Add the term for every point: 1 + 0 + 1 + 1 + 0 + 1 = 4. With i = 1 below and n above, let i go from 1 to n and add every term"
+     },
+     {
+      "s": "xᵢ",
+      "n": "data point",
+      "r": "x-i",
+      "d": "The i-th data point, here customer number i's monthly spend. x₁ = 2 and x₄ = 10"
+     },
+     {
+      "s": "μ",
+      "n": "centroid",
+      "r": "mu",
+      "d": "The mean of the points in one cluster, its centre. The first cluster {2, 3, 4} has μ = 3"
+     },
+     {
+      "s": "xᵢ − μ",
+      "n": "distance to the centre",
+      "d": "How far a point is from its own centroid. For x₁ = 2 and μ = 3 it is 2 − 3 = −1"
+     },
+     {
+      "s": "²",
+      "n": "square",
+      "d": "Multiply a number by itself so the sign does not matter and big gaps count more. (2 − 3)² = −1 × −1 = 1"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "J = inertia (read as: J). The total squared distance from every point to its own cluster centre. k-means tries to make it as small as possible. For our six customers J = 4",
+      "Σ = summation (read as: sigma). Add the term for every point: 1 + 0 + 1 + 1 + 0 + 1 = 4. With i = 1 below and n above, let i go from 1 to n and add every term",
+      "xᵢ = data point (read as: x-i). The i-th data point, here customer number i's monthly spend. x₁ = 2 and x₄ = 10",
+      "μ = centroid (read as: mu). The mean of the points in one cluster, its centre. The first cluster {2, 3, 4} has μ = 3",
+      "xᵢ − μ = distance to the centre. How far a point is from its own centroid. For x₁ = 2 and μ = 3 it is 2 − 3 = −1",
+      "² = square. Multiply a number by itself so the sign does not matter and big gaps count more. (2 − 3)² = −1 × −1 = 1"
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Take each point, subtract its own centroid, square the result and add all six."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "What does a centroid equal?",
+   "o": [
+    "The largest point",
+    "The mean of its group",
+    "The first point",
+    "The value of k"
+   ],
+   "ok": 1,
+   "why": "A centroid is moved to the mean of its group."
+  },
+  {
+   "q": "With centroids 3 and 11, where does a new customer who spends 6 go?",
+   "o": [
+    "To a new group",
+    "Nowhere",
+    "To 3",
+    "To 11"
+   ],
+   "ok": 2,
+   "why": "The distance to 3 is 3 and the distance to 11 is 5."
+  },
+  {
+   "q": "What happens to inertia when k grows?",
+   "o": [
+    "It becomes negative",
+    "It rises",
+    "It stays equal",
+    "It falls"
+   ],
+   "ok": 3,
+   "why": "More centroids are closer to the points."
+  }
+ ]
+}

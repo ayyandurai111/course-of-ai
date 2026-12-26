@@ -1,0 +1,733 @@
+{
+ "t": "Regression Metrics: MAE, RMSE and R²",
+ "sub": "How far off, and how much better than the average",
+ "min": 18,
+ "learn": [
+  "MAE and RMSE",
+  "Units of the error",
+  "R² against the average"
+ ],
+ "ml": [
+  "MAE",
+  "RMSE",
+  "R²"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "d",
+   "Beyond MSE",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "m",
+   "MAE mean abs",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "cross",
+   "RMSE root me",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "boom",
+   "MAE or RMSE",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "a",
+   "R² better th",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "trophy",
+   "A model wors",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "Beyond MSE",
+   "p": "MSE is a fine loss, but other numbers are easier to read.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "MSE is measured in squared units: lakh squared.",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Test houses",
+      "cols": [
+       "actual",
+       "good fit",
+       "overfit"
+      ],
+      "rows": [
+       [
+        "28",
+        "31.8",
+        "−7.0"
+       ],
+       [
+        "50",
+        "46.1",
+        "43.2"
+       ],
+       [
+        "56",
+        "60.3",
+        "65.8"
+       ],
+       [
+        "82",
+        "77.3",
+        "125.4"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "The problem with MSE",
+     "p": "MSE is measured in squared units: lakh squared. Nobody can picture a squared lakh, so MSE is hard to explain to a client."
+    },
+    {
+     "h": "Three readable numbers",
+     "li": [
+      "MAE: the average mistake in lakh",
+      "RMSE: a typical mistake in lakh that punishes big errors",
+      "R²: how much better the model is than just predicting the average"
+     ]
+    },
+    {
+     "h": "Our test",
+     "p": "We score the good-fit line and the overfit curve of lesson 9 on the same 4 test houses, with actual prices 28, 50, 56 and 82 lakh."
+    }
+   ],
+   "on": [
+    "b0"
+   ],
+   "ed": []
+  },
+  {
+   "t": "MAE: mean absolute error",
+   "p": "MAE is the average size of the mistakes, ignoring their sign.",
+   "m": [
+    "4.18",
+    "-",
+    "-"
+   ],
+   "src": "Take each error without its sign, then average.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "MAE",
+      "v": [
+       {
+        "n": "good fit",
+        "v": 4.175,
+        "c": "good"
+       },
+       {
+        "n": "overfit",
+        "v": 23.75,
+        "c": "bad"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "The idea",
+     "p": "Take each error without its sign, then average. The result is in lakh, the unit of the price."
+    },
+    {
+     "h": "Our good fit",
+     "p": "The errors are −3.8, 3.9, −4.3, 4.7. Without signs: 3.8, 3.9, 4.3, 4.7. The average is 4.18, so the model is off by about 4.2 lakh on average."
+    },
+    {
+     "h": "Treats all mistakes alike",
+     "p": "A mistake of 10 counts exactly twice as much as a mistake of 5."
+    }
+   ],
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "RMSE: root mean squared error",
+   "p": "RMSE is the square root of the MSE, back in lakh.",
+   "m": [
+    "4.18",
+    "4.19",
+    "-"
+   ],
+   "src": "Compute the MSE, then take its square root.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "RMSE",
+      "v": [
+       {
+        "n": "good fit",
+        "v": 4.190167061108662,
+        "c": "good"
+       },
+       {
+        "n": "overfit",
+        "v": 28.50806903317024,
+        "c": "bad"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "The idea",
+     "p": "Compute the MSE, then take its square root. This returns the number to the original unit."
+    },
+    {
+     "h": "Our good fit",
+     "p": "MSE = 17.56, so RMSE = √17.56 = 4.19 lakh."
+    },
+    {
+     "h": "Punishes big errors",
+     "p": "Because errors are squared first, one large mistake raises the RMSE much more than the MAE."
+    }
+   ],
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "MAE or RMSE?",
+   "p": "They answer slightly different questions.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "The overfit curve has MAE 23.75 and RMSE 28.51.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "MAE",
+      "l": [
+       "same weight per lakh"
+      ],
+      "a": "Typical miss",
+      "c": "blue"
+     },
+     {
+      "h": "RMSE",
+      "l": [
+       "big misses count more"
+      ],
+      "a": "Avoid disasters",
+      "c": "org"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Compare on the overfit curve",
+     "p": "The overfit curve has MAE 23.75 and RMSE 28.51. RMSE is higher than MAE because one error, 43.4, is very large."
+    },
+    {
+     "h": "Choosing",
+     "li": [
+      "Use MAE when every mistake costs the same per unit",
+      "Use RMSE when big mistakes are much worse than small ones",
+      "Always report the unit"
+     ]
+    }
+   ],
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "R²: better than the average?",
+   "p": "R² compares the model with the plain average of the actual values.",
+   "m": [
+    "4.18",
+    "4.19",
+    "0.95"
+   ],
+   "src": "The simplest model always predicts the average actual price, here 54.0 lakh.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "R²",
+      "v": [
+       {
+        "n": "good fit",
+        "v": 0.9525472972972973,
+        "c": "good"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "The baseline",
+     "p": "The simplest model always predicts the average actual price, here 54.0 lakh. Its total squared error is called SST: −26.0, −4.0, 2.0, 28.0 squared and added gives 1480."
+    },
+    {
+     "h": "The comparison",
+     "p": "Our model's squared error is SSE = 70.23. R² = 1 − SSE ÷ SST = 1 − 70.23 ÷ 1480 = 0.95."
+    },
+    {
+     "h": "Reading R²",
+     "li": [
+      "R² = 1: perfect predictions",
+      "R² = 0: no better than the average",
+      "R² below 0: worse than the average"
+     ]
+    }
+   ],
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "A model worse than the average",
+   "p": "R² can be negative.",
+   "m": [
+    "23.75",
+    "28.51",
+    "−1.2"
+   ],
+   "src": "Its SSE is 3250.84, far above SST = 1480.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "R²",
+      "v": [
+       {
+        "n": "good fit",
+        "v": 0.9525472972972973,
+        "c": "good"
+       },
+       {
+        "n": "overfit",
+        "v": 0.0,
+        "c": "bad"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "The overfit curve",
+     "p": "Its SSE is 3250.84, far above SST = 1480. So R² = 1 − 3250.84 ÷ 1480 = −1.2."
+    },
+    {
+     "h": "Meaning",
+     "p": "A negative R² says the model does worse than a lazy model that always answers with the average. It is a strong warning sign of overfitting."
+    },
+    {
+     "h": "Where it is used",
+     "p": "These three numbers are reported for almost every regression model, usually on the test set."
+    }
+   ],
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Formulas",
+   "p": "Four short formulas.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "MAE = (1/n) × Σ |yᵢ − ŷᵢ|",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "MAE",
+      "rhs": "(1/n) × Σ |yᵢ − ŷᵢ|",
+      "note": "average size of mistakes"
+     },
+     {
+      "lhs": "RMSE",
+      "rhs": "√( MSE )",
+      "note": "back in lakh"
+     },
+     {
+      "lhs": "R²",
+      "rhs": "1 − SSE ÷ SST",
+      "note": "versus the average"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Formulas",
+     "li": [
+      "MAE = (1/n) × Σ |yᵢ − ŷᵢ|",
+      "RMSE = √( (1/n) × Σ (yᵢ − ŷᵢ)² )",
+      "R² = 1 − SSE ÷ SST",
+      "with SSE = Σ (yᵢ − ŷᵢ)² and SST = Σ (yᵢ − ȳ)²"
+     ]
+    },
+    {
+     "h": "How to read them",
+     "p": "MAE averages the sizes of the errors. RMSE is the square root of the average squared error. R² asks how much of the variation around the average the model explains."
+    }
+   ],
+   "on": [
+    "b5"
+   ],
+   "ed": []
+  },
+  {
+   "t": "Symbol guide",
+   "p": "Read this only if some symbols are unclear.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "y = actual value.",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "y",
+      "n": "actual value",
+      "d": "The real price. For house 1, y = 28"
+     },
+     {
+      "s": "ŷ",
+      "n": "predicted value",
+      "r": "y-hat",
+      "d": "The model's price. For house 1 of the good fit, ŷ = 31.8"
+     },
+     {
+      "s": "ȳ",
+      "n": "mean of y",
+      "r": "y-bar",
+      "d": "The average actual price. ȳ = (28 + 50 + 56 + 82) ÷ 4 = 54.0"
+     },
+     {
+      "s": "| |",
+      "n": "absolute value",
+      "d": "The number without its sign. |−3.8| = 3.8"
+     },
+     {
+      "s": "√",
+      "n": "square root",
+      "d": "The number that gives the original when multiplied by itself. √17.56 = 4.19"
+     },
+     {
+      "s": "Σ",
+      "n": "summation",
+      "r": "sigma",
+      "d": "Add up everything that follows, for i from 1 to n"
+     },
+     {
+      "s": "n",
+      "n": "number of samples",
+      "d": "Here n = 4 test houses"
+     },
+     {
+      "s": "SSE",
+      "n": "sum of squared errors",
+      "d": "Σ (yᵢ − ŷᵢ)². For the good fit SSE = 70.23"
+     },
+     {
+      "s": "SST",
+      "n": "total sum of squares",
+      "d": "Σ (yᵢ − ȳ)². Here SST = 1480"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Symbols",
+     "li": [
+      "y = actual value. The real price. For house 1, y = 28",
+      "ŷ = predicted value (read as: y-hat). The model's price. For house 1 of the good fit, ŷ = 31.8",
+      "ȳ = mean of y (read as: y-bar). The average actual price. ȳ = (28 + 50 + 56 + 82) ÷ 4 = 54.0",
+      "| | = absolute value. The number without its sign. |−3.8| = 3.8",
+      "√ = square root. The number that gives the original when multiplied by itself. √17.56 = 4.19",
+      "Σ = summation (read as: sigma). Add up everything that follows, for i from 1 to n",
+      "n = number of samples. Here n = 4 test houses",
+      "SSE = sum of squared errors. Σ (yᵢ − ŷᵢ)². For the good fit SSE = 70.23",
+      "SST = total sum of squares. Σ (yᵢ − ȳ)². Here SST = 1480"
+     ]
+    }
+   ],
+   "on": [
+    "b5"
+   ],
+   "ed": []
+  },
+  {
+   "t": "Worked MAE and RMSE",
+   "p": "The good fit on the 4 test houses.",
+   "m": [
+    "4.18",
+    "4.19",
+    "-"
+   ],
+   "src": "Errors: −3.8, 3.9, −4.3, 4.7",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Good fit",
+      "cols": [
+       "actual",
+       "predicted",
+       "error",
+       "|error|",
+       "error²"
+      ],
+      "rows": [
+       [
+        "28",
+        "31.8",
+        "−3.8",
+        "3.8",
+        "14.44"
+       ],
+       [
+        "50",
+        "46.1",
+        "3.9",
+        "3.9",
+        "15.21"
+       ],
+       [
+        "56",
+        "60.3",
+        "−4.3",
+        "4.3",
+        "18.49"
+       ],
+       [
+        "82",
+        "77.3",
+        "4.7",
+        "4.7",
+        "22.09"
+       ]
+      ],
+      "foot": "MAE = 4.18 · MSE = 17.56 · RMSE = 4.19"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "MAE",
+     "li": [
+      "Errors: −3.8, 3.9, −4.3, 4.7",
+      "Absolute: 3.8, 3.9, 4.3, 4.7",
+      "Sum: 16.7",
+      "Divide by 4: 16.7 ÷ 4 = 4.18"
+     ]
+    },
+    {
+     "h": "RMSE",
+     "li": [
+      "Squares: 14.44, 15.21, 18.49, 22.09",
+      "Sum: 70.23",
+      "Divide by 4: 70.23 ÷ 4 = 17.56",
+      "Square root: √17.56 = 4.19"
+     ]
+    }
+   ],
+   "on": [
+    "b5"
+   ],
+   "ed": []
+  },
+  {
+   "t": "Worked R²",
+   "p": "SST, SSE and R² for both models.",
+   "m": [
+    "4.18",
+    "4.19",
+    "0.95"
+   ],
+   "src": "Mean actual price ȳ = 54.0",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "R²",
+      "cols": [
+       "model",
+       "SSE",
+       "SST",
+       "R²"
+      ],
+      "rows": [
+       [
+        "good fit",
+        "70.23",
+        "1480",
+        "0.95"
+       ],
+       [
+        "overfit",
+        "3250.84",
+        "1480",
+        "−1.2"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "SST",
+     "li": [
+      "Mean actual price ȳ = 54.0",
+      "Deviations: −26.0, −4.0, 2.0, 28.0",
+      "Squares: 676.0, 16.0, 4.0, 784.0",
+      "SST = 1480"
+     ]
+    },
+    {
+     "h": "Good fit",
+     "p": "R² = 1 − 70.23 ÷ 1480 = 0.95"
+    },
+    {
+     "h": "Overfit",
+     "p": "R² = 1 − 3250.84 ÷ 1480 = −1.2"
+    }
+   ],
+   "on": [
+    "b5"
+   ],
+   "ed": []
+  }
+ ],
+ "Q": [
+  {
+   "q": "Errors are −2, 4 and −6. What is the MAE?",
+   "o": [
+    "−1.33",
+    "4",
+    "2",
+    "12"
+   ],
+   "ok": 1,
+   "why": "Absolute values 2, 4 and 6 add to 12, and 12 ÷ 3 = 4."
+  },
+  {
+   "q": "The MSE is 25 lakh². What is the RMSE?",
+   "o": [
+    "5 lakh",
+    "625 lakh",
+    "12.5 lakh",
+    "2.5 lakh"
+   ],
+   "ok": 0,
+   "why": "√25 = 5, back in lakh."
+  },
+  {
+   "q": "A model has R² = −0.4. What does it mean?",
+   "o": [
+    "It is perfect",
+    "It is worse than predicting the average",
+    "It explains 40 percent",
+    "It has no error"
+   ],
+   "ok": 1,
+   "why": "A negative R² means the model is worse than the plain average."
+  }
+ ]
+}

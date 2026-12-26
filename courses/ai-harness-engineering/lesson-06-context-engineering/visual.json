@@ -1,0 +1,484 @@
+{
+  "t": "Context engineering",
+  "sub": "Control what the model sees on every call.",
+  "min": 7,
+  "ml": [
+    "Window",
+    "Focus",
+    "Cost"
+  ],
+  "N": {
+    "r": [
+      75,
+      70,
+      "o",
+      "Tool results",
+      "org"
+    ],
+    "w": [
+      290,
+      70,
+      "d",
+      "Context window",
+      "yel"
+    ],
+    "t": [
+      505,
+      70,
+      "cross",
+      "Trim old results",
+      "blue"
+    ],
+    "m": [
+      505,
+      250,
+      "m",
+      "Model",
+      "pur"
+    ]
+  },
+  "E": {
+    "e1": [
+      "r",
+      "w"
+    ],
+    "e2": [
+      "w",
+      "t"
+    ],
+    "e3": [
+      "t",
+      "m"
+    ]
+  },
+  "S": [
+    {
+      "t": "The agent that got worse",
+      "p": "Around step thirty it asks for the same file again and forgets the start.",
+      "on": [
+        "m"
+      ],
+      "ed": [],
+      "pk": [
+        "m",
+        "m"
+      ],
+      "bub": [
+        "m",
+        "Same file, again",
+        "bad"
+      ],
+      "m": [
+        "Full",
+        "Low",
+        "High"
+      ],
+      "src": "many of them get worse the longer they work",
+      "d": "Say a developer builds a code helper. In her tests it takes five steps and is great. In real use it takes forty steps, and around step thirty it starts asking for the same file again and again and seems to forget what the user asked at the start.",
+      "dsrc": [
+        "In her tests it takes five steps, and it is great. In real use it takes forty steps.",
+        "Around step thirty it starts asking for the same file again and again, and it seems to forget what the user asked at the start."
+      ],
+      "deep": [
+        {
+          "h": "Many agents get worse",
+          "p": "Many agents get worse the longer they work. The aim of this lesson is to control what the model sees on each call, so a long run stays fast, cheap and accurate.",
+          "src": [
+            "many of them get worse the longer they work",
+            "control what the model sees on each call, so a long run stays fast, cheap and accurate"
+          ]
+        },
+        {
+          "h": "Not tired, just buried",
+          "p": "The model did not get tired. Its context was full of old file contents, and the important things were buried. The part of your harness that decides what the model sees on each call is called context engineering.",
+          "src": [
+            "The model did not get tired.",
+            "Its context was full of old file contents, and the important things were buried.",
+            "The part of your harness that decides what the model sees on each call is called context engineering."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Results fill the window",
+      "p": "The whole conversation is sent every step. Tool results grow fastest.",
+      "on": [
+        "r",
+        "w"
+      ],
+      "ed": [
+        "e1"
+      ],
+      "pk": [
+        "r",
+        "w"
+      ],
+      "bub": [
+        "w",
+        "Old file contents pile up",
+        "bad"
+      ],
+      "m": [
+        "Filling",
+        "Low",
+        "Rising"
+      ],
+      "src": "Tool results usually grow fastest",
+      "d": "Your loop sends the whole conversation again at every step. So the window holds the system prompt, the descriptions of all the tools, your goal, every step the model took, and every tool result so far. Tool results usually grow fastest.",
+      "dsrc": [
+        "So the window holds much more than your question: the system prompt, the descriptions of all the tools, your goal, every step the model took, and every tool result so far. Tool results usually grow fastest."
+      ],
+      "deep": [
+        {
+          "h": "The window and tokens",
+          "p": "The context window is the amount of text a model can read in one call. It is measured in tokens, which are small pieces of text, a bit shorter than a word on average. Everything the model reads in one call must fit.",
+          "src": [
+            "The context window is the amount of text a model can read in one call.",
+            "It is measured in tokens, which are small pieces of text, a bit shorter than a word on average.",
+            "Everything the model reads in one call must fit."
+          ]
+        },
+        {
+          "h": "What is inside the window",
+          "p": "Your loop sends the whole conversation again at every step. So the window holds much more than your question. Tool results usually grow fastest.",
+          "li": [
+            "The system prompt",
+            "The descriptions of all the tools",
+            "Your goal",
+            "Every step the model took",
+            "Every tool result so far"
+          ],
+          "src": [
+            "your loop sends the whole conversation again at every step",
+            "So the window holds much more than your question",
+            "the system prompt, the descriptions of all the tools, your goal, every step the model took, and every tool result so far",
+            "Tool results usually grow fastest."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "A bigger window is no cure",
+      "p": "Models can do worse as the input gets longer.",
+      "on": [
+        "w"
+      ],
+      "ed": [],
+      "pk": [
+        "w",
+        "w"
+      ],
+      "bub": [
+        "w",
+        "More text, less focus",
+        "bad"
+      ],
+      "m": [
+        "Big",
+        "Low",
+        "Rising"
+      ],
+      "src": "A bigger window does not fix this",
+      "d": "A bigger window does not fix this. Engineers have reported that models can do worse as the input gets longer, even on simple tasks.",
+      "dsrc": [
+        "A bigger window does not fix this. Engineers have reported that models can do worse as the input gets longer, even on simple tasks."
+      ],
+      "deep": [
+        {
+          "h": "A bigger window is no cure",
+          "p": "Anthropic describes context as a limited resource with smaller and smaller returns.",
+          "src": [
+            "A bigger window does not fix this.",
+            "Engineers have reported that models can do worse as the input gets longer, even on simple tasks.",
+            "describes context as a limited resource with smaller and smaller returns"
+          ]
+        },
+        {
+          "h": "Six ways to keep it healthy",
+          "p": "You do not need all six in every agent. Start with the simplest one that fixes your problem.",
+          "li": [
+            "A clear, short system prompt",
+            "Load information just in time",
+            "Trim old tool results",
+            "Compact the history",
+            "Keep notes outside the context",
+            "Use helper agents with clean windows"
+          ],
+          "src": [
+            "You do not need all six in every agent.",
+            "Start with the simplest one that fixes your problem."
+          ]
+        },
+        {
+          "h": "One: a clear, short system prompt",
+          "p": "The system prompt holds the standing instructions at the start of every call. Do not fill it with one rule for every past failure, and do not keep it so vague it says nothing. Say what the agent is for, how to behave, and what to do when unsure. Add a line only when a real failure shows you need it.",
+          "src": [
+            "These are the standing instructions at the start of every call.",
+            "Do not fill them with one rule for every past failure",
+            "Say what the agent is for, how to behave, and what to do when unsure.",
+            "Add a line only when a real failure shows you need it."
+          ]
+        },
+        {
+          "h": "Two: load information just in time",
+          "p": "Do not paste whole documents at the start. Keep short references such as file paths, and let the agent fetch what it needs with a tool. Your list_files and search_text tools already work this way.",
+          "src": [
+            "Do not paste whole documents at the start.",
+            "Keep short references such as file paths, and let the agent fetch what it needs with a tool.",
+            "Your list_files and search_text already work this way."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Trim old results",
+      "p": "Once a result has been used, replace it with a short note.",
+      "on": [
+        "w",
+        "t"
+      ],
+      "ed": [
+        "e2"
+      ],
+      "pk": [
+        "w",
+        "t"
+      ],
+      "bub": [
+        "t",
+        "Old file shrunk to a note",
+        "good"
+      ],
+      "m": [
+        "Smaller",
+        "Rising",
+        "Falling"
+      ],
+      "src": "Once the model has used a file's content, replace it with a short note",
+      "d": "Old tool results are usually the biggest part of the context, and often useful for only a step or two. Once the model has used a file's content, replace it with a short note.",
+      "dsrc": [
+        "They are usually the biggest part, and often useful for only a step or two. Once the model has used a file's content, replace it with a short note."
+      ],
+      "deep": [
+        {
+          "h": "Four: compact the history",
+          "p": "When the context is nearly full, ask the model to write a short summary of the work so far, and start a new context from that summary. A summary always loses detail. So keep decisions, open problems and file names, and drop raw outputs.",
+          "src": [
+            "When the context is nearly full, ask the model to write a short summary of the work so far, and start a new context from that summary.",
+            "A summary always loses detail, so keep decisions, open problems and file names, and drop raw outputs."
+          ]
+        },
+        {
+          "h": "Build it: clear old results",
+          "p": "Four things make context visible and controllable: a system prompt, a token count printed after every model call, a limit, and a function that clears old tool results. The function replaces older tool results with a short note and always keeps the newest ones, because the model is most likely to need those.",
+          "code": "def clear_old_results(messages, keep=2):\n    tool_positions = [i for i, m in enumerate(messages) if m[\"role\"] == \"tool\"]\n    for i in tool_positions[:-keep]:            # all but the newest two\n        messages[i] = {**messages[i],\n                       \"content\": \"[old result removed to save space]\"}\n    return messages\n\n# in the loop, after each model call:\nused = reply.usage.prompt_tokens               # tokens sent on this call\nprint(\"tokens:\", used)\nif used > TOKEN_LIMIT:\n    messages = clear_old_results(messages)",
+          "li": [
+            "Do not delete the tool message itself. Most APIs need every tool request to have a matching result with the same id, so you keep the message and shorten only its content.",
+            "Watch the number grow with each step, then drop or slow down once the limit is passed. If your sample task is small you may never reach the limit. Lower TOKEN_LIMIT on purpose to see the trimming work.",
+            "Keep the trimming code in its own small module. Then the loop is only about the order of steps, and the context code is only about what stays in the messages."
+          ]
+        },
+        {
+          "h": "Break it: too much trimming",
+          "p": "Set TOKEN_LIMIT very low so trimming starts at once, and ask a task that needs earlier files. The agent has to call the tools again to get back what you removed. It may even go in circles. Next, set KEEP_RESULTS to zero. Now every result is removed straight after it arrives. Watch what happens to the agent's work. Why is keeping the newest results important?",
+          "src": [
+            "so trimming starts at once, and ask a task that needs earlier files",
+            "The agent has to call the tools again to get back what you removed.",
+            "It may even go in circles",
+            "Now every result is removed straight after it arrives.",
+            "Watch what happens to the agent's work.",
+            "Why is keeping the newest results important?"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "The smallest useful set",
+      "p": "Show only what makes the right action likely.",
+      "on": [
+        "t",
+        "m"
+      ],
+      "ed": [
+        "e3"
+      ],
+      "pk": [
+        "t",
+        "m"
+      ],
+      "bub": [
+        "m",
+        "Right action likely",
+        "good"
+      ],
+      "m": [
+        "Lean",
+        "High",
+        "Low"
+      ],
+      "src": "find the smallest set of useful information that makes the right action likely",
+      "d": "The aim is not to include everything. It is to find the smallest set of useful information that makes the right action likely.",
+      "dsrc": [
+        "The aim is not to include everything. It is to find the smallest set of useful information that makes the right action likely."
+      ],
+      "deep": [
+        {
+          "h": "Five: notes outside the context",
+          "p": "Let the agent write progress notes to a file and read them later. That leads straight into the lesson on memory and state.",
+          "src": [
+            "Let the agent write progress notes to a file and read them later."
+          ]
+        },
+        {
+          "h": "Six: helper agents with clean windows",
+          "p": "A helper does a big, messy job in its own context and returns only a short result. This is the idea behind multi-agent systems, which is a later lesson.",
+          "src": [
+            "A helper does a big, messy job in its own context and returns only a short result."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Keep the start stable",
+      "p": "Add new things at the end so the provider can reuse the beginning.",
+      "on": [
+        "w"
+      ],
+      "ed": [],
+      "pk": [
+        "w",
+        "w"
+      ],
+      "bub": [
+        "w",
+        "Stable start, new at the end",
+        "good"
+      ],
+      "m": [
+        "Lean",
+        "High",
+        "Low"
+      ],
+      "src": "Keep the start stable and add new things at the end",
+      "d": "Because your loop sends the same beginning at every step, some providers can reuse their earlier work on it. This is called prompt caching. Keep the start stable and add new things at the end, and be careful with anything that changes early, such as a timestamp in the system prompt.",
+      "dsrc": [
+        "This is called prompt caching.",
+        "Keep the start stable and add new things at the end.",
+        "be careful with anything that changes early, such as a timestamp in the system prompt"
+      ],
+      "deep": [
+        {
+          "h": "Reuse the beginning",
+          "p": "If the start of the request is exactly the same as a recent one, the call can be cheaper and faster. Not every provider does this, and the ones that do work in different ways, so read the guide of the provider you use. Do not expect a saving from the free NVIDIA models without checking.",
+          "src": [
+            "Because your loop sends the same beginning at every step, some providers can reuse their earlier work on it.",
+            "This is called prompt caching.",
+            "If the start of the request is exactly the same as a recent one, the call can be cheaper and faster.",
+            "Not every provider does this, and the ones that do work in different ways, so read the guide of the provider you use.",
+            "Do not expect a saving from the free NVIDIA models without checking."
+          ]
+        },
+        {
+          "h": "Two good habits",
+          "p": "In our code the system prompt goes first, then the conversation. Two rules follow, and they are good habits with any provider.",
+          "li": [
+            "Be careful with anything that changes early, such as a timestamp in the system prompt. One early change can make everything after it miss the cache."
+          ],
+          "src": [
+            "In our code the system prompt goes first, then the conversation.",
+            "Keep the start stable and add new things at the end.",
+            "one early change can make everything after it miss the cache"
+          ]
+        },
+        {
+          "h": "The limits of caching, and the tension with trimming",
+          "p": "Prompt caching lets a provider reuse work it already did for the start of your prompt, so repeated calls cost less and start faster. It works on an exact match of the beginning, which is why a stable start matters: put the system prompt and tool list first, and the changing conversation after them. Do not put a changing value, such as the current time, at the top.",
+          "li": [
+            "Caching only starts above a minimum prompt size that depends on the model, so a tiny agent may not benefit at all.",
+            "A cached prefix expires after a short time if it is not used, and prices and rules change, so check the current documentation of your provider.",
+            "There is a real tension. Caching likes a past that never changes, while trimming changes the past on purpose. Every trim breaks the cached part after the point you changed. If you trim, do it in larger steps and less often, instead of a little on every call."
+          ]
+        },
+        {
+          "h": "Break it: a bad system prompt, and what comes next",
+          "p": "Make the system prompt much worse, on purpose. Replace it with a long list of ten strict rules and run the same task. Then replace it with only the word Help. Compare the two runs. Which one changed the behavior most, and was it a good change?",
+          "after": "The system prompt is the one part of the context that you write by hand, and it is sent with every single call, so its effect is multiplied. Writing instructions that an agent follows well, call after call, is a skill of its own, and the lesson on prompt engineering for agents is about exactly that."
+        }
+      ]
+    }
+  ],
+  "learn": [
+    "Why long runs get worse",
+    "Trim old tool results",
+    "Keep the start of the prompt stable"
+  ],
+  "Q": [
+    {
+      "q": "What should happen to a tool result the model has already used?",
+      "o": [
+        "Replace it with a short note",
+        "Keep it forever",
+        "Send it twice"
+      ],
+      "ok": 0,
+      "why": "Right. Old results are the biggest part and rarely needed again."
+    },
+    {
+      "q": "Will a bigger window fix a long, slow run?",
+      "o": [
+        "No, models can do worse as input grows",
+        "Yes, always",
+        "Only for tools"
+      ],
+      "ok": 0,
+      "why": "Right. The aim is the smallest set of useful information."
+    },
+    {
+      "q": "What is context engineering?",
+      "o": [
+        "Training the model on your data",
+        "Choosing a bigger window",
+        "The part of your harness that decides what the model sees on each call"
+      ],
+      "ok": 2,
+      "why": "Right. It decides what the model sees on each call."
+    },
+    {
+      "q": "Why be careful with a timestamp in the system prompt?",
+      "o": [
+        "Models cannot read dates",
+        "One early change can make everything after it miss the cache",
+        "It makes the prompt too short"
+      ],
+      "ok": 1,
+      "why": "Right. One early change can make everything after it miss the cache."
+    }
+  ],
+  "terms": [
+    {
+      "w": "Context window",
+      "d": "The amount of text a model can read in one call.",
+      "src": "The context window is the amount of text a model can read in one call."
+    },
+    {
+      "w": "Token",
+      "d": "A small piece of text, a bit shorter than a word on average. Windows are measured in tokens.",
+      "src": "It is measured in tokens, which are small pieces of text, a bit shorter than a word on average."
+    },
+    {
+      "w": "Context engineering",
+      "d": "The part of your harness that decides what the model sees on each call.",
+      "src": "The part of your harness that decides what the model sees on each call is called context engineering."
+    },
+    {
+      "w": "Compaction",
+      "d": "When the context is nearly full, a short summary of the work so far starts a new context.",
+      "src": "When the context is nearly full, ask the model to write a short summary of the work so far, and start a new context from that summary."
+    },
+    {
+      "w": "Prompt caching",
+      "d": "Some providers reuse earlier work on an identical beginning, so the call can be cheaper and faster.",
+      "src": "If the start of the request is exactly the same as a recent one, the call can be cheaper and faster."
+    }
+  ]
+}

@@ -48,7 +48,9 @@ class T {
     if (this.kind === "array") {
       if (!Array.isArray(v)) throw new Error(`${path}: Expected array`);
       if (this.max_ !== undefined && v.length > this.max_)
-        throw new Error(`${path}: Too big: expected array to have <=${this.max_} items`);
+        throw new Error(
+          `${path}: Too big: expected array to have <=${this.max_} items`,
+        );
       return v.map((x, i) => this.item.parse(x, `${path}[${i}]`));
     }
     if (this.kind === "object") {

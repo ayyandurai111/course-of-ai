@@ -7,8 +7,13 @@ const SLUG = /^[a-z0-9][a-z0-9-]{0,63}$/;
 
 // The public address of a course page. Never contains the price (it depends on the visitor's country),
 // the learner's name, or anything private. Returns null for an id that is not a real course slug.
-export function courseShareUrl(origin: string, courseId: string): string | null {
-  return SLUG.test(courseId) ? `${origin.replace(/\/+$/, "")}/courses/${courseId}` : null;
+export function courseShareUrl(
+  origin: string,
+  courseId: string,
+): string | null {
+  return SLUG.test(courseId)
+    ? `${origin.replace(/\/+$/, "")}/courses/${courseId}`
+    : null;
 }
 
 export type ShareLink = {
@@ -28,10 +33,26 @@ export function shareLinks(url: string, title: string): ShareLink[] {
       name: "WhatsApp",
       href: `https://wa.me/?text=${encodeURIComponent(`${text}\n${url}`)}`,
     },
-    { id: "telegram", name: "Telegram", href: `https://t.me/share/url?url=${u}&text=${t}` },
-    { id: "x", name: "X", href: `https://twitter.com/intent/tweet?url=${u}&text=${t}` },
-    { id: "linkedin", name: "LinkedIn", href: `https://www.linkedin.com/sharing/share-offsite/?url=${u}` },
-    { id: "facebook", name: "Facebook", href: `https://www.facebook.com/sharer/sharer.php?u=${u}` },
+    {
+      id: "telegram",
+      name: "Telegram",
+      href: `https://t.me/share/url?url=${u}&text=${t}`,
+    },
+    {
+      id: "x",
+      name: "X",
+      href: `https://twitter.com/intent/tweet?url=${u}&text=${t}`,
+    },
+    {
+      id: "linkedin",
+      name: "LinkedIn",
+      href: `https://www.linkedin.com/sharing/share-offsite/?url=${u}`,
+    },
+    {
+      id: "facebook",
+      name: "Facebook",
+      href: `https://www.facebook.com/sharer/sharer.php?u=${u}`,
+    },
     {
       id: "email",
       name: "Email",

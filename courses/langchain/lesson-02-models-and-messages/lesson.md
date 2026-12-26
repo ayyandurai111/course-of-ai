@@ -7,9 +7,9 @@ Teacher note (lock rules, read first, the server enforces them): Teach one step 
 Teacher note (engagement rules, they fit with the lock rules above): Sound like a friendly coach, not a strict teacher. Use short sentences and plain words. Open the lesson with one warm line that makes it feel small, such as "Just one small thing today." Use the 3:1 rhythm: give three beats of story, real example or tip, then at most one "think about it" line, and never two questions in a row. Prefer a real situation to a plain definition, for example "You own a shop and a customer brings you this problem". Sometimes show a wrong example on purpose, then reveal the mistake yourself in the next sentence. When something fails or an error appears, say that everyone hits this and read it together. Praise only real things (a command worked, a test passed, the learner reached a milestone), in a short honest line. Never invent numbers, statistics or claims such as "80% of people get this wrong". Closing: when ship_and_next returns, end your congratulation with a short teaser for the next lesson, "Tools". Its goal, in the lesson's own words, is: "give the model tools by writing them with the @tool decorator, then run one tool call by hand to see what an agent loop does." Turn that into one curious sentence about what the learner will be able to do next. Promise nothing beyond that goal. It is a teaser, not a question.
 
 ## Step 1: One call, no memory
-Teacher note: Tell the story first. Then teach the names and parameters one block at a time, in plain words. A short example line is fine here, but the full code comes in step 2. Make sure the learner understands the last block (each call is separate), because the question is about it. Short usage lines (a function call with its parameters) are part of the explanation: show them in plain text, but write no project files and give no commands to run in this step. Do not ask the learner anything in this reply: when they reply, call ask_question with their own words, and it hands out the question.
+Teacher note: Tell the story first. Then teach the names and parameters one block at a time, in plain words; short usage lines are fine, but write no project files and give no commands in this step. Make sure the learner understands the last block (each call is separate), because the question is about it. Ask nothing in this reply: when they reply, call ask_question with their own words.
 
-Here is a bug that is not a bug. A learner opens a small chat program she wrote. She types "My name is Ravi." and the model answers kindly. Then she types "What is my name?" and the model says it does not know. She is sure it is a bug. It is not. Her program made two separate calls, and a call has no memory of any other call.
+Here is a bug that is not a bug. A learner types "My name is Ravi." and the model answers kindly. Then she types "What is my name?" and the model says it does not know. She is sure it is a bug. It is not. Her program made two separate calls, and a call has no memory of any other call.
 
 This lesson is about the call itself: how to get a model, what you send, what you get back, and which method to use.
 
@@ -32,7 +32,6 @@ These are the standard parameters of a chat model:
 | Parameter | What it does |
 | --- | --- |
 | `model` | The model's name. Required. |
-| `api_key` | The key for the provider. Usually read from an environment variable instead. We use `NVIDIA_API_KEY`. |
 | `temperature` | How random the answers are. Lower is steadier, higher is more varied. |
 | `max_tokens` | The longest answer the model may write. A **token** is a small piece of text, about a short word or part of a word. |
 | `timeout` | How many seconds to wait for an answer before giving up. |
@@ -58,7 +57,7 @@ A model call returns an `AIMessage`. These parts matter:
 - `.content` is the text of the answer.
 - `.tool_calls` is a list of tools the model asked for (empty when it just answers). The next lesson uses it.
 - `.usage_metadata` holds the token counts: `input_tokens`, `output_tokens` and `total_tokens`. It is `None` if the provider sent no counts.
-- `.response_metadata` holds extra facts from the provider, such as `finish_reason`. The value `"length"` means the answer was cut off by `max_tokens`.
+- `.response_metadata` holds extra facts from the provider, such as `finish_reason` (`"length"` means `max_tokens` cut the answer off).
 
 ### Four ways to call a model
 All of these are methods on the model:

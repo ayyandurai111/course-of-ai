@@ -1,0 +1,25 @@
+SAMPLE FILES FOR YOUR PROJECT (made up, amounts in rupees)
+
+--- commentary-template.txt ---
+1. Headline: total actual against budget
+2. Material variances: line, amount, percent, reason, export row
+3. To confirm: reasons the budget owner must give
+4. Assumptions
+
+--- account-mapping.txt ---
+6100 = Travel
+6200 = Software
+6300 = Marketing
+6400 = Training
+
+--- october-commentary-approved.txt ---
+Sales operations, October. Actual 392000 against budget 400000, which is 8000 (2%) under.
+Marketing was 22000 (11%) over because an event was paid early. Confirmed by Anitha, budget owner.
+To confirm: none. Assumptions: budget file version 2.
+
+--- november-budget-vs-actuals.csv ---
+row,account,line,budget,actual
+2,6100,Travel,120000,168000
+3,6200,Software,80000,76000
+4,6300,Marketing,200000,214000
+5,6400,Training,30000,27000

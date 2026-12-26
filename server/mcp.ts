@@ -3,14 +3,15 @@
 //
 // One key works for every course. Each tool call checks that the learner is
 // enrolled in the course it asks about. The one exception is the free trial: lessons 1 and 2 of every
-// published course are open to any signed-in learner. Anything else the learner has not bought
+// published course are open to any signed-in learner. Anything else the learner has no plan for
 // gives the same answer as a course that does not exist.
 import { Hono } from "hono";
 import { McpServer, StreamableHttpTransport } from "mcp-lite";
 import { z } from "zod";
 import { db } from "./db.ts";
-import { isExpired } from "./dates.ts";
-import { AuthThrottled, authenticate, isAdminUser } from "./auth.ts";
+import { LEGACY_MCP_PATH, type McpRoute, mcpRoute } from "./categories.ts";
+import { loadAccess, lessonAccess } from "./access.ts";
+import { AuthThrottled, authenticate } from "./auth.ts";
 import { type Env, getEnv, setEnv } from "./env.ts";
 import { API_HEADERS, jsonResponse, readBodyLimited } from "./http.ts";
 import {
@@ -31,6 +32,8 @@ import {
   projectFolder,
 } from "./guide.ts";
 import { unifiedDiff } from "./diff.ts";
+import { buildMlHandler } from "./mlMcp.ts";
+import { buildProHandler } from "./proMcp.ts";
 import { compareFiles, describeCheck } from "./projectCheck.ts";
 import { MAX_JOINED_CHARS, paginate, partNote } from "./paging.ts";
 import {
@@ -72,8 +75,8 @@ const fail = (text: string): Reply => ({
 
 // ---- Who is calling, and which courses are theirs? --------------------------
 
-// `enrolled` = courses the learner has (bought, granted, or admin). `trial` = published courses they may
-// only sample: lessons 1 to FREE_TRIAL_LAST_LESSON are free, the rest needs an enrollment.
+// `enrolled` = courses the learner has (through a subscription plan, a grant, an earlier purchase, or admin). `trial` = published courses they may
+// only sample: lessons 1 to FREE_TRIAL_LAST_LESSON are free, the rest needs a subscription plan that covers the course.
 type Caller = { userId: string; enrolled: string[]; trial: string[] };
 
 // "bad_token" = a token WAS sent but is no good: expired, altered, from before the database was reset, or its learner
@@ -81,6 +84,7 @@ type Caller = { userId: string; enrolled: string[]; trial: string[] };
 // instead of staying "connected" with a token that can never work. Plain null = no token, or no course access.
 async function authenticateCaller(
   req: Request,
+  category: string,
 ): Promise<Caller | "bad_token" | null> {
   // The only credential is an OAuth access token, issued by our own OAuth server when the learner
   // signs in and clicks Allow. Its signature, issuer, audience and expiry are checked (see betterAuth.ts).
@@ -90,38 +94,23 @@ async function authenticateCaller(
     return /^bearer\s+\S/i.test(req.headers.get("authorization") ?? "")
       ? "bad_token"
       : null;
-  const userId = user.id;
-
-  // Testing: an admin has every course open, free, published or not. No enrollment row is needed or written.
-  if (isAdminUser(user, getEnv().ADMIN_EMAILS)) {
-    const { data: all } = await db.from("courses").select("id");
-    const ids = (all ?? []).map((r: { id: string }) => r.id);
-    return ids.length ? { userId, enrolled: ids, trial: [] } : null;
-  }
-
-  const { data: rows } = await db
-    .from("enrollments")
-    .select("course_id, expires_at")
-    .eq("user_id", userId)
-    .eq("status", "active");
-  // A course whose access period has ended is closed for the AI app too (checked here on every request).
-  const now = Date.now();
-  const enrolled = (rows ?? [])
-    .filter((r: { expires_at: string | null }) => !isExpired(r.expires_at, now))
-    .map((r: { course_id: string }) => r.course_id);
-
-  // Free trial: every published course the learner does not own yet, for its first lessons only.
-  const { data: pub, error } = await db
-    .from("courses")
-    .select("id")
-    .eq("published", true);
+  // Which courses are open to this learner is decided in access.ts, the same place the website asks.
+  const access = await loadAccess(user);
+  if (!access) return null;
+  // Each category has its own MCP server (/<category>/mcp): it shows only the courses of that category. Everything
+  // the tools do starts from these two lists, so a course of another category is "not enrolled" here.
+  const { data: rows, error } = await db.from("courses").select("id, category");
   if (error) throw new Error(error.message);
-  const trial = (pub ?? [])
-    .map((r: { id: string }) => r.id)
-    .filter((id: string) => !enrolled.includes(id));
-  if (enrolled.length === 0 && trial.length === 0) return null;
-
-  return { userId, enrolled, trial };
+  const inCategory = new Set(
+    (rows ?? [])
+      .filter((r: { category: string }) => r.category === category)
+      .map((r: { id: string }) => r.id),
+  );
+  const enrolled = access.enrolled.filter((id) => inCategory.has(id));
+  const trial = access.trial.filter((id) => inCategory.has(id));
+  return enrolled.length || trial.length
+    ? { userId: user.id, enrolled, trial }
+    : null;
 }
 
 // ---- Data helpers ----------------------------------------------------------
@@ -461,10 +450,10 @@ function buildHandler({ userId, enrolled, trial }: Caller) {
     !enrolled.includes(course) && trial.includes(course);
   // Trial learners may not go past the free lessons. Same message everywhere, so the AI can tell the learner kindly.
   const paidOnly = (course: string, lesson: number): Reply | null =>
-    onTrial(course) && !isFreeLesson(lesson)
+    lessonAccess({ enrolled, trial }, course, lesson) === "paid_only"
       ? fail(
           `That lesson is not part of the free trial (the free trial covers only the first ${FREE_TRIAL_LESSONS} lessons of this course). ` +
-            `Tell the learner kindly that they can unlock the rest by enrolling in this course on the course website, and recommend that they go and buy the course to carry on, ` +
+            `Tell the learner kindly that they can unlock the rest by subscribing to a plan that includes this course (the plans are on the Pricing page of the course website), and recommend that they subscribe to carry on, ` +
             `then offer to continue with the free lessons. Refer to lessons by their name, never by their number.`,
         )
       : null;
@@ -572,7 +561,7 @@ function buildHandler({ userId, enrolled, trial }: Caller) {
       const list = (courses ?? [])
         .map(
           (c: { id: string; title: string; description: string }) =>
-            `- ${c.id}: ${c.title} [${count(done, c.id)} of ${count(lessons, c.id)} lessons done]${trial.includes(c.id) ? ` [FREE TRIAL: the first ${FREE_TRIAL_LESSONS} lessons only. The rest needs enrollment on the course website]` : ""}\n  ${c.description}${goalLine(c.id)}${resumeLine(c.id)}${folderLine(c.id)}`,
+            `- ${c.id}: ${c.title} [${count(done, c.id)} of ${count(lessons, c.id)} lessons done]${trial.includes(c.id) ? ` [FREE TRIAL: the first ${FREE_TRIAL_LESSONS} lessons only. The rest needs a subscription plan that includes this course, from the Pricing page of the course website]` : ""}\n  ${c.description}${goalLine(c.id)}${resumeLine(c.id)}${folderLine(c.id)}`,
         )
         .join("\n");
       return ok(
@@ -664,7 +653,7 @@ function buildHandler({ userId, enrolled, trial }: Caller) {
                 ? `, stopped at step ${stopped.step} of ${stopped.total}${stopped.phase && !gates.off ? `, phase: ${stopped.phase}` : ""}`
                 : "";
             if (onTrial(args.course) && !isFreeLesson(l.number))
-              return `${l.title} [not in the free trial: enroll to unlock]`;
+              return `${l.title} [not in the free trial: subscribe to unlock]`;
             return `${l.title} [${label[states.get(l.number)!]}${where}]`;
           })
           .join("\n"),
@@ -1317,7 +1306,7 @@ function buildHandler({ userId, enrolled, trial }: Caller) {
         (next === undefined
           ? "That was the last lesson."
           : `Next lesson: "${nameIn(pos, next)}". When the learner is ready, call open_lesson with just the course.`);
-      // The last free lesson is done: say so, and recommend buying the course, so the learner is not surprised by the next refusal.
+      // The last free lesson is done: say so, and recommend subscribing, so the learner is not surprised by the next refusal.
       if (onTrial(args.course) && number === FREE_TRIAL_LAST_LESSON) {
         const { data: course } = await db
           .from("courses")
@@ -1329,12 +1318,12 @@ function buildHandler({ userId, enrolled, trial }: Caller) {
         return ok(
           `${saved}\n\n[FREE TRIAL COMPLETE. This was the last free lesson of ${name}. Do these three things, in the learner's own language, in a warm and short way: ` +
             `(1) Congratulate the learner in one or two sentences and say in a sentence what their agent can do now. ` +
-            `(2) RECOMMEND the full course clearly: tell them to go and buy ${name} to carry on (they can enroll on the course website, and their progress so far is kept). ` +
+            `(2) RECOMMEND subscribing clearly: tell them to subscribe to a plan that includes ${name} to carry on (the plans are on the Pricing page of the course website, and their progress so far is kept). ` +
             `Say in two or three short sentences why it is worth it: the rest of the lessons build the other parts of the agent they have just started` +
             (c?.description
               ? ` (what the course covers, from its description: ${c.description})`
               : "") +
-            `. Never invent a price, a discount, a deadline or a promise. ` +
+            `. Never invent a plan name, a price, a discount, a deadline or a promise. ` +
             `(3) Do not try to open the next lesson, and do not push again if they say not now: offer to answer questions or to go over a free lesson again.]`,
         );
       }
@@ -1549,21 +1538,42 @@ function buildHandler({ userId, enrolled, trial }: Caller) {
 }
 
 // ---- HTTP entry ------------------------------------------------------------
-// Cloudflare sends /mcp and everything under it here (functions/mcp/[[path]].ts).
+// Cloudflare sends /<category>/mcp (and the old /mcp) and everything under them here (functions/[category]/mcp/[[path]].ts).
 
 const app = new Hono();
 
 // Tells OAuth-capable apps (Claude website, ChatGPT...) where to sign in.
 // The sign-in server is our own, at /api/auth (Better Auth); the consent page is on the website.
 const origin = (req: Request) => new URL(req.url).origin;
-const resourceUrl = (req: Request) => `${origin(req)}/mcp`;
-const metadataUrl = (req: Request) =>
-  `${origin(req)}/.well-known/oauth-protected-resource/mcp`;
+const notFound = () =>
+  jsonResponse({ error: "There is no MCP server at this address." }, 404);
+// Which MCP address is this request about? /developer/mcp (also /developer/mcp/anything) or the old /mcp.
+const routeOf = (req: Request) => mcpRoute(new URL(req.url).pathname);
+const resourceUrl = (req: Request, route: McpRoute) =>
+  `${origin(req)}${route.resourcePath}`;
+const metadataUrl = (req: Request, route: McpRoute) =>
+  `${origin(req)}/.well-known/oauth-protected-resource${route.resourcePath}`;
 
-export const protectedResourceMetadata = (req: Request) =>
+// The sign-in discovery document (RFC 9728) of ONE MCP address. It is served at
+//   /.well-known/oauth-protected-resource/<category>/mcp   (the standard place)
+//   /<category>/mcp/.well-known/oauth-protected-resource
+// and /.well-known/oauth-protected-resource alone describes the default category.
+export const protectedResourceMetadata = (req: Request) => {
+  const path = new URL(req.url).pathname;
+  const prefix = "/.well-known/oauth-protected-resource";
+  const own = path.startsWith(prefix)
+    ? path.slice(prefix.length)
+    : path.replace(/\/\.well-known\/oauth-protected-resource$/, "");
+  const route =
+    own === "" || own === "/" ? mcpRoute(LEGACY_MCP_PATH) : mcpRoute(own);
+  if (!route) return notFound();
+  return protectedResourceFor(req, route);
+};
+
+const protectedResourceFor = (req: Request, route: McpRoute) =>
   new Response(
     JSON.stringify({
-      resource: resourceUrl(req),
+      resource: resourceUrl(req, route),
       authorization_servers: [`${origin(req)}/api/auth`],
       bearer_methods_supported: ["header"],
       resource_name: "Course of AI",
@@ -1583,12 +1593,14 @@ const MAX_BODY_BYTES = 64_000;
 
 const serve = async (c: { req: { raw: Request } }) => {
   const req = c.req.raw;
+  const route = routeOf(req);
+  if (!route) return notFound();
   // Cheap check first, before any sign-in call: a body that says it is huge is refused at once.
   if (Number(req.headers.get("content-length") ?? 0) > MAX_BODY_BYTES)
     return jsonResponse({ error: "Request too large." }, 413);
   let caller: Caller | "bad_token" | null;
   try {
-    caller = await authenticateCaller(req);
+    caller = await authenticateCaller(req, route.category);
   } catch (e) {
     if (!(e instanceof AuthThrottled)) throw e;
     return jsonResponse(
@@ -1605,11 +1617,11 @@ const serve = async (c: { req: { raw: Request } }) => {
     return jsonResponse(
       {
         error:
-          "Sign in required, or no active enrollment. Enroll on the course website, then connect again.",
+          "Sign in required, or no active subscription. Subscribe to a plan on the course website, then connect again.",
       },
       401,
       {
-        "WWW-Authenticate": `Bearer realm="ai-courses", resource_metadata="${metadataUrl(req)}"`,
+        "WWW-Authenticate": `Bearer realm="ai-courses", resource_metadata="${metadataUrl(req, route)}"`,
       },
     );
   }
@@ -1620,7 +1632,7 @@ const serve = async (c: { req: { raw: Request } }) => {
       {
         "WWW-Authenticate":
           `Bearer realm="ai-courses", error="invalid_token", ` +
-          `error_description="The access token is expired, revoked or unknown", resource_metadata="${metadataUrl(req)}"`,
+          `error_description="The access token is expired, revoked or unknown", resource_metadata="${metadataUrl(req, route)}"`,
       },
     );
   }
@@ -1648,7 +1660,15 @@ const serve = async (c: { req: { raw: Request } }) => {
       body: text,
     });
   }
-  const answer = await buildHandler(caller)(forward);
+  // The professional category has its own tools and teaching rules (proMcp.ts).
+  // The ml-dl-engineer category has its own tools and teaching rules too (mlMcp.ts).
+  const build =
+    route.category === "professional"
+      ? buildProHandler
+      : route.category === "ml-dl-engineer"
+        ? buildMlHandler
+        : buildHandler;
+  const answer = await build(caller)(forward);
   // Whatever the MCP library answers, keep the answer from being sniffed or cached by a shared cache.
   const out = new Response(answer.body, answer);
   for (const [k, v] of Object.entries(API_HEADERS))
@@ -1659,8 +1679,14 @@ const serve = async (c: { req: { raw: Request } }) => {
 app.get("/mcp/.well-known/oauth-protected-resource", (c) =>
   protectedResourceMetadata(c.req.raw),
 );
+app.get("/:category/mcp/.well-known/oauth-protected-resource", (c) =>
+  protectedResourceMetadata(c.req.raw),
+);
+// The old address /mcp keeps working (it means the default category), so apps that connected before categories still do.
 app.all("/mcp", serve);
 app.all("/mcp/*", serve);
+app.all("/:category/mcp", serve);
+app.all("/:category/mcp/*", serve);
 
 export async function handleMcp(req: Request, env: Env): Promise<Response> {
   setEnv(env);

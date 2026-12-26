@@ -1,0 +1,437 @@
+{
+ "t": "Connect Tools With Care",
+ "sub": "Remove access when you no longer need it.",
+ "min": 5,
+ "learn": [
+  "Connect: Link my mail",
+  "Permission: Read or send?",
+  "Least: Only needed"
+ ],
+ "ml": [
+  "Context",
+  "Clarity",
+  "Risk"
+ ],
+ "N": {
+  "b0": [
+   70,
+   160,
+   "o",
+   "Connect",
+   "yel"
+  ],
+  "b1": [
+   220,
+   160,
+   "lock",
+   "Permission",
+   "blue"
+  ],
+  "b2": [
+   370,
+   160,
+   "p",
+   "Least",
+   "org"
+  ],
+  "b3": [
+   520,
+   160,
+   "cross",
+   "Remove",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Connect",
+   "p": "A connector lets the AI reach another app you use.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Link my mail",
+    ""
+   ],
+   "m": [
+    "Low",
+    "Low",
+    "High"
+   ],
+   "src": "A connector lets the AI reach another app you use.",
+   "d": "A connector lets the AI reach another app you use.",
+   "dsrc": [
+    "A connector lets the AI reach another app you use."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "Suresh connects his mail to an AI app and clicks Allow without reading.",
+     "src": [
+      "Suresh connects his mail to an AI app and clicks Allow without reading."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "What connectors do. Claude Academy says connectors let Claude reach tools and data you already use. Depending on what you allow, it can search files, read documents, create content or change records.",
+      "Open standard. Connectors run on the Model Context Protocol, called MCP, an open standard that developers can use for any tool."
+     ],
+     "src": [
+      "What connectors do. Claude Academy says connectors let Claude reach tools and data you already use. Depending on what you allow, it can search files, read documents, create content or change records.",
+      "Open standard. Connectors run on the Model Context Protocol, called MCP, an open standard that developers can use for any tool."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Method. Before you allow: write down what the task needs, then check the permission list against it.",
+      "Worked example (made up). Suresh wants a summary of one email thread. He picks read access to mail only, not send or delete. After the task, he disconnects."
+     ],
+     "src": [
+      "Method. Before you allow: write down what the task needs, then check the permission list against it.",
+      "Worked example (made up). Suresh wants a summary of one email thread. He picks read access to mail only, not send or delete. After the task, he disconnects."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Permission",
+   "p": "Read what it may see and what it may change.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Read or send?",
+    ""
+   ],
+   "m": [
+    "Some",
+    "Fair",
+    "Medium"
+   ],
+   "src": "Read what it may see and what it may change.",
+   "d": "Read what it may see and what it may change.",
+   "dsrc": [
+    "Read what it may see and what it may change."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Setup steps. Pick the connector, click Connect, sign in on the service's own page, read the permissions Claude asks for, allow them and test with a simple question.",
+      "Same access as you. Claude can only see data that your own account can see. Each connector asks only for what it needs, and you can switch off single permissions."
+     ],
+     "src": [
+      "Setup steps. Pick the connector, click Connect, sign in on the service's own page, read the permissions Claude asks for, allow them and test with a simple question.",
+      "Same access as you. Claude can only see data that your own account can see. Each connector asks only for what it needs, and you can switch off single permissions."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Common mistake. Clicking Allow on everything to save time.",
+      "Ask yourself. Could the AI change or send something with this permission? Do I want that?"
+     ],
+     "src": [
+      "Common mistake. Clicking Allow on everything to save time.",
+      "Ask yourself. Could the AI change or send something with this permission? Do I want that?"
+     ]
+    },
+    {
+     "h": "The demo",
+     "li": [
+      "Weak: Connect everything.",
+      "Strong: Before I connect, make me a short list of questions to check: what can it read, what can it change, who allows it, and how do I remove it?"
+     ],
+     "src": [
+      "Weak: Connect everything.",
+      "Strong: Before I connect, make me a short list of questions to check: what can it read, what can it change, who allows it, and how do I remove it?"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Least",
+   "p": "Give only the access the task needs.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Only needed",
+    ""
+   ],
+   "m": [
+    "Good",
+    "Clear",
+    "Lower"
+   ],
+   "src": "Give only the access the task needs.",
+   "d": "Give only the access the task needs.",
+   "dsrc": [
+    "Give only the access the task needs."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Disconnect. You can disconnect at any time, in Claude settings or in the other service's security settings."
+     ],
+     "src": [
+      "Disconnect. You can disconnect at any time, in Claude settings or in the other service's security settings."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Red flags. A request for more access than the task needs, or an unknown connector.",
+      "Variation: shared files. Connect one folder rather than the whole drive, if the tool allows it."
+     ],
+     "src": [
+      "Red flags. A request for more access than the task needs, or an unknown connector.",
+      "Variation: shared files. Connect one folder rather than the whole drive, if the tool allows it."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Look at the permissions of one connector without using real company data. If your company blocks it, review the sample screen text. Save what it can read and change.",
+     "src": [
+      "Your turn: Look at the permissions of one connector without using real company data. If your company blocks it, review the sample screen text. Paste what it can read and change."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: Reading and changing are different risks.",
+     "src": [
+      "Hint if stuck: Reading and changing are different risks."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Remove",
+   "p": "Remove access when you no longer need it.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Disconnect",
+    ""
+   ],
+   "m": [
+    "Strong",
+    "Clear",
+    "Low"
+   ],
+   "src": "Remove access when you no longer need it.",
+   "d": "Remove access when you no longer need it.",
+   "dsrc": [
+    "Remove access when you no longer need it."
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Custom connectors. A custom connector needs the same care as a skill: install only from sources you trust."
+     ],
+     "src": [
+      "Custom connectors. A custom connector needs the same care as a skill: install only from sources you trust."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Mini-exercise. List the apps you use. Mark the one connection that would save you most time and the access it really needs.",
+      "Checklist. Task needs, permissions read, least access, test, remove when done."
+     ],
+     "src": [
+      "Mini-exercise. List the apps you use. Mark the one connection that would save you most time and the access it really needs.",
+      "Checklist. Task needs, permissions read, least access, test, remove when done."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "Read and change access were listed",
+      "Company permission was considered",
+      "The way to remove it was found"
+     ],
+     "src": [
+      "Read and change access were listed",
+      "Company permission was considered",
+      "The way to remove it was found"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: your permission checklist.",
+     "src": [
+      "Keep in your work kit: your permission checklist."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "What is the best habit before clicking Allow?",
+   "o": [
+    "Allow everything to save time",
+    "Ignore it, it cannot matter",
+    "Read what the connector may see and change"
+   ],
+   "ok": 2,
+   "why": "Permissions decide what can happen."
+  },
+  {
+   "q": "What does least access mean?",
+   "o": [
+    "Give only what the task needs",
+    "Allow everything once",
+    "Share your login"
+   ],
+   "ok": 0,
+   "why": "Give only what the task needs."
+  }
+ ],
+ "sk": {
+  "tpl": "gate",
+  "N": [
+   [
+    "Connect",
+    "yel",
+    "Link my mail"
+   ],
+   [
+    "Permission",
+    "blue",
+    "Read or send?"
+   ],
+   [
+    "Least",
+    "org",
+    "Only needed"
+   ],
+   [
+    "Remove",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Link my mail",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Read or send?",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Only needed",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2,
+     3
+    ],
+    "pk": [
+     2,
+     3
+    ],
+    "tag": [
+     3,
+     "Disconnect",
+     ""
+    ]
+   }
+  ]
+ }
+}

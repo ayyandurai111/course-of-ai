@@ -1,0 +1,435 @@
+{
+ "t": "Your Work, With an AI Helper",
+ "sub": "When you give your own facts, the answer can fit your work.",
+ "min": 5,
+ "learn": [
+  "Short ask: write status email",
+  "No facts: Which projects?",
+  "Guesses: I will fill the gaps"
+ ],
+ "ml": [
+  "Context",
+  "Clarity",
+  "Risk"
+ ],
+ "N": {
+  "b0": [
+   70,
+   160,
+   "q",
+   "Short ask",
+   "yel"
+  ],
+  "b1": [
+   220,
+   160,
+   "broken",
+   "No facts",
+   "blue"
+  ],
+  "b2": [
+   370,
+   160,
+   "m",
+   "Guesses",
+   "org"
+  ],
+  "b3": [
+   520,
+   160,
+   "d",
+   "Your facts",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Short ask",
+   "p": "Meena gave the AI only a few words.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "write status email",
+    ""
+   ],
+   "m": [
+    "Low",
+    "Low",
+    "High"
+   ],
+   "src": "Meena gave the AI only a few words.",
+   "d": "Meena gave the AI only a few words.",
+   "dsrc": [
+    "Meena gave the AI only a few words."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "Meena sends her manager a status email every Monday. One day she types \"write status email\" into an AI chat. She gets a neat email about work she never did.",
+     "src": [
+      "Meena sends her manager a status email every Monday. One day she types \"write status email\" into an AI chat. She gets a neat email about work she never did."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "Four skills. The Claude Academy course on AI Fluency is built on four skills: Delegation, Description, Discernment and Diligence. Together they are called the 4D framework.",
+      "Safe and smart. The course says AI Fluency means using AI in ways that are effective, efficient, ethical and safe. It is more than writing good prompts."
+     ],
+     "src": [
+      "Four skills. The Claude Academy course on AI Fluency is built on four skills: Delegation, Description, Discernment and Diligence. Together they are called the 4D framework.",
+      "Safe and smart. The course says AI Fluency means using AI in ways that are effective, efficient, ethical and safe. It is more than writing good prompts."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Method. Before you type, write one line for each fact the AI cannot know: who the reader is, what happened this week, and what format you want.",
+      "Worked example (made up). Meena's weekly email needs three facts: the Atlas project is two days late, the vendor call moved to Thursday, and her manager likes five lines. With those, the AI writes about her week, not an invented one."
+     ],
+     "src": [
+      "Method. Before you type, write one line for each fact the AI cannot know: who the reader is, what happened this week, and what format you want.",
+      "Worked example (made up). Meena's weekly email needs three facts: the Atlas project is two days late, the vendor call moved to Thursday, and her manager likes five lines. With those, the AI writes about her week, not an invented one."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "No facts",
+   "p": "The AI did not know her projects, her manager or last week.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Which projects?",
+    ""
+   ],
+   "m": [
+    "Some",
+    "Fair",
+    "Medium"
+   ],
+   "src": "The AI did not know her projects, her manager or last week.",
+   "d": "The AI did not know her projects, her manager or last week.",
+   "dsrc": [
+    "The AI did not know her projects, her manager or last week."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Three ways. The course names three ways to work with AI. Automation means AI does a set task you describe. Augmentation means you and the AI think and work as partners. Agency means you guide the AI to act on its own for you."
+     ],
+     "src": [
+      "Three ways. The course names three ways to work with AI. Automation means AI does a set task you describe. Augmentation means you and the AI think and work as partners. Agency means you guide the AI to act on its own for you."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Common mistake. Reading the neat first answer and sending it. A smooth email can still describe work that never happened.",
+      "Ask yourself. For each sentence in the answer: did I give this fact, or did the AI add it?"
+     ],
+     "src": [
+      "Common mistake. Reading the neat first answer and sending it. A smooth email can still describe work that never happened.",
+      "Ask yourself. For each sentence in the answer: did I give this fact, or did the AI add it?"
+     ]
+    },
+    {
+     "h": "The demo",
+     "li": [
+      "Weak: write status email",
+      "Strong: Write a Monday status email to my manager. Done: new joiner guide draft. Pending: laptop approval. Keep it under 80 words."
+     ],
+     "src": [
+      "Weak: write status email",
+      "Strong: Write a Monday status email to my manager. Done: new joiner guide draft. Pending: laptop approval. Keep it under 80 words."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Guesses",
+   "p": "So it filled the gaps with guesses.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "I will fill the gaps",
+    ""
+   ],
+   "m": [
+    "Good",
+    "Clear",
+    "Lower"
+   ],
+   "src": "So it filled the gaps with guesses.",
+   "d": "So it filled the gaps with guesses.",
+   "dsrc": [
+    "So it filled the gaps with guesses."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "All four apply. The course says all four skills apply to each of the three ways of working. You never get to skip judging the result."
+     ],
+     "src": [
+      "All four apply. The course says all four skills apply to each of the three ways of working. You never get to skip judging the result."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Red flags. Stop if the answer names a project, a person or a date you never typed. Those are guesses.",
+      "Variation: meeting notes. Paste your own rough notes and ask the AI only to tidy them. Tell it not to add anything that is not in the notes."
+     ],
+     "src": [
+      "Red flags. Stop if the answer names a project, a person or a date you never typed. Those are guesses.",
+      "Variation: meeting notes. Paste your own rough notes and ask the AI only to tidy them. Tell it not to add anything that is not in the notes."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Think of one thing you write every week. Open a new chat with no earlier messages, ask for it the way you would today, and save the prompt and answer as \"My Before\".",
+     "src": [
+      "Your turn: Think of one thing you write every week. Open a new chat without this course connected, ask for it the way you would today, and save the prompt and answer as \"My Before\". Paste both here."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: No idea? Use the sample notes.",
+     "src": [
+      "Hint if stuck: No idea? Use the sample notes."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Your facts",
+   "p": "When you give your own facts, the answer can fit your work.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Now I can help",
+    ""
+   ],
+   "m": [
+    "Strong",
+    "Clear",
+    "Low"
+   ],
+   "src": "When you give your own facts, the answer can fit your work.",
+   "d": "When you give your own facts, the answer can fit your work.",
+   "dsrc": [
+    "When you give your own facts, the answer can fit your work."
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Made by teachers. Two professors, Rick Dakan and Joseph Feller, developed the framework with Anthropic. The free course has 14 lessons."
+     ],
+     "src": [
+      "Made by teachers. Two professors, Rick Dakan and Joseph Feller, developed the framework with Anthropic. The free course has 14 lessons."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Mini-exercise. Pick one message you write every week. List three facts only you know about it. Then ask the AI for a draft using only those facts.",
+      "Checklist. Facts given, reader named, format named, and one person (you) who reads the result before it is sent."
+     ],
+     "src": [
+      "Mini-exercise. Pick one message you write every week. List three facts only you know about it. Then ask the AI for a draft using only those facts.",
+      "Checklist. Facts given, reader named, format named, and one person (you) who reads the result before it is sent."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "A real weekly task was used",
+      "The prompt and answer are both saved",
+      "Only made-up names and numbers are used"
+     ],
+     "src": [
+      "A real weekly task was used",
+      "The prompt and answer are both saved",
+      "Only made-up names and numbers are used"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: the My Before note.",
+     "src": [
+      "Keep in your work kit: the My Before note."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Why did Meena get an email about work she never did?",
+   "o": [
+    "The AI was switched off",
+    "The AI did not have her facts, so it guessed",
+    "Her email was too long"
+   ],
+   "ok": 1,
+   "why": "Without facts the AI writes what usually appears in such emails."
+  },
+  {
+   "q": "Why should you save a \"before\" attempt?",
+   "o": [
+    "To send it to your manager",
+    "To stop using AI",
+    "To compare it at the end"
+   ],
+   "ok": 2,
+   "why": "To compare it at the end."
+  }
+ ],
+ "sk": {
+  "tpl": "stairs",
+  "N": [
+   [
+    "Short ask",
+    "yel",
+    "write status email"
+   ],
+   [
+    "No facts",
+    "blue",
+    "Which projects?"
+   ],
+   [
+    "Guesses",
+    "org",
+    "I will fill the gaps"
+   ],
+   [
+    "Your facts",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "write status email",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Which projects?",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "I will fill the gaps",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2,
+     3
+    ],
+    "pk": [
+     2,
+     3
+    ],
+    "tag": [
+     3,
+     "Now I can help",
+     ""
+    ]
+   }
+  ]
+ }
+}

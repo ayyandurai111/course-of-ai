@@ -1,0 +1,508 @@
+{
+ "t": "Transfer Learning",
+ "sub": "Reuse what a model already learned",
+ "min": 12,
+ "learn": [
+  "Pretrained model",
+  "Freezing",
+  "Fine-tuning"
+ ],
+ "ml": [
+  "Frozen",
+  "Trained",
+  "Share"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "d",
+   "Reuse",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "m",
+   "Head",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "lock",
+   "Freeze",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "q",
+   "Limits",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "star",
+   "Used",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "a",
+   "Calculate",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "The idea",
+   "p": "Transfer learning starts from a model trained on a large dataset and adapts it to your task.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Do not start from zero",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Transfer learning starts from a model trained on a large dataset and adapts it to your task.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Large dataset",
+     "Pretrained model",
+     "Your small dataset"
+    ]
+   },
+   "deep": [
+    {
+     "h": "The idea",
+     "p": "Transfer learning starts from a model trained on a large dataset and adapts it to your task. Early layers have learned general patterns such as edges, which are useful again."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "Replace the head",
+   "p": "The head is the last layer that gives the classes.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "A new last layer",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "The head is the last layer that gives the classes.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Backbone",
+     "Old head removed",
+     "New head: 2 classes"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Replace the head",
+     "p": "The head is the last layer that gives the classes. We remove the old head and add one for our classes, for example 2: damaged and fine."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "Freeze first, then fine-tune",
+   "p": "Freezing means the old weights do not change.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Head first",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Freezing means the old weights do not change.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Step 1",
+      "l": [
+       "Freeze backbone"
+      ],
+      "a": "Train head",
+      "c": "yel"
+     },
+     {
+      "h": "Step 2",
+      "l": [
+       "Unfreeze top layers"
+      ],
+      "a": "Small rate",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Freeze first, then fine-tune",
+     "p": "Freezing means the old weights do not change. First train only the new head, then unfreeze some later layers and train them with a small learning rate."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "When it helps less",
+   "p": "It helps less when your data looks very different from the original data.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "Check on your data",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "It helps less when your data looks very different from the original data.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Similar data",
+      "l": [
+       "Photos to photos"
+      ],
+      "a": "Helps a lot",
+      "c": "yel"
+     },
+     {
+      "h": "Different data",
+      "l": [
+       "Photos to radar"
+      ],
+      "a": "Test carefully",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "When it helps less",
+     "p": "It helps less when your data looks very different from the original data. Keep a test set of your own, and prepare inputs the same way the pretrained model expects."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "Transfer learning is used in product inspection, medical images and text classification.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "Small datasets",
+    ""
+   ],
+   "m": [
+    "11 million",
+    "1026",
+    "very small"
+   ],
+   "src": "Transfer learning is used in product inspection, medical images and text classification.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Download",
+     "New head",
+     "Train",
+     "Evaluate"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "Transfer learning is used in product inspection, medical images and text classification."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Size of the new head",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "11 million",
+    "1026",
+    "very small"
+   ],
+   "src": "Weights: 512 × 2 = 1024",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Head",
+      "cols": [
+       "part",
+       "count"
+      ],
+      "rows": [
+       [
+        "weights",
+        1024
+       ],
+       [
+        "biases",
+        2
+       ],
+       [
+        "total",
+        1026
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Size of the new head",
+     "li": [
+      "Weights: 512 × 2 = 1024",
+      "Biases: 2",
+      "Total: 1024 + 2 = 1026",
+      "A ResNet-18 backbone has about 11 million numbers, which stay frozen in step 1"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The formula",
+   "p": "Count one weight for every input and class pair, then one bias per class.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "One line, same steps",
+    ""
+   ],
+   "m": [
+    "11 million",
+    "1026",
+    "very small"
+   ],
+   "src": "N = d × c + c.",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "N",
+      "rhs": "d × c + c"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "N = trainable numbers. 1026.",
+      "d = inputs to the head. 512.",
+      "c = classes. 2."
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Count one weight for every input and class pair, then one bias per class."
+    }
+   ]
+  },
+  {
+   "t": "Formula explanation",
+   "p": "One line for each symbol, with the lesson numbers.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Open each symbol",
+    ""
+   ],
+   "m": [
+    "11 million",
+    "1026",
+    "very small"
+   ],
+   "src": "N = number of trainable numbers.",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "N",
+      "n": "number of trainable numbers",
+      "d": "How many parameters training will change in the new head. Here N = 1,026"
+     },
+     {
+      "s": "d",
+      "n": "inputs to the head",
+      "d": "The size of the vector the frozen backbone passes on. Here d = 512"
+     },
+     {
+      "s": "c",
+      "n": "classes",
+      "d": "How many categories the new head separates. Here c = 2"
+     },
+     {
+      "s": "d × c",
+      "n": "weights",
+      "d": "One weight for every pair of input and class. 512 × 2 = 1,024"
+     },
+     {
+      "s": "+ c",
+      "n": "biases",
+      "d": "One bias for each class. Here 2, so N = 1,024 + 2 = 1,026"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "N = number of trainable numbers. How many parameters training will change in the new head. Here N = 1,026",
+      "d = inputs to the head. The size of the vector the frozen backbone passes on. Here d = 512",
+      "c = classes. How many categories the new head separates. Here c = 2",
+      "d × c = weights. One weight for every pair of input and class. 512 × 2 = 1,024",
+      "+ c = biases. One bias for each class. Here 2, so N = 1,024 + 2 = 1,026"
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Count one weight for every input and class pair, then one bias per class."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "A head with 512 inputs and 3 classes has how many numbers, with bias?",
+   "o": [
+    "1536",
+    "1539",
+    "515",
+    "1024"
+   ],
+   "ok": 1,
+   "why": "512 × 3 + 3 = 1539."
+  },
+  {
+   "q": "Why a small rate when fine-tuning?",
+   "o": [
+    "To load faster",
+    "To save disk",
+    "To avoid destroying learned weights",
+    "To add classes"
+   ],
+   "ok": 2,
+   "why": "Large steps erase knowledge."
+  },
+  {
+   "q": "A frozen layer",
+   "o": [
+    "outputs zero",
+    "is random",
+    "is deleted",
+    "does not change in training"
+   ],
+   "ok": 3,
+   "why": "Its weights stay fixed."
+  }
+ ]
+}

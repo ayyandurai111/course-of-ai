@@ -1,0 +1,443 @@
+{
+ "t": "An HR Project",
+ "sub": "A project keeps the files and instructions you reuse in one place, and each chat you start there uses them.",
+ "min": 5,
+ "learn": [
+  "Files: PDF, DOCX, CSV and more",
+  "Instructions: Apply to every chat",
+  "Keep current: Review often"
+ ],
+ "ml": [
+  "Files",
+  "Rules",
+  "Example"
+ ],
+ "N": {
+  "b0": [
+   70,
+   160,
+   "d",
+   "Files",
+   "yel"
+  ],
+  "b1": [
+   220,
+   160,
+   "p",
+   "Rules",
+   "blue"
+  ],
+  "b2": [
+   370,
+   160,
+   "o",
+   "Example",
+   "org"
+  ],
+  "b3": [
+   520,
+   160,
+   "g",
+   "Keep fresh",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Files",
+   "p": "You can upload various file types including PDF, DOCX, CSV, TXT, HTML, and more.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Upload the files you reuse",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Open",
+    "Open"
+   ],
+   "src": "You can upload various file types including PDF, DOCX, CSV, TXT, HTML, and more.",
+   "d": "You can upload various file types including PDF, DOCX, CSV, TXT, HTML, and more.",
+   "dsrc": [
+    "You can upload various file types including PDF, DOCX, CSV, TXT, HTML, and more."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "A sample project in the Claude guide is a \"Job description generator\": Work with Claude to draft job descriptions that reflect your team's actual work and culture. For HR, the ChatGPT guide lists: Create onboarding playbooks, draft policies with legal, collaborate on employee comms",
+     "src": [
+      "A sample project in the Claude guide is a \"Job description generator\": Work with Claude to draft job descriptions that reflect your team's actual work and culture. For HR, the ChatGPT guide lists: Create onboarding playbooks, draft policies with legal, collaborate on employee comms"
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "Ongoing work. Projects are particularly valuable when you're working on something ongoing—not just a one-off question.",
+      "Same background. Centralize all instructions, files, and context so the model has the same background your whole team does."
+     ],
+     "src": [
+      "Ongoing work. Projects are particularly valuable when you're working on something ongoing—not just a one-off question.",
+      "Same background. Centralize all instructions, files, and context so the model has the same background your whole team does."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Why a project. Without one, you re-explain your company, tone and rules in every chat. A project stores that once, so each new chat starts informed.",
+      "What to put inside. Short company background, tone-of-voice notes, templates you reuse, and standing instructions such as \"never include real names; flag anything legal for expert review\".",
+      "What to keep out. Real employee records, passwords, anything you would not email to an outsider."
+     ],
+     "src": [
+      "Why a project. Without one, you re-explain your company, tone and rules in every chat. A project stores that once, so each new chat starts informed.",
+      "What to put inside. Short company background, tone-of-voice notes, templates you reuse, and standing instructions such as \"never include real names; flag anything legal for expert review\".",
+      "What to keep out. Real employee records, passwords, anything you would not email to an outsider."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Rules",
+   "p": "Think of instructions as programming Claude's behavior for this project.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Program Claude's behavior",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Open"
+   ],
+   "src": "Think of instructions as programming Claude's behavior for this project.",
+   "d": "Think of instructions as programming Claude's behavior for this project.",
+   "dsrc": [
+    "Think of instructions as programming Claude's behavior for this project."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "What a project is. The Claude Help Center says a project is a workspace with its own chat history and knowledge base. It can also have instructions that shape the answers.",
+      "Plans. The same page says projects are open to all users, including free accounts, which can make up to five. Sharing is for Team and Enterprise plans only."
+     ],
+     "src": [
+      "What a project is. The Claude Help Center says a project is a workspace with its own chat history and knowledge base. It can also have instructions that shape the answers.",
+      "Plans. The same page says projects are open to all users, including free accounts, which can make up to five. Sharing is for Team and Enterprise plans only."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Worked example (made up). Project \"Hiring Q1\". Files: role template, interview-question style guide. Instruction: \"Write in simple English. Ask me for missing details before drafting.\"",
+      "Keep it tidy. One project per workstream (hiring, onboarding, policy). Review the files every few months and remove outdated ones."
+     ],
+     "src": [
+      "Worked example (made up). Project \"Hiring Q1\". Files: role template, interview-question style guide. Instruction: \"Write in simple English. Ask me for missing details before drafting.\"",
+      "Keep it tidy. One project per workstream (hiring, onboarding, policy). Review the files every few months and remove outdated ones."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Example",
+   "p": "Use a professional but conversational tone. Avoid jargon when possible.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "A tone for every chat",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "Use a professional but conversational tone. Avoid jargon when possible.",
+   "d": "Use a professional but conversational tone. Avoid jargon when possible.",
+   "dsrc": [
+    "Use a professional but conversational tone. Avoid jargon when possible."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Sharing levels. Shared Claude projects can be given \"can view\" or \"can edit\" access. Owners can turn project sharing off.",
+      "ChatGPT projects. OpenAI's Academy page says a project holds chats, files and instructions in one place. It suggests projects for ongoing work and a normal chat for quick, one-off tasks."
+     ],
+     "src": [
+      "Sharing levels. Shared Claude projects can be given \"can view\" or \"can edit\" access. Owners can turn project sharing off.",
+      "ChatGPT projects. OpenAI's Academy page says a project holds chats, files and instructions in one place. It suggests projects for ongoing work and a normal chat for quick, one-off tasks."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "HR example of vague versus clear. The dashboard prompts above show the principle in general. In HR: vague is \"Write a leave policy.\" Clear is \"Draft a one-page leave policy for a 60-person office. Use plain words and headings, and list your assumptions.\"",
+      "Common mistake. Uploading old versions that disagree with each other, then getting mixed answers."
+     ],
+     "src": [
+      "HR example of vague versus clear. The dashboard prompts above show the principle in general. In HR: vague is \"Write a leave policy.\" Clear is \"Draft a one-page leave policy for a 60-person office. Use plain words and headings, and list your assumptions.\"",
+      "Common mistake. Uploading old versions that disagree with each other, then getting mixed answers."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Set up one HR project. Add your policies, your tone and your templates (the sample lists made-up ones). Then start a new chat in the project and ask something your files can answer. Save the answer.",
+     "src": [
+      "Your turn: Set up one HR project. Add your policies, your tone and your templates (the sample lists made-up ones). Then start a new chat in the project and ask something your files can answer. Paste the answer."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: Begin with a specific use case rather than trying to create one project for everything.",
+     "src": [
+      "Hint if stuck: Begin with a specific use case rather than trying to create one project for everything."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Keep fresh",
+   "p": "Outdated documents can lead to outdated responses. Review and update your project knowledge periodically.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Review the project knowledge",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "Outdated documents can lead to outdated responses. Review and update your project knowledge periodically.",
+   "d": "Outdated documents can lead to outdated responses. Review and update your project knowledge periodically.",
+   "dsrc": [
+    "Outdated documents can lead to outdated responses. Review and update your project knowledge periodically."
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Project-only memory. OpenAI says you may be able to turn on project-only memory when you create a project. Then chats can refer to each other but not to chats outside the project.",
+      "Reusable template. The Claude onboarding use case suggests saving a structure as a template in a dedicated project, with tool and tone instructions, so you only add each new hire's details."
+     ],
+     "src": [
+      "Project-only memory. OpenAI says you may be able to turn on project-only memory when you create a project. Then chats can refer to each other but not to chats outside the project.",
+      "Reusable template. The Claude onboarding use case suggests saving a structure as a template in a dedicated project, with tool and tone instructions, so you only add each new hire's details."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Method: build a people-team project in four steps. 1) Name it for one workstream. 2) Add only current files. 3) Write instructions: answer from the files, cite the section, say what is missing. 4) Test it with a question you know the answer to.",
+      "Worked example (made up). Project \"Onboarding 2027\". Files: onboarding template v3, leave policy v5 (made up). Test question: \"How many casual leave days in the first year?\" Compare with the policy page."
+     ],
+     "src": [
+      "Method: build a people-team project in four steps. 1) Name it for one workstream. 2) Add only current files. 3) Write instructions: answer from the files, cite the section, say what is missing. 4) Test it with a question you know the answer to.",
+      "Worked example (made up). Project \"Onboarding 2027\". Files: onboarding template v3, leave policy v5 (made up). Test question: \"How many casual leave days in the first year?\" Compare with the policy page."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "The instruction is short and clear",
+      "Policies, tone and templates were added",
+      "A new chat in the project followed the setup"
+     ],
+     "src": [
+      "The instruction is short and clear",
+      "Policies, tone and templates were added",
+      "A new chat in the project followed the setup"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: your HR project instruction.",
+     "src": [
+      "Keep in your work kit: your HR project instruction."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "What do project instructions apply to?",
+   "o": [
+    "Only the first chat.",
+    "Every chat in the project.",
+    "Only the files."
+   ],
+   "ok": 1,
+   "why": "These will apply to every chat in this project"
+  },
+  {
+   "q": "Why review your project knowledge periodically?",
+   "o": [
+    "Outdated documents can lead to outdated responses",
+    "Files change colour",
+    "Chats become private"
+   ],
+   "ok": 0,
+   "why": "Outdated documents can lead to outdated responses."
+  },
+  {
+   "q": "What belongs in an HR project?",
+   "o": [
+    "Reusable files, tone notes and standing instructions",
+    "Real employee records",
+    "Passwords"
+   ],
+   "ok": 0,
+   "why": "Store what you reuse; keep sensitive records out."
+  }
+ ],
+ "sk": {
+  "tpl": "hub",
+  "N": [
+   [
+    "Files",
+    "yel",
+    ""
+   ],
+   [
+    "Rules",
+    "blue",
+    ""
+   ],
+   [
+    "Example",
+    "org",
+    "A tone for every chat"
+   ],
+   [
+    "Keep fresh",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Upload the files you reuse",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Program Claude's behavior",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "A tone for every chat",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2,
+     3
+    ],
+    "pk": [
+     2,
+     3
+    ],
+    "tag": [
+     3,
+     "Review the project knowledge",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

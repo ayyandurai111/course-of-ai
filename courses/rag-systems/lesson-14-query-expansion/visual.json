@@ -1,0 +1,425 @@
+{
+  "t": "Query expansion",
+  "sub": "If the question does not look like the documents, change the question.",
+  "min": 6,
+  "learn": [
+    "Multi-query: 3 other ways to ask",
+    "HyDE: a short fake answer",
+    "When to skip both"
+  ],
+  "ml": [
+    "Question",
+    "Multi-query",
+    "HyDE"
+  ],
+  "N": {
+    "0": [
+      75,
+      160,
+      "q",
+      "Question",
+      "blue"
+    ],
+    "1": [
+      260,
+      160,
+      "m",
+      "Model",
+      "pur"
+    ],
+    "2": [
+      460,
+      70,
+      "r",
+      "Search",
+      "yel"
+    ],
+    "3": [
+      460,
+      250,
+      "p",
+      "Fake answer",
+      "org"
+    ]
+  },
+  "E": {
+    "a": [
+      "0",
+      "1"
+    ],
+    "b": [
+      "1",
+      "2"
+    ],
+    "c": [
+      "1",
+      "3"
+    ],
+    "d": [
+      "3",
+      "2"
+    ]
+  },
+  "S": [
+    {
+      "t": "A vague question",
+      "p": "Short and vague questions match few words.",
+      "on": [
+        "0"
+      ],
+      "ed": [],
+      "pk": [
+        "0",
+        "0"
+      ],
+      "bub": [
+        "0",
+        "stuff broke, money back?",
+        "bad"
+      ],
+      "m": [
+        "Vague",
+        "—",
+        "—"
+      ],
+      "src": "stuff broke, money back?",
+      "d": "A user types a short, vague question. The documents use other words, such as defective items and refund, so few words match.",
+      "dsrc": [
+        "Few words match, and the question is short and vague",
+        "The documents say"
+      ],
+      "deep": [
+        {
+          "h": "A short, vague question",
+          "p": "A user types: stuff broke, money back? The documents say defective items and refund. Few words match, and the question is short and vague.",
+          "src": [
+            "Few words match, and the question is short and vague."
+          ]
+        },
+        {
+          "h": "Two tricks help",
+          "p": "Two tricks help: multi-query and HyDE. The rule: if the question does not look like the documents, change the question.",
+          "src": [
+            "Two tricks help.",
+            "If the question does not look like the documents, change the question."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Ask the model",
+      "p": "The documents use other words.",
+      "on": [
+        "0",
+        "1"
+      ],
+      "ed": [
+        "a"
+      ],
+      "pk": [
+        "0",
+        "1"
+      ],
+      "bub": [
+        "1",
+        "stuff broke, money back?",
+        ""
+      ],
+      "m": [
+        "Vague",
+        "—",
+        "—"
+      ],
+      "src": "Few words match, and the question is short and vague",
+      "d": "Few words match, so plain search struggles. Two tricks help, and both change the question instead of the documents.",
+      "dsrc": [
+        "Two tricks help.",
+        "If the question does not look like the documents, change the question."
+      ],
+      "deep": [
+        {
+          "h": "The documents use other words",
+          "p": "Use these tricks for short, vague questions or when users use other words than your documents. A clear question gains nothing.",
+          "src": [
+            "Use them for short, vague questions or when users use other words than your documents.",
+            "A clear question gains nothing."
+          ]
+        },
+        {
+          "h": "The cost",
+          "p": "The cost is extra model calls and more waiting.",
+          "src": [
+            "extra model calls and more waiting"
+          ]
+        },
+        {
+          "h": "Expand, search each, merge",
+          "p": "People ask vague questions with their own words, and the document uses different ones. Query expansion asks the model for a few better versions of the question, searches with each, and merges the results.",
+          "code": "def expand(question, n=3):\n    prompt = (f\"Write {n} different search queries for this question, one per line. \"\n              f\"Use different words and synonyms.\\nQuestion: {question}\")\n    return ask_model(prompt).splitlines()\n\nqueries = [question] + expand(question)\nresults = rrf([search_ids(q) for q in queries])[:5]",
+          "after": "Keep the original question in the list, because your own words are still a good query. Compare the Sources with a plain run on the same vague question. Expansion costs an extra model call and several searches, so it pays off most for short, vague questions, and little for precise ones."
+        }
+      ]
+    },
+    {
+      "t": "Multi-query",
+      "p": "The model writes other ways to ask.",
+      "on": [
+        "1",
+        "2"
+      ],
+      "ed": [
+        "b"
+      ],
+      "pk": [
+        "1",
+        "2"
+      ],
+      "bub": [
+        "2",
+        "3 other ways to ask",
+        "good"
+      ],
+      "m": [
+        "Vague",
+        "Sent",
+        "—"
+      ],
+      "src": "The model writes 3 other ways to ask the same question",
+      "d": "Multi-query: the model writes 3 other ways to ask the same question.",
+      "dsrc": [
+        "The model writes 3 other ways to ask the same question.",
+        "The model writes 3 other ways to ask the same thing."
+      ],
+      "deep": [
+        {
+          "h": "The example question",
+          "p": "Take the question stuff broke, money back? The documents say defective items and refund. Multi-query helps when a question uses other words than your documents.",
+          "src": [
+            "The documents say",
+            "Multi-query helps when the question is vague or uses other words than your documents"
+          ]
+        },
+        {
+          "h": "When it helps",
+          "p": "Multi-query helps when the question is vague or uses other words than your documents.",
+          "src": [
+            "Multi-query helps when the question is vague or uses other words than your documents."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Merge the lists",
+      "p": "Search with all 4 and merge by rank.",
+      "on": [
+        "2"
+      ],
+      "ed": [],
+      "pk": [
+        "2",
+        "2"
+      ],
+      "bub": [
+        "2",
+        "4 lists merged by RRF",
+        "good"
+      ],
+      "m": [
+        "Vague",
+        "Merged",
+        "—"
+      ],
+      "src": "We search with all 4 and merge the lists with reciprocal rank fusion",
+      "d": "We search with all 4 questions and merge the 4 result lists with reciprocal rank fusion. A chunk that shows up in several lists rises to the top.",
+      "dsrc": [
+        "We search with all 4 and merge the lists with reciprocal rank fusion.",
+        "A chunk that shows up in several lists rises to the top."
+      ],
+      "deep": [
+        {
+          "h": "Who rises to the top",
+          "p": "The 4 result lists are merged with reciprocal rank fusion (the lesson Hybrid Search).",
+          "src": [
+            "A chunk that shows up in several lists rises to the top."
+          ]
+        },
+        {
+          "h": "Break it: a clear question",
+          "p": "Use a clear, exact question with the multi option. You probably gain nothing and wait longer.",
+          "src": [
+            "You probably gain nothing and wait longer."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "HyDE",
+      "p": "The model writes a short fake answer.",
+      "on": [
+        "1",
+        "3"
+      ],
+      "ed": [
+        "c"
+      ],
+      "pk": [
+        "1",
+        "3"
+      ],
+      "bub": [
+        "3",
+        "A short fake answer",
+        ""
+      ],
+      "m": [
+        "Vague",
+        "Merged",
+        "Written"
+      ],
+      "src": "The model writes a short fake answer",
+      "d": "HyDE: the model writes a short fake answer. It may be wrong, and that is fine, because it is used only for searching.",
+      "dsrc": [
+        "The model writes a short fake answer.",
+        "It may be wrong, and that is fine.",
+        "The pretend answer is used only for searching."
+      ],
+      "deep": [
+        {
+          "h": "What HyDE means",
+          "p": "HyDE means hypothetical document embeddings.",
+          "src": [
+            "HyDE means hypothetical document embeddings.",
+            "It may be wrong, and that is fine."
+          ]
+        },
+        {
+          "h": "When it helps",
+          "p": "HyDE helps when the question is very short.",
+          "src": [
+            "HyDE helps when the question is very short."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Search with it",
+      "p": "An answer looks more like a document.",
+      "on": [
+        "3",
+        "2"
+      ],
+      "ed": [
+        "d"
+      ],
+      "pk": [
+        "3",
+        "2"
+      ],
+      "bub": [
+        "2",
+        "Search as a passage",
+        "good"
+      ],
+      "m": [
+        "Vague",
+        "Merged",
+        "Used"
+      ],
+      "src": "We search with it as a passage",
+      "d": "We search with the fake answer as a passage, because an answer looks more like a document than a question does. It is never a source.",
+      "dsrc": [
+        "We search with it as a passage",
+        "It is never a source."
+      ],
+      "deep": [
+        {
+          "h": "Search with the fake answer",
+          "p": "We embed the pretend answer as a passage and use it to search. It works because an answer looks more like your documents, in style and in words, than a short question does.",
+          "src": [
+            "We embed the pretend answer as a passage and use it to search.",
+            "an answer looks more like your documents, in style and in words, than a short question does."
+          ]
+        },
+        {
+          "h": "Never a source",
+          "p": "The pretend answer is used only for searching.",
+          "src": [
+            "The pretend answer is used only for searching. It is never a source."
+          ]
+        },
+        {
+          "h": "Measure, do not guess",
+          "p": "Both add model calls and waiting. If your questions are already clear, skip both. Keep what helps on your own questions. The lesson Measure Retrieval shows how to measure this, instead of guessing.",
+          "src": [
+            "If your questions are already clear, skip both.",
+            "instead of guessing"
+          ]
+        }
+      ]
+    }
+  ],
+  "Q": [
+    {
+      "q": "What does multi-query do?",
+      "o": [
+        "Writes 3 other ways to ask, then merges 4 lists",
+        "Deletes the question",
+        "Ranks by score only"
+      ],
+      "ok": 0,
+      "why": "Right. A chunk in several lists rises to the top."
+    },
+    {
+      "q": "What is HyDE's fake answer used for?",
+      "o": [
+        "As a source in the answer",
+        "Only for searching",
+        "To train the model"
+      ],
+      "ok": 1,
+      "why": "Right. It may be wrong, so it is never a source."
+    },
+    {
+      "q": "Is the HyDE pretend answer ever shown as a source?",
+      "o": [
+        "Yes, always",
+        "Never. It is used only for searching",
+        "Only when it is right"
+      ],
+      "ok": 1,
+      "why": "Right. The pretend answer is used only for searching. It is never a source."
+    },
+    {
+      "q": "When should you skip both tricks?",
+      "o": [
+        "When questions are already clear",
+        "When questions are vague",
+        "When documents are long"
+      ],
+      "ok": 0,
+      "why": "Right. A clear question gains nothing."
+    }
+  ],
+  "terms": [
+    {
+      "w": "Multi-query",
+      "d": "The model writes 3 other ways to ask the same question. All 4 are searched and merged.",
+      "src": "The model writes 3 other ways to ask the same question."
+    },
+    {
+      "w": "HyDE",
+      "d": "Hypothetical document embeddings: the model writes a short fake answer and we search with it.",
+      "src": "HyDE means hypothetical document embeddings."
+    },
+    {
+      "w": "Reciprocal rank fusion",
+      "d": "The way the 4 result lists are merged into one.",
+      "src": "merge the lists with reciprocal rank fusion"
+    },
+    {
+      "w": "Pretend answer",
+      "d": "It may be wrong. It is used only for searching and is never a source.",
+      "src": "It is never a source."
+    }
+  ]
+}

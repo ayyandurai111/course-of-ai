@@ -1,0 +1,6 @@
+SAMPLE DATA (made up)
+Travel report (sample)
+Taxi 450
+Hotel 3200
+Meeting room 14B booked
+Meals 900

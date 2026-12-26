@@ -1,0 +1,7 @@
+SAMPLE PAYMENT BATCH (made up, all details invented, amounts in rupees)
+row,vendor,gstin,bank_account,ifsc,amount,note
+1,Sri Lakshmi Stationers,33AAAAA0000A1Z5,1234567890,ABCD0001234,84500,Invoice INV-2201
+2,Kaveri Couriers,33BBBBB1111B1Z6,2345678901,ABCD0002345,23000,Call Mr Gopal on 90000 00000 about delay
+3,Metro IT Services,33CCCCC2222C1Z7,3456789012,ABCD0003456,61250,Invoice INV-2206
+4,Ramesh Iyer (staff number 4471),n/a,4567890123,ABCD0004567,9750,Advance recovery
+Total: 178500

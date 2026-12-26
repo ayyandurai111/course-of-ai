@@ -1,0 +1,408 @@
+{
+ "t": "Scheduled Tasks: Weekly Status Report",
+ "sub": "Create a recurring task that drafts a report for your review, and know how to check, pause and edit it.",
+ "min": 5,
+ "learn": [
+  "Set once",
+  "Do it once first",
+  "Draft, do not send"
+ ],
+ "ml": [
+  "Idea",
+  "Practice",
+  "Check"
+ ],
+ "N": {
+  "b0": [
+   70,
+   160,
+   "p",
+   "Set once",
+   "blue"
+  ],
+  "b1": [
+   220,
+   160,
+   "o",
+   "Do it once first",
+   "yel"
+  ],
+  "b2": [
+   370,
+   160,
+   "g",
+   "Draft, do not send",
+   "org"
+  ],
+  "b3": [
+   520,
+   160,
+   "star",
+   "Review and pause",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Set once",
+   "p": "Set once. Describe the task and how often once. Claude saves your prompt as the instructions and runs it on that schedule.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Set once",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Open",
+    "Open"
+   ],
+   "src": "Set once. Describe the task and how often once. Claude saves your prompt as the instructions and runs it on that schedule.",
+   "d": "Set once. Describe the task and how often once. Claude saves your prompt as the instructions and runs it on that schedule.",
+   "dsrc": [
+    "Set once. Describe the task and how often once. Claude saves your prompt as the instructions and runs it on that schedule."
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "How often. The Help Center lists hourly, daily, weekdays, weekly or manual. Each run is its own session you can open later.",
+      "Where it runs. It says scheduled tasks run remotely, even if your computer is asleep. If you pick a folder, Require this computer turns on, so the task runs only while your computer is awake and Claude Desktop is open."
+     ],
+     "src": [
+      "How often. The Help Center lists hourly, daily, weekdays, weekly or manual. Each run is its own session you can open later.",
+      "Where it runs. It says scheduled tasks run remotely, even if your computer is asleep. If you pick a folder, Require this computer turns on, so the task runs only while your computer is awake and Claude Desktop is open."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Prompt shape. Task, inputs, output, then the rule: draft only, do not send, say \"missing\" if an input is not there.",
+      "First run on a copy. The Academy advises testing the first run on a copy of the data before pointing it at live files.",
+      "Worked example (made up). Every Friday at 4 pm: read the three sample sheets and write a five-line draft status. If a sheet is missing say so. Do not email."
+     ],
+     "src": [
+      "Prompt shape. Task, inputs, output, then the rule: draft only, do not send, say \"missing\" if an input is not there.",
+      "First run on a copy. The Academy advises testing the first run on a copy of the data before pointing it at live files.",
+      "Worked example (made up). Every Friday at 4 pm: read the three sample sheets and write a five-line draft status. If a sheet is missing say so. Do not email."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Do it once first",
+   "p": "Do it once first. Run the task once yourself, check the result is right, then ask Claude to make that process recurring.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Do it once first",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Open"
+   ],
+   "src": "Do it once first. Run the task once yourself, check the result is right, then ask Claude to make that process recurring.",
+   "d": "Do it once first. Run the task once yourself, check the result is right, then ask Claude to make that process recurring.",
+   "dsrc": [
+    "Do it once first. Run the task once yourself, check the result is right, then ask Claude to make that process recurring."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Manage. You can view tasks, see upcoming and past runs, edit instructions, cadence or approval mode, pause, resume, delete or run on demand.",
+      "Safe habits. The safety guide says to start simple, avoid sensitive data and consequential actions, name the sites a task may use, be careful with saved logins and review output after each run."
+     ],
+     "src": [
+      "Manage. You can view tasks, see upcoming and past runs, edit instructions, cadence or approval mode, pause, resume, delete or run on demand.",
+      "Safe habits. The safety guide says to start simple, avoid sensitive data and consequential actions, name the sites a task may use, be careful with saved logins and review output after each run."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Your review slot. Put a reminder in your calendar after each scheduled run. An unreviewed output is not finished.",
+      "Common mistake. Scheduling a task that sends emails before you have watched it work three times."
+     ],
+     "src": [
+      "Your review slot. Put a reminder in your calendar after each scheduled run. An unreviewed output is not finished.",
+      "Common mistake. Scheduling a task that sends emails before you have watched it work three times."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Draft, do not send",
+   "p": "Draft, do not send. Until you trust a task, tell it to draft for your review instead of sending. Check the approval mode after you create it.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Draft, do not send",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "Draft, do not send. Until you trust a task, tell it to draft for your review instead of sending. Check the approval mode after you create it.",
+   "d": "Draft, do not send. Until you trust a task, tell it to draft for your review instead of sending. Check the approval mode after you create it.",
+   "dsrc": [
+    "Draft, do not send. Until you trust a task, tell it to draft for your review instead of sending. Check the approval mode after you create it."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Saved logins. The safety guide warns that a scheduled task you approve can sign in to a site on your behalf on later runs, including when you are away, usually without asking."
+     ],
+     "src": [
+      "Saved logins. The safety guide warns that a scheduled task you approve can sign in to a site on your behalf on later runs, including when you are away, usually without asking."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "A review habit. After each run: open it, check three numbers, write ok or fix.",
+      "Date in the name. Ask for the file name to include the date so old and new drafts are not mixed."
+     ],
+     "src": [
+      "A review habit. After each run: open it, check three numbers, write ok or fix.",
+      "Date in the name. Ask for the file name to include the date so old and new drafts are not mixed."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Review and pause",
+   "p": "Review and pause. Look at past runs. Pause or delete a task you no longer use.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Review and pause",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "Review and pause. Look at past runs. Pause or delete a task you no longer use.",
+   "d": "Review and pause. Look at past runs. Pause or delete a task you no longer use.",
+   "dsrc": [
+    "Review and pause. Look at past runs. Pause or delete a task you no longer use."
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "No live watching. It says scheduled tasks run in the cloud and can work while you are away, so you cannot monitor them in real time. It advises starting with low-risk tasks such as summaries."
+     ],
+     "src": [
+      "No live watching. It says scheduled tasks run in the cloud and can work while you are away, so you cannot monitor them in real time. It advises starting with low-risk tasks such as summaries."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Handle failure. Add a line: if you cannot finish, write what is missing and stop.",
+      "Pause when inputs stop. Pause a task when its inputs will not be updated, such as during a holiday."
+     ],
+     "src": [
+      "Handle failure. Add a line: if you cannot finish, write what is missing and stop.",
+      "Pause when inputs stop. Pause a task when its inputs will not be updated, such as during a holiday."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Write the schedule instruction for a weekly report of yours using the three rules: draft only, say missing, never send. If your app has scheduled tasks, create it and run it once on the sample data. If not, run the prompt by hand. Save your instruction and the output.",
+     "src": [
+      "Write the schedule instruction for a weekly report of yours using the three rules: draft only, say missing, never send. If your app has scheduled tasks, create it and run it once on the sample data. If not, run the prompt by hand. Paste your instruction and the output."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "Day, time and output are stated",
+      "The task is draft-only",
+      "Missing inputs are handled"
+     ],
+     "src": [
+      "Day, time and output are stated",
+      "The task is draft-only",
+      "Missing inputs are handled"
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "What is the safest way to start a scheduled report?",
+   "o": [
+    "Send automatically on day one",
+    "Skip all approvals",
+    "Draft for review, not send"
+   ],
+   "ok": 2,
+   "why": "A draft lets you review before anything leaves."
+  },
+  {
+   "q": "What does a scheduled task save as its instructions?",
+   "o": [
+    "Your prompt",
+    "Your password",
+    "Nothing"
+   ],
+   "ok": 0,
+   "why": "Claude saves your prompt as the task's instructions."
+  }
+ ],
+ "sk": {
+  "tpl": "stairs",
+  "N": [
+   [
+    "Set once",
+    "blue",
+    ""
+   ],
+   [
+    "Do it once first",
+    "yel",
+    ""
+   ],
+   [
+    "Draft, do not send",
+    "org",
+    ""
+   ],
+   [
+    "Review and pause",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Set once",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Do it once first",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Draft, do not send",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2,
+     3
+    ],
+    "pk": [
+     2,
+     3
+    ],
+    "tag": [
+     3,
+     "Review and pause",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

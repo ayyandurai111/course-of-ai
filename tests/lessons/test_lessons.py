@@ -174,6 +174,9 @@ class Lesson:
         for m in ("tools", "server", "minihar", "run_evals", "make_evals", "worker", "ask", "skill_loader", "hooks", "verify"):
             sys.modules.pop(m, None)
         sys.path.insert(0, self.dir)
+        self.src_dir = os.path.join(self.dir, "src")  # newer lessons keep the package in src/
+        if os.path.isdir(self.src_dir):
+            sys.path.insert(0, self.src_dir)
         self.mods = {}
     def mod(self, name):
         self.mods[name] = importlib.import_module(name)
@@ -182,8 +185,9 @@ class Lesson:
         return self.mods[name]
     def close(self):
         os.chdir(self.old_cwd)
-        if self.dir in sys.path:
-            sys.path.remove(self.dir)
+        for p in (self.dir, self.src_dir):
+            if p in sys.path:
+                sys.path.remove(p)
         shutil.rmtree(self.dir, ignore_errors=True)
 
 def run(coro):
@@ -240,9 +244,11 @@ class AllLessons(unittest.TestCase):
 
     def test_lesson_0_setup_check_never_prints_the_key(self):
         import subprocess
-        script = os.path.join(COURSE, "lesson-01-introduction", "code", "check_setup.py")
+        code_dir = os.path.join(COURSE, "lesson-01-introduction", "code")
+        script = os.path.join(code_dir, "scripts", "check_setup.py")
         secret = "nvapi-test-SECRET-1234567890"
         env = {k: v for k, v in os.environ.items() if k != "NVIDIA_API_KEY"}
+        env["PYTHONPATH"] = os.path.join(code_dir, "src")  # the script imports the minihar package from src/
         missing = subprocess.run([sys.executable, script], env=env, capture_output=True, text=True)
         self.assertEqual(missing.returncode, 1)
         self.assertIn("NVIDIA_API_KEY is not set", missing.stdout)
@@ -273,9 +279,10 @@ class AllLessons(unittest.TestCase):
                 continue
             code = os.path.join(COURSE, folder, "code")
             imports = set()
-            for f in os.listdir(code):
-                if f.endswith(".py"):
-                    imports |= {l.split()[1].split(".")[0] for l in open(os.path.join(code, f)) if l.startswith(("import ", "from "))}
+            for d, _, files in os.walk(code):
+                for f in files:
+                    if f.endswith(".py"):
+                        imports |= {l.split()[1].split(".")[0] for l in open(os.path.join(d, f), encoding="utf-8") if l.startswith(("import ", "from "))}
             reqs = open(os.path.join(code, "requirements.txt")).read()
             self.assertEqual("mcp" in imports, "mcp" in reqs, f"{folder}: mcp import vs requirements")
             self.assertTrue("openai" in reqs)

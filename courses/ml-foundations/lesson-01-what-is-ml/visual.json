@@ -1,0 +1,804 @@
+{
+ "t": "What is Machine Learning",
+ "sub": "From writing rules to learning from examples",
+ "min": 12,
+ "learn": [
+  "Rules vs learning",
+  "Feature and label",
+  "Training and prediction"
+ ],
+ "ml": [
+  "Data",
+  "Model",
+  "Price"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "d",
+   "Rules versus",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "m",
+   "Our first pr",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "cross",
+   "Feature and",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "boom",
+   "Training and",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "a",
+   "Kinds of mac",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "trophy",
+   "Where it is",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "Rules versus learning",
+   "p": "In normal programming you write the rules; in machine learning the computer finds them.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "In normal programming a person writes the rules.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Examples + answers",
+     "Learning",
+     "Model",
+     "Predictions"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Normal programming",
+     "p": "In normal programming a person writes the rules. For example: if the order is above 5,000 rupees, give free delivery. This works when you can state the rule clearly."
+    },
+    {
+     "h": "Machine learning",
+     "p": "Some problems have rules nobody can write down. How much does an extra 100 square feet add to the price of a house? The answer depends on the area, the market and many things at once. In machine learning we do not write the rule. We give the computer many examples together with the right answers, and the computer finds the rule itself."
+    },
+    {
+     "h": "The result",
+     "p": "The rule the computer finds is called a model. Machine learning is the way of building a model from examples."
+    }
+   ],
+   "on": [
+    "b0"
+   ],
+   "ed": []
+  },
+  {
+   "t": "Our first problem: house prices",
+   "p": "We will predict the price of a house from its size.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Throughout this course we use one small data set.",
+   "viz": {
+    "k": "scatter",
+    "xl": "House size (100 sq ft)",
+    "yl": "Price (lakh)",
+    "x": [
+     4,
+     26
+    ],
+    "y": [
+     0,
+     100
+    ],
+    "pts": [
+     [
+      6.0,
+      30.0
+     ],
+     [
+      9.0,
+      30.0
+     ],
+     [
+      11.0,
+      47.0
+     ],
+     [
+      14.0,
+      46.0
+     ],
+     [
+      16.0,
+      61.0
+     ],
+     [
+      19.0,
+      59.0
+     ],
+     [
+      22.0,
+      78.0
+     ],
+     [
+      25.0,
+      80.0
+     ]
+    ],
+    "note": "Bigger house, higher price"
+   },
+   "deep": [
+    {
+     "h": "The data",
+     "p": "Throughout this course we use one small data set. It has 8 houses. For each house we know its size in units of 100 square feet and the price it sold for, in lakh rupees."
+    },
+    {
+     "h": "The pattern",
+     "p": "Look at the points: bigger houses cost more. But the points do not sit exactly on one line, because price depends on more than size. Machine learning finds the pattern while accepting that it is not perfect."
+    }
+   ],
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "Feature and label",
+   "p": "A feature is what we know; a label is what we want to predict.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A feature is an input, something we already know about each example.",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Our 8 examples",
+      "cols": [
+       "house",
+       "size (feature)",
+       "price (label)"
+      ],
+      "rows": [
+       [
+        "1",
+        "6",
+        "30"
+       ],
+       [
+        "2",
+        "9",
+        "30"
+       ],
+       [
+        "3",
+        "11",
+        "47"
+       ],
+       [
+        "4",
+        "14",
+        "46"
+       ],
+       [
+        "5",
+        "16",
+        "61"
+       ],
+       [
+        "6",
+        "19",
+        "59"
+       ],
+       [
+        "7",
+        "22",
+        "78"
+       ],
+       [
+        "8",
+        "25",
+        "80"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Feature",
+     "p": "A feature is an input, something we already know about each example. Here the feature is the size of the house."
+    },
+    {
+     "h": "Label",
+     "p": "A label (also called the target) is the answer we want the model to predict. Here the label is the price."
+    },
+    {
+     "h": "Example",
+     "p": "One row of the data, one house with its size and its price, is called an example or a sample. Our data has 8 examples."
+    }
+   ],
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "Training and prediction",
+   "p": "Training finds the pattern; prediction uses it on a new case.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Training means showing the model the examples with their labels so that it can find the pattern.",
+   "viz": {
+    "k": "scatter",
+    "xl": "House size (100 sq ft)",
+    "yl": "Price (lakh)",
+    "x": [
+     4,
+     26
+    ],
+    "y": [
+     0,
+     100
+    ],
+    "pts": [
+     [
+      6.0,
+      30.0
+     ],
+     [
+      9.0,
+      30.0
+     ],
+     [
+      11.0,
+      47.0
+     ],
+     [
+      14.0,
+      46.0
+     ],
+     [
+      16.0,
+      61.0
+     ],
+     [
+      19.0,
+      59.0
+     ],
+     [
+      22.0,
+      78.0
+     ],
+     [
+      25.0,
+      80.0
+     ]
+    ],
+    "lines": [
+     {
+      "p": [
+       [
+        5.0,
+        24.742
+       ],
+       [
+        5.356,
+        25.754
+       ],
+       [
+        5.712,
+        26.765
+       ],
+       [
+        6.068,
+        27.777
+       ],
+       [
+        6.424,
+        28.789
+       ],
+       [
+        6.78,
+        29.8
+       ],
+       [
+        7.136,
+        30.812
+       ],
+       [
+        7.492,
+        31.824
+       ],
+       [
+        7.847,
+        32.835
+       ],
+       [
+        8.203,
+        33.847
+       ],
+       [
+        8.559,
+        34.859
+       ],
+       [
+        8.915,
+        35.87
+       ],
+       [
+        9.271,
+        36.882
+       ],
+       [
+        9.627,
+        37.893
+       ],
+       [
+        9.983,
+        38.905
+       ],
+       [
+        10.339,
+        39.917
+       ],
+       [
+        10.695,
+        40.928
+       ],
+       [
+        11.051,
+        41.94
+       ],
+       [
+        11.407,
+        42.952
+       ],
+       [
+        11.763,
+        43.963
+       ],
+       [
+        12.119,
+        44.975
+       ],
+       [
+        12.475,
+        45.987
+       ],
+       [
+        12.831,
+        46.998
+       ],
+       [
+        13.186,
+        48.01
+       ],
+       [
+        13.542,
+        49.022
+       ],
+       [
+        13.898,
+        50.033
+       ],
+       [
+        14.254,
+        51.045
+       ],
+       [
+        14.61,
+        52.056
+       ],
+       [
+        14.966,
+        53.068
+       ],
+       [
+        15.322,
+        54.08
+       ],
+       [
+        15.678,
+        55.091
+       ],
+       [
+        16.034,
+        56.103
+       ],
+       [
+        16.39,
+        57.115
+       ],
+       [
+        16.746,
+        58.126
+       ],
+       [
+        17.102,
+        59.138
+       ],
+       [
+        17.458,
+        60.15
+       ],
+       [
+        17.814,
+        61.161
+       ],
+       [
+        18.169,
+        62.173
+       ],
+       [
+        18.525,
+        63.185
+       ],
+       [
+        18.881,
+        64.196
+       ],
+       [
+        19.237,
+        65.208
+       ],
+       [
+        19.593,
+        66.219
+       ],
+       [
+        19.949,
+        67.231
+       ],
+       [
+        20.305,
+        68.243
+       ],
+       [
+        20.661,
+        69.254
+       ],
+       [
+        21.017,
+        70.266
+       ],
+       [
+        21.373,
+        71.278
+       ],
+       [
+        21.729,
+        72.289
+       ],
+       [
+        22.085,
+        73.301
+       ],
+       [
+        22.441,
+        74.313
+       ],
+       [
+        22.797,
+        75.324
+       ],
+       [
+        23.153,
+        76.336
+       ],
+       [
+        23.508,
+        77.348
+       ],
+       [
+        23.864,
+        78.359
+       ],
+       [
+        24.22,
+        79.371
+       ],
+       [
+        24.576,
+        80.382
+       ],
+       [
+        24.932,
+        81.394
+       ],
+       [
+        25.288,
+        82.406
+       ],
+       [
+        25.644,
+        83.417
+       ],
+       [
+        26.0,
+        84.429
+       ]
+      ],
+      "c": "good"
+     }
+    ],
+    "note": "Size 20 gives about 67.4"
+   },
+   "deep": [
+    {
+     "h": "Training",
+     "p": "Training means showing the model the examples with their labels so that it can find the pattern. The data used for this is the training data."
+    },
+    {
+     "h": "Prediction",
+     "p": "Prediction means using the trained model on a new case. A new house of size 20 (that is 2,000 square feet) has no price yet. The model we will build in this course predicts about 67.4 lakh."
+    },
+    {
+     "h": "Two phases",
+     "li": [
+      "Phase 1, training: examples with labels go in, a model comes out",
+      "Phase 2, prediction: a new house with no label goes in, a predicted price comes out"
+     ]
+    }
+   ],
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "Kinds of machine learning",
+   "p": "The three main kinds differ in what the computer is given.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "The examples come with labels, like our house prices.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Supervised",
+      "l": [
+       "Labels given"
+      ],
+      "a": "Predict labels",
+      "c": "blue"
+     },
+     {
+      "h": "Unsupervised",
+      "l": [
+       "No labels"
+      ],
+      "a": "Find groups",
+      "c": "yel"
+     },
+     {
+      "h": "Reinforcement",
+      "l": [
+       "Rewards"
+      ],
+      "a": "Learn by trial",
+      "c": "org"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Supervised learning",
+     "p": "The examples come with labels, like our house prices. Predicting a number is called regression. Predicting a category, such as spam or not spam, is called classification."
+    },
+    {
+     "h": "Unsupervised learning",
+     "p": "The examples have no labels. The computer looks for structure by itself, for example grouping customers who behave alike."
+    },
+    {
+     "h": "Reinforcement learning",
+     "p": "There are no examples. A program tries actions and receives rewards or penalties, and learns which actions pay off. Game-playing programs and robots work this way."
+    }
+   ],
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "Machine learning fits problems that have data and no clear rule.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Predicting prices, sales or demand",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Data",
+     "Model",
+     "Prediction",
+     "Decision"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Everyday uses",
+     "li": [
+      "Predicting prices, sales or demand",
+      "Spotting fraud in card payments",
+      "Recommending what to watch or buy next",
+      "Reading text, speech and images"
+     ]
+    },
+    {
+     "h": "What you need",
+     "p": "Machine learning needs data. The better and more plentiful the examples, the better the model can become."
+    }
+   ],
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "No calculation in this lesson",
+   "p": "The numbers start in the next lessons.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Lesson 3: looking at data and the average",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Average",
+     "Line",
+     "Loss",
+     "Gradient descent"
+    ]
+   },
+   "deep": [
+    {
+     "h": "What is coming",
+     "li": [
+      "Lesson 3: looking at data and the average",
+      "Lesson 4: drawing the best line through the points",
+      "Lesson 5: measuring how wrong a model is",
+      "Lesson 6: improving a model step by step"
+     ]
+    },
+    {
+     "h": "Why no formula yet",
+     "p": "This lesson only introduces the words. Every formula from here on is explained symbol by symbol, with the numbers of our 8 houses."
+    }
+   ],
+   "on": [
+    "b5"
+   ],
+   "ed": []
+  }
+ ],
+ "Q": [
+  {
+   "q": "In our house problem, which one is the label?",
+   "o": [
+    "The size of the house",
+    "The price of the house",
+    "The number of houses",
+    "The model"
+   ],
+   "ok": 1,
+   "why": "The label is the answer we want to predict, which is the price."
+  },
+  {
+   "q": "A model is trained on examples that come with answers. What kind of learning is this?",
+   "o": [
+    "Unsupervised learning",
+    "Supervised learning",
+    "Reinforcement learning",
+    "Rule-based programming"
+   ],
+   "ok": 1,
+   "why": "Examples with labels mean supervised learning."
+  },
+  {
+   "q": "What is prediction?",
+   "o": [
+    "Showing the model the training data",
+    "Using the trained model on a new case",
+    "Collecting more data",
+    "Writing the rules by hand"
+   ],
+   "ok": 1,
+   "why": "Training builds the model; prediction uses it on new cases."
+  }
+ ]
+}

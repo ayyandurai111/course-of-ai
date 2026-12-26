@@ -1,0 +1,570 @@
+{
+ "t": "Alignment: RLHF, DPO, Reasoning Models",
+ "sub": "Shaping behaviour with preferences",
+ "min": 12,
+ "learn": [
+  "Preference data",
+  "RLHF and DPO",
+  "Reasoning"
+ ],
+ "ml": [
+  "Reward A",
+  "Reward B",
+  "P(A)"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "q",
+   "Why",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "d",
+   "Compare",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "r",
+   "RLHF",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "a",
+   "DPO",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "m",
+   "Reason",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "star",
+   "Used",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "Why alignment",
+   "p": "A base model continues text, including unhelpful or harmful text.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "From continuing to helping",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A base model continues text, including unhelpful or harmful text.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Base model",
+      "l": [
+       "Continues text"
+      ],
+      "a": "Not enough",
+      "c": "yel"
+     },
+     {
+      "h": "Aligned model",
+      "l": [
+       "Follows instructions"
+      ],
+      "a": "More useful",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Why alignment",
+     "p": "A base model continues text, including unhelpful or harmful text. Alignment trains it to follow instructions and to behave as people intend."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "Preference data",
+   "p": "People or an AI judge compare two answers and say which is better.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Which answer is better?",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "People or an AI judge compare two answers and say which is better.",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "One comparison",
+      "cols": [
+       "answer",
+       "chosen"
+      ],
+      "rows": [
+       [
+        "A: clear steps",
+        "yes"
+       ],
+       [
+        "B: vague reply",
+        "no"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Preference data",
+     "p": "People or an AI judge compare two answers and say which is better. Comparing is often easier than writing a perfect answer."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "RLHF",
+   "p": "RLHF trains a reward model on the comparisons and then uses reinforcement learning to raise the reward of the model’s answers.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Reward model, then RL",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "RLHF trains a reward model on the comparisons and then uses reinforcement learning to raise the reward of the model’s answers.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Comparisons",
+     "Reward model",
+     "RL update",
+     "Better answers"
+    ]
+   },
+   "deep": [
+    {
+     "h": "RLHF",
+     "p": "RLHF trains a reward model on the comparisons and then uses reinforcement learning to raise the reward of the model’s answers. It also penalises drifting too far from the starting model."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "DPO",
+   "p": "Direct Preference Optimization trains on the comparisons without a separate reward model or an RL loop.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "No separate reward model",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Direct Preference Optimization trains on the comparisons without a separate reward model or an RL loop.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Chosen, rejected",
+     "Compare probabilities",
+     "Update model"
+    ]
+   },
+   "deep": [
+    {
+     "h": "DPO",
+     "p": "Direct Preference Optimization trains on the comparisons without a separate reward model or an RL loop. It raises the chosen answer’s probability relative to the rejected one."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Reasoning models and limits",
+   "p": "Reasoning models are trained to write intermediate steps before answering, often with rewards for checkable results.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "Think first, then answer",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Reasoning models are trained to write intermediate steps before answering, often with rewards for checkable results.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Gain",
+      "l": [
+       "Harder problems"
+      ],
+      "a": "More tokens",
+      "c": "yel"
+     },
+     {
+      "h": "Risk",
+      "l": [
+       "Reward hacking"
+      ],
+      "a": "Test carefully",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Reasoning models and limits",
+     "p": "Reasoning models are trained to write intermediate steps before answering, often with rewards for checkable results. Written steps may not show the real cause of an answer, and models can learn to please the reward."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "These methods are used to prepare chat assistants and coding models.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "After pretraining",
+    ""
+   ],
+   "m": [
+    "2",
+    "1",
+    "0.731"
+   ],
+   "src": "These methods are used to prepare chat assistants and coding models.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Pretrain",
+     "SFT",
+     "Preference training",
+     "Evaluate"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "These methods are used to prepare chat assistants and coding models."
+    }
+   ]
+  },
+  {
+   "t": "Reward model for one comparison",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "2",
+    "1",
+    "0.731"
+   ],
+   "src": "Difference: 2 − 1 = 1",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Cases",
+      "cols": [
+       "r_A",
+       "r_B",
+       "P(A)",
+       "loss"
+      ],
+      "rows": [
+       [
+        2,
+        1,
+        "0.731",
+        "0.313"
+       ],
+       [
+        1,
+        2,
+        "0.269",
+        "1.313"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Reward model for one comparison",
+     "li": [
+      "Difference: 2 − 1 = 1",
+      "e^−1 = 0.368",
+      "P = 1 ÷ 1.368 = 0.731",
+      "A was chosen, so the loss is −ln(0.731) = 0.313",
+      "If the rewards were reversed, P = 0.269 and the loss 1.313"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The formula",
+   "p": "Take the reward difference and pass it through the sigmoid.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "One line, same steps",
+    ""
+   ],
+   "m": [
+    "2",
+    "1",
+    "0.731"
+   ],
+   "src": "P(A over B) = 1 ÷ (1 + e^−(r_A − r_B)).",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "P(A over B)",
+      "rhs": "1 ÷ (1 + e^−(r_A − r_B))"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "P = preference probability. 0.731.",
+      "r_A = reward of answer A. 2.",
+      "r_B = reward of answer B. 1.",
+      "e = Euler number. About 2.718.",
+      "− = difference. 2 − 1 = 1."
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Take the reward difference and pass it through the sigmoid."
+    }
+   ]
+  },
+  {
+   "t": "Formula explanation",
+   "p": "One line for each symbol, with the lesson numbers.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Open each symbol",
+    ""
+   ],
+   "m": [
+    "2",
+    "1",
+    "0.731"
+   ],
+   "src": "P = preference probability.",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "P",
+      "n": "preference probability",
+      "d": "The chance that people prefer answer A to answer B, according to the reward model. Here P = 0.731"
+     },
+     {
+      "s": "r_A",
+      "n": "reward of answer A",
+      "r": "r A",
+      "d": "The score the reward model gives answer A. Here r_A = 2"
+     },
+     {
+      "s": "r_B",
+      "n": "reward of answer B",
+      "r": "r B",
+      "d": "The score the reward model gives answer B. Here r_B = 1"
+     },
+     {
+      "s": "r_A − r_B",
+      "n": "reward difference",
+      "d": "A bigger difference makes the preference more certain. 2 − 1 = 1"
+     },
+     {
+      "s": "e",
+      "n": "Euler's number",
+      "d": "A constant, about 2.718. e^(−1) = 0.368, so P = 1 ÷ (1 + 0.368) = 0.731"
+     },
+     {
+      "s": "−ln P",
+      "n": "loss",
+      "r": "minus log P",
+      "d": "Training makes the chosen answer score higher. If A was chosen, the loss is −ln(0.731) = 0.313"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "P = preference probability. The chance that people prefer answer A to answer B, according to the reward model. Here P = 0.731",
+      "r_A = reward of answer A (read as: r A). The score the reward model gives answer A. Here r_A = 2",
+      "r_B = reward of answer B (read as: r B). The score the reward model gives answer B. Here r_B = 1",
+      "r_A − r_B = reward difference. A bigger difference makes the preference more certain. 2 − 1 = 1",
+      "e = Euler's number. A constant, about 2.718. e^(−1) = 0.368, so P = 1 ÷ (1 + 0.368) = 0.731",
+      "−ln P = loss (read as: minus log P). Training makes the chosen answer score higher. If A was chosen, the loss is −ln(0.731) = 0.313"
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Take the reward difference and pass it through the sigmoid."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Equal rewards for A and B give P(A) of",
+   "o": [
+    "0",
+    "0.73",
+    "1",
+    "0.5"
+   ],
+   "ok": 3,
+   "why": "sigmoid(0) = 0.5."
+  },
+  {
+   "q": "Which method needs no separate reward model?",
+   "o": [
+    "DPO",
+    "Both need one",
+    "Neither trains",
+    "RLHF"
+   ],
+   "ok": 0,
+   "why": "DPO uses the comparisons directly."
+  },
+  {
+   "q": "Reward hacking means",
+   "o": [
+    "stealing data",
+    "scoring well without doing what was meant",
+    "faster training",
+    "a bigger model"
+   ],
+   "ok": 1,
+   "why": "The measure is gamed."
+  }
+ ]
+}

@@ -1,0 +1,185 @@
+{
+ "t": "Retrieve and answer",
+ "sub": "Always show the sources.",
+ "N": {
+  "0": [
+   75,
+   160,
+   "q",
+   "Question",
+   "blue"
+  ],
+  "1": [
+   225,
+   160,
+   "r",
+   "Top chunks",
+   "yel"
+  ],
+  "2": [
+   375,
+   160,
+   "m",
+   "Model",
+   "org"
+  ],
+  "3": [
+   525,
+   160,
+   "a",
+   "Answer",
+   "pur"
+  ]
+ },
+ "E": {
+  "12": [
+   "1",
+   "2"
+  ],
+  "23": [
+   "2",
+   "3"
+  ],
+  "01": [
+   "0",
+   "1"
+  ]
+ },
+ "S": [
+  {
+   "t": "Find the evidence",
+   "p": "The app picks the closest chunks.",
+   "on": [
+    "0",
+    "1"
+   ],
+   "ed": [
+    "01"
+   ],
+   "pk": [
+    "0",
+    "1"
+   ],
+   "bub": [
+    "1",
+    "Return window for tents?",
+    ""
+   ],
+   "m": [
+    "3",
+    "—",
+    "—"
+   ],
+   "src": "finds the top k chunks"
+  },
+  {
+   "t": "Number it",
+   "p": "Rules, chunks [1] [2] [3] and the question go in one prompt.",
+   "on": [
+    "1",
+    "2"
+   ],
+   "ed": [
+    "12"
+   ],
+   "pk": [
+    "1",
+    "2"
+   ],
+   "bub": [
+    "2",
+    "[1] [2] [3] + question",
+    ""
+   ],
+   "m": [
+    "3",
+    "Built",
+    "—"
+   ],
+   "src": "numbered pieces"
+  },
+  {
+   "t": "Answer with numbers",
+   "p": "The model writes from the chunks and cites them.",
+   "on": [
+    "2",
+    "3"
+   ],
+   "ed": [
+    "23"
+   ],
+   "pk": [
+    "2",
+    "3"
+   ],
+   "bub": [
+    "3",
+    "Answer from [1]",
+    "good"
+   ],
+   "m": [
+    "3",
+    "Sent",
+    "Cited"
+   ],
+   "src": "mention the numbers"
+  },
+  {
+   "t": "Show the sources",
+   "p": "A person can open the file and check.",
+   "on": [
+    "3",
+    "3"
+   ],
+   "ed": [],
+   "pk": [
+    "3",
+    "3"
+   ],
+   "bub": [
+    "3",
+    "Source: returns.md",
+    "good"
+   ],
+   "m": [
+    "3",
+    "Done",
+    "Shown"
+   ],
+   "src": "prints the list of sources"
+  }
+ ],
+ "Q": [
+  {
+   "q": "Why show sources?",
+   "o": [
+    "So a person can check the answer",
+    "To make it longer",
+    "To train the model"
+   ],
+   "ok": 0,
+   "why": "Right. Without sources, wrong looks like right."
+  },
+  {
+   "q": "What if the right chunk is not retrieved?",
+   "o": [
+    "The model cannot use it",
+    "The model finds it anyway",
+    "Sources fix it"
+   ],
+   "ok": 0,
+   "why": "Right."
+  }
+ ],
+ "min": 6,
+ "ml": [
+  "Chunks",
+  "Prompt",
+  "Sources"
+ ],
+ "learn": [
+  "Number it",
+  "Answer with numbers",
+  "Show the sources"
+ ]
+}

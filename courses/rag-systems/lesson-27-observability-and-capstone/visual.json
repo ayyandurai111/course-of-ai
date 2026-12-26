@@ -1,0 +1,463 @@
+{
+  "t": "Tracing and capstone",
+  "sub": "Trace every question. Gate every change.",
+  "min": 6,
+  "learn": [
+    "One JSON line per question",
+    "What not to log",
+    "A quality gate"
+  ],
+  "ml": [
+    "Trace",
+    "Log",
+    "Gate"
+  ],
+  "N": {
+    "0": [
+      75,
+      70,
+      "q",
+      "Question",
+      "blue"
+    ],
+    "1": [
+      265,
+      70,
+      "o",
+      "Pipeline",
+      "pur"
+    ],
+    "2": [
+      455,
+      70,
+      "d",
+      "Trace log",
+      "yel"
+    ],
+    "3": [
+      75,
+      250,
+      "d",
+      "Test set",
+      "blue"
+    ],
+    "4": [
+      265,
+      250,
+      "trophy",
+      "Quality gate",
+      "org"
+    ],
+    "5": [
+      455,
+      250,
+      "a",
+      "Ship or stop",
+      "acc2"
+    ]
+  },
+  "E": {
+    "a": [
+      "0",
+      "1"
+    ],
+    "b": [
+      "1",
+      "2"
+    ],
+    "c": [
+      "3",
+      "4"
+    ],
+    "d": [
+      "4",
+      "5"
+    ]
+  },
+  "S": [
+    {
+      "t": "No record",
+      "p": "A wrong answer, and nothing saved.",
+      "on": [
+        "0"
+      ],
+      "ed": [],
+      "pk": [
+        "0",
+        "0"
+      ],
+      "bub": [
+        "0",
+        "Wrong answer, nothing saved",
+        "bad"
+      ],
+      "m": [
+        "None",
+        "—",
+        "—"
+      ],
+      "src": "nothing was saved",
+      "d": "Without a record, a wrong answer is hard to look into.",
+      "dsrc": [
+        "nothing was saved",
+        "She cannot see what was retrieved or how long it took."
+      ],
+      "deep": [
+        {
+          "h": "A complaint and no record",
+          "p": "A developer gets a complaint about a wrong answer, but nothing was saved. She cannot see what was retrieved or how long it took.",
+          "src": [
+            "Say a developer gets a complaint about a wrong answer, but nothing was saved. She cannot see what was retrieved or how long it took."
+          ]
+        },
+        {
+          "h": "What a trace is for",
+          "p": "A trace tells you what happened after the fact.",
+          "src": [
+            "A trace tells you what happened after the fact."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Run",
+      "p": "The app handles the question.",
+      "on": [
+        "0",
+        "1"
+      ],
+      "ed": [
+        "a"
+      ],
+      "pk": [
+        "0",
+        "1"
+      ],
+      "bub": [
+        "1",
+        "Times every stage",
+        ""
+      ],
+      "m": [
+        "Running",
+        "—",
+        "—"
+      ],
+      "src": "one JSON line per question to var/trace.log",
+      "d": "Every question leaves one line in a log file.",
+      "dsrc": [
+        "one JSON line per question to `var/trace.log`"
+      ],
+      "deep": [
+        {
+          "h": "One line per question",
+          "p": "The app writes one JSON line per question to var/trace.log.",
+          "src": [
+            "the app writes one JSON line per question to `var/trace.log`"
+          ]
+        },
+        {
+          "h": "Run some questions",
+          "p": "Ask four or five questions, then run the report.",
+          "src": [
+            "After 4 or 5 questions, run the report"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Write a trace",
+      "p": "One JSON line per question.",
+      "on": [
+        "1",
+        "2"
+      ],
+      "ed": [
+        "b"
+      ],
+      "pk": [
+        "1",
+        "2"
+      ],
+      "bub": [
+        "2",
+        "One JSON line per question",
+        "good"
+      ],
+      "m": [
+        "Saved",
+        "Written",
+        "—"
+      ],
+      "src": "the app writes one JSON line per question",
+      "d": "Each trace line holds the question, groups, mode, cache result, stage times, chunk ids, corpus version, and whether the answer was I don't know.",
+      "dsrc": [
+        "question, groups, mode, cache result, stage times, chunk ids, corpus version"
+      ],
+      "deep": [
+        {
+          "h": "What a trace holds",
+          "li": [
+            "The question and the groups.",
+            "The mode and the cache result.",
+            "Stage times and chunk ids.",
+            "The corpus version."
+          ],
+          "src": [
+            "question, groups, mode, cache result, stage times, chunk ids, corpus version",
+            "and whether the answer was"
+          ]
+        },
+        {
+          "h": "What not to log",
+          "p": "Do not log secrets and personal data. Logs live longer than you expect. Questions can contain private details, so decide who may read var/trace.log.",
+          "src": [
+            "secrets and personal data",
+            "Logs live longer than you expect.",
+            "Questions can contain private details, so decide who may read `var/trace.log`."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Read the log",
+      "p": "Look for patterns.",
+      "on": [
+        "2"
+      ],
+      "ed": [],
+      "pk": [
+        "2",
+        "2"
+      ],
+      "bub": [
+        "2",
+        "Many I don't know: missing docs",
+        ""
+      ],
+      "m": [
+        "Saved",
+        "Read",
+        "—"
+      ],
+      "src": "lines may mean documents are missing",
+      "d": "The log is read for patterns.",
+      "dsrc": [
+        "lines may mean documents are missing",
+        "Slow stages show where to optimise."
+      ],
+      "deep": [
+        {
+          "h": "Read the report together",
+          "p": "Read the report together. Which stage is slowest? Are there many I don't know lines?",
+          "src": [
+            "Which stage is slowest?"
+          ]
+        },
+        {
+          "h": "What the patterns mean",
+          "p": "Many I don't know lines may mean documents are missing. Slow stages show where to optimise.",
+          "src": [
+            "lines may mean documents are missing",
+            "Slow stages show where to optimise."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Quality gate",
+      "p": "Run the test questions.",
+      "on": [
+        "3",
+        "4"
+      ],
+      "ed": [
+        "c"
+      ],
+      "pk": [
+        "3",
+        "4"
+      ],
+      "bub": [
+        "4",
+        "Runs your test questions",
+        ""
+      ],
+      "m": [
+        "Saved",
+        "Read",
+        "Running"
+      ],
+      "src": "it runs your test questions and fails if the score is too low",
+      "d": "A quality gate checks the score before a change goes out.",
+      "dsrc": [
+        "A quality gate stops a bad change before it goes out",
+        "it runs your test questions and fails if the score is too low"
+      ],
+      "deep": [
+        {
+          "h": "A gate before release",
+          "p": "A quality gate stops a bad change before it goes out. It runs your test questions and fails if the score is too low.",
+          "src": [
+            "A quality gate stops a bad change before it goes out",
+            "it runs your test questions and fails if the score is too low"
+          ]
+        },
+        {
+          "h": "What the quality gate checks",
+          "p": "A quality gate is a script that runs in your automatic checks. It runs the evaluation set against the current code and fails the build when the score falls under a limit. A change that makes retrieval worse cannot be merged by accident.",
+          "code": "import json, sys\n\nMIN_HIT_AT_4 = 0.85\n\neval_set = json.load(open(\"evals/eval_set.json\"))\nscore = evaluate(eval_set, search, k=4)[\"hit_rate\"]\nprint(f\"hit@4 = {score:.2f}\")\n\nif score < MIN_HIT_AT_4:\n    sys.exit(1)        # a non-zero exit makes the check fail",
+          "after": "Choose the limit from your current score, a little below it, so that normal noise does not fail the build but a real drop does. Raise the limit when the system improves."
+        }
+      ]
+    },
+    {
+      "t": "Ship or stop",
+      "p": "A low score stops the change.",
+      "on": [
+        "4",
+        "5"
+      ],
+      "ed": [
+        "d"
+      ],
+      "pk": [
+        "4",
+        "5"
+      ],
+      "bub": [
+        "5",
+        "Score too low: fails",
+        "good"
+      ],
+      "m": [
+        "Saved",
+        "Read",
+        "Gated"
+      ],
+      "src": "fails if the score is too low",
+      "d": "When the score is too low, the script exits with code 1 and the change is stopped. Run it before every release.",
+      "dsrc": [
+        "exits with code 1 if it is below",
+        "Run it before every release"
+      ],
+      "deep": [
+        {
+          "h": "Stop a bad change",
+          "p": "If the score is below MIN_HIT_RATE, the script exits with code 1 and the change is stopped. Run it before every release, and in CI after any change to chunking, models or prompts. CI means automatic checks on each change.",
+          "src": [
+            "exits with code 1 if it is below `MIN_HIT_RATE` (default 0.8)",
+            "Run it before every release, and in CI (automatic checks on each change) after any change to chunking, models or prompts."
+          ]
+        },
+        {
+          "h": "Capstone checklist",
+          "li": [
+            "Documents loaded.",
+            "Chunks sensible.",
+            "Hybrid search and rerank.",
+            "Grounded answers with sources.",
+            "Retrieval and answer evaluation.",
+            "Caches with versions.",
+            "Retries.",
+            "Security scan.",
+            "Permissions.",
+            "Incremental ingest.",
+            "Traces.",
+            "The gate."
+          ],
+          "src": [
+            "Documents loaded. Chunks sensible. Hybrid search and rerank. Grounded answers with sources. Retrieval and answer evaluation. Caches with versions. Retries. Security scan. Permissions. Incremental ingest. Traces. The gate."
+          ]
+        },
+        {
+          "h": "Two rules carry the design",
+          "p": "Code you import and code you run live apart. Files the program makes live apart from files you write.",
+          "src": [
+            "code you import and code you run live apart, and files the program makes live apart from files you write"
+          ]
+        },
+        {
+          "h": "Where next",
+          "li": [
+            "A bigger vector database.",
+            "Streaming answers.",
+            "Real users."
+          ],
+          "src": [
+            "a bigger vector database, streaming answers, and real users"
+          ]
+        }
+      ]
+    }
+  ],
+  "Q": [
+    {
+      "q": "What goes into var/trace.log?",
+      "o": [
+        "One JSON line per question",
+        "Passwords",
+        "Nothing"
+      ],
+      "ok": 0,
+      "why": "Right. Never log secrets or personal data."
+    },
+    {
+      "q": "What does a quality gate do?",
+      "o": [
+        "Writes logs",
+        "Stops a bad change before it goes out",
+        "Deletes caches"
+      ],
+      "ok": 1,
+      "why": "Right. It fails if the score is too low."
+    },
+    {
+      "q": "What does a trace tell you?",
+      "o": [
+        "What happened, after the fact",
+        "What will happen next",
+        "Nothing"
+      ],
+      "ok": 0,
+      "why": "Right. A trace tells you what happened after the fact."
+    },
+    {
+      "q": "What happens when the score is below MIN_HIT_RATE?",
+      "o": [
+        "The script passes",
+        "The script exits with code 1",
+        "The cache is cleared"
+      ],
+      "ok": 1,
+      "why": "Right. It exits with code 1, so the change is blocked."
+    }
+  ],
+  "terms": [
+    {
+      "w": "Trace",
+      "d": "One JSON line per question, written to var/trace.log, so you can see what happened.",
+      "src": "the app writes one JSON line per question to `var/trace.log`"
+    },
+    {
+      "w": "Quality gate",
+      "d": "A check that runs your test questions and fails if the score is too low.",
+      "src": "it runs your test questions and fails if the score is too low"
+    },
+    {
+      "w": "MIN_HIT_RATE",
+      "d": "The lowest hit@4 the gate accepts. The default is 0.8.",
+      "src": "`MIN_HIT_RATE` (default 0.8)"
+    },
+    {
+      "w": "CI",
+      "d": "Automatic checks on each change.",
+      "src": "CI (automatic checks on each change)"
+    },
+    {
+      "w": "Capstone checklist",
+      "d": "A short list to check your whole project against.",
+      "src": "then you check your whole project against a short list"
+    }
+  ]
+}

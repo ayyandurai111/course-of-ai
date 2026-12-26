@@ -1,0 +1,631 @@
+{
+ "t": "Recommenders: Content-based",
+ "sub": "Matching items by what they contain",
+ "min": 12,
+ "learn": [
+  "Item vector",
+  "User profile",
+  "Cosine similarity"
+ ],
+ "ml": [
+  "Profile",
+  "Similarity",
+  "Rank"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "d",
+   "Items",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "p",
+   "Profile",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "a",
+   "Cosine",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "q",
+   "Limits",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "star",
+   "Used",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "a",
+   "Calculate",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "Describe each item",
+   "p": "A content-based recommender looks at what an item contains.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Each item is a vector",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A content-based recommender looks at what an item contains.",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Articles",
+      "cols": [
+       "article",
+       "sports",
+       "finance",
+       "tech"
+      ],
+      "rows": [
+       [
+        "A",
+        6,
+        8,
+        0
+       ],
+       [
+        "B",
+        4,
+        0,
+        3
+       ],
+       [
+        "C",
+        0,
+        0,
+        5
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Describe each item",
+     "p": "A content-based recommender looks at what an item contains. A news app scores each article on three topics: sports, finance and technology. Article A is (6, 8, 0), article B is (4, 0, 3) and article C is (0, 0, 5)."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "Build the user profile",
+   "p": "A user profile is the average of the vectors of items the user liked.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Profile (3, 4, 0)",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A user profile is the average of the vectors of items the user liked.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Liked: (2, 5, 0)",
+     "Liked: (4, 3, 0)",
+     "Average: (3, 4, 0)"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Build the user profile",
+     "p": "A user profile is the average of the vectors of items the user liked. Our reader liked (2, 5, 0) and (4, 3, 0), so the profile is (3, 4, 0)."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "Cosine similarity",
+   "p": "Cosine similarity compares the direction of two vectors and ignores their length.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "A matches best",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Cosine similarity compares the direction of two vectors and ignores their length.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "Article A",
+      "v": [
+       {
+        "n": "cosine",
+        "v": 1.0,
+        "c": "good"
+       }
+      ]
+     },
+     {
+      "l": "Article B",
+      "v": [
+       {
+        "n": "cosine",
+        "v": 0.48,
+        "c": "pred"
+       }
+      ]
+     },
+     {
+      "l": "Article C",
+      "v": [
+       {
+        "n": "cosine",
+        "v": 0,
+        "c": "bad"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Cosine similarity",
+     "p": "Cosine similarity compares the direction of two vectors and ignores their length. It is 1 for the same direction and 0 when they share no topic."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "Strengths and limits",
+   "p": "A new article can be recommended at once because only its content is needed.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "Narrow results risk",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A new article can be recommended at once because only its content is needed.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Strength",
+      "l": [
+       "No ratings needed"
+      ],
+      "a": "Good for new items",
+      "c": "yel"
+     },
+     {
+      "h": "Limit",
+      "l": [
+       "Narrow results"
+      ],
+      "a": "Add variety",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Strengths and limits",
+     "p": "A new article can be recommended at once because only its content is needed. The risk is that the user keeps seeing more of the same, so systems often mix in collaborative filtering and some variety."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "Content-based methods are used for news, job matching and product pages with similar items.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "Jobs and news",
+    ""
+   ],
+   "m": [
+    "(3, 4, 0)",
+    "1.00",
+    "A, B, C"
+   ],
+   "src": "Content-based methods are used for news, job matching and product pages with similar items.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Jobs",
+      "l": [
+       "Skills vector"
+      ],
+      "a": "Match to roles",
+      "c": "yel"
+     },
+     {
+      "h": "News",
+      "l": [
+       "Topic vector"
+      ],
+      "a": "Suggest articles",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "Content-based methods are used for news, job matching and product pages with similar items."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Lengths and article A",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "(3, 4, 0)",
+    "1.00",
+    "A, B, C"
+   ],
+   "src": "Profile: ((2 + 4) ÷ 2, (5 + 3) ÷ 2, 0) = (3, 4, 0)",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Article A",
+      "cols": [
+       "step",
+       "value"
+      ],
+      "rows": [
+       [
+        "u · v",
+        50
+       ],
+       [
+        "|u|",
+        5
+       ],
+       [
+        "|v|",
+        10
+       ],
+       [
+        "cos",
+        "1.00"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Lengths and article A",
+     "li": [
+      "Profile: ((2 + 4) ÷ 2, (5 + 3) ÷ 2, 0) = (3, 4, 0)",
+      "|u| = √(9 + 16 + 0) = 5",
+      "A: dot = 18 + 32 + 0 = 50, length = √(36 + 64) = 10, cos = 50 ÷ (5 × 10) = 1"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Articles B and C",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "(3, 4, 0)",
+    "1.00",
+    "A, B, C"
+   ],
+   "src": "B: dot = 12 + 0 + 0 = 12, length = √(16 + 9) = 5, cos = 12 ÷ 25 = 0.48",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Ranking",
+      "cols": [
+       "article",
+       "dot",
+       "length",
+       "cos"
+      ],
+      "rows": [
+       [
+        "A",
+        50,
+        10,
+        "1.00"
+       ],
+       [
+        "B",
+        12,
+        5,
+        "0.48"
+       ],
+       [
+        "C",
+        0,
+        5,
+        "0.00"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Articles B and C",
+     "li": [
+      "B: dot = 12 + 0 + 0 = 12, length = √(16 + 9) = 5, cos = 12 ÷ 25 = 0.48",
+      "C: dot = 0 + 0 + 0 = 0, length = 5, cos = 0 ÷ 25 = 0",
+      "Ranking: A, then B, then C"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The formula",
+   "p": "Take the dot product and divide by the two lengths.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "One line, same steps",
+    ""
+   ],
+   "m": [
+    "(3, 4, 0)",
+    "1.00",
+    "A, B, C"
+   ],
+   "src": "cos = (u · v) ÷ (|u| × |v|).",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "cos",
+      "rhs": "(u · v) ÷ (|u| × |v|)"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "cos = cosine similarity. Match score. Article A gives 1.",
+      "u = user profile. (3, 4, 0).",
+      "v = item vector. Article A: (6, 8, 0).",
+      "· = dot product. 3 × 6 + 4 × 8 + 0 × 0 = 50.",
+      "|u| = vector length. √(9 + 16 + 0) = 5."
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Take the dot product and divide by the two lengths."
+    }
+   ]
+  },
+  {
+   "t": "Formula explanation",
+   "p": "One line for each symbol, with the lesson numbers.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Open each symbol",
+    ""
+   ],
+   "m": [
+    "(3, 4, 0)",
+    "1.00",
+    "A, B, C"
+   ],
+   "src": "cos = cosine similarity (read as: cosine).",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "cos",
+      "n": "cosine similarity",
+      "r": "cosine",
+      "d": "How well two vectors point the same way, from 0 (nothing in common) to 1 (identical direction). Article A gives cos = 1"
+     },
+     {
+      "s": "u",
+      "n": "user profile",
+      "d": "The average of the articles the user liked: (3, 4, 0)"
+     },
+     {
+      "s": "v",
+      "n": "item vector",
+      "d": "The article described by the same features. Article A: v = (6, 8, 0)"
+     },
+     {
+      "s": "·",
+      "n": "dot product",
+      "r": "dot",
+      "d": "Multiply matching numbers and add: 3 × 6 + 4 × 8 + 0 × 0 = 50"
+     },
+     {
+      "s": "|u|",
+      "n": "vector length",
+      "r": "length of u",
+      "d": "√(9 + 16 + 0) = 5. Dividing by lengths removes the effect of article size and keeps only direction"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "cos = cosine similarity (read as: cosine). How well two vectors point the same way, from 0 (nothing in common) to 1 (identical direction). Article A gives cos = 1",
+      "u = user profile. The average of the articles the user liked: (3, 4, 0)",
+      "v = item vector. The article described by the same features. Article A: v = (6, 8, 0)",
+      "· = dot product (read as: dot). Multiply matching numbers and add: 3 × 6 + 4 × 8 + 0 × 0 = 50",
+      "|u| = vector length (read as: length of u). √(9 + 16 + 0) = 5. Dividing by lengths removes the effect of article size and keeps only direction"
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Take the dot product and divide by the two lengths."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Cosine similarity of (1, 0) and (0, 1)?",
+   "o": [
+    "2",
+    "0.5",
+    "1",
+    "0"
+   ],
+   "ok": 3,
+   "why": "They share no direction."
+  },
+  {
+   "q": "If every score of an article is doubled, the cosine with the profile",
+   "o": [
+    "stays the same",
+    "becomes 0",
+    "halves",
+    "doubles"
+   ],
+   "ok": 0,
+   "why": "Cosine ignores length."
+  },
+  {
+   "q": "What can a content-based system do that collaborative filtering cannot at first?",
+   "o": [
+    "Delete items",
+    "Recommend a brand new item",
+    "Count users",
+    "Store ratings"
+   ],
+   "ok": 1,
+   "why": "It needs only the item content."
+  }
+ ]
+}

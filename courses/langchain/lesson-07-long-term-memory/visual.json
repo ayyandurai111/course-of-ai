@@ -1,0 +1,372 @@
+{
+  "t": "Long-term memory",
+  "sub": "Remember people across chats.",
+  "min": 6,
+  "ml": [
+    "Step",
+    "At",
+    "Status"
+  ],
+  "N": {
+    "a": [
+      80,
+      80,
+      "q",
+      "User",
+      "blue"
+    ],
+    "b": [
+      300,
+      80,
+      "m",
+      "Agent",
+      "pur"
+    ],
+    "c": [
+      520,
+      80,
+      "d",
+      "Store",
+      "org"
+    ],
+    "d": [
+      300,
+      250,
+      "r",
+      "New chat",
+      "acc2"
+    ]
+  },
+  "E": {
+    "e1": [
+      "a",
+      "b"
+    ],
+    "e2": [
+      "b",
+      "c"
+    ],
+    "e3": [
+      "c",
+      "d"
+    ]
+  },
+  "S": [
+    {
+      "t": "Say a preference",
+      "p": "A new thread would forget it.",
+      "on": [
+        "a",
+        "b"
+      ],
+      "ed": [
+        "e1"
+      ],
+      "pk": [
+        "a",
+        "b"
+      ],
+      "bub": [
+        "b",
+        "Short answers please",
+        ""
+      ],
+      "m": [
+        "Say a preference",
+        "Agent",
+        "Running"
+      ],
+      "src": "A new thread is empty",
+      "d": "On Monday, Meena says she likes very short answers. On Tuesday she opens a new chat, and a new thread is empty, so the agent writes long answers again. Short-term memory belongs to one thread, and she wants memory that survives every thread.",
+      "dsrc": [
+        "A new thread is empty, so the agent writes long answers again, and she has to say it again.",
+        "Short-term memory belongs to one thread.",
+        "That is long-term memory."
+      ],
+      "deep": [
+        {
+          "h": "What a store is for",
+          "p": "Long-term memory keeps facts about a person, not about one chat. The store is the place for them.",
+          "src": [
+            "Long-term memory lives in a **store**"
+          ]
+        },
+        {
+          "h": "Two kinds side by side",
+          "li": [
+            "Short-term holds one conversation, saved by a checkpointer and found by thread_id",
+            "Long-term holds facts that outlive conversations, saved by a store and found by namespace and key"
+          ],
+          "src": [
+            "Facts that outlive conversations"
+          ]
+        },
+        {
+          "h": "Who is talking",
+          "p": "That is not a message. It is context, run-time information. Describe it with a small dataclass, pass it as context_schema and give a value at each call. It is not saved in the chat.",
+          "src": [
+            "Context is not saved in the conversation"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Save it",
+      "p": "The agent saves it in a store.",
+      "on": [
+        "b",
+        "c"
+      ],
+      "ed": [
+        "e2"
+      ],
+      "pk": [
+        "b",
+        "c"
+      ],
+      "bub": [
+        "c",
+        "store.put",
+        ""
+      ],
+      "m": [
+        "Save it",
+        "Store",
+        "Running"
+      ],
+      "src": "Long-term memory lives in a **store**",
+      "d": "Long-term memory lives in a store. A store saves JSON documents (Python dictionaries), and each document sits under a namespace and a key.",
+      "dsrc": [
+        "Long-term memory lives in a store. A store saves JSON documents (Python dictionaries). Each document sits under a namespace and a key"
+      ],
+      "deep": [
+        {
+          "h": "Shape of a document",
+          "li": [
+            "Namespace: a tuple of words, like folders",
+            "Key: a name inside it, like a file name",
+            "Value: a dictionary"
+          ],
+          "src": [
+            "A store saves JSON documents"
+          ]
+        },
+        {
+          "h": "Tools reach the store",
+          "p": "A tool takes a runtime parameter of type ToolRuntime. LangChain fills it in, and the model never sees it. remember puts a note and recall searches. The agent decides when.",
+          "src": [
+            "the model never sees it"
+          ]
+        },
+        {
+          "h": "Save with care",
+          "p": "The agent may trust later what it wrote. Save only short, useful facts, never secrets. Let the user see and delete them.",
+          "src": [
+            "Save only short, useful facts, never secrets"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Read it later",
+      "p": "A later chat can read the document.",
+      "on": [
+        "c",
+        "d"
+      ],
+      "ed": [
+        "e3"
+      ],
+      "pk": [
+        "c",
+        "d"
+      ],
+      "bub": [
+        "d",
+        "Preference found",
+        ""
+      ],
+      "m": [
+        "Read it later",
+        "New chat",
+        "Running"
+      ],
+      "src": "returns one item, or `None` if there is none",
+      "d": "A later chat can read the document back. Getting a key returns one item, or None if there is none, and the data is in item.value. A recall tool uses the store to search.",
+      "dsrc": [
+        "returns one item, or None if there is none",
+        "The data is in item.value.",
+        "a recall tool calls runtime.store.search(...)"
+      ],
+      "deep": [
+        {
+          "h": "Four store methods",
+          "li": [
+            "put saves a document",
+            "get returns one item or None, with data in item.value",
+            "search lists items in a namespace, ten by default",
+            "delete removes a document"
+          ],
+          "src": [
+            "removes a document",
+            "returns a list of items from a namespace"
+          ]
+        },
+        {
+          "h": "Search by meaning",
+          "p": "A query ranks by meaning, but the store then needs an embedding model. So this lesson only lists.",
+          "src": [
+            "that needs the store to be set up with an embedding model"
+          ]
+        },
+        {
+          "h": "Keep users apart",
+          "p": "Put the user id in the namespace. A tool reading one user can never return what is saved for another.",
+          "src": [
+            "so users never see each other"
+          ]
+        },
+        {
+          "h": "Long-term memory in code: a store, a namespace, two tools",
+          "p": "Short-term memory is the message history of one thread. Long-term memory is a store that lives outside any thread, so a fact saved in one conversation can be found in the next. Facts are saved under a namespace, usually the user's id, so one person's notes never mix with another's.",
+          "code": "from langgraph.store.memory import InMemoryStore\n\nstore = InMemoryStore()\nstore.put((\"users\", \"asha\"), \"note-1\", {\"text\": \"Prefers short answers.\"})\n\nstore.search((\"users\", \"asha\"))      # every note saved for Asha\nstore.get((\"users\", \"asha\"), \"note-1\").value   # {'text': 'Prefers short answers.'}",
+          "li": [
+            "Two small tools connect the store to the model: remember(text), which saves a note, and recall(), which lists the saved notes. The model decides when to call them.",
+            "The agent receives the store when you build it: create_agent(model, tools, store=store). A tool can then reach the store and the current user through its runtime, so the same tool code serves every user.",
+            "InMemoryStore is lost when the program stops. For real use, choose a store that saves to a database, and the rest of the code does not change.",
+            "Decide what is worth remembering. Lasting preferences and verified facts are. Guesses and one-time details are not."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Same key",
+      "p": "Putting the same key replaces the value.",
+      "on": [
+        "c"
+      ],
+      "ed": [],
+      "pk": [
+        "c",
+        "c"
+      ],
+      "bub": [
+        "c",
+        "Replaced",
+        "bad"
+      ],
+      "m": [
+        "Same key",
+        "Store",
+        "Watch out"
+      ],
+      "src": "Putting the same key again replaces it",
+      "d": "Saving a document with the same key again replaces it. So an updated preference simply overwrites the old one.",
+      "dsrc": [
+        "saves a document. Putting the same key again replaces it."
+      ],
+      "deep": [
+        {
+          "h": "Replace, not add",
+          "p": "Saving again with the same namespace and key overwrites the old document.",
+          "src": [
+            "Putting the same key again replaces it"
+          ]
+        },
+        {
+          "h": "For real use",
+          "p": "InMemoryStore lives only while the program runs. Pick a database-backed store later. The code around it does not change.",
+          "src": [
+            "the code around it does not change"
+          ]
+        },
+        {
+          "h": "Break it",
+          "li": [
+            "Read what the demo really stored. The agent chose the words",
+            "Give every user one namespace and see what ben learns about asha",
+            "Ask it to remember a password. Nothing stops it yet"
+          ],
+          "src": [
+            "The agent chose the words",
+            "Nothing in the code stops it yet"
+          ]
+        }
+      ]
+    }
+  ],
+  "learn": [
+    "Say a preference",
+    "Save it",
+    "Read it later"
+  ],
+  "Q": [
+    {
+      "q": "What is context used for?",
+      "o": [
+        "Saving old chats",
+        "Splitting documents",
+        "Telling the agent who is calling this time"
+      ],
+      "ok": 2,
+      "why": "Right. Telling the agent who is calling this time."
+    },
+    {
+      "q": "What places a document in a store?",
+      "o": [
+        "A temperature and a seed",
+        "A namespace and a key",
+        "A thread and a chunk"
+      ],
+      "ok": 1,
+      "why": "Right. A namespace and a key."
+    },
+    {
+      "q": "Why put the user id in the namespace?",
+      "o": [
+        "So users never see each other's memories",
+        "So searches are faster",
+        "So keys are shorter"
+      ],
+      "ok": 0,
+      "why": "Right. A tool that reads one user's namespace can never return what is saved under another's."
+    },
+    {
+      "q": "Which memory survives a new thread?",
+      "o": [
+        "Short-term memory",
+        "Long-term memory",
+        "The context window"
+      ],
+      "ok": 1,
+      "why": "Right. Short-term memory belongs to one thread; long-term memory survives every thread."
+    }
+  ],
+  "terms": [
+    {
+      "w": "Long-term memory",
+      "d": "Memory that belongs to a person and survives every thread.",
+      "src": "memory that belongs to HER and survives every thread"
+    },
+    {
+      "w": "Store",
+      "d": "Where long-term memory lives. It saves JSON documents, each under a namespace and a key.",
+      "src": "Long-term memory lives in a store."
+    },
+    {
+      "w": "Namespace",
+      "d": "A tuple of words, like a path of folders.",
+      "src": "The namespace is a tuple of words, like a path of folders"
+    },
+    {
+      "w": "Key",
+      "d": "A name inside the namespace, like a file name.",
+      "src": "The key is a name inside the namespace, like a file name"
+    },
+    {
+      "w": "Context",
+      "d": "Run-time information about this call, such as who is calling. It is not saved in the conversation.",
+      "src": "It is run-time information, and LangChain calls it context."
+    }
+  ]
+}

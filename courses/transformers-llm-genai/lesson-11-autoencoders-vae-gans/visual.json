@@ -1,0 +1,540 @@
+{
+ "t": "Autoencoders, VAE, GANs",
+ "sub": "Models that rebuild and create",
+ "min": 12,
+ "learn": [
+  "Bottleneck",
+  "KL idea",
+  "Generator"
+ ],
+ "ml": [
+  "Mean",
+  "Spread",
+  "KL"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "d",
+   "Auto",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "m",
+   "VAE",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "a",
+   "KL",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "game",
+   "GAN",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "star",
+   "Used",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "a",
+   "Calculate",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "Autoencoder",
+   "p": "An autoencoder squeezes an input into a short code and rebuilds it.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Squeeze and rebuild",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "An autoencoder squeezes an input into a short code and rebuilds it.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Image",
+     "Encoder",
+     "Short code",
+     "Decoder"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Autoencoder",
+     "p": "An autoencoder squeezes an input into a short code and rebuilds it. The narrow middle forces it to keep what matters."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "Variational autoencoder",
+   "p": "A VAE encodes each input as a mean and a spread, then draws a code from them.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Code is a distribution",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A VAE encodes each input as a mean and a spread, then draws a code from them.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Input",
+     "mean, spread",
+     "sample code",
+     "Decoder"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Variational autoencoder",
+     "p": "A VAE encodes each input as a mean and a spread, then draws a code from them. A penalty keeps these codes near a standard bell curve, so new codes can be sampled and decoded."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "The KL idea",
+   "p": "KL divergence measures how different one distribution is from another.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "0 when they match",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "KL divergence measures how different one distribution is from another.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "mean 0, spread 1",
+      "v": [
+       {
+        "n": "KL",
+        "v": 0,
+        "c": "good"
+       }
+      ]
+     },
+     {
+      "l": "mean 1, spread 0.5",
+      "v": [
+       {
+        "n": "KL",
+        "v": 0.818,
+        "c": "bad"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "The KL idea",
+     "p": "KL divergence measures how different one distribution is from another. Our code with mean 1 and spread 0.5 has a KL of 0.818 from the standard curve."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "GANs",
+   "p": "A GAN has a generator that makes samples and a discriminator that tries to tell them from real ones.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "Two networks compete",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A GAN has a generator that makes samples and a discriminator that tries to tell them from real ones.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Noise",
+     "Generator",
+     "Discriminator",
+     "Real or made?"
+    ]
+   },
+   "deep": [
+    {
+     "h": "GANs",
+     "p": "A GAN has a generator that makes samples and a discriminator that tries to tell them from real ones. Each improves against the other, but training can be unstable and may produce little variety."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "These ideas are used for compression, anomaly detection, image synthesis and inside larger image generators.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "Create and detect",
+    ""
+   ],
+   "m": [
+    "1",
+    "0.5",
+    "0.818"
+   ],
+   "src": "These ideas are used for compression, anomaly detection, image synthesis and inside larger image generators.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Autoencoder",
+      "l": [
+       "Anomalies"
+      ],
+      "a": "Rebuild error",
+      "c": "yel"
+     },
+     {
+      "h": "VAE",
+      "l": [
+       "Latent space"
+      ],
+      "a": "Sample",
+      "c": "blue"
+     },
+     {
+      "h": "GAN",
+      "l": [
+       "Sharp images"
+      ],
+      "a": "Compete",
+      "c": "org"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "These ideas are used for compression, anomaly detection, image synthesis and inside larger image generators."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "KL and sampling",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "1",
+    "0.5",
+    "0.818"
+   ],
+   "src": "μ² = 1 and σ² = 0.25",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Parts",
+      "cols": [
+       "part",
+       "value"
+      ],
+      "rows": [
+       [
+        "mean squared",
+        "1"
+       ],
+       [
+        "variance",
+        "0.25"
+       ],
+       [
+        "KL",
+        "0.818"
+       ],
+       [
+        "sample z",
+        "2"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "KL and sampling",
+     "li": [
+      "μ² = 1 and σ² = 0.25",
+      "ln 0.25 = −1.386",
+      "1 + 0.25 − 1 + 1.386 = 1.636",
+      "KL = 0.5 × 1.636 = 0.818",
+      "With ε = 2 the sample is z = 1 + 0.5 × 2 = 2"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The formula",
+   "p": "This is the KL from a bell curve with mean μ and spread σ to the standard one.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "One line, same steps",
+    ""
+   ],
+   "m": [
+    "1",
+    "0.5",
+    "0.818"
+   ],
+   "src": "KL = 0.5 × (μ² + σ² − 1 − ln σ²).",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "KL",
+      "rhs": "0.5 × (μ² + σ² − 1 − ln σ²)"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "KL = KL divergence. 0.818.",
+      "μ = mean. 1.",
+      "σ = standard deviation. 0.5.",
+      "ln = natural logarithm. ln 0.25 = −1.386.",
+      "ε = random noise. Used to sample: z = μ + σ × ε."
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "This is the KL from a bell curve with mean μ and spread σ to the standard one."
+    }
+   ]
+  },
+  {
+   "t": "Formula explanation",
+   "p": "One line for each symbol, with the lesson numbers.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Open each symbol",
+    ""
+   ],
+   "m": [
+    "1",
+    "0.5",
+    "0.818"
+   ],
+   "src": "KL = KL divergence (read as: K L divergence).",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "KL",
+      "n": "KL divergence",
+      "r": "K L divergence",
+      "d": "How far the learned bell curve is from the standard bell curve (mean 0, spread 1). The VAE adds it to its loss. Here KL = 0.818"
+     },
+     {
+      "s": "μ",
+      "n": "mean",
+      "r": "mu",
+      "d": "The centre of the learned bell curve for one input. Here μ = 1"
+     },
+     {
+      "s": "σ",
+      "n": "standard deviation",
+      "r": "sigma",
+      "d": "The spread of the learned bell curve. Here σ = 0.5, so σ² = 0.25"
+     },
+     {
+      "s": "ln",
+      "n": "natural logarithm",
+      "r": "L N",
+      "d": "The power to which e is raised to get the number. ln 0.25 = −1.386"
+     },
+     {
+      "s": "ε",
+      "n": "random noise",
+      "r": "epsilon",
+      "d": "A random number from the standard bell curve. It lets us sample while keeping the network differentiable"
+     },
+     {
+      "s": "z",
+      "n": "sampled code",
+      "d": "z = μ + σ × ε is the reparameterization trick. With ε = 2 the sample is 1 + 0.5 × 2 = 2"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "KL = KL divergence (read as: K L divergence). How far the learned bell curve is from the standard bell curve (mean 0, spread 1). The VAE adds it to its loss. Here KL = 0.818",
+      "μ = mean (read as: mu). The centre of the learned bell curve for one input. Here μ = 1",
+      "σ = standard deviation (read as: sigma). The spread of the learned bell curve. Here σ = 0.5, so σ² = 0.25",
+      "ln = natural logarithm (read as: L N). The power to which e is raised to get the number. ln 0.25 = −1.386",
+      "ε = random noise (read as: epsilon). A random number from the standard bell curve. It lets us sample while keeping the network differentiable",
+      "z = sampled code. z = μ + σ × ε is the reparameterization trick. With ε = 2 the sample is 1 + 0.5 × 2 = 2"
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "This is the KL from a bell curve with mean μ and spread σ to the standard one."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "What forces an autoencoder to learn?",
+   "o": [
+    "A large output",
+    "Random weights",
+    "Labels",
+    "The narrow code"
+   ],
+   "ok": 3,
+   "why": "It cannot copy everything."
+  },
+  {
+   "q": "KL of a distribution with itself is",
+   "o": [
+    "0",
+    "infinite",
+    "0.5",
+    "1"
+   ],
+   "ok": 0,
+   "why": "No difference."
+  },
+  {
+   "q": "In a GAN the discriminator",
+   "o": [
+    "makes images",
+    "judges real or made",
+    "labels classes",
+    "compresses files"
+   ],
+   "ok": 1,
+   "why": "It is the critic."
+  }
+ ]
+}

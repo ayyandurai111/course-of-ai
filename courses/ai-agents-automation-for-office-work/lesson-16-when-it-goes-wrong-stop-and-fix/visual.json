@@ -1,0 +1,446 @@
+{
+ "t": "When It Goes Wrong: Stop and Fix",
+ "sub": "Stop an agent that is going wrong, remove its access, and write a rule so it does not repeat.",
+ "min": 5,
+ "learn": [
+  "Stop first",
+  "Look",
+  "Cut access"
+ ],
+ "ml": [
+  "Idea",
+  "Practice",
+  "Check"
+ ],
+ "N": {
+  "b0": [
+   70,
+   160,
+   "p",
+   "Stop first",
+   "blue"
+  ],
+  "b1": [
+   220,
+   160,
+   "o",
+   "Look",
+   "yel"
+  ],
+  "b2": [
+   370,
+   160,
+   "g",
+   "Cut access",
+   "org"
+  ],
+  "b3": [
+   520,
+   160,
+   "star",
+   "Fix and record",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Stop first",
+   "p": "Stop first. If something feels off, stop the task. Watch for files or sites you never mentioned, scope creeping, or requests for information you did not expect.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Stop first",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Open",
+    "Open"
+   ],
+   "src": "Stop first. If something feels off, stop the task. Watch for files or sites you never mentioned, scope creeping, or requests for information you did not expect.",
+   "d": "Stop first. If something feels off, stop the task. Watch for files or sites you never mentioned, scope creeping, or requests for information you did not expect.",
+   "dsrc": [
+    "Stop first. If something feels off, stop the task. Watch for files or sites you never mentioned, scope creeping, or requests for information you did not expect."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "Harish sees his agent browsing sites he never mentioned. It has also started talking about something unrelated to the task. He is not sure what to do first, and every second the agent is still working.",
+     "src": [
+      "Harish sees his agent browsing sites he never mentioned. It has also started talking about something unrelated to the task. He is not sure what to do first, and every second the agent is still working."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "What to watch. The safety guide says to monitor tasks, not only commands, and to stop the task if something feels off. It also asks you to report suspicious behaviour.",
+      "Pausing. The Help Center says Duet has a setting to pause all scheduled tasks, which stops scheduled tasks, check-ins and the morning brief while keeping your data. You can also turn Duet off and delete its data."
+     ],
+     "src": [
+      "What to watch. The safety guide says to monitor tasks, not only commands, and to stop the task if something feels off. It also asks you to report suspicious behaviour.",
+      "Pausing. The Help Center says Duet has a setting to pause all scheduled tasks, which stops scheduled tasks, check-ins and the morning brief while keeping your data. You can also turn Duet off and delete its data."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Order of response. Stop, look, cut access, fix, record. Do not fix before you have looked.",
+      "Incident worksheet. What happened. What it could read. What it did. How to undo. Which rule I add.",
+      "Worked example (made up). An agent drafted a reply to the wrong supplier list. It was only a draft. Cause: no recipient limit. Rule added: only draft to the named sender."
+     ],
+     "src": [
+      "Order of response. Stop, look, cut access, fix, record. Do not fix before you have looked.",
+      "Incident worksheet. What happened. What it could read. What it did. How to undo. Which rule I add.",
+      "Worked example (made up). An agent drafted a reply to the wrong supplier list. It was only a draft. Cause: no recipient limit. Rule added: only draft to the named sender."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Look",
+   "p": "Look. Open the plan, the progress, the task page or the activity view, and the list of past runs of any scheduled task, to see what it did.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Look",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Open"
+   ],
+   "src": "Look. Open the plan, the progress, the task page or the activity view, and the list of past runs of any scheduled task, to see what it did.",
+   "d": "Look. Open the plan, the progress, the task page or the activity view, and the list of past runs of any scheduled task, to see what it did.",
+   "dsrc": [
+    "Look. Open the plan, the progress, the task page or the activity view, and the list of past runs of any scheduled task, to see what it did."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Visibility. The Help Center says Duet shows its tasks in a list, and OpenAI says Activity View shows progress, including background work, and lets you redirect a dot.",
+      "Responsibility. The safety guide says you remain responsible for messages sent, purchases, data changed and actions taken by scheduled tasks."
+     ],
+     "src": [
+      "Visibility. The Help Center says Duet shows its tasks in a list, and OpenAI says Activity View shows progress, including background work, and lets you redirect a dot.",
+      "Responsibility. The safety guide says you remain responsible for messages sent, purchases, data changed and actions taken by scheduled tasks."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Prefer small damage. The best protection is what you set up before: drafts only, narrow access, a short ask list.",
+      "Common mistake. Fixing the symptom without removing the access that caused it."
+     ],
+     "src": [
+      "Prefer small damage. The best protection is what you set up before: drafts only, narrow access, a short ask list.",
+      "Common mistake. Fixing the symptom without removing the access that caused it."
+     ]
+    },
+    {
+     "h": "The demo",
+     "li": [
+      "Weak: Something went wrong, undo it.",
+      "Strong: Stop. Show me every action you took in the last hour, which items you changed, and what you read. Do not take any more actions."
+     ],
+     "src": [
+      "Weak: Something went wrong, undo it.",
+      "Strong: Stop. Show me every action you took in the last hour, which items you changed, and what you read. Do not take any more actions."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Cut access",
+   "p": "Cut access. Disconnect the app, set a tool to ask every time, switch to a stricter mode or pause scheduled tasks.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Cut access",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "Cut access. Disconnect the app, set a tool to ask every time, switch to a stricter mode or pause scheduled tasks.",
+   "d": "Cut access. Disconnect the app, set a tool to ask every time, switch to a stricter mode or pause scheduled tasks.",
+   "dsrc": [
+    "Cut access. Disconnect the app, set a tool to ask every time, switch to a stricter mode or pause scheduled tasks."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Report it. The safety guide says that if Claude starts discussing unrelated topics, tries to reach unexpected resources or asks for sensitive information you did not expect, you should stop the task and report it using the in-app feedback button or the address it gives.",
+      "Links in computer use. It says that if Claude clicks a link in one app, the link opens even if you did not give Claude permission to use the app it leads to, so monitor its actions."
+     ],
+     "src": [
+      "Report it. The safety guide says that if Claude starts discussing unrelated topics, tries to reach unexpected resources or asks for sensitive information you did not expect, you should stop the task and report it using the in-app feedback button or the address it gives.",
+      "Links in computer use. It says that if Claude clicks a link in one app, the link opens even if you did not give Claude permission to use the app it leads to, so monitor its actions."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Decide in advance. Write your stop plan before the agent runs: who stops it, how, and what you check.",
+      "Keep backups. The safety guide advises backups of important files, so a mistake can be recovered."
+     ],
+     "src": [
+      "Decide in advance. Write your stop plan before the agent runs: who stops it, how, and what you check.",
+      "Keep backups. The safety guide advises backups of important files, so a mistake can be recovered."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Read the sample incident log. Fill the incident worksheet with what happened, what it could read, what it did, how to undo it and the rule you would add. Save your worksheet.",
+     "src": [
+      "Your turn: Read the sample incident log. Fill the incident worksheet with what happened, what it could read, what it did, how to undo it and the rule you would add. Paste your worksheet."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: Begin with the entry where it went outside the task.",
+     "src": [
+      "Hint if stuck: Begin with the entry where it went outside the task."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Fix and record",
+   "p": "Fix and record. Add a rule so it cannot repeat, and write down what happened.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Fix and record",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "Fix and record. Add a rule so it cannot repeat, and write down what happened.",
+   "d": "Fix and record. Add a rule so it cannot repeat, and write down what happened.",
+   "dsrc": [
+    "Fix and record. Add a rule so it cannot repeat, and write down what happened."
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Handing back the cloud browser. The Duet Help Center says that when you hand back its cloud browser, Claude can read the page, including anything you typed but did not submit, and can use saved cookies and site data such as sign-ins and carts. Finish purchases and sign out first.",
+      "Human checks. If a site asks for a human check, Duet asks how to continue and you can take control or cancel. While you are in control, Claude is not watching."
+     ],
+     "src": [
+      "Handing back the cloud browser. The Duet Help Center says that when you hand back its cloud browser, Claude can read the page, including anything you typed but did not submit, and can use saved cookies and site data such as sign-ins and carts. Finish purchases and sign out first.",
+      "Human checks. If a site asks for a human check, Duet asks how to continue and you can take control or cancel. While you are in control, Claude is not watching."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Share the lesson. Tell your team what happened and which rule you added.",
+      "Practise once. Do a fire drill with sample data: stop a task, find the log, remove one access."
+     ],
+     "src": [
+      "Share the lesson. Tell your team what happened and which rule you added.",
+      "Practise once. Do a fire drill with sample data: stop a task, find the log, remove one access."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "The worksheet answers all five questions",
+      "The first step is stop",
+      "A rule that limits access is written",
+      "My Before and My After were compared"
+     ],
+     "src": [
+      "The worksheet answers all five questions",
+      "The first step is stop",
+      "A rule that limits access is written",
+      "My Before and My After were compared"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: your incident worksheet, and your My Before and My After comparison.",
+     "src": [
+      "Keep in your work kit: your incident worksheet, and your My Before and My After comparison."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "An agent is touching sites you never named. What is the first step?",
+   "o": [
+    "Stop the task",
+    "Wait and see",
+    "Give it more access"
+   ],
+   "ok": 0,
+   "why": "Stop first, then look."
+  },
+  {
+   "q": "Which comes before fixing?",
+   "o": [
+    "Looking at what it did",
+    "Giving more access",
+    "Forgetting it"
+   ],
+   "ok": 0,
+   "why": "Look first so you fix the right thing."
+  }
+ ],
+ "sk": {
+  "tpl": "pyramid",
+  "N": [
+   [
+    "Stop first",
+    "blue",
+    ""
+   ],
+   [
+    "Look",
+    "yel",
+    ""
+   ],
+   [
+    "Cut access",
+    "org",
+    ""
+   ],
+   [
+    "Fix and record",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Stop first",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Look",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Cut access",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2,
+     3
+    ],
+    "pk": [
+     2,
+     3
+    ],
+    "tag": [
+     3,
+     "Fix and record",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

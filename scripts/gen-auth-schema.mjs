@@ -10,10 +10,17 @@ DB.sqlite.exec(
   `CREATE TABLE users (id TEXT PRIMARY KEY, email TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')), last_sign_in_at TEXT)`,
 );
 const auth = createAuth(
-  { DB, BETTER_AUTH_SECRET: "x".repeat(32), GOOGLE_CLIENT_ID: "id", GOOGLE_CLIENT_SECRET: "s" },
+  {
+    DB,
+    BETTER_AUTH_SECRET: "x".repeat(32),
+    GOOGLE_CLIENT_ID: "id",
+    GOOGLE_CLIENT_SECRET: "s",
+  },
   "https://example.com",
 );
-const { toBeCreated, toBeAdded, compileMigrations } = await getMigrations(auth.options);
+const { toBeCreated, toBeAdded, compileMigrations } = await getMigrations(
+  auth.options,
+);
 console.error(
   "create:",
   toBeCreated.map((t) => t.table),

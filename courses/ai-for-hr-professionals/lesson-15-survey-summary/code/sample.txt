@@ -1,0 +1,6 @@
+SAMPLE DATA (made up)
+Comment 1 (made up): I did not get regular feedback.
+Comment 2 (made up): The team was friendly.
+Comment 3 (made up): My workload was too high.
+Comment 4 (made up): I wanted a clearer path to grow.
+Comment 5 (made up): Feedback was rare.

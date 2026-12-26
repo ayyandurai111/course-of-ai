@@ -1,0 +1,437 @@
+{
+ "t": "Safe and Honest Use",
+ "sub": "Be honest about AI help when people should know.",
+ "min": 5,
+ "learn": [
+  "Private: Names, salaries",
+  "Mask: Staff A, B",
+  "Rules: Company policy"
+ ],
+ "ml": [
+  "Context",
+  "Clarity",
+  "Risk"
+ ],
+ "N": {
+  "b0": [
+   80,
+   70,
+   "lock",
+   "Private",
+   "yel"
+  ],
+  "b1": [
+   80,
+   250,
+   "d",
+   "Mask",
+   "blue"
+  ],
+  "b2": [
+   300,
+   160,
+   "p",
+   "Rules",
+   "org"
+  ],
+  "b3": [
+   510,
+   160,
+   "heart",
+   "Honest",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b2"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Private",
+   "p": "Keep names, salaries and ID numbers out unless your company allows it.",
+   "on": [
+    "b0",
+    "b2"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b2",
+    "Names, salaries",
+    ""
+   ],
+   "m": [
+    "Low",
+    "Low",
+    "High"
+   ],
+   "src": "Keep names, salaries and ID numbers out unless your company allows it.",
+   "d": "Keep names, salaries and ID numbers out unless your company allows it.",
+   "dsrc": [
+    "Keep names, salaries and ID numbers out unless your company allows it."
+   ],
+   "pk": [
+    "b0",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "Vikram pastes a full salary sheet into a chat to fix one formula. He only needed two columns with made-up values.",
+     "src": [
+      "Vikram pastes a full salary sheet into a chat to fix one formula. He only needed two columns with made-up values."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "Rules first. OpenAI's guide says your employer's AI rules come first. Check them before using an AI tool for work.",
+      "Human in the loop. The guide says AI can be wrong or out of date, so check important facts with trusted sources."
+     ],
+     "src": [
+      "Rules first. OpenAI's guide says your employer's AI rules come first. Check them before using an AI tool for work.",
+      "Human in the loop. The guide says AI can be wrong or out of date, so check important facts with trusted sources."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Method. Before you paste, ask: does the AI need the real data, or only its shape? If only the shape, make a sample.",
+      "Worked example (made up). Vikram needs a formula for salary plus bonus. He pastes two columns with fake rows: Staff A, 1000; Staff B, 2000. He tests the formula on the real sheet himself."
+     ],
+     "src": [
+      "Method. Before you paste, ask: does the AI need the real data, or only its shape? If only the shape, make a sample.",
+      "Worked example (made up). Vikram needs a formula for salary plus bonus. He pastes two columns with fake rows: Staff A, 1000; Staff B, 2000. He tests the formula on the real sheet himself."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Mask",
+   "p": "Replace real details with stand-ins such as Staff A.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Staff A, B",
+    ""
+   ],
+   "m": [
+    "Some",
+    "Fair",
+    "Medium"
+   ],
+   "src": "Replace real details with stand-ins such as Staff A.",
+   "d": "Replace real details with stand-ins such as Staff A.",
+   "dsrc": [
+    "Replace real details with stand-ins such as Staff A."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Ask an expert. For legal, medical or money matters the guide says to ask a qualified person or follow your organization's policies.",
+      "Be open. If your workplace or school expects you to say you used AI, keep a record of how it helped."
+     ],
+     "src": [
+      "Ask an expert. For legal, medical or money matters the guide says to ask a qualified person or follow your organization's policies.",
+      "Be open. If your workplace or school expects you to say you used AI, keep a record of how it helped."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Common mistake. Pasting the full file because it is faster.",
+      "Ask yourself. Would I be comfortable if the owner of this data saw me paste it?"
+     ],
+     "src": [
+      "Common mistake. Pasting the full file because it is faster.",
+      "Ask yourself. Would I be comfortable if the owner of this data saw me paste it?"
+     ]
+    },
+    {
+     "h": "The demo",
+     "li": [
+      "Weak: Fix this salary sheet: [full sheet]",
+      "Strong: Here is made-up data with the same columns: Staff, Days, Rate. Give a formula for total pay and explain how to check it."
+     ],
+     "src": [
+      "Weak: Fix this salary sheet: [full sheet]",
+      "Strong: Here is made-up data with the same columns: Staff, Days, Rate. Give a formula for total pay and explain how to check it."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Rules",
+   "p": "Follow your company's rule about AI tools.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Company policy",
+    ""
+   ],
+   "m": [
+    "Good",
+    "Clear",
+    "Lower"
+   ],
+   "src": "Follow your company's rule about AI tools.",
+   "d": "Follow your company's rule about AI tools.",
+   "dsrc": [
+    "Follow your company's rule about AI tools."
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Consent. Get agreement before you share other people's voices or data. Where a recording feature is on, all people in the call should agree."
+     ],
+     "src": [
+      "Consent. Get agreement before you share other people's voices or data. Where a recording feature is on, all people in the call should agree."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Red flags. Names, ID numbers, health details or salaries in a prompt, with no company rule that allows it.",
+      "Variation: customer lists. Replace names with Customer 1, Customer 2 before asking for help."
+     ],
+     "src": [
+      "Red flags. Names, ID numbers, health details or salaries in a prompt, with no company rule that allows it.",
+      "Variation: customer lists. Replace names with Customer 1, Customer 2 before asking for help."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Take the sample record and mask it. List what you would never share at work. Save the masked record and your list.",
+     "src": [
+      "Your turn: Take the sample record and mask it. List what you would never share at work. Paste the masked record and your list."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: Would you mind if a stranger read it?",
+     "src": [
+      "Hint if stuck: Would you mind if a stranger read it?"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Honest",
+   "p": "Be honest about AI help when people should know.",
+   "on": [
+    "b3"
+   ],
+   "ed": [],
+   "bub": [
+    "b3",
+    "Say AI helped",
+    ""
+   ],
+   "m": [
+    "Strong",
+    "Clear",
+    "Low"
+   ],
+   "src": "Be honest about AI help when people should know.",
+   "d": "Be honest about AI help when people should know.",
+   "dsrc": [
+    "Be honest about AI help when people should know."
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Report problems. The guide says to flag wrong or unsafe replies with the feedback button."
+     ],
+     "src": [
+      "Report problems. The guide says to flag wrong or unsafe replies with the feedback button."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Mini-exercise. Take a real file from work and write down which columns you could replace with stand-ins.",
+      "Checklist. Rules read, data masked, result checked, AI help disclosed when needed."
+     ],
+     "src": [
+      "Mini-exercise. Take a real file from work and write down which columns you could replace with stand-ins.",
+      "Checklist. Rules read, data masked, result checked, AI help disclosed when needed."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "No personal detail is left",
+      "The list has at least five items",
+      "The company rule was mentioned"
+     ],
+     "src": [
+      "No personal detail is left",
+      "The list has at least five items",
+      "The company rule was mentioned"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: your do-not-share list.",
+     "src": [
+      "Keep in your work kit: your do-not-share list."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "What is the safest way to fix a formula on a salary sheet?",
+   "o": [
+    "Share a small made-up sample with the same columns",
+    "Paste the whole sheet",
+    "Send a photo of the sheet"
+   ],
+   "ok": 0,
+   "why": "The formula only needs the shape of the data."
+  },
+  {
+   "q": "Which should you never paste into a chat?",
+   "o": [
+    "A made-up name",
+    "A password",
+    "A public holiday date"
+   ],
+   "ok": 1,
+   "why": "A password."
+  }
+ ],
+ "sk": {
+  "tpl": "funnel",
+  "N": [
+   [
+    "Private",
+    "yel",
+    "Names, salaries"
+   ],
+   [
+    "Mask",
+    "blue",
+    "Staff A, B"
+   ],
+   [
+    "Rules",
+    "org",
+    "Company policy"
+   ],
+   [
+    "Honest",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    2
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0,
+     2
+    ],
+    "pk": [
+     0,
+     2
+    ],
+    "tag": [
+     2,
+     "Names, salaries",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Staff A, B",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2,
+     3
+    ],
+    "pk": [
+     2,
+     3
+    ],
+    "tag": [
+     3,
+     "Company policy",
+     ""
+    ]
+   },
+   {
+    "on": [
+     3
+    ],
+    "pk": null,
+    "tag": [
+     3,
+     "Say AI helped",
+     ""
+    ]
+   }
+  ]
+ }
+}

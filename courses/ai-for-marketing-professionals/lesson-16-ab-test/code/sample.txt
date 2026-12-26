@@ -1,0 +1,17 @@
+SAMPLE DATA (made up). Email subject line test.
+
+Test plan (written before sending)
+- Change: the subject line only.
+- Version A: One bottle. Every day.
+- Version B: Small enough for your bag.
+- Measure that counts: clicks.
+- Decision rule: ship the version with more clicks only if it leads by at least 20 clicks. If the lead is smaller, run a follow up test.
+
+Results
+Version | Sent | Opens | Clicks
+A | 2000 | 500 | 80
+B | 2000 | 560 | 70
+
+Notes
+- Version A was sent on Monday morning. Version B was sent on Tuesday morning.
+- The click report for Version B is missing its last 12 hours.

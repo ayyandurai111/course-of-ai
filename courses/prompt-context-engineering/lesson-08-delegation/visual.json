@@ -1,0 +1,437 @@
+{
+ "t": "Delegation: What to Give the AI",
+ "sub": "Many tasks work best when the AI drafts and you judge.",
+ "min": 5,
+ "learn": [
+  "The task: One task",
+  "AI helps: Drafts and sorts",
+  "You keep: My decision"
+ ],
+ "ml": [
+  "Context",
+  "Clarity",
+  "Risk"
+ ],
+ "N": {
+  "b0": [
+   80,
+   160,
+   "q",
+   "The task",
+   "yel"
+  ],
+  "b1": [
+   270,
+   160,
+   "m",
+   "AI helps",
+   "blue"
+  ],
+  "b2": [
+   480,
+   70,
+   "heart",
+   "You keep",
+   "org"
+  ],
+  "b3": [
+   480,
+   250,
+   "o",
+   "Together",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b1",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "The task",
+   "p": "Start by looking at one task at a time.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "One task",
+    ""
+   ],
+   "m": [
+    "Low",
+    "Low",
+    "High"
+   ],
+   "src": "Start by looking at one task at a time.",
+   "d": "Start by looking at one task at a time.",
+   "dsrc": [
+    "Start by looking at one task at a time."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "Kavya gives the AI a salary decision. Her friend gives it only the draft of the letter. Who was wiser?",
+     "src": [
+      "Kavya gives the AI a salary decision. Her friend gives it only the draft of the letter. Who was wiser?"
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "What Delegation means. Claude Academy describes Delegation as deciding what work to give the AI and what to keep for yourself.",
+      "Three awareness skills. The course names three parts of good delegation: knowing the problem, knowing the platform and knowing how to hand over the task."
+     ],
+     "src": [
+      "What Delegation means. Claude Academy describes Delegation as deciding what work to give the AI and what to keep for yourself.",
+      "Three awareness skills. The course names three parts of good delegation: knowing the problem, knowing the platform and knowing how to hand over the task."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Method. Split a task into small parts. Mark each part: AI drafts, I decide, or I do it myself.",
+      "Worked example (made up). Kavya needs a warning letter. AI can draft the wording and list tone options. She alone decides who gets it, and she checks the facts of the case herself."
+     ],
+     "src": [
+      "Method. Split a task into small parts. Mark each part: AI drafts, I decide, or I do it myself.",
+      "Worked example (made up). Kavya needs a warning letter. AI can draft the wording and list tone options. She alone decides who gets it, and she checks the facts of the case herself."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "AI helps",
+   "p": "AI is often useful for drafts, summaries and sorting ideas.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Drafts and sorts",
+    ""
+   ],
+   "m": [
+    "Some",
+    "Fair",
+    "Medium"
+   ],
+   "src": "AI is often useful for drafts, summaries and sorting ideas.",
+   "d": "AI is often useful for drafts, summaries and sorting ideas.",
+   "dsrc": [
+    "AI is often useful for drafts, summaries and sorting ideas."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Choose your mode. You can use AI for a set task, as a partner, or to act on its own for you. The course calls these Automation, Augmentation and Agency.",
+      "Test before you trust. Claude 101 suggests a loop: pick a task you do often, try it on past data where you know the answer, check, improve the prompt and test again. If the AI still cannot match your results after several tries, do not hand that task over."
+     ],
+     "src": [
+      "Choose your mode. You can use AI for a set task, as a partner, or to act on its own for you. The course calls these Automation, Augmentation and Agency.",
+      "Test before you trust. Claude 101 suggests a loop: pick a task you do often, try it on past data where you know the answer, check, improve the prompt and test again. If the AI still cannot match your results after several tries, do not hand that task over."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Common mistake. Giving the AI the whole decision because the draft looks fair.",
+      "Ask yourself. If this goes wrong, who answers for it? That person keeps the decision."
+     ],
+     "src": [
+      "Common mistake. Giving the AI the whole decision because the draft looks fair.",
+      "Ask yourself. If this goes wrong, who answers for it? That person keeps the decision."
+     ]
+    },
+    {
+     "h": "The demo",
+     "li": [
+      "Weak: Do my appraisal work.",
+      "Strong: I will write the ratings myself. Turn my notes below into clear feedback sentences. Do not suggest a rating."
+     ],
+     "src": [
+      "Weak: Do my appraisal work.",
+      "Strong: I will write the ratings myself. Turn my notes below into clear feedback sentences. Do not suggest a rating."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "You keep",
+   "p": "Decisions about people and money stay with you.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "My decision",
+    ""
+   ],
+   "m": [
+    "Good",
+    "Clear",
+    "Lower"
+   ],
+   "src": "Decisions about people and money stay with you.",
+   "d": "Decisions about people and money stay with you.",
+   "dsrc": [
+    "Decisions about people and money stay with you."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Know the thin spots. Claude Academy says knowing where the model is weak tells you when to give it context yourself. One example is missing dates, which the AI may guess."
+     ],
+     "src": [
+      "Know the thin spots. Claude Academy says knowing where the model is weak tells you when to give it context yourself. One example is missing dates, which the AI may guess."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Red flags. A task about a person's pay, job or rights that nobody will review.",
+      "Variation: reports. Let the AI sort and summarize notes. You choose what goes to the manager."
+     ],
+     "src": [
+      "Red flags. A task about a person's pay, job or rights that nobody will review.",
+      "Variation: reports. Let the AI sort and summarize notes. You choose what goes to the manager."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Sort your week's task list into Me, AI and Both, with one reason each. Save it.",
+     "src": [
+      "Your turn: Sort your week's task list into Me, AI and Both, with one reason each. Paste it."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: Ask: what happens if it is wrong, and can I check it?",
+     "src": [
+      "Hint if stuck: Ask: what happens if it is wrong, and can I check it?"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Together",
+   "p": "Many tasks work best when the AI drafts and you judge.",
+   "on": [
+    "b1",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Draft then judge",
+    ""
+   ],
+   "m": [
+    "Strong",
+    "Clear",
+    "Low"
+   ],
+   "src": "Many tasks work best when the AI drafts and you judge.",
+   "d": "Many tasks work best when the AI drafts and you judge.",
+   "dsrc": [
+    "Many tasks work best when the AI drafts and you judge."
+   ],
+   "pk": [
+    "b1",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Expert review. OpenAI's guide says an AI tool is not a licensed professional. For legal, medical or money matters, ask a qualified person."
+     ],
+     "src": [
+      "Expert review. OpenAI's guide says an AI tool is not a licensed professional. For legal, medical or money matters, ask a qualified person."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Mini-exercise. List five tasks from your week. Mark each: give, share or keep.",
+      "Checklist. One task at a time, parts marked, decision kept, past-data test done."
+     ],
+     "src": [
+      "Mini-exercise. List five tasks from your week. Mark each: give, share or keep.",
+      "Checklist. One task at a time, parts marked, decision kept, past-data test done."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "Every task is sorted",
+      "Reasons are given",
+      "People and money decisions stay with you"
+     ],
+     "src": [
+      "Every task is sorted",
+      "Reasons are given",
+      "People and money decisions stay with you"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: your Me, AI, Both table.",
+     "src": [
+      "Keep in your work kit: your Me, AI, Both table."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Which part should stay with you?",
+   "o": [
+    "Drafting the wording",
+    "Deciding who gets a warning letter",
+    "Listing possible subject lines"
+   ],
+   "ok": 1,
+   "why": "Decisions about people need a person."
+  },
+  {
+   "q": "Which task should you not hand over fully?",
+   "o": [
+    "A first draft of a notice",
+    "Sorting meeting ideas",
+    "A decision about someone's salary"
+   ],
+   "ok": 2,
+   "why": "A decision about someone's salary."
+  }
+ ],
+ "sk": {
+  "tpl": "tree",
+  "N": [
+   [
+    "The task",
+    "yel",
+    "One task"
+   ],
+   [
+    "AI helps",
+    "blue",
+    "Drafts and sorts"
+   ],
+   [
+    "You keep",
+    "org",
+    "My decision"
+   ],
+   [
+    "Together",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "One task",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Drafts and sorts",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "My decision",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     3
+    ],
+    "pk": [
+     1,
+     3
+    ],
+    "tag": [
+     3,
+     "Draft then judge",
+     ""
+    ]
+   }
+  ]
+ }
+}

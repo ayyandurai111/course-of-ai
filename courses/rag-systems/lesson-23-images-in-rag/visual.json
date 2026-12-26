@@ -1,0 +1,476 @@
+{
+  "t": "Images in RAG",
+  "sub": "To search a picture, turn it into text first.",
+  "min": 6,
+  "learn": [
+    "A vision model describes the picture",
+    "Embed text and picture together",
+    "Cite the picture file"
+  ],
+  "ml": [
+    "Picture",
+    "Text",
+    "Search"
+  ],
+  "N": {
+    "0": [
+      75,
+      70,
+      "d",
+      "Picture",
+      "blue"
+    ],
+    "1": [
+      265,
+      70,
+      "m",
+      "Vision",
+      "pur"
+    ],
+    "2": [
+      455,
+      70,
+      "p",
+      "Description",
+      "yel"
+    ],
+    "3": [
+      455,
+      250,
+      "o",
+      "Embed both",
+      "org"
+    ],
+    "4": [
+      265,
+      250,
+      "r",
+      "Search",
+      "acc2"
+    ],
+    "5": [
+      75,
+      250,
+      "a",
+      "Answer",
+      "pur"
+    ]
+  },
+  "E": {
+    "a": [
+      "0",
+      "1"
+    ],
+    "b": [
+      "1",
+      "2"
+    ],
+    "c": [
+      "2",
+      "3"
+    ],
+    "d": [
+      "3",
+      "4"
+    ],
+    "e": [
+      "4",
+      "5"
+    ]
+  },
+  "S": [
+    {
+      "t": "Index has only text",
+      "p": "A picture can never be found.",
+      "on": [
+        "0"
+      ],
+      "ed": [],
+      "pk": [
+        "0",
+        "0"
+      ],
+      "bub": [
+        "0",
+        "Index holds only text",
+        "bad"
+      ],
+      "m": [
+        "Picture",
+        "—",
+        "—"
+      ],
+      "src": "the index holds only text, so the picture can never be found",
+      "d": "A team keeps a chart of delivery times as a picture. The answer is in the picture, but the index holds only text, so the picture can never be found.",
+      "dsrc": [
+        "the index holds only text, so the picture can never be found"
+      ],
+      "deep": [
+        {
+          "h": "A chart as a picture",
+          "p": "A customer asks how long delivery to Mexico takes.",
+          "src": [
+            "Say a team keeps a chart of delivery times as a picture.",
+            "The answer is in the picture, but the index holds only text, so the picture can never be found."
+          ]
+        },
+        {
+          "h": "The idea",
+          "p": "To search a picture, turn it into text first.",
+          "src": [
+            "To search a picture, turn it into text first."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Describe it",
+      "p": "A vision model writes words.",
+      "on": [
+        "0",
+        "1"
+      ],
+      "ed": [
+        "a"
+      ],
+      "pk": [
+        "0",
+        "1"
+      ],
+      "bub": [
+        "1",
+        "Looks at the picture",
+        ""
+      ],
+      "m": [
+        "Picture",
+        "Reading",
+        "—"
+      ],
+      "src": "describes the image in words",
+      "d": "A vision model turns each picture into text that can be indexed.",
+      "dsrc": [
+        "A vision model (a model that can look at pictures) describes the image in words.",
+        "keep the picture's file name as the source"
+      ],
+      "deep": [
+        {
+          "h": "A vision model describes the picture",
+          "p": "A vision model is a model that can look at pictures. It describes the image in words. We index that text, and keep the picture's file name as the source.",
+          "src": [
+            "A vision model (a model that can look at pictures) describes the image in words. We index that text, and keep the picture's file name as the source."
+          ]
+        },
+        {
+          "h": "How a picture gets into the index",
+          "li": [
+            "The loader finds the picture in your folder.",
+            "The vision model writes a description of it.",
+            "The description becomes a chunk, and the picture's file name is its source.",
+            "The embedding model embeds the description and the picture together.",
+            "Search finds the chunk like any other, and the answer cites the picture's file name."
+          ],
+          "ordered": true,
+          "src": [
+            "The loader finds the picture in your folder.",
+            "The vision model writes a description of it.",
+            "The description becomes a chunk, and the picture's file name is its source.",
+            "The embedding model embeds the description and the picture together.",
+            "Search finds the chunk like any other, and the answer cites the picture's file name."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Keep every word",
+      "p": "Every word, number and title.",
+      "on": [
+        "1",
+        "2"
+      ],
+      "ed": [
+        "b"
+      ],
+      "pk": [
+        "1",
+        "2"
+      ],
+      "bub": [
+        "2",
+        "Every word, number, title",
+        ""
+      ],
+      "m": [
+        "Picture",
+        "Text",
+        "—"
+      ],
+      "src": "include every visible word, number and chart title",
+      "d": "The prompt asks the model to include every visible word, number and chart title, because those are what people search for.",
+      "dsrc": [
+        "include every visible word, number and chart title",
+        "Those are what people search for."
+      ],
+      "deep": [
+        {
+          "h": "Ask for every visible word",
+          "p": "The usual way to make a picture searchable is to let a vision model describe it in text, once, and embed that text. The prompt decides what is kept. If you do not ask for the words in the picture, you lose the most useful part of a chart or a scanned page.",
+          "code": "DESCRIBE = (\"Describe this image for a search index. Include every visible word, \"\n            \"number, label and chart title exactly as written. Then describe \"\n            \"what the image shows in two sentences.\")\n\ndescription = ask_vision_model(image_bytes, DESCRIBE)"
+        },
+        {
+          "h": "Descriptions can be wrong",
+          "p": "Descriptions can miss details or invent them. Check important ones by eye.",
+          "src": [
+            "Descriptions can miss details or invent them. Check important ones by eye."
+          ]
+        },
+        {
+          "h": "Describe one picture",
+          "p": "Run the command on one picture. Read the description and say what is missing or wrong.",
+          "src": [
+            "Run the command on one picture",
+            "read the description and say what is missing or wrong"
+          ]
+        },
+        {
+          "h": "Try these",
+          "li": [
+            "Describe a chart and check every number.",
+            "Describe a picture with small text and see what is missed."
+          ],
+          "src": [
+            "First, describe a chart and check every number.",
+            "Second, describe a picture with small text and see what is missed."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Embed both",
+      "p": "The description and the picture.",
+      "on": [
+        "2",
+        "3"
+      ],
+      "ed": [
+        "c"
+      ],
+      "pk": [
+        "2",
+        "3"
+      ],
+      "bub": [
+        "3",
+        "Description + picture together",
+        ""
+      ],
+      "m": [
+        "Picture",
+        "Text",
+        "Embedded"
+      ],
+      "src": "we embed the description and the picture together",
+      "d": "The embedding model can read a picture directly, so we embed the description and the picture together. The description is still needed, because the answer model reads text.",
+      "dsrc": [
+        "we embed the description and the picture together",
+        "The description is still needed: the answer model reads text"
+      ],
+      "deep": [
+        {
+          "h": "A model that reads pictures",
+          "p": "The embedding model for this course, nvidia/nemotron-3.5-embed-1b, can read a picture directly.",
+          "src": [
+            "The embedding model for this course, `nvidia/nemotron-3.5-embed-1b`, can read a picture directly"
+          ]
+        },
+        {
+          "h": "Text and pictures in one space",
+          "p": "It puts text and pictures in the same space, so a text question can land close to a picture.",
+          "src": [
+            "It puts text and pictures in the same space, so a text question can land close to a picture. For each picture we embed the description and the picture together."
+          ]
+        },
+        {
+          "h": "Why keep the description",
+          "p": "The answer model reads text, and keyword search needs words.",
+          "src": [
+            "the answer model reads text, and keyword search needs words."
+          ]
+        },
+        {
+          "h": "The reranker can look at the picture too",
+          "p": "When a chunk came from a picture, the description is only a summary of it. If your reranker can read images, send it the picture together with its text. Then it judges the real picture, and not only the words that a model wrote about it. A chunk that came from text is sent as text."
+        }
+      ]
+    },
+    {
+      "t": "Search",
+      "p": "The chunk is found like any other.",
+      "on": [
+        "3",
+        "4"
+      ],
+      "ed": [
+        "d"
+      ],
+      "pk": [
+        "3",
+        "4"
+      ],
+      "bub": [
+        "4",
+        "Found like any other chunk",
+        "good"
+      ],
+      "m": [
+        "Picture",
+        "Text",
+        "Found"
+      ],
+      "src": "Search finds the chunk like any other",
+      "d": "Then search finds the chunk like any other.",
+      "dsrc": [
+        "Search finds the chunk like any other"
+      ],
+      "deep": [
+        {
+          "h": "Index the pictures with everything else",
+          "p": "Building the index now handles pictures in the same folder as the other files. For each image, it makes the description once, embeds it, and stores it with the file name, so that a search result can point to the image.",
+          "code": "for path in Path(\"data\").iterdir():\n    if path.suffix.lower() in {\".png\", \".jpg\", \".jpeg\"}:\n        text = describe(path)                       # one vision call per image\n        add_chunk(text=text, source=path.name, kind=\"image\")",
+          "after": "Cache the descriptions, because vision calls are slower and cost more than text calls. Check a few of them by eye, since a wrong description makes the picture unfindable."
+        },
+        {
+          "h": "Format limits",
+          "p": "The picture embedding reads PNG and JPEG only. A .webp file is still described and searched by its description alone.",
+          "src": [
+            "The picture embedding reads PNG and JPEG only. A `.webp` file is still described and searched by its description alone."
+          ]
+        },
+        {
+          "h": "Scanned PDFs",
+          "p": "A scanned PDF has pages with no text. Those pages are pictures too. The same idea works if you first turn each page into an image, but that is only mentioned here.",
+          "src": [
+            "A scanned PDF has pages with no text; those pages are pictures too.",
+            "The same idea works if you first turn each page into an image (only mentioned here)."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Cite the file",
+      "p": "The answer names the picture.",
+      "on": [
+        "4",
+        "5"
+      ],
+      "ed": [
+        "e"
+      ],
+      "pk": [
+        "4",
+        "5"
+      ],
+      "bub": [
+        "5",
+        "Cites the picture file name",
+        "good"
+      ],
+      "m": [
+        "Picture",
+        "Text",
+        "Cited"
+      ],
+      "src": "the answer cites the picture",
+      "d": "The answer cites the picture's file name, so the person can see which picture it came from.",
+      "dsrc": [
+        "the answer cites the picture's file name"
+      ],
+      "deep": [
+        {
+          "h": "Check the source",
+          "p": "Ask a question about the picture's content and read the source it cites.",
+          "src": [
+            "Third, ask a question about the picture's content and read the source it cites."
+          ]
+        },
+        {
+          "h": "A command to describe one image",
+          "p": "Build a small command that takes one image path and prints its description. It is the fastest way to tune the prompt, because you can try a chart, a photo and a scanned page and see at once what each prompt loses.",
+          "li": [
+            "Test with an image that holds small text, and check that the text is in the output.",
+            "Test with a pure photograph and check that the description is short and plain.",
+            "Cite the file name in the answer, so the user can open the original image."
+          ]
+        },
+        {
+          "h": "Documents can attack",
+          "p": "Everything you index becomes text that the model reads. If someone can put a document in your folder, they can put instructions in it. The next problem is how to stop a document from giving orders to your app."
+        }
+      ]
+    }
+  ],
+  "Q": [
+    {
+      "q": "How do we search a picture?",
+      "o": [
+        "Rename it",
+        "Ignore it",
+        "Turn it into text first"
+      ],
+      "ok": 2,
+      "why": "Right. The description is indexed; the file name is the source."
+    },
+    {
+      "q": "Which formats can the picture embedding read?",
+      "o": [
+        "PNG and JPEG",
+        "Only WEBP",
+        "Only PDF"
+      ],
+      "ok": 0,
+      "why": "Right. A .webp file is searched by its description alone."
+    },
+    {
+      "q": "Why is the description still needed?",
+      "o": [
+        "The answer model reads text, and keyword search needs words",
+        "Pictures cannot be saved",
+        "It makes the file smaller"
+      ],
+      "ok": 0,
+      "why": "Right. The answer model reads text, and keyword search needs words."
+    },
+    {
+      "q": "A description may have mistakes. What should you do?",
+      "o": [
+        "Trust it",
+        "Check important ones by eye",
+        "Delete the picture"
+      ],
+      "ok": 1,
+      "why": "Right. Descriptions can miss details or invent them."
+    }
+  ],
+  "terms": [
+    {
+      "w": "Vision model",
+      "d": "A model that can look at pictures. It describes the image in words.",
+      "src": "A vision model (a model that can look at pictures) describes the image in words."
+    },
+    {
+      "w": "Description",
+      "d": "The text the vision model writes about the picture. It is still needed for the answer model and keyword search.",
+      "src": "The description is still needed: the answer model reads text, and keyword search needs words."
+    },
+    {
+      "w": "Same space",
+      "d": "The embedding model puts text and pictures in one space, so a text question can land close to a picture.",
+      "src": "It puts text and pictures in the same space, so a text question can land close to a picture."
+    },
+    {
+      "w": "Source",
+      "d": "The picture's file name, which the answer cites.",
+      "src": "keep the picture's file name as the source"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+SAMPLE DATA (made up). Use this only if your app cannot search the web.
+
+AI answer (made up):
+Competitor | Main message | Tone | Link
+AquaTrail | "Lightest bottle on the market" | playful | example.com/aquatrail
+Nordkap | "Built to last ten years" | serious | example.com/nordkap
+Sipwell | "Free refills for life" | friendly | example.com/sipwell
+
+Page notes (made up, this is what each page really says):
+- example.com/aquatrail: "Our lightest bottle yet". It compares the bottle with the company's own older bottle.
+- example.com/nordkap: "Ten year warranty on the steel body". The lid is not covered.
+- example.com/sipwell: Page not found.
+
+Your task: for each row write checked, not found or guess, and one sentence of why.

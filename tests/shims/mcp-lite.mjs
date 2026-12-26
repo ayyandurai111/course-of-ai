@@ -20,12 +20,21 @@ export class StreamableHttpTransport {
   bind(server) {
     return async (req) => {
       const reply = (id, result, error) =>
-        new Response(JSON.stringify({ jsonrpc: "2.0", id, ...(error ? { error } : { result }) }), {
-          headers: { "Content-Type": "application/json" },
-        });
-      if (req.method !== "POST") return new Response("Method Not Allowed", { status: 405 });
+        new Response(
+          JSON.stringify({
+            jsonrpc: "2.0",
+            id,
+            ...(error ? { error } : { result }),
+          }),
+          {
+            headers: { "Content-Type": "application/json" },
+          },
+        );
+      if (req.method !== "POST")
+        return new Response("Method Not Allowed", { status: 405 });
       const msg = await req.json();
-      if (msg.method === "initialize") return reply(msg.id, await server.methods.initialize(msg.params, {}));
+      if (msg.method === "initialize")
+        return reply(msg.id, await server.methods.initialize(msg.params, {}));
       if (msg.method === "tools/list") {
         return reply(msg.id, {
           tools: [...server.tools].map(([name, t]) => ({
@@ -37,12 +46,19 @@ export class StreamableHttpTransport {
       }
       if (msg.method === "tools/call") {
         const t = server.tools.get(msg.params.name);
-        if (!t) return reply(msg.id, null, { code: -32602, message: `Unknown tool: ${msg.params.name}` });
+        if (!t)
+          return reply(msg.id, null, {
+            code: -32602,
+            message: `Unknown tool: ${msg.params.name}`,
+          });
         let args;
         try {
           args = t.inputSchema.parse(msg.params.arguments ?? {});
         } catch (e) {
-          return reply(msg.id, null, { code: -32602, message: `Invalid arguments: ${e.message}` });
+          return reply(msg.id, null, {
+            code: -32602,
+            message: `Invalid arguments: ${e.message}`,
+          });
         }
         try {
           return reply(msg.id, await t.handler(args));

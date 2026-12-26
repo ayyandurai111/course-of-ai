@@ -21,14 +21,41 @@ courses/<course-id>/            the folder name is the course id (a short slug)
 {
   "title": "My New Course",
   "description": "One or two sentences.",
+  "category": "developer",
   "published": true,
   "sort": 2
 }
 ```
 
+- `category` is the id of a category in `courses/categories.json` (default `developer`). See "Categories" below.
 - `published: false` hides the course from the public list while you work. Learners already enrolled can still use it. Default is `false`.
 - `sort` orders the public list (lower first). Default `0`.
 - The public "highlights" list is built automatically from the lesson titles.
+
+## Categories
+
+Every course belongs to one category. Today there is one: `developer`. The list lives in `courses/categories.json`:
+
+```json
+[{ "id": "developer", "name": "Developer", "sort": 1 }]
+```
+
+Every category has its **own MCP server**: `https://<site>/<category>/mcp` (Developer is `https://<site>/developer/mcp`). An AI app
+connected to it sees only the courses of that category. The old address `https://<site>/mcp` still works and means `developer`.
+
+To add a new kind of course (say, Marketing):
+
+1. Add `{ "id": "marketing", "name": "Marketing", "sort": 2 }` to `courses/categories.json`. The id becomes a web address
+   (`/marketing/mcp`), so it cannot be a path the site already uses (`api`, `admin`, `learn`... `courses:check` refuses those).
+2. Set `"category": "marketing"` in the new course's `course.json`.
+3. Run `npm run courses:check`, then `npm run courses:push` (writes the category and the course to the database).
+4. Run `npm run deploy`: the server reads the same `categories.json`, and this is what opens `https://<site>/marketing/mcp` and lets
+   AI apps sign in for it.
+
+No database migration is needed: categories are rows. A migration is only needed if the **shape** changes (for example a category
+icon column): add the next numbered file in `migrations/` and run `npm run db:migrate`.
+
+`GET /api/courses` returns each course with its `category`. `GET /api/courses?categories=1` returns the categories that have at least one published course, in order (for filter tabs).
 
 ## Lesson 1: the introduction
 
@@ -47,6 +74,16 @@ The learner does not write code. Files in `code/` are **reference code**: a work
 ## `lesson.md`
 
 The first line is `# Lesson N: Title`. Each `## Step ...` heading starts a new step; the text before the first `##` is the lesson header. The AI teaches one step at a time. Folder names must match `lesson-<number>-<slug>`.
+
+## Optional: a visual lesson (`visual.json`)
+
+A lesson folder can also hold `visual.json`: a short animated diagram plus a quiz that learners watch on the website at `/learn/<course>/<lesson>`. It teaches the same lesson as `lesson.md`; the AI teacher stays the way to build and run the code.
+
+- Make it with the `course-visual-lessons` skill (`.claude/skills/course-visual-lessons/`). It checks the file and shows a preview.
+- `npm run courses:check` runs the same checks again (every quoted `src` line must exist in `lesson.md`, every number shown must appear in the lesson, icons and sizes must be valid, and the file must be under 40,000 bytes). A bad file stops the publish with the lesson named.
+- Lessons without `visual.json` work as before. The website only lists lessons that have one.
+- Publishing needs migration `0011_visual_lessons.sql` (adds `lessons.visual` and the `visual_progress` table).
+- Adding a visual for the first time does not mark the lesson "Updated" for learners who already finished it. Changing an existing visual does.
 
 ## Publish
 
@@ -105,3 +142,7 @@ If you already have learners from the time the introduction was `intro.md`, do t
 ## Size limit
 
 Cloudflare D1 accepts about 100 KB per SQL statement, and one lesson is one statement. `npm run courses:check` fails with a clear message if a lesson (text, steps and all code files together) is too big. Today the biggest is about 60 KB.
+
+## A course for the ML & DL Engineer category
+
+Set `"category": "ml-dl-engineer"` in `course.json`. Every lesson needs exactly four steps in `lesson.md` (concept, math, questions, code), with the Google Colab snippet as a fenced code block in step 4 and no `code/` folder. `visual.json` is optional; with a `viz` picture on every step the player draws it with `MlStage.tsx` (see `apps/web/src/features/visual/types.ts`). The MCP address for learners is `/ml-dl-engineer/mcp` (shown on the Account page).

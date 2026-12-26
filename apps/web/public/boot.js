@@ -11,8 +11,14 @@
     /* storage blocked: treat as signed out */
   }
   var page = "other";
-  if (p === "/login" || p === "/login/") page = signedIn ? "dashboard" : "login";
-  else if (p === "/dashboard" || p === "/dashboard/") page = signedIn ? "dashboard" : "login";
+  if (p === "/login" || p === "/login/")
+    page = signedIn ? "dashboard" : "login";
+  else if (p === "/dashboard" || p === "/dashboard/")
+    page = signedIn ? "dashboard" : "login";
   else if (p === "/") page = signedIn ? "dashboard" : "landing";
+  // The dashboard has one outline per section, named by the address (#study, #connect...).
+  var section = window.location.hash.slice(1);
+  if (page === "dashboard" && /^(study|connect|account)$/.test(section))
+    page = section;
   document.documentElement.setAttribute("data-boot", page);
 })();

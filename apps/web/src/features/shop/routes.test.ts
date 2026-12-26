@@ -1,12 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { courseFromSearch, shopRouteFor } from "./routes";
+import { courseLinkTarget, planFromSearch, shopRouteFor } from "./routes";
 
 describe("shopRouteFor", () => {
   it("knows the shop pages", () => {
-    expect(shopRouteFor("/courses/ai-harness-engineering")).toEqual({
-      page: "course",
-      id: "ai-harness-engineering",
-    });
+    expect(shopRouteFor("/courses/ai-harness-engineering")).toBeNull();
     expect(shopRouteFor("/checkout/abc/")).toEqual({
       page: "checkout",
       id: "abc",
@@ -16,6 +13,7 @@ describe("shopRouteFor", () => {
     expect(shopRouteFor("/purchases")).toEqual({ page: "purchases" });
     expect(shopRouteFor("/contact")).toEqual({ page: "contact" });
     expect(shopRouteFor("/faq")).toEqual({ page: "faq" });
+    expect(shopRouteFor("/pricing/")).toEqual({ page: "pricing" });
   });
   it("ignores everything else", () => {
     for (const p of [
@@ -31,10 +29,21 @@ describe("shopRouteFor", () => {
   });
 });
 
-describe("courseFromSearch", () => {
-  it("accepts a course id and nothing else", () => {
-    expect(courseFromSearch("?course=my-course")).toBe("my-course");
-    expect(courseFromSearch("?course=<script>")).toBe("");
-    expect(courseFromSearch("")).toBe("");
+describe("courseLinkTarget", () => {
+  it("forwards an old course page address to its lessons", () => {
+    expect(courseLinkTarget("/courses/rag-systems/")).toBe(
+      "/learn/rag-systems",
+    );
+    expect(courseLinkTarget("/courses/Bad_Id")).toBeNull();
+    expect(courseLinkTarget("/pricing")).toBeNull();
+  });
+});
+
+describe("planFromSearch", () => {
+  it("accepts a plan id and nothing else", () => {
+    expect(planFromSearch("?plan=my-plan")).toBe("my-plan");
+    expect(planFromSearch("?plan=<script>")).toBe("");
+    expect(planFromSearch("?course=my-course")).toBe("");
+    expect(planFromSearch("")).toBe("");
   });
 });

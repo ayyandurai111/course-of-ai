@@ -1,0 +1,15 @@
+{
+  "title": "AI Agents & Automation for Office Work",
+  "description": "For office professionals, no coding. Hand multi-step work to an AI agent safely: set limits first, give it context and skills, schedule recurring drafts, and know how to stop it.",
+  "category": "professional",
+  "published": false,
+  "sort": 5,
+  "topics": [
+    "Delegation",
+    "Permissions",
+    "Skills and plugins",
+    "Scheduled tasks",
+    "Proactive agents",
+    "Stopping safely"
+  ]
+}

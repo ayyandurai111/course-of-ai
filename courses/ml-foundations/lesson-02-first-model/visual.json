@@ -1,0 +1,1521 @@
+{
+ "t": "Your First Model",
+ "sub": "Models, parameters and learning",
+ "min": 12,
+ "learn": [
+  "What a model is",
+  "Parameters are knobs",
+  "Learning means choosing them"
+ ],
+ "ml": [
+  "Model",
+  "Parameters",
+  "Price"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "d",
+   "A model is a",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "m",
+   "The simplest",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "cross",
+   "A better mod",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "boom",
+   "Parameters a",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "a",
+   "Using the mo",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "trophy",
+   "Where it is",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "A model is a function",
+   "p": "A model takes an input and returns an output.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A model is a function: a rule that takes the features as input and gives a prediction as output.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "House size",
+     "Model",
+     "Predicted price"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Definition",
+     "p": "A model is a function: a rule that takes the features as input and gives a prediction as output. For our houses, the input is the size and the output is the price."
+    },
+    {
+     "h": "Inside the model",
+     "p": "The rule has fixed parts and adjustable parts. The adjustable parts are the parameters, and they are what the model learns."
+    }
+   ],
+   "on": [
+    "b0"
+   ],
+   "ed": []
+  },
+  {
+   "t": "The simplest model: the average",
+   "p": "The simplest model gives every house the same price, the average of the training prices.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Add the 8 prices and divide by 8.",
+   "viz": {
+    "k": "scatter",
+    "xl": "House size (100 sq ft)",
+    "yl": "Price (lakh)",
+    "x": [
+     4,
+     26
+    ],
+    "y": [
+     0,
+     100
+    ],
+    "pts": [
+     [
+      6.0,
+      30.0
+     ],
+     [
+      9.0,
+      30.0
+     ],
+     [
+      11.0,
+      47.0
+     ],
+     [
+      14.0,
+      46.0
+     ],
+     [
+      16.0,
+      61.0
+     ],
+     [
+      19.0,
+      59.0
+     ],
+     [
+      22.0,
+      78.0
+     ],
+     [
+      25.0,
+      80.0
+     ]
+    ],
+    "lines": [
+     {
+      "p": [
+       [
+        5.0,
+        53.875
+       ],
+       [
+        5.356,
+        53.875
+       ],
+       [
+        5.712,
+        53.875
+       ],
+       [
+        6.068,
+        53.875
+       ],
+       [
+        6.424,
+        53.875
+       ],
+       [
+        6.78,
+        53.875
+       ],
+       [
+        7.136,
+        53.875
+       ],
+       [
+        7.492,
+        53.875
+       ],
+       [
+        7.847,
+        53.875
+       ],
+       [
+        8.203,
+        53.875
+       ],
+       [
+        8.559,
+        53.875
+       ],
+       [
+        8.915,
+        53.875
+       ],
+       [
+        9.271,
+        53.875
+       ],
+       [
+        9.627,
+        53.875
+       ],
+       [
+        9.983,
+        53.875
+       ],
+       [
+        10.339,
+        53.875
+       ],
+       [
+        10.695,
+        53.875
+       ],
+       [
+        11.051,
+        53.875
+       ],
+       [
+        11.407,
+        53.875
+       ],
+       [
+        11.763,
+        53.875
+       ],
+       [
+        12.119,
+        53.875
+       ],
+       [
+        12.475,
+        53.875
+       ],
+       [
+        12.831,
+        53.875
+       ],
+       [
+        13.186,
+        53.875
+       ],
+       [
+        13.542,
+        53.875
+       ],
+       [
+        13.898,
+        53.875
+       ],
+       [
+        14.254,
+        53.875
+       ],
+       [
+        14.61,
+        53.875
+       ],
+       [
+        14.966,
+        53.875
+       ],
+       [
+        15.322,
+        53.875
+       ],
+       [
+        15.678,
+        53.875
+       ],
+       [
+        16.034,
+        53.875
+       ],
+       [
+        16.39,
+        53.875
+       ],
+       [
+        16.746,
+        53.875
+       ],
+       [
+        17.102,
+        53.875
+       ],
+       [
+        17.458,
+        53.875
+       ],
+       [
+        17.814,
+        53.875
+       ],
+       [
+        18.169,
+        53.875
+       ],
+       [
+        18.525,
+        53.875
+       ],
+       [
+        18.881,
+        53.875
+       ],
+       [
+        19.237,
+        53.875
+       ],
+       [
+        19.593,
+        53.875
+       ],
+       [
+        19.949,
+        53.875
+       ],
+       [
+        20.305,
+        53.875
+       ],
+       [
+        20.661,
+        53.875
+       ],
+       [
+        21.017,
+        53.875
+       ],
+       [
+        21.373,
+        53.875
+       ],
+       [
+        21.729,
+        53.875
+       ],
+       [
+        22.085,
+        53.875
+       ],
+       [
+        22.441,
+        53.875
+       ],
+       [
+        22.797,
+        53.875
+       ],
+       [
+        23.153,
+        53.875
+       ],
+       [
+        23.508,
+        53.875
+       ],
+       [
+        23.864,
+        53.875
+       ],
+       [
+        24.22,
+        53.875
+       ],
+       [
+        24.576,
+        53.875
+       ],
+       [
+        24.932,
+        53.875
+       ],
+       [
+        25.288,
+        53.875
+       ],
+       [
+        25.644,
+        53.875
+       ],
+       [
+        26.0,
+        53.875
+       ]
+      ],
+      "c": "pred"
+     }
+    ],
+    "note": "Same price for every house"
+   },
+   "deep": [
+    {
+     "h": "Constant model",
+     "p": "Add the 8 prices and divide by 8. The average price is 53.9 lakh. A model that answers 53.9 for every house, whatever its size, is the simplest possible model."
+    },
+    {
+     "h": "Why it matters",
+     "p": "This model ignores the feature, so it cannot see that bigger houses cost more. It is still useful: it is the baseline every better model must beat."
+    }
+   ],
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "A better model: a line",
+   "p": "A line lets the price change with the size.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "The line model says: price = slope × size + intercept.",
+   "viz": {
+    "k": "scatter",
+    "xl": "House size (100 sq ft)",
+    "yl": "Price (lakh)",
+    "x": [
+     4,
+     26
+    ],
+    "y": [
+     0,
+     100
+    ],
+    "pts": [
+     [
+      6.0,
+      30.0
+     ],
+     [
+      9.0,
+      30.0
+     ],
+     [
+      11.0,
+      47.0
+     ],
+     [
+      14.0,
+      46.0
+     ],
+     [
+      16.0,
+      61.0
+     ],
+     [
+      19.0,
+      59.0
+     ],
+     [
+      22.0,
+      78.0
+     ],
+     [
+      25.0,
+      80.0
+     ]
+    ],
+    "lines": [
+     {
+      "p": [
+       [
+        5.0,
+        24.742
+       ],
+       [
+        5.356,
+        25.754
+       ],
+       [
+        5.712,
+        26.765
+       ],
+       [
+        6.068,
+        27.777
+       ],
+       [
+        6.424,
+        28.789
+       ],
+       [
+        6.78,
+        29.8
+       ],
+       [
+        7.136,
+        30.812
+       ],
+       [
+        7.492,
+        31.824
+       ],
+       [
+        7.847,
+        32.835
+       ],
+       [
+        8.203,
+        33.847
+       ],
+       [
+        8.559,
+        34.859
+       ],
+       [
+        8.915,
+        35.87
+       ],
+       [
+        9.271,
+        36.882
+       ],
+       [
+        9.627,
+        37.893
+       ],
+       [
+        9.983,
+        38.905
+       ],
+       [
+        10.339,
+        39.917
+       ],
+       [
+        10.695,
+        40.928
+       ],
+       [
+        11.051,
+        41.94
+       ],
+       [
+        11.407,
+        42.952
+       ],
+       [
+        11.763,
+        43.963
+       ],
+       [
+        12.119,
+        44.975
+       ],
+       [
+        12.475,
+        45.987
+       ],
+       [
+        12.831,
+        46.998
+       ],
+       [
+        13.186,
+        48.01
+       ],
+       [
+        13.542,
+        49.022
+       ],
+       [
+        13.898,
+        50.033
+       ],
+       [
+        14.254,
+        51.045
+       ],
+       [
+        14.61,
+        52.056
+       ],
+       [
+        14.966,
+        53.068
+       ],
+       [
+        15.322,
+        54.08
+       ],
+       [
+        15.678,
+        55.091
+       ],
+       [
+        16.034,
+        56.103
+       ],
+       [
+        16.39,
+        57.115
+       ],
+       [
+        16.746,
+        58.126
+       ],
+       [
+        17.102,
+        59.138
+       ],
+       [
+        17.458,
+        60.15
+       ],
+       [
+        17.814,
+        61.161
+       ],
+       [
+        18.169,
+        62.173
+       ],
+       [
+        18.525,
+        63.185
+       ],
+       [
+        18.881,
+        64.196
+       ],
+       [
+        19.237,
+        65.208
+       ],
+       [
+        19.593,
+        66.219
+       ],
+       [
+        19.949,
+        67.231
+       ],
+       [
+        20.305,
+        68.243
+       ],
+       [
+        20.661,
+        69.254
+       ],
+       [
+        21.017,
+        70.266
+       ],
+       [
+        21.373,
+        71.278
+       ],
+       [
+        21.729,
+        72.289
+       ],
+       [
+        22.085,
+        73.301
+       ],
+       [
+        22.441,
+        74.313
+       ],
+       [
+        22.797,
+        75.324
+       ],
+       [
+        23.153,
+        76.336
+       ],
+       [
+        23.508,
+        77.348
+       ],
+       [
+        23.864,
+        78.359
+       ],
+       [
+        24.22,
+        79.371
+       ],
+       [
+        24.576,
+        80.382
+       ],
+       [
+        24.932,
+        81.394
+       ],
+       [
+        25.288,
+        82.406
+       ],
+       [
+        25.644,
+        83.417
+       ],
+       [
+        26.0,
+        84.429
+       ]
+      ],
+      "c": "good",
+      "from": [
+       [
+        5.0,
+        53.875
+       ],
+       [
+        5.356,
+        53.875
+       ],
+       [
+        5.712,
+        53.875
+       ],
+       [
+        6.068,
+        53.875
+       ],
+       [
+        6.424,
+        53.875
+       ],
+       [
+        6.78,
+        53.875
+       ],
+       [
+        7.136,
+        53.875
+       ],
+       [
+        7.492,
+        53.875
+       ],
+       [
+        7.847,
+        53.875
+       ],
+       [
+        8.203,
+        53.875
+       ],
+       [
+        8.559,
+        53.875
+       ],
+       [
+        8.915,
+        53.875
+       ],
+       [
+        9.271,
+        53.875
+       ],
+       [
+        9.627,
+        53.875
+       ],
+       [
+        9.983,
+        53.875
+       ],
+       [
+        10.339,
+        53.875
+       ],
+       [
+        10.695,
+        53.875
+       ],
+       [
+        11.051,
+        53.875
+       ],
+       [
+        11.407,
+        53.875
+       ],
+       [
+        11.763,
+        53.875
+       ],
+       [
+        12.119,
+        53.875
+       ],
+       [
+        12.475,
+        53.875
+       ],
+       [
+        12.831,
+        53.875
+       ],
+       [
+        13.186,
+        53.875
+       ],
+       [
+        13.542,
+        53.875
+       ],
+       [
+        13.898,
+        53.875
+       ],
+       [
+        14.254,
+        53.875
+       ],
+       [
+        14.61,
+        53.875
+       ],
+       [
+        14.966,
+        53.875
+       ],
+       [
+        15.322,
+        53.875
+       ],
+       [
+        15.678,
+        53.875
+       ],
+       [
+        16.034,
+        53.875
+       ],
+       [
+        16.39,
+        53.875
+       ],
+       [
+        16.746,
+        53.875
+       ],
+       [
+        17.102,
+        53.875
+       ],
+       [
+        17.458,
+        53.875
+       ],
+       [
+        17.814,
+        53.875
+       ],
+       [
+        18.169,
+        53.875
+       ],
+       [
+        18.525,
+        53.875
+       ],
+       [
+        18.881,
+        53.875
+       ],
+       [
+        19.237,
+        53.875
+       ],
+       [
+        19.593,
+        53.875
+       ],
+       [
+        19.949,
+        53.875
+       ],
+       [
+        20.305,
+        53.875
+       ],
+       [
+        20.661,
+        53.875
+       ],
+       [
+        21.017,
+        53.875
+       ],
+       [
+        21.373,
+        53.875
+       ],
+       [
+        21.729,
+        53.875
+       ],
+       [
+        22.085,
+        53.875
+       ],
+       [
+        22.441,
+        53.875
+       ],
+       [
+        22.797,
+        53.875
+       ],
+       [
+        23.153,
+        53.875
+       ],
+       [
+        23.508,
+        53.875
+       ],
+       [
+        23.864,
+        53.875
+       ],
+       [
+        24.22,
+        53.875
+       ],
+       [
+        24.576,
+        53.875
+       ],
+       [
+        24.932,
+        53.875
+       ],
+       [
+        25.288,
+        53.875
+       ],
+       [
+        25.644,
+        53.875
+       ],
+       [
+        26.0,
+        53.875
+       ]
+      ]
+     }
+    ],
+    "note": "The line follows the points"
+   },
+   "deep": [
+    {
+     "h": "Line model",
+     "p": "The line model says: price = slope × size + intercept. Slope and intercept are its two parameters."
+    },
+    {
+     "h": "Slope",
+     "p": "The slope says how much the price grows when the size grows by one unit (100 square feet)."
+    },
+    {
+     "h": "Intercept",
+     "p": "The intercept is the price the line gives at size 0, the starting point of the line."
+    }
+   ],
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "Parameters are knobs",
+   "p": "Turning the two knobs moves the line; learning is choosing good settings.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Turning the slope knob tilts the line",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Start with a guess",
+     "Compare with data",
+     "Turn the knobs",
+     "Repeat"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Knobs",
+     "li": [
+      "Turning the slope knob tilts the line",
+      "Turning the intercept knob moves the line up or down"
+     ]
+    },
+    {
+     "h": "Learning",
+     "p": "Learning means finding the setting of the knobs that makes the line fit the examples well. Every model in this course, from this line to the biggest neural network, learns in this way: it has parameters, and training chooses them."
+    }
+   ],
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "Using the model",
+   "p": "A trained model gives a prediction for a house it has never seen.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Take a new house of size 20.",
+   "viz": {
+    "k": "scatter",
+    "xl": "House size (100 sq ft)",
+    "yl": "Price (lakh)",
+    "x": [
+     4,
+     26
+    ],
+    "y": [
+     0,
+     100
+    ],
+    "pts": [
+     [
+      6.0,
+      30.0
+     ],
+     [
+      9.0,
+      30.0
+     ],
+     [
+      11.0,
+      47.0
+     ],
+     [
+      14.0,
+      46.0
+     ],
+     [
+      16.0,
+      61.0
+     ],
+     [
+      19.0,
+      59.0
+     ],
+     [
+      22.0,
+      78.0
+     ],
+     [
+      25.0,
+      80.0
+     ]
+    ],
+    "test": [
+     [
+      20.0,
+      67.37562604340565
+     ]
+    ],
+    "lines": [
+     {
+      "p": [
+       [
+        5.0,
+        24.742
+       ],
+       [
+        5.356,
+        25.754
+       ],
+       [
+        5.712,
+        26.765
+       ],
+       [
+        6.068,
+        27.777
+       ],
+       [
+        6.424,
+        28.789
+       ],
+       [
+        6.78,
+        29.8
+       ],
+       [
+        7.136,
+        30.812
+       ],
+       [
+        7.492,
+        31.824
+       ],
+       [
+        7.847,
+        32.835
+       ],
+       [
+        8.203,
+        33.847
+       ],
+       [
+        8.559,
+        34.859
+       ],
+       [
+        8.915,
+        35.87
+       ],
+       [
+        9.271,
+        36.882
+       ],
+       [
+        9.627,
+        37.893
+       ],
+       [
+        9.983,
+        38.905
+       ],
+       [
+        10.339,
+        39.917
+       ],
+       [
+        10.695,
+        40.928
+       ],
+       [
+        11.051,
+        41.94
+       ],
+       [
+        11.407,
+        42.952
+       ],
+       [
+        11.763,
+        43.963
+       ],
+       [
+        12.119,
+        44.975
+       ],
+       [
+        12.475,
+        45.987
+       ],
+       [
+        12.831,
+        46.998
+       ],
+       [
+        13.186,
+        48.01
+       ],
+       [
+        13.542,
+        49.022
+       ],
+       [
+        13.898,
+        50.033
+       ],
+       [
+        14.254,
+        51.045
+       ],
+       [
+        14.61,
+        52.056
+       ],
+       [
+        14.966,
+        53.068
+       ],
+       [
+        15.322,
+        54.08
+       ],
+       [
+        15.678,
+        55.091
+       ],
+       [
+        16.034,
+        56.103
+       ],
+       [
+        16.39,
+        57.115
+       ],
+       [
+        16.746,
+        58.126
+       ],
+       [
+        17.102,
+        59.138
+       ],
+       [
+        17.458,
+        60.15
+       ],
+       [
+        17.814,
+        61.161
+       ],
+       [
+        18.169,
+        62.173
+       ],
+       [
+        18.525,
+        63.185
+       ],
+       [
+        18.881,
+        64.196
+       ],
+       [
+        19.237,
+        65.208
+       ],
+       [
+        19.593,
+        66.219
+       ],
+       [
+        19.949,
+        67.231
+       ],
+       [
+        20.305,
+        68.243
+       ],
+       [
+        20.661,
+        69.254
+       ],
+       [
+        21.017,
+        70.266
+       ],
+       [
+        21.373,
+        71.278
+       ],
+       [
+        21.729,
+        72.289
+       ],
+       [
+        22.085,
+        73.301
+       ],
+       [
+        22.441,
+        74.313
+       ],
+       [
+        22.797,
+        75.324
+       ],
+       [
+        23.153,
+        76.336
+       ],
+       [
+        23.508,
+        77.348
+       ],
+       [
+        23.864,
+        78.359
+       ],
+       [
+        24.22,
+        79.371
+       ],
+       [
+        24.576,
+        80.382
+       ],
+       [
+        24.932,
+        81.394
+       ],
+       [
+        25.288,
+        82.406
+       ],
+       [
+        25.644,
+        83.417
+       ],
+       [
+        26.0,
+        84.429
+       ]
+      ],
+      "c": "good"
+     }
+    ],
+    "note": "The hollow point is the prediction"
+   },
+   "deep": [
+    {
+     "h": "A new house",
+     "p": "Take a new house of size 20. The line model gives slope × 20 + intercept = 2.84 × 20 + 10.53 = 67.4 lakh. The constant model gives 53.9 lakh whatever the size."
+    },
+    {
+     "h": "Which is better?",
+     "p": "The line model uses the size, so for a large house it gives a higher price, as the data suggests. How to measure which model is better is the topic of lesson 5."
+    }
+   ],
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "Every machine learning method is a model with parameters.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A line with 2 parameters predicts house prices",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Line",
+      "l": [
+       "2 parameters"
+      ],
+      "a": "House prices",
+      "c": "blue"
+     },
+     {
+      "h": "Neural network",
+      "l": [
+       "millions"
+      ],
+      "a": "Images",
+      "c": "yel"
+     },
+     {
+      "h": "Language model",
+      "l": [
+       "billions"
+      ],
+      "a": "Text",
+      "c": "org"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Same idea everywhere",
+     "li": [
+      "A line with 2 parameters predicts house prices",
+      "A neural network with millions of parameters reads images",
+      "A language model with billions of parameters writes text"
+     ]
+    },
+    {
+     "h": "What changes",
+     "p": "Only the size and shape of the model change. The idea of choosing parameters from data stays the same."
+    }
+   ],
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "No new formula yet",
+   "p": "We only read the line as a sentence.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Our fitted line is price = 2.84 × size + 10.53.",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "price",
+      "rhs": "2.84 × size + 10.53",
+      "note": "our fitted line"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Reading the line",
+     "p": "Our fitted line is price = 2.84 × size + 10.53. The slope 2.84 means each extra 100 square feet adds about 2.84 lakh. How the computer finds these two numbers comes in lessons 4 to 6."
+    },
+    {
+     "h": "Check by hand",
+     "p": "Size 10: 2.84 × 10 + 10.53 = 39.0 lakh. Size 20: 2.84 × 20 + 10.53 = 67.4 lakh."
+    }
+   ],
+   "on": [
+    "b5"
+   ],
+   "ed": []
+  }
+ ],
+ "Q": [
+  {
+   "q": "What are the parameters of the line model?",
+   "o": [
+    "The house sizes",
+    "The slope and the intercept",
+    "The prices",
+    "The number of houses"
+   ],
+   "ok": 1,
+   "why": "Slope and intercept are the numbers the model learns."
+  },
+  {
+   "q": "The constant model always answers the average price. Why is it useful?",
+   "o": [
+    "It is the best possible model",
+    "It is a baseline a better model must beat",
+    "It uses the size",
+    "It has many parameters"
+   ],
+   "ok": 1,
+   "why": "A baseline tells us whether a more complex model really helps."
+  },
+  {
+   "q": "What does learning mean for a model with parameters?",
+   "o": [
+    "Memorizing the data",
+    "Choosing parameter values that fit the examples",
+    "Deleting parameters",
+    "Adding more houses"
+   ],
+   "ok": 1,
+   "why": "Training chooses the parameter values."
+  }
+ ]
+}

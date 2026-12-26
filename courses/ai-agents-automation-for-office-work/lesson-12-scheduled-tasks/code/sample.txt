@@ -1,0 +1,5 @@
+SAMPLE INPUTS (made up)
+Sheet 1 - orders: 42 received, 3 late.
+Sheet 2 - tickets: 18 opened, 15 closed.
+Sheet 3 - returns: not available this week.
+Manager: Dev. Report goes to Dev every Friday.

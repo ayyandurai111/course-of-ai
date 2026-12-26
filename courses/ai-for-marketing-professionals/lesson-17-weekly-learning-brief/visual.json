@@ -1,0 +1,470 @@
+{
+ "t": "The Weekly Learning Brief",
+ "sub": "A weekly brief from approved sources, with gaps shown and human review kept, turns results into learning.",
+ "min": 8,
+ "learn": [
+  "Approved sources: Named files only",
+  "Five sections: Same five sections",
+  "Gaps and sources: Label, show gaps"
+ ],
+ "ml": [
+  "Data",
+  "Clarity",
+  "Risk"
+ ],
+ "N": {
+  "b0": [
+   70,
+   160,
+   "d",
+   "Sources",
+   "yel"
+  ],
+  "b1": [
+   230,
+   160,
+   "p",
+   "Sections",
+   "blue"
+  ],
+  "b2": [
+   400,
+   70,
+   "lock",
+   "Gaps",
+   "org"
+  ],
+  "b3": [
+   400,
+   250,
+   "timer",
+   "Schedule",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b1",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Approved sources",
+   "p": "Name the files the brief may use. Nothing else goes in.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Named files only",
+    ""
+   ],
+   "m": [
+    "Low",
+    "Low",
+    "High"
+   ],
+   "src": "Name the files the brief may use. Nothing else goes in.",
+   "d": "Name the files the brief may use. Nothing else goes in.",
+   "dsrc": [
+    "Name the files the brief may use. Nothing else goes in."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "Nisha asks the AI for a weekly brief. It says Instagram has a conversion rate of four percent and is winning. That number is not in any file: the Instagram conversion data is missing for the last two days. A brief that fills its own gaps is worse than no brief. Nisha rewrites the request so it uses only named files, labels every number with its file, and stops when a file is missing.",
+     "src": [
+      "Nisha asks the AI for a weekly brief. It says Instagram has a conversion rate of four percent and is winning. That number is not in any file: the Instagram conversion data is missing for the last two days. A brief that fills its own gaps is worse than no brief. Nisha rewrites the request so it uses only named files, labels every number with its file, and stops when a file is missing."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "The Monday readout. The Claude Academy marketing guide gives a sample weekly task: compare last week with the week before using your metric definitions file, label each number with the report it came from, say what the data cannot explain, and do not post or send anything.",
+      "Approval mode. It warns that a new scheduled task may be set to act without asking, so open it after creating it and check its approval mode."
+     ],
+     "src": [
+      "The Monday readout. The Claude Academy marketing guide gives a sample weekly task: compare last week with the week before using your metric definitions file, label each number with the report it came from, say what the data cannot explain, and do not post or send anything.",
+      "Approval mode. It warns that a new scheduled task may be set to act without asking, so open it after creating it and check its approval mode."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Respect the data cutoff. The sample measurement plan says a channel with missing days has no final read. So Instagram gets no cost per result this week.",
+      "Do the sums. Email: 80 divided by 14 is 5.71 euros per result. Search: 380 divided by 30 is 12.67 euros. Both are under the target of 15. Instagram: spend is 400 and conversions are missing, so write missing.",
+      "No comparison without last week. Last week's brief has no results. So the brief says no comparison, not a trend."
+     ],
+     "src": [
+      "Respect the data cutoff. The sample measurement plan says a channel with missing days has no final read. So Instagram gets no cost per result this week.",
+      "Do the sums. Email: 80 divided by 14 is 5.71 euros per result. Search: 380 divided by 30 is 12.67 euros. Both are under the target of 15. Instagram: spend is 400 and conversions are missing, so write missing.",
+      "No comparison without last week. Last week's brief has no results. So the brief says no comparison, not a trend."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Five sections",
+   "p": "Use the same five sections every week: What happened, What we learned, What we cannot say yet, What we do next, Decisions for humans.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Same five sections",
+    ""
+   ],
+   "m": [
+    "Some",
+    "Fair",
+    "Medium"
+   ],
+   "src": "Use the same five sections every week: What happened, What we learned, What we cannot say yet, What we do next, Decisions for humans.",
+   "d": "Use the same five sections every week: What happened, What we learned, What we cannot say yet, What we do next, Decisions for humans.",
+   "dsrc": [
+    "Use the same five sections every week: What happened, What we learned, What we cannot say yet, What we do next, Decisions for humans."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Connectors in runs. If a connector tool needs your approval during a run, the guide says the run may wait for your answer or finish without that tool.",
+      "Check before presenting. The guide says to check the numbers against the reports before you present them."
+     ],
+     "src": [
+      "Connectors in runs. If a connector tool needs your approval during a run, the guide says the run may wait for your answer or finish without that tool.",
+      "Check before presenting. The guide says to check the numbers against the reports before you present them."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Stories are not results. Several people loving the sand colour, and an office manager asking about ten at a time, are signals. Write them as ideas for a test, not as findings.",
+      "Exception notes. If a file is missing, the task stops and writes a short note saying which file. A brief with silent gaps is worse than none."
+     ],
+     "src": [
+      "Stories are not results. Several people loving the sand colour, and an office manager asking about ten at a time, are signals. Write them as ideas for a test, not as findings.",
+      "Exception notes. If a file is missing, the task stops and writes a short note saying which file. A brief with silent gaps is worse than none."
+     ]
+    },
+    {
+     "h": "The demo",
+     "li": [
+      "Weak: Write this week's marketing summary.",
+      "Strong: Write this week's learning brief using only the five files below. Sections: What happened, What we learned, What we cannot say yet, What we do next, Decisions for humans. Label every number with the file it came from. Follow the data cutoff rule in the measurement plan. Write missing where data is missing. Do not post or send anything. Files: [paste the five files]",
+      "What changed: The strong prompt names the files, sets the sections, labels every number, follows the cutoff rule, and bans acting."
+     ],
+     "src": [
+      "Weak: Write this week's marketing summary.",
+      "Strong: Write this week's learning brief using only the five files below. Sections: What happened, What we learned, What we cannot say yet, What we do next, Decisions for humans. Label every number with the file it came from. Follow the data cutoff rule in the measurement plan. Write missing where data is missing. Do not post or send anything. Files: [paste the five files]",
+      "What changed: The strong prompt names the files, sets the sections, labels every number, follows the cutoff rule, and bans acting."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Gaps and sources",
+   "p": "Label every number with its file, and write missing where data is missing.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Label, show gaps",
+    ""
+   ],
+   "m": [
+    "Good",
+    "Clear",
+    "Lower"
+   ],
+   "src": "Label every number with its file, and write missing where data is missing.",
+   "d": "Label every number with its file, and write missing where data is missing.",
+   "dsrc": [
+    "Label every number with its file, and write missing where data is missing."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Saving a process. You can ask Claude to save a process as a skill, test it once, and reuse it. If skills are off for you, keep your first message and reuse it.",
+      "Schedule steps. The Claude Academy guide says to describe the task and how often it runs, review Claude's proposal, then click Schedule."
+     ],
+     "src": [
+      "Saving a process. You can ask Claude to save a process as a skill, test it once, and reuse it. If skills are off for you, keep your first message and reuse it.",
+      "Schedule steps. The Claude Academy guide says to describe the task and how often it runs, review Claude's proposal, then click Schedule."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Humans decide. The last section is for decisions. The AI lists them. People make them.",
+      "Clean up. Delete a practice schedule when you finish so it does not keep running."
+     ],
+     "src": [
+      "Humans decide. The last section is for decisions. The AI lists them. People make them.",
+      "Clean up. Delete a practice schedule when you finish so it does not keep running."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Run the strong prompt on the five sample files. Then write a request to schedule the same task every Monday, with a rule to stop and write an exception note if a file is missing. If your app has scheduled tasks you may create it on the sample, check its approval mode, and delete it after the practice. Save the brief, your schedule request and one number traced to its rows.",
+     "src": [
+      "Your turn: Run the strong prompt on the five sample files. Then write a request to schedule the same task every Monday, with a rule to stop and write an exception note if a file is missing. If your app has scheduled tasks you may create it on the sample, check its approval mode, and delete it after the practice. Paste the brief, your schedule request and one number traced to its rows."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: Which number in the brief has no file label? Which channel is missing data?",
+     "src": [
+      "Hint if stuck: Which number in the brief has no file label? Which channel is missing data?"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Schedule it",
+   "p": "Describe the task and how often it runs, check its approval mode, and make it stop and write an exception note if a file is missing.",
+   "on": [
+    "b1",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Stop if a file is missing",
+    ""
+   ],
+   "m": [
+    "Strong",
+    "Clear",
+    "Low"
+   ],
+   "src": "Describe the task and how often it runs, check its approval mode, and make it stop and write an exception note if a file is missing.",
+   "d": "Describe the task and how often it runs, check its approval mode, and make it stop and write an exception note if a file is missing.",
+   "dsrc": [
+    "Describe the task and how often it runs, check its approval mode, and make it stop and write an exception note if a file is missing."
+   ],
+   "pk": [
+    "b1",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "No proposal. If none appears, the guide says to open Scheduled, click New task, then Create with Claude.",
+      "The sample. Its Monday example runs at 8:00 AM every Monday and asks for slides for the growth meeting."
+     ],
+     "src": [
+      "No proposal. If none appears, the guide says to open Scheduled, click New task, then Create with Claude.",
+      "The sample. Its Monday example runs at 8:00 AM every Monday and asks for slides for the growth meeting."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Mini-exercise. Write your own weekly brief request in five lines: files allowed, the five sections, how to label sources, what to do if a file is missing, and the line do not post or send.",
+      "Common mistake. Letting the schedule act without asking."
+     ],
+     "src": [
+      "Mini-exercise. Write your own weekly brief request in five lines: files allowed, the five sections, how to label sources, what to do if a file is missing, and the line do not post or send.",
+      "Common mistake. Letting the schedule act without asking."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "Every number has a file label",
+      "Instagram is shown as missing, not estimated",
+      "The schedule request includes a stop rule and an exception note",
+      "One number was traced to its rows",
+      "My Before and My After were compared"
+     ],
+     "src": [
+      "Every number has a file label",
+      "Instagram is shown as missing, not estimated",
+      "The schedule request includes a stop rule and an exception note",
+      "One number was traced to its rows",
+      "My Before and My After were compared"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: your weekly brief and your schedule request, and your My Before and My After comparison.",
+     "src": [
+      "Keep in your work kit: your weekly brief and your schedule request, and your My Before and My After comparison."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "What goes into the brief?",
+   "o": [
+    "Only the named files.",
+    "Anything the AI finds",
+    "Last year's results"
+   ],
+   "ok": 0,
+   "why": "Only the named files."
+  },
+  {
+   "q": "What does a scheduled task do when a file is missing?",
+   "o": [
+    "It guesses",
+    "It stops and writes an exception note.",
+    "It deletes the task"
+   ],
+   "ok": 1,
+   "why": "It stops and writes an exception note."
+  },
+  {
+   "q": "What do you check after you create a schedule?",
+   "o": [
+    "Its colour",
+    "Its length",
+    "Its approval mode."
+   ],
+   "ok": 2,
+   "why": "Its approval mode."
+  },
+  {
+   "q": "A story from sales, such as ten at a time, is what in the brief?",
+   "o": [
+    "A signal for a test, not a finding.",
+    "A proven result",
+    "A cost per result"
+   ],
+   "ok": 0,
+   "why": "A signal for a test, not a finding."
+  }
+ ],
+ "sk": {
+  "tpl": "belt",
+  "N": [
+   [
+    "Sources",
+    "yel",
+    "Named files only"
+   ],
+   [
+    "Sections",
+    "blue",
+    "Same five sections"
+   ],
+   [
+    "Gaps",
+    "org",
+    "Label, show gaps"
+   ],
+   [
+    "Schedule",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Named files only",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Same five sections",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Label, show gaps",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     3
+    ],
+    "pk": [
+     1,
+     3
+    ],
+    "tag": [
+     3,
+     "Stop if a file is missing",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

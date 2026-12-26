@@ -1,0 +1,551 @@
+{
+ "t": "Self-supervised and Contrastive Learning",
+ "sub": "Labels made from the data",
+ "min": 12,
+ "learn": [
+  "Pretext task",
+  "Positive pair",
+  "Temperature"
+ ],
+ "ml": [
+  "Similarity",
+  "Probability",
+  "Loss"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "d",
+   "Free labels",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "m",
+   "Pairs",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "a",
+   "Scores",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "cross",
+   "Collapse",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "star",
+   "Used",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "a",
+   "Calculate",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "Labels for free",
+   "p": "Self-supervised learning creates the training target from the data itself.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Data makes its targets",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Self-supervised learning creates the training target from the data itself.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Text",
+      "l": [
+       "Hide a word"
+      ],
+      "a": "Guess it",
+      "c": "yel"
+     },
+     {
+      "h": "Image",
+      "l": [
+       "Hide patches"
+      ],
+      "a": "Rebuild them",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Labels for free",
+     "p": "Self-supervised learning creates the training target from the data itself. Guessing a hidden word or a hidden image patch are examples."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "Positive and negative pairs",
+   "p": "Contrastive learning pulls together two views of the same item and pushes apart different items.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Same item: pull close",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Contrastive learning pulls together two views of the same item and pushes apart different items.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "One photo",
+     "Two crops",
+     "Positive pair"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Positive and negative pairs",
+     "p": "Contrastive learning pulls together two views of the same item and pushes apart different items. Two crops of one photo form a positive pair."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "The scores",
+   "p": "For one anchor the positive has similarity 0.9 and two negatives have 0.2 and 0.1.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Positive should win",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "For one anchor the positive has similarity 0.9 and two negatives have 0.2 and 0.1.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "positive",
+      "v": [
+       {
+        "n": "similarity",
+        "v": 0.9,
+        "c": "good"
+       }
+      ]
+     },
+     {
+      "l": "negative 1",
+      "v": [
+       {
+        "n": "similarity",
+        "v": 0.2,
+        "c": "bad"
+       }
+      ]
+     },
+     {
+      "l": "negative 2",
+      "v": [
+       {
+        "n": "similarity",
+        "v": 0.1,
+        "c": "bad"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "The scores",
+     "p": "For one anchor the positive has similarity 0.9 and two negatives have 0.2 and 0.1. The loss is small when the positive clearly wins."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "Collapse",
+   "p": "If every item got the same vector, all views would match and nothing would be learned.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "Avoid identical vectors",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "If every item got the same vector, all views would match and nothing would be learned.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Collapse",
+      "l": [
+       "All vectors equal"
+      ],
+      "a": "Useless",
+      "c": "yel"
+     },
+     {
+      "h": "Fix",
+      "l": [
+       "Negatives or design"
+      ],
+      "a": "Keep spread",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Collapse",
+     "p": "If every item got the same vector, all views would match and nothing would be learned. Negatives or special design choices prevent this collapse."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "These methods pretrain vision, speech and text models before a small labelled task.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "Pretraining",
+    ""
+   ],
+   "m": [
+    "0.9",
+    "0.690",
+    "0.37"
+   ],
+   "src": "These methods pretrain vision, speech and text models before a small labelled task.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Unlabelled data",
+     "Pretrain",
+     "Few labels",
+     "Task model"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "These methods pretrain vision, speech and text models before a small labelled task."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Compute the loss",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "0.9",
+    "0.690",
+    "0.37"
+   ],
+   "src": "Divide by 0.5: 1.8, 0.4, 0.2",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Contrast",
+      "cols": [
+       "pair",
+       "s ÷ τ",
+       "e to it"
+      ],
+      "rows": [
+       [
+        "positive",
+        "1.8",
+        "6.050"
+       ],
+       [
+        "negative",
+        "0.4",
+        "1.492"
+       ],
+       [
+        "negative",
+        "0.2",
+        "1.221"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Compute the loss",
+     "li": [
+      "Divide by 0.5: 1.8, 0.4, 0.2",
+      "e to each: 6.050, 1.492, 1.221",
+      "Total: 8.763",
+      "Positive share: 6.050 ÷ 8.763 = 0.690",
+      "L = −ln(0.690) = 0.37"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The formula",
+   "p": "Softmax over the positive and negatives, then minus the log of the positive share.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "One line, same steps",
+    ""
+   ],
+   "m": [
+    "0.9",
+    "0.690",
+    "0.37"
+   ],
+   "src": "L = −ln(e^(s₊ ÷ τ) ÷ Σ e^(s ÷ τ)).",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "L",
+      "rhs": "−ln(e^(s₊ ÷ τ) ÷ Σ e^(s ÷ τ))"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "L = contrastive loss. 0.37.",
+      "s₊ = positive similarity. 0.9.",
+      "s = any similarity. 0.9, 0.2, 0.1.",
+      "τ = temperature. 0.5.",
+      "Σ = summation. 6.050 + 1.492 + 1.221."
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Softmax over the positive and negatives, then minus the log of the positive share."
+    }
+   ]
+  },
+  {
+   "t": "Formula explanation",
+   "p": "One line for each symbol, with the lesson numbers.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Open each symbol",
+    ""
+   ],
+   "m": [
+    "0.9",
+    "0.690",
+    "0.37"
+   ],
+   "src": "L = contrastive loss.",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "L",
+      "n": "contrastive loss",
+      "d": "Low when the positive pair is more similar than the negatives. Here L = 0.37"
+     },
+     {
+      "s": "s₊",
+      "n": "positive similarity",
+      "r": "s plus",
+      "d": "The similarity between two views of the same thing. Here s₊ = 0.9"
+     },
+     {
+      "s": "s",
+      "n": "similarity",
+      "d": "The similarity between the anchor and any candidate: 0.9 for the positive, 0.2 and 0.1 for the negatives"
+     },
+     {
+      "s": "τ",
+      "n": "temperature",
+      "r": "tau",
+      "d": "Sharpens or softens the comparison. Dividing by τ = 0.5 turns 0.9, 0.2, 0.1 into 1.8, 0.4, 0.2"
+     },
+     {
+      "s": "Σ",
+      "n": "summation",
+      "r": "sigma",
+      "d": "Add e^(s ÷ τ) over the positive and all negatives: 6.050 + 1.492 + 1.221 = 8.763"
+     },
+     {
+      "s": "share",
+      "n": "positive share",
+      "d": "e^(s₊ ÷ τ) ÷ Σ is the softmax probability of picking the positive. 6.050 ÷ 8.763 = 0.690, and −ln(0.690) = 0.37"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "L = contrastive loss. Low when the positive pair is more similar than the negatives. Here L = 0.37",
+      "s₊ = positive similarity (read as: s plus). The similarity between two views of the same thing. Here s₊ = 0.9",
+      "s = similarity. The similarity between the anchor and any candidate: 0.9 for the positive, 0.2 and 0.1 for the negatives",
+      "τ = temperature (read as: tau). Sharpens or softens the comparison. Dividing by τ = 0.5 turns 0.9, 0.2, 0.1 into 1.8, 0.4, 0.2",
+      "Σ = summation (read as: sigma). Add e^(s ÷ τ) over the positive and all negatives: 6.050 + 1.492 + 1.221 = 8.763",
+      "share = positive share. e^(s₊ ÷ τ) ÷ Σ is the softmax probability of picking the positive. 6.050 ÷ 8.763 = 0.690, and −ln(0.690) = 0.37"
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Softmax over the positive and negatives, then minus the log of the positive share."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "In contrastive learning a positive pair is",
+   "o": [
+    "two negatives",
+    "two random items",
+    "two views of one item",
+    "a label and a number"
+   ],
+   "ok": 2,
+   "why": "They should be close."
+  },
+  {
+   "q": "If the positive similarity rises, the loss",
+   "o": [
+    "is unchanged",
+    "turns negative",
+    "rises",
+    "falls"
+   ],
+   "ok": 3,
+   "why": "Its probability grows."
+  },
+  {
+   "q": "Collapse means",
+   "o": [
+    "all inputs get nearly the same vector",
+    "loss is large",
+    "data is lost",
+    "the GPU fails"
+   ],
+   "ok": 0,
+   "why": "The vectors carry no information."
+  }
+ ]
+}

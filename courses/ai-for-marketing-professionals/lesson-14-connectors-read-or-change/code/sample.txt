@@ -1,0 +1,17 @@
+SAMPLE DATA (made up). Details for a campaign draft record in a connected tool.
+
+- Campaign name: Loop Bottle Mini Launch
+- Audience: office workers
+- Channels: email, Instagram, landing page
+- Start: first Monday of next month
+- Owner: Nisha
+- Goal: first orders from office teams
+- End date: not decided
+
+Action list: mark each one read or change
+1. Look up the owner of a campaign record
+2. Create a new campaign record
+3. Show the list of campaigns that start next month
+4. Edit the end date of a campaign
+5. Delete an old campaign record
+6. Summarize how a campaign performed

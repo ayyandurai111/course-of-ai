@@ -1,0 +1,433 @@
+{
+ "t": "ML Advice: What to Do When a Model Fails",
+ "sub": "Diagnose first, then fix",
+ "min": 10,
+ "learn": [
+  "Baseline",
+  "Bias and variance",
+  "Error analysis"
+ ],
+ "ml": [
+  "Train error",
+  "Validation error",
+  "Next step"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "q",
+   "Diagnose",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "trophy",
+   "Target",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "broken",
+   "Bias",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "boom",
+   "Variance",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "d",
+   "Analyse",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "star",
+   "Used",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "Do not guess",
+   "p": "When a model is weak there are many things to try, and most of them will not help this case.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Measure before changing",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "When a model is weak there are many things to try, and most of them will not help this case.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Model is weak",
+     "Measure errors",
+     "Diagnose",
+     "One change",
+     "Measure again"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Do not guess",
+     "p": "When a model is weak there are many things to try, and most of them will not help this case. First compare errors to find which problem you have."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "Start with a target",
+   "p": "You need a level to aim for, such as human performance or a simple baseline model.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Aim for 5 percent",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "You need a level to aim for, such as human performance or a simple baseline model.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "Target",
+      "v": [
+       {
+        "n": "error %",
+        "v": 5,
+        "c": "good"
+       }
+      ]
+     },
+     {
+      "l": "Model",
+      "v": [
+       {
+        "n": "error %",
+        "v": 15,
+        "c": "bad"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Start with a target",
+     "p": "You need a level to aim for, such as human performance or a simple baseline model. Our target error for a document sorting task is 5 percent."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "High bias",
+   "p": "High bias means training error is far above the target, for example train 15 and validation 16 percent.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Poor even on training",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "High bias means training error is far above the target, for example train 15 and validation 16 percent.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "High bias",
+      "v": [
+       {
+        "n": "train %",
+        "v": 15,
+        "c": "bad"
+       },
+       {
+        "n": "validation %",
+        "v": 16,
+        "c": "pred"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "High bias",
+     "p": "High bias means training error is far above the target, for example train 15 and validation 16 percent. Try a larger model, better features, longer training or less regularisation."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "High variance and mismatch",
+   "p": "High variance means train error is low but validation error is high, for example 2 and 15 percent.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "Good train, weak validation",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "High variance means train error is low but validation error is high, for example 2 and 15 percent.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "High variance",
+      "v": [
+       {
+        "n": "train %",
+        "v": 2,
+        "c": "good"
+       },
+       {
+        "n": "validation %",
+        "v": 15,
+        "c": "bad"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "High variance and mismatch",
+     "p": "High variance means train error is low but validation error is high, for example 2 and 15 percent. Try more data, regularisation or a simpler model. If validation is good but live results are poor, check for data mismatch or leakage."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Error analysis",
+   "p": "Error analysis means reading a sample of the wrong cases and counting the causes.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "Count the causes",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Error analysis means reading a sample of the wrong cases and counting the causes.",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "100 mistakes",
+      "cols": [
+       "cause",
+       "count"
+      ],
+      "rows": [
+       [
+        "blurry scan",
+        40
+       ],
+       [
+        "wrong label",
+        15
+       ],
+       [
+        "other",
+        45
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Error analysis",
+     "p": "Error analysis means reading a sample of the wrong cases and counting the causes. If 40 of 100 mistakes are blurry scans, fixing blur can remove at most 40 percent of those mistakes."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "This routine is used in every ML project before spending money on data or bigger models.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Choose the next step",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "This routine is used in every ML project before spending money on data or bigger models.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Train high",
+      "l": [
+       "Far from target"
+      ],
+      "a": "Fix bias",
+      "c": "yel"
+     },
+     {
+      "h": "Gap large",
+      "l": [
+       "Validation worse"
+      ],
+      "a": "Fix variance",
+      "c": "blue"
+     },
+     {
+      "h": "Live worse",
+      "l": [
+       "Test was fine"
+      ],
+      "a": "Check data",
+      "c": "org"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "This routine is used in every ML project before spending money on data or bigger models."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Target 5, train 15, validation 16. First problem?",
+   "o": [
+    "Variance",
+    "Bias",
+    "Data mismatch",
+    "None"
+   ],
+   "ok": 1,
+   "why": "Training error is far from the target."
+  },
+  {
+   "q": "Train 2, validation 15. What helps?",
+   "o": [
+    "Less data",
+    "Removing the validation set",
+    "More data",
+    "A bigger model"
+   ],
+   "ok": 2,
+   "why": "This is high variance."
+  },
+  {
+   "q": "40 of 100 errors are blur. The most fixing blur can remove is",
+   "o": [
+    "5 percent",
+    "0 percent",
+    "100 percent",
+    "40 percent"
+   ],
+   "ok": 3,
+   "why": "Only the blur errors can go away."
+  }
+ ]
+}

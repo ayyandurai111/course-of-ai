@@ -1,0 +1,442 @@
+{
+ "t": "Explaining Finance to Non-Finance Leaders",
+ "sub": "Rewrite a finance update in plain words and prove that no number or caveat was lost.",
+ "min": 5,
+ "learn": [
+  "Keep numbers: Same facts, plainer words",
+  "Short: A word limit",
+  "Answer first: Answer first"
+ ],
+ "ml": [
+  "Evidence",
+  "Checks",
+  "Risk"
+ ],
+ "N": {
+  "b0": [
+   70,
+   160,
+   "heart",
+   "Keep numbers",
+   "yel"
+  ],
+  "b1": [
+   220,
+   160,
+   "timer",
+   "Short",
+   "blue"
+  ],
+  "b2": [
+   370,
+   160,
+   "q",
+   "Answer first",
+   "org"
+  ],
+  "b3": [
+   520,
+   160,
+   "r",
+   "Verify",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Keep numbers",
+   "p": "Rewrite for a non-finance reader, but keep the numbers and the caveats.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Same facts, plainer words",
+    ""
+   ],
+   "m": [
+    "Low",
+    "Low",
+    "High"
+   ],
+   "src": "Rewrite for a non-finance reader, but keep the numbers and the caveats.",
+   "d": "OpenAI says ChatGPT can make finance updates easier to understand while preserving numbers and caveats.",
+   "dsrc": [
+    "OpenAI says ChatGPT can make finance updates easier to understand while preserving numbers and caveats."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "Priya's note says \"price and volume were favourable, mix and a one-off discount were adverse\". The sales head asks: so did we do well or not?",
+     "src": [
+      "Priya's note says \"price and volume were favourable, mix and a one-off discount were adverse\". The sales head asks: so did we do well or not?"
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "Clearer communication. OpenAI says ChatGPT can rewrite dense updates for people outside finance while keeping the numbers and caveats.",
+      "Skills for plain language. OpenAI's examples of reusable skills include simplifying technical language for non-finance partners and turning meeting notes into follow-ups with decisions, owners and open items."
+     ],
+     "src": [
+      "Clearer communication. OpenAI says ChatGPT can rewrite dense updates for people outside finance while keeping the numbers and caveats.",
+      "Skills for plain language. OpenAI's examples of reusable skills include simplifying technical language for non-finance partners and turning meeting notes into follow-ups with decisions, owners and open items."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Method. Split the original into numbers, caveats and jargon. Rewrite the jargon only. Then check that the number list and the caveat list are unchanged.",
+      "Worked example (made up). Original: 'Price and volume favourable, mix adverse.' Rewrite: 'We sold more, at better prices. But we sold more low-margin items, which took some profit back. Net profit is 40,000 above plan.' Number and caveat both stay.",
+      "Common mistake. Shortening by dropping the caveat. A short text that hides the risk is worse than a long one."
+     ],
+     "src": [
+      "Method. Split the original into numbers, caveats and jargon. Rewrite the jargon only. Then check that the number list and the caveat list are unchanged.",
+      "Worked example (made up). Original: 'Price and volume favourable, mix adverse.' Rewrite: 'We sold more, at better prices. But we sold more low-margin items, which took some profit back. Net profit is 40,000 above plan.' Number and caveat both stay.",
+      "Common mistake. Shortening by dropping the caveat. A short text that hides the risk is worse than a long one."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Short",
+   "p": "Set a short limit and ask for no jargon.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "A word limit",
+    ""
+   ],
+   "m": [
+    "Some",
+    "Fair",
+    "Medium"
+   ],
+   "src": "Set a short limit and ask for no jargon.",
+   "d": "OpenAI's revenue bridge prompt asks for a short explanation of 120 words that a non-finance leader can understand.",
+   "dsrc": [
+    "OpenAI's revenue bridge prompt asks for a short explanation of 120 words that a non-finance leader can understand."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Executive summary prompt. OpenAI's prompt turns notes into at most five bullets: results, drivers, risks, decisions needed and next steps.",
+      "Owner request email. OpenAI's prompt for an owner data request asks for the format, the deadline and three targeted questions, so the owner knows what to send."
+     ],
+     "src": [
+      "Executive summary prompt. OpenAI's prompt turns notes into at most five bullets: results, drivers, risks, decisions needed and next steps.",
+      "Owner request email. OpenAI's prompt for an owner data request asks for the format, the deadline and three targeted questions, so the owner knows what to send."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Ask yourself. Could the sales head repeat the message to a colleague without help?",
+      "Red flags. Stop if a number in the rewrite is not in the original. Stop if 'may' or 'about' turned into a flat claim."
+     ],
+     "src": [
+      "Ask yourself. Could the sales head repeat the message to a colleague without help?",
+      "Red flags. Stop if a number in the rewrite is not in the original. Stop if 'may' or 'about' turned into a flat claim."
+     ]
+    },
+    {
+     "h": "The demo",
+     "li": [
+      "Weak: Make this simple.",
+      "Strong: Rewrite this revenue bridge for a sales head who is not in finance. Use 120 words or fewer and no jargon. Start with the answer. Keep every number and the one caveat exactly as given. Then list the numbers and the caveat you kept, so I can check."
+     ],
+     "src": [
+      "Weak: Make this simple.",
+      "Strong: Rewrite this revenue bridge for a sales head who is not in finance. Use 120 words or fewer and no jargon. Start with the answer. Keep every number and the one caveat exactly as given. Then list the numbers and the caveat you kept, so I can check."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Answer first",
+   "p": "Start with the answer, then the figures, the driver and the decision it suggests.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Answer first",
+    ""
+   ],
+   "m": [
+    "Good",
+    "Clear",
+    "Lower"
+   ],
+   "src": "Start with the answer, then the figures, the driver and the decision it suggests.",
+   "d": "OpenAI's leadership question prompt asks the AI to start with the answer and to include the variance to plan and the business driver.",
+   "dsrc": [
+    "OpenAI's leadership question prompt asks the AI to start with the answer and to include the variance to plan and the business driver."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "KPI definition page. OpenAI's KPI prompt asks for the formula, the sources, the refresh cadence, the owner, common pitfalls and how to read it.",
+      "Verify figures. OpenAI says rewrites should preserve numbers and caveats, and you should verify figures against the source data."
+     ],
+     "src": [
+      "KPI definition page. OpenAI's KPI prompt asks for the formula, the sources, the refresh cadence, the owner, common pitfalls and how to read it.",
+      "Verify figures. OpenAI says rewrites should preserve numbers and caveats, and you should verify figures against the source data."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Answer first. Start with 'Yes' or 'No' where the reader asked a yes or no question. Put the detail after it.",
+      "Variation: email to a budget owner. Keep the same rule: simple words, same facts. Add the one action you need and the date."
+     ],
+     "src": [
+      "Answer first. Start with 'Yes' or 'No' where the reader asked a yes or no question. Put the detail after it.",
+      "Variation: email to a budget owner. Keep the same rule: simple words, same facts. Add the one action you need and the date."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Run the strong prompt with the sample bridge in a new chat with no earlier messages. Then tick off every number and the caveat yourself, and count the words. Save the simple version and your tick list.",
+     "src": [
+      "Your turn: Run the strong prompt with the sample bridge in a new chat without this course connected. Then tick off every number and the caveat yourself, and count the words. Paste the simple version and your tick list."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: If a number is missing, ask for a rewrite that keeps it. Do not add it yourself.",
+     "src": [
+      "Hint if stuck: If a number is missing, ask for a rewrite that keeps it. Do not add it yourself."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Verify",
+   "p": "Check that every figure and every caveat from the original is still there.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Tick off every number",
+    ""
+   ],
+   "m": [
+    "Strong",
+    "Clear",
+    "Low"
+   ],
+   "src": "Check that every figure and every caveat from the original is still there.",
+   "d": "Ask the AI to list the numbers and the caveat it kept, then tick them off yourself.",
+   "dsrc": [
+    "Ask the AI to list the numbers and the caveat it kept, then tick them off yourself."
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Fill the placeholders. OpenAI's prompts use bracketed placeholders. Replace each one with your own facts before you send the prompt."
+     ],
+     "src": [
+      "Fill the placeholders. OpenAI's prompts use bracketed placeholders. Replace each one with your own facts before you send the prompt."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Mini-exercise. Take one made-up variance sentence with two terms of jargon. Rewrite it in under 40 words. List the numbers you kept.",
+      "Checklist. Numbers kept, caveats kept, jargon removed, answer first, length limit met, a person compared it with the original."
+     ],
+     "src": [
+      "Mini-exercise. Take one made-up variance sentence with two terms of jargon. Rewrite it in under 40 words. List the numbers you kept.",
+      "Checklist. Numbers kept, caveats kept, jargon removed, answer first, length limit met, a person compared it with the original."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "All numbers are still present",
+      "The caveat is still present",
+      "The word limit was met"
+     ],
+     "src": [
+      "All numbers are still present",
+      "The caveat is still present",
+      "The word limit was met"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: your plain-language rewrite prompt.",
+     "src": [
+      "Keep in your work kit: your plain-language rewrite prompt."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "What must stay unchanged when you simplify a finance update?",
+   "o": [
+    "The sentence length",
+    "The numbers and the caveats",
+    "The headings"
+   ],
+   "ok": 1,
+   "why": "Simpler words, same facts."
+  },
+  {
+   "q": "How do you check a plain-language rewrite?",
+   "o": [
+    "Read it once",
+    "Ask if it sounds good",
+    "Tick each number and caveat against the original"
+   ],
+   "ok": 2,
+   "why": "Only a line-by-line check finds a dropped number."
+  }
+ ],
+ "sk": {
+  "tpl": "arc",
+  "N": [
+   [
+    "Keep numbers",
+    "yel",
+    ""
+   ],
+   [
+    "Short",
+    "blue",
+    "A word limit"
+   ],
+   [
+    "Answer first",
+    "org",
+    ""
+   ],
+   [
+    "Verify",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Same facts, plainer words",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "A word limit",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Answer first",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2,
+     3
+    ],
+    "pk": [
+     2,
+     3
+    ],
+    "tag": [
+     3,
+     "Tick off every number",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

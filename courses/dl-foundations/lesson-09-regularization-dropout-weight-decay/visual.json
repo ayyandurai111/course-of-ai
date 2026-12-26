@@ -1,0 +1,624 @@
+{
+ "t": "Regularization: Dropout, Weight Decay, Augmentation",
+ "sub": "Reducing overfitting",
+ "min": 12,
+ "learn": [
+  "Dropout",
+  "Weight decay",
+  "Augmentation"
+ ],
+ "ml": [
+  "Train error",
+  "Gap",
+  "Kept units"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "broken",
+   "Overfit",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "cross",
+   "Dropout",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "a",
+   "Decay",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "o",
+   "More",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "star",
+   "Used",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "a",
+   "Calculate",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "The problem",
+   "p": "A large network can memorise its training data.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Good train, weak new data",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A large network can memorise its training data.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "Overfit",
+      "v": [
+       {
+        "n": "train %",
+        "v": 1,
+        "c": "good"
+       },
+       {
+        "n": "validation %",
+        "v": 15,
+        "c": "bad"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "The problem",
+     "p": "A large network can memorise its training data. Then training error is low but error on new data is high, which is overfitting."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "Dropout",
+   "p": "Dropout switches off each unit with probability p during training, so the network cannot depend on any single unit.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Random units switched off",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Dropout switches off each unit with probability p during training, so the network cannot depend on any single unit.",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "p = 0.5",
+      "cols": [
+       "value",
+       "mask",
+       "out"
+      ],
+      "rows": [
+       [
+        2,
+        1,
+        4
+       ],
+       [
+        4,
+        0,
+        0
+       ],
+       [
+        6,
+        1,
+        12
+       ],
+       [
+        8,
+        0,
+        0
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Dropout",
+     "p": "Dropout switches off each unit with probability p during training, so the network cannot depend on any single unit. At prediction time all units are on."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "Weight decay",
+   "p": "Weight decay shrinks every weight a little at each update, which discourages very large weights.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "10 becomes 9.99",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Weight decay shrinks every weight a little at each update, which discourages very large weights.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "Weight",
+      "v": [
+       {
+        "n": "before",
+        "v": 10,
+        "c": "act"
+       },
+       {
+        "n": "after",
+        "v": 9.99,
+        "c": "good"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Weight decay",
+     "p": "Weight decay shrinks every weight a little at each update, which discourages very large weights."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "Augmentation and early stopping",
+   "p": "Augmentation makes changed copies of training examples, such as a slightly rotated or cropped photo, without changing the answer.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "More variety, stop early",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Augmentation makes changed copies of training examples, such as a slightly rotated or cropped photo, without changing the answer.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Augmentation",
+      "l": [
+       "Crop, rotate, brightness"
+      ],
+      "a": "Label stays true",
+      "c": "yel"
+     },
+     {
+      "h": "Early stopping",
+      "l": [
+       "Watch validation"
+      ],
+      "a": "Stop in time",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Augmentation and early stopping",
+     "p": "Augmentation makes changed copies of training examples, such as a slightly rotated or cropped photo, without changing the answer. Early stopping ends training when validation loss stops improving."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "These methods are used in most vision, speech and language training.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "Most training runs",
+    ""
+   ],
+   "m": [
+    "0.5",
+    "(4, 0, 12, 0)",
+    "9.99"
+   ],
+   "src": "These methods are used in most vision, speech and language training.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Images",
+      "l": [
+       "Augmentation"
+      ],
+      "a": "Very useful",
+      "c": "yel"
+     },
+     {
+      "h": "Any network",
+      "l": [
+       "Weight decay"
+      ],
+      "a": "Common default",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "These methods are used in most vision, speech and language training."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Dropout on four values",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "0.5",
+    "(4, 0, 12, 0)",
+    "9.99"
+   ],
+   "src": "2 × 1 ÷ 0.5 = 4",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Dropout",
+      "cols": [
+       "x",
+       "mask",
+       "out"
+      ],
+      "rows": [
+       [
+        2,
+        1,
+        4
+       ],
+       [
+        4,
+        0,
+        0
+       ],
+       [
+        6,
+        1,
+        12
+       ],
+       [
+        8,
+        0,
+        0
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Dropout on four values",
+     "li": [
+      "2 × 1 ÷ 0.5 = 4",
+      "4 × 0 ÷ 0.5 = 0",
+      "6 × 1 ÷ 0.5 = 12",
+      "8 × 0 ÷ 0.5 = 0"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "One weight decay step",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "0.5",
+    "(4, 0, 12, 0)",
+    "9.99"
+   ],
+   "src": "Weight 10, learning rate 0.1, decay 0.01, gradient 0",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Decay",
+      "cols": [
+       "part",
+       "value"
+      ],
+      "rows": [
+       [
+        "before",
+        "10"
+       ],
+       [
+        "shrink",
+        "0.01"
+       ],
+       [
+        "after",
+        "9.99"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "One weight decay step",
+     "li": [
+      "Weight 10, learning rate 0.1, decay 0.01, gradient 0",
+      "Shrink = 0.1 × 0.01 × 10 = 0.01",
+      "New weight = 10 − 0.01 = 9.99"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The formula",
+   "p": "Zero the dropped values and scale up the kept values so the average stays about the same.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "One line, same steps",
+    ""
+   ],
+   "m": [
+    "0.5",
+    "(4, 0, 12, 0)",
+    "9.99"
+   ],
+   "src": "out = x × mask ÷ (1 − p).",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "out",
+      "rhs": "x × mask ÷ (1 − p)"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "out = dropout output. (4, 0, 12, 0).",
+      "x = unit values. (2, 4, 6, 8).",
+      "mask = keep mask. (1, 0, 1, 0).",
+      "p = drop probability. 0.5.",
+      "÷ = divide. 2 ÷ 0.5 = 4."
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Zero the dropped values and scale up the kept values so the average stays about the same."
+    }
+   ]
+  },
+  {
+   "t": "Formula explanation",
+   "p": "One line for each symbol, with the lesson numbers.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Open each symbol",
+    ""
+   ],
+   "m": [
+    "0.5",
+    "(4, 0, 12, 0)",
+    "9.99"
+   ],
+   "src": "out = dropout output.",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "out",
+      "n": "dropout output",
+      "d": "The values passed on after dropout. Here out = (4, 0, 12, 0)"
+     },
+     {
+      "s": "x",
+      "n": "unit values",
+      "d": "The values of four neurons before dropout: (2, 4, 6, 8)"
+     },
+     {
+      "s": "mask",
+      "n": "keep mask",
+      "d": "A random list of 1 (keep) and 0 (drop), different at every training step. Here (1, 0, 1, 0)"
+     },
+     {
+      "s": "p",
+      "n": "drop probability",
+      "d": "The chance that a unit is dropped. Here p = 0.5"
+     },
+     {
+      "s": "÷ (1 − p)",
+      "n": "rescale",
+      "d": "The kept values are scaled up so the average stays about the same. 2 ÷ 0.5 = 4"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "out = dropout output. The values passed on after dropout. Here out = (4, 0, 12, 0)",
+      "x = unit values. The values of four neurons before dropout: (2, 4, 6, 8)",
+      "mask = keep mask. A random list of 1 (keep) and 0 (drop), different at every training step. Here (1, 0, 1, 0)",
+      "p = drop probability. The chance that a unit is dropped. Here p = 0.5",
+      "÷ (1 − p) = rescale. The kept values are scaled up so the average stays about the same. 2 ÷ 0.5 = 4"
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Zero the dropped values and scale up the kept values so the average stays about the same."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "When is dropout active?",
+   "o": [
+    "Only at prediction",
+    "Only in training",
+    "Always",
+    "Never"
+   ],
+   "ok": 1,
+   "why": "It is turned off for predictions."
+  },
+  {
+   "q": "With p = 0.2, kept values are divided by",
+   "o": [
+    "1",
+    "0.2",
+    "0.8",
+    "2"
+   ],
+   "ok": 2,
+   "why": "1 − 0.2 = 0.8."
+  },
+  {
+   "q": "Which change could break a label?",
+   "o": [
+    "Small crop",
+    "Slight blur",
+    "Small brightness change",
+    "Turning a 6 upside down"
+   ],
+   "ok": 3,
+   "why": "It may read as 9."
+  }
+ ]
+}

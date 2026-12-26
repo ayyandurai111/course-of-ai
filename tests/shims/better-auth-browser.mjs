@@ -22,11 +22,14 @@ const publish = (s) => {
     document.cookie = "fake_session=; path=/; max-age=0";
   }
   listeners.forEach((f) => f());
+  // The site asks /api/session again when the tab is looked at: the real Google sign-in reloads the page instead.
+  document.dispatchEvent(new Event("visibilitychange"));
 };
 // A session that was put there before the page loaded (the responsive test does this) must reach the server too.
 {
   const s = read();
-  if (s) document.cookie = `fake_session=${s.access_token}; path=/; SameSite=Lax`;
+  if (s)
+    document.cookie = `fake_session=${s.access_token}; path=/; SameSite=Lax`;
 }
 const toSession = (s) =>
   s && {
@@ -66,7 +69,10 @@ export function createAuthClient() {
     },
     signIn: {
       async social({ provider, callbackURL }) {
-        window.__oauthRequest = { provider, redirectTo: window.location.origin + callbackURL };
+        window.__oauthRequest = {
+          provider,
+          redirectTo: window.location.origin + callbackURL,
+        };
         if (localStorage.getItem("google-fail"))
           return { data: null, error: { message: "Sign-in was cancelled." } };
         publish(await testLogin());
@@ -84,8 +90,12 @@ export function createAuthClient() {
           : { data: { client_name: "Test AI App" }, error: null };
       }
       if (path === "/oauth2/consent" && method === "POST") {
-        const back = new URLSearchParams(window.location.search).get("redirect_uri");
-        window.location.assign(`${back}?oauth=${body.accept ? "allowed" : "denied"}`);
+        const back = new URLSearchParams(window.location.search).get(
+          "redirect_uri",
+        );
+        window.location.assign(
+          `${back}?oauth=${body.accept ? "allowed" : "denied"}`,
+        );
         return { data: {}, error: null };
       }
       return { data: null, error: { message: "not in tests" } };

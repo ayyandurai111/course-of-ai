@@ -1,0 +1,352 @@
+{
+ "t": "LangGraph",
+ "sub": "State, nodes and edges.",
+ "min": 6,
+ "ml": [
+  "Step",
+  "At",
+  "Status"
+ ],
+ "N": {
+  "a": [
+   80,
+   80,
+   "d",
+   "State",
+   "blue"
+  ],
+  "b": [
+   300,
+   80,
+   "o",
+   "Node",
+   "pur"
+  ],
+  "c": [
+   520,
+   80,
+   "g",
+   "Router",
+   "org"
+  ],
+  "d": [
+   300,
+   250,
+   "a",
+   "Next node",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e1": [
+   "a",
+   "b"
+  ],
+  "e2": [
+   "b",
+   "c"
+  ],
+  "e3": [
+   "c",
+   "d"
+  ]
+ },
+ "S": [
+  {
+   "t": "Share state",
+   "p": "All steps share the data.",
+   "on": [
+    "a",
+    "b"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "pk": [
+    "a",
+    "b"
+   ],
+   "bub": [
+    "b",
+    "State",
+    ""
+   ],
+   "m": [
+    "Share state",
+    "Node",
+    "Running"
+   ],
+   "src": "The data shared by all steps",
+   "d": "A graph has three parts: state, nodes and edges. The state is the data shared by all steps, a snapshot you can read and update.",
+   "dsrc": [
+    "The data shared by all steps. A snapshot you can read and update."
+   ],
+   "deep": [
+    {
+     "h": "You draw the steps",
+     "p": "The shop wants a fixed process: classify, route, check for a source and try again. The check must always happen, so you write it with LangGraph.",
+     "src": [
+      "you want the check to always happen"
+     ]
+    },
+    {
+     "h": "Three parts",
+     "li": [
+      "State: the shared data",
+      "Nodes: functions that do work",
+      "Edges: which node runs next"
+     ],
+     "src": [
+      "The transitions that decide which node runs next"
+     ]
+    },
+    {
+     "h": "Describe the state",
+     "p": "Use a TypedDict to list the fields all nodes share.",
+     "src": [
+      "You describe the state with a `TypedDict`"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Run a node",
+   "p": "It returns only the keys it changes.",
+   "on": [
+    "b",
+    "c"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "pk": [
+    "b",
+    "c"
+   ],
+   "bub": [
+    "c",
+    "Update",
+    ""
+   ],
+   "m": [
+    "Run a node",
+    "Router",
+    "Running"
+   ],
+   "src": "returns **only the keys it wants to change**",
+   "d": "A node is a function. It receives the state and returns only the keys it wants to change.",
+   "dsrc": [
+    "A node receives the state and returns only the keys it wants to change."
+   ],
+   "deep": [
+    {
+     "h": "Build the graph",
+     "li": [
+      "StateGraph starts a builder",
+      "add_node adds a step",
+      "add_edge links two, with START and END",
+      "compile checks the structure and takes a checkpointer"
+     ],
+     "src": [
+      "You must compile before you run it"
+     ]
+    },
+    {
+     "h": "Run and replay",
+     "p": "invoke returns the final state. stream shows the path. With a thread id each step is a checkpoint, so you can replay.",
+     "src": [
+      "every step is saved as a **checkpoint**"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Route",
+   "p": "A router picks the next node.",
+   "on": [
+    "c",
+    "d"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "pk": [
+    "c",
+    "d"
+   ],
+   "bub": [
+    "d",
+    "Which way?",
+    ""
+   ],
+   "m": [
+    "Route",
+    "Next node",
+    "Running"
+   ],
+   "src": "the key it returns picks the next node",
+   "d": "A conditional edge calls a router function with the state after a node runs, and the key it returns picks the next node. The target can be END, or the node itself, which makes a loop.",
+   "dsrc": [
+    "calls router_function(state) after a runs, and the key it returns picks the next node",
+    "The target can be END, and it can be the node itself, which makes a loop."
+   ],
+   "deep": [
+    {
+     "h": "Conditional edges",
+     "p": "A router function runs after a node and its key picks the next one. It may point back to itself, which makes a loop.",
+     "src": [
+      "which makes a **loop**"
+     ]
+    },
+    {
+     "h": "Two rules",
+     "p": "Use normal edges or conditional routing for a node, not both. Several normal edges run targets in parallel.",
+     "src": [
+      "not both, or both paths may run"
+     ]
+    },
+    {
+     "h": "Your workflow",
+     "p": "classify, then docs, files or decline. The docs node repeats until the answer names a source or the limit is hit.",
+     "src": [
+      "loops back to itself until its answer names a source"
+     ]
+    },
+    {
+     "h": "Every loop needs a limit",
+     "p": "Set MAX_ATTEMPTS to 1, try it, then put it back to 2.",
+     "src": [
+      "A loop that can run forever is a bug"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Overwrite",
+   "p": "Without a reducer the old value is replaced.",
+   "on": [
+    "c"
+   ],
+   "ed": [],
+   "pk": [
+    "c",
+    "c"
+   ],
+   "bub": [
+    "c",
+    "Replaced",
+    "bad"
+   ],
+   "m": [
+    "Overwrite",
+    "Router",
+    "Watch out"
+   ],
+   "src": "A field normally **overwrites**",
+   "d": "A field normally overwrites: when a node returns a new answer, the old answer is replaced. A field with a reducer combines instead, for example by appending a new list to the old one.",
+   "dsrc": [
+    "A field normally overwrites",
+    "the old answer is replaced",
+    "A field with a reducer combines instead."
+   ],
+   "deep": [
+    {
+     "h": "Combine instead",
+     "p": "A reducer appends rather than replaces. add_messages is ready-made for chat messages and matches by id.",
+     "src": [
+      "A field with a **reducer** combines instead"
+     ]
+    },
+    {
+     "h": "More tools",
+     "p": "Command updates state and picks the next node. Send fans out. interrupt pauses for a human.",
+     "src": [
+      "starts several runs of a node for fan-out"
+     ]
+    },
+    {
+     "h": "Agent or graph",
+     "p": "Use create_agent for open-ended work and a graph for known steps. A node can call an agent. Keep routing as plain Python to test it.",
+     "src": [
+      "for open-ended work where the model chooses the tools",
+      "because then you can test them without a model"
+     ]
+    }
+   ]
+  }
+ ],
+ "learn": [
+  "Share state",
+  "Run a node",
+  "Route"
+ ],
+ "Q": [
+  {
+   "q": "What does a reducer do?",
+   "o": [
+    "Deletes the state",
+    "Combines new values with old ones",
+    "Ends the graph"
+   ],
+   "ok": 1,
+   "why": "Right. Combines new values with old ones."
+  },
+  {
+   "q": "What does a node return?",
+   "o": [
+    "Only the keys it changes",
+    "The whole program",
+    "A new graph"
+   ],
+   "ok": 0,
+   "why": "Right. Only the keys it changes."
+  },
+  {
+   "q": "What must you do before running a graph?",
+   "o": [
+    "Stream it",
+    "Compile it",
+    "Delete the state"
+   ],
+   "ok": 1,
+   "why": "Right. You must compile before you run it."
+  },
+  {
+   "q": "When is a graph better than create_agent?",
+   "o": [
+    "When the steps are known",
+    "When the model should choose everything",
+    "When there are no tools"
+   ],
+   "ok": 0,
+   "why": "Right. Use a graph when the steps are known."
+  }
+ ],
+ "terms": [
+  {
+   "w": "LangGraph",
+   "d": "The framework your agents already run on. You use it to write the steps yourself.",
+   "src": "the framework your agents already run on"
+  },
+  {
+   "w": "Node",
+   "d": "A function that receives the state and returns only the keys it wants to change.",
+   "src": "A node receives the state and returns only the keys it wants to change."
+  },
+  {
+   "w": "Edge",
+   "d": "A transition that decides which node runs next.",
+   "src": "The transitions that decide which node runs next."
+  },
+  {
+   "w": "Reducer",
+   "d": "Combines a new value with the old one, instead of overwriting it.",
+   "src": "A field with a reducer combines instead."
+  },
+  {
+   "w": "Checkpoint",
+   "d": "With a checkpointer and a thread id, every step is saved as a checkpoint you can look back at.",
+   "src": "every step is saved as a checkpoint"
+  }
+ ]
+}

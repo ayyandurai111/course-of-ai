@@ -1,0 +1,10 @@
+{
+  "title": "ML test course",
+  "description": "Fixture for the ml-dl-engineer MCP server tests.",
+  "category": "ml-dl-engineer",
+  "published": false,
+  "sort": 1,
+  "topics": [
+    "Loss"
+  ]
+}

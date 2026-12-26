@@ -1,0 +1,437 @@
+{
+ "t": "When AI Follows Instructions Well",
+ "sub": "Always check that the instruction was followed.",
+ "min": 5,
+ "learn": [
+  "Vague: Short and nice?",
+  "Clear: Two sentences",
+  "Reason: Why it matters"
+ ],
+ "ml": [
+  "Context",
+  "Clarity",
+  "Risk"
+ ],
+ "N": {
+  "b0": [
+   70,
+   160,
+   "q",
+   "Vague",
+   "yel"
+  ],
+  "b1": [
+   220,
+   160,
+   "p",
+   "Clear",
+   "blue"
+  ],
+  "b2": [
+   370,
+   160,
+   "heart",
+   "Reason",
+   "org"
+  ],
+  "b3": [
+   520,
+   160,
+   "r",
+   "Check",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Vague",
+   "p": "Words like short or nice mean different things to different people.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Short and nice?",
+    ""
+   ],
+   "m": [
+    "Low",
+    "Low",
+    "High"
+   ],
+   "src": "Words like short or nice mean different things to different people.",
+   "d": "Words like short or nice mean different things to different people.",
+   "dsrc": [
+    "Words like short or nice mean different things to different people."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "Priya asks for a \"short and nice\" reply. She gets eight lines. Her idea of short was two.",
+     "src": [
+      "Priya asks for a \"short and nice\" reply. She gets eight lines. Her idea of short was two."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "Pattern, not mind. Claude Academy says the model follows instructions by extending patterns in text, not by understanding like a person. So there can be a gap between what you meant and what you get.",
+      "Tight control. Control is strongest with short, concrete instructions you can check, such as a format, a length limit or a named role."
+     ],
+     "src": [
+      "Pattern, not mind. Claude Academy says the model follows instructions by extending patterns in text, not by understanding like a person. So there can be a gap between what you meant and what you get.",
+      "Tight control. Control is strongest with short, concrete instructions you can check, such as a format, a length limit or a named role."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Method. Write the goal in one sentence, then the rules you can count, such as two sentences, a table with three columns or five bullets.",
+      "Worked example (made up). Priya asks \"make it shorter\" and gets a shorter text with the same muddle. She tries again: \"The reader has 30 seconds. Give the decision first, then two sentences of reason.\""
+     ],
+     "src": [
+      "Method. Write the goal in one sentence, then the rules you can count, such as two sentences, a table with three columns or five bullets.",
+      "Worked example (made up). Priya asks \"make it shorter\" and gets a shorter text with the same muddle. She tries again: \"The reader has 30 seconds. Give the decision first, then two sentences of reason.\""
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Clear",
+   "p": "A clear instruction can be checked, such as two sentences.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Two sentences",
+    ""
+   ],
+   "m": [
+    "Some",
+    "Fair",
+    "Medium"
+   ],
+   "src": "A clear instruction can be checked, such as two sentences.",
+   "d": "A clear instruction can be checked, such as two sentences.",
+   "dsrc": [
+    "A clear instruction can be checked, such as two sentences."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Loose control. Control is weakest with long chains of reasoning, vague requests and work that needs exact numbers or logic.",
+      "Three failures. Small early mistakes can grow through later steps. An instruction can be met by its letter but not its purpose. Arithmetic can be unreliable."
+     ],
+     "src": [
+      "Loose control. Control is weakest with long chains of reasoning, vague requests and work that needs exact numbers or logic.",
+      "Three failures. Small early mistakes can grow through later steps. An instruction can be met by its letter but not its purpose. Arithmetic can be unreliable."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Common mistake. Asking for the format only, such as \"a table\", and never saying what the table is for.",
+      "Ask yourself. Can I count or see whether this instruction was followed?"
+     ],
+     "src": [
+      "Common mistake. Asking for the format only, such as \"a table\", and never saying what the table is for.",
+      "Ask yourself. Can I count or see whether this instruction was followed?"
+     ]
+    },
+    {
+     "h": "The demo",
+     "li": [
+      "Weak: Reply to this complaint, short and nice.",
+      "Strong: Reply to this complaint in two sentences. First say sorry for the delay, then give the new date: 5 March. The customer is upset, so no jokes."
+     ],
+     "src": [
+      "Weak: Reply to this complaint, short and nice.",
+      "Strong: Reply to this complaint in two sentences. First say sorry for the delay, then give the new date: 5 March. The customer is upset, so no jokes."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Reason",
+   "p": "Giving the reason helps the model handle cases you did not list.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Why it matters",
+    ""
+   ],
+   "m": [
+    "Good",
+    "Clear",
+    "Lower"
+   ],
+   "src": "Giving the reason helps the model handle cases you did not list.",
+   "d": "Giving the reason helps the model handle cases you did not list.",
+   "dsrc": [
+    "Giving the reason helps the model handle cases you did not list."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "State the goal. If a literal answer is useless, say what you are really trying to achieve. The course says repeating the same instruction more forcefully does not close the gap."
+     ],
+     "src": [
+      "State the goal. If a literal answer is useless, say what you are really trying to achieve. The course says repeating the same instruction more forcefully does not close the gap."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Red flags. A correct-looking answer that does not help you, or a total that is wrong after several steps.",
+      "Variation: calculations. For a sum with many steps, ask for each step shown and check the numbers yourself."
+     ],
+     "src": [
+      "Red flags. A correct-looking answer that does not help you, or a total that is wrong after several steps.",
+      "Variation: calculations. For a sum with many steps, ask for each step shown and check the numbers yourself."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Write the same request in a vague way and a clear way. Run both in new chats. Save prompts and replies.",
+     "src": [
+      "Your turn: Write the same request in a vague way and a clear way. Run both in new chats. Paste prompts and replies."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: Turn each feeling word into something you can count or see.",
+     "src": [
+      "Hint if stuck: Turn each feeling word into something you can count or see."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Check",
+   "p": "Always check that the instruction was followed.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Did it obey?",
+    ""
+   ],
+   "m": [
+    "Strong",
+    "Clear",
+    "Low"
+   ],
+   "src": "Always check that the instruction was followed.",
+   "d": "Always check that the instruction was followed.",
+   "dsrc": [
+    "Always check that the instruction was followed."
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Add a checkpoint. For a task with several linked steps, ask the AI to stop and show the result of step two before it goes on."
+     ],
+     "src": [
+      "Add a checkpoint. For a task with several linked steps, ask the AI to stop and show the result of step two before it goes on."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Mini-exercise. Ask for a reply in exactly two sentences. Count them. Then add your goal and compare the two replies.",
+      "Checklist. Goal stated, rules countable, checkpoint added for long tasks, result checked."
+     ],
+     "src": [
+      "Mini-exercise. Ask for a reply in exactly two sentences. Count them. Then add your goal and compare the two replies.",
+      "Checklist. Goal stated, rules countable, checkpoint added for long tasks, result checked."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "Every instruction can be checked",
+      "A reason was given",
+      "Both replies were compared"
+     ],
+     "src": [
+      "Every instruction can be checked",
+      "A reason was given",
+      "Both replies were compared"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: three of your vague words with clear versions.",
+     "src": [
+      "Keep in your work kit: three of your vague words with clear versions."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Which instruction is easiest to follow and check?",
+   "o": [
+    "Make it nice",
+    "Do your best",
+    "Reply in two sentences and end with the next step"
+   ],
+   "ok": 2,
+   "why": "You can count sentences and look for the next step."
+  },
+  {
+   "q": "How can you make \"make it brief\" clear?",
+   "o": [
+    "Give a number of sentences or words",
+    "Write it in capitals",
+    "Say it twice"
+   ],
+   "ok": 0,
+   "why": "Give a number of sentences or words."
+  }
+ ],
+ "sk": {
+  "tpl": "stairs",
+  "N": [
+   [
+    "Vague",
+    "yel",
+    "Short and nice?"
+   ],
+   [
+    "Clear",
+    "blue",
+    "Two sentences"
+   ],
+   [
+    "Reason",
+    "org",
+    "Why it matters"
+   ],
+   [
+    "Check",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Short and nice?",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Two sentences",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Why it matters",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2,
+     3
+    ],
+    "pk": [
+     2,
+     3
+    ],
+    "tag": [
+     3,
+     "Did it obey?",
+     ""
+    ]
+   }
+  ]
+ }
+}

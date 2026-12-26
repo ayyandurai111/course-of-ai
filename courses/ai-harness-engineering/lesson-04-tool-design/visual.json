@@ -1,0 +1,510 @@
+{
+  "t": "Tool design",
+  "sub": "The model never sees your code, only a name, a description and inputs.",
+  "min": 7,
+  "ml": [
+    "Clarity",
+    "Result",
+    "Safety"
+  ],
+  "N": {
+    "d": [
+      75,
+      70,
+      "p",
+      "Name + description",
+      "yel"
+    ],
+    "m": [
+      290,
+      70,
+      "m",
+      "Model",
+      "pur"
+    ],
+    "t": [
+      505,
+      70,
+      "o",
+      "Tool",
+      "org"
+    ],
+    "r": [
+      505,
+      250,
+      "d",
+      "Short result",
+      "blue"
+    ],
+    "n": [
+      290,
+      250,
+      "a",
+      "Next step",
+      "acc2"
+    ]
+  },
+  "E": {
+    "e1": [
+      "d",
+      "m"
+    ],
+    "e2": [
+      "m",
+      "t"
+    ],
+    "e3": [
+      "t",
+      "r"
+    ],
+    "e4": [
+      "r",
+      "n"
+    ]
+  },
+  "S": [
+    {
+      "t": "Perfect code, wrong answers",
+      "p": "A tool returned forty fields. The delivery date was buried.",
+      "on": [
+        "t"
+      ],
+      "ed": [],
+      "pk": [
+        "t",
+        "t"
+      ],
+      "bub": [
+        "t",
+        "Forty fields back",
+        "bad"
+      ],
+      "m": [
+        "Vague",
+        "Huge",
+        "Wrong"
+      ],
+      "src": "Each result is so long that the important facts are buried",
+      "d": "A developer's tool returned forty fields, including internal codes and a long list of past events. The important facts were buried, and the description never said which field holds the delivery date, so the agent gave wrong delivery dates.",
+      "dsrc": [
+        "the tool returns everything the database knows: forty fields, including internal codes and a long list of past events.",
+        "Each result is so long that the important facts are buried, and the tool description never says which field holds the delivery date."
+      ],
+      "deep": [
+        {
+          "h": "The agent that gave wrong dates",
+          "p": "A developer builds an agent to answer questions about customer orders. Her tool returns everything the database knows: forty fields, including internal codes and a long list of past events. Her first tests look fine.",
+          "src": [
+            "Say a developer builds an agent to answer questions about customer orders.",
+            "forty fields, including internal codes and a long list of past events",
+            "Her first tests look fine."
+          ]
+        },
+        {
+          "h": "Why the dates went wrong",
+          "p": "Then real users ask about orders with many events, and the agent starts giving wrong delivery dates. The model is not broken. The result is so long that the important facts are buried, and the description never says which field holds the delivery date.",
+          "src": [
+            "real users ask about orders with many events, and the agent starts giving wrong delivery dates",
+            "The model is not broken.",
+            "the tool description never says which field holds the delivery date"
+          ]
+        },
+        {
+          "h": "The fix, and two jobs",
+          "p": "She fixes it in an afternoon. The tool now returns six fields with clear names, and the description explains each one. Writing a tool is two jobs. One is normal programming. The other is writing instructions for a very fast new teammate who will never ask you a question. Most developers forget the second job.",
+          "src": [
+            "the tool now returns six fields with clear names, and the description explains what each one means",
+            "Writing a tool is two jobs.",
+            "The second job is the one most developers forget."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "The model sees three things",
+      "p": "Never your code: only a name, a description and the inputs.",
+      "on": [
+        "d",
+        "m"
+      ],
+      "ed": [
+        "e1"
+      ],
+      "pk": [
+        "d",
+        "m"
+      ],
+      "bub": [
+        "m",
+        "Name, description, inputs",
+        ""
+      ],
+      "m": [
+        "Reads",
+        "—",
+        "—"
+      ],
+      "src": "It sees three things: a name, a description, and a list of inputs",
+      "d": "The model never sees your code. It sees a name, a description and a list of inputs. A tool is an action the model can ask for: your code runs it, and the result goes back into the messages list.",
+      "dsrc": [
+        "The model never sees your code.",
+        "A tool is an action the model can ask for. Your code runs it, and the result goes back into the messages list."
+      ],
+      "deep": [
+        {
+          "h": "Read a tool like the model",
+          "p": "Take a tool named search, with the description Searches and one input called q. Now ask the questions the model must ask.",
+          "li": [
+            "Searches what? Files, the web, or a database?",
+            "What should q look like? One word, a sentence, or a regular expression?",
+            "What comes back?",
+            "When should the model use it, and when not?"
+          ],
+          "src": [
+            "Searches what? Files? The web? A database?",
+            "What comes back?",
+            "When should the model use it, and when not?"
+          ]
+        },
+        {
+          "h": "You know, the model does not",
+          "p": "You know the answers because you wrote the code. The model knows none of them, so it guesses. Guessing is where agents go wrong.",
+          "src": [
+            "You know the answers because you wrote the code.",
+            "The model knows none of them, so it guesses, and guessing is where agents go wrong."
+          ]
+        },
+        {
+          "h": "A contract",
+          "p": "Anthropic's engineering team says a tool is a contract between normal software, which always behaves the same way, and a model, which does not. So design tools for the model, not just as wrappers around your old functions, and test them with real tasks.",
+          "src": [
+            "a tool is a contract between normal software, which always behaves the same way, and a model, which does not",
+            "Design tools for the model, not just as wrappers around your old functions, and test them with real tasks."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Vague means guessing",
+      "p": "If the description is just Searches, the model must guess.",
+      "on": [
+        "m",
+        "t"
+      ],
+      "ed": [
+        "e2"
+      ],
+      "pk": [
+        "m",
+        "t"
+      ],
+      "bub": [
+        "t",
+        "Searches what?",
+        "bad"
+      ],
+      "m": [
+        "Guessing",
+        "—",
+        "—"
+      ],
+      "src": "so it guesses, and guessing is where agents go wrong",
+      "d": "Imagine a tool named search, described only as Searches. Searches what? You know the answers because you wrote the code. The model knows none of them, so it guesses, and guessing is where agents go wrong.",
+      "dsrc": [
+        "Searches what? Files? The web? A database?",
+        "The model knows none of them, so it guesses, and guessing is where agents go wrong."
+      ],
+      "deep": [
+        {
+          "h": "Fewer, better tools",
+          "p": "It is tempting to turn every function into a tool. But each extra tool is one more thing the model must read and choose between. Say you build an agent that books meetings. You might start with four tools: list_users, list_events, create_event and check_free_time. To book one meeting, the model must call three or four of them in order and carry results between calls. One tool, schedule_event, takes the people and a time window and does the searching inside your code. That is easier for the model and cheaper. Ask what job the model is trying to do, and whether one tool can do the whole job.",
+          "src": [
+            "It is tempting to turn every function into a tool.",
+            "Each extra tool is one more thing the model must read and choose between.",
+            "list_users, list_events, create_event and check_free_time",
+            "the model must call three or four of them in order and carry results between calls",
+            "is easier for the model and cheaper",
+            "can one tool do the whole job?"
+          ]
+        },
+        {
+          "h": "Say what, when, and when not",
+          "p": "A good description says what the tool does, when to use it, and when not to. A weak description for a file tool is just Reads a file. A better one is longer, and every sentence helps. Input names matter too: path is better than p. If a value needs a certain format, show an example.",
+          "li": [
+            "Read one text file and return its content.",
+            "Use list_files first if you are not sure of the path.",
+            "Long files are cut off, and the end of the result says how much was cut."
+          ],
+          "src": [
+            "Read one text file and return its content. Use list_files first if you are not sure of the path. Long files are cut off, and the end of the result says how much was cut.",
+            "The second is longer and every sentence helps.",
+            "Input names matter too: path is better than p.",
+            "If a value needs a certain format, show an example."
+          ]
+        },
+        {
+          "h": "Break it: a vague description",
+          "p": "Change the read_file description to just Reads and run the same question. The model may still do fine, because the task is small and the names are clear. The trouble starts when you have many tools with similar names. One passing test does not make a vague description safe.",
+          "src": [
+            "The model may still do fine, because the task is small and the names are clear.",
+            "The trouble starts when you have many tools with similar names.",
+            "So do not decide that vague descriptions are safe because one test passed."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Return what the model needs",
+      "p": "Six clear fields beat a whole database row.",
+      "on": [
+        "t",
+        "r"
+      ],
+      "ed": [
+        "e3"
+      ],
+      "pk": [
+        "t",
+        "r"
+      ],
+      "bub": [
+        "r",
+        "Six fields, clear names",
+        "good"
+      ],
+      "m": [
+        "Clear",
+        "Short",
+        "—"
+      ],
+      "src": "Return what the model needs, not what your database has",
+      "d": "A tool result is for the model, and it goes into the messages list where it costs money at every step. So return what the model needs, not what your database has. If a result could be very large, cut it off and say so.",
+      "dsrc": [
+        "A tool result is for the model, and it goes into the messages list where it costs money at every step.",
+        "If a result could be very large, cut it off and say so"
+      ],
+      "deep": [
+        {
+          "h": "Return what the model needs",
+          "p": "A tool result is for the model. It goes into the messages list, where it costs money at every step. So trim it. Return a name, not a long internal id, unless the model must use the id later.",
+          "src": [
+            "A tool result is for the model, and it goes into the messages list where it costs money at every step.",
+            "Trim it.",
+            "Return a name, not a long internal id, unless the model must use the id later."
+          ]
+        },
+        {
+          "h": "Say when you cut",
+          "p": "Without that note, the model may think it has seen everything and answer with full confidence.",
+          "src": [
+            "If a result could be very large, cut it off and say so",
+            "Without that note the model may think it has seen everything and answer with full confidence."
+          ]
+        },
+        {
+          "h": "What good tool use looks like",
+          "p": "The loop does not change. What changes is the quality of the tools: good descriptions, and helper functions that return short results and helpful errors. Compare how the agent behaves with a weak and a strong description for a search tool. The strong one tells the model when to use it:",
+          "code": "search_text: \"Find lines that contain a word, in every file of the folder.\n  Use this FIRST to locate code. Then read only the file you need.\"\n\ngoal: Where is total_value defined, and what does it return?\nstep 1: search_text(\"total_value\") -> inventory.py:12: def total_value(items):\nstep 2: read_file(\"inventory.py\")  -> (the function body)\nanswer: inventory.py. It adds up count times price for every item, in cents.",
+          "after": "The agent searched before it read, and it read one file instead of all of them. Nobody wrote that rule in the loop. The model followed the description. This is why tool descriptions are prompts: they steer the agent every time it chooses."
+        },
+        {
+          "h": "Break it: no cut-off note",
+          "p": "Remove the cut-off note from read_file. Ask the agent to read a long file and describe the end of it. See what it says, and whether it tells you the file was cut.",
+          "src": [
+            "remove the cut-off note from read_file",
+            "See what it says, and whether it tells you the file was cut."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Errors are hints",
+      "p": "Say what went wrong and what to try next.",
+      "on": [
+        "r",
+        "n"
+      ],
+      "ed": [
+        "e4"
+      ],
+      "pk": [
+        "r",
+        "n"
+      ],
+      "bub": [
+        "n",
+        "No file. Try helpers.py",
+        "good"
+      ],
+      "m": [
+        "Clear",
+        "Short",
+        "Recovers"
+      ],
+      "src": "Every error message is a hint: say what went wrong and what to try",
+      "d": "A raw file error tells the model little. An error that names the missing file and lists the files in the folder gives the model what it needs for the next step. Every error message is a hint.",
+      "dsrc": [
+        "The second gives the model what it needs for the next step.",
+        "Every error message is a hint: say what went wrong and what to try."
+      ],
+      "deep": [
+        {
+          "h": "Make errors useful",
+          "p": "An error is the most useful message an agent ever gets, because it arrives at the exact moment the agent is stuck. Compare two errors for a missing file:",
+          "code": "# raw Python error: the model learns nothing\nFileNotFoundError: [Errno 2] No such file or directory: 'inventory.pyy'\n\n# a useful error: it says what is wrong AND what is possible\nThere is no file at \"inventory.pyy\". Files that exist: helpers.py, inventory.py, main.py",
+          "after": "With the second message the model fixes the typo on the next step, with no help from you. Build errors like these in your helper functions: say what was wrong, list the real choices, and keep it short."
+        },
+        {
+          "h": "Every error is a hint",
+          "p": "So every error message should say what went wrong and what to try next.",
+          "src": [
+            "Every error message is a hint: say what went wrong and what to try."
+          ]
+        },
+        {
+          "h": "Your first test: tools are easy to test",
+          "p": "Tools are plain functions. They need no network and no model, so a test runs in a second and costs nothing. Test the habits that matter: the error lists the files that exist, the cut-off note appears for long files, and search results show a short path inside the folder.",
+          "code": "def test_missing_file_lists_real_files(tmp_path):\n    (tmp_path / \"a.txt\").write_text(\"hi\")\n    result = read_file(\"nope.txt\", root=tmp_path)\n    assert \"a.txt\" in result            # the hint names a real file\n\ndef test_long_file_is_cut_with_a_note(tmp_path):\n    (tmp_path / \"big.txt\").write_text(\"x\" * 50_000)\n    result = read_file(\"big.txt\", root=tmp_path)\n    assert len(result) < 25_000 and \"cut\" in result.lower()",
+          "after": "Run the tests with pytest. Writing tests for tools first is a good habit, because a wrong tool is cheap to fix when you find it here, and expensive when you find it inside a long agent run."
+        },
+        {
+          "h": "Break it: a missing file",
+          "p": "Ask the agent to read a file that does not exist. Compare the next step with what happened in the agent loop lesson. A better error message should lead to a faster recovery.",
+          "src": [
+            "Third, ask it to read a file that does not exist.",
+            "A better error message should lead to a faster recovery."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Keep risky tools apart",
+      "p": "Reading and deleting are separate tools, so safety code can treat them differently.",
+      "on": [
+        "t"
+      ],
+      "ed": [],
+      "pk": [
+        "t",
+        "t"
+      ],
+      "bub": [
+        "t",
+        "read_file, delete_file apart",
+        "good"
+      ],
+      "m": [
+        "Clear",
+        "Short",
+        "Separate"
+      ],
+      "src": "Keep read_file and delete_file separate",
+      "d": "Some tools only look, like reading a file. Others change things, like deleting one. Keep them separate, so your safety code can treat them differently, for example by asking a person before any delete.",
+      "dsrc": [
+        "Some tools only look, like reading a file. Others change things, like deleting one.",
+        "can treat them differently, for example by asking a person before any delete."
+      ],
+      "deep": [
+        {
+          "h": "Keep risky tools apart",
+          "p": "Do not mix them in one tool with a mode input.",
+          "src": [
+            "Some tools only look, like reading a file. Others change things, like deleting one.",
+            "Keep read_file and delete_file separate",
+            "for example by asking a person before any delete"
+          ]
+        },
+        {
+          "h": "Give the tools a home of their own",
+          "p": "With two tools, they can sit inside the loop file. With three or more, they grow, so give them a separate module. Then the loop only decides which tool to call, and the tools only do the work. A small table connects the two:",
+          "code": "TOOLS = {\n    \"read_file\":   {\"fn\": read_file,   \"schema\": READ_FILE_SCHEMA},\n    \"search_text\": {\"fn\": search_text, \"schema\": SEARCH_TEXT_SCHEMA},\n    \"list_files\":  {\"fn\": list_files,  \"schema\": LIST_FILES_SCHEMA},\n}\n\ndef run_tool(name, args):\n    return TOOLS[name][\"fn\"](**args)",
+          "after": "Adding a tool is now one entry in this table. The loop is untouched. Keep tests for the tools next to them, with no network, so they stay fast."
+        },
+        {
+          "h": "The folder is a fence",
+          "p": "All the tools open paths inside one work folder. A single dot means the work folder itself, and a path like notes.md means notes.md inside it. The agent works on sample files and never touches its own code.",
+          "li": [
+            "Inside the fence: . , notes.md, reports/summary.txt",
+            "Outside the fence: ../app/secrets.env, /etc/passwd. A good tool turns these into a clear error instead of opening them.",
+            "Your own source code and your .env file are not in the agent's reach, because they are not in that folder.",
+            "A fence by path is the first layer, not the last. A symbolic link inside the folder can point outside it, so a careful tool resolves the real path before it opens anything. The lesson on safety returns to this."
+          ]
+        },
+        {
+          "h": "Why tools soon need a home outside the agent",
+          "p": "So far every tool lives inside your own program. That works for one agent. Most teams soon have several agents, and they do not want to rewrite the same tools for each one, or fix the same bug three times. They want to write a tool once and let any agent use it.",
+          "after": "That idea has a name: the Model Context Protocol, or MCP. It is a standard way for an agent to ask a separate program for its tools, and it has its own lesson in this course."
+        }
+      ]
+    }
+  ],
+  "learn": [
+    "A tool is a prompt in disguise",
+    "Short results and helpful errors",
+    "Keep risky tools apart"
+  ],
+  "Q": [
+    {
+      "q": "Tool A is named search and says Searches. Tool B is find_files and says it finds files whose name contains a word. Which works better?",
+      "o": [
+        "B: a clear description removes guessing",
+        "A: shorter is better",
+        "Both the same"
+      ],
+      "ok": 0,
+      "why": "Right. The model sees only the name, description and inputs."
+    },
+    {
+      "q": "Why not mix reading and deleting in one tool?",
+      "o": [
+        "Safety code can treat them differently",
+        "It runs slower",
+        "The model cannot read it"
+      ],
+      "ok": 0,
+      "why": "Right. Separate tools let you ask a person before any delete."
+    },
+    {
+      "q": "What does the model see of a tool?",
+      "o": [
+        "Your code",
+        "The code and its tests",
+        "A name, a description and a list of inputs"
+      ],
+      "ok": 2,
+      "why": "Right. The model never sees your code. It sees a name, a description, and a list of inputs."
+    },
+    {
+      "q": "Why return six clear fields instead of the whole database row?",
+      "o": [
+        "The important facts are not buried",
+        "Databases cannot return more",
+        "Tools may only return text"
+      ],
+      "ok": 0,
+      "why": "Right. Long results bury the important facts, and every result costs money at every step."
+    }
+  ],
+  "terms": [
+    {
+      "w": "Tool",
+      "d": "An action the model can ask for. Your code runs it.",
+      "src": "A tool is an action the model can ask for."
+    },
+    {
+      "w": "Tool description",
+      "d": "What the tool does, when to use it, and when not to. The model reads it instead of your code.",
+      "src": "Say what it does, when to use it, and when not to."
+    },
+    {
+      "w": "Tool result",
+      "d": "What goes back to the model. It lives in the messages list, so keep it short.",
+      "src": "A tool result is for the model, and it goes into the messages list where it costs money at every step."
+    },
+    {
+      "w": "Risky tool",
+      "d": "A tool that changes things, such as deleting a file. Keep it apart from tools that only look.",
+      "src": "Some tools only look, like reading a file. Others change things, like deleting one."
+    }
+  ]
+}

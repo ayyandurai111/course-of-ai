@@ -1,0 +1,440 @@
+{
+ "t": "Your Finance Project: Set It Up Once",
+ "sub": "Put your files and rules in one project so every month starts from the same setup.",
+ "min": 5,
+ "learn": [
+  "Project: One place for repeat work",
+  "Files: Template and last month",
+  "Rules: Written once"
+ ],
+ "ml": [
+  "Evidence",
+  "Checks",
+  "Risk"
+ ],
+ "N": {
+  "b0": [
+   80,
+   160,
+   "g",
+   "Project",
+   "yel"
+  ],
+  "b1": [
+   270,
+   160,
+   "d",
+   "Files",
+   "blue"
+  ],
+  "b2": [
+   480,
+   70,
+   "p",
+   "Rules",
+   "org"
+  ],
+  "b3": [
+   480,
+   250,
+   "lock",
+   "Sharing",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b1",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Project",
+   "p": "A project keeps the files and instructions you reuse in one place, and each chat you start there uses them.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "One place for repeat work",
+    ""
+   ],
+   "m": [
+    "Low",
+    "Low",
+    "High"
+   ],
+   "src": "A project keeps the files and instructions you reuse in one place, and each chat you start there uses them.",
+   "d": "Anthropic's finance guide builds one for monthly variance commentary.",
+   "dsrc": [
+    "Anthropic's finance guide builds one for monthly variance commentary."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "Every month Hari uploads the same template, the same account mapping and last month's commentary. Then he types the same rules again. One month he forgets one rule, and two lines are explained in a different style.",
+     "src": [
+      "Every month Hari uploads the same template, the same account mapping and last month's commentary. Then he types the same rules again. One month he forgets one rule, and two lines are explained in a different style."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "Project coordinator switch. When you name the project, a Project coordinator switch may appear. Anthropic says to turn it off so you can share the project.",
+      "Start chats inside. Anthropic says to start all your variance commentary chats in the project. Then every chat uses the same files and rules."
+     ],
+     "src": [
+      "Project coordinator switch. When you name the project, a Project coordinator switch may appear. Anthropic says to turn it off so you can share the project.",
+      "Start chats inside. Anthropic says to start all your variance commentary chats in the project. Then every chat uses the same files and rules."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Method. List what you retype every month. Move each item into one of three places: a file, a rule in the instructions, or a one-time note for a single chat.",
+      "Worked example (made up). Hari's project holds four files: template, mapping, last month's commentary and the November export. His rules say material over 10% or 10,000. In December he adds only the December export.",
+      "Common mistake. Putting a one-time remark in the project instructions, for example 'ignore the Pune audit fee'. Next month the AI ignores a line it should explain."
+     ],
+     "src": [
+      "Method. List what you retype every month. Move each item into one of three places: a file, a rule in the instructions, or a one-time note for a single chat.",
+      "Worked example (made up). Hari's project holds four files: template, mapping, last month's commentary and the November export. His rules say material over 10% or 10,000. In December he adds only the December export.",
+      "Common mistake. Putting a one-time remark in the project instructions, for example 'ignore the Pune audit fee'. Next month the AI ignores a line it should explain."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Files",
+   "p": "Add the files that make the work repeatable: a commentary template, an account mapping, last month's approved commentary and this month's budget-vs-actuals export.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Template and last month",
+    ""
+   ],
+   "m": [
+    "Some",
+    "Fair",
+    "Medium"
+   ],
+   "src": "Add the files that make the work repeatable: a commentary template, an account mapping, last month's approved commentary and this month's budget-vs-actuals export.",
+   "d": "The approved commentary is there as an example of your format.",
+   "dsrc": [
+    "The approved commentary is there as an example of your format."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Access levels. Anthropic suggests Can edit for the owners and Can view for everyone else. The reason is that editors can change who has access.",
+      "Who it is for. Anthropic's suggested audience is FP&A analysts. They then work from the same template, account mapping and thresholds."
+     ],
+     "src": [
+      "Access levels. Anthropic suggests Can edit for the owners and Can view for everyone else. The reason is that editors can change who has access.",
+      "Who it is for. Anthropic's suggested audience is FP&A analysts. They then work from the same template, account mapping and thresholds."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Ask yourself. If a new colleague opened this project, could they produce the same commentary as I do? If not, a rule or a file is missing.",
+      "Red flags. Stop if the project holds payroll detail, a password or a bank login. Stop too if you cannot say who has edit access."
+     ],
+     "src": [
+      "Ask yourself. If a new colleague opened this project, could they produce the same commentary as I do? If not, a rule or a file is missing.",
+      "Red flags. Stop if the project holds payroll detail, a password or a bank login. Stop too if you cannot say who has edit access."
+     ]
+    },
+    {
+     "h": "The demo",
+     "li": [
+      "Weak: Here is the template, the mapping and last month again. Write the commentary.",
+      "Strong: Project instruction: Use only numbers from the files in this project and give the export row for each figure. A variance is material when it is over 10% or 50000. A positive variance on an expense line is unfavorable. Follow the order in commentary-template. If a reason is not in the files, write \"To confirm\". Do not give tax or audit advice."
+     ],
+     "src": [
+      "Weak: Here is the template, the mapping and last month again. Write the commentary.",
+      "Strong: Project instruction: Use only numbers from the files in this project and give the export row for each figure. A variance is material when it is over 10% or 50000. A positive variance on an expense line is unfavorable. Follow the order in commentary-template. If a reason is not in the files, write \"To confirm\". Do not give tax or audit advice."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Rules",
+   "p": "Write your rules once, in the project instructions.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Written once",
+    ""
+   ],
+   "m": [
+    "Good",
+    "Clear",
+    "Lower"
+   ],
+   "src": "Write your rules once, in the project instructions.",
+   "d": "The Anthropic example says to use only numbers from the files, to give the export row for each figure, to say so instead of estimating, and to give no tax or audit advice.",
+   "dsrc": [
+    "The Anthropic example says to use only numbers from the files, to give the export row for each figure, to say so instead of estimating, and to give no tax or audit advice."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Order of the template. One of Anthropic's example rules says to follow the order in the commentary template. The template gives the structure, so the AI does not choose one."
+     ],
+     "src": [
+      "Order of the template. One of Anthropic's example rules says to follow the order in the commentary template. The template gives the structure, so the AI does not choose one."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Variation: board reporting. For a board project, the files are the board template, the last approved pack and the definitions list. The rules are your own: who signs off and what 'material' means.",
+      "Keep the example separate. Last month's approved commentary shows your format. Do not paste last month's reasons into this month's draft, because those reasons may not apply."
+     ],
+     "src": [
+      "Variation: board reporting. For a board project, the files are the board template, the last approved pack and the definitions list. The rules are your own: who signs off and what 'material' means.",
+      "Keep the example separate. Last month's approved commentary shows your format. Do not paste last month's reasons into this month's draft, because those reasons may not apply."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Create one project with the sample files below and your own version of the instruction. In a new chat inside the project, ask for the November variance commentary for cost centre 410 and paste the result. If your plan has no projects, paste the instruction and the files at the top of a new chat instead.",
+     "src": [
+      "Your turn: Create one project with the sample files below and your own version of the instruction. In a new chat inside the project, ask for the November variance commentary for cost centre 410 and paste the result. If your plan has no projects, paste the instruction and the files at the top of a new chat instead."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: Test it on a month you know well, and do not add that month's approved commentary to the project.",
+     "src": [
+      "Hint if stuck: Test it on a month you know well, and do not add that month's approved commentary to the project."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Sharing",
+   "p": "Everyone you share a project with can open its files, so leave out payroll detail and anything else they should not see.",
+   "on": [
+    "b1",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Share with care",
+    ""
+   ],
+   "m": [
+    "Strong",
+    "Clear",
+    "Low"
+   ],
+   "src": "Everyone you share a project with can open its files, so leave out payroll detail and anything else they should not see.",
+   "d": "Anthropic says sharing needs a Team or Enterprise plan, and that editors can also change who has access.",
+   "dsrc": [
+    "Anthropic says sharing needs a Team or Enterprise plan, and that editors can also change who has access."
+   ],
+   "pk": [
+    "b1",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Missing features. Anthropic says admins on Team and Enterprise plans decide which connectors and plugins members can add. They can also turn off skills, sharing or dashboards, so ask your admin if a feature is missing."
+     ],
+     "src": [
+      "Missing features. Anthropic says admins on Team and Enterprise plans decide which connectors and plugins members can add. They can also turn off skills, sharing or dashboards, so ask your admin if a feature is missing."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Mini-exercise. Write three rules that stay true every month and one remark that does not. Put the three in a project-instruction draft. Keep the remark for a single chat.",
+      "Checklist. Template added, mapping added, rules written, sharing checked, owner named, first chat started inside the project."
+     ],
+     "src": [
+      "Mini-exercise. Write three rules that stay true every month and one remark that does not. Put the three in a project-instruction draft. Keep the remark for a single chat.",
+      "Checklist. Template added, mapping added, rules written, sharing checked, owner named, first chat started inside the project."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "The instruction is short and has a materiality line",
+      "Only made-up files were added",
+      "The commentary cites a row and marks open reasons To confirm"
+     ],
+     "src": [
+      "The instruction is short and has a materiality line",
+      "Only made-up files were added",
+      "The commentary cites a row and marks open reasons To confirm"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: your finance project instruction.",
+     "src": [
+      "Keep in your work kit: your finance project instruction."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Which of these belongs in a finance project's instructions?",
+   "o": [
+    "A one-time remark about one vendor",
+    "Your bank login",
+    "Your materiality line, sign rule and \"say so instead of estimating\""
+   ],
+   "ok": 2,
+   "why": "Put in what stays true every month."
+  },
+  {
+   "q": "Why test the project on a month you already know?",
+   "o": [
+    "You can check each reason against what you know",
+    "It is faster",
+    "The AI prefers old data"
+   ],
+   "ok": 0,
+   "why": "Then you can see whether the setup gives the right answer."
+  }
+ ],
+ "sk": {
+  "tpl": "kit",
+  "N": [
+   [
+    "Project",
+    "yel",
+    ""
+   ],
+   [
+    "Files",
+    "blue",
+    "Template and last month"
+   ],
+   [
+    "Rules",
+    "org",
+    "Written once"
+   ],
+   [
+    "Sharing",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "One place for repeat work",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Template and last month",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Written once",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     3
+    ],
+    "pk": [
+     1,
+     3
+    ],
+    "tag": [
+     3,
+     "Share with care",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

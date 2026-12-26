@@ -1,0 +1,537 @@
+{
+ "t": "Feature Engineering and Feature Selection",
+ "sub": "Better inputs, fewer distractions",
+ "min": 12,
+ "learn": [
+  "New feature",
+  "Date parts",
+  "Selection"
+ ],
+ "ml": [
+  "Spend",
+  "Items",
+  "Per item"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "d",
+   "Features",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "a",
+   "Ratio",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "timer",
+   "Dates",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "cross",
+   "Select",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "star",
+   "Used",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "a",
+   "Calculate",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "Features carry the signal",
+   "p": "A feature is an input column.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Inputs matter",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A feature is an input column.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Raw data",
+     "New features",
+     "Model"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Features carry the signal",
+     "p": "A feature is an input column. Better features often help more than a more complex model."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "Make a ratio",
+   "p": "Two customers both spent 600, one on 4 items and one on 12.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "150 against 50",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Two customers both spent 600, one on 4 items and one on 12.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "customer A",
+      "v": [
+       {
+        "n": "per item",
+        "v": 150,
+        "c": "good"
+       }
+      ]
+     },
+     {
+      "l": "customer B",
+      "v": [
+       {
+        "n": "per item",
+        "v": 50,
+        "c": "pred"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Make a ratio",
+     "p": "Two customers both spent 600, one on 4 items and one on 12. Spend per item is 150 and 50, which tells them apart."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "Dates and groups",
+   "p": "A date can give weekday, month or days since the last order.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Use only the past",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A date can give weekday, month or days since the last order.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Date",
+      "l": [
+       "weekday, month"
+      ],
+      "a": "Season",
+      "c": "yel"
+     },
+     {
+      "h": "History",
+      "l": [
+       "orders so far"
+      ],
+      "a": "Past only",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Dates and groups",
+     "p": "A date can give weekday, month or days since the last order. Counts over earlier rows must not use information from the future."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "Selection",
+   "p": "Selection removes columns that do not help, such as a constant column or an exact copy.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "Drop useless columns",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Selection removes columns that do not help, such as a constant column or an exact copy.",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Columns",
+      "cols": [
+       "column",
+       "keep"
+      ],
+      "rows": [
+       [
+        "constant",
+        "no"
+       ],
+       [
+        "copy of spend",
+        "no"
+       ],
+       [
+        "per item",
+        "yes"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Selection",
+     "p": "Selection removes columns that do not help, such as a constant column or an exact copy. Methods include simple filters, trying subsets and importance from a model."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "Feature work is central for table data in credit, retail and operations.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "Table data",
+    ""
+   ],
+   "m": [
+    "600",
+    "4, 12",
+    "150, 50"
+   ],
+   "src": "Feature work is central for table data in credit, retail and operations.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Retail",
+      "l": [
+       "per item spend"
+      ],
+      "a": "Basket habits",
+      "c": "yel"
+     },
+     {
+      "h": "Operations",
+      "l": [
+       "days since service"
+      ],
+      "a": "Fault risk",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "Feature work is central for table data in credit, retail and operations."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Two customers",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "600",
+    "4, 12",
+    "150, 50"
+   ],
+   "src": "A: 600 ÷ 4 = 150",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Feature",
+      "cols": [
+       "customer",
+       "spend",
+       "items",
+       "per item"
+      ],
+      "rows": [
+       [
+        "A",
+        600,
+        4,
+        150
+       ],
+       [
+        "B",
+        600,
+        12,
+        50
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Two customers",
+     "li": [
+      "A: 600 ÷ 4 = 150",
+      "B: 600 ÷ 12 = 50",
+      "Same spend, three times the price per item"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The formula",
+   "p": "Divide the total spend by the number of items.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "One line, same steps",
+    ""
+   ],
+   "m": [
+    "600",
+    "4, 12",
+    "150, 50"
+   ],
+   "src": "per item = spend ÷ items.",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "per item",
+      "rhs": "spend ÷ items"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "per item = new feature. 150 or 50.",
+      "spend = total amount. 600.",
+      "items = item count. 4 or 12."
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Divide the total spend by the number of items."
+    }
+   ]
+  },
+  {
+   "t": "Formula explanation",
+   "p": "One line for each symbol, with the lesson numbers.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Open each symbol",
+    ""
+   ],
+   "m": [
+    "600",
+    "4, 12",
+    "150, 50"
+   ],
+   "src": "per item = new feature.",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "per item",
+      "n": "new feature",
+      "d": "A ratio built from two columns. It exposes what the raw columns hide: customer A pays 150 per item and customer B 50"
+     },
+     {
+      "s": "spend",
+      "n": "total amount",
+      "d": "The money a customer spent in total. Both customers spent 600"
+     },
+     {
+      "s": "items",
+      "n": "item count",
+      "d": "How many items were bought. Customer A bought 4 and customer B bought 12"
+     },
+     {
+      "s": "÷",
+      "n": "divide",
+      "d": "spend ÷ items gives the price paid per item. 600 ÷ 4 = 150 and 600 ÷ 12 = 50"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "per item = new feature. A ratio built from two columns. It exposes what the raw columns hide: customer A pays 150 per item and customer B 50",
+      "spend = total amount. The money a customer spent in total. Both customers spent 600",
+      "items = item count. How many items were bought. Customer A bought 4 and customer B bought 12",
+      "÷ = divide. spend ÷ items gives the price paid per item. 600 ÷ 4 = 150 and 600 ÷ 12 = 50"
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Divide the total spend by the number of items."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Total 900 over 3 orders. Average per order?",
+   "o": [
+    "450",
+    "900",
+    "300",
+    "3"
+   ],
+   "ok": 2,
+   "why": "900 ÷ 3 = 300."
+  },
+  {
+   "q": "A column with one value in every row is",
+   "o": [
+    "the label",
+    "a date",
+    "very useful",
+    "useless for prediction"
+   ],
+   "ok": 3,
+   "why": "It cannot separate rows."
+  },
+  {
+   "q": "Selection should be done using",
+   "o": [
+    "training data",
+    "future data",
+    "random choice",
+    "the test set"
+   ],
+   "ok": 0,
+   "why": "Otherwise the test score is inflated."
+  }
+ ]
+}

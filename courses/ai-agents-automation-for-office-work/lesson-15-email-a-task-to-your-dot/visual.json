@@ -1,0 +1,406 @@
+{
+ "t": "Email a Task to Your Dot",
+ "sub": "Write a clear email brief for an agent and choose a low-risk task for a first try.",
+ "min": 5,
+ "learn": [
+  "Its own address",
+  "Only you instruct",
+  "It can email others"
+ ],
+ "ml": [
+  "Idea",
+  "Practice",
+  "Check"
+ ],
+ "N": {
+  "b0": [
+   70,
+   160,
+   "d",
+   "Its own address",
+   "blue"
+  ],
+  "b1": [
+   220,
+   160,
+   "m",
+   "Only you instruct",
+   "yel"
+  ],
+  "b2": [
+   370,
+   160,
+   "r",
+   "It can email others",
+   "org"
+  ],
+  "b3": [
+   520,
+   160,
+   "a",
+   "Brief it in the email",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Its own address",
+   "p": "Its own address. A dot can have its own email address. You send it tasks from your inbox, and it can email you back with updates.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Its own address",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Open",
+    "Open"
+   ],
+   "src": "Its own address. A dot can have its own email address. You send it tasks from your inbox, and it can email you back with updates.",
+   "d": "Its own address. A dot can have its own email address. You send it tasks from your inbox, and it can email you back with updates.",
+   "dsrc": [
+    "Its own address. A dot can have its own email address. You send it tasks from your inbox, and it can email you back with updates."
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Availability. OpenAI's release notes say dots are for ChatGPT Plus users aged 18 and over in supported regions, and Pro users in the EEA, UK and Switzerland can use them too.",
+      "Email rollout. The release notes say email for dots was rolling out in December 2026, first announced for some plans and then for Plus. Because this changes, check your plan before you try it."
+     ],
+     "src": [
+      "Availability. OpenAI's release notes say dots are for ChatGPT Plus users aged 18 and over in supported regions, and Pro users in the EEA, UK and Switzerland can use them too.",
+      "Email rollout. The release notes say email for dots was rolling out in December 2026, first announced for some plans and then for Plus. Because this changes, check your plan before you try it."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Email brief template. Task. Inputs. Output. Do not. Four short lines above the thread.",
+      "Low-risk first tasks. Summarise a thread. List open questions. Compare two quotes. None of these sends anything.",
+      "Keep private data out. Forward only made-up threads in the first trial. Never forward other people's private data."
+     ],
+     "src": [
+      "Email brief template. Task. Inputs. Output. Do not. Four short lines above the thread.",
+      "Low-risk first tasks. Summarise a thread. List open questions. Compare two quotes. None of these sends anything.",
+      "Keep private data out. Forward only made-up threads in the first trial. Never forward other people's private data."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Only you instruct",
+   "p": "Only you instruct. Anyone the dot emails can reply, but only you can give it instructions.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Only you instruct",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Open"
+   ],
+   "src": "Only you instruct. Anyone the dot emails can reply, but only you can give it instructions.",
+   "d": "Only you instruct. Anyone the dot emails can reply, but only you can give it instructions.",
+   "dsrc": [
+    "Only you instruct. Anyone the dot emails can reply, but only you can give it instructions."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Enterprise. On Enterprise, the release notes say your dot still receives email only from you."
+     ],
+     "src": [
+      "Enterprise. On Enterprise, the release notes say your dot still receives email only from you."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Worked example (made up). Task: summarise this thread. Inputs: the thread below. Output: five lines plus open questions. Do not: email anyone.",
+      "Common mistake. Forwarding a thread with a vague line like \"deal with this\"."
+     ],
+     "src": [
+      "Worked example (made up). Task: summarise this thread. Inputs: the thread below. Output: five lines plus open questions. Do not: email anyone.",
+      "Common mistake. Forwarding a thread with a vague line like \"deal with this\"."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "It can email others",
+   "p": "It can email others. On some plans you can ask your dot to email other people for you. That makes it a change tool, so keep the first task low-risk.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "It can email others",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "It can email others. On some plans you can ask your dot to email other people for you. That makes it a change tool, so keep the first task low-risk.",
+   "d": "It can email others. On some plans you can ask your dot to email other people for you. That makes it a change tool, so keep the first task low-risk.",
+   "dsrc": [
+    "It can email others. On some plans you can ask your dot to email other people for you. That makes it a change tool, so keep the first task low-risk."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Set up. The notes say you can ask your dot to set up an email address, or do it from the dot's profile on web and desktop."
+     ],
+     "src": [
+      "Set up. The notes say you can ask your dot to set up an email address, or do it from the dot's profile on web and desktop."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Subject line habit. Start the subject with TASK so you can search for your instructions later.",
+      "One task per email. Mixed tasks bring mixed results."
+     ],
+     "src": [
+      "Subject line habit. Start the subject with TASK so you can search for your instructions later.",
+      "One task per email. Mixed tasks bring mixed results."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Brief it in the email",
+   "p": "Brief it in the email. Put the task, the inputs, the output and a do-not line above the forwarded message.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Brief it in the email",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "Brief it in the email. Put the task, the inputs, the output and a do-not line above the forwarded message.",
+   "d": "Brief it in the email. Put the task, the inputs, the output and a do-not line above the forwarded message.",
+   "dsrc": [
+    "Brief it in the email. Put the task, the inputs, the output and a do-not line above the forwarded message."
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Rules still apply. OpenAI says Custom Rules let you allow an action, require approval or block it, and some tasks, such as changing a password, always stay with you."
+     ],
+     "src": [
+      "Rules still apply. OpenAI says Custom Rules let you allow an action, require approval or block it, and some tasks, such as changing a password, always stay with you."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Trim the thread. Delete private lines from the forwarded thread before you send it.",
+      "Read the reply as a draft. Check numbers against the thread, as in the task loop lesson."
+     ],
+     "src": [
+      "Trim the thread. Delete private lines from the forwarded thread before you send it.",
+      "Read the reply as a draft. Check numbers against the thread, as in the task loop lesson."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Write an email brief using the four lines for the sample thread and write what reply you expect. If you have a dot with email, forward the sample thread to it and compare. If not, stay on paper. Save your brief and your expected reply.",
+     "src": [
+      "Write an email brief using the four lines for the sample thread and write what reply you expect. If you have a dot with email, forward the sample thread to it and compare. If not, stay on paper. Paste your brief and your expected reply."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "The brief has task, inputs, output and do-not",
+      "The task sends nothing",
+      "The expected reply is written"
+     ],
+     "src": [
+      "The brief has task, inputs, output and do-not",
+      "The task sends nothing",
+      "The expected reply is written"
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Who can give your dot instructions by email?",
+   "o": [
+    "Anyone who replies",
+    "Only the supplier",
+    "Only you"
+   ],
+   "ok": 2,
+   "why": "Others can reply but cannot instruct it."
+  },
+  {
+   "q": "What is a safe first task for an email agent?",
+   "o": [
+    "Summarise a thread",
+    "Pay an invoice",
+    "Email a customer"
+   ],
+   "ok": 0,
+   "why": "A summary changes nothing."
+  }
+ ],
+ "sk": {
+  "tpl": "hub",
+  "N": [
+   [
+    "Its own address",
+    "blue",
+    ""
+   ],
+   [
+    "Only you instruct",
+    "yel",
+    ""
+   ],
+   [
+    "It can email others",
+    "org",
+    ""
+   ],
+   [
+    "Brief it in the email",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Its own address",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Only you instruct",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "It can email others",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2,
+     3
+    ],
+    "pk": [
+     2,
+     3
+    ],
+    "tag": [
+     3,
+     "Brief it in the email",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

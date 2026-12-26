@@ -1,0 +1,371 @@
+{
+  "t": "Multi-agent",
+  "sub": "A supervisor calls specialists.",
+  "min": 6,
+  "ml": [
+    "Step",
+    "At",
+    "Status"
+  ],
+  "N": {
+    "a": [
+      80,
+      80,
+      "q",
+      "Request",
+      "blue"
+    ],
+    "b": [
+      300,
+      80,
+      "m",
+      "Supervisor",
+      "pur"
+    ],
+    "c": [
+      520,
+      80,
+      "a",
+      "Subagent",
+      "org"
+    ],
+    "d": [
+      300,
+      250,
+      "r",
+      "Result",
+      "acc2"
+    ]
+  },
+  "E": {
+    "e1": [
+      "a",
+      "b"
+    ],
+    "e2": [
+      "b",
+      "c"
+    ],
+    "e3": [
+      "c",
+      "d"
+    ]
+  },
+  "S": [
+    {
+      "t": "Ask",
+      "p": "The supervisor receives the job.",
+      "on": [
+        "a",
+        "b"
+      ],
+      "ed": [
+        "e1"
+      ],
+      "pk": [
+        "a",
+        "b"
+      ],
+      "bub": [
+        "b",
+        "Two topics",
+        ""
+      ],
+      "m": [
+        "Ask",
+        "Supervisor",
+        "Running"
+      ],
+      "src": "It decides which specialist to call",
+      "d": "Each new tool makes the choice harder for the model, and one long prompt has to explain everything. A different design gives each job to a specialist agent with its own short prompt and only its own tools. A supervisor then decides which specialist to call.",
+      "dsrc": [
+        "Each new tool makes the choice harder for the model, and one long prompt has to explain everything.",
+        "A different design gives each job to a specialist agent with its own short prompt and only its own tools.",
+        "It decides which specialist to call and with what question"
+      ],
+      "deep": [
+        {
+          "h": "One agent per job",
+          "p": "More tools make choosing harder and the prompt longer. Give each job a specialist with a short prompt and only its own tools.",
+          "src": [
+            "gives each job to a **specialist agent**"
+          ]
+        },
+        {
+          "h": "Five patterns",
+          "li": [
+            "Subagents: a supervisor calls specialists as tools",
+            "Handoffs: agents pass control",
+            "Skills: one agent loads prompts on demand",
+            "Router: one step picks specialists",
+            "Custom workflow: you draw the steps"
+          ],
+          "src": [
+            "A main agent (the supervisor) calls specialists as tools"
+          ]
+        },
+        {
+          "h": "The router",
+          "p": "One cheap step classifies with structured output, then a specialist answers. There is no loop.",
+          "src": [
+            "One cheap step classifies the question"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Delegate",
+      "p": "The subagent sees only what you send.",
+      "on": [
+        "b",
+        "c"
+      ],
+      "ed": [
+        "e2"
+      ],
+      "pk": [
+        "b",
+        "c"
+      ],
+      "bub": [
+        "c",
+        "Full question",
+        ""
+      ],
+      "m": [
+        "Delegate",
+        "Subagent",
+        "Running"
+      ],
+      "src": "The subagent sees only the question you send",
+      "d": "The subagent sees only the question you send. It does not see the main conversation. This isolates its context, but the supervisor must write complete questions.",
+      "dsrc": [
+        "The subagent sees only the question you send. It does not see the main conversation. This isolates its context, but the supervisor must write complete questions."
+      ],
+      "deep": [
+        {
+          "h": "Wrap an agent as a tool",
+          "p": "Build a normal agent, then wrap it in a function with the tool decorator. The supervisor may call several in one turn.",
+          "src": [
+            "a subagent is an agent wrapped as a tool",
+            "may call several in one turn"
+          ]
+        },
+        {
+          "h": "Names steer routing",
+          "p": "The supervisor picks only from name and description, so write them carefully.",
+          "src": [
+            "so write them as carefully as a prompt"
+          ]
+        },
+        {
+          "h": "Calls wait",
+          "p": "Calls are synchronous by default, so the supervisor waits for each subagent.",
+          "src": [
+            "The supervisor waits for each subagent"
+          ]
+        },
+        {
+          "h": "Tool per agent",
+          "p": "One tool each gives the most control. One dispatch tool is shorter when you have many.",
+          "src": [
+            "We use one tool per agent"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Return",
+      "p": "Only the final message comes back.",
+      "on": [
+        "c",
+        "d"
+      ],
+      "ed": [
+        "e3"
+      ],
+      "pk": [
+        "c",
+        "d"
+      ],
+      "bub": [
+        "d",
+        "Final answer",
+        ""
+      ],
+      "m": [
+        "Return",
+        "Result",
+        "Running"
+      ],
+      "src": "The supervisor sees only the subagent's final message",
+      "d": "The supervisor sees only the subagent's final message, and all the subagent's searches and tool calls stay hidden. A common mistake is a subagent that does the work but forgets to put the result in its final answer.",
+      "dsrc": [
+        "The supervisor sees only the subagent's final message. All the subagent's searches and tool calls stay hidden.",
+        "A common mistake is a subagent that does the work but forgets to put the result in its final answer."
+      ],
+      "deep": [
+        {
+          "h": "Only the last message",
+          "p": "A common mistake is leaving the result out of the final answer.",
+          "src": [
+            "forgets to put the result in its final answer"
+          ]
+        },
+        {
+          "h": "Sub-agents as tools, and a router",
+          "p": "There are two simple ways to use several agents. In the first, a supervisor agent has other agents as tools. Each sub-agent is wrapped in a function that runs it and returns only its final text, so the supervisor sees a short report, not the whole conversation of the helper.",
+          "code": "def make_subagent_tool(name, description, agent):\n    @tool(name, description=description)\n    def run(task: str) -> str:\n        result = agent.invoke({\"messages\": [(\"user\", task)]})\n        return final_text(result)             # only the last message, not the whole trace\n    return run\n\ndef final_text(result):\n    return result[\"messages\"][-1].content\n\nsupervisor = create_agent(model, [research_tool, writer_tool],\n                          system_prompt=\"Delegate to your helpers. Combine their reports.\")",
+          "li": [
+            "The second way is a router. One cheap structured call picks the right specialist, then your code runs that specialist. The model chooses, but your code controls the flow.",
+            "A router needs a shape for its decision, such as a Route class with a field that is one of a fixed set of names. It is more predictable than a supervisor and cheaper to run.",
+            "Use a supervisor when the path is not known in advance. Use a router when the job is to pick one of a few known paths."
+          ]
+        },
+        {
+          "h": "Break it",
+          "li": [
+            "Ask a two-part question and check which specialists were called",
+            "Run it with the router and see the second part",
+            "Make a description vague and watch routing suffer"
+          ],
+          "src": [
+            "Does it call exactly the ones it needs",
+            "This is how much the description steers the routing"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Cost",
+      "p": "Subagents can need more model calls.",
+      "on": [
+        "c"
+      ],
+      "ed": [],
+      "pk": [
+        "c",
+        "c"
+      ],
+      "bub": [
+        "c",
+        "Extra call",
+        "bad"
+      ],
+      "m": [
+        "Cost",
+        "Subagent",
+        "Watch out"
+      ],
+      "src": "every result flows back through the main agent",
+      "d": "For a simple one-shot request, handoffs, skills and a router need about three model calls, and subagents need four, because every result flows back through the main agent. In return the supervisor keeps central control.",
+      "dsrc": [
+        "For a simple one-shot request, handoffs, skills and a router need about three model calls, and subagents need four, because every result flows back through the main agent.",
+        "In return the supervisor keeps central control, and each subagent sees only what it needs."
+      ],
+      "deep": [
+        {
+          "h": "Count the calls",
+          "p": "Subagents need four, but the supervisor keeps central control.",
+          "src": [
+            "the supervisor keeps central control"
+          ]
+        },
+        {
+          "h": "Choose a design",
+          "li": [
+            "One agent while tools are few",
+            "A router for clear groups",
+            "A supervisor when several specialists are needed",
+            "Handoffs for staged conversations"
+          ],
+          "src": [
+            "while the tools are few and the prompt is short",
+            "when one question may need several specialists"
+          ]
+        },
+        {
+          "h": "Split only when it helps",
+          "p": "Each agent adds calls, cost and failure points. Limits and tracing matter more.",
+          "src": [
+            "so split only when it helps"
+          ]
+        }
+      ]
+    }
+  ],
+  "learn": [
+    "Ask",
+    "Delegate",
+    "Return"
+  ],
+  "Q": [
+    {
+      "q": "How does the supervisor pick a subagent?",
+      "o": [
+        "At random",
+        "From its name and description",
+        "From file size"
+      ],
+      "ok": 1,
+      "why": "Right. From its name and description."
+    },
+    {
+      "q": "What does the subagent see?",
+      "o": [
+        "Only the question sent to it",
+        "The whole main chat",
+        "Every other subagent"
+      ],
+      "ok": 0,
+      "why": "Right. Only the question sent to it."
+    },
+    {
+      "q": "When should you use a router?",
+      "o": [
+        "When the tools are few",
+        "When questions fall into clear groups",
+        "When the conversation passes through stages"
+      ],
+      "ok": 1,
+      "why": "Right. Use a router when questions fall into clear groups."
+    },
+    {
+      "q": "Does a subagent see the main conversation?",
+      "o": [
+        "No, only the question you send",
+        "Yes, all of it",
+        "Only the last answer"
+      ],
+      "ok": 0,
+      "why": "Right. This isolates its context, but the supervisor must write complete questions."
+    }
+  ],
+  "terms": [
+    {
+      "w": "Subagents",
+      "d": "A main agent, the supervisor, calls specialists as tools. All routing passes through the main agent.",
+      "src": "A main agent (the supervisor) calls specialists as tools."
+    },
+    {
+      "w": "Handoffs",
+      "d": "Agents pass control to each other through tool calls. It suits a conversation that moves through stages.",
+      "src": "Agents pass control to each other through tool calls."
+    },
+    {
+      "w": "Router",
+      "d": "A routing step picks a specialist, or several in parallel, and the results are combined.",
+      "src": "A routing step picks a specialist, or several in parallel, and the results are combined"
+    },
+    {
+      "w": "Skills",
+      "d": "One agent loads specialized prompts and knowledge on demand.",
+      "src": "One agent loads specialized prompts and knowledge on demand"
+    },
+    {
+      "w": "Custom workflow",
+      "d": "You draw the steps yourself with LangGraph.",
+      "src": "You draw the steps yourself with LangGraph"
+    }
+  ]
+}

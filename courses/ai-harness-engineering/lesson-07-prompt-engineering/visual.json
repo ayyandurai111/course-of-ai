@@ -1,0 +1,493 @@
+{
+  "t": "Prompt engineering for agents",
+  "sub": "Clear instructions beat a junk drawer of rules.",
+  "min": 7,
+  "ml": [
+    "Rules",
+    "Clarity",
+    "Behavior"
+  ],
+  "N": {
+    "f": [
+      75,
+      70,
+      "q",
+      "A failure",
+      "blue"
+    ],
+    "r": [
+      290,
+      70,
+      "p",
+      "Add a rule",
+      "yel"
+    ],
+    "p": [
+      505,
+      70,
+      "d",
+      "System prompt",
+      "org"
+    ],
+    "m": [
+      505,
+      250,
+      "m",
+      "Agent",
+      "pur"
+    ],
+    "b": [
+      290,
+      250,
+      "a",
+      "Behavior",
+      "acc2"
+    ]
+  },
+  "E": {
+    "e1": [
+      "f",
+      "r"
+    ],
+    "e2": [
+      "r",
+      "p"
+    ],
+    "e3": [
+      "p",
+      "m"
+    ],
+    "e4": [
+      "m",
+      "b"
+    ]
+  },
+  "S": [
+    {
+      "t": "The junk drawer",
+      "p": "After a month the prompt has sixty rules and nobody knows which does what.",
+      "on": [
+        "p"
+      ],
+      "ed": [],
+      "pk": [
+        "p",
+        "p"
+      ],
+      "bub": [
+        "p",
+        "Sixty rules",
+        "bad"
+      ],
+      "m": [
+        "Many",
+        "Muddy",
+        "Odd"
+      ],
+      "src": "Her prompt has become a junk drawer",
+      "d": "Each time her agent does something wrong, a developer adds a rule to the system prompt. After a month the prompt has sixty rules. Some clash, and she cannot tell which rule causes which behavior.",
+      "dsrc": [
+        "After a month the prompt has sixty rules.",
+        "Some clash. The agent behaves in odd ways, and she cannot tell which rule causes which behavior."
+      ],
+      "deep": [
+        {
+          "h": "The story",
+          "p": "A developer fixes her agent one failure at a time. After a month the rules fight each other and the agent behaves in odd ways. This lesson is about writing instructions well and keeping them healthy.",
+          "src": [
+            "This lesson is about writing instructions well, and keeping them in good shape"
+          ]
+        },
+        {
+          "h": "An agent reads many prompts",
+          "p": "The word prompt usually means the system prompt. Your agent also reads other writing that you made. The same habits apply to all of it.",
+          "li": [
+            "The system prompt",
+            "The goal",
+            "The description of every tool",
+            "The tasks you hand to helper agents",
+            "The notes it loads from memory"
+          ],
+          "src": [
+            "your agent reads several pieces of writing that you made",
+            "The habits here apply to all of them"
+          ]
+        },
+        {
+          "h": "Why agent prompts differ from chat prompts",
+          "li": [
+            "The agent reads the prompt again on every step, so every extra line costs tokens.",
+            "The prompt must guide many choices over many steps, not one answer.",
+            "It must still work when something surprising happens."
+          ],
+          "src": [
+            "so every extra line costs tokens",
+            "it must work when something surprising happens"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Each failure adds a rule",
+      "p": "Every mistake gets one more line.",
+      "on": [
+        "f",
+        "r"
+      ],
+      "ed": [
+        "e1"
+      ],
+      "pk": [
+        "f",
+        "r"
+      ],
+      "bub": [
+        "r",
+        "Never read more than three files",
+        ""
+      ],
+      "m": [
+        "Growing",
+        "Muddy",
+        "Odd"
+      ],
+      "src": "Each time it does something wrong, she adds a rule to the system prompt",
+      "d": "When people say the prompt they usually mean the system prompt, but your agent reads several pieces of writing that you made. It reads its prompt again on every step, so every extra line costs tokens.",
+      "dsrc": [
+        "But your agent reads several pieces of writing that you made:",
+        "The agent reads its prompt again on every step, so every extra line costs tokens."
+      ],
+      "deep": [
+        {
+          "h": "The parts of a good agent prompt",
+          "li": [
+            "Role: what the agent is for, in one sentence.",
+            "How to work: how to approach a task and what to do when unsure.",
+            "A few rules, each with a reason.",
+            "Answer format: length, tone and shape.",
+            "Two or three short examples that differ from each other."
+          ],
+          "src": [
+            "A good agent prompt has a few parts",
+            "what the agent is for, in one sentence"
+          ]
+        },
+        {
+          "h": "The clarity check",
+          "p": "Write so that a smart colleague who knows nothing about your project could follow it. If that person would be confused, the model will be too. The model cannot ask you what you meant, and it has only the words on the page.",
+          "code": "# unclear: the reader must guess what \"it\" and \"the usual way\" mean\nClean it up and send it the usual way.\n\n# clear: names the thing, the action, the limit and the end\nRemove duplicate rows from the table in report.csv. Keep the first of each\npair. Do not change any other column. Then write the result to clean.csv.",
+          "after": "Check each instruction against four questions. What exactly is the task? What may the agent touch? What must it not do? How will it know it is finished? A missing answer to any of the four is where agents go wrong."
+        },
+        {
+          "h": "Say what to do",
+          "p": "Do not only list what to avoid. Describe the result you want, such as plain sentences like a short email. Be direct about actions: say change this file. Some newer models follow wording quite literally, so a polite hint may stay only a hint.",
+          "src": [
+            "Say what to do, not only what to avoid",
+            "Some newer models follow your wording quite literally"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "The rules clash",
+      "p": "One says always short, another says always explain.",
+      "on": [
+        "r",
+        "p"
+      ],
+      "ed": [
+        "e2"
+      ],
+      "pk": [
+        "r",
+        "p"
+      ],
+      "bub": [
+        "p",
+        "Short? Long? Who knows",
+        "bad"
+      ],
+      "m": [
+        "Clash",
+        "Muddy",
+        "Odd"
+      ],
+      "src": "Some clash. The agent behaves in odd ways",
+      "d": "When rules clash, the agent behaves in odd ways. A good agent prompt has a few clear parts instead: a role, how to work, a few rules each with a reason, the answer format, and two or three short examples that differ from each other.",
+      "dsrc": [
+        "Some clash. The agent behaves in odd ways",
+        "A good agent prompt has a few parts:",
+        "two or three short examples that differ from each other"
+      ],
+      "deep": [
+        {
+          "h": "Why clashing rules hurt",
+          "p": "When two rules clash, the model must pick one, and you will not know which.",
+          "src": [
+            "When rules clash, the model must pick one, and you will not know which"
+          ]
+        },
+        {
+          "h": "Three experiments you can run",
+          "p": "The best way to feel how prompts steer an agent is to break one on purpose. Run each experiment on the same question and compare.",
+          "li": [
+            "Add two clashing rules to the system prompt: always answer in one line, and always explain your reasoning in detail. Run a question and watch. The agent has to break one rule, and which one it breaks can change from run to run.",
+            "Replace the short-answer line with three do not rules. Compare the tone and the answers. Rules that only say what not to do often make answers stiffer and leave the model guessing what to do instead.",
+            "Replace the example answer with a very long bulleted one. See if the agent copies its shape. Models copy examples closely, so every example you show is also a rule about the form of the answer."
+          ],
+          "ordered": true
+        },
+        {
+          "h": "Compare with the junk drawer",
+          "p": "A junk-drawer prompt is what grows when every failure adds one more line: rules in no order, some repeated, some clashing. To see what structure is worth, keep the junk version in a second file and switch between the two files with a setting, without editing the code.",
+          "code": "prompt_file = os.environ.get(\"AGENT_PROMPT\", \"prompts/system.md\")\nSYSTEM_PROMPT = Path(prompt_file).read_text()\n\n# AGENT_PROMPT=prompts/junk.md python run.py \"...\"",
+          "after": "Compare three numbers and one judgment: the number of steps, the token count, the cost, and the quality of the answer. Run each version several times, because the same prompt can give different results. One lucky run proves nothing."
+        }
+      ]
+    },
+    {
+      "t": "Give the reason",
+      "p": "Keep answers under five lines, because the person reads on a phone.",
+      "on": [
+        "p",
+        "m"
+      ],
+      "ed": [
+        "e3"
+      ],
+      "pk": [
+        "p",
+        "m"
+      ],
+      "bub": [
+        "m",
+        "Can handle unlisted cases",
+        "good"
+      ],
+      "m": [
+        "Fewer",
+        "Clear",
+        "Better"
+      ],
+      "src": "Give the reason behind a rule",
+      "d": "Give the reason behind a rule. When the model knows why, it can make good choices in cases you did not think of.",
+      "dsrc": [
+        "Give the reason behind a rule.",
+        "When the model knows why, it can make good choices in cases you did not think of."
+      ],
+      "deep": [
+        {
+          "h": "Weak rule and strong rule",
+          "p": "Keep answers short is weak. Adding that the person reads on a phone is stronger. The model can then handle cases you did not think of. For a long list, it might offer a short summary first.",
+          "src": [
+            "When the model knows why, it can make good choices in cases you did not think of"
+          ]
+        },
+        {
+          "h": "Examples are strong tools",
+          "p": "A few good examples teach format, tone and detail better than a long description. Anthropic's guide suggests three to five when consistency matters, wrapped in tags so they are not read as instructions.",
+          "src": [
+            "A few good ones teach format, tone and detail better than a paragraph of description"
+          ]
+        },
+        {
+          "h": "Models copy details",
+          "p": "Models also copy accidental details. One long bulleted example gives long bulleted answers. Use examples that differ and look like typical cases.",
+          "src": [
+            "But models copy details from examples, including accidental ones",
+            "Make examples that differ from each other and look like typical cases"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "The right altitude",
+      "p": "A principle and a hint, with room to decide.",
+      "on": [
+        "m",
+        "b"
+      ],
+      "ed": [
+        "e4"
+      ],
+      "pk": [
+        "m",
+        "b"
+      ],
+      "bub": [
+        "b",
+        "Principle plus a hint",
+        "good"
+      ],
+      "m": [
+        "Fewer",
+        "Clear",
+        "Better"
+      ],
+      "src": "gives a principle and a hint, and leaves the model room to decide",
+      "d": "A rule that is too vague assumes the model knows what you mean. A rule with exact numbers is too low: brittle, and nobody wants to maintain it. A principle and a hint leaves the model room to decide.",
+      "dsrc": [
+        "is too high, because it assumes the model knows what you mean",
+        "brittle, and nobody wants to maintain it",
+        "gives a principle and a hint, and leaves the model room to decide"
+      ],
+      "deep": [
+        {
+          "h": "Shape of the prompt",
+          "p": "A clear shape is easier for the model to read and for you to edit. Tags for role and how to work help separate instructions from background and data. The names are your choice, but be consistent. A short role sentence focuses better than a long list of traits.",
+          "src": [
+            "A clear shape is easier for the model to read and for you to edit",
+            "They are not magic and the names are your choice, but be consistent"
+          ]
+        },
+        {
+          "h": "Too high and too low",
+          "li": [
+            "Too high: be careful with files. It assumes the model knows what you mean.",
+            "Too low: an exact line-count rule for one file type. It is brittle and hard to maintain.",
+            "Right: read only what you need, long files are cut off, so search before reading the whole file."
+          ],
+          "src": [
+            "is too high, because it assumes the model knows what you mean",
+            "brittle, and nobody wants to maintain it",
+            "Read only what you need"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Prompts are code",
+      "p": "Keep them in a file, change one thing at a time, note why.",
+      "on": [
+        "p"
+      ],
+      "ed": [],
+      "pk": [
+        "p",
+        "p"
+      ],
+      "bub": [
+        "p",
+        "Every rule fixed a failure",
+        "good"
+      ],
+      "m": [
+        "Tested",
+        "Clear",
+        "Steady"
+      ],
+      "src": "Treat prompts like code",
+      "d": "A prompt that matters should live in a file, under version control. Change one thing at a time and keep a short note for each change. Every rule should point to a failure it fixed. If it cannot, remove it.",
+      "dsrc": [
+        "A prompt that matters should live in a file, under version control, not buried in a string.",
+        "Change one thing at a time, and keep a short note for each change",
+        "Every rule should be able to point to a failure it fixed. If it cannot, remove it."
+      ],
+      "deep": [
+        {
+          "h": "Prompts depend on the model",
+          "p": "A rule that fixed one model's weakness may do nothing on the next, or cause problems. After changing models, test again and try removing rules.",
+          "src": [
+            "A good prompt is often shorter after a model upgrade"
+          ]
+        },
+        {
+          "h": "Keep them like code",
+          "li": [
+            "Note what failed, what you changed and how you checked.",
+            "Remove any rule that cannot point to a failure it fixed.",
+            "Try new questions too, not only your own test set."
+          ],
+          "src": [
+            "Change one thing at a time",
+            "Every rule should be able to point to a failure it fixed"
+          ]
+        },
+        {
+          "h": "Treat prompts like code: files, versions, review",
+          "p": "A prompt that lives in a long string inside a Python file is hard to read and hard to review. Put each prompt in its own text file, load it at startup, and keep it in version control with the rest of the project.",
+          "li": [
+            "A prompts folder with one file per prompt: the real system prompt, and any other version you test.",
+            "A small loader function reads the text, so the path is a setting and the code never changes.",
+            "A change to a prompt shows up as a normal diff in review, so a teammate can ask why a line was added, and you can go back to an older version when a change makes things worse.",
+            "Run your set of test tasks after every change. A prompt that fixes one failure can quietly cause another."
+          ]
+        },
+        {
+          "h": "What a prompt cannot do",
+          "p": "A prompt is read fresh at the start of every run. When the run ends, everything the agent learned during it is gone, and the next run starts from the same page. If the agent should remember something across runs, such as a user's preferences or a fact it found, that needs a place to be saved and a way to load it again.",
+          "after": "That gap is what agent memory is for, and it has its own lesson in this course."
+        }
+      ]
+    }
+  ],
+  "learn": [
+    "Why rule-by-rule prompts rot",
+    "Give the reason, say what to do",
+    "Treat prompts like code"
+  ],
+  "Q": [
+    {
+      "q": "Why add a reason to a rule?",
+      "o": [
+        "The model can handle cases you did not list",
+        "It makes the prompt longer",
+        "The API requires it"
+      ],
+      "ok": 0,
+      "why": "Right. A model that knows why can choose well in new cases."
+    },
+    {
+      "q": "A rule has no failure behind it. What should you do?",
+      "o": [
+        "Remove it",
+        "Add three more rules",
+        "Move it to the goal"
+      ],
+      "ok": 0,
+      "why": "Right. Every rule should point to a failure it fixed."
+    },
+    {
+      "q": "Which rule is better?",
+      "o": [
+        "Keep answers short.",
+        "Keep answers under five lines, because the person reads them on a phone.",
+        "Never write long answers."
+      ],
+      "ok": 1,
+      "why": "Right. A reason lets the model make good choices in cases you did not think of."
+    },
+    {
+      "q": "What should you do with your prompt after a model upgrade?",
+      "o": [
+        "Add more rules",
+        "Keep every old rule",
+        "Test it again and try removing rules"
+      ],
+      "ok": 2,
+      "why": "Right. A rule that worked around one model's weakness may do nothing on the next one."
+    }
+  ],
+  "terms": [
+    {
+      "w": "System prompt",
+      "d": "The standing instructions at the start of every call.",
+      "src": "the standing instructions at the start of every call"
+    },
+    {
+      "w": "Role",
+      "d": "What the agent is for, in one sentence.",
+      "src": "a role (what the agent is for, in one sentence)"
+    },
+    {
+      "w": "Example",
+      "d": "A few good ones teach format, tone and detail better than a paragraph of description.",
+      "src": "A few good ones teach format, tone and detail better than a paragraph of description."
+    },
+    {
+      "w": "Right altitude",
+      "d": "A rule that gives a principle and a hint, and leaves the model room to decide.",
+      "src": "gives a principle and a hint, and leaves the model room to decide"
+    }
+  ]
+}

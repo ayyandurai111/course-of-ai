@@ -1,0 +1,7 @@
+FIVE QUESTIONS GRID (copy this)
+| Question | Claude Duet | ChatGPT dots |
+| What can it read? | | |
+| What can it do? | | |
+| When does it ask? | | |
+| How do I stop it? | | |
+| Where do I see what it did? | | |

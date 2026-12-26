@@ -1,0 +1,406 @@
+{
+ "t": "Hand Work to an AI Helper, Safely",
+ "sub": "Hand a whole task to an AI helper while you keep the decisions, and measure the change with a before-and-after task.",
+ "min": 5,
+ "learn": [
+  "Same place",
+  "Hand over",
+  "Limits first"
+ ],
+ "ml": [
+  "Idea",
+  "Practice",
+  "Check"
+ ],
+ "N": {
+  "b0": [
+   70,
+   160,
+   "q",
+   "Same place",
+   "blue"
+  ],
+  "b1": [
+   220,
+   160,
+   "p",
+   "Hand over",
+   "yel"
+  ],
+  "b2": [
+   370,
+   160,
+   "o",
+   "Limits first",
+   "org"
+  ],
+  "b3": [
+   520,
+   160,
+   "a",
+   "Before and after",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Same place",
+   "p": "Same place. In the new Claude, a quick question and a bigger task start in the same conversation, so you do not pick a mode first.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Same place",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Open",
+    "Open"
+   ],
+   "src": "Same place. In the new Claude, a quick question and a bigger task start in the same conversation, so you do not pick a mode first.",
+   "d": "Same place. In the new Claude, a quick question and a bigger task start in the same conversation, so you do not pick a mode first.",
+   "dsrc": [
+    "Same place. In the new Claude, a quick question and a bigger task start in the same conversation, so you do not pick a mode first."
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "One Claude. The Claude Help Center says chat and Cowork are merged, so Claude decides which tool a task needs. If your message box still shows Chat and Cowork options, you do not have the merged version yet.",
+      "Chat or delegate. The Claude Academy Cowork course says chat is for thinking with Claude and Cowork is for delegating to Claude. Cowork is for work that spans several tools and ends in a real file."
+     ],
+     "src": [
+      "One Claude. The Claude Help Center says chat and Cowork are merged, so Claude decides which tool a task needs. If your message box still shows Chat and Cowork options, you do not have the merged version yet.",
+      "Chat or delegate. The Claude Academy Cowork course says chat is for thinking with Claude and Cowork is for delegating to Claude. Cowork is for work that spans several tools and ends in a real file."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Why the order matters. Delegation without limits is the usual way people get hurt by automation. So the course teaches safety, then context, then automation.",
+      "What My Before is. Pick a task with at least three steps, such as collecting numbers, writing a summary and sending it. Write down how many steps it took and how many minutes.",
+      "Worked example (made up). Priya's report: 4 steps, 45 minutes, 2 mistakes found later. After the course the same task might take 10 minutes of review. The comparison shows what changed."
+     ],
+     "src": [
+      "Why the order matters. Delegation without limits is the usual way people get hurt by automation. So the course teaches safety, then context, then automation.",
+      "What My Before is. Pick a task with at least three steps, such as collecting numbers, writing a summary and sending it. Write down how many steps it took and how many minutes.",
+      "Worked example (made up). Priya's report: 4 steps, 45 minutes, 2 mistakes found later. After the course the same task might take 10 minutes of review. The comparison shows what changed."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Hand over",
+   "p": "Hand over. You describe the outcome you want. Claude works through the steps, then hands back the result for you to review.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Hand over",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Open"
+   ],
+   "src": "Hand over. You describe the outcome you want. Claude works through the steps, then hands back the result for you to review.",
+   "d": "Hand over. You describe the outcome you want. Claude works through the steps, then hands back the result for you to review.",
+   "dsrc": [
+    "Hand over. You describe the outcome you want. Claude works through the steps, then hands back the result for you to review."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "You stay in control. The Academy says Claude shows its plan first, asks before actions that matter, and lets you steer at any point."
+     ],
+     "src": [
+      "You stay in control. The Academy says Claude shows its plan first, asks before actions that matter, and lets you steer at any point."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Practice data. Use made-up names and numbers only. Never paste real employee, customer or money data.",
+      "Common mistake. Skipping My Before. Without it you cannot tell whether the agent saved time or only moved the work."
+     ],
+     "src": [
+      "Practice data. Use made-up names and numbers only. Never paste real employee, customer or money data.",
+      "Common mistake. Skipping My Before. Without it you cannot tell whether the agent saved time or only moved the work."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Limits first",
+   "p": "Limits first. This course begins with permissions and approvals, because an agent that can act can also act wrongly.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Limits first",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "Limits first. This course begins with permissions and approvals, because an agent that can act can also act wrongly.",
+   "d": "Limits first. This course begins with permissions and approvals, because an agent that can act can also act wrongly.",
+   "dsrc": [
+    "Limits first. This course begins with permissions and approvals, because an agent that can act can also act wrongly."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Two things decide risk. The Help Center safety guide says that when something goes wrong, the impact depends almost entirely on what Claude can read and see and what Claude is allowed to do."
+     ],
+     "src": [
+      "Two things decide risk. The Help Center safety guide says that when something goes wrong, the impact depends almost entirely on what Claude can read and see and what Claude is allowed to do."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Count review time. In your After, include the minutes you spend checking. Time saved is the old time minus the new time, including review.",
+      "Count mistakes too. Note how many errors were found later, as with Priya. A fast but wrong result has saved nothing."
+     ],
+     "src": [
+      "Count review time. In your After, include the minutes you spend checking. Time saved is the old time minus the new time, including review.",
+      "Count mistakes too. Note how many errors were found later, as with Priya. A fast but wrong result has saved nothing."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Before and after",
+   "p": "Before and after. Do one small multi-step task by hand now and save it as My Before. At the end you repeat it and compare.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Before and after",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "Before and after. Do one small multi-step task by hand now and save it as My Before. At the end you repeat it and compare.",
+   "d": "Before and after. Do one small multi-step task by hand now and save it as My Before. At the end you repeat it and compare.",
+   "dsrc": [
+    "Before and after. Do one small multi-step task by hand now and save it as My Before. At the end you repeat it and compare."
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Where the work runs. The same guide says Cowork sessions run in an isolated, temporary cloud environment that expires 30 days after it was created."
+     ],
+     "src": [
+      "Where the work runs. The same guide says Cowork sessions run in an isolated, temporary cloud environment that expires 30 days after it was created."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Write the date. Put today's date on My Before so the comparison at the end is fair.",
+      "Keep it repeatable. Choose a task you will do again in a few weeks, so you compare like with like."
+     ],
+     "src": [
+      "Write the date. Put today's date on My Before so the comparison at the end is fair.",
+      "Keep it repeatable. Choose a task you will do again in a few weeks, so you compare like with like."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Think of one task you do every week that has at least three steps. Open a new chat with no earlier messages and do it the way you do it today, or write down your steps by hand. Save the steps, the minutes and one thing that went wrong as \"My Before\". Save it.",
+     "src": [
+      "Think of one task you do every week that has at least three steps. Open a new chat without this course connected and do it the way you do it today, or write down your steps by hand. Save the steps, the minutes and one thing that went wrong as \"My Before\". Paste it here."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "A task with at least three steps was chosen",
+      "Steps and minutes are both saved",
+      "Only made-up names and numbers are used"
+     ],
+     "src": [
+      "A task with at least three steps was chosen",
+      "Steps and minutes are both saved",
+      "Only made-up names and numbers are used"
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "What should come before any automation in this course?",
+   "o": [
+    "Turning on every permission",
+    "Limits and approvals",
+    "A bigger subscription"
+   ],
+   "ok": 1,
+   "why": "The course starts with delegation limits and human approval."
+  },
+  {
+   "q": "Who stays responsible for what Claude does for you?",
+   "o": [
+    "Claude alone",
+    "The app store",
+    "You do"
+   ],
+   "ok": 2,
+   "why": "You review the result and remain responsible."
+  }
+ ],
+ "sk": {
+  "tpl": "belt",
+  "N": [
+   [
+    "Same place",
+    "blue",
+    ""
+   ],
+   [
+    "Hand over",
+    "yel",
+    ""
+   ],
+   [
+    "Limits first",
+    "org",
+    ""
+   ],
+   [
+    "Before and after",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Same place",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Hand over",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Limits first",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2,
+     3
+    ],
+    "pk": [
+     2,
+     3
+    ],
+    "tag": [
+     3,
+     "Before and after",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

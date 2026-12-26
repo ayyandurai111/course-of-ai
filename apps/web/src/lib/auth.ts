@@ -1,4 +1,5 @@
 import { createAuthClient } from "better-auth/react";
+import { refreshSession, clearSession } from "./session";
 import { oauthProviderClient } from "@better-auth/oauth-provider/client";
 
 // Sign-in is our own Google OAuth (Better Auth), served by this same site at /api/auth.
@@ -10,7 +11,19 @@ export const authClient = createAuthClient({
   plugins: [oauthProviderClient()],
 });
 
-export type Session = NonNullable<ReturnType<typeof authClient.useSession>["data"]>;
+// Who is signed in comes from our own /api/session (session.ts), not from Better Auth.
+export { useSession, type Session } from "./session";
 
-// The address learners paste into their AI app: the same site, path /mcp (a Cloudflare Pages Function).
-export const MCP_URL = `${window.location.origin}/mcp`;
+export async function signOut() {
+  const { error } = await authClient.signOut();
+  // Signed out: say so at once. Failed: ask the server what is true now.
+  if (error) await refreshSession();
+  else clearSession();
+}
+
+// The address learners paste into their AI app. Every course category has its own MCP server on the same site:
+// /<category>/mcp (a Cloudflare Pages Function), and it shows only the courses of that category.
+export const mcpUrlFor = (category: string) =>
+  `${window.location.origin}/${category}/mcp`;
+// Today there is one category, so the dashboard shows the Developer address.
+export const MCP_URL = mcpUrlFor("developer");

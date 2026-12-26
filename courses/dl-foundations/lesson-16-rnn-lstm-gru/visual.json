@@ -1,0 +1,573 @@
+{
+ "t": "RNN, LSTM, GRU",
+ "sub": "Networks with a memory",
+ "min": 12,
+ "learn": [
+  "Hidden state",
+  "Fading",
+  "Gates"
+ ],
+ "ml": [
+  "Memory",
+  "Steps",
+  "Gate"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "d",
+   "Sequence",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "m",
+   "State",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "timer",
+   "Fading",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "lock",
+   "Gates",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "star",
+   "Used",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "a",
+   "Calculate",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "Order matters",
+   "p": "In a sentence or a sensor series the order carries meaning.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Read step by step",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "In a sentence or a sensor series the order carries meaning.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "step 1",
+     "memory",
+     "step 2",
+     "memory"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Order matters",
+     "p": "In a sentence or a sensor series the order carries meaning. A recurrent neural network reads one step at a time and keeps a hidden state as memory."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "The hidden state",
+   "p": "The new state mixes the old state and the new input, using the same weights at every step.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Memory halves each step",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "The new state mixes the old state and the new input, using the same weights at every step.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "step 1",
+      "v": [
+       {
+        "n": "memory",
+        "v": 1,
+        "c": "good"
+       }
+      ]
+     },
+     {
+      "l": "step 2",
+      "v": [
+       {
+        "n": "memory",
+        "v": 0.5,
+        "c": "pred"
+       }
+      ]
+     },
+     {
+      "l": "step 3",
+      "v": [
+       {
+        "n": "memory",
+        "v": 0.25,
+        "c": "pred"
+       }
+      ]
+     },
+     {
+      "l": "step 4",
+      "v": [
+       {
+        "n": "memory",
+        "v": 0.125,
+        "c": "bad"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "The hidden state",
+     "p": "The new state mixes the old state and the new input, using the same weights at every step. In our small example the state is half the old state plus the input. For inputs 1, 0, 0, 0 the states are 1, 0.5, 0.25 and 0.125."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "Why memory fades",
+   "p": "Going back through many steps multiplies similar factors again and again.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Repeated multiplication",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Going back through many steps multiplies similar factors again and again.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "10 steps",
+      "v": [
+       {
+        "n": "0.5 each",
+        "v": 0.001,
+        "c": "bad"
+       },
+       {
+        "n": "1.5 each",
+        "v": 57.67,
+        "c": "pred"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Why memory fades",
+     "p": "Going back through many steps multiplies similar factors again and again. Factors below 1 make gradients vanish, and factors above 1 can make them explode."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "LSTM and GRU",
+   "p": "LSTM and GRU add gates, numbers between 0 and 1 that decide what to keep and what to replace.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "Keep or replace",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "LSTM and GRU add gates, numbers between 0 and 1 that decide what to keep and what to replace.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "LSTM",
+      "l": [
+       "Cell state",
+       "Three gates"
+      ],
+      "a": "More control",
+      "c": "yel"
+     },
+     {
+      "h": "GRU",
+      "l": [
+       "Two gates"
+      ],
+      "a": "Fewer numbers",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "LSTM and GRU",
+     "p": "LSTM and GRU add gates, numbers between 0 and 1 that decide what to keep and what to replace. This helps information last longer. An LSTM has a separate cell state and a GRU is simpler."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "Recurrent networks are still used for small streaming and sensor tasks, while Transformers have replaced them in most language work.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "Streams and sensors",
+    ""
+   ],
+   "m": [
+    "0.125",
+    "4",
+    "0 to 1"
+   ],
+   "src": "Recurrent networks are still used for small streaming and sensor tasks, while Transformers have replaced them in most language work.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Streaming",
+      "l": [
+       "Small device"
+      ],
+      "a": "GRU or LSTM",
+      "c": "yel"
+     },
+     {
+      "h": "Language",
+      "l": [
+       "Long text"
+      ],
+      "a": "Transformer",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "Recurrent networks are still used for small streaming and sensor tasks, while Transformers have replaced them in most language work."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Four steps",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "0.125",
+    "4",
+    "0 to 1"
+   ],
+   "src": "Start memory is 0",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Memory",
+      "cols": [
+       "step",
+       "x",
+       "h"
+      ],
+      "rows": [
+       [
+        1,
+        1,
+        "1"
+       ],
+       [
+        2,
+        0,
+        "0.5"
+       ],
+       [
+        3,
+        0,
+        "0.25"
+       ],
+       [
+        4,
+        0,
+        "0.125"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Four steps",
+     "li": [
+      "Start memory is 0",
+      "Step 1: 0.5 × 0 + 1 = 1",
+      "Step 2: 0.5 × 1 + 0 = 0.5",
+      "Step 3: 0.5 × 0.5 + 0 = 0.25",
+      "Step 4: 0.5 × 0.25 + 0 = 0.125",
+      "Over 10 steps: 0.5 gives 0.001 and 1.5 gives 57.67"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The formula",
+   "p": "Multiply the old memory by w and add the new input.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "One line, same steps",
+    ""
+   ],
+   "m": [
+    "0.125",
+    "4",
+    "0 to 1"
+   ],
+   "src": "hₜ = w × hₜ₋₁ + xₜ.",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "hₜ",
+      "rhs": "w × hₜ₋₁ + xₜ"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "hₜ = new hidden state. Memory after step t.",
+      "w = recurrent weight. 0.5.",
+      "hₜ₋₁ = previous hidden state. Memory before the step.",
+      "xₜ = input at step t. 1, then 0, 0, 0."
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Multiply the old memory by w and add the new input. Real RNNs also apply tanh and use weight matrices."
+    }
+   ]
+  },
+  {
+   "t": "Formula explanation",
+   "p": "One line for each symbol, with the lesson numbers.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Open each symbol",
+    ""
+   ],
+   "m": [
+    "0.125",
+    "4",
+    "0 to 1"
+   ],
+   "src": "hₜ = new hidden state (read as: h-t).",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "hₜ",
+      "n": "new hidden state",
+      "r": "h-t",
+      "d": "The network's memory after step t. After step 2 it is 0.5"
+     },
+     {
+      "s": "w",
+      "n": "recurrent weight",
+      "d": "How much of the old memory is kept at each step. Here w = 0.5"
+     },
+     {
+      "s": "hₜ₋₁",
+      "n": "previous hidden state",
+      "r": "h t minus one",
+      "d": "The memory before this step. Before step 2 it is 1"
+     },
+     {
+      "s": "xₜ",
+      "n": "input at step t",
+      "r": "x-t",
+      "d": "The new input. The sequence is 1, 0, 0, 0"
+     },
+     {
+      "s": "wⁿ",
+      "n": "repeated multiplication",
+      "d": "The old memory is multiplied by w at every step. 0.5¹⁰ = 0.001 fades to nothing, while 1.5¹⁰ = 57.67 explodes"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "hₜ = new hidden state (read as: h-t). The network's memory after step t. After step 2 it is 0.5",
+      "w = recurrent weight. How much of the old memory is kept at each step. Here w = 0.5",
+      "hₜ₋₁ = previous hidden state (read as: h t minus one). The memory before this step. Before step 2 it is 1",
+      "xₜ = input at step t (read as: x-t). The new input. The sequence is 1, 0, 0, 0",
+      "wⁿ = repeated multiplication. The old memory is multiplied by w at every step. 0.5¹⁰ = 0.001 fades to nothing, while 1.5¹⁰ = 57.67 explodes"
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Multiply the old memory by w and add the new input. Real RNNs also apply tanh and use weight matrices."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "State = 0.5 × old + x. Old 4, x = 1. New state?",
+   "o": [
+    "3",
+    "2.5",
+    "4.5",
+    "5"
+   ],
+   "ok": 0,
+   "why": "2 + 1 = 3."
+  },
+  {
+   "q": "A factor of 0.5 over many steps makes gradients",
+   "o": [
+    "explode",
+    "vanish",
+    "stay the same",
+    "negative"
+   ],
+   "ok": 1,
+   "why": "They shrink towards 0."
+  },
+  {
+   "q": "A gate value of 1 for old memory means",
+   "o": [
+    "stop training",
+    "forget all",
+    "keep all",
+    "add noise"
+   ],
+   "ok": 2,
+   "why": "Everything is kept."
+  }
+ ]
+}

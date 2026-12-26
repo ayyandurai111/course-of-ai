@@ -1,0 +1,524 @@
+{
+ "t": "Debugging Training",
+ "sub": "Find why it is not learning",
+ "min": 12,
+ "learn": [
+  "Sanity checks",
+  "Gradient norm",
+  "Clipping"
+ ],
+ "ml": [
+  "Loss",
+  "Norm",
+  "Clipped"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "d",
+   "Data",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "q",
+   "Start loss",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "r",
+   "Tiny batch",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "boom",
+   "Norm",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "star",
+   "Used",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "a",
+   "Calculate",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "Check the data first",
+   "p": "Look at a few inputs with their labels before changing the model.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Look before you tune",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Look at a few inputs with their labels before changing the model.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Read samples",
+     "Check labels",
+     "Check ranges"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Check the data first",
+     "p": "Look at a few inputs with their labels before changing the model. Wrong labels, wrong scaling and leaked answers are common causes."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "Check the starting loss",
+   "p": "With 10 classes and no learning yet, cross-entropy should be near 2.30, which is ln 10.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "About 2.30",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "With 10 classes and no learning yet, cross-entropy should be near 2.30, which is ln 10.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "10 classes",
+      "v": [
+       {
+        "n": "expected loss",
+        "v": 2.3,
+        "c": "good"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Check the starting loss",
+     "p": "With 10 classes and no learning yet, cross-entropy should be near 2.30, which is ln 10. A very different value suggests a bug."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "Overfit one tiny batch",
+   "p": "Train on 8 examples only.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "A working net memorises 8",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Train on 8 examples only.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "8 examples",
+     "many steps",
+     "loss near 0"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Overfit one tiny batch",
+     "p": "Train on 8 examples only. A working setup should drive the loss close to 0, and if it cannot, there is a bug or the step size is wrong."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "Watch the gradient size",
+   "p": "The gradient norm is the length of all gradients together.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "Clip 5 down to 1",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "The gradient norm is the length of all gradients together.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "norm",
+      "v": [
+       {
+        "n": "before clip",
+        "v": 5,
+        "c": "bad"
+       },
+       {
+        "n": "after clip",
+        "v": 1,
+        "c": "good"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Watch the gradient size",
+     "p": "The gradient norm is the length of all gradients together. A norm near 0 means little is learned, and a huge norm or NaN means training is unstable. Clipping limits the norm to a chosen maximum."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "Use these checks at the start of every project and after every large change.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "Every new setup",
+    ""
+   ],
+   "m": [
+    "5",
+    "1",
+    "(0.6, 0.8)"
+   ],
+   "src": "Use these checks at the start of every project and after every large change.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Loss flat",
+      "l": [
+       "Small gradients"
+      ],
+      "a": "Check rate and ReLU",
+      "c": "yel"
+     },
+     {
+      "h": "Loss NaN",
+      "l": [
+       "Huge gradients"
+      ],
+      "a": "Lower rate, clip",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "Use these checks at the start of every project and after every large change."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Norm and clipping",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "5",
+    "1",
+    "(0.6, 0.8)"
+   ],
+   "src": "9 + 16 = 25 and √25 = 5",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Clip",
+      "cols": [
+       "gradient",
+       "before",
+       "after"
+      ],
+      "rows": [
+       [
+        "g₁",
+        3,
+        "0.6"
+       ],
+       [
+        "g₂",
+        4,
+        "0.8"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Norm and clipping",
+     "li": [
+      "9 + 16 = 25 and √25 = 5",
+      "Maximum norm is 1, so the factor is 1 ÷ 5 = 0.2",
+      "Clipped gradients: 3 × 0.2 = 0.6 and 4 × 0.2 = 0.8",
+      "The direction stays and the length becomes 1"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The formula",
+   "p": "Square every gradient, add them and take the square root.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "One line, same steps",
+    ""
+   ],
+   "m": [
+    "5",
+    "1",
+    "(0.6, 0.8)"
+   ],
+   "src": "‖g‖ = √(g₁² + g₂²).",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "‖g‖",
+      "rhs": "√(g₁² + g₂²)"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "‖g‖ = gradient norm. 5.",
+      "g₁ = first gradient. 3.",
+      "g₂ = second gradient. 4.",
+      "√ = square root. √25 = 5.",
+      "² = square. 3² = 9."
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Square every gradient, add them and take the square root."
+    }
+   ]
+  },
+  {
+   "t": "Formula explanation",
+   "p": "One line for each symbol, with the lesson numbers.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Open each symbol",
+    ""
+   ],
+   "m": [
+    "5",
+    "1",
+    "(0.6, 0.8)"
+   ],
+   "src": "‖g‖ = gradient norm (read as: norm of g).",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "‖g‖",
+      "n": "gradient norm",
+      "r": "norm of g",
+      "d": "The overall length of all the gradients together. For gradients 3 and 4, ‖g‖ = 5. A huge norm warns of exploding training"
+     },
+     {
+      "s": "g₁",
+      "n": "first gradient",
+      "r": "g-one",
+      "d": "The gradient of the first weight. Here 3"
+     },
+     {
+      "s": "g₂",
+      "n": "second gradient",
+      "r": "g-two",
+      "d": "The gradient of the second weight. Here 4"
+     },
+     {
+      "s": "√",
+      "n": "square root",
+      "r": "root",
+      "d": "The number that gives the original when multiplied by itself. √25 = 5"
+     },
+     {
+      "s": "²",
+      "n": "square",
+      "d": "A number times itself, so negative gradients count too. 3² = 9 and 4² = 16"
+     },
+     {
+      "s": "factor",
+      "n": "clipping factor",
+      "d": "max norm ÷ ‖g‖. Every gradient is multiplied by this when the norm is too big. With max norm 1: 1 ÷ 5 = 0.2, so (3, 4) becomes (0.6, 0.8)"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "‖g‖ = gradient norm (read as: norm of g). The overall length of all the gradients together. For gradients 3 and 4, ‖g‖ = 5. A huge norm warns of exploding training",
+      "g₁ = first gradient (read as: g-one). The gradient of the first weight. Here 3",
+      "g₂ = second gradient (read as: g-two). The gradient of the second weight. Here 4",
+      "√ = square root (read as: root). The number that gives the original when multiplied by itself. √25 = 5",
+      "² = square. A number times itself, so negative gradients count too. 3² = 9 and 4² = 16",
+      "factor = clipping factor. max norm ÷ ‖g‖. Every gradient is multiplied by this when the norm is too big. With max norm 1: 1 ÷ 5 = 0.2, so (3, 4) becomes (0.6, 0.8)"
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Square every gradient, add them and take the square root."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Expected start loss for 2 classes?",
+   "o": [
+    "0",
+    "2.30",
+    "0.69",
+    "10"
+   ],
+   "ok": 2,
+   "why": "ln 2 = 0.69."
+  },
+  {
+   "q": "A net cannot overfit 8 examples. This suggests",
+   "o": [
+    "perfect training",
+    "a fast GPU",
+    "too much data",
+    "a bug or wrong step size"
+   ],
+   "ok": 3,
+   "why": "It should memorise 8."
+  },
+  {
+   "q": "Gradient (3, 4) has norm",
+   "o": [
+    "5",
+    "12",
+    "1",
+    "7"
+   ],
+   "ok": 0,
+   "why": "√(9 + 16) = 5."
+  }
+ ]
+}

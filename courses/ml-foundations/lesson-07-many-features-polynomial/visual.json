@@ -1,0 +1,1464 @@
+{
+ "t": "Many Features and Polynomial Regression",
+ "sub": "More features, and curves",
+ "min": 18,
+ "learn": [
+  "One weight per feature",
+  "Prediction with many features",
+  "Adding x² to bend the line"
+ ],
+ "ml": [
+  "Features",
+  "Weights",
+  "Curve"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "d",
+   "More than on",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "m",
+   "One weight p",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "cross",
+   "Predicting w",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "boom",
+   "When a line",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "a",
+   "Adding x² as",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "trophy",
+   "Line versus",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "More than one feature",
+   "p": "Real problems have many features, and the model can use all of them.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A house price depends on the size, but also on the age of the house, the area, the floor and more.",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Houses with two features",
+      "cols": [
+       "house",
+       "size",
+       "age",
+       "price"
+      ],
+      "rows": [
+       [
+        "1",
+        "6",
+        "20",
+        "28"
+       ],
+       [
+        "2",
+        "9",
+        "5",
+        "41"
+       ],
+       [
+        "3",
+        "11",
+        "15",
+        "44"
+       ],
+       [
+        "4",
+        "14",
+        "8",
+        "51"
+       ],
+       [
+        "5",
+        "16",
+        "12",
+        "57"
+       ],
+       [
+        "6",
+        "19",
+        "3",
+        "67"
+       ],
+       [
+        "7",
+        "22",
+        "10",
+        "74"
+       ],
+       [
+        "8",
+        "25",
+        "6",
+        "80"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Why add features",
+     "p": "A house price depends on the size, but also on the age of the house, the area, the floor and more. Adding a useful feature gives the model more to work with."
+    },
+    {
+     "h": "The new table",
+     "p": "Here each house has two features: its size and its age in years. The label is still the price."
+    }
+   ],
+   "on": [
+    "b0"
+   ],
+   "ed": []
+  },
+  {
+   "t": "One weight per feature",
+   "p": "Each feature gets its own weight.",
+   "m": [
+    "2.57",
+    "−0.25",
+    "18.51"
+   ],
+   "src": "With two features the model is: prediction = w₁ × size + w₂ × age + b.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "size × w₁",
+     "age × w₂",
+     "+ b",
+     "prediction"
+    ]
+   },
+   "deep": [
+    {
+     "h": "The model",
+     "p": "With two features the model is: prediction = w₁ × size + w₂ × age + b. There is one weight for each feature and one intercept b."
+    },
+    {
+     "h": "Fitted values",
+     "p": "For these houses the best weights are w₁ = 2.57, w₂ = −0.25 and b = 18.51."
+    },
+    {
+     "h": "Reading the weights",
+     "li": [
+      "w₁ = 2.57: each extra 100 square feet adds about 2.57 lakh, with the age kept the same",
+      "w₂ = −0.25: each extra year of age changes the price by −0.25 lakh, with the size kept the same"
+     ]
+    }
+   ],
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "Predicting with two features",
+   "p": "Multiply each feature by its weight and add everything.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A house of size 20 and age 10: prediction = 2.57 × 20 + (−0.25) × 10 + 18.51 = 51.4 + (−2.5) + 18.51 = 67.41 lakh.",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Prediction for size 20 and age 10",
+      "cols": [
+       "term",
+       "value"
+      ],
+      "rows": [
+       [
+        "w₁ × size",
+        "2.57 × 20 = 51.4"
+       ],
+       [
+        "w₂ × age",
+        "−0.25 × 10 = −2.5"
+       ],
+       [
+        "b",
+        "18.51"
+       ],
+       [
+        "prediction",
+        "67.41"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "A new house",
+     "p": "A house of size 20 and age 10: prediction = 2.57 × 20 + (−0.25) × 10 + 18.51 = 51.4 + (−2.5) + 18.51 = 67.41 lakh."
+    },
+    {
+     "h": "The sign of a weight",
+     "p": "A negative weight, like the one for age, means the prediction goes down as that feature goes up. That agrees with common sense: older houses cost less."
+    }
+   ],
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "When a line is not enough",
+   "p": "Sometimes the pattern bends.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "In another market the price grows quickly for small houses and more slowly for large ones.",
+   "viz": {
+    "k": "scatter",
+    "xl": "House size (100 sq ft)",
+    "yl": "Price (lakh)",
+    "x": [
+     4,
+     26
+    ],
+    "y": [
+     0,
+     100
+    ],
+    "pts": [
+     [
+      6.0,
+      51.0
+     ],
+     [
+      9.0,
+      63.0
+     ],
+     [
+      11.0,
+      75.0
+     ],
+     [
+      14.0,
+      88.0
+     ],
+     [
+      16.0,
+      92.0
+     ],
+     [
+      19.0,
+      103.0
+     ],
+     [
+      22.0,
+      106.0
+     ],
+     [
+      25.0,
+      113.0
+     ]
+    ],
+    "lines": [
+     {
+      "p": [
+       [
+        5.0,
+        52.896
+       ],
+       [
+        5.356,
+        54.058
+       ],
+       [
+        5.712,
+        55.221
+       ],
+       [
+        6.068,
+        56.383
+       ],
+       [
+        6.424,
+        57.546
+       ],
+       [
+        6.78,
+        58.709
+       ],
+       [
+        7.136,
+        59.871
+       ],
+       [
+        7.492,
+        61.034
+       ],
+       [
+        7.847,
+        62.196
+       ],
+       [
+        8.203,
+        63.359
+       ],
+       [
+        8.559,
+        64.521
+       ],
+       [
+        8.915,
+        65.684
+       ],
+       [
+        9.271,
+        66.847
+       ],
+       [
+        9.627,
+        68.009
+       ],
+       [
+        9.983,
+        69.172
+       ],
+       [
+        10.339,
+        70.334
+       ],
+       [
+        10.695,
+        71.497
+       ],
+       [
+        11.051,
+        72.659
+       ],
+       [
+        11.407,
+        73.822
+       ],
+       [
+        11.763,
+        74.985
+       ],
+       [
+        12.119,
+        76.147
+       ],
+       [
+        12.475,
+        77.31
+       ],
+       [
+        12.831,
+        78.472
+       ],
+       [
+        13.186,
+        79.635
+       ],
+       [
+        13.542,
+        80.797
+       ],
+       [
+        13.898,
+        81.96
+       ],
+       [
+        14.254,
+        83.123
+       ],
+       [
+        14.61,
+        84.285
+       ],
+       [
+        14.966,
+        85.448
+       ],
+       [
+        15.322,
+        86.61
+       ],
+       [
+        15.678,
+        87.773
+       ],
+       [
+        16.034,
+        88.935
+       ],
+       [
+        16.39,
+        90.098
+       ],
+       [
+        16.746,
+        91.261
+       ],
+       [
+        17.102,
+        92.423
+       ],
+       [
+        17.458,
+        93.586
+       ],
+       [
+        17.814,
+        94.748
+       ],
+       [
+        18.169,
+        95.911
+       ],
+       [
+        18.525,
+        97.073
+       ],
+       [
+        18.881,
+        98.236
+       ],
+       [
+        19.237,
+        99.399
+       ],
+       [
+        19.593,
+        100.561
+       ],
+       [
+        19.949,
+        101.724
+       ],
+       [
+        20.305,
+        102.886
+       ],
+       [
+        20.661,
+        104.049
+       ],
+       [
+        21.017,
+        105.211
+       ],
+       [
+        21.373,
+        106.374
+       ],
+       [
+        21.729,
+        107.537
+       ],
+       [
+        22.085,
+        108.699
+       ],
+       [
+        22.441,
+        109.862
+       ],
+       [
+        22.797,
+        111.024
+       ],
+       [
+        23.153,
+        112.187
+       ],
+       [
+        23.508,
+        113.349
+       ],
+       [
+        23.864,
+        114.512
+       ],
+       [
+        24.22,
+        115.675
+       ],
+       [
+        24.576,
+        116.837
+       ],
+       [
+        24.932,
+        118.0
+       ],
+       [
+        25.288,
+        119.162
+       ],
+       [
+        25.644,
+        120.325
+       ],
+       [
+        26.0,
+        121.487
+       ]
+      ],
+      "c": "bad",
+      "dash": true
+     }
+    ],
+    "note": "A line misses the bend"
+   },
+   "deep": [
+    {
+     "h": "A curved pattern",
+     "p": "In another market the price grows quickly for small houses and more slowly for large ones. The points curve, and no straight line follows them."
+    },
+    {
+     "h": "The straight line",
+     "p": "The best straight line leaves a systematic gap: it is too high at both ends and too low in the middle."
+    }
+   ],
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "Adding x² as a new feature",
+   "p": "Squaring a feature gives the model a way to bend.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Create a new column that holds the size squared.",
+   "viz": {
+    "k": "scatter",
+    "xl": "House size (100 sq ft)",
+    "yl": "Price (lakh)",
+    "x": [
+     4,
+     26
+    ],
+    "y": [
+     0,
+     100
+    ],
+    "pts": [
+     [
+      6.0,
+      51.0
+     ],
+     [
+      9.0,
+      63.0
+     ],
+     [
+      11.0,
+      75.0
+     ],
+     [
+      14.0,
+      88.0
+     ],
+     [
+      16.0,
+      92.0
+     ],
+     [
+      19.0,
+      103.0
+     ],
+     [
+      22.0,
+      106.0
+     ],
+     [
+      25.0,
+      113.0
+     ]
+    ],
+    "lines": [
+     {
+      "p": [
+       [
+        5.0,
+        52.896
+       ],
+       [
+        5.356,
+        54.058
+       ],
+       [
+        5.712,
+        55.221
+       ],
+       [
+        6.068,
+        56.383
+       ],
+       [
+        6.424,
+        57.546
+       ],
+       [
+        6.78,
+        58.709
+       ],
+       [
+        7.136,
+        59.871
+       ],
+       [
+        7.492,
+        61.034
+       ],
+       [
+        7.847,
+        62.196
+       ],
+       [
+        8.203,
+        63.359
+       ],
+       [
+        8.559,
+        64.521
+       ],
+       [
+        8.915,
+        65.684
+       ],
+       [
+        9.271,
+        66.847
+       ],
+       [
+        9.627,
+        68.009
+       ],
+       [
+        9.983,
+        69.172
+       ],
+       [
+        10.339,
+        70.334
+       ],
+       [
+        10.695,
+        71.497
+       ],
+       [
+        11.051,
+        72.659
+       ],
+       [
+        11.407,
+        73.822
+       ],
+       [
+        11.763,
+        74.985
+       ],
+       [
+        12.119,
+        76.147
+       ],
+       [
+        12.475,
+        77.31
+       ],
+       [
+        12.831,
+        78.472
+       ],
+       [
+        13.186,
+        79.635
+       ],
+       [
+        13.542,
+        80.797
+       ],
+       [
+        13.898,
+        81.96
+       ],
+       [
+        14.254,
+        83.123
+       ],
+       [
+        14.61,
+        84.285
+       ],
+       [
+        14.966,
+        85.448
+       ],
+       [
+        15.322,
+        86.61
+       ],
+       [
+        15.678,
+        87.773
+       ],
+       [
+        16.034,
+        88.935
+       ],
+       [
+        16.39,
+        90.098
+       ],
+       [
+        16.746,
+        91.261
+       ],
+       [
+        17.102,
+        92.423
+       ],
+       [
+        17.458,
+        93.586
+       ],
+       [
+        17.814,
+        94.748
+       ],
+       [
+        18.169,
+        95.911
+       ],
+       [
+        18.525,
+        97.073
+       ],
+       [
+        18.881,
+        98.236
+       ],
+       [
+        19.237,
+        99.399
+       ],
+       [
+        19.593,
+        100.561
+       ],
+       [
+        19.949,
+        101.724
+       ],
+       [
+        20.305,
+        102.886
+       ],
+       [
+        20.661,
+        104.049
+       ],
+       [
+        21.017,
+        105.211
+       ],
+       [
+        21.373,
+        106.374
+       ],
+       [
+        21.729,
+        107.537
+       ],
+       [
+        22.085,
+        108.699
+       ],
+       [
+        22.441,
+        109.862
+       ],
+       [
+        22.797,
+        111.024
+       ],
+       [
+        23.153,
+        112.187
+       ],
+       [
+        23.508,
+        113.349
+       ],
+       [
+        23.864,
+        114.512
+       ],
+       [
+        24.22,
+        115.675
+       ],
+       [
+        24.576,
+        116.837
+       ],
+       [
+        24.932,
+        118.0
+       ],
+       [
+        25.288,
+        119.162
+       ],
+       [
+        25.644,
+        120.325
+       ],
+       [
+        26.0,
+        121.487
+       ]
+      ],
+      "c": "bad",
+      "dash": true
+     },
+     {
+      "p": [
+       [
+        5.0,
+        44.505
+       ],
+       [
+        5.356,
+        46.509
+       ],
+       [
+        5.712,
+        48.484
+       ],
+       [
+        6.068,
+        50.43
+       ],
+       [
+        6.424,
+        52.347
+       ],
+       [
+        6.78,
+        54.236
+       ],
+       [
+        7.136,
+        56.095
+       ],
+       [
+        7.492,
+        57.926
+       ],
+       [
+        7.847,
+        59.727
+       ],
+       [
+        8.203,
+        61.5
+       ],
+       [
+        8.559,
+        63.244
+       ],
+       [
+        8.915,
+        64.959
+       ],
+       [
+        9.271,
+        66.645
+       ],
+       [
+        9.627,
+        68.302
+       ],
+       [
+        9.983,
+        69.93
+       ],
+       [
+        10.339,
+        71.53
+       ],
+       [
+        10.695,
+        73.1
+       ],
+       [
+        11.051,
+        74.642
+       ],
+       [
+        11.407,
+        76.154
+       ],
+       [
+        11.763,
+        77.638
+       ],
+       [
+        12.119,
+        79.093
+       ],
+       [
+        12.475,
+        80.519
+       ],
+       [
+        12.831,
+        81.916
+       ],
+       [
+        13.186,
+        83.284
+       ],
+       [
+        13.542,
+        84.623
+       ],
+       [
+        13.898,
+        85.933
+       ],
+       [
+        14.254,
+        87.215
+       ],
+       [
+        14.61,
+        88.467
+       ],
+       [
+        14.966,
+        89.691
+       ],
+       [
+        15.322,
+        90.885
+       ],
+       [
+        15.678,
+        92.051
+       ],
+       [
+        16.034,
+        93.188
+       ],
+       [
+        16.39,
+        94.296
+       ],
+       [
+        16.746,
+        95.375
+       ],
+       [
+        17.102,
+        96.425
+       ],
+       [
+        17.458,
+        97.446
+       ],
+       [
+        17.814,
+        98.439
+       ],
+       [
+        18.169,
+        99.402
+       ],
+       [
+        18.525,
+        100.336
+       ],
+       [
+        18.881,
+        101.242
+       ],
+       [
+        19.237,
+        102.119
+       ],
+       [
+        19.593,
+        102.967
+       ],
+       [
+        19.949,
+        103.786
+       ],
+       [
+        20.305,
+        104.576
+       ],
+       [
+        20.661,
+        105.337
+       ],
+       [
+        21.017,
+        106.069
+       ],
+       [
+        21.373,
+        106.772
+       ],
+       [
+        21.729,
+        107.447
+       ],
+       [
+        22.085,
+        108.092
+       ],
+       [
+        22.441,
+        108.709
+       ],
+       [
+        22.797,
+        109.296
+       ],
+       [
+        23.153,
+        109.855
+       ],
+       [
+        23.508,
+        110.385
+       ],
+       [
+        23.864,
+        110.886
+       ],
+       [
+        24.22,
+        111.358
+       ],
+       [
+        24.576,
+        111.801
+       ],
+       [
+        24.932,
+        112.215
+       ],
+       [
+        25.288,
+        112.601
+       ],
+       [
+        25.644,
+        112.957
+       ],
+       [
+        26.0,
+        113.285
+       ]
+      ],
+      "c": "good"
+     }
+    ],
+    "note": "The curve follows the points"
+   },
+   "deep": [
+    {
+     "h": "New feature",
+     "p": "Create a new column that holds the size squared. The model now has two features, x and x², and is still a linear model in its weights."
+    },
+    {
+     "h": "The curve model",
+     "p": "prediction = w₁ × x + w₂ × x² + b. This is polynomial regression of degree 2. Because x² grows faster than x, the line bends."
+    },
+    {
+     "h": "Degree",
+     "p": "Degree 3 would add x³, and so on. A higher degree bends more, but too much bending causes overfitting, the topic of lesson 9."
+    }
+   ],
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Line versus curve",
+   "p": "The curve has a much lower error on this data.",
+   "m": [
+    "-",
+    "-",
+    "2.17"
+   ],
+   "src": "The training MSE of the straight line is 17.15.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "Straight line",
+      "v": [
+       {
+        "n": "MSE",
+        "v": 17.147500000000022,
+        "c": "bad"
+       }
+      ]
+     },
+     {
+      "l": "Degree 2 curve",
+      "v": [
+       {
+        "n": "MSE",
+        "v": 2.172500000000005,
+        "c": "good"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Compare",
+     "p": "The training MSE of the straight line is 17.15. For the degree 2 curve it is 2.17."
+    },
+    {
+     "h": "Where it is used",
+     "p": "Several features and polynomial terms are used for pricing, demand forecasts and any problem where more than one thing matters."
+    }
+   ],
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Formulas",
+   "p": "Many features, and a squared feature.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "prediction = w₁x₁ + w₂x₂ + … + b = Σ wⱼxⱼ + b",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "prediction",
+      "rhs": "Σ wⱼ × xⱼ + b",
+      "note": "many features"
+     },
+     {
+      "lhs": "prediction",
+      "rhs": "w₁ × x + w₂ × x² + b",
+      "note": "polynomial, degree 2"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Many features",
+     "p": "prediction = w₁x₁ + w₂x₂ + … + b = Σ wⱼxⱼ + b"
+    },
+    {
+     "h": "Polynomial of degree 2",
+     "p": "prediction = w₁x + w₂x² + b"
+    },
+    {
+     "h": "How to read it",
+     "li": [
+      "Multiply every feature by its weight",
+      "Add the products",
+      "Add b"
+     ]
+    }
+   ],
+   "on": [
+    "b5"
+   ],
+   "ed": []
+  },
+  {
+   "t": "Symbol guide",
+   "p": "Read this only if some symbols are unclear.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "x₁, x₂ = features (read as: x-one, x-two).",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "x₁, x₂",
+      "n": "features",
+      "r": "x-one, x-two",
+      "d": "Different features of one house. x₁ = size = 20, x₂ = age = 10"
+     },
+     {
+      "s": "w₁, w₂",
+      "n": "weights",
+      "r": "w-one, w-two",
+      "d": "One weight per feature. w₁ = 2.57, w₂ = −0.25"
+     },
+     {
+      "s": "b",
+      "n": "intercept",
+      "d": "The constant added at the end. b = 18.51"
+     },
+     {
+      "s": "j",
+      "n": "index",
+      "d": "Which feature we mean: j = 1 is the size, j = 2 is the age"
+     },
+     {
+      "s": "Σ",
+      "n": "summation",
+      "r": "sigma",
+      "d": "Add up the terms for j from 1 to the number of features"
+     },
+     {
+      "s": "x²",
+      "n": "square of x",
+      "r": "x squared",
+      "d": "x multiplied by itself. For size 20: 20 × 20 = 400"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Symbols",
+     "li": [
+      "x₁, x₂ = features (read as: x-one, x-two). Different features of one house. x₁ = size = 20, x₂ = age = 10",
+      "w₁, w₂ = weights (read as: w-one, w-two). One weight per feature. w₁ = 2.57, w₂ = −0.25",
+      "b = intercept. The constant added at the end. b = 18.51",
+      "j = index. Which feature we mean: j = 1 is the size, j = 2 is the age",
+      "Σ = summation (read as: sigma). Add up the terms for j from 1 to the number of features",
+      "x² = square of x (read as: x squared). x multiplied by itself. For size 20: 20 × 20 = 400"
+     ]
+    }
+   ],
+   "on": [
+    "b5"
+   ],
+   "ed": []
+  },
+  {
+   "t": "Worked prediction and curve",
+   "p": "A prediction by hand, then the squared feature.",
+   "m": [
+    "2.57",
+    "−0.25",
+    "67.41"
+   ],
+   "src": "Features: size 20, age 10",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "First 4 houses of the curved data",
+      "cols": [
+       "size",
+       "size²",
+       "price",
+       "line",
+       "curve"
+      ],
+      "rows": [
+       [
+        "6",
+        "36",
+        "51",
+        "56.16",
+        "50.06"
+       ],
+       [
+        "9",
+        "81",
+        "63",
+        "65.96",
+        "65.36"
+       ],
+       [
+        "11",
+        "121",
+        "75",
+        "72.49",
+        "74.42"
+       ],
+       [
+        "14",
+        "196",
+        "88",
+        "82.29",
+        "86.3"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Prediction by hand",
+     "li": [
+      "Features: size 20, age 10",
+      "w₁ × x₁ = 2.57 × 20 = 51.4",
+      "w₂ × x₂ = −0.25 × 10 = −2.5",
+      "Add b: 51.4 + (−2.5) + 18.51 = 67.41"
+     ]
+    },
+    {
+     "h": "The squared column",
+     "p": "For the curve model every house gets one extra column, x². For size 6 it is 36, for size 9 it is 81, for size 11 it is 121 and for size 14 it is 196."
+    },
+    {
+     "h": "Errors",
+     "p": "On the curved data the line has MSE 17.15 and the curve has MSE 2.17, computed as in lesson 5."
+    }
+   ],
+   "on": [
+    "b5"
+   ],
+   "ed": []
+  }
+ ],
+ "Q": [
+  {
+   "q": "A model is: prediction = 2 × x₁ + 3 × x₂ + 1. For x₁ = 4 and x₂ = 5 what is the prediction?",
+   "o": [
+    "15",
+    "24",
+    "21",
+    "9"
+   ],
+   "ok": 1,
+   "why": "2 × 4 + 3 × 5 + 1 = 8 + 15 + 1 = 24."
+  },
+  {
+   "q": "What does a negative weight mean?",
+   "o": [
+    "The feature is ignored",
+    "The prediction falls as the feature grows",
+    "The model is broken",
+    "The intercept is negative"
+   ],
+   "ok": 1,
+   "why": "Negative weight: bigger feature, smaller prediction."
+  },
+  {
+   "q": "Why add an x² feature?",
+   "o": [
+    "To make the data smaller",
+    "To let the model bend",
+    "To remove the intercept",
+    "To add more houses"
+   ],
+   "ok": 1,
+   "why": "x² lets a linear model fit a curve."
+  }
+ ]
+}

@@ -1,0 +1,2 @@
+SAMPLE DATA (made up)
+New joiner: day 1 laptop (IT), day 2 policies (HR), day 3 team intro (lead).

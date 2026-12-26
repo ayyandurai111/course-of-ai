@@ -102,10 +102,10 @@ const PRIVACY: Section[] = [
     title: "Payments",
     body: (
       <p>
-        When you buy a course, the payment is handled by Razorpay. They collect
-        your card, UPI or bank details. We never see or store them. We keep a
-        record of each payment (the course, the amount, the date and the payment
-        ID) so we can give you a receipt and answer problems.
+        When you subscribe to a plan, the payment is handled by Razorpay. They
+        collect your card, UPI or bank details. We never see or store them. We
+        keep a record of each payment (the plan, the amount, the date and the
+        payment ID) so we can give you a receipt and answer problems.
       </p>
     ),
   },
@@ -263,10 +263,10 @@ const REFUND: Section[] = [
     title: "No refunds",
     body: (
       <p>
-        All sales are final. When you pay for a course, you get the digital
+        All sales are final. When you pay for a plan, you get the digital
         lessons straight away, so we do not give refunds or take cancellations
-        after payment. Please read the course page and the lesson list carefully
-        before you buy.
+        after payment. Please read what the plan includes carefully before you
+        subscribe.
       </p>
     ),
   },
@@ -336,7 +336,7 @@ const COPY: Record<
   },
   refund: {
     title: "Refund Policy",
-    intro: `This page explains what happens to your money when you buy a course on ${SITE_NAME}. Please read it before you pay.`,
+    intro: `This page explains what happens to your money when you subscribe to a plan on ${SITE_NAME}. Please read it before you pay.`,
     sections: REFUND,
   },
   terms: {

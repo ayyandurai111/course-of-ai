@@ -1,0 +1,14 @@
+SAMPLE DATA (made up). Twelve customer comments, names removed.
+
+1. "I keep it on my desk and refill it three times before lunch."
+2. "The lid leaks when it is in my bag with my laptop."
+3. "Great for the gym, but it does not fit my bike's bottle holder."
+4. "My daughter takes it to school. She loves the sand colour."
+5. "I wish it was a bit smaller for my lunch bag."
+6. "Our whole team ordered one. We stopped using paper cups."
+7. "Hard to clean the inside with a normal brush."
+8. "I run in the morning. It is light enough, which I did not expect."
+9. "The lid took me a minute to learn, then it was fine."
+10. "I use it on the train every day. The bag pocket is a tight fit."
+11. "Bought one for my son's football team. Two of them lost the lid."
+12. "I like that my desk looks tidier now. No more plastic bottles."

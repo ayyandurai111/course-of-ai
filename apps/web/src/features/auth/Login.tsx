@@ -13,10 +13,11 @@ export default function Login() {
         <span className="shape shape-green" />
         <span className="shape shape-orange" />
         <img
-          src="/images/login-welcome.png"
+          src="/images/login-welcome.webp"
           alt=""
           width="720"
           height="847"
+          decoding="async"
           onError={(e) => (e.currentTarget.style.display = "none")}
         />
       </div>

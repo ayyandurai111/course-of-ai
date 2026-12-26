@@ -1,0 +1,595 @@
+{
+ "t": "Fairness and Bias",
+ "sub": "Comparing outcomes between groups",
+ "min": 12,
+ "learn": [
+  "Sources of bias",
+  "Selection rate",
+  "Equal opportunity"
+ ],
+ "ml": [
+  "Rate A",
+  "Rate B",
+  "Gap"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "d",
+   "Sources",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "lock",
+   "Proxy",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "a",
+   "Rates",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "o",
+   "Qualified",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "star",
+   "Used",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "a",
+   "Calculate",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "Where bias comes from",
+   "p": "Bias here means a model that systematically disadvantages a group.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Data carries history",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Bias here means a model that systematically disadvantages a group.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Past decisions",
+     "Training data",
+     "Model",
+     "Same pattern again"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where bias comes from",
+     "p": "Bias here means a model that systematically disadvantages a group. It can come from past decisions in the data, from too few examples of a group, or from a target that measures the wrong thing."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "Removing the column is not enough",
+   "p": "Deleting a sensitive column does not remove bias.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Other columns leak it",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Deleting a sensitive column does not remove bias.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Hidden column",
+      "l": [
+       "Group removed"
+      ],
+      "a": "Still biased",
+      "c": "yel"
+     },
+     {
+      "h": "Proxy",
+      "l": [
+       "Postcode, school"
+      ],
+      "a": "Carries it",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Removing the column is not enough",
+     "p": "Deleting a sensitive column does not remove bias. Other columns such as postcode can stand in for it, and we need the group label to measure the problem."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "Selection rate",
+   "p": "The selection rate is the share of a group that gets a yes.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "60 against 30",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "The selection rate is the share of a group that gets a yes.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "Group A",
+      "v": [
+       {
+        "n": "approved %",
+        "v": 60,
+        "c": "good"
+       }
+      ]
+     },
+     {
+      "l": "Group B",
+      "v": [
+       {
+        "n": "approved %",
+        "v": 30,
+        "c": "bad"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Selection rate",
+     "p": "The selection rate is the share of a group that gets a yes. A loan model approves 60 of 100 applicants in group A and 30 of 100 in group B."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "Equal opportunity",
+   "p": "Equal opportunity compares only the people who should get a yes.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "80 against 50",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Equal opportunity compares only the people who should get a yes.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "Qualified A",
+      "v": [
+       {
+        "n": "approved %",
+        "v": 80,
+        "c": "good"
+       }
+      ]
+     },
+     {
+      "l": "Qualified B",
+      "v": [
+       {
+        "n": "approved %",
+        "v": 50,
+        "c": "bad"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Equal opportunity",
+     "p": "Equal opportunity compares only the people who should get a yes. In group A 56 of 70 qualified people are approved, and in group B 25 of 50, which is 80 and 50 percent. Several fairness measures exist, and they usually cannot all be satisfied at once."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "Fairness checks are used in lending, hiring, insurance and health, followed by a human decision about what is acceptable.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "Check, fix, recheck",
+    ""
+   ],
+   "m": [
+    "0.6",
+    "0.3",
+    "0.5"
+   ],
+   "src": "Fairness checks are used in lending, hiring, insurance and health, followed by a human decision about what is acceptable.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Pick the measure",
+     "Compute per group",
+     "Find the cause",
+     "Fix and recheck"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "Fairness checks are used in lending, hiring, insurance and health, followed by a human decision about what is acceptable."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Selection rates",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "0.6",
+    "0.3",
+    "0.5"
+   ],
+   "src": "Group A: 60 ÷ 100 = 0.6",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "All applicants",
+      "cols": [
+       "group",
+       "approved",
+       "total",
+       "rate"
+      ],
+      "rows": [
+       [
+        "A",
+        60,
+        100,
+        "0.6"
+       ],
+       [
+        "B",
+        30,
+        100,
+        "0.3"
+       ]
+      ],
+      "foot": "DI = 0.5"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Selection rates",
+     "li": [
+      "Group A: 60 ÷ 100 = 0.6",
+      "Group B: 30 ÷ 100 = 0.3",
+      "Difference: 0.6 − 0.3 = 0.3, which is 30 points",
+      "Ratio: 0.3 ÷ 0.6 = 0.5, below 0.8"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Qualified applicants only",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "0.6",
+    "0.3",
+    "0.5"
+   ],
+   "src": "Group A: 56 ÷ 70 = 0.8",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Qualified",
+      "cols": [
+       "group",
+       "approved",
+       "qualified",
+       "rate"
+      ],
+      "rows": [
+       [
+        "A",
+        56,
+        70,
+        "0.8"
+       ],
+       [
+        "B",
+        25,
+        50,
+        "0.5"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Qualified applicants only",
+     "li": [
+      "Group A: 56 ÷ 70 = 0.8",
+      "Group B: 25 ÷ 50 = 0.5",
+      "Gap: 0.8 − 0.5 = 0.3",
+      "Qualified people in group B are approved less often"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The formula",
+   "p": "Divide the selection rate of one group by the rate of the other.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "One line, same steps",
+    ""
+   ],
+   "m": [
+    "0.6",
+    "0.3",
+    "0.5"
+   ],
+   "src": "DI = SR of B ÷ SR of A.",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "DI",
+      "rhs": "SR of B ÷ SR of A"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "DI = disparate impact ratio. Here 0.5. US hiring guidance uses 0.8 as a warning line, a rule of thumb rather than proof.",
+      "SR = selection rate. Approved ÷ applicants.",
+      "A = reference group. Rate 0.6.",
+      "B = compared group. Rate 0.3.",
+      "÷ = divide. 0.3 ÷ 0.6 = 0.5."
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Divide the selection rate of one group by the rate of the other. A value of 1 means equal rates."
+    }
+   ]
+  },
+  {
+   "t": "Formula explanation",
+   "p": "One line for each symbol, with the lesson numbers.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Open each symbol",
+    ""
+   ],
+   "m": [
+    "0.6",
+    "0.3",
+    "0.5"
+   ],
+   "src": "DI = disparate impact ratio (read as: D I).",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "DI",
+      "n": "disparate impact ratio",
+      "r": "D I",
+      "d": "The selection rate of one group divided by the rate of the other. 1 means equal rates. Here DI = 0.5. US hiring guidance treats 0.8 as a warning line, a rule of thumb and not proof"
+     },
+     {
+      "s": "SR",
+      "n": "selection rate",
+      "r": "S R",
+      "d": "The share of applicants who are approved: approved ÷ applicants. Group A: 60 ÷ 100 = 0.6"
+     },
+     {
+      "s": "A",
+      "n": "reference group",
+      "d": "The group we compare against. Its selection rate is 0.6"
+     },
+     {
+      "s": "B",
+      "n": "compared group",
+      "d": "The group we are checking. Its selection rate is 0.3"
+     },
+     {
+      "s": "÷",
+      "n": "divide",
+      "d": "SR of B ÷ SR of A compares the two rates as a ratio. 0.3 ÷ 0.6 = 0.5"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "DI = disparate impact ratio (read as: D I). The selection rate of one group divided by the rate of the other. 1 means equal rates. Here DI = 0.5. US hiring guidance treats 0.8 as a warning line, a rule of thumb and not proof",
+      "SR = selection rate (read as: S R). The share of applicants who are approved: approved ÷ applicants. Group A: 60 ÷ 100 = 0.6",
+      "A = reference group. The group we compare against. Its selection rate is 0.6",
+      "B = compared group. The group we are checking. Its selection rate is 0.3",
+      "÷ = divide. SR of B ÷ SR of A compares the two rates as a ratio. 0.3 ÷ 0.6 = 0.5"
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Divide the selection rate of one group by the rate of the other. A value of 1 means equal rates."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "30 of 100 approved in B and 60 of 100 in A. Ratio B to A?",
+   "o": [
+    "30",
+    "0.9",
+    "2",
+    "0.5"
+   ],
+   "ok": 3,
+   "why": "30 ÷ 60 = 0.5."
+  },
+  {
+   "q": "Which group of people does equal opportunity compare?",
+   "o": [
+    "Qualified applicants",
+    "Rejected only",
+    "Staff",
+    "All applicants"
+   ],
+   "ok": 0,
+   "why": "It compares true positive rates."
+  },
+  {
+   "q": "Does dropping the sensitive column guarantee fairness?",
+   "o": [
+    "Yes",
+    "No, proxies remain",
+    "Only with more data",
+    "Only for small models"
+   ],
+   "ok": 1,
+   "why": "Other columns can carry the same signal."
+  }
+ ]
+}

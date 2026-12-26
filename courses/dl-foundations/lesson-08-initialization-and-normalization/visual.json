@@ -1,0 +1,547 @@
+{
+ "t": "Initialization and Normalization",
+ "sub": "Keeping numbers in a healthy range",
+ "min": 12,
+ "learn": [
+  "Initialization",
+  "Batch norm",
+  "Layer norm"
+ ],
+ "ml": [
+  "Mean",
+  "Spread",
+  "Scaled"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "q",
+   "Start",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "a",
+   "Scale",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "m",
+   "Normalise",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "o",
+   "Two kinds",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "star",
+   "Used",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "a",
+   "Calculate",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "Why the start matters",
+   "p": "If all weights start equal, neurons in a layer compute the same thing and stay copies.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Random breaks the tie",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "If all weights start equal, neurons in a layer compute the same thing and stay copies.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "All equal",
+      "l": [
+       "Same output"
+      ],
+      "a": "Neurons stay copies",
+      "c": "yel"
+     },
+     {
+      "h": "Random",
+      "l": [
+       "Different"
+      ],
+      "a": "Each learns its own",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Why the start matters",
+     "p": "If all weights start equal, neurons in a layer compute the same thing and stay copies. So weights start as small random numbers."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "The right size",
+   "p": "Weights that are too large make signals grow layer by layer, and too small make them fade.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Variance 2 ÷ inputs",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Weights that are too large make signals grow layer by layer, and too small make them fade.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "n = 200",
+      "v": [
+       {
+        "n": "variance",
+        "v": 0.01,
+        "c": "good"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "The right size",
+     "p": "Weights that are too large make signals grow layer by layer, and too small make them fade. He initialization, used with ReLU, sets the variance to 2 divided by the number of inputs."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "Normalization",
+   "p": "Normalization rescales values to mean 0 and spread 1 inside the network.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Mean 0, spread 1",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Normalization rescales values to mean 0 and spread 1 inside the network.",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Normalise",
+      "cols": [
+       "before",
+       "after"
+      ],
+      "rows": [
+       [
+        10,
+        "-1.22"
+       ],
+       [
+        20,
+        "0"
+       ],
+       [
+        30,
+        "1.22"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Normalization",
+     "p": "Normalization rescales values to mean 0 and spread 1 inside the network. Values 10, 20 and 30 become −1.22, 0 and 1.22."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "Batch norm and layer norm",
+   "p": "Batch normalization computes the mean and spread across the examples of a batch, for each feature.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "Batch or layer",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Batch normalization computes the mean and spread across the examples of a batch, for each feature.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Batch norm",
+      "l": [
+       "Across examples"
+      ],
+      "a": "Common in CNNs",
+      "c": "yel"
+     },
+     {
+      "h": "Layer norm",
+      "l": [
+       "Within one example"
+      ],
+      "a": "Common in Transformers",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Batch norm and layer norm",
+     "p": "Batch normalization computes the mean and spread across the examples of a batch, for each feature. Layer normalization computes them across the features of one example. Learned scale and shift numbers let the network undo the change where useful."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "Good initialization and normalization are what let deep networks train steadily.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "Stable deep training",
+    ""
+   ],
+   "m": [
+    "20",
+    "8.16",
+    "−1.22 to 1.22"
+   ],
+   "src": "Good initialization and normalization are what let deep networks train steadily.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Good start",
+     "Normalise",
+     "Stable training"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "Good initialization and normalization are what let deep networks train steadily."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Normalise three values",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "20",
+    "8.16",
+    "−1.22 to 1.22"
+   ],
+   "src": "Mean = (10 + 20 + 30) ÷ 3 = 20",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Steps",
+      "cols": [
+       "x",
+       "x − μ",
+       "z"
+      ],
+      "rows": [
+       [
+        10,
+        -10,
+        "-1.22"
+       ],
+       [
+        20,
+        0,
+        "0"
+       ],
+       [
+        30,
+        10,
+        "1.22"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Normalise three values",
+     "li": [
+      "Mean = (10 + 20 + 30) ÷ 3 = 20",
+      "Squared gaps: 100, 0, 100",
+      "Variance = 200 ÷ 3 = 66.67, σ = 8.16",
+      "−10 ÷ 8.16 = −1.22, 0 ÷ 8.16 = 0, 10 ÷ 8.16 = 1.22",
+      "He start with 200 inputs: variance = 2 ÷ 200 = 0.01, spread 0.1"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The formula",
+   "p": "Subtract the mean and divide by the standard deviation.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "One line, same steps",
+    ""
+   ],
+   "m": [
+    "20",
+    "8.16",
+    "−1.22 to 1.22"
+   ],
+   "src": "z = (x − μ) ÷ σ.",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "z",
+      "rhs": "(x − μ) ÷ σ"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "z = normalised value. 1.22 for 30.",
+      "x = value. 30.",
+      "μ = mean. 20.",
+      "σ = standard deviation. 8.16."
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Subtract the mean and divide by the standard deviation."
+    }
+   ]
+  },
+  {
+   "t": "Formula explanation",
+   "p": "One line for each symbol, with the lesson numbers.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Open each symbol",
+    ""
+   ],
+   "m": [
+    "20",
+    "8.16",
+    "−1.22 to 1.22"
+   ],
+   "src": "z = normalised value (read as: zee).",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "z",
+      "n": "normalised value",
+      "r": "zee",
+      "d": "The value after normalising: how many standard deviations it lies from the mean. The value 30 becomes z = 1.22"
+     },
+     {
+      "s": "x",
+      "n": "value",
+      "d": "The number before normalising. Here x = 30"
+     },
+     {
+      "s": "μ",
+      "n": "mean",
+      "r": "mu",
+      "d": "The average of the values: (10 + 20 + 30) ÷ 3 = 20"
+     },
+     {
+      "s": "σ",
+      "n": "standard deviation",
+      "r": "sigma",
+      "d": "The typical distance from the mean: √(200 ÷ 3) = 8.16"
+     },
+     {
+      "s": "x − μ",
+      "n": "deviation from the mean",
+      "d": "How far a value is from the average. 30 − 20 = 10"
+     },
+     {
+      "s": "÷ σ",
+      "n": "divide by the spread",
+      "d": "Puts every column on the same scale, which keeps training stable. 10 ÷ 8.16 = 1.22"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "z = normalised value (read as: zee). The value after normalising: how many standard deviations it lies from the mean. The value 30 becomes z = 1.22",
+      "x = value. The number before normalising. Here x = 30",
+      "μ = mean (read as: mu). The average of the values: (10 + 20 + 30) ÷ 3 = 20",
+      "σ = standard deviation (read as: sigma). The typical distance from the mean: √(200 ÷ 3) = 8.16",
+      "x − μ = deviation from the mean. How far a value is from the average. 30 − 20 = 10",
+      "÷ σ = divide by the spread. Puts every column on the same scale, which keeps training stable. 10 ÷ 8.16 = 1.22"
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Subtract the mean and divide by the standard deviation."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Mean of 10, 20, 30?",
+   "o": [
+    "20",
+    "15",
+    "60",
+    "30"
+   ],
+   "ok": 0,
+   "why": "60 ÷ 3 = 20."
+  },
+  {
+   "q": "He variance for 100 inputs?",
+   "o": [
+    "0.5",
+    "0.02",
+    "2",
+    "100"
+   ],
+   "ok": 1,
+   "why": "2 ÷ 100 = 0.02."
+  },
+  {
+   "q": "Which norm does not depend on other examples in the batch?",
+   "o": [
+    "Neither",
+    "Batch norm",
+    "Layer norm",
+    "Both"
+   ],
+   "ok": 2,
+   "why": "It works inside one example."
+  }
+ ]
+}

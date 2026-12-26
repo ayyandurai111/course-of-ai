@@ -1,0 +1,468 @@
+{
+ "t": "Reading Campaign Performance",
+ "sub": "Define your measures first, give the AI your context, and check the data before you trust a recommendation.",
+ "min": 8,
+ "learn": [
+  "Define first: Your definitions first",
+  "Give context: Target and limits",
+  "Ask what to do: Actions, not history"
+ ],
+ "ml": [
+  "Data",
+  "Clarity",
+  "Risk"
+ ],
+ "N": {
+  "b0": [
+   100,
+   160,
+   "p",
+   "Define",
+   "yel"
+  ],
+  "b1": [
+   400,
+   60,
+   "d",
+   "Context",
+   "blue"
+  ],
+  "b2": [
+   400,
+   160,
+   "r",
+   "Decide",
+   "org"
+  ],
+  "b3": [
+   400,
+   260,
+   "lock",
+   "Check",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b0",
+   "b2"
+  ],
+  "e2": [
+   "b0",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Define first",
+   "p": "Write down how your team defines click-through rate, conversion rate and cost per result before the AI calculates anything.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Your definitions first",
+    ""
+   ],
+   "m": [
+    "Low",
+    "Low",
+    "High"
+   ],
+   "src": "Write down how your team defines click-through rate, conversion rate and cost per result before the AI calculates anything.",
+   "d": "Write down how your team defines click-through rate, conversion rate and cost per result before the AI calculates anything.",
+   "dsrc": [
+    "Write down how your team defines click-through rate, conversion rate and cost per result before the AI calculates anything."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "Kenji pastes the first month's numbers into a chat and asks which channel is best. The AI says email is cheapest and suggests moving half of Instagram's budget to it. It does not mention that Instagram's conversion numbers stop two days early, and it does not ask whether a list of 20,000 subscribers can take that much extra spend. The answer was fast and confident, and it was built on a gap and on a channel that cannot grow that way.",
+     "src": [
+      "Kenji pastes the first month's numbers into a chat and asks which channel is best. The AI says email is cheapest and suggests moving half of Instagram's budget to it. It does not mention that Instagram's conversion numbers stop two days early, and it does not ask whether a list of 20,000 subscribers can take that much extra spend. The answer was fast and confident, and it was built on a gap and on a channel that cannot grow that way."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "Context. The Claude Academy campaign-performance use case says to give Claude your current and target metrics, plus industry benchmarks, so its recommendations are useful.",
+      "Actions. The same page says to be explicit that you want actionable recommendations for next quarter, not only a historical summary."
+     ],
+     "src": [
+      "Context. The Claude Academy campaign-performance use case says to give Claude your current and target metrics, plus industry benchmarks, so its recommendations are useful.",
+      "Actions. The same page says to be explicit that you want actionable recommendations for next quarter, not only a historical summary."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Do one by hand. Cost per result is spend divided by conversions. Search ads: 960 divided by 72 is 13.33 euros. Do one yourself before you trust the AI's table.",
+      "Missing data has a direction. If conversions are missing, the number of results is too low, so cost per result looks too high. The true cost can only be equal or lower.",
+      "What a fix would need. Spend 900 euros and a target of 15 euros per result needs 60 conversions. You can only say whether a channel reaches that when the missing days arrive."
+     ],
+     "src": [
+      "Do one by hand. Cost per result is spend divided by conversions. Search ads: 960 divided by 72 is 13.33 euros. Do one yourself before you trust the AI's table.",
+      "Missing data has a direction. If conversions are missing, the number of results is too low, so cost per result looks too high. The true cost can only be equal or lower.",
+      "What a fix would need. Spend 900 euros and a target of 15 euros per result needs 60 conversions. You can only say whether a channel reaches that when the missing days arrive."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Give context",
+   "p": "Give your target, any benchmark and how much budget you are allowed to move.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Target and limits",
+    ""
+   ],
+   "m": [
+    "Some",
+    "Fair",
+    "Medium"
+   ],
+   "src": "Give your target, any benchmark and how much budget you are allowed to move.",
+   "d": "Give your target, any benchmark and how much budget you are allowed to move.",
+   "dsrc": [
+    "Give your target, any benchmark and how much budget you are allowed to move."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Benchmarks. It suggests Research for industry benchmarks, which returns a report with citations you can verify.",
+      "The real file. It tells you to open the actual spreadsheet, not just the chat preview, to see formulas and formatting."
+     ],
+     "src": [
+      "Benchmarks. It suggests Research for industry benchmarks, which returns a report with citations you can verify.",
+      "The real file. It tells you to open the actual spreadsheet, not just the chat preview, to see formulas and formatting."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Cheap is not scalable. A cheap channel may have a ceiling. An email list of 20,000 people has a fixed size, so extra spend may not find more buyers.",
+      "Do not fill gaps. Filling missing days with an average turns a guess into a number that looks like data."
+     ],
+     "src": [
+      "Cheap is not scalable. A cheap channel may have a ceiling. An email list of 20,000 people has a fixed size, so extra spend may not find more buyers.",
+      "Do not fill gaps. Filling missing days with an average turns a guess into a number that looks like data."
+     ]
+    },
+    {
+     "h": "The demo",
+     "li": [
+      "Weak: Which channel is best?",
+      "Strong: Analyze the table below. Use these definitions exactly: click-through rate is clicks divided by impressions, conversion rate is conversions divided by clicks, cost per result is spend divided by conversions. Our target cost per result is under 15 euros and we can move up to a quarter of the total budget. First list any missing or incomplete data and say which way each gap could push the numbers. Then tell me which channels work, where to move budget, whether each channel has room to grow, and what the data cannot explain. Do not fill missing values. At the end, show your work for one cost per result: the exact rows and columns.",
+      "What changed: The strong prompt fixes the definitions, adds the target and the limit, asks for gaps and their direction first, asks about room to grow, and demands one traced number."
+     ],
+     "src": [
+      "Weak: Which channel is best?",
+      "Strong: Analyze the table below. Use these definitions exactly: click-through rate is clicks divided by impressions, conversion rate is conversions divided by clicks, cost per result is spend divided by conversions. Our target cost per result is under 15 euros and we can move up to a quarter of the total budget. First list any missing or incomplete data and say which way each gap could push the numbers. Then tell me which channels work, where to move budget, whether each channel has room to grow, and what the data cannot explain. Do not fill missing values. At the end, show your work for one cost per result: the exact rows and columns.",
+      "What changed: The strong prompt fixes the definitions, adds the target and the limit, asks for gaps and their direction first, asks about room to grow, and demands one traced number."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Ask what to do",
+   "p": "Ask for actions for the next period, not only a summary of the past.",
+   "on": [
+    "b0",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Actions, not history",
+    ""
+   ],
+   "m": [
+    "Good",
+    "Clear",
+    "Lower"
+   ],
+   "src": "Ask for actions for the next period, not only a summary of the past.",
+   "d": "Ask for actions for the next period, not only a summary of the past.",
+   "dsrc": [
+    "Ask for actions for the next period, not only a summary of the past."
+   ],
+   "pk": [
+    "b0",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Messy data. It says Claude can work with messy data, so upload it as it is and spend your effort collecting from every channel.",
+      "A report skill. The Marketing plugin lists a /performance-report skill for a report with key metrics, trends, wins and misses, and prioritized recommendations."
+     ],
+     "src": [
+      "Messy data. It says Claude can work with messy data, so upload it as it is and spend your effort collecting from every channel.",
+      "A report skill. The Marketing plugin lists a /performance-report skill for a report with key metrics, trends, wins and misses, and prioritized recommendations."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Ask what it cannot explain. Ask the AI to say what the data cannot tell you. A good read ends with its limits.",
+      "Ask yourself. Does this table tell me what to do on Monday, or only what happened?"
+     ],
+     "src": [
+      "Ask what it cannot explain. Ask the AI to say what the data cannot tell you. A good read ends with its limits.",
+      "Ask yourself. Does this table tell me what to do on Monday, or only what happened?"
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Run the strong prompt on the sample table. Then repeat one cost per result by hand and compare it with the AI. Say in one sentence whether you would move any budget today, and why. Save the gap the AI found, its recommendation, your hand calculation and your sentence.",
+     "src": [
+      "Your turn: Run the strong prompt on the sample table. Then repeat one cost per result by hand and compare it with the AI. Say in one sentence whether you would move any budget today, and why. Paste the gap the AI found, its recommendation, your hand calculation and your sentence."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: Check the notes under the table. Which channel has a gap, and which way does it push the number? Which channel has a size limit?",
+     "src": [
+      "Hint if stuck: Check the notes under the table. Which channel has a gap, and which way does it push the number? Which channel has a size limit?"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Check the data",
+   "p": "Ask for missing or stale data first, then trace one important number back to its rows.",
+   "on": [
+    "b0",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Gaps first, then trace",
+    ""
+   ],
+   "m": [
+    "Strong",
+    "Clear",
+    "Low"
+   ],
+   "src": "Ask for missing or stale data first, then trace one important number back to its rows.",
+   "d": "Ask for missing or stale data first, then trace one important number back to its rows.",
+   "dsrc": [
+    "Ask for missing or stale data first, then trace one important number back to its rows."
+   ],
+   "pk": [
+    "b0",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Dashboard parts. The use case page shows an Excel dashboard with a campaign overview, a channel analysis and a budget model.",
+      "Samples are samples. The page says its sample results are illustrative, not benchmarks. Do not copy its numbers into your plan."
+     ],
+     "src": [
+      "Dashboard parts. The use case page shows an Excel dashboard with a campaign overview, a channel analysis and a budget model.",
+      "Samples are samples. The page says its sample results are illustrative, not benchmarks. Do not copy its numbers into your plan."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Red flags. Stop on a total that does not match its rows, a channel with fewer days than the others, a benchmark with no source, or advice with no limit on how much budget moves.",
+      "Common mistake. Moving budget because of one metric in one table."
+     ],
+     "src": [
+      "Red flags. Stop on a total that does not match its rows, a channel with fewer days than the others, a benchmark with no source, or advice with no limit on how much budget moves.",
+      "Common mistake. Moving budget because of one metric in one table."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "Definitions, target and limit were given",
+      "The AI listed the gap before its advice",
+      "One cost per result was repeated by hand",
+      "Your decision rests on complete data or says what is missing"
+     ],
+     "src": [
+      "Definitions, target and limit were given",
+      "The AI listed the gap before its advice",
+      "One cost per result was repeated by hand",
+      "Your decision rests on complete data or says what is missing"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: your performance read with your hand calculation.",
+     "src": [
+      "Keep in your work kit: your performance read with your hand calculation."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "What do you write before the AI calculates?",
+   "o": [
+    "Your definitions of the measures.",
+    "A poem",
+    "A new logo"
+   ],
+   "ok": 0,
+   "why": "Your definitions of the measures."
+  },
+  {
+   "q": "What do you ask for besides a summary?",
+   "o": [
+    "More colours",
+    "Actions for the next period.",
+    "Fewer links"
+   ],
+   "ok": 1,
+   "why": "Actions for the next period."
+  },
+  {
+   "q": "How do you test one number?",
+   "o": [
+    "Believe it",
+    "Round it",
+    "Ask the AI for the rows and repeat it yourself."
+   ],
+   "ok": 2,
+   "why": "Ask the AI for the rows and repeat it yourself."
+  },
+  {
+   "q": "Why might the cheapest channel not take more budget?",
+   "o": [
+    "It may have a size limit, such as a fixed email list.",
+    "Cheap channels never work",
+    "Email is not marketing"
+   ],
+   "ok": 0,
+   "why": "It may have a size limit, such as a fixed email list."
+  }
+ ],
+ "sk": {
+  "tpl": "spine",
+  "N": [
+   [
+    "Define",
+    "yel",
+    "Your definitions first"
+   ],
+   [
+    "Context",
+    "blue",
+    "Target and limits"
+   ],
+   [
+    "Decide",
+    "org",
+    "Actions, not history"
+   ],
+   [
+    "Check",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Your definitions first",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Target and limits",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     2
+    ],
+    "pk": [
+     0,
+     2
+    ],
+    "tag": [
+     2,
+     "Actions, not history",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     3
+    ],
+    "pk": [
+     0,
+     3
+    ],
+    "tag": [
+     3,
+     "Gaps first, then trace",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

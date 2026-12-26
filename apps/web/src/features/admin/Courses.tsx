@@ -5,6 +5,7 @@ import ConfirmDialog from "./ConfirmDialog";
 import { Empty, Notice } from "./Notice";
 import type { Message } from "./Notice";
 import Icon from "../../components/Icon";
+import CourseThumb from "../../components/CourseThumb";
 
 export default function Courses({
   courses,
@@ -43,6 +44,9 @@ export default function Courses({
       <Notice message={message} />
       {courses.map((c) => (
         <section className="card" key={c.id} aria-label={c.title}>
+          <div className="admin-course-thumb">
+            <CourseThumb courseId={c.id} title={c.title} />
+          </div>
           <div className="course-head">
             <h2>{c.title}</h2>
             <span className={`state-pill ${c.published ? "live" : "draft"}`}>

@@ -1,0 +1,8 @@
+{
+  "title": "Unsupervised, RL and Responsible ML",
+  "description": "Find patterns without labels, build recommenders, learn from rewards, and explain, check and monitor your models. Taught from zero with small numbers.",
+  "category": "ml-dl-engineer",
+  "topics": ["Clustering", "Recommenders", "RL", "Responsible ML"],
+  "published": false,
+  "sort": 3
+}

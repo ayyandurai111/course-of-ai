@@ -1,0 +1,588 @@
+{
+ "t": "Recommenders: Collaborative Filtering",
+ "sub": "Learning taste from ratings",
+ "min": 12,
+ "learn": [
+  "Rating matrix",
+  "Hidden factors",
+  "Dot product"
+ ],
+ "ml": [
+  "Ratings",
+  "Factors",
+  "Prediction"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "d",
+   "Matrix",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "p",
+   "Similar",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "m",
+   "Factors",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "q",
+   "Cold start",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "star",
+   "Used",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "a",
+   "Calculate",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "The rating matrix",
+   "p": "A recommender predicts what a user will like.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Fill the empty cell",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A recommender predicts what a user will like.",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Ratings",
+      "cols": [
+       "user",
+       "M1",
+       "M2",
+       "M3"
+      ],
+      "rows": [
+       [
+        "Asha",
+        5,
+        "?",
+        2
+       ],
+       [
+        "Ravi",
+        3,
+        5,
+        2
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "The rating matrix",
+     "p": "A recommender predicts what a user will like. Ratings form a matrix with users as rows and films as columns. Asha rated film M1 as 5 and film M3 as 2, and has not seen film M2."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "People like you",
+   "p": "Collaborative filtering uses only the pattern of ratings, not what the films are about.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Past agreement helps",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Collaborative filtering uses only the pattern of ratings, not what the films are about.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Asha rates",
+     "Find similar users",
+     "Use their ratings",
+     "Suggest a film"
+    ]
+   },
+   "deep": [
+    {
+     "h": "People like you",
+     "p": "Collaborative filtering uses only the pattern of ratings, not what the films are about. If two users agreed in the past, what one of them liked is a good guess for the other."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "Hidden factors",
+   "p": "Matrix factorisation gives each user and each film a short list of numbers called factors.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Short lists of numbers",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Matrix factorisation gives each user and each film a short list of numbers called factors.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Asha",
+      "l": [
+       "factors (2, 1)"
+      ],
+      "a": "Likes factor 1 more",
+      "c": "yel"
+     },
+     {
+      "h": "Film M2",
+      "l": [
+       "factors (1, 2)"
+      ],
+      "a": "Strong in factor 2",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Hidden factors",
+     "p": "Matrix factorisation gives each user and each film a short list of numbers called factors. The model learns them from the known ratings. Asha has factors (2, 1) and film M2 has factors (1, 2); we may read the two factors as taste for action and for drama, although real factors often have no clear name."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "Cold start",
+   "p": "A new user or a new film has no ratings, so this method cannot place them.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "No ratings, no factors",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A new user or a new film has no ratings, so this method cannot place them.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "New user",
+      "l": [
+       "No history"
+      ],
+      "a": "Show popular items",
+      "c": "yel"
+     },
+     {
+      "h": "New film",
+      "l": [
+       "No ratings"
+      ],
+      "a": "Use its description",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Cold start",
+     "p": "A new user or a new film has no ratings, so this method cannot place them. This is called the cold start problem, and content-based methods or popular items are used until ratings arrive."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "Collaborative filtering is used by shops, music apps and video services to rank items.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "Ranking items",
+    ""
+   ],
+   "m": [
+    "(2, 1)",
+    "(1, 2)",
+    "4"
+   ],
+   "src": "Collaborative filtering is used by shops, music apps and video services to rank items.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Predict ratings",
+     "Remove seen items",
+     "Sort",
+     "Show the top items"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "Collaborative filtering is used by shops, music apps and video services to rank items."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Predict three films for Asha",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "(2, 1)",
+    "(1, 2)",
+    "4"
+   ],
+   "src": "Film factors: M1 (2, 1), M2 (1, 2), M3 (0, 1)",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Asha (2, 1)",
+      "cols": [
+       "film",
+       "sum",
+       "prediction"
+      ],
+      "rows": [
+       [
+        "M1",
+        "4 + 1",
+        5
+       ],
+       [
+        "M2",
+        "2 + 2",
+        4
+       ],
+       [
+        "M3",
+        "0 + 1",
+        1
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Predict three films for Asha",
+     "li": [
+      "Film factors: M1 (2, 1), M2 (1, 2), M3 (0, 1)",
+      "M1: 2 × 2 + 1 × 1 = 5",
+      "M2: 2 × 1 + 1 × 2 = 4",
+      "M3: 2 × 0 + 1 × 1 = 1"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Compare with known ratings",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "(2, 1)",
+    "(1, 2)",
+    "4"
+   ],
+   "src": "M1: actual 5, predicted 5, error 0",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Errors",
+      "cols": [
+       "film",
+       "actual",
+       "predicted",
+       "squared"
+      ],
+      "rows": [
+       [
+        "M1",
+        5,
+        5,
+        0
+       ],
+       [
+        "M3",
+        2,
+        1,
+        1
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Compare with known ratings",
+     "li": [
+      "M1: actual 5, predicted 5, error 0",
+      "M3: actual 2, predicted 1, error 1, squared 1",
+      "Training changes the factors to make squared errors small, with a penalty on large factors",
+      "M2 is unrated, so the prediction 4 is used to recommend it"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The formula",
+   "p": "Multiply the user and item factors pair by pair and add.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "One line, same steps",
+    ""
+   ],
+   "m": [
+    "(2, 1)",
+    "(1, 2)",
+    "4"
+   ],
+   "src": "r̂ = p · q.",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "r̂",
+      "rhs": "p · q"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "r̂ = predicted rating. Asha on M2: 4.",
+      "p = user factors. Asha: (2, 1).",
+      "q = item factors. M2: (1, 2).",
+      "· = dot product. 2 × 1 + 1 × 2 = 4."
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Multiply the user and item factors pair by pair and add."
+    }
+   ]
+  },
+  {
+   "t": "Formula explanation",
+   "p": "One line for each symbol, with the lesson numbers.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Open each symbol",
+    ""
+   ],
+   "m": [
+    "(2, 1)",
+    "(1, 2)",
+    "4"
+   ],
+   "src": "r̂ = predicted rating (read as: r-hat).",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "r̂",
+      "n": "predicted rating",
+      "r": "r-hat",
+      "d": "The rating we expect a user to give a film. Asha on M2: r̂ = 4"
+     },
+     {
+      "s": "p",
+      "n": "user factors",
+      "d": "A short list of numbers that describes what a user likes, learned from ratings. Asha: p = (2, 1)"
+     },
+     {
+      "s": "q",
+      "n": "item factors",
+      "d": "A short list of numbers that describes a film in the same terms. M2: q = (1, 2)"
+     },
+     {
+      "s": "·",
+      "n": "dot product",
+      "r": "dot",
+      "d": "Multiply matching numbers and add. A high result means the film matches the user's taste. 2 × 1 + 1 × 2 = 4"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "r̂ = predicted rating (read as: r-hat). The rating we expect a user to give a film. Asha on M2: r̂ = 4",
+      "p = user factors. A short list of numbers that describes what a user likes, learned from ratings. Asha: p = (2, 1)",
+      "q = item factors. A short list of numbers that describes a film in the same terms. M2: q = (1, 2)",
+      "· = dot product (read as: dot). Multiply matching numbers and add. A high result means the film matches the user's taste. 2 × 1 + 1 × 2 = 4"
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Multiply the user and item factors pair by pair and add."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "User factors (2, 1) and item factors (0, 1) give which prediction?",
+   "o": [
+    "3",
+    "0",
+    "1",
+    "2"
+   ],
+   "ok": 2,
+   "why": "2 × 0 + 1 × 1 = 1."
+  },
+  {
+   "q": "What does collaborative filtering learn from?",
+   "o": [
+    "Film length",
+    "Passwords",
+    "Film posters",
+    "Patterns of ratings"
+   ],
+   "ok": 3,
+   "why": "It uses who rated what."
+  },
+  {
+   "q": "What is the cold start problem?",
+   "o": [
+    "No ratings for a new user or item",
+    "Too many factors",
+    "Low temperature",
+    "Slow servers"
+   ],
+   "ok": 0,
+   "why": "There is nothing to learn from yet."
+  }
+ ]
+}

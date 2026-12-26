@@ -1,0 +1,354 @@
+{
+  "t": "Context engineering",
+  "sub": "Decide what the model reads.",
+  "min": 6,
+  "ml": [
+    "Step",
+    "At",
+    "Status"
+  ],
+  "N": {
+    "a": [
+      80,
+      80,
+      "d",
+      "History",
+      "blue"
+    ],
+    "b": [
+      300,
+      80,
+      "g",
+      "Clear",
+      "pur"
+    ],
+    "c": [
+      520,
+      80,
+      "o",
+      "Summarize",
+      "org"
+    ],
+    "d": [
+      300,
+      250,
+      "m",
+      "Model",
+      "acc2"
+    ]
+  },
+  "E": {
+    "e1": [
+      "a",
+      "b"
+    ],
+    "e2": [
+      "b",
+      "c"
+    ],
+    "e3": [
+      "c",
+      "d"
+    ]
+  },
+  "S": [
+    {
+      "t": "History grows",
+      "p": "Everything is sent again each time.",
+      "on": [
+        "a",
+        "b"
+      ],
+      "ed": [
+        "e1"
+      ],
+      "pk": [
+        "a",
+        "b"
+      ],
+      "bub": [
+        "b",
+        "Five files pasted",
+        ""
+      ],
+      "m": [
+        "History grows",
+        "Clear",
+        "Running"
+      ],
+      "src": "the agent sends ALL of it to the model again",
+      "d": "Meena asks the agent to read five files, and each file is pasted into the conversation as a tool result. On the next question the agent sends all of it to the model again. The calls get slower and more costly, and in the end the conversation does not fit in the context window.",
+      "dsrc": [
+        "the agent sends ALL of it to the model again",
+        "The calls get slower and more costly, and the model has more irrelevant text to be distracted by.",
+        "In the end the conversation does not fit in the model's"
+      ],
+      "deep": [
+        {
+          "h": "What is sent",
+          "p": "The system prompt, every message and every long file go to the model on each new question.",
+          "src": [
+            "the system prompt, every message, every long file"
+          ]
+        },
+        {
+          "h": "What it means",
+          "p": "The context window is the most text the model reads at once. Context engineering means deciding what goes into it on each call.",
+          "src": [
+            "means deciding what goes into the model"
+          ]
+        },
+        {
+          "h": "Two middleware for a long conversation",
+          "p": "Two pieces handle a conversation that keeps growing. Summarization replaces old messages with a short summary once the history passes a size. Context editing clears old tool results, which are usually the largest part. Both are middleware: code that runs before each model call. Their numbers belong in one config file.",
+          "code": "from langchain.agents.middleware import (\n    SummarizationMiddleware, ContextEditingMiddleware, ClearToolUsesEdit)\n\nagent = create_agent(\n    model, tools,\n    middleware=[\n        ContextEditingMiddleware(edits=[ClearToolUsesEdit(trigger=3000, keep=2)]),\n        SummarizationMiddleware(model=model, trigger=(\"tokens\", 4000),\n                                keep=(\"messages\", 6)),\n    ],\n)",
+          "li": [
+            "ClearToolUsesEdit keeps the newest tool results and replaces older ones with a placeholder, once the context passes the trigger size.",
+            "SummarizationMiddleware keeps the last few messages as they are and summarizes the rest, so the agent keeps the goal and decisions of a long chat in a few lines.",
+            "To feel it work, run a long chat of about seven turns and look at the saved history afterwards. Early turns should be a summary and recent turns should be intact."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Clear results",
+      "p": "Old tool results can be cleared.",
+      "on": [
+        "b",
+        "c"
+      ],
+      "ed": [
+        "e2"
+      ],
+      "pk": [
+        "b",
+        "c"
+      ],
+      "bub": [
+        "c",
+        "Old results out",
+        ""
+      ],
+      "m": [
+        "Clear results",
+        "Summarize",
+        "Running"
+      ],
+      "src": "Tool results are usually the biggest",
+      "d": "Tool results are usually the biggest and the least reusable part. ContextEditingMiddleware applies a list of edits, and the usual edit clears old tool results.",
+      "dsrc": [
+        "Tool results are usually the biggest and the least reusable part",
+        "ContextEditingMiddleware applies a list of edits."
+      ],
+      "deep": [
+        {
+          "h": "ClearToolUsesEdit",
+          "p": "The usual one clears old tool results.",
+          "li": [
+            "trigger: token count where clearing starts, default 100000",
+            "keep: newest results never cleared, default 3",
+            "clear_at_least: least tokens to free",
+            "clear_tool_inputs: also clear old arguments",
+            "exclude_tools and placeholder"
+          ],
+          "src": [
+            "applies a list of **edits**",
+            "The token count at which clearing starts"
+          ]
+        },
+        {
+          "h": "Why it is safe",
+          "p": "The file is not lost. The agent can call the tool again. So exclude results it could not get again.",
+          "src": [
+            "the agent can call the tool again if it needs it"
+          ]
+        },
+        {
+          "h": "Counting tokens",
+          "p": "Counting is approximate by default. You can ask the model to count instead.",
+          "src": [
+            "counts tokens in an approximate way by default"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Summarize",
+      "p": "Old messages become a short summary.",
+      "on": [
+        "c",
+        "d"
+      ],
+      "ed": [
+        "e3"
+      ],
+      "pk": [
+        "c",
+        "d"
+      ],
+      "bub": [
+        "d",
+        "Short version",
+        ""
+      ],
+      "m": [
+        "Summarize",
+        "Model",
+        "Running"
+      ],
+      "src": "replaces the old part of the conversation with a short summary",
+      "d": "SummarizationMiddleware replaces the old part of the conversation with a short summary written by a model, and keeps the newest messages as they are.",
+      "dsrc": [
+        "replaces the old part of the conversation with a short summary written by a model, and keeps the newest messages as they are"
+      ],
+      "deep": [
+        {
+          "h": "SummarizationMiddleware",
+          "p": "It replaces old messages with a short summary and keeps the newest ones.",
+          "li": [
+            "model: required, a small cheap one is fine",
+            "trigger and keep: when to run and what to leave",
+            "summary_prompt: must contain the messages placeholder",
+            "trim_tokens_to_summarize and token_counter"
+          ],
+          "src": [
+            "A small, cheap one is fine"
+          ]
+        },
+        {
+          "h": "Trigger values",
+          "p": "Use a tuple of a kind and a number: tokens, messages or fraction. A fraction needs model profile data. A dictionary means all conditions. A list means any.",
+          "src": [
+            "means ALL conditions must be true",
+            "A list of conditions means ANY of them"
+          ]
+        },
+        {
+          "h": "Order them",
+          "p": "Clear first and summarize second. Clearing is cheap and may already be enough.",
+          "src": [
+            "Clear first and summarize second"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Details lost",
+      "p": "A summary keeps the gist, not exact words.",
+      "on": [
+        "c"
+      ],
+      "ed": [],
+      "pk": [
+        "c",
+        "c"
+      ],
+      "bub": [
+        "c",
+        "Lossy",
+        "bad"
+      ],
+      "m": [
+        "Details lost",
+        "Summarize",
+        "Watch out"
+      ],
+      "src": "A summary is lossy",
+      "d": "A summary is lossy. It keeps the gist, not the exact words or numbers, and it costs one extra model call. Facts that must never be lost belong in long-term memory.",
+      "dsrc": [
+        "A summary is lossy. It keeps the gist, not the exact words or numbers, and it costs one extra model call.",
+        "Facts that must never be lost belong in long-term memory"
+      ],
+      "deep": [
+        {
+          "h": "Gist only",
+          "p": "Do not rely on a summary for an exact word or number.",
+          "src": [
+            "It keeps the gist, not the exact words or numbers"
+          ]
+        },
+        {
+          "h": "Break it",
+          "li": [
+            "Set the clearing trigger to 50 and count cleared results",
+            "Set the summary trigger to 100 so it never summarizes",
+            "Keep only one message and ask the last question"
+          ],
+          "src": [
+            "How many tool results show as cleared after each turn",
+            "What does a very small `keep` cost"
+          ]
+        }
+      ]
+    }
+  ],
+  "learn": [
+    "History grows",
+    "Clear results",
+    "Summarize"
+  ],
+  "Q": [
+    {
+      "q": "Where do must-keep facts belong?",
+      "o": [
+        "In a summary",
+        "In long-term memory",
+        "In a tool result"
+      ],
+      "ok": 1,
+      "why": "Right. In long-term memory."
+    },
+    {
+      "q": "What does summarizing cost?",
+      "o": [
+        "Nothing at all",
+        "One extra model call",
+        "A new vector store"
+      ],
+      "ok": 1,
+      "why": "Right. One extra model call."
+    },
+    {
+      "q": "Which should come first, clearing or summarizing?",
+      "o": [
+        "Summarizing, because it is exact",
+        "Neither one",
+        "Clearing, because it is cheap"
+      ],
+      "ok": 2,
+      "why": "Right. Clearing is cheap and may already be enough."
+    },
+    {
+      "q": "Why can clearing a tool result be safe?",
+      "o": [
+        "The agent can call the tool again if it needs it",
+        "The file is deleted for good",
+        "The model never needs it"
+      ],
+      "ok": 0,
+      "why": "Right. A cleared result is not gone from your files."
+    }
+  ],
+  "terms": [
+    {
+      "w": "Context window",
+      "d": "The most text a model can read at once.",
+      "src": "the most text it can read at once"
+    },
+    {
+      "w": "Context engineering",
+      "d": "Deciding what goes into the model's context on each call.",
+      "src": "Context engineering means deciding what goes into the model's context on each call."
+    },
+    {
+      "w": "ClearToolUsesEdit",
+      "d": "The usual edit: clears old tool results and leaves a placeholder.",
+      "src": "The usual edit is ClearToolUsesEdit"
+    },
+    {
+      "w": "SummarizationMiddleware",
+      "d": "Replaces old messages with a short summary and keeps the newest ones.",
+      "src": "replaces the old part of the conversation with a short summary written by a model"
+    }
+  ]
+}

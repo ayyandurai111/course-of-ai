@@ -1,0 +1,525 @@
+{
+ "t": "CNN Architectures (ResNet)",
+ "sub": "Shortcuts that allow depth",
+ "min": 12,
+ "learn": [
+  "Stacking",
+  "Shortcut",
+  "Gradient flow"
+ ],
+ "ml": [
+  "Plain",
+  "Residual",
+  "Depth"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "q",
+   "Depth",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "a",
+   "Shortcut",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "r",
+   "Gradient",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "o",
+   "Families",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "star",
+   "Used",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "a",
+   "Calculate",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "Deeper is not automatically better",
+   "p": "A network stacks convolution blocks so later layers see larger areas.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Deeper can train worse",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A network stacks convolution blocks so later layers see larger areas.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Edges",
+     "Textures",
+     "Parts",
+     "Objects"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Deeper is not automatically better",
+     "p": "A network stacks convolution blocks so later layers see larger areas. Plain very deep networks became hard to train, and even their training error could be worse than that of shallower ones."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "The shortcut",
+   "p": "A residual block adds its input to its output, giving x + F(x).",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "x + F(x) = 5.2",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A residual block adds its input to its output, giving x + F(x).",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "x = 5",
+     "F(x) = 0.2",
+     "add x",
+     "5.2"
+    ]
+   },
+   "deep": [
+    {
+     "h": "The shortcut",
+     "p": "A residual block adds its input to its output, giving x + F(x). The block only has to learn the change. With x = 5 and F(x) = 0.2 the output is 5.2."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "Gradients pass through",
+   "p": "The slope of x + F(x) is 1 plus the slope of F.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "A direct route back",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "The slope of x + F(x) is 1 plus the slope of F.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "10 layers",
+      "v": [
+       {
+        "n": "plain",
+        "v": 0.001,
+        "c": "bad"
+       },
+       {
+        "n": "residual",
+        "v": 1.1,
+        "c": "good"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Gradients pass through",
+     "p": "The slope of x + F(x) is 1 plus the slope of F. The 1 gives the gradient a direct route back, even when the slope of F is small."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "Other families",
+   "p": "VGG stacks small filters, ResNet adds shortcuts and EfficientNet scales depth, width and image size together.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "Use a proven design",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "VGG stacks small filters, ResNet adds shortcuts and EfficientNet scales depth, width and image size together.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "VGG",
+      "l": [
+       "Simple stack"
+      ],
+      "a": "Easy to read",
+      "c": "yel"
+     },
+     {
+      "h": "ResNet",
+      "l": [
+       "Shortcuts"
+      ],
+      "a": "Strong baseline",
+      "c": "blue"
+     },
+     {
+      "h": "EfficientNet",
+      "l": [
+       "Balanced scaling"
+      ],
+      "a": "Efficient",
+      "c": "org"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Other families",
+     "p": "VGG stacks small filters, ResNet adds shortcuts and EfficientNet scales depth, width and image size together. Start with a proven, pretrained design."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "Residual connections are used in vision models and in every standard Transformer block.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "Vision and Transformers",
+    ""
+   ],
+   "m": [
+    "0.001",
+    "1.10",
+    "10"
+   ],
+   "src": "Residual connections are used in vision models and in every standard Transformer block.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Vision",
+      "l": [
+       "ResNet"
+      ],
+      "a": "Backbone",
+      "c": "yel"
+     },
+     {
+      "h": "Text",
+      "l": [
+       "Transformer"
+      ],
+      "a": "Same idea",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "Residual connections are used in vision models and in every standard Transformer block."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Forward and slope",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "0.001",
+    "1.10",
+    "10"
+   ],
+   "src": "F(x) = 0.04 × x, so F(5) = 0.2 and y = 5 + 0.2 = 5.2",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Ten layers",
+      "cols": [
+       "kind",
+       "per layer",
+       "product"
+      ],
+      "rows": [
+       [
+        "plain",
+        "0.5",
+        "0.001"
+       ],
+       [
+        "residual",
+        "1.01",
+        "1.10"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Forward and slope",
+     "li": [
+      "F(x) = 0.04 × x, so F(5) = 0.2 and y = 5 + 0.2 = 5.2",
+      "Slope of y is 1 + 0.04 = 1.04",
+      "Ten plain layers with slope 0.5 each: 0.5 multiplied 10 times = 0.001",
+      "Ten residual layers with slope 1 + 0.01 each: 1.01 multiplied 10 times = 1.10",
+      "These slopes are chosen for illustration"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The formula",
+   "p": "Run the input through the block and add the input back.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "One line, same steps",
+    ""
+   ],
+   "m": [
+    "0.001",
+    "1.10",
+    "10"
+   ],
+   "src": "y = x + F(x).",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "y",
+      "rhs": "x + F(x)"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "y = block output. 5.2.",
+      "x = block input. 5.",
+      "F(x) = residual function. The layers inside the block, 0.2.",
+      "+ = shortcut addition. 5 + 0.2."
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Run the input through the block and add the input back."
+    }
+   ]
+  },
+  {
+   "t": "Formula explanation",
+   "p": "One line for each symbol, with the lesson numbers.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Open each symbol",
+    ""
+   ],
+   "m": [
+    "0.001",
+    "1.10",
+    "10"
+   ],
+   "src": "y = block output.",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "y",
+      "n": "block output",
+      "d": "What the block returns: the input plus the layers' correction. Here y = 5.2"
+     },
+     {
+      "s": "x",
+      "n": "block input",
+      "d": "The value entering the block, which is also carried over the shortcut. Here x = 5"
+     },
+     {
+      "s": "F(x)",
+      "n": "residual function",
+      "r": "F of x",
+      "d": "What the layers inside the block compute from x. It only has to learn the small change to x. Here F(5) = 0.2"
+     },
+     {
+      "s": "+",
+      "n": "shortcut addition",
+      "d": "Adds the input back to the output, so the signal and the gradient always have a direct path. 5 + 0.2 = 5.2"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "y = block output. What the block returns: the input plus the layers' correction. Here y = 5.2",
+      "x = block input. The value entering the block, which is also carried over the shortcut. Here x = 5",
+      "F(x) = residual function (read as: F of x). What the layers inside the block compute from x. It only has to learn the small change to x. Here F(5) = 0.2",
+      "+ = shortcut addition. Adds the input back to the output, so the signal and the gradient always have a direct path. 5 + 0.2 = 5.2"
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Run the input through the block and add the input back."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "x = 3 and F(x) = −0.5. Output?",
+   "o": [
+    "2.5",
+    "3.5",
+    "0.5",
+    "−1.5"
+   ],
+   "ok": 0,
+   "why": "3 − 0.5 = 2.5."
+  },
+  {
+   "q": "What does a residual block learn?",
+   "o": [
+    "The whole output",
+    "The change to add to its input",
+    "The labels",
+    "The image size"
+   ],
+   "ok": 1,
+   "why": "The input is carried by the shortcut."
+  },
+  {
+   "q": "If F(x) = 0, the block",
+   "o": [
+    "doubles x",
+    "outputs 0",
+    "passes x unchanged",
+    "fails"
+   ],
+   "ok": 2,
+   "why": "x + 0 = x."
+  }
+ ]
+}

@@ -1,0 +1,443 @@
+{
+ "t": "Survey Summary",
+ "sub": "Review the following employee exit survey responses and identify the top recurring themes, concerns, and sentiment trends.",
+ "min": 5,
+ "learn": [
+  "Input: Survey responses",
+  "Output: Summary and quotes",
+  "Actions: What HR could do"
+ ],
+ "ml": [
+  "Input",
+  "Output",
+  "Actions"
+ ],
+ "N": {
+  "b0": [
+   70,
+   160,
+   "d",
+   "Input",
+   "yel"
+  ],
+  "b1": [
+   220,
+   160,
+   "r",
+   "Output",
+   "blue"
+  ],
+  "b2": [
+   370,
+   160,
+   "p",
+   "Actions",
+   "org"
+  ],
+  "b3": [
+   520,
+   160,
+   "o",
+   "Next step",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Input",
+   "p": "These responses are from [department/timeframe].",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Responses from a department",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Open",
+    "Open"
+   ],
+   "src": "These responses are from [department/timeframe].",
+   "d": "These responses are from [department/timeframe].",
+   "dsrc": [
+    "These responses are from [department/timeframe]."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "The ChatGPT guide for HR has a prompt called \"Analyze exit survey themes\".",
+     "src": [
+      "The ChatGPT guide for HR has a prompt called \"Analyze exit survey themes\"."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "Minimum data. The ICO asks you to check that the AI tool collects only the minimum amount of personal information required to achieve its purpose",
+      "Double-check. Always double-check critical facts with trusted sources."
+     ],
+     "src": [
+      "Minimum data. The ICO asks you to check that the AI tool collects only the minimum amount of personal information required to achieve its purpose",
+      "Double-check. Always double-check critical facts with trusted sources."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "What summarising does. It turns many comments into themes, counts how often they appear and gives a sentiment view. It saves hours of reading.",
+      "Protect people. Remove names and details that could identify someone, especially in small teams. Respect the promise of anonymity.",
+      "Ask for evidence. Request 2-3 short quotes per theme and a rough count so you can check the summary against the real responses."
+     ],
+     "src": [
+      "What summarising does. It turns many comments into themes, counts how often they appear and gives a sentiment view. It saves hours of reading.",
+      "Protect people. Remove names and details that could identify someone, especially in small teams. Respect the promise of anonymity.",
+      "Ask for evidence. Request 2-3 short quotes per theme and a rough count so you can check the summary against the real responses."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Output",
+   "p": "Provide a thematic summary with bullet points and representative quotes.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Themes with quotes",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Open"
+   ],
+   "src": "Provide a thematic summary with bullet points and representative quotes.",
+   "d": "Provide a thematic summary with bullet points and representative quotes.",
+   "dsrc": [
+    "Provide a thematic summary with bullet points and representative quotes."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Quotes to check. The Claude HR tutorial says each theme in the engagement survey tutorial comes with supporting quotes to check against the export. Always do the check.",
+      "Verify counts. A Claude Academy feedback use case says to verify counts and quotes against the original sources before you share them with leadership."
+     ],
+     "src": [
+      "Quotes to check. The Claude HR tutorial says each theme in the engagement survey tutorial comes with supporting quotes to check against the export. Always do the check.",
+      "Verify counts. A Claude Academy feedback use case says to verify counts and quotes against the original sources before you share them with leadership."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Do not overclaim. A few comments are not a company-wide fact. Ask the AI to say how strong the evidence is.",
+      "Turn themes into actions. For each theme: what is the cause, who owns it, what is the next step, when will you check again."
+     ],
+     "src": [
+      "Do not overclaim. A few comments are not a company-wide fact. Ask the AI to say how strong the evidence is.",
+      "Turn themes into actions. For each theme: what is the cause, who owns it, what is the next step, when will you check again."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Actions",
+   "p": "A different prompt on the same page ends with: Summarize key insights and suggest 2–3 actions HR should consider.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Suggested actions for HR",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "A different prompt on the same page ends with: Summarize key insights and suggest 2–3 actions HR should consider.",
+   "d": "A different prompt on the same page ends with: Summarize key insights and suggest 2–3 actions HR should consider.",
+   "dsrc": [
+    "A different prompt on the same page ends with: Summarize key insights and suggest 2–3 actions HR should consider."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Missing sources. The same page says results depend on the sources you add. A missing source means missing signal, so say which comments were not included.",
+      "Survey questions. OpenAI's HR page has a prompt for 6 to 8 neutral survey questions, one per line with a rating scale suggestion."
+     ],
+     "src": [
+      "Missing sources. The same page says results depend on the sources you add. A missing source means missing signal, so say which comments were not included.",
+      "Survey questions. OpenAI's HR page has a prompt for 6 to 8 neutral survey questions, one per line with a rating scale suggestion."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Worked example (made up). Theme: \"Unclear career growth\", 14 of 40 comments. Action: a career-path session next quarter.",
+      "Common mistake. Reporting percentages the AI calculated without recounting."
+     ],
+     "src": [
+      "Worked example (made up). Theme: \"Unclear career growth\", 14 of 40 comments. Action: a career-path session next quarter.",
+      "Common mistake. Reporting percentages the AI calculated without recounting."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Use the made-up comments in the sample. Run the prompt above. Then ask for 3 actions HR could take. Save the themes and the 3 actions.",
+     "src": [
+      "Your turn: Use the made-up comments in the sample. Run the prompt above. Then ask for 3 actions HR could take. Paste the themes and the 3 actions."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: Paste the comments where the prompt says [Insert responses here].",
+     "src": [
+      "Hint if stuck: Paste the comments where the prompt says [Insert responses here]."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Next step",
+   "p": "The HR guide points to a tutorial called \"Turn engagement survey comments into themes and an action plan\".",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Themes and an action plan",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "The HR guide points to a tutorial called \"Turn engagement survey comments into themes and an action plan\".",
+   "d": "The HR guide points to a tutorial called \"Turn engagement survey comments into themes and an action plan\".",
+   "dsrc": [
+    "The HR guide points to a tutorial called \"Turn engagement survey comments into themes and an action plan\"."
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Attrition prompt. OpenAI's page has a prompt that reviews 12 months of attrition data by department, tenure and exit reason. It asks for key insights and 2 to 3 HR actions."
+     ],
+     "src": [
+      "Attrition prompt. OpenAI's page has a prompt that reviews 12 months of attrition data by department, tenure and exit reason. It asks for key insights and 2 to 3 HR actions."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Method: from comments to actions. 1) Remove names. 2) Ask for themes with 2 quotes each. 3) Count the comments per theme yourself. 4) Ask for 3 actions with an owner and a check date.",
+      "Self-check. Ask yourself: \"Does every theme have quotes I can find in the file?\" If not, drop the theme."
+     ],
+     "src": [
+      "Method: from comments to actions. 1) Remove names. 2) Ask for themes with 2 quotes each. 3) Count the comments per theme yourself. 4) Ask for 3 actions with an owner and a check date.",
+      "Self-check. Ask yourself: \"Does every theme have quotes I can find in the file?\" If not, drop the theme."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "Recurring themes, concerns and sentiment trends are listed",
+      "Representative quotes are included",
+      "Three actions are listed",
+      "Only made-up comments were used"
+     ],
+     "src": [
+      "Recurring themes, concerns and sentiment trends are listed",
+      "Representative quotes are included",
+      "Three actions are listed",
+      "Only made-up comments were used"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: your themes and actions.",
+     "src": [
+      "Keep in your work kit: your themes and actions."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "What does the exit survey prompt ask Claude to identify?",
+   "o": [
+    "The top recurring themes, concerns, and sentiment trends.",
+    "The best office snacks.",
+    "The newest laws."
+   ],
+   "ok": 0,
+   "why": "Review the following employee exit survey responses and identify the top recurring themes, concerns, and sentiment trends."
+  },
+  {
+   "q": "What should the thematic summary include?",
+   "o": [
+    "Bullet points and representative quotes",
+    "Only a title",
+    "A single number"
+   ],
+   "ok": 0,
+   "why": "Provide a thematic summary with bullet points and representative quotes."
+  },
+  {
+   "q": "What protects people when summarising exit surveys?",
+   "o": [
+    "Remove names and identifying details",
+    "Add manager names",
+    "Share raw comments widely"
+   ],
+   "ok": 0,
+   "why": "Respect anonymity, especially in small teams."
+  }
+ ],
+ "sk": {
+  "tpl": "belt",
+  "N": [
+   [
+    "Input",
+    "yel",
+    ""
+   ],
+   [
+    "Output",
+    "blue",
+    "Themes with quotes"
+   ],
+   [
+    "Actions",
+    "org",
+    "Suggested actions for HR"
+   ],
+   [
+    "Next step",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Responses from a department",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Themes with quotes",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Suggested actions for HR",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2,
+     3
+    ],
+    "pk": [
+     2,
+     3
+    ],
+    "tag": [
+     3,
+     "Themes and an action plan",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

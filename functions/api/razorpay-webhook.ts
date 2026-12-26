@@ -2,4 +2,5 @@
 import { handleRazorpayWebhook } from "../../server/webhook.ts";
 import type { Env } from "../../server/env.ts";
 
-export const onRequest: PagesFunction<Env> = ({ request, env }) => handleRazorpayWebhook(request, env);
+export const onRequest: PagesFunction<Env> = ({ request, env }) =>
+  handleRazorpayWebhook(request, env);

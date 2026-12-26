@@ -1,0 +1,1667 @@
+{
+ "t": "Regularization: Ridge, Lasso and Elastic-Net",
+ "sub": "Penalizing large weights",
+ "min": 20,
+ "learn": [
+  "The penalty idea",
+  "Ridge, Lasso, Elastic-Net",
+  "Choosing the strength α"
+ ],
+ "ml": [
+  "Train MSE",
+  "Test MSE",
+  "Weight size"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "d",
+   "The idea",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "m",
+   "Ridge penali",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "cross",
+   "Lasso penali",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "boom",
+   "ElasticNet b",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "a",
+   "Choosing α",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "trophy",
+   "Where it is",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "The idea",
+   "p": "Regularization adds a penalty to the loss so that the model prefers small weights.",
+   "m": [
+    "0.0",
+    "812.7",
+    "7399684.09"
+   ],
+   "src": "An overfit curve needs huge weights to wiggle through every point.",
+   "viz": {
+    "k": "scatter",
+    "xl": "House size (100 sq ft)",
+    "yl": "Price (lakh)",
+    "x": [
+     4,
+     26
+    ],
+    "y": [
+     0,
+     100
+    ],
+    "pts": [
+     [
+      6.0,
+      30.0
+     ],
+     [
+      9.0,
+      30.0
+     ],
+     [
+      11.0,
+      47.0
+     ],
+     [
+      14.0,
+      46.0
+     ],
+     [
+      16.0,
+      61.0
+     ],
+     [
+      19.0,
+      59.0
+     ],
+     [
+      22.0,
+      78.0
+     ],
+     [
+      25.0,
+      80.0
+     ]
+    ],
+    "test": [
+     [
+      7.5,
+      28.0
+     ],
+     [
+      12.5,
+      50.0
+     ],
+     [
+      17.5,
+      56.0
+     ],
+     [
+      23.5,
+      82.0
+     ]
+    ],
+    "lines": [
+     {
+      "p": [
+       [
+        5.0,
+        239.216
+       ],
+       [
+        5.304,
+        148.488
+       ],
+       [
+        5.609,
+        83.703
+       ],
+       [
+        5.913,
+        39.503
+       ],
+       [
+        6.217,
+        11.34
+       ],
+       [
+        6.522,
+        -4.608
+       ],
+       [
+        6.826,
+        -11.523
+       ],
+       [
+        7.13,
+        -12.014
+       ],
+       [
+        7.435,
+        -8.192
+       ],
+       [
+        7.739,
+        -1.732
+       ],
+       [
+        8.043,
+        6.068
+       ],
+       [
+        8.348,
+        14.233
+       ],
+       [
+        8.652,
+        22.062
+       ],
+       [
+        8.957,
+        29.082
+       ],
+       [
+        9.261,
+        35.008
+       ],
+       [
+        9.565,
+        39.706
+       ],
+       [
+        9.87,
+        43.161
+       ],
+       [
+        10.174,
+        45.448
+       ],
+       [
+        10.478,
+        46.706
+       ],
+       [
+        10.783,
+        47.115
+       ],
+       [
+        11.087,
+        46.879
+       ],
+       [
+        11.391,
+        46.212
+       ],
+       [
+        11.696,
+        45.319
+       ],
+       [
+        12.0,
+        44.39
+       ],
+       [
+        12.304,
+        43.591
+       ],
+       [
+        12.609,
+        43.059
+       ],
+       [
+        12.913,
+        42.896
+       ],
+       [
+        13.217,
+        43.17
+       ],
+       [
+        13.522,
+        43.911
+       ],
+       [
+        13.826,
+        45.115
+       ],
+       [
+        14.13,
+        46.749
+       ],
+       [
+        14.435,
+        48.749
+       ],
+       [
+        14.739,
+        51.028
+       ],
+       [
+        15.043,
+        53.481
+       ],
+       [
+        15.348,
+        55.992
+       ],
+       [
+        15.652,
+        58.439
+       ],
+       [
+        15.957,
+        60.699
+       ],
+       [
+        16.261,
+        62.66
+       ],
+       [
+        16.565,
+        64.22
+       ],
+       [
+        16.87,
+        65.3
+       ],
+       [
+        17.174,
+        65.845
+       ],
+       [
+        17.478,
+        65.831
+       ],
+       [
+        17.783,
+        65.266
+       ],
+       [
+        18.087,
+        64.198
+       ],
+       [
+        18.391,
+        62.71
+       ],
+       [
+        18.696,
+        60.924
+       ],
+       [
+        19.0,
+        59.0
+       ],
+       [
+        19.304,
+        57.129
+       ],
+       [
+        19.609,
+        55.53
+       ],
+       [
+        19.913,
+        54.442
+       ],
+       [
+        20.217,
+        54.111
+       ],
+       [
+        20.522,
+        54.782
+       ],
+       [
+        20.826,
+        56.679
+       ],
+       [
+        21.13,
+        59.989
+       ],
+       [
+        21.435,
+        64.84
+       ],
+       [
+        21.739,
+        71.274
+       ],
+       [
+        22.043,
+        79.222
+       ],
+       [
+        22.348,
+        88.466
+       ],
+       [
+        22.652,
+        98.609
+       ],
+       [
+        22.957,
+        109.033
+       ],
+       [
+        23.261,
+        118.852
+       ],
+       [
+        23.565,
+        126.863
+       ],
+       [
+        23.87,
+        131.497
+       ],
+       [
+        24.174,
+        130.756
+       ],
+       [
+        24.478,
+        122.152
+       ],
+       [
+        24.783,
+        102.634
+       ],
+       [
+        25.087,
+        68.522
+       ],
+       [
+        25.391,
+        15.42
+       ],
+       [
+        25.696,
+        -61.866
+       ],
+       [
+        26.0,
+        -169.421
+       ]
+      ],
+      "c": "bad"
+     }
+    ],
+    "note": "The curve to be tamed"
+   },
+   "deep": [
+    {
+     "h": "Why big weights are a warning",
+     "p": "An overfit curve needs huge weights to wiggle through every point. A model with smaller weights is smoother and generalizes better."
+    },
+    {
+     "h": "The penalty",
+     "p": "Regularization adds a second term to the loss. The model must now both fit the data and keep its weights small. The strength of the penalty is a number α that we choose."
+    },
+    {
+     "h": "Our test case",
+     "p": "We go back to the degree 7 curve of lesson 9 that memorized 8 houses: training MSE 0.0, test MSE about 812.7."
+    }
+   ],
+   "on": [
+    "b0"
+   ],
+   "ed": []
+  },
+  {
+   "t": "Ridge: penalize squares",
+   "p": "Ridge adds α times the sum of the squared weights.",
+   "m": [
+    "40.8",
+    "44.3",
+    "310.85"
+   ],
+   "src": "Ridge loss = sum of squared errors + α × Σ w².",
+   "viz": {
+    "k": "scatter",
+    "xl": "House size (100 sq ft)",
+    "yl": "Price (lakh)",
+    "x": [
+     4,
+     26
+    ],
+    "y": [
+     0,
+     100
+    ],
+    "pts": [
+     [
+      6.0,
+      30.0
+     ],
+     [
+      9.0,
+      30.0
+     ],
+     [
+      11.0,
+      47.0
+     ],
+     [
+      14.0,
+      46.0
+     ],
+     [
+      16.0,
+      61.0
+     ],
+     [
+      19.0,
+      59.0
+     ],
+     [
+      22.0,
+      78.0
+     ],
+     [
+      25.0,
+      80.0
+     ]
+    ],
+    "test": [
+     [
+      7.5,
+      28.0
+     ],
+     [
+      12.5,
+      50.0
+     ],
+     [
+      17.5,
+      56.0
+     ],
+     [
+      23.5,
+      82.0
+     ]
+    ],
+    "lines": [
+     {
+      "p": [
+       [
+        5.0,
+        239.216
+       ],
+       [
+        5.304,
+        148.488
+       ],
+       [
+        5.609,
+        83.703
+       ],
+       [
+        5.913,
+        39.503
+       ],
+       [
+        6.217,
+        11.34
+       ],
+       [
+        6.522,
+        -4.608
+       ],
+       [
+        6.826,
+        -11.523
+       ],
+       [
+        7.13,
+        -12.014
+       ],
+       [
+        7.435,
+        -8.192
+       ],
+       [
+        7.739,
+        -1.732
+       ],
+       [
+        8.043,
+        6.068
+       ],
+       [
+        8.348,
+        14.233
+       ],
+       [
+        8.652,
+        22.062
+       ],
+       [
+        8.957,
+        29.082
+       ],
+       [
+        9.261,
+        35.008
+       ],
+       [
+        9.565,
+        39.706
+       ],
+       [
+        9.87,
+        43.161
+       ],
+       [
+        10.174,
+        45.448
+       ],
+       [
+        10.478,
+        46.706
+       ],
+       [
+        10.783,
+        47.115
+       ],
+       [
+        11.087,
+        46.879
+       ],
+       [
+        11.391,
+        46.212
+       ],
+       [
+        11.696,
+        45.319
+       ],
+       [
+        12.0,
+        44.39
+       ],
+       [
+        12.304,
+        43.591
+       ],
+       [
+        12.609,
+        43.059
+       ],
+       [
+        12.913,
+        42.896
+       ],
+       [
+        13.217,
+        43.17
+       ],
+       [
+        13.522,
+        43.911
+       ],
+       [
+        13.826,
+        45.115
+       ],
+       [
+        14.13,
+        46.749
+       ],
+       [
+        14.435,
+        48.749
+       ],
+       [
+        14.739,
+        51.028
+       ],
+       [
+        15.043,
+        53.481
+       ],
+       [
+        15.348,
+        55.992
+       ],
+       [
+        15.652,
+        58.439
+       ],
+       [
+        15.957,
+        60.699
+       ],
+       [
+        16.261,
+        62.66
+       ],
+       [
+        16.565,
+        64.22
+       ],
+       [
+        16.87,
+        65.3
+       ],
+       [
+        17.174,
+        65.845
+       ],
+       [
+        17.478,
+        65.831
+       ],
+       [
+        17.783,
+        65.266
+       ],
+       [
+        18.087,
+        64.198
+       ],
+       [
+        18.391,
+        62.71
+       ],
+       [
+        18.696,
+        60.924
+       ],
+       [
+        19.0,
+        59.0
+       ],
+       [
+        19.304,
+        57.129
+       ],
+       [
+        19.609,
+        55.53
+       ],
+       [
+        19.913,
+        54.442
+       ],
+       [
+        20.217,
+        54.111
+       ],
+       [
+        20.522,
+        54.782
+       ],
+       [
+        20.826,
+        56.679
+       ],
+       [
+        21.13,
+        59.989
+       ],
+       [
+        21.435,
+        64.84
+       ],
+       [
+        21.739,
+        71.274
+       ],
+       [
+        22.043,
+        79.222
+       ],
+       [
+        22.348,
+        88.466
+       ],
+       [
+        22.652,
+        98.609
+       ],
+       [
+        22.957,
+        109.033
+       ],
+       [
+        23.261,
+        118.852
+       ],
+       [
+        23.565,
+        126.863
+       ],
+       [
+        23.87,
+        131.497
+       ],
+       [
+        24.174,
+        130.756
+       ],
+       [
+        24.478,
+        122.152
+       ],
+       [
+        24.783,
+        102.634
+       ],
+       [
+        25.087,
+        68.522
+       ],
+       [
+        25.391,
+        15.42
+       ],
+       [
+        25.696,
+        -61.866
+       ],
+       [
+        26.0,
+        -169.421
+       ]
+      ],
+      "c": "bad",
+      "dash": true
+     },
+     {
+      "p": [
+       [
+        5.0,
+        25.677
+       ],
+       [
+        5.304,
+        27.49
+       ],
+       [
+        5.609,
+        29.162
+       ],
+       [
+        5.913,
+        30.708
+       ],
+       [
+        6.217,
+        32.14
+       ],
+       [
+        6.522,
+        33.468
+       ],
+       [
+        6.826,
+        34.704
+       ],
+       [
+        7.13,
+        35.856
+       ],
+       [
+        7.435,
+        36.934
+       ],
+       [
+        7.739,
+        37.943
+       ],
+       [
+        8.043,
+        38.891
+       ],
+       [
+        8.348,
+        39.785
+       ],
+       [
+        8.652,
+        40.63
+       ],
+       [
+        8.957,
+        41.43
+       ],
+       [
+        9.261,
+        42.191
+       ],
+       [
+        9.565,
+        42.916
+       ],
+       [
+        9.87,
+        43.61
+       ],
+       [
+        10.174,
+        44.274
+       ],
+       [
+        10.478,
+        44.913
+       ],
+       [
+        10.783,
+        45.529
+       ],
+       [
+        11.087,
+        46.125
+       ],
+       [
+        11.391,
+        46.703
+       ],
+       [
+        11.696,
+        47.264
+       ],
+       [
+        12.0,
+        47.811
+       ],
+       [
+        12.304,
+        48.345
+       ],
+       [
+        12.609,
+        48.869
+       ],
+       [
+        12.913,
+        49.383
+       ],
+       [
+        13.217,
+        49.889
+       ],
+       [
+        13.522,
+        50.389
+       ],
+       [
+        13.826,
+        50.883
+       ],
+       [
+        14.13,
+        51.373
+       ],
+       [
+        14.435,
+        51.86
+       ],
+       [
+        14.739,
+        52.345
+       ],
+       [
+        15.043,
+        52.829
+       ],
+       [
+        15.348,
+        53.314
+       ],
+       [
+        15.652,
+        53.8
+       ],
+       [
+        15.957,
+        54.29
+       ],
+       [
+        16.261,
+        54.783
+       ],
+       [
+        16.565,
+        55.281
+       ],
+       [
+        16.87,
+        55.786
+       ],
+       [
+        17.174,
+        56.298
+       ],
+       [
+        17.478,
+        56.82
+       ],
+       [
+        17.783,
+        57.352
+       ],
+       [
+        18.087,
+        57.896
+       ],
+       [
+        18.391,
+        58.455
+       ],
+       [
+        18.696,
+        59.029
+       ],
+       [
+        19.0,
+        59.62
+       ],
+       [
+        19.304,
+        60.232
+       ],
+       [
+        19.609,
+        60.865
+       ],
+       [
+        19.913,
+        61.524
+       ],
+       [
+        20.217,
+        62.209
+       ],
+       [
+        20.522,
+        62.926
+       ],
+       [
+        20.826,
+        63.677
+       ],
+       [
+        21.13,
+        64.465
+       ],
+       [
+        21.435,
+        65.295
+       ],
+       [
+        21.739,
+        66.172
+       ],
+       [
+        22.043,
+        67.101
+       ],
+       [
+        22.348,
+        68.087
+       ],
+       [
+        22.652,
+        69.137
+       ],
+       [
+        22.957,
+        70.257
+       ],
+       [
+        23.261,
+        71.455
+       ],
+       [
+        23.565,
+        72.739
+       ],
+       [
+        23.87,
+        74.12
+       ],
+       [
+        24.174,
+        75.606
+       ],
+       [
+        24.478,
+        77.209
+       ],
+       [
+        24.783,
+        78.941
+       ],
+       [
+        25.087,
+        80.817
+       ],
+       [
+        25.391,
+        82.85
+       ],
+       [
+        25.696,
+        85.057
+       ],
+       [
+        26.0,
+        87.455
+       ]
+      ],
+      "c": "good"
+     }
+    ],
+    "note": "Solid: Ridge, α = 1"
+   },
+   "deep": [
+    {
+     "h": "The loss",
+     "p": "Ridge loss = sum of squared errors + α × Σ w². Big weights are punished heavily because they are squared."
+    },
+    {
+     "h": "Effect",
+     "p": "Ridge shrinks all weights toward zero but rarely makes any exactly zero. The curve becomes smoother."
+    },
+    {
+     "h": "The strength α",
+     "p": "With α = 0 there is no penalty, and we get the overfit curve back. As α grows the weights shrink and the curve flattens. Too large an α makes the model too simple."
+    }
+   ],
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "Lasso: penalize absolute values",
+   "p": "Lasso adds α times the sum of the absolute weights.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Lasso loss = sum of squared errors + α × Σ |w|.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Ridge",
+      "l": [
+       "Σ w²",
+       "Shrinks weights"
+      ],
+      "a": "Smooth model",
+      "c": "blue"
+     },
+     {
+      "h": "Lasso",
+      "l": [
+       "Σ |w|",
+       "Zeros weights"
+      ],
+      "a": "Selects features",
+      "c": "yel"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "The loss",
+     "p": "Lasso loss = sum of squared errors + α × Σ |w|. The bars | | mean take the value without its sign."
+    },
+    {
+     "h": "Effect",
+     "p": "Lasso can push weights to exactly zero, which removes a feature completely. On our 7 curve terms, Lasso with its α = 0.5 keeps 1 non-zero weight."
+    },
+    {
+     "h": "Use",
+     "p": "Lasso is useful when you suspect that many features are useless, because it selects features for you."
+    }
+   ],
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "Elastic-Net: both",
+   "p": "Elastic-Net mixes the Ridge and Lasso penalties.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Elastic-Net loss = sum of squared errors + α × (a mix of Σ |w| and Σ w²).",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Squared errors",
+     "+ α × penalty",
+     "Total loss",
+     "Smaller weights"
+    ]
+   },
+   "deep": [
+    {
+     "h": "The loss",
+     "p": "Elastic-Net loss = sum of squared errors + α × (a mix of Σ |w| and Σ w²). A second setting says how much of each to use."
+    },
+    {
+     "h": "When to use",
+     "p": "It is a good default when features are correlated, where Lasso alone can be unstable. With a 50-50 mix at α = 0.5, Elastic-Net keeps 4 non-zero weights here."
+    }
+   ],
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "Choosing α",
+   "p": "A good α balances fit and simplicity; test data helps choose it.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "As α grows from 0, the training error keeps rising, while the test error first falls sharply and then rises again if α is too big.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "α = 0",
+      "v": [
+       {
+        "n": "train",
+        "v": 0.0,
+        "c": "act"
+       },
+       {
+        "n": "test",
+        "v": 812.71,
+        "c": "pred"
+       }
+      ]
+     },
+     {
+      "l": "α = 0.01",
+      "v": [
+       {
+        "n": "train",
+        "v": 14.941250000000004,
+        "c": "act"
+       },
+       {
+        "n": "test",
+        "v": 4.805000000000002,
+        "c": "pred"
+       }
+      ]
+     },
+     {
+      "l": "α = 1",
+      "v": [
+       {
+        "n": "train",
+        "v": 40.813750000000006,
+        "c": "act"
+       },
+       {
+        "n": "test",
+        "v": 44.34750000000001,
+        "c": "pred"
+       }
+      ]
+     },
+     {
+      "l": "α = 10",
+      "v": [
+       {
+        "n": "train",
+        "v": 149.26,
+        "c": "act"
+       },
+       {
+        "n": "test",
+        "v": 190.53749999999997,
+        "c": "pred"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "What we see",
+     "p": "As α grows from 0, the training error keeps rising, while the test error first falls sharply and then rises again if α is too big."
+    },
+    {
+     "h": "The best here",
+     "p": "Among the values tried, α = 0.01 gives the lowest test MSE, 4.8."
+    },
+    {
+     "h": "Not by guessing",
+     "p": "We should not tune α on the final test set. Lesson 11 shows how to choose it with cross-validation."
+    }
+   ],
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "Regularization is a standard part of training.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Linear and logistic regression have a built-in α setting",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Overfit",
+     "Add penalty",
+     "Smaller weights",
+     "Better test score"
+    ]
+   },
+   "deep": [
+    {
+     "h": "In practice",
+     "li": [
+      "Linear and logistic regression have a built-in α setting",
+      "Neural networks use a related idea called weight decay",
+      "More data is the other cure for overfitting; regularization helps when data is scarce"
+     ]
+    }
+   ],
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Formulas",
+   "p": "The three penalized losses.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Loss = SSE + α × Σ wⱼ²",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "Ridge",
+      "rhs": "SSE + α × Σ w²",
+      "note": "squares"
+     },
+     {
+      "lhs": "Lasso",
+      "rhs": "SSE + α × Σ |w|",
+      "note": "absolute values"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Ridge",
+     "p": "Loss = SSE + α × Σ wⱼ²"
+    },
+    {
+     "h": "Lasso",
+     "p": "Loss = SSE + α × Σ |wⱼ|"
+    },
+    {
+     "h": "Elastic-Net",
+     "p": "Loss = SSE + α × (r × Σ |wⱼ| + (1 − r) × Σ wⱼ²), where r is the mix between 0 and 1"
+    },
+    {
+     "h": "How to read them",
+     "li": [
+      "Compute the usual error term SSE",
+      "Compute the penalty on the weights",
+      "Multiply the penalty by α and add"
+     ]
+    },
+    {
+     "h": "A note",
+     "p": "Libraries scale α slightly differently (some divide the error term by n), so α values are not comparable between methods."
+    }
+   ],
+   "on": [
+    "b5"
+   ],
+   "ed": []
+  },
+  {
+   "t": "Symbol guide",
+   "p": "Read this only if some symbols are unclear.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "w = weight. One parameter of the model. Our curve has 7 weights",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "w",
+      "n": "weight",
+      "d": "One parameter of the model. Our curve has 7 weights"
+     },
+     {
+      "s": "Σ w²",
+      "n": "sum of squared weights",
+      "d": "Square each weight and add. For 3, −2 and 0.5: 9 + 4 + 0.25 = 13.25"
+     },
+     {
+      "s": "Σ |w|",
+      "n": "sum of absolute weights",
+      "d": "Drop the signs and add. For 3, −2 and 0.5: 3 + 2 + 0.5 = 5.5"
+     },
+     {
+      "s": "α",
+      "n": "regularization strength",
+      "r": "alpha",
+      "d": "How much we charge for weight size. Here α = 2"
+     },
+     {
+      "s": "SSE",
+      "n": "sum of squared errors",
+      "d": "Σ (y − ŷ)², the MSE without dividing by n. Here SSE = 40"
+     },
+     {
+      "s": "| |",
+      "n": "absolute value",
+      "d": "The number without its sign. |−2| = 2"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Symbols",
+     "li": [
+      "w = weight. One parameter of the model. Our curve has 7 weights",
+      "Σ w² = sum of squared weights. Square each weight and add. For 3, −2 and 0.5: 9 + 4 + 0.25 = 13.25",
+      "Σ |w| = sum of absolute weights. Drop the signs and add. For 3, −2 and 0.5: 3 + 2 + 0.5 = 5.5",
+      "α = regularization strength (read as: alpha). How much we charge for weight size. Here α = 2",
+      "SSE = sum of squared errors. Σ (y − ŷ)², the MSE without dividing by n. Here SSE = 40",
+      "| | = absolute value. The number without its sign. |−2| = 2"
+     ]
+    }
+   ],
+   "on": [
+    "b5"
+   ],
+   "ed": []
+  },
+  {
+   "t": "Worked penalty",
+   "p": "Weights 3, −2 and 0.5, an error term SSE = 40 and α = 2.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Σ w² = 9 + 4 + 0.25 = 13.25",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Penalties",
+      "cols": [
+       "method",
+       "penalty",
+       "α × penalty",
+       "loss"
+      ],
+      "rows": [
+       [
+        "Ridge",
+        "13.25",
+        "26.5",
+        "66.5"
+       ],
+       [
+        "Lasso",
+        "5.5",
+        "11",
+        "51"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Ridge",
+     "li": [
+      "Σ w² = 9 + 4 + 0.25 = 13.25",
+      "α × 13.25 = 2 × 13.25 = 26.5",
+      "Loss = 40 + 26.5 = 66.5"
+     ]
+    },
+    {
+     "h": "Lasso",
+     "li": [
+      "Σ |w| = 3 + 2 + 0.5 = 5.5",
+      "α × 5.5 = 2 × 5.5 = 11",
+      "Loss = 40 + 11 = 51"
+     ]
+    },
+    {
+     "h": "Meaning",
+     "p": "Both losses are bigger than 40 because of the penalty. The optimizer lowers the loss by also making the weights smaller."
+    }
+   ],
+   "on": [
+    "b5"
+   ],
+   "ed": []
+  },
+  {
+   "t": "Ridge on our degree 7 curve",
+   "p": "The same house data fitted with growing α.",
+   "m": [
+    "14.9",
+    "4.8",
+    "2191.19"
+   ],
+   "src": "With α = 0 the weights are huge and the test MSE is large",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Ridge, degree 7",
+      "cols": [
+       "α",
+       "Σ w²",
+       "train MSE",
+       "test MSE"
+      ],
+      "rows": [
+       [
+        "0",
+        "7399684.09",
+        "0.0",
+        "812.7"
+       ],
+       [
+        "0.01",
+        "2191.19",
+        "14.9",
+        "4.8"
+       ],
+       [
+        "0.1",
+        "778.31",
+        "19.7",
+        "14.1"
+       ],
+       [
+        "1",
+        "310.85",
+        "40.8",
+        "44.3"
+       ],
+       [
+        "10",
+        "52",
+        "149.3",
+        "190.5"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Reading the table",
+     "li": [
+      "With α = 0 the weights are huge and the test MSE is large",
+      "A moderate α shrinks the weights and cuts the test MSE",
+      "A very large α pushes the curve flat and the errors grow again"
+     ]
+    },
+    {
+     "h": "Weight size",
+     "p": "The column Σ w² is the sum of the squared weights. It falls steadily as α grows."
+    }
+   ],
+   "on": [
+    "b5"
+   ],
+   "ed": []
+  }
+ ],
+ "Q": [
+  {
+   "q": "Weights are 1, −2 and 2. What is Σ w²?",
+   "o": [
+    "1",
+    "9",
+    "5",
+    "−1"
+   ],
+   "ok": 1,
+   "why": "1 + 4 + 4 = 9."
+  },
+  {
+   "q": "Which method can set weights exactly to zero?",
+   "o": [
+    "Ridge",
+    "Lasso",
+    "Neither",
+    "Both always"
+   ],
+   "ok": 1,
+   "why": "Lasso's absolute-value penalty zeros weights."
+  },
+  {
+   "q": "What happens if α is much too large?",
+   "o": [
+    "The model overfits",
+    "The model becomes too simple",
+    "Nothing changes",
+    "The loss becomes zero"
+   ],
+   "ok": 1,
+   "why": "A huge penalty flattens the model, which underfits."
+  }
+ ]
+}

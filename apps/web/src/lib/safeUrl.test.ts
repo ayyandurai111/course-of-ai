@@ -3,18 +3,22 @@ import { safeRedirect } from "./safeUrl";
 
 describe("safeRedirect (where an AI app's sign-in sends the browser)", () => {
   it("follows normal https addresses", () => {
-    expect(safeRedirect("https://claude.ai/api/mcp/auth_callback?code=abc")).toBe(
-      "https://claude.ai/api/mcp/auth_callback?code=abc",
-    );
+    expect(
+      safeRedirect("https://claude.ai/api/mcp/auth_callback?code=abc"),
+    ).toBe("https://claude.ai/api/mcp/auth_callback?code=abc");
   });
   it("follows http only on this computer (Claude Code, Cursor)", () => {
-    expect(safeRedirect("http://localhost:54321/callback?code=1")).toContain("localhost:54321");
+    expect(safeRedirect("http://localhost:54321/callback?code=1")).toContain(
+      "localhost:54321",
+    );
     expect(safeRedirect("http://127.0.0.1:8080/cb")).toContain("127.0.0.1");
     expect(safeRedirect("http://evil.example/cb")).toBeNull();
     expect(safeRedirect("http://localhost.evil.example/cb")).toBeNull();
   });
   it("allows desktop app schemes but never ones that run code", () => {
-    expect(safeRedirect("cursor://anysphere.cursor-retrieval/oauth/callback?code=1")).not.toBeNull();
+    expect(
+      safeRedirect("cursor://anysphere.cursor-retrieval/oauth/callback?code=1"),
+    ).not.toBeNull();
     for (const bad of [
       "javascript:alert(document.cookie)",
       "JaVaScRiPt:alert(1)",
@@ -41,7 +45,16 @@ describe("safeRedirect (where an AI app's sign-in sends the browser)", () => {
     expect(safeRedirect("http://localhost@evil.example/cb")).toBeNull();
   });
   it("rejects things that are not addresses", () => {
-    for (const bad of [undefined, null, 42, {}, "", "not a url", "/relative/path", "x".repeat(5000)]) {
+    for (const bad of [
+      undefined,
+      null,
+      42,
+      {},
+      "",
+      "not a url",
+      "/relative/path",
+      "x".repeat(5000),
+    ]) {
       expect(safeRedirect(bad)).toBeNull();
     }
   });

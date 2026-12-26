@@ -1,0 +1,345 @@
+{
+  "t": "Better retrieval",
+  "sub": "Combine search methods, then rerank.",
+  "min": 6,
+  "ml": [
+    "Step",
+    "At",
+    "Status"
+  ],
+  "N": {
+    "a": [
+      80,
+      80,
+      "q",
+      "Question",
+      "blue"
+    ],
+    "b": [
+      300,
+      80,
+      "o",
+      "Two searches",
+      "pur"
+    ],
+    "c": [
+      520,
+      80,
+      "g",
+      "Merge",
+      "org"
+    ],
+    "d": [
+      300,
+      250,
+      "star",
+      "Reranker",
+      "acc2"
+    ]
+  },
+  "E": {
+    "e1": [
+      "a",
+      "b"
+    ],
+    "e2": [
+      "b",
+      "c"
+    ],
+    "e3": [
+      "c",
+      "d"
+    ]
+  },
+  "S": [
+    {
+      "t": "Search both ways",
+      "p": "Hybrid runs meaning and keyword search.",
+      "on": [
+        "a",
+        "b"
+      ],
+      "ed": [
+        "e1"
+      ],
+      "pk": [
+        "a",
+        "b"
+      ],
+      "bub": [
+        "b",
+        "PO box?",
+        ""
+      ],
+      "m": [
+        "Search both ways",
+        "Two searches",
+        "Running"
+      ],
+      "src": "**Hybrid search** runs both searches and merges the lists",
+      "d": "Hybrid search runs both searches, by meaning and by keyword, and merges the lists. Meaning search is not good with exact words such as names, codes and numbers, but when a customer's words share nothing with the document, only meaning search finds it.",
+      "dsrc": [
+        "Hybrid search runs both searches and merges the lists.",
+        "meaning search is not good with exact words such as names, codes and numbers",
+        "only meaning search finds it"
+      ],
+      "deep": [
+        {
+          "h": "Each search has a weakness",
+          "p": "For express shipping to a PO box, meaning search may rank standard prices first. It is weak with exact words. But only it helps when the customer shares no words with the document.",
+          "src": [
+            "meaning search is not good with exact words",
+            "Good retrieval combines them and cleans up the list"
+          ]
+        },
+        {
+          "h": "Keyword search with BM25",
+          "li": [
+            "Repeating a word helps less and less",
+            "A rare word counts more than a common one",
+            "Short chunks are not punished",
+            "k1 and b tune repetition and length"
+          ],
+          "src": [
+            "A rare word counts more than a common one"
+          ]
+        },
+        {
+          "h": "Filter first",
+          "p": "A metadata filter limits chunks before ranking, such as one source file. The syntax differs between stores. A wrong filter hides the answer.",
+          "src": [
+            "A filter that is wrong hides the answer completely"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Merge by rank",
+      "p": "Ranks can be combined; raw scores cannot.",
+      "on": [
+        "b",
+        "c"
+      ],
+      "ed": [
+        "e2"
+      ],
+      "pk": [
+        "b",
+        "c"
+      ],
+      "bub": [
+        "c",
+        "Use ranks",
+        ""
+      ],
+      "m": [
+        "Merge by rank",
+        "Merge",
+        "Running"
+      ],
+      "src": "The raw scores cannot be added",
+      "d": "The raw scores cannot be added, because BM25 and cosine similarity are on different scales. But the ranks can be compared. Reciprocal Rank Fusion adds up points from every list a chunk appears in, so a chunk that both searches like gets the most points.",
+      "dsrc": [
+        "The raw scores cannot be added",
+        "can be compared",
+        "A chunk that both searches like gets the most points."
+      ],
+      "deep": [
+        {
+          "h": "Reciprocal Rank Fusion",
+          "p": "Each list gives a chunk one divided by k plus its rank. Add the points. The default k is 60, which stops one first place from dominating. Chunks both searches like win.",
+          "src": [
+            "A chunk that both searches like gets the most points"
+          ]
+        },
+        {
+          "h": "Keyword search and rank fusion, built by hand",
+          "p": "Keyword search (BM25) and vector search fail in different ways. Keyword search finds exact words but misses meaning. Vector search finds meaning but can miss a rare exact term such as a product code. Hybrid search runs both and merges the two ranked lists. A simple, strong way to merge is reciprocal rank fusion: each list gives a document a score of one divided by (a constant plus its rank), and the scores are added.",
+          "code": "def rrf(ranked_lists, k=60):\n    scores = {}\n    for ranking in ranked_lists:\n        for rank, doc_id in enumerate(ranking, start=1):\n            scores[doc_id] = scores.get(doc_id, 0) + 1 / (k + rank)\n    return sorted(scores, key=scores.get, reverse=True)\n\nrrf([[\"a\", \"b\", \"c\"], [\"c\", \"a\", \"d\"]])   # ['a', 'c', 'b', 'd']",
+          "after": "A document that appears high in both lists wins, and no scores need to be compared across methods, which would be unfair because the two kinds of score are on different scales. LangChain has no ready-made BM25 retriever of its own, so a short piece of plain code like this is fine. If your vector database has native hybrid search, prefer that."
+        }
+      ]
+    },
+    {
+      "t": "Rerank",
+      "p": "A slower model orders the candidates again.",
+      "on": [
+        "c",
+        "d"
+      ],
+      "ed": [
+        "e3"
+      ],
+      "pk": [
+        "c",
+        "d"
+      ],
+      "bub": [
+        "d",
+        "Best first",
+        ""
+      ],
+      "m": [
+        "Rerank",
+        "Reranker",
+        "Running"
+      ],
+      "src": "A **reranker** is a second, slower model",
+      "d": "A reranker is a second, slower model that reads the question and each candidate together and orders them again. It is more exact than comparing vectors, but it costs a model call per list, so you use it on a short list.",
+      "dsrc": [
+        "A reranker is a second, slower model that reads the question and each candidate together and orders them again.",
+        "It is more exact than comparing vectors, but costs a model call per list, so you use it on a short list"
+      ],
+      "deep": [
+        {
+          "h": "How to use it",
+          "p": "A reranker reads the question with each candidate. It is more exact but costs a call. Fetch about 10 to 20 cheaply, then keep 3.",
+          "src": [
+            "you use it on a short list"
+          ]
+        },
+        {
+          "h": "In the code",
+          "p": "NVIDIARerank has compress_documents, which returns the best documents with a relevance score. If it fails, keep the old order.",
+          "src": [
+            "because a broken ranker must not break an answer"
+          ]
+        },
+        {
+          "h": "One search function",
+          "p": "search joins mode, source filter, mmr and rerank. A good default is hybrid, wide, then rerank. Always measure on your own questions.",
+          "src": [
+            "always measure on your own questions"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Near copies",
+      "p": "Plain search can repeat itself. MMR helps.",
+      "on": [
+        "c"
+      ],
+      "ed": [],
+      "pk": [
+        "c",
+        "c"
+      ],
+      "bub": [
+        "c",
+        "Same text again",
+        "bad"
+      ],
+      "m": [
+        "Near copies",
+        "Merge",
+        "Watch out"
+      ],
+      "src": "near-copies of the same passage",
+      "d": "Plain search can return near-copies of the same passage. MMR first fetches candidates, then picks results that are relevant and also different from each other.",
+      "dsrc": [
+        "Plain search can return three near-copies of the same passage.",
+        "picks k that are relevant and also different from each other"
+      ],
+      "deep": [
+        {
+          "h": "The call",
+          "p": "Use max_marginal_relevance_search on the store, with k, fetch_k and lambda_mult.",
+          "src": [
+            "In LangChain it is `store.max_marginal_relevance_search"
+          ]
+        },
+        {
+          "h": "The lambda setting",
+          "p": "lambda_mult runs from zero to one. One means only relevance. Zero means maximum variety.",
+          "src": [
+            "1 means only relevance"
+          ]
+        },
+        {
+          "h": "Break it: three experiments",
+          "p": "Retrieval problems are easiest to understand by causing them.",
+          "li": [
+            "Ask a question that shares no words with the answer, such as How do I send something back? when the document says return policy. Keyword search fails here and vector search should succeed.",
+            "Filter the search to one file, such as the warranty file, for a shipping question. The right answer is not in the allowed set, so a good system must say it cannot find it instead of inventing one. Metadata filters are powerful and easy to misuse.",
+            "Turn on MMR for a broad question and compare. MMR, maximal marginal relevance, picks results that are relevant and different from each other, so you do not get five near copies of one paragraph: vector_store.as_retriever(search_type=\"mmr\", search_kwargs={\"k\": 4, \"fetch_k\": 20})."
+          ]
+        }
+      ]
+    }
+  ],
+  "learn": [
+    "Search both ways",
+    "Merge by rank",
+    "Rerank"
+  ],
+  "Q": [
+    {
+      "q": "Why use a reranker on a short list only?",
+      "o": [
+        "It cannot read long words",
+        "It deletes documents",
+        "It is slower and costs a model call"
+      ],
+      "ok": 2,
+      "why": "Right. It is slower and costs a model call."
+    },
+    {
+      "q": "What does a metadata filter do?",
+      "o": [
+        "Rewrites the question",
+        "Trains the model",
+        "Limits which chunks are searched"
+      ],
+      "ok": 2,
+      "why": "Right. Limits which chunks are searched."
+    },
+    {
+      "q": "Why not add BM25 and cosine scores directly?",
+      "o": [
+        "They are on different scales",
+        "BM25 is out of date",
+        "Cosine scores are always zero"
+      ],
+      "ok": 0,
+      "why": "Right. They are on different scales, so you compare ranks instead."
+    },
+    {
+      "q": "What does MMR add to a search?",
+      "o": [
+        "Bigger chunks",
+        "More copies of the best passage",
+        "Variety among the results"
+      ],
+      "ok": 2,
+      "why": "Right. It picks results that are relevant and also different from each other."
+    }
+  ],
+  "terms": [
+    {
+      "w": "Metadata filter",
+      "d": "Limits the search to chunks whose metadata fits, before the ranking.",
+      "src": "limits the search to chunks whose metadata fits, before the ranking"
+    },
+    {
+      "w": "BM25",
+      "d": "The classic keyword scoring method. It counts words.",
+      "src": "BM25 is the classic scoring method"
+    },
+    {
+      "w": "Reciprocal Rank Fusion",
+      "d": "Gives each chunk points from every list it appears in and adds them up, so the lists can be merged by rank.",
+      "src": "Reciprocal Rank Fusion (RRF) gives each chunk"
+    },
+    {
+      "w": "MMR",
+      "d": "Maximal Marginal Relevance: picks results that are relevant and also different from each other.",
+      "src": "MMR (Maximal Marginal Relevance) first fetches fetch_k candidates"
+    },
+    {
+      "w": "Reranker",
+      "d": "A second, slower model that reads the question and each candidate together and orders them again.",
+      "src": "A reranker is a second, slower model"
+    }
+  ]
+}

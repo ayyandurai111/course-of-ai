@@ -17,7 +17,14 @@ const BRAND: Partial<Record<ShareLink["id"], SimpleIcon>> = {
 
 function Icon({ id }: { id: ShareLink["id"] }) {
   const brand = BRAND[id];
-  if (brand) return <BrandIcon icon={brand} size={22} color={id === "x" ? "currentColor" : undefined} />;
+  if (brand)
+    return (
+      <BrandIcon
+        icon={brand}
+        size={22}
+        color={id === "x" ? "currentColor" : undefined}
+      />
+    );
   if (id === "linkedin")
     return (
       <svg
@@ -46,8 +53,23 @@ function Icon({ id }: { id: ShareLink["id"] }) {
       aria-hidden="true"
       focusable="false"
     >
-      <rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" strokeWidth="2" />
-      <path d="M4 7.5l8 6 8-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+      <rect
+        x="3"
+        y="5.5"
+        width="18"
+        height="13"
+        rx="2.5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+      />
+      <path
+        d="M4 7.5l8 6 8-6"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }

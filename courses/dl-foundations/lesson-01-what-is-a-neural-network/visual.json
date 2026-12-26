@@ -1,0 +1,531 @@
+{
+ "t": "What is a Neural Network",
+ "sub": "Many small weighted sums",
+ "min": 12,
+ "learn": [
+  "Neuron",
+  "Layers",
+  "Weights"
+ ],
+ "ml": [
+  "Inputs",
+  "Weights",
+  "Output"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "d",
+   "Examples",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "m",
+   "Neuron",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "a",
+   "Weights",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "o",
+   "Layers",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "star",
+   "Used",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "a",
+   "Calculate",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "From rules to learning",
+   "p": "A neural network is a model that learns its own numbers from examples.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Learn from examples",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A neural network is a model that learns its own numbers from examples.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Examples",
+     "Network",
+     "Predictions",
+     "Adjust numbers"
+    ]
+   },
+   "deep": [
+    {
+     "h": "From rules to learning",
+     "p": "A neural network is a model that learns its own numbers from examples. Writing rules by hand for reading a photo or a voice is very hard. We instead show many inputs with their actual values."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "One neuron",
+   "p": "A neuron multiplies each input by a weight, adds the results and adds a bias.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Output: 40 lakh",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A neuron multiplies each input by a weight, adds the results and adds a bias.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "size 2 × 10",
+     "rooms 3 × 5",
+     "plus bias 5",
+     "output 40"
+    ]
+   },
+   "deep": [
+    {
+     "h": "One neuron",
+     "p": "A neuron multiplies each input by a weight, adds the results and adds a bias. For a house with size 2 (hundred square metres) and 3 rooms, weights 10 and 5 with bias 5 give 40 lakh."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "Weights and bias",
+   "p": "A weight says how strongly an input changes the output.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Size gives 20, rooms 15",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A weight says how strongly an input changes the output.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "Effect on price",
+      "v": [
+       {
+        "n": "size",
+        "v": 20,
+        "c": "good"
+       },
+       {
+        "n": "rooms",
+        "v": 15,
+        "c": "pred"
+       },
+       {
+        "n": "bias",
+        "v": 5,
+        "c": "act"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Weights and bias",
+     "p": "A weight says how strongly an input changes the output. The bias shifts the result up or down. Training means finding good weights and biases."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "Layers",
+   "p": "Neurons side by side form a layer, and layers stacked after one another form a network.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "Hidden layers build features",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Neurons side by side form a layer, and layers stacked after one another form a network.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Input layer",
+     "Hidden layer",
+     "Hidden layer",
+     "Output"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Layers",
+     "p": "Neurons side by side form a layer, and layers stacked after one another form a network. The layers between input and output are called hidden layers. Between layers a simple non-linear function is applied, and deep learning means many such layers."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "Neural networks are used for images, speech, text and forecasting, while small table data is often handled as well or better by tree models.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "Images, speech, text",
+    ""
+   ],
+   "m": [
+    "2, 3",
+    "10, 5",
+    "40"
+   ],
+   "src": "Neural networks are used for images, speech, text and forecasting, while small table data is often handled as well or better by tree models.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Good fit",
+      "l": [
+       "Images, sound, text"
+      ],
+      "a": "Neural network",
+      "c": "yel"
+     },
+     {
+      "h": "Check first",
+      "l": [
+       "Small tables"
+      ],
+      "a": "Try trees",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "Neural networks are used for images, speech, text and forecasting, while small table data is often handled as well or better by tree models."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Calculate the output",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "2, 3",
+    "10, 5",
+    "40"
+   ],
+   "src": "Size part: 10 × 2 = 20",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "House",
+      "cols": [
+       "part",
+       "value"
+      ],
+      "rows": [
+       [
+        "10 × 2",
+        20
+       ],
+       [
+        "5 × 3",
+        15
+       ],
+       [
+        "bias",
+        5
+       ],
+       [
+        "total",
+        40
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Calculate the output",
+     "li": [
+      "Size part: 10 × 2 = 20",
+      "Rooms part: 5 × 3 = 15",
+      "Sum with bias: 20 + 15 + 5 = 40"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The formula",
+   "p": "Multiply each input by its weight, add them and add the bias.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "One line, same steps",
+    ""
+   ],
+   "m": [
+    "2, 3",
+    "10, 5",
+    "40"
+   ],
+   "src": "ŷ = w₁x₁ + w₂x₂ + b.",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "ŷ",
+      "rhs": "w₁x₁ + w₂x₂ + b"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "ŷ = predicted value. 40.",
+      "x₁ = first input. Size = 2.",
+      "x₂ = second input. Rooms = 3.",
+      "w₁ = first weight. 10.",
+      "w₂ = second weight. 5.",
+      "b = bias. 5."
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Multiply each input by its weight, add them and add the bias."
+    }
+   ]
+  },
+  {
+   "t": "Formula explanation",
+   "p": "One line for each symbol, with the lesson numbers.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Open each symbol",
+    ""
+   ],
+   "m": [
+    "2, 3",
+    "10, 5",
+    "40"
+   ],
+   "src": "ŷ = predicted value (read as: y-hat).",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "ŷ",
+      "n": "predicted value",
+      "r": "y-hat",
+      "d": "The output of the neuron: the price it predicts. Here ŷ = 40 lakh"
+     },
+     {
+      "s": "x₁",
+      "n": "first input",
+      "r": "x-one",
+      "d": "The first feature of the house, its size. x₁ = 2"
+     },
+     {
+      "s": "x₂",
+      "n": "second input",
+      "r": "x-two",
+      "d": "The second feature, the number of rooms. x₂ = 3"
+     },
+     {
+      "s": "w₁",
+      "n": "first weight",
+      "r": "w-one",
+      "d": "How strongly the size pushes the output: each unit of size adds w₁ to the prediction. w₁ = 10"
+     },
+     {
+      "s": "w₂",
+      "n": "second weight",
+      "r": "w-two",
+      "d": "How strongly the rooms push the output. w₂ = 5"
+     },
+     {
+      "s": "b",
+      "n": "bias",
+      "d": "A constant added at the end, which shifts the output up or down whatever the inputs are. b = 5"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "ŷ = predicted value (read as: y-hat). The output of the neuron: the price it predicts. Here ŷ = 40 lakh",
+      "x₁ = first input (read as: x-one). The first feature of the house, its size. x₁ = 2",
+      "x₂ = second input (read as: x-two). The second feature, the number of rooms. x₂ = 3",
+      "w₁ = first weight (read as: w-one). How strongly the size pushes the output: each unit of size adds w₁ to the prediction. w₁ = 10",
+      "w₂ = second weight (read as: w-two). How strongly the rooms push the output. w₂ = 5",
+      "b = bias. A constant added at the end, which shifts the output up or down whatever the inputs are. b = 5"
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Multiply each input by its weight, add them and add the bias."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "What does a neuron do first?",
+   "o": [
+    "Sorts inputs",
+    "Multiplies inputs by weights",
+    "Deletes a column",
+    "Picks a tree"
+   ],
+   "ok": 1,
+   "why": "It forms a weighted sum."
+  },
+  {
+   "q": "Size 3, rooms 2, weights 10 and 5, bias 5. Output?",
+   "o": [
+    "35",
+    "50",
+    "45",
+    "40"
+   ],
+   "ok": 2,
+   "why": "30 + 10 + 5 = 45."
+  },
+  {
+   "q": "What changes during training?",
+   "o": [
+    "The actual values",
+    "The file name",
+    "The inputs",
+    "The weights and biases"
+   ],
+   "ok": 3,
+   "why": "Training finds these numbers."
+  }
+ ]
+}

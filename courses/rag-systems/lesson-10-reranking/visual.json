@@ -1,0 +1,390 @@
+{
+  "t": "Reranking",
+  "sub": "Go wide first, then narrow.",
+  "min": 6,
+  "learn": [
+    "Fast and rough, then slow and sharp",
+    "Why 20 candidates, then 4",
+    "A broken ranker must not break answers"
+  ],
+  "ml": [
+    "Candidates",
+    "Reranker",
+    "Final"
+  ],
+  "N": {
+    "0": [
+      75,
+      70,
+      "q",
+      "Question",
+      "blue"
+    ],
+    "1": [
+      265,
+      70,
+      "r",
+      "Search",
+      "yel"
+    ],
+    "2": [
+      455,
+      70,
+      "d",
+      "Candidates",
+      "org"
+    ],
+    "3": [
+      455,
+      230,
+      "m",
+      "Reranker",
+      "pur"
+    ],
+    "4": [
+      265,
+      230,
+      "trophy",
+      "Best 4",
+      "acc2"
+    ]
+  },
+  "E": {
+    "a": [
+      "0",
+      "1"
+    ],
+    "b": [
+      "1",
+      "2"
+    ],
+    "c": [
+      "2",
+      "3"
+    ],
+    "d": [
+      "3",
+      "4"
+    ]
+  },
+  "S": [
+    {
+      "t": "Scan fast",
+      "p": "Embeddings are fast but rough.",
+      "on": [
+        "0",
+        "1"
+      ],
+      "ed": [
+        "a"
+      ],
+      "pk": [
+        "0",
+        "1"
+      ],
+      "bub": [
+        "1",
+        "Fast but rough",
+        ""
+      ],
+      "m": [
+        "—",
+        "—",
+        "—"
+      ],
+      "src": "This is fast but rough",
+      "d": "Embeddings turn the question and each chunk into numbers separately. This is fast but rough. An embedding turns each chunk into numbers once, ahead of time, without seeing any question.",
+      "dsrc": [
+        "Embeddings turn the question and each chunk into numbers separately. This is fast but rough.",
+        "An embedding turns each chunk into numbers once, ahead of time, without seeing any question."
+      ],
+      "deep": [
+        {
+          "h": "The CV example",
+          "p": "A developer reads a pile of 500 CVs. First she scans each one for 10 seconds and makes a pile of 20. Then she reads those 20 carefully and picks 4. Nobody reads all 500 carefully.",
+          "src": [
+            "A developer reads a pile of 500 CVs.",
+            "Nobody reads all 500 carefully."
+          ]
+        },
+        {
+          "h": "Why embeddings are fast",
+          "p": "An embedding turns each chunk into numbers once, ahead of time, without seeing any question. That is why search is fast.",
+          "src": [
+            "ahead of time, without seeing any question. That is why search is fast."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Go wide",
+      "p": "Search keeps 20 candidates.",
+      "on": [
+        "1",
+        "2"
+      ],
+      "ed": [
+        "b"
+      ],
+      "pk": [
+        "1",
+        "2"
+      ],
+      "bub": [
+        "2",
+        "20 candidates",
+        ""
+      ],
+      "m": [
+        "20",
+        "—",
+        "—"
+      ],
+      "src": "Go wide first (20 candidates)",
+      "d": "Go wide first: search keeps 20 candidates. Like a developer who first scans 500 CVs for 10 seconds each and makes a pile of 20, nobody reads everything carefully.",
+      "dsrc": [
+        "Go wide first (20 candidates), then narrow (4).",
+        "First she scans each one for 10 seconds and makes a pile of 20."
+      ],
+      "deep": [
+        {
+          "h": "Go wide, then narrow",
+          "p": "Go wide first (20 candidates), then narrow (4).",
+          "src": [
+            "Go wide first (20 candidates), then narrow (4)."
+          ]
+        },
+        {
+          "h": "Choosing the numbers",
+          "p": "If the right chunk is ranked low by search, the reranker never sees it, so widen the first step.",
+          "src": [
+            "the reranker never sees it, so widen the first step."
+          ]
+        },
+        {
+          "h": "A starting point",
+          "p": "20 candidates and then the best 4 is a starting point.",
+          "src": [
+            "is a starting point."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Read sharply",
+      "p": "The reranker reads the question and one chunk together.",
+      "on": [
+        "2",
+        "3"
+      ],
+      "ed": [
+        "c"
+      ],
+      "pk": [
+        "2",
+        "3"
+      ],
+      "bub": [
+        "3",
+        "Question + one chunk",
+        ""
+      ],
+      "m": [
+        "20",
+        "Reading",
+        "—"
+      ],
+      "src": "reads the question and one chunk together",
+      "d": "A reranker reads the question and one chunk together, so it sees how they fit. This is sharper but slower, because it must run again for every pair.",
+      "dsrc": [
+        "reads the question and one chunk together, so it sees how they fit",
+        "It must run again for every pair, so it is slow."
+      ],
+      "deep": [
+        {
+          "h": "Why it is slow",
+          "p": "It must run again for every pair, so it is slow. That is why we use it only on 20 candidates, not on every chunk.",
+          "src": [
+            "It must run again for every pair, so it is slow.",
+            "not on every chunk."
+          ]
+        },
+        {
+          "h": "Adding a reranker",
+          "p": "A reranker is a second, slower and sharper model. Search is fast but rough. The reranker reads the question together with each candidate chunk and gives each pair a relevance score. You search wide, for example the best 20, rerank them, and keep only the best few.",
+          "code": "def rerank(question, chunks, top_n=5):\n    scores = reranker.score([(question, c[\"text\"]) for c in chunks])\n    ranked = sorted(zip(scores, chunks), key=lambda pair: -pair[0])\n    return [c for _, c in ranked[:top_n]]\n\ncandidates = hybrid_search(question, top_k=20)\nfinal = rerank(question, candidates, top_n=5)",
+          "after": "Compare the Sources before and after adding it. Is the best chunk now first? The model name and address of the reranker belong in your settings file, so you can change them without touching code."
+        }
+      ]
+    },
+    {
+      "t": "Narrow down",
+      "p": "Only the best 4 go on.",
+      "on": [
+        "3",
+        "4"
+      ],
+      "ed": [
+        "d"
+      ],
+      "pk": [
+        "3",
+        "4"
+      ],
+      "bub": [
+        "4",
+        "Best 4 chunks",
+        "good"
+      ],
+      "m": [
+        "20",
+        "Done",
+        "4"
+      ],
+      "src": "then narrow (4)",
+      "d": "Then she reads those 20 carefully and picks 4. That is why we use the reranker only on 20 candidates, not on every chunk, and only the best 4 go on.",
+      "dsrc": [
+        "Then she reads those 20 carefully and picks 4.",
+        "That is why we use it only on 20 candidates, not on every chunk."
+      ],
+      "deep": [
+        {
+          "h": "Narrow down",
+          "p": "Only the best few go on to the prompt. If the prompt feels noisy, keep fewer at the end.",
+          "src": [
+            "If the prompt feels noisy, keep fewer at the end."
+          ]
+        },
+        {
+          "h": "Try different values of top_n",
+          "p": "top_n is how many chunks survive the reranker. Change it and watch the Sources change.",
+          "li": [
+            "Too small, such as 1: if the reranker ranks the right chunk second, the answer is lost.",
+            "Too large, such as 15: the prompt fills with weaker chunks, the cost rises, and the model can be distracted by text that is only nearly relevant.",
+            "A common starting point is to search for 20 and keep 3 to 5. Then measure on your own questions, because the best number depends on your documents."
+          ]
+        },
+        {
+          "h": "The cost",
+          "p": "It is one extra call to a server for every question, and a little more waiting.",
+          "src": [
+            "It is one extra call to a server for every question, and a little more waiting."
+          ]
+        },
+        {
+          "h": "Do not keep it just because it sounds good",
+          "p": "It adds a call and some delay. The lesson Measure Retrieval measures if it helps on your questions.",
+          "src": [
+            "Do not keep a reranker just because it sounds good.",
+            "It adds a call and some delay."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Fail safe",
+      "p": "If the server fails, keep the old order.",
+      "on": [
+        "3"
+      ],
+      "ed": [],
+      "pk": [
+        "3",
+        "3"
+      ],
+      "bub": [
+        "3",
+        "Server down? Keep old order",
+        "good"
+      ],
+      "m": [
+        "20",
+        "Failed",
+        "Old order"
+      ],
+      "src": "keeps the old order",
+      "d": "The reranker is a call to NVIDIA's servers, and it can fail. If it does, the code prints a short note and keeps the old order. A broken ranker must not break your answers.",
+      "dsrc": [
+        "The reranker is a call to NVIDIA's servers, and it can fail.",
+        "If it does, the code prints a short note and keeps the old order.",
+        "A broken ranker must not break your answers."
+      ],
+      "deep": [
+        {
+          "h": "Which reranker it is",
+          "p": "The reranker in this lesson is a Nemotron rerank model from NVIDIA. At the time of writing it is free to try, but names and limits can change.",
+          "src": [
+            "The reranker is Nemotron",
+            "At the time of writing they are free to try, but names and limits can change"
+          ]
+        },
+        {
+          "h": "Break it",
+          "p": "Set RERANK_URL to a wrong address and ask again. You should see the fallback note and still get an answer.",
+          "src": [
+            "You should see the fallback note and still get an answer."
+          ]
+        }
+      ]
+    }
+  ],
+  "Q": [
+    {
+      "q": "If the reranker's server is down, what should the app do?",
+      "o": [
+        "Keep the old order and still answer",
+        "Stop and show an error",
+        "Guess the answer"
+      ],
+      "ok": 0,
+      "why": "Right. A broken ranker must not break answers."
+    },
+    {
+      "q": "Why not rerank every chunk?",
+      "o": [
+        "Rerankers cannot read chunks",
+        "It is too fast",
+        "It is slow: it runs for every pair"
+      ],
+      "ok": 2,
+      "why": "Right. So we use it only on the 20 candidates."
+    },
+    {
+      "q": "What does the reranker read?",
+      "o": [
+        "Only the question",
+        "The question and one chunk together",
+        "Only the chunk"
+      ],
+      "ok": 1,
+      "why": "Right. It reads the question and one chunk together, so it sees how they fit."
+    },
+    {
+      "q": "The right chunk is often ranked far down by search. What helps?",
+      "o": [
+        "Widen the first step",
+        "Keep fewer at the end",
+        "Remove the reranker's fail safe"
+      ],
+      "ok": 0,
+      "why": "Right. If the reranker never sees the chunk, widen the first step."
+    }
+  ],
+  "terms": [
+    {
+      "w": "Reranker",
+      "d": "Also called a cross-encoder. It reads the question and one chunk together, so it sees how they fit.",
+      "src": "A reranker (a cross-encoder) reads the question and one chunk together"
+    },
+    {
+      "w": "Candidates",
+      "d": "The wide first pile of chunks that search keeps, before the reranker narrows it down.",
+      "src": "Go wide first (20 candidates)"
+    },
+    {
+      "w": "Fail safe",
+      "d": "If the reranker fails, the code prints a short note and keeps the old order.",
+      "src": "If it does, the code prints a short note and keeps the old order."
+    }
+  ]
+}

@@ -1,0 +1,925 @@
+{
+ "t": "Train/Test Split",
+ "sub": "Testing honestly",
+ "min": 12,
+ "learn": [
+  "Why we hold data back",
+  "An 80/20 split",
+  "Shuffle first"
+ ],
+ "ml": [
+  "Train rows",
+  "Test rows",
+  "Test MSE"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "d",
+   "The problem",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "m",
+   "Training set",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "cross",
+   "Shuffle befo",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "boom",
+   "Testing the",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "a",
+   "A split can",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "trophy",
+   "Where it is",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "The problem",
+   "p": "A model must be judged on data it has not seen.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A model that has memorized its training examples looks perfect on them.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "All data",
+     "Train part",
+     "Model",
+     "Test part"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Why not test on the training data?",
+     "p": "A model that has memorized its training examples looks perfect on them. That says nothing about new houses. It is like giving students the exam questions in advance and then being impressed by their marks."
+    },
+    {
+     "h": "The fix",
+     "p": "Before training, put some examples aside. Train on the rest. Then test on the examples that were put aside. The marks are honest because the model never saw those examples."
+    }
+   ],
+   "on": [
+    "b0"
+   ],
+   "ed": []
+  },
+  {
+   "t": "Training set and test set",
+   "p": "The data is cut into a training set and a test set.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "The training set is used to fit the model",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Training set",
+      "l": [
+       "80 percent"
+      ],
+      "a": "Fit the model",
+      "c": "blue"
+     },
+     {
+      "h": "Test set",
+      "l": [
+       "20 percent"
+      ],
+      "a": "Measure honestly",
+      "c": "yel"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Two sets",
+     "li": [
+      "The training set is used to fit the model",
+      "The test set is used only to measure the model"
+     ]
+    },
+    {
+     "h": "Typical sizes",
+     "p": "A common split is 80 percent for training and 20 percent for testing. With 10 houses that means 8 houses for training and 2 for testing."
+    },
+    {
+     "h": "The rule",
+     "p": "Never train on the test set, and never change the model because of its test score again and again. Use the test set once, at the end."
+    }
+   ],
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "Shuffle before splitting",
+   "p": "Take the rows in random order so that both sets look like the whole data.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "If the data is sorted by size, taking the last 2 rows as the test set would test only on the biggest houses.",
+   "viz": {
+    "k": "scatter",
+    "xl": "House size (100 sq ft)",
+    "yl": "Price (lakh)",
+    "x": [
+     4,
+     26
+    ],
+    "y": [
+     0,
+     100
+    ],
+    "pts": [
+     [
+      6.0,
+      30.0
+     ],
+     [
+      7.5,
+      28.0
+     ],
+     [
+      9.0,
+      30.0
+     ],
+     [
+      12.5,
+      50.0
+     ],
+     [
+      14.0,
+      46.0
+     ],
+     [
+      16.0,
+      61.0
+     ],
+     [
+      17.5,
+      56.0
+     ],
+     [
+      22.0,
+      78.0
+     ]
+    ],
+    "test": [
+     [
+      11.0,
+      47.0
+     ],
+     [
+      19.0,
+      59.0
+     ]
+    ],
+    "note": "Hollow points are the test houses"
+   },
+   "deep": [
+    {
+     "h": "Why shuffle",
+     "p": "If the data is sorted by size, taking the last 2 rows as the test set would test only on the biggest houses. Shuffling gives each house the same chance of landing in the test set."
+    },
+    {
+     "h": "Our split",
+     "p": "We shuffle the 10 houses with a fixed random seed so that the result can be repeated. Houses 4, 9 go to the test set and the other 8 to the training set."
+    }
+   ],
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "Testing the model",
+   "p": "We fit on the 8 training houses and score on the 2 test houses.",
+   "m": [
+    "-",
+    "43.81",
+    "43.81"
+   ],
+   "src": "The line fitted on the training houses is price = 3.15 × size + 6.28.",
+   "viz": {
+    "k": "scatter",
+    "xl": "House size (100 sq ft)",
+    "yl": "Price (lakh)",
+    "x": [
+     4,
+     26
+    ],
+    "y": [
+     0,
+     100
+    ],
+    "pts": [
+     [
+      6.0,
+      30.0
+     ],
+     [
+      7.5,
+      28.0
+     ],
+     [
+      9.0,
+      30.0
+     ],
+     [
+      12.5,
+      50.0
+     ],
+     [
+      14.0,
+      46.0
+     ],
+     [
+      16.0,
+      61.0
+     ],
+     [
+      17.5,
+      56.0
+     ],
+     [
+      22.0,
+      78.0
+     ]
+    ],
+    "test": [
+     [
+      11.0,
+      47.0
+     ],
+     [
+      19.0,
+      59.0
+     ]
+    ],
+    "lines": [
+     {
+      "p": [
+       [
+        5.0,
+        22.011
+       ],
+       [
+        5.356,
+        23.131
+       ],
+       [
+        5.712,
+        24.251
+       ],
+       [
+        6.068,
+        25.37
+       ],
+       [
+        6.424,
+        26.49
+       ],
+       [
+        6.78,
+        27.61
+       ],
+       [
+        7.136,
+        28.73
+       ],
+       [
+        7.492,
+        29.849
+       ],
+       [
+        7.847,
+        30.969
+       ],
+       [
+        8.203,
+        32.089
+       ],
+       [
+        8.559,
+        33.209
+       ],
+       [
+        8.915,
+        34.328
+       ],
+       [
+        9.271,
+        35.448
+       ],
+       [
+        9.627,
+        36.568
+       ],
+       [
+        9.983,
+        37.687
+       ],
+       [
+        10.339,
+        38.807
+       ],
+       [
+        10.695,
+        39.927
+       ],
+       [
+        11.051,
+        41.047
+       ],
+       [
+        11.407,
+        42.166
+       ],
+       [
+        11.763,
+        43.286
+       ],
+       [
+        12.119,
+        44.406
+       ],
+       [
+        12.475,
+        45.525
+       ],
+       [
+        12.831,
+        46.645
+       ],
+       [
+        13.186,
+        47.765
+       ],
+       [
+        13.542,
+        48.885
+       ],
+       [
+        13.898,
+        50.004
+       ],
+       [
+        14.254,
+        51.124
+       ],
+       [
+        14.61,
+        52.244
+       ],
+       [
+        14.966,
+        53.364
+       ],
+       [
+        15.322,
+        54.483
+       ],
+       [
+        15.678,
+        55.603
+       ],
+       [
+        16.034,
+        56.723
+       ],
+       [
+        16.39,
+        57.842
+       ],
+       [
+        16.746,
+        58.962
+       ],
+       [
+        17.102,
+        60.082
+       ],
+       [
+        17.458,
+        61.202
+       ],
+       [
+        17.814,
+        62.321
+       ],
+       [
+        18.169,
+        63.441
+       ],
+       [
+        18.525,
+        64.561
+       ],
+       [
+        18.881,
+        65.68
+       ],
+       [
+        19.237,
+        66.8
+       ],
+       [
+        19.593,
+        67.92
+       ],
+       [
+        19.949,
+        69.04
+       ],
+       [
+        20.305,
+        70.159
+       ],
+       [
+        20.661,
+        71.279
+       ],
+       [
+        21.017,
+        72.399
+       ],
+       [
+        21.373,
+        73.518
+       ],
+       [
+        21.729,
+        74.638
+       ],
+       [
+        22.085,
+        75.758
+       ],
+       [
+        22.441,
+        76.878
+       ],
+       [
+        22.797,
+        77.997
+       ],
+       [
+        23.153,
+        79.117
+       ],
+       [
+        23.508,
+        80.237
+       ],
+       [
+        23.864,
+        81.357
+       ],
+       [
+        24.22,
+        82.476
+       ],
+       [
+        24.576,
+        83.596
+       ],
+       [
+        24.932,
+        84.716
+       ],
+       [
+        25.288,
+        85.835
+       ],
+       [
+        25.644,
+        86.955
+       ],
+       [
+        26.0,
+        88.075
+       ]
+      ],
+      "c": "good"
+     }
+    ],
+    "note": "Fitted on the filled points"
+   },
+   "deep": [
+    {
+     "h": "The fit",
+     "p": "The line fitted on the training houses is price = 3.15 × size + 6.28."
+    },
+    {
+     "h": "The two scores",
+     "p": "MSE on the training houses: 17.42. MSE on the test houses: 43.81."
+    },
+    {
+     "h": "Reading them",
+     "p": "The test score is the honest one. It is the number to expect on new houses."
+    }
+   ],
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "A split can be lucky or unlucky",
+   "p": "A different shuffle gives a different test score.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Each seed below shuffles the houses differently.",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Five shuffles",
+      "cols": [
+       "seed",
+       "test houses",
+       "test MSE"
+      ],
+      "rows": [
+       [
+        "0",
+        "2, 9",
+        "33.14"
+       ],
+       [
+        "1",
+        "4, 7",
+        "44.98"
+       ],
+       [
+        "2",
+        "2, 9",
+        "33.14"
+       ],
+       [
+        "3",
+        "4, 9",
+        "43.81"
+       ],
+       [
+        "4",
+        "4, 6",
+        "25.6"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Try five shuffles",
+     "p": "Each seed below shuffles the houses differently. The test houses change and so does the test MSE."
+    },
+    {
+     "h": "Lesson",
+     "p": "With very little data one split is a noisy judge. Lesson 11 shows how to use every example for testing in turn."
+    }
+   ],
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "Every project starts with a split.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Split first, before any other step that learns from data",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Split",
+     "Train",
+     "Tune",
+     "Test once"
+    ]
+   },
+   "deep": [
+    {
+     "h": "In practice",
+     "li": [
+      "Split first, before any other step that learns from data",
+      "Keep the test set locked away until the end",
+      "A third part, the validation set, is often used for choosing settings"
+     ]
+    },
+    {
+     "h": "Big data",
+     "p": "With a million rows, even 1 percent is a large test set, so the percentages can be smaller."
+    }
+   ],
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Formulas",
+   "p": "Two lines give the sizes of the sets.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "n_train = n × f.",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "n_train",
+      "rhs": "n × f",
+      "note": "training examples"
+     },
+     {
+      "lhs": "n_test",
+      "rhs": "n − n_train",
+      "note": "test examples"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Formulas",
+     "p": "n_train = n × f. n_test = n − n_train."
+    },
+    {
+     "h": "How to read them",
+     "li": [
+      "Multiply the number of examples by the training fraction",
+      "The rest go to the test set"
+     ]
+    }
+   ],
+   "on": [
+    "b5"
+   ],
+   "ed": []
+  },
+  {
+   "t": "Symbol guide",
+   "p": "Read this only if some symbols are unclear.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "n = number of samples.",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "n",
+      "n": "number of samples",
+      "d": "All the examples. Here n = 10"
+     },
+     {
+      "s": "f",
+      "n": "training fraction",
+      "d": "The share used for training. Here f = 0.8, that is 80 percent"
+     },
+     {
+      "s": "n_train",
+      "n": "size of the training set",
+      "r": "n train",
+      "d": "n × f = 10 × 0.8 = 8"
+     },
+     {
+      "s": "n_test",
+      "n": "size of the test set",
+      "r": "n test",
+      "d": "n − n_train = 10 − 8 = 2"
+     },
+     {
+      "s": "×",
+      "n": "multiply",
+      "d": "10 × 0.8 means 80 percent of 10"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Symbols",
+     "li": [
+      "n = number of samples. All the examples. Here n = 10",
+      "f = training fraction. The share used for training. Here f = 0.8, that is 80 percent",
+      "n_train = size of the training set (read as: n train). n × f = 10 × 0.8 = 8",
+      "n_test = size of the test set (read as: n test). n − n_train = 10 − 8 = 2",
+      "× = multiply. 10 × 0.8 means 80 percent of 10"
+     ]
+    }
+   ],
+   "on": [
+    "b5"
+   ],
+   "ed": []
+  },
+  {
+   "t": "Worked sizes",
+   "p": "The sizes for different amounts of data.",
+   "m": [
+    "8",
+    "2",
+    "43.81"
+   ],
+   "src": "n_train = 10 × 0.8 = 8",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Split sizes",
+      "cols": [
+       "n",
+       "f",
+       "n_train",
+       "n_test"
+      ],
+      "rows": [
+       [
+        "10",
+        "0.8",
+        "8",
+        "2"
+       ],
+       [
+        "100",
+        "0.8",
+        "80",
+        "20"
+       ],
+       [
+        "1000",
+        "0.7",
+        "700",
+        "300"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Our 10 houses",
+     "li": [
+      "n_train = 10 × 0.8 = 8",
+      "n_test = 10 − 8 = 2"
+     ]
+    },
+    {
+     "h": "100 rows",
+     "li": [
+      "n_train = 100 × 0.8 = 80",
+      "n_test = 100 − 80 = 20"
+     ]
+    },
+    {
+     "h": "1,000 rows with f = 0.7",
+     "li": [
+      "n_train = 1000 × 0.7 = 700",
+      "n_test = 1000 − 700 = 300"
+     ]
+    }
+   ],
+   "on": [
+    "b5"
+   ],
+   "ed": []
+  }
+ ],
+ "Q": [
+  {
+   "q": "You have 500 rows and use an 80/20 split. How many rows are in the test set?",
+   "o": [
+    "80",
+    "100",
+    "400",
+    "20"
+   ],
+   "ok": 1,
+   "why": "500 × 0.8 = 400 for training, so 500 − 400 = 100 for testing."
+  },
+  {
+   "q": "Why shuffle before splitting?",
+   "o": [
+    "To make the data bigger",
+    "So the sets look like the whole data",
+    "To remove outliers",
+    "To train faster"
+   ],
+   "ok": 1,
+   "why": "Shuffling avoids a test set made of only one kind of row."
+  },
+  {
+   "q": "When should the test set be used?",
+   "o": [
+    "After every small change",
+    "Once, at the end",
+    "Instead of training",
+    "Never"
+   ],
+   "ok": 1,
+   "why": "Using it again and again leaks information into the model."
+  }
+ ]
+}

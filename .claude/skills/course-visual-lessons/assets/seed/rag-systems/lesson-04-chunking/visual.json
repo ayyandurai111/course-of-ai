@@ -1,0 +1,185 @@
+{
+ "t": "Chunking",
+ "sub": "One chunk, one idea.",
+ "N": {
+  "0": [
+   90,
+   160,
+   "q",
+   "Document",
+   "blue"
+  ],
+  "1": [
+   270,
+   160,
+   "r",
+   "Cutter",
+   "yel"
+  ],
+  "2": [
+   470,
+   70,
+   "m",
+   "Chunks",
+   "org"
+  ],
+  "3": [
+   470,
+   250,
+   "a",
+   "Search",
+   "pur"
+  ]
+ },
+ "E": {
+  "12": [
+   "1",
+   "2"
+  ],
+  "23": [
+   "2",
+   "3"
+  ],
+  "01": [
+   "0",
+   "1"
+  ]
+ },
+ "S": [
+  {
+   "t": "One huge block",
+   "p": "Shoes, tents and shipping are all together. A search gets too much noise.",
+   "on": [
+    "0",
+    "0"
+   ],
+   "ed": [],
+   "pk": [
+    "0",
+    "0"
+   ],
+   "bub": [
+    "0",
+    "Whole policy",
+    "bad"
+   ],
+   "m": [
+    "1",
+    "Huge",
+    "High"
+   ],
+   "src": "indexes a long policy as one block"
+  },
+  {
+   "t": "Cut it",
+   "p": "Cut by size with overlap, or cut at headings.",
+   "on": [
+    "0",
+    "1"
+   ],
+   "ed": [
+    "01"
+   ],
+   "pk": [
+    "0",
+    "1"
+   ],
+   "bub": [
+    "1",
+    "500 chars, 100 overlap",
+    ""
+   ],
+   "m": [
+    "1",
+    "Cutting",
+    "High"
+   ],
+   "src": "Cut every 500 characters"
+  },
+  {
+   "t": "Small pieces",
+   "p": "Overlap stops a sentence from losing its meaning.",
+   "on": [
+    "1",
+    "2"
+   ],
+   "ed": [
+    "12"
+   ],
+   "pk": [
+    "1",
+    "2"
+   ],
+   "bub": [
+    "2",
+    "Returns | Shipping | Tents",
+    ""
+   ],
+   "m": [
+    "3",
+    "Small",
+    "Low"
+   ],
+   "src": "The overlap stops a sentence"
+  },
+  {
+   "t": "Sharper search",
+   "p": "A question now matches only the piece it needs.",
+   "on": [
+    "2",
+    "3"
+   ],
+   "ed": [
+    "23"
+   ],
+   "pk": [
+    "2",
+    "3"
+   ],
+   "bub": [
+    "3",
+    "Tents chunk found",
+    "good"
+   ],
+   "m": [
+    "3",
+    "Small",
+    "Low"
+   ],
+   "src": "One chunk should hold one idea"
+  }
+ ],
+ "Q": [
+  {
+   "q": "What happens when chunks are too big?",
+   "o": [
+    "Many ideas mix and matches get weak",
+    "Search stops working",
+    "Sources are deleted"
+   ],
+   "ok": 0,
+   "why": "Yes. One chunk should hold one idea."
+  },
+  {
+   "q": "Why use overlap?",
+   "o": [
+    "So a sentence keeps its meaning",
+    "To save storage",
+    "To hide text"
+   ],
+   "ok": 0,
+   "why": "Right."
+  }
+ ],
+ "min": 6,
+ "ml": [
+  "Pieces",
+  "Size",
+  "Noise"
+ ],
+ "learn": [
+  "Cut it",
+  "Small pieces",
+  "Sharper search"
+ ]
+}

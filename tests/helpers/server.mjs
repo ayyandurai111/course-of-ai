@@ -22,7 +22,9 @@ const shimPlugin = {
   setup(build) {
     // The query layer is swapped for the in-memory database.
     fakeAuthPlugin.setup(build);
-    build.onResolve({ filter: /(^|\/)db\.ts$/ }, () => ({ path: join(here, "..", "shims", "db.mjs") }));
+    build.onResolve({ filter: /(^|\/)db\.ts$/ }, () => ({
+      path: join(here, "..", "shims", "db.mjs"),
+    }));
     build.onResolve({ filter: /^(hono|mcp-lite|zod)$/ }, (args) => ({
       path: join(here, "..", "shims", SHIMS[args.path]),
     }));
@@ -69,13 +71,19 @@ const send = async (res, response) => {
 const json = (status, body, extra = {}) =>
   new Response(JSON.stringify(body), {
     status,
-    headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*", ...extra },
+    headers: {
+      "Content-Type": "application/json",
+      "Access-Control-Allow-Origin": "*",
+      ...extra,
+    },
   });
 
 export async function startServer({ port = 0, webDir = null } = {}) {
   const account = await loadHandler("account", "handleAccount");
   const courses = await loadHandler("courses", "handleCourses");
   const mcp = await loadHandler("mcp", "handleMcp");
+  // The tests' fake sign-in replaces session.ts (see fake-auth.mjs), so this is the shim itself.
+  const { handleSession } = await import("../shims/better-auth-fake.mjs");
 
   const server = http.createServer(async (req, res) => {
     try {
@@ -83,19 +91,45 @@ export async function startServer({ port = 0, webDir = null } = {}) {
       const path = url.pathname;
 
       // ---- the real server code (what Cloudflare Pages Functions run) ----
-      if (path === "/api/account") return send(res, await account(await toRequest(req, url.href)));
-      if (path === "/api/courses") return send(res, await courses(await toRequest(req, url.href)));
-      if (path === "/mcp" || path.startsWith("/mcp/"))
-        return send(res, await mcp(await toRequest(req, url.href)));
-      if (path.startsWith("/.well-known/oauth-protected-resource"))
+      if (path === "/api/account")
+        return send(res, await account(await toRequest(req, url.href)));
+      if (path === "/api/session")
         return send(
           res,
-          await mcp(await toRequest(req, new URL("/mcp/.well-known/oauth-protected-resource", url).href)),
+          await handleSession(await toRequest(req, url.href), env),
         );
+      if (path === "/api/courses")
+        return send(res, await courses(await toRequest(req, url.href)));
+      // /mcp (the old address) and /<category>/mcp, for example /developer/mcp
+      if (
+        path === "/mcp" ||
+        path.startsWith("/mcp/") ||
+        /^\/[a-z0-9-]+\/mcp(\/|$)/.test(path)
+      )
+        return send(res, await mcp(await toRequest(req, url.href)));
+      if (path.startsWith("/.well-known/oauth-protected-resource")) {
+        // /.well-known/oauth-protected-resource/<category>/mcp  ->  /<category>/mcp/.well-known/...
+        const own = path.slice("/.well-known/oauth-protected-resource".length);
+        return send(
+          res,
+          await mcp(
+            await toRequest(
+              req,
+              new URL(
+                `${own || "/mcp"}/.well-known/oauth-protected-resource`,
+                url,
+              ).href,
+            ),
+          ),
+        );
+      }
 
       // ---- stand-in for the sign-in server: "who owns this token?" ----
       if (path === "/test-auth/user") {
-        const token = (req.headers.authorization ?? "").replace(/^bearer /i, "");
+        const token = (req.headers.authorization ?? "").replace(
+          /^bearer /i,
+          "",
+        );
         const user = db.users.get(db.tokens.get(token));
         if (!user) return send(res, json(401, { msg: "invalid JWT" }));
         return send(
@@ -106,21 +140,39 @@ export async function startServer({ port = 0, webDir = null } = {}) {
             created_at: user.created_at ?? "2026-01-01T00:00:00Z",
             last_sign_in_at: user.last_sign_in_at ?? null,
             // Set once the person has proved they own the address.
-            email_confirmed_at: user.unconfirmed ? null : "2026-01-01T00:00:00Z",
+            email_confirmed_at: user.unconfirmed
+              ? null
+              : "2026-01-01T00:00:00Z",
             // How the person signed in. A test can set user.provider = "email".
-            app_metadata: { provider: user.provider ?? "google", providers: [user.provider ?? "google"] },
+            app_metadata: {
+              provider: user.provider ?? "google",
+              providers: [user.provider ?? "google"],
+            },
           }),
         );
       }
 
       if (path === "/auth/signup" || path === "/auth/login") {
-        const { email, password } = JSON.parse((await (await toRequest(req, url.href)).text()) || "{}");
+        const { email, password } = JSON.parse(
+          (await (await toRequest(req, url.href)).text()) || "{}",
+        );
         const existing = [...db.users.values()].find((u) => u.email === email);
         if (path === "/auth/signup") {
-          if (existing) return send(res, json(400, { message: "User already registered" }));
+          if (existing)
+            return send(res, json(400, { message: "User already registered" }));
           if (!password || password.length < 8)
-            return send(res, json(400, { message: "Password should be at least 8 characters" }));
-          const user = { id: randomUUID(), email, password, created_at: new Date().toISOString() };
+            return send(
+              res,
+              json(400, {
+                message: "Password should be at least 8 characters",
+              }),
+            );
+          const user = {
+            id: randomUUID(),
+            email,
+            password,
+            created_at: new Date().toISOString(),
+          };
           db.users.set(user.id, user);
           const token = "jwt_" + randomBytes(12).toString("hex");
           db.tokens.set(token, user.id);
@@ -131,7 +183,10 @@ export async function startServer({ port = 0, webDir = null } = {}) {
         const token = "jwt_" + randomBytes(12).toString("hex");
         existing.last_sign_in_at = new Date().toISOString();
         db.tokens.set(token, existing.id);
-        return send(res, json(200, { token, user: { id: existing.id, email } }));
+        return send(
+          res,
+          json(200, { token, user: { id: existing.id, email } }),
+        );
       }
 
       // ---- static files for the browser test ----
@@ -145,8 +200,17 @@ export async function startServer({ port = 0, webDir = null } = {}) {
             ? "text/javascript"
             : file.endsWith(".css")
               ? "text/css"
-              : "text/html";
-          return send(res, new Response(readFileSync(full), { headers: { "Content-Type": type } }));
+              : file.endsWith(".webp")
+                ? "image/webp"
+                : file.endsWith(".png")
+                  ? "image/png"
+                  : "text/html";
+          return send(
+            res,
+            new Response(readFileSync(full), {
+              headers: { "Content-Type": type },
+            }),
+          );
         }
       }
       return send(res, json(404, { message: "not found" }));

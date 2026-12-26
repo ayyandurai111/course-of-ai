@@ -12,7 +12,7 @@ function links(signedIn: boolean, path: string, hash: string): NavLink[] {
   return [
     {
       label: "Home",
-      href: signedIn ? "/dashboard#mine" : "/",
+      href: signedIn ? "/dashboard#home" : "/",
       on: signedIn
         ? dash && hash !== "#all" && hash !== "#connect"
         : path === "/",
@@ -22,6 +22,7 @@ function links(signedIn: boolean, path: string, hash: string): NavLink[] {
       href: signedIn ? "/dashboard#all" : "/#courses",
       on: signedIn && dash && hash === "#all",
     },
+    { label: "Pricing", href: "/pricing", on: path === "/pricing" },
     {
       label: "How it works",
       href: signedIn ? "/dashboard#connect" : "/#how",
@@ -51,7 +52,12 @@ export default function SiteHeader({
   // profile picture) keeps the full list from `nav`.
   const wide: NavLink[] = session
     ? [
-        ...nav.filter((l) => l.label === "Home" || l.label === "Courses"),
+        ...nav.filter(
+          (l) =>
+            l.label === "Home" ||
+            l.label === "Courses" ||
+            l.label === "Pricing",
+        ),
         {
           label: "Purchases",
           href: "/purchases",

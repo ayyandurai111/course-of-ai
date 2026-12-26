@@ -1,0 +1,544 @@
+{
+ "t": "Why Attention Arrived",
+ "sub": "Look back at what matters",
+ "min": 12,
+ "learn": [
+  "Bottleneck",
+  "Attention weights",
+  "Weighted mix"
+ ],
+ "ml": [
+  "Weights",
+  "Values",
+  "Mix"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "broken",
+   "Problem",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "q",
+   "Look back",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "a",
+   "Weights",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "o",
+   "Shift",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "star",
+   "Used",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "a",
+   "Calculate",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "The bottleneck",
+   "p": "Older translation networks read a whole sentence with a recurrent network and squeezed it into one fixed list of numbers.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "One vector holds everything",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Older translation networks read a whole sentence with a recurrent network and squeezed it into one fixed list of numbers.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Long sentence",
+     "One fixed vector",
+     "Translation"
+    ]
+   },
+   "deep": [
+    {
+     "h": "The bottleneck",
+     "p": "Older translation networks read a whole sentence with a recurrent network and squeezed it into one fixed list of numbers. For long sentences, early details were easily lost."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "Look back",
+   "p": "Attention lets the model look at every input position while producing each output.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Use all positions",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Attention lets the model look at every input position while producing each output.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Output word",
+     "Look at all inputs",
+     "Weigh them",
+     "Mix"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Look back",
+     "p": "Attention lets the model look at every input position while producing each output. It gives each position a weight that says how much to use it."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "Weights add to 1",
+   "p": "The weights are positive and add to 1, so they are shares.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Shares that add to 1",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "The weights are positive and add to 1, so they are shares.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "position 1",
+      "v": [
+       {
+        "n": "weight",
+        "v": 0.1,
+        "c": "act"
+       }
+      ]
+     },
+     {
+      "l": "position 2",
+      "v": [
+       {
+        "n": "weight",
+        "v": 0.2,
+        "c": "act"
+       }
+      ]
+     },
+     {
+      "l": "position 3",
+      "v": [
+       {
+        "n": "weight",
+        "v": 0.7,
+        "c": "good"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Weights add to 1",
+     "p": "The weights are positive and add to 1, so they are shares. Three positions have values 10, 20 and 30 with weights 0.1, 0.2 and 0.7."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "From helper to foundation",
+   "p": "Attention was first added on top of recurrent networks.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "Parallel training",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Attention was first added on top of recurrent networks.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "RNN",
+      "l": [
+       "One step at a time"
+      ],
+      "a": "Slow to train",
+      "c": "yel"
+     },
+     {
+      "h": "Transformer",
+      "l": [
+       "All positions together"
+      ],
+      "a": "Parallel",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "From helper to foundation",
+     "p": "Attention was first added on top of recurrent networks. The Transformer of 2017 removed the recurrence and built the model mainly from attention, so positions can be processed in parallel during training."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "Attention is used in language models, translation, speech recognition and vision models.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "Text, images, audio",
+    ""
+   ],
+   "m": [
+    "0.1, 0.2, 0.7",
+    "10, 20, 30",
+    "26"
+   ],
+   "src": "Attention is used in language models, translation, speech recognition and vision models.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Text",
+      "l": [
+       "Chat, translation"
+      ],
+      "a": "Attention",
+      "c": "yel"
+     },
+     {
+      "h": "Images, audio",
+      "l": [
+       "Patches, frames"
+      ],
+      "a": "Attention",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "Attention is used in language models, translation, speech recognition and vision models."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Weighted mix",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "0.1, 0.2, 0.7",
+    "10, 20, 30",
+    "26"
+   ],
+   "src": "0.1 × 10 = 1",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Mix",
+      "cols": [
+       "weight",
+       "value",
+       "product"
+      ],
+      "rows": [
+       [
+        "0.1",
+        10,
+        1
+       ],
+       [
+        "0.2",
+        20,
+        4
+       ],
+       [
+        "0.7",
+        30,
+        21
+       ]
+      ],
+      "foot": "c = 26"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Weighted mix",
+     "li": [
+      "0.1 × 10 = 1",
+      "0.2 × 20 = 4",
+      "0.7 × 30 = 21",
+      "c = 1 + 4 + 21 = 26"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The formula",
+   "p": "Multiply each value by its weight and add.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "One line, same steps",
+    ""
+   ],
+   "m": [
+    "0.1, 0.2, 0.7",
+    "10, 20, 30",
+    "26"
+   ],
+   "src": "c = Σ aᵢ vᵢ.",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "c",
+      "rhs": "Σ aᵢ vᵢ"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "c = context value. 26.",
+      "Σ = summation. 1 + 4 + 21.",
+      "aᵢ = attention weight. 0.1, 0.2, 0.7.",
+      "vᵢ = value at position i. 10, 20, 30."
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Multiply each value by its weight and add."
+    }
+   ]
+  },
+  {
+   "t": "Formula explanation",
+   "p": "One line for each symbol, with the lesson numbers.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Open each symbol",
+    ""
+   ],
+   "m": [
+    "0.1, 0.2, 0.7",
+    "10, 20, 30",
+    "26"
+   ],
+   "src": "c = context value.",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "c",
+      "n": "context value",
+      "d": "The mixed value a position receives after attention: a blend of the values it looked at, weighted by attention. Here c = 26"
+     },
+     {
+      "s": "Σ",
+      "n": "summation",
+      "r": "sigma",
+      "d": "Add up the weighted values: 1 + 4 + 21 = 26. With i = 1 below and n above, let i go from 1 to n and add every term"
+     },
+     {
+      "s": "aᵢ",
+      "n": "attention weight",
+      "r": "a-i",
+      "d": "How much attention position i receives. The weights are positive and add to 1: 0.1, 0.2 and 0.7"
+     },
+     {
+      "s": "vᵢ",
+      "n": "value at position i",
+      "r": "v-i",
+      "d": "The information stored at position i. Here the values are 10, 20 and 30"
+     },
+     {
+      "s": "aᵢ vᵢ",
+      "n": "weighted value",
+      "d": "A value multiplied by its weight, for example 0.7 × 30 = 21. Large weights let a position dominate the mix"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "c = context value. The mixed value a position receives after attention: a blend of the values it looked at, weighted by attention. Here c = 26",
+      "Σ = summation (read as: sigma). Add up the weighted values: 1 + 4 + 21 = 26. With i = 1 below and n above, let i go from 1 to n and add every term",
+      "aᵢ = attention weight (read as: a-i). How much attention position i receives. The weights are positive and add to 1: 0.1, 0.2 and 0.7",
+      "vᵢ = value at position i (read as: v-i). The information stored at position i. Here the values are 10, 20 and 30",
+      "aᵢ vᵢ = weighted value. A value multiplied by its weight, for example 0.7 × 30 = 21. Large weights let a position dominate the mix"
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Multiply each value by its weight and add."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "What do attention weights add to?",
+   "o": [
+    "0",
+    "1",
+    "the value total",
+    "100"
+   ],
+   "ok": 1,
+   "why": "They are shares."
+  },
+  {
+   "q": "Values 4 and 8 with weights 0.5 and 0.5 give",
+   "o": [
+    "8",
+    "12",
+    "6",
+    "4"
+   ],
+   "ok": 2,
+   "why": "2 + 4 = 6."
+  },
+  {
+   "q": "What did the Transformer remove?",
+   "o": [
+    "Weights",
+    "Training",
+    "Attention",
+    "Recurrence"
+   ],
+   "ok": 3,
+   "why": "It is built mainly on attention."
+  }
+ ]
+}

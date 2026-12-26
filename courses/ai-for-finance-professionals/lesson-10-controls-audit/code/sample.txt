@@ -1,0 +1,13 @@
+SAMPLE PROCESS NOTES (made up)
+- The AP executive enters each vendor invoice and attaches the invoice copy.
+- The controller approves any invoice above 50000.
+- The AP executive prepares the payment file. The controller releases it.
+- The FP&A analyst compares the bank statement with the payment file.
+
+SAMPLE AUDIT REQUESTS (made up)
+1. Vendor master list
+2. Approved invoices above 50000 for November
+3. Payment file and release record
+4. Bank reconciliation for November
+5. Accrual workings
+6. Management report for November

@@ -1,0 +1,11 @@
+SAMPLE ACTIONS (made up) - sort each one
+1. Read the shared sales sheet.
+2. Write a draft reply and save it.
+3. Send the reply to a customer.
+4. Create a calendar invite with no guests.
+5. Invite the whole team to a meeting.
+6. Rename files in the working folder.
+7. Permanently delete old files.
+8. Pay a supplier invoice.
+9. Post a message in the team chat.
+10. Summarise a web page.

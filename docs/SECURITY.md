@@ -2,15 +2,15 @@
 
 ## Which keys are secret
 
-| Key                                          | Secret? | Notes                                                                                                                  |
-| -------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `BETTER_AUTH_SECRET`                         | Yes     | Signs sessions and encrypts stored Google tokens. A Cloudflare secret (`wrangler pages secret put`).                   |
-| `GOOGLE_CLIENT_SECRET`                       | Yes     | A Cloudflare secret. Never in a file or in the website bundle.                                                         |
-| `ADMIN_EMAILS`                               | Yes     | A Cloudflare secret. Lists who may open `/admin`.                                                                      |
-| `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` | Yes | Cloudflare secrets (see PAYMENTS.md).                                                                                  |
-| `GOOGLE_CLIENT_ID`, `RAZORPAY_KEY_ID`        | No      | Public by design (in `wrangler.toml`). Replace the `rzp_test_` Key ID with the live one before you sell.               |
+| Key                                              | Secret? | Notes                                                                                                    |
+| ------------------------------------------------ | ------- | -------------------------------------------------------------------------------------------------------- |
+| `BETTER_AUTH_SECRET`                             | Yes     | Signs sessions and encrypts stored Google tokens. A Cloudflare secret (`wrangler pages secret put`).     |
+| `GOOGLE_CLIENT_SECRET`                           | Yes     | A Cloudflare secret. Never in a file or in the website bundle.                                           |
+| `ADMIN_EMAILS`                                   | Yes     | A Cloudflare secret. Lists who may open `/admin`.                                                        |
+| `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` | Yes     | Cloudflare secrets (see PAYMENTS.md).                                                                    |
+| `GOOGLE_CLIENT_ID`, `RAZORPAY_KEY_ID`            | No      | Public by design (in `wrangler.toml`). Replace the `rzp_test_` Key ID with the live one before you sell. |
 
-Sign-in is our own: Google OAuth through Better Auth (see AUTH.md). The website uses a signed, HttpOnly session cookie. AI apps use an OAuth access token (a JWT we sign) that works only at `/mcp`.
+Sign-in is our own: Google OAuth through Better Auth (see AUTH.md). The website uses a signed, HttpOnly session cookie. AI apps use an OAuth access token (a JWT we sign) that works only at the MCP address it was issued for (`/<category>/mcp`, or the old `/mcp`).
 
 `npm run build:check` (run by `npm run deploy` and CI) scans `apps/web/dist` for the secret names above, Google client secrets (`GOCSPX-`), `CLOUDFLARE_API_TOKEN`, `ADMIN_EMAILS` and the real admin addresses.
 
@@ -49,11 +49,11 @@ Anyone signed in with Google can enroll in a published course for free (the `enr
 
 ## Same-origin API (no CORS)
 
-The website and `/api/*` share one address, so the API sends no CORS headers: other websites cannot read its answers. The website door uses the session cookie, so it also refuses any request whose `Origin` header is another address (`personFromSession` in `server/betterAuth.ts`) and Better Auth's own CSRF check is on. The `/mcp` door ignores cookies and accepts only an OAuth access token; the website door ignores bearer tokens.
+The website and `/api/*` share one address, so the API sends no CORS headers: other websites cannot read its answers. The website door uses the session cookie, so it also refuses any request whose `Origin` header is another address (`personFromSession` in `server/betterAuth.ts`) and Better Auth's own CSRF check is on. The MCP doors (`/<category>/mcp`) ignore cookies and accepts only an OAuth access token; the website door ignores bearer tokens.
 
 ## What an AI app's token must be
 
-`/mcp` accepts a token only if all of these hold (`personFromAccessToken`): an asymmetric signature from our own keys (never `none` or `HS*`), issuer `<site>/api/auth`, audience `<site>/mcp`, not expired, token type `at+jwt`, a `client_id`, and a learner that still exists. The JWT that the jwt plugin can mint for a website session is kept out in three ways: the `set-auth-jwt` header is switched off, its audience is pinned elsewhere, and it has no `at+jwt` type or `client_id`. Tests: `tests/backend/better-auth.test.mjs` ("ATTACK: a website session token must never open /mcp").
+`/mcp` accepts a token only if all of these hold (`personFromAccessToken`): an asymmetric signature from our own keys (never `none` or `HS*`), issuer `<site>/api/auth`, audience `<site>/<category>/mcp` (the address being called: a token for `/developer/mcp` is refused at `/mcp` and at any other category, and the old `/mcp` has its own audience), not expired, token type `at+jwt`, a `client_id`, and a learner that still exists. The JWT that the jwt plugin can mint for a website session is kept out in three ways: the `set-auth-jwt` header is switched off, its audience is pinned elsewhere, and it has no `at+jwt` type or `client_id`. Tests: `tests/backend/better-auth.test.mjs` ("ATTACK: a website session token must never open /mcp").
 
 ## AI apps register themselves
 
@@ -65,7 +65,7 @@ The admin actions match the signed-in email against `ADMIN_EMAILS`, count only e
 
 ## Limits on requests
 
-The `account` and `mcp` functions refuse more than 60 and 120 requests a minute per learner (`429`). Bodies are capped while they are read (4 KB for `account`, 64 KB for `mcp`, 100 KB for the webhook), so a chunked upload with no `Content-Length` cannot get past the limit. An address that sends 60 refused tokens in a minute is answered `429` without another token check (requests with no token are not counted: AI apps send one first to find the sign-in address). The counters are kept in each running function instance, so they are a brake against scripts and bulk lesson copying, not an exact limit. For a hard limit, add a Cloudflare rate limiting rule (Security, WAF) in front of `/mcp` and `/api/auth/*` (above all `/api/auth/oauth2/register` and `/api/auth/oauth2/token`). This is a setting in your Cloudflare account, not code, and it is the one fix this repository cannot make for you.
+The `account` and `mcp` functions refuse more than 60 and 120 requests a minute per learner (`429`). Bodies are capped while they are read (4 KB for `account`, 64 KB for `mcp`, 100 KB for the webhook), so a chunked upload with no `Content-Length` cannot get past the limit. An address that sends 60 refused tokens in a minute is answered `429` without another token check (requests with no token are not counted: AI apps send one first to find the sign-in address). The counters are kept in each running function instance, so they are a brake against scripts and bulk lesson copying, not an exact limit. For a hard limit, add a Cloudflare rate limiting rule (Security, WAF) in front of `/mcp`, `/<category>/mcp` and `/api/auth/*` (above all `/api/auth/oauth2/register` and `/api/auth/oauth2/token`). This is a setting in your Cloudflare account, not code, and it is the one fix this repository cannot make for you.
 
 ## Headers on the API
 
@@ -73,7 +73,7 @@ Cloudflare Pages applies `_headers` to the website's files only, not to Function
 
 ## Website protections
 
-`apps/web/public/_headers` sends a Content-Security-Policy (scripts only from the site itself), `frame-ancestors 'none'` and `X-Frame-Options: DENY` (so the "Allow this app?" page cannot be framed), `nosniff`, a referrer policy and HSTS. Addresses the browser is sent to (the AI app's OAuth redirect) are checked first: `javascript:`, `data:` and similar are never followed. 
+`apps/web/public/_headers` sends a Content-Security-Policy (scripts only from the site itself), `frame-ancestors 'none'` and `X-Frame-Options: DENY` (so the "Allow this app?" page cannot be framed), `nosniff`, a referrer policy and HSTS. Addresses the browser is sent to (the AI app's OAuth redirect) are checked first: `javascript:`, `data:` and similar are never followed.
 
 ## Paid courses (Razorpay)
 

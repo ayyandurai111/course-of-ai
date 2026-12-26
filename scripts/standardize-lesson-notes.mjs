@@ -69,18 +69,26 @@ const FORBIDDEN =
 function once(text, [from, to], file) {
   const n = text.split(from).length - 1;
   if (n === 0 && text.includes(to)) return text; // already rewritten
-  if (n !== 1) throw new Error(`${file}: expected 1 match of "${from.slice(0, 60)}...", found ${n}`);
+  if (n !== 1)
+    throw new Error(
+      `${file}: expected 1 match of "${from.slice(0, 60)}...", found ${n}`,
+    );
   return text.replace(from, () => to);
 }
 
 let changed = 0;
-for (const course of readdirSync(root, { withFileTypes: true }).filter((d) => d.isDirectory())) {
-  for (const lesson of readdirSync(join(root, course.name)).filter((n) => n.startsWith("lesson-"))) {
+for (const course of readdirSync(root, { withFileTypes: true }).filter((d) =>
+  d.isDirectory(),
+)) {
+  for (const lesson of readdirSync(join(root, course.name)).filter((n) =>
+    n.startsWith("lesson-"),
+  )) {
     const file = join(root, course.name, lesson, "lesson.md");
     if (!existsSync(file)) continue;
     const before = readFileSync(file, "utf8");
     let text = before;
-    const isRagIntro = course.name === "rag-systems" && lesson.startsWith("lesson-01-");
+    const isRagIntro =
+      course.name === "rag-systems" && lesson.startsWith("lesson-01-");
 
     // 1. the lock paragraph (a line that starts with it; already standard = leave it)
     const lines = text.split("\n");
@@ -90,14 +98,18 @@ for (const course of readdirSync(root, { withFileTypes: true }).filter((d) => d.
     text = lines.join("\n");
 
     // 2. engagement rules
-    for (const pair of ENGAGEMENT) if (text.includes(pair[0])) text = text.replace(pair[0], () => pair[1]);
+    for (const pair of ENGAGEMENT)
+      if (text.includes(pair[0])) text = text.replace(pair[0], () => pair[1]);
 
     // 3. the end of step 1, and the places that said "do not wait"
     if (isRagIntro) for (const pair of RAG_INTRO) text = once(text, pair, file);
     else if (text.includes(STEP1_END[0][0]) || text.includes(STEP1_END[0][1]))
       for (const pair of STEP1_END) text = once(text, pair, file);
 
-    if (FORBIDDEN.test(text)) throw new Error(`${file}: still has a sentence that contradicts the locks`);
+    if (FORBIDDEN.test(text))
+      throw new Error(
+        `${file}: still has a sentence that contradicts the locks`,
+      );
     if (text !== before) {
       changed++;
       if (!check) writeFileSync(file, text);

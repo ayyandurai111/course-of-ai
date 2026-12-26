@@ -2,4 +2,5 @@
 import { handleCourses } from "../../server/courses.ts";
 import type { Env } from "../../server/env.ts";
 
-export const onRequest: PagesFunction<Env> = ({ request, env }) => handleCourses(request, env);
+export const onRequest: PagesFunction<Env> = ({ request, env }) =>
+  handleCourses(request, env);

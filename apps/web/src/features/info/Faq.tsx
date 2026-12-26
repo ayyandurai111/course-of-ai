@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import { getPublicCourses } from "../../lib/api";
-import type { PublicCourse } from "../../lib/api";
-import { formatMoney } from "../../lib/money";
+import { getPublicPlans } from "../../lib/api";
+import type { PublicPlan } from "../../lib/api";
+import { formatPlanPrice } from "../../lib/money";
 import { PriceListSkeleton } from "../../components/Skeleton";
 import { CONTACT_EMAIL, SITE_NAME } from "../../config/site";
 import { setPageMeta } from "../../lib/meta";
@@ -9,23 +9,23 @@ import { setPageMeta } from "../../lib/meta";
 const QA: [string, React.ReactNode][] = [
   [
     "How do I pay?",
-    "Click Buy on a course, log in with Google, and pay with a card, UPI or net banking. The payment is handled by Razorpay. We never see your card details.",
+    "Pick a plan on the Pricing page, log in with Google, and pay with a card, UPI or net banking. The payment is handled by Razorpay. We never see your card details.",
   ],
   [
-    "Is it a one-time payment?",
-    "Yes. You pay once for a course. Updates to that course are included.",
+    "Is it a monthly auto-debit?",
+    "No. You pay for a plan once, and it gives you every course in it for the period you chose (1, 3, 6 or 12 months). It does not renew by itself. When it ends, you can subscribe again. Updates to the courses are included while your plan lasts.",
   ],
   ["Is GST added to the price?", "No. The price you see is the price you pay."],
   [
     "Can I get a refund?",
     <>
       No. All sales are final, because you get the digital lessons straight
-      away. If you were charged twice, or paid and did not get your course, we
+      away. If you were charged twice, or paid and did not get your plan, we
       will fix it. See the <a href="/refund">Refund Policy</a>.
     </>,
   ],
   [
-    "I paid but my course did not open.",
+    "I paid but my plan did not open.",
     <>
       Wait a few minutes and look at <a href="/purchases">My purchases</a>. If
       it is still closed after an hour, write to{" "}
@@ -45,7 +45,7 @@ const QA: [string, React.ReactNode][] = [
 
 // Prices and common questions in one place.
 export default function Faq() {
-  const [courses, setCourses] = useState<PublicCourse[] | null>(null);
+  const [courses, setCourses] = useState<PublicPlan[] | null>(null);
   useEffect(() => {
     setPageMeta({
       title: "Pricing and FAQ",
@@ -54,7 +54,7 @@ export default function Faq() {
     });
   }, []);
   useEffect(() => {
-    getPublicCourses()
+    getPublicPlans()
       .then(setCourses)
       .catch(() => setCourses([]));
   }, []);
@@ -67,24 +67,24 @@ export default function Faq() {
       </header>
       <div className="page-body split">
         <section className="card">
-          <h2>Courses and prices</h2>
+          <h2>Plans and prices</h2>
           {!courses && <PriceListSkeleton />}
           {courses && courses.length === 0 && (
-            <p className="muted">New courses are coming soon.</p>
+            <p className="muted">Plans are coming soon.</p>
           )}
           <ul className="price-list">
             {(courses ?? []).map((c) => (
               <li key={c.id}>
-                <a href={`/courses/${c.id}`}>{c.title}</a>
+                <a href="/pricing">{c.name}</a>
                 <strong>
-                  {c.price_cents > 0
-                    ? formatMoney(c.price_cents, c.currency)
-                    : "Free"}
+                  {formatPlanPrice(c.priceCents, c.currency, c.durationMonths)}
                 </strong>
               </li>
             ))}
           </ul>
-          <p className="muted small">Prices are final. No GST is added.</p>
+          <p className="muted small">
+            Each plan opens several courses. Prices are final. No GST is added.
+          </p>
         </section>
         <section>
           <h2>Questions</h2>

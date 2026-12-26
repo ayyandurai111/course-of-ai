@@ -2,7 +2,8 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import type { CSSProperties, ElementType, ReactNode } from "react";
 
 const reduced = () =>
-  typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  typeof window !== "undefined" &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // One-shot "has this scrolled into view yet?" for a single element.
 // - Once shown it stays shown: scrolling back up never plays the animation in reverse.
@@ -42,7 +43,10 @@ function useInView<T extends HTMLElement>() {
     };
     const io = new IntersectionObserver(
       (entries) => {
-        if (entries.some((e) => e.isIntersecting || e.boundingClientRect.top < 0)) show();
+        if (
+          entries.some((e) => e.isIntersecting || e.boundingClientRect.top < 0)
+        )
+          show();
       },
       { threshold: 0, rootMargin: "0px 0px -10% 0px" },
     );
@@ -90,7 +94,13 @@ export function Mark({ children }: { children: ReactNode }) {
 }
 
 // Big statement whose words light up one by one while the reader scrolls past it.
-export function ScrollText({ text, marks = [] }: { text: string; marks?: string[] }) {
+export function ScrollText({
+  text,
+  marks = [],
+}: {
+  text: string;
+  marks?: string[];
+}) {
   const root = useRef<HTMLParagraphElement>(null);
   const words = text.split(" ");
 
@@ -109,7 +119,10 @@ export function ScrollText({ text, marks = [] }: { text: string; marks?: string[
       const r = el.getBoundingClientRect();
       const vh = window.innerHeight;
       // 0 when the text enters the bottom of the screen, 1 when it reaches 35% from the top.
-      const p = Math.min(1, Math.max(0, (vh * 0.9 - r.top) / (vh * 0.55 + r.height)));
+      const p = Math.min(
+        1,
+        Math.max(0, (vh * 0.9 - r.top) / (vh * 0.55 + r.height)),
+      );
       const lit = Math.round(p * spans.length);
       if (lit <= litSoFar) return;
       litSoFar = lit;

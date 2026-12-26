@@ -1,0 +1,382 @@
+{
+ "t": "One tool that runs a program",
+ "sub": "The model writes code, and only what the code prints comes back.",
+ "min": 6,
+ "learn": [
+  "Why the model gets only one tool, execute_code",
+  "Why print is the only way out of the program",
+  "How errors come back so the model can fix its code"
+ ],
+ "ml": [
+  "Tools",
+  "Printed",
+  "Errors"
+ ],
+ "N": {
+  "m": [
+   70,
+   90,
+   "m",
+   "Model",
+   "blue"
+  ],
+  "p": [
+   210,
+   70,
+   "p",
+   "Program",
+   "pur"
+  ],
+  "f": [
+   350,
+   70,
+   "o",
+   "Functions",
+   "org"
+  ],
+  "o": [
+   210,
+   250,
+   "a",
+   "Prints",
+   "acc2"
+  ],
+  "r": [
+   70,
+   250,
+   "m",
+   "Model reads",
+   "blue"
+  ]
+ },
+ "E": {
+  "e1": [
+   "m",
+   "p"
+  ],
+  "e2": [
+   "p",
+   "f"
+  ],
+  "e3": [
+   "p",
+   "o"
+  ],
+  "e4": [
+   "o",
+   "r"
+  ]
+ },
+ "S": [
+  {
+   "t": "One tool: execute_code",
+   "p": "The only argument is the Python code.",
+   "on": [
+    "m",
+    "p"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "pk": [
+    "m",
+    "p"
+   ],
+   "bub": [
+    "p",
+    "Code goes in",
+    "good"
+   ],
+   "m": [
+    "One",
+    "None",
+    "None"
+   ],
+   "src": "The model gets only one tool, named execute_code.",
+   "d": "The model gets only one tool, execute_code. It takes one argument: the Python code to run.",
+   "dsrc": [
+    "The model gets only one tool, named execute_code.",
+    "It takes one argument: the Python code to run."
+   ],
+   "deep": [
+    {
+     "h": "Two ways to give a coworker a job",
+     "p": "You hire a new coworker and want an answer from the shop data. You can stand next to them and say, one step at a time, 'open page 1', 'now page 2', 'now add this up'. Or you can hand them a short list of the functions they may use and say: write me a small script, run it, and tell me what it printed. The second way is Code Mode. The first way is what you measured in the last lesson.",
+     "src": [
+      "The second way is Code Mode."
+     ]
+    },
+    {
+     "h": "The model gets one tool",
+     "p": "The model gets only one tool, named execute_code. It takes one argument: the Python code to run. That is all. The six shop tools are not tools for the model anymore. They are plain functions that the code can call.",
+     "src": [
+      "They are plain functions that the code can call."
+     ]
+    },
+    {
+     "h": "Why one tool is enough",
+     "p": "A program can call anything that is in its manual. So adding another function to the manual does not add another tool for the model to choose from. The model's list of tools stays short, even when your list of functions grows."
+    }
+   ]
+  },
+  {
+   "t": "The code calls the functions",
+   "p": "The shop tools are now plain functions.",
+   "on": [
+    "p",
+    "f"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "pk": [
+    "p",
+    "f"
+   ],
+   "bub": [
+    "f",
+    "Plain functions",
+    "good"
+   ],
+   "m": [
+    "One",
+    "Hidden",
+    "None"
+   ],
+   "src": "They are plain functions that the code can call.",
+   "d": "The six shop tools are not tools for the model anymore. They are plain functions that the code can call.",
+   "dsrc": [
+    "They are plain functions that the code can call."
+   ],
+   "deep": [
+    {
+     "h": "The manual",
+     "p": "The model needs to know which functions exist. So a short manual goes in the prompt: one line with the name and the arguments of each function, and a sentence on what it returns. It is the same information as before, written as code, which is the language the model will write.",
+     "src": [
+      "It is the same information as before, written as code, which is the language the model will write."
+     ]
+    },
+    {
+     "h": "A sketch of what a manual line looks like",
+     "code": "list_orders(page)         -> the orders on one page (20 orders)\nget_customer(customer_id)  -> one customer: name, email, city",
+     "after": "The names here are only an example. Yours depend on your own tools."
+    },
+    {
+     "h": "A program the model might write",
+     "code": "totals = {}\nfor page in range(1, 7):\n    for order in list_orders(page):\n        if order['status'] == 'cancelled':\n            cid = order['customer_id']\n            totals[cid] = totals.get(cid, 0) + order['total']\n\ntop = sorted(totals.items(), key=lambda x: x[1], reverse=True)[:3]\nfor cid, money in top:\n    print(get_customer(cid)['name'], money)",
+     "after": "Read it once. It loops over the pages, keeps the cancelled orders, adds up the totals, and prints three lines. This is a sketch of the kind of program a model writes."
+    }
+   ]
+  },
+  {
+   "t": "Print is the way out",
+   "p": "The model chooses what is worth printing.",
+   "on": [
+    "p",
+    "o"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "pk": [
+    "p",
+    "o"
+   ],
+   "bub": [
+    "o",
+    "Three lines",
+    "good"
+   ],
+   "m": [
+    "One",
+    "Few lines",
+    "None"
+   ],
+   "src": "The model sees only what the program prints.",
+   "d": "The model does not see inside the program. A good program reads all 120 orders and prints three lines.",
+   "dsrc": [
+    "The model sees only what the program prints.",
+    "A good program reads all 120 orders and prints three lines."
+   ],
+   "deep": [
+    {
+     "h": "The model sees only what the program prints",
+     "p": "The program runs, but the model does not see inside it. The model sees only what the program prints. So the model has to decide what is worth printing.",
+     "src": [
+      "The model sees only what the program prints."
+     ]
+    },
+    {
+     "h": "A good program and a careless one",
+     "p": "A good program reads all 120 orders and prints three lines. A careless program prints the whole list and brings back the problem you just measured. The same model can write either one.",
+     "src": [
+      "A good program reads all 120 orders and prints three lines."
+     ]
+    },
+    {
+     "h": "The rules in the prompt",
+     "p": "The rules in the prompt say this plainly: do all the work in code, and print only the few values you need. A rule such as 'never print whole lists' helps. Take it away and the tokens sent go up. The model decides what to print, and the rules guide it.",
+     "src": [
+      "do all the work in code, and print only the few values you need."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The printed text goes back",
+   "p": "It becomes the tool result.",
+   "on": [
+    "o",
+    "r"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "pk": [
+    "o",
+    "r"
+   ],
+   "bub": [
+    "r",
+    "Reads a short result",
+    "good"
+   ],
+   "m": [
+    "One",
+    "Few lines",
+    "None"
+   ],
+   "src": "the tool result is now the printed text",
+   "d": "The loop is almost the same as before, but the tool result is now the printed text.",
+   "dsrc": [
+    "the tool result is now the printed text"
+   ],
+   "deep": [
+    {
+     "h": "The printed text becomes the result",
+     "p": "When the program ends, the text it printed goes back to the model as the tool result. The loop is the same one you know: ask, run, read the result, repeat, until the model answers in plain text.",
+     "src": [
+      "The loop is the same one you know:"
+     ]
+    },
+    {
+     "h": "Far fewer trips",
+     "p": "A job that took about ten rounds in the normal way now needs very few. Run the same question and compare tokens sent with the number you wrote down last lesson. That comparison is the real test of the idea."
+    },
+    {
+     "h": "A first runner, and why it is weak",
+     "p": "The first version of the runner runs a piece of Python and returns what it printed. Only a short list of built-in names is allowed, such as len, sum and sorted, and only a few modules can be imported, such as json and math. Errors become a short text for the model. It is a weak wall, because this version runs the model's code inside your own program.",
+     "src": [
+      "this version runs the model's code inside your own program."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "If the code fails",
+   "p": "The error is the result.",
+   "on": [
+    "r"
+   ],
+   "ed": [],
+   "pk": [
+    "r",
+    "r"
+   ],
+   "bub": [
+    "r",
+    "Reads error, fixes code",
+    "good"
+   ],
+   "m": [
+    "One",
+    "Few lines",
+    "Fixed"
+   ],
+   "src": "The error message is sent back as the result",
+   "d": "Models write code that fails sometimes. The error message is sent back as the result, so the model can fix its code and run again.",
+   "dsrc": [
+    "The error message is sent back as the result, the model reads it, fixes its code and runs again."
+   ],
+   "deep": [
+    {
+     "h": "Models write code that fails",
+     "p": "Models write code that fails sometimes. A name is wrong, a key is missing. This is fine. The error message is sent back as the result, the model reads it, fixes its code and runs again.",
+     "src": [
+      "The error message is sent back as the result, the model reads it, fixes its code and runs again."
+     ]
+    },
+    {
+     "h": "Keep the error short",
+     "p": "A long error report is a long result, and a long result costs tokens. So errors become a short, clear text for the model: what failed, and where. That is enough for it to fix the line."
+    },
+    {
+     "h": "The danger you have just seen",
+     "p": "Here is what the first runner cannot handle. A loop that never ends hangs the program. On a server that serves many people, one such loop would hang for everyone. A model can write such a loop by mistake, and nothing in this runner can stop it. The code also runs inside your own program, so it could eat all the memory or find a way to your files or your key. The next lesson builds a safe room for it.",
+     "src": [
+      "A model can write such a loop by mistake, and nothing in this lesson's runner can stop it."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "How many of the 120 orders does the model see?",
+   "o": [
+    "All of them",
+    "Only what the program prints",
+    "None, ever"
+   ],
+   "ok": 1,
+   "why": "The model sees only what the program prints."
+  },
+  {
+   "q": "What does the model need in the prompt to use the functions?",
+   "o": [
+    "A short manual of the functions",
+    "The data of every order",
+    "Nothing at all"
+   ],
+   "ok": 0,
+   "why": "The manual lists the name and arguments of each function and what it returns."
+  },
+  {
+   "q": "What happens when the model's code fails?",
+   "o": [
+    "The run stops for good",
+    "The error comes back and the model fixes the code",
+    "The agent deletes the code"
+   ],
+   "ok": 1,
+   "why": "The error message is sent back as the result, and the model runs again."
+  }
+ ],
+ "terms": [
+  {
+   "w": "execute_code",
+   "d": "The one tool the model gets in Code Mode. Its one argument is the Python code to run.",
+   "src": "The model gets only one tool, named execute_code."
+  },
+  {
+   "w": "Manual",
+   "d": "A short list in the prompt: the name and arguments of each function and what it returns, written as code.",
+   "src": "So we put a short manual in the prompt:"
+  },
+  {
+   "w": "Print",
+   "d": "The only way out of the program. The model sees only what it prints.",
+   "src": "The model sees only what the program prints."
+  },
+  {
+   "w": "Function",
+   "d": "A shop tool turned into a plain function. The model's code can call it as often as it needs.",
+   "src": "They are plain functions that the code can call."
+  },
+  {
+   "w": "Runner",
+   "d": "The part that runs the model's Python and returns what it printed. Errors come back as short text.",
+   "src": "runs a piece of Python and returns what it printed."
+  }
+ ]
+}

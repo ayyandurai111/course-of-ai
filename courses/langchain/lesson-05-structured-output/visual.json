@@ -1,0 +1,354 @@
+{
+  "t": "Structured output",
+  "sub": "Data your program can use.",
+  "min": 6,
+  "ml": [
+    "Step",
+    "At",
+    "Status"
+  ],
+  "N": {
+    "a": [
+      80,
+      80,
+      "d",
+      "Schema",
+      "blue"
+    ],
+    "b": [
+      300,
+      80,
+      "m",
+      "Model",
+      "pur"
+    ],
+    "c": [
+      520,
+      80,
+      "g",
+      "Check",
+      "org"
+    ],
+    "d": [
+      300,
+      250,
+      "a",
+      "Object",
+      "acc2"
+    ]
+  },
+  "E": {
+    "e1": [
+      "a",
+      "b"
+    ],
+    "e2": [
+      "b",
+      "c"
+    ],
+    "e3": [
+      "c",
+      "d"
+    ]
+  },
+  "S": [
+    {
+      "t": "Describe the shape",
+      "p": "Write a class with typed fields.",
+      "on": [
+        "a",
+        "b"
+      ],
+      "ed": [
+        "e1"
+      ],
+      "pk": [
+        "a",
+        "b"
+      ],
+      "bub": [
+        "b",
+        "Typed fields",
+        ""
+      ],
+      "m": [
+        "Describe the shape",
+        "Model",
+        "Running"
+      ],
+      "src": "You describe the shape you want with a **Pydantic** class",
+      "d": "An agent says it is probably inventory.py, but it is not completely sure. A person understands this, but a program does not. She wants a file name, a number and a confidence level in a form a program can read every time, so she describes the shape with a Pydantic class.",
+      "dsrc": [
+        "A person understands this. A program does not.",
+        "She wants a file name, a number and a confidence level, in a form a program can read every time.",
+        "You describe the shape you want with a Pydantic class."
+      ],
+      "deep": [
+        {
+          "h": "Sentences break programs",
+          "p": "A program cannot read a chatty answer. A pattern that cuts out the file name breaks when the model words it differently.",
+          "src": [
+            "the model words the answer differently and the pattern breaks"
+          ]
+        },
+        {
+          "h": "Parts of the class",
+          "li": [
+            "BaseModel and Field come from pydantic",
+            "The type says what kind of value a field holds",
+            "Literal allows only the exact words you list",
+            "The class docstring describes the whole object"
+          ],
+          "src": [
+            "allows only those exact words"
+          ]
+        },
+        {
+          "h": "Two example shapes",
+          "p": "A shape is a small Pydantic class. Each field has a type and a description, and the descriptions are instructions to the model.",
+          "code": "from typing import Literal, Optional\nfrom pydantic import BaseModel, Field\n\nclass Answer(BaseModel):\n    answer: str = Field(description=\"The answer in one or two sentences.\")\n    files_used: list[str] = Field(description=\"Names of files you actually read.\")\n    confidence: Literal[\"low\", \"medium\", \"high\"] = Field(\n        description=\"high only if a file showed the answer directly.\")\n\nclass ContactInfo(BaseModel):\n    name: str\n    email: Optional[str] = None      # optional: may be missing in the text\n    phone: Optional[str] = None\n\nagent = create_agent(model, tools, response_format=Answer)",
+          "after": "Optional fields matter. If a field is required but the text does not hold the fact, the model may invent one to fill the gap."
+        }
+      ]
+    },
+    {
+      "t": "Model reads it",
+      "p": "Field descriptions guide the model.",
+      "on": [
+        "b",
+        "c"
+      ],
+      "ed": [
+        "e2"
+      ],
+      "pk": [
+        "b",
+        "c"
+      ],
+      "bub": [
+        "c",
+        "Instructions per field",
+        ""
+      ],
+      "m": [
+        "Model reads it",
+        "Check",
+        "Running"
+      ],
+      "src": "is read by the model, just like a tool's docstring",
+      "d": "The field description is read by the model, just like a tool's docstring, so write it well. A field that may be missing should be optional, because if every field is required a model may invent a value to fill it.",
+      "dsrc": [
+        "is read by the model, just like a tool's docstring. It is the instruction for that field. Write it well.",
+        "If you make every field required, a model may invent a value to fill it."
+      ],
+      "deep": [
+        {
+          "h": "The class docstring",
+          "p": "Field descriptions guide single values. The docstring of the class describes the whole object.",
+          "src": [
+            "The class docstring describes the whole object"
+          ]
+        },
+        {
+          "h": "Optional facts",
+          "p": "Write a field that may be missing as str or None, with None as default.",
+          "src": [
+            "a model may invent a value to fill it"
+          ]
+        },
+        {
+          "h": "Try it: descriptions are instructions",
+          "p": "Delete the description of the confidence field and run the same question three times. Then put it back and run three more. With a clear description, the confidence values should stay steady and honest. Without it, they drift, because the model is now guessing what the word means.",
+          "after": "This shows that a schema is also a prompt. Every field name and every description changes behavior, so write them as carefully as an instruction."
+        }
+      ]
+    },
+    {
+      "t": "Get an object",
+      "p": "A good result becomes your object.",
+      "on": [
+        "c",
+        "d"
+      ],
+      "ed": [
+        "e3"
+      ],
+      "pk": [
+        "c",
+        "d"
+      ],
+      "bub": [
+        "d",
+        "Ready to use",
+        ""
+      ],
+      "m": [
+        "Get an object",
+        "Object",
+        "Running"
+      ],
+      "src": "Pydantic checks the data",
+      "d": "Pydantic checks the data. With a response format on the agent, the agent does its normal work, and at the end it produces your object.",
+      "dsrc": [
+        "Pydantic checks the data",
+        "The agent does its normal work, using tools as needed, and at the end it produces your object."
+      ],
+      "deep": [
+        {
+          "h": "On a plain model",
+          "p": "with_structured_output returns a model that gives your object instead of an AIMessage. Use it to turn text into data, such as a name and email from a paragraph. No tools and no loop.",
+          "src": [
+            "when you only need to turn text into data"
+          ]
+        },
+        {
+          "h": "On an agent",
+          "p": "Set response_format in create_agent. The agent works with tools as usual, then produces your object under the key structured_response. The messages are still there.",
+          "src": [
+            "at the end it produces your object"
+          ]
+        },
+        {
+          "h": "Two strategies",
+          "li": [
+            "ToolStrategy gets the data through a special tool call, and works with any model that can call tools",
+            "ProviderStrategy uses the provider native feature, where it exists",
+            "A bare schema lets LangChain choose"
+          ],
+          "src": [
+            "It works with any model that can call tools",
+            "uses the provider's own native structured-output feature"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Bad data",
+      "p": "A wrong or missing value raises an error.",
+      "on": [
+        "c"
+      ],
+      "ed": [],
+      "pk": [
+        "c",
+        "c"
+      ],
+      "bub": [
+        "c",
+        "ValidationError",
+        "bad"
+      ],
+      "m": [
+        "Bad data",
+        "Check",
+        "Watch out"
+      ],
+      "src": "raises a `ValidationError`",
+      "d": "A wrong word in a Literal, or a missing required field, raises a ValidationError. A model can also fail to produce the object, and Pydantic only checks the shape, not the truth.",
+      "dsrc": [
+        "a wrong word in a Literal, or a missing required field, raises a ValidationError",
+        "A model can fail to produce the object.",
+        "Pydantic only checks the shape, not the truth."
+      ],
+      "deep": [
+        {
+          "h": "Sending errors back",
+          "p": "handle_errors is on by default. It sends a validation mistake back to the model so it can try again. When off, the error goes to you.",
+          "src": [
+            "sends a validation mistake back to the model so it can try again"
+          ]
+        },
+        {
+          "h": "The object may be missing",
+          "p": "Use result.get to check for structured_response, and decide what your program does.",
+          "src": [
+            "may be missing. Always check for that"
+          ]
+        },
+        {
+          "h": "Shape is not truth",
+          "p": "A reply can have a perfect shape and still be wrong. A model can name a file that does not exist and still fill the files_used field with a valid list of strings. The shape check passes, and the fact is false. So check what your program can check.",
+          "code": "result = agent.invoke(...)[\"structured_response\"]\nmissing = [f for f in result.files_used if not Path(WORKSPACE, f).exists()]\nif missing:\n    raise ValueError(f\"The answer names files that do not exist: {missing}\")",
+          "after": "Treat the shape as a way to find the facts quickly, and the checks as the way to trust them."
+        },
+        {
+          "h": "Three ways to break it, and what each teaches",
+          "li": [
+            "Ask for something that is not in the files, such as the shop owner's phone number, and look at the confidence. A good schema lets the model say low instead of inventing.",
+            "Give the extraction a text with no email in it. Because the email field is optional, you should get None, not a made-up address.",
+            "Make the email required and run the same text again. See what the model puts there. This is the clearest demonstration that a required field can force a false answer."
+          ]
+        }
+      ]
+    }
+  ],
+  "learn": [
+    "Describe the shape",
+    "Model reads it",
+    "Get an object"
+  ],
+  "Q": [
+    {
+      "q": "Why make a sometimes-missing field optional?",
+      "o": [
+        "To make it run faster",
+        "To hide the field",
+        "So the model does not invent a value"
+      ],
+      "ok": 2,
+      "why": "Right. So the model does not invent a value."
+    },
+    {
+      "q": "Where is the object after an agent run?",
+      "o": [
+        "In the file name",
+        "Under the key structured_response",
+        "In the system prompt"
+      ],
+      "ok": 1,
+      "why": "Right. Under the key structured_response."
+    },
+    {
+      "q": "What does Pydantic check?",
+      "o": [
+        "The shape of the data, not the truth",
+        "Whether a file name exists",
+        "The speed of the model"
+      ],
+      "ok": 0,
+      "why": "Right. Pydantic only checks the shape, not the truth."
+    },
+    {
+      "q": "What does handle_errors do by default?",
+      "o": [
+        "Hides all errors",
+        "Stops the program",
+        "Sends a validation mistake back to the model so it can try again"
+      ],
+      "ok": 2,
+      "why": "Right. It sends a validation mistake back to the model so it can try again."
+    }
+  ],
+  "terms": [
+    {
+      "w": "Pydantic",
+      "d": "A Python library that checks data. You write a class with typed fields.",
+      "src": "Pydantic is a Python library that checks data."
+    },
+    {
+      "w": "Literal",
+      "d": "A type that allows only exact words, such as high, medium or low.",
+      "src": "allows only those exact words"
+    },
+    {
+      "w": "ToolStrategy",
+      "d": "Gets the structure through a tool call. It works with any model that can call tools.",
+      "src": "It works with any model that can call tools."
+    },
+    {
+      "w": "ProviderStrategy",
+      "d": "Uses the provider's own native structured-output feature, for providers that have one.",
+      "src": "uses the provider's own native structured-output feature"
+    }
+  ]
+}

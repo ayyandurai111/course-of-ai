@@ -1,0 +1,15 @@
+SAMPLE VARIANCE DATA (made up, rupees). Cost centre 410, Sales operations, November.
+Rule: a line is material when it is over 10% or 50000. Variance = actual - budget. A positive variance on an expense line is unfavorable.
+
+row,account,line,budget,actual,last_month_actual
+2,6100,Travel,120000,168000,118000
+3,6200,Software,80000,76000,80000
+4,6300,Marketing,200000,214000,195000
+5,6400,Training,30000,27000,28000
+6,6500,Outsourced services,90000,151000,92000
+7,6600,Recruitment fees,40000,0,35000
+8,6700,Office supplies,25000,31000,24000
+
+KNOWN REASONS
+- Travel: annual sales meeting, one time, 41000, approved by the budget owner.
+- Outsourced services: new vendor contract started in November. The budget assumed December. Timing.

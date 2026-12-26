@@ -1,0 +1,8 @@
+{
+  "title": "Deep Learning Foundations",
+  "description": "Neural networks from zero: forward pass, loss, backpropagation, training, CNNs, embeddings and recurrent networks, with every number worked out.",
+  "category": "ml-dl-engineer",
+  "topics": ["Neural networks", "PyTorch", "CNN", "Sequences"],
+  "published": false,
+  "sort": 4
+}

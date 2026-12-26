@@ -18,7 +18,10 @@ const SLUG = /^[a-z0-9][a-z0-9-]{0,63}$/;
 const escapeHtml = (text: string) =>
   text.replace(
     /[&<>"']/g,
-    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!,
+    (c) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        c
+      ]!,
   );
 
 // The address the website was built for: index.html carries it in its canonical link (VITE_SITE_URL).
@@ -28,7 +31,9 @@ export function siteUrlOf(html: string, fallback: string): string {
     html.match(/<link\s[^>]*?href="([^"]+)"[^>]*?rel="canonical"/i);
   try {
     const u = new URL(m?.[1] ?? "");
-    return u.protocol === "https:" || u.protocol === "http:" ? u.origin : fallback;
+    return u.protocol === "https:" || u.protocol === "http:"
+      ? u.origin
+      : fallback;
   } catch {
     return fallback;
   }
@@ -60,9 +65,15 @@ export function injectCourseMeta(html: string, m: CardMeta): string {
   const description = m.description.replace(/\s+/g, " ").trim().slice(0, 300);
   const set = (attr: "property" | "name", key: string, value: string) => {
     const tag = new RegExp(`<meta\\s[^>]*?${attr}="${key}"[^>]*?>`, "i");
-    html = html.replace(tag, () => `<meta ${attr}="${key}" content="${escapeHtml(value)}" />`);
+    html = html.replace(
+      tag,
+      () => `<meta ${attr}="${key}" content="${escapeHtml(value)}" />`,
+    );
   };
-  html = html.replace(/<title>[\s\S]*?<\/title>/i, () => `<title>${escapeHtml(title)}</title>`);
+  html = html.replace(
+    /<title>[\s\S]*?<\/title>/i,
+    () => `<title>${escapeHtml(title)}</title>`,
+  );
   html = html.replace(
     /<link\s[^>]*?rel="canonical"[^>]*?>/i,
     () => `<link rel="canonical" href="${escapeHtml(m.url)}" />`,
@@ -82,19 +93,23 @@ export function injectCourseMeta(html: string, m: CardMeta): string {
   set("name", "robots", "index, follow, max-image-preview:large");
   if (m.body)
     html = html.replace(/<main id="seo-fallback">[\s\S]*?<\/main>/i, () => {
-      const li = (items: string[]) => items.map((t) => `<li>${escapeHtml(t)}</li>`).join("");
+      const li = (items: string[]) =>
+        items.map((t) => `<li>${escapeHtml(t)}</li>`).join("");
       return (
         `<main id="seo-fallback"><p><a href="/">All courses</a></p><h1>${escapeHtml(m.title)}</h1>` +
         `<p>${escapeHtml(description)}</p>` +
         (m.body!.topics.length ? `<ul>${li(m.body!.topics)}</ul>` : "") +
-        (m.body!.lessons.length ? `<h2>What you will learn</h2><ol>${li(m.body!.lessons)}</ol>` : "") +
+        (m.body!.lessons.length
+          ? `<h2>What you will learn</h2><ol>${li(m.body!.lessons)}</ol>`
+          : "") +
         `</main>`
       );
     });
   if (m.jsonLd !== undefined)
     html = html.replace(
       /<\/head>/i,
-      () => `<script type="application/ld+json">${safeJsonLd(m.jsonLd)}</script>\n  </head>`,
+      () =>
+        `<script type="application/ld+json">${safeJsonLd(m.jsonLd)}</script>\n  </head>`,
     );
   return html;
 }
@@ -107,7 +122,7 @@ export function securityHeaders(): Record<string, string> {
     "X-Frame-Options": "DENY",
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": "strict-origin-when-cross-origin",
-    "Permissions-Policy": `camera=(), microphone=(), geolocation=(), payment=(self "https://checkout.razorpay.com" "https://api.razorpay.com")`,
+    "Permissions-Policy": `camera=(self), microphone=(self), display-capture=(self), geolocation=(), payment=(self "https://checkout.razorpay.com" "https://api.razorpay.com")`,
     "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
     "Cross-Origin-Opener-Policy": "same-origin-allow-popups",
     "X-Permitted-Cross-Domain-Policies": "none",
@@ -118,11 +133,19 @@ type Assets = { fetch(input: Request | string | URL): Promise<Response> };
 
 // Pictures for share cards live in public/course-thumbnails/<course-id>-og.png. A course without one falls back to
 // the site picture, so a shared link never shows a broken image.
-async function shareImage(assets: Assets, origin: string, site: string, id: string): Promise<string> {
+async function shareImage(
+  assets: Assets,
+  origin: string,
+  site: string,
+  id: string,
+): Promise<string> {
   const path = `/course-thumbnails/${id}-og.png`;
   try {
-    const r = await assets.fetch(new Request(new URL(path, origin), { method: "HEAD" }));
-    if (r.ok && (r.headers.get("content-type") ?? "").startsWith("image/")) return `${site}${path}`;
+    const r = await assets.fetch(
+      new Request(new URL(path, origin), { method: "HEAD" }),
+    );
+    if (r.ok && (r.headers.get("content-type") ?? "").startsWith("image/"))
+      return `${site}${path}`;
   } catch {
     /* use the site picture */
   }
@@ -135,7 +158,10 @@ function notFoundPage(page: Response, method: string): Response {
   const headers = new Headers(page.headers);
   headers.set("Cache-Control", "no-store");
   headers.set("X-Robots-Tag", "noindex");
-  return new Response(method === "HEAD" ? null : page.body, { status: 404, headers });
+  return new Response(method === "HEAD" ? null : page.body, {
+    status: 404,
+    headers,
+  });
 }
 
 export async function handleCoursePage(
@@ -168,7 +194,9 @@ export async function handleCoursePage(
     const lessons = (Array.isArray(course.highlights) ? course.highlights : [])
       .map((h: unknown) => String(h).replace(/^Lesson \d+:\s*/, ""))
       .slice(0, 40);
-    const topics = (Array.isArray(course.topics) ? course.topics : []).map(String).slice(0, 6);
+    const topics = (Array.isArray(course.topics) ? course.topics : [])
+      .map(String)
+      .slice(0, 6);
     const html = injectCourseMeta(raw, {
       siteName: "Course of AI",
       title,
@@ -190,7 +218,9 @@ export async function handleCoursePage(
             courseMode: "online",
             ...(topics.length ? { keywords: topics.join(", ") } : {}),
             ...(lessons.length ? { teaches: lessons } : {}),
-            ...(course.updated_at ? { dateModified: String(course.updated_at) } : {}),
+            ...(course.updated_at
+              ? { dateModified: String(course.updated_at) }
+              : {}),
             provider: {
               "@type": "Organization",
               "@id": `${site}/#organization`,
@@ -201,7 +231,12 @@ export async function handleCoursePage(
           {
             "@type": "BreadcrumbList",
             itemListElement: [
-              { "@type": "ListItem", position: 1, name: "Courses", item: `${site}/` },
+              {
+                "@type": "ListItem",
+                position: 1,
+                name: "Courses",
+                item: `${site}/`,
+              },
               { "@type": "ListItem", position: 2, name: title, item: url },
             ],
           },
@@ -225,12 +260,27 @@ export async function handleCoursePage(
 
 // GET /sitemap.xml: the public pages and every PUBLISHED course (with the date it last changed), so search engines
 // find new courses without a rebuild. Drafts never appear.
-const STATIC_PAGES = ["/", "/faq", "/contact", "/privacy", "/terms", "/refund"];
-export async function handleSitemap(req: Request, env: Env, assets: Assets): Promise<Response> {
+const STATIC_PAGES = [
+  "/",
+  "/pricing",
+  "/faq",
+  "/contact",
+  "/privacy",
+  "/terms",
+  "/refund",
+];
+export async function handleSitemap(
+  req: Request,
+  env: Env,
+  assets: Assets,
+): Promise<Response> {
   const origin = new URL(req.url).origin;
   let site = origin;
   try {
-    site = siteUrlOf(await (await assets.fetch(new URL("/index.html", origin))).text(), origin);
+    site = siteUrlOf(
+      await (await assets.fetch(new URL("/index.html", origin))).text(),
+      origin,
+    );
     setEnv(env);
   } catch {
     /* the request's own address is the fallback */
@@ -241,13 +291,20 @@ export async function handleSitemap(req: Request, env: Env, assets: Assets): Pro
     .eq("published", true)
     .order("sort");
   if (error)
-    return new Response("Try again later.", { status: 503, headers: { "Cache-Control": "no-store" } });
+    return new Response("Try again later.", {
+      status: 503,
+      headers: { "Cache-Control": "no-store" },
+    });
   const day = (t: unknown) => {
     const d = new Date(String(t ?? ""));
-    return Number.isNaN(d.getTime()) ? "" : `<lastmod>${d.toISOString().slice(0, 10)}</lastmod>`;
+    return Number.isNaN(d.getTime())
+      ? ""
+      : `<lastmod>${d.toISOString().slice(0, 10)}</lastmod>`;
   };
   const rows = [
-    ...STATIC_PAGES.map((p) => `  <url><loc>${escapeHtml(site + p)}</loc></url>`),
+    ...STATIC_PAGES.map(
+      (p) => `  <url><loc>${escapeHtml(site + p)}</loc></url>`,
+    ),
     ...(data ?? [])
       .filter((c: { id: string }) => SLUG.test(c.id))
       .map(

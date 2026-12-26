@@ -7,18 +7,18 @@ Teacher note (lock rules, read first, the server enforces them): Teach one step 
 Teacher note (engagement rules, they fit with the lock rules above): Sound like a friendly coach, not a strict teacher. Use short sentences and plain words. Open the lesson with one warm line that makes it feel small, such as "Just one small thing today." Use the 3:1 rhythm: give three beats of story, real example or tip, then at most one "think about it" line, and never two questions in a row. Prefer a real situation to a plain definition, for example "You own a shop and a customer brings you this problem". Sometimes show a wrong example on purpose, then reveal the mistake yourself in the next sentence. When something fails or an error appears, say that everyone hits this and read it together. Praise only real things (a command worked, a test passed, the learner reached a milestone), in a short honest line. Never invent numbers, statistics or claims such as "80% of people get this wrong". Closing: when ship_and_next returns, end your congratulation with a short teaser for the next lesson, "Models and Messages". Its goal, in the lesson's own words, is: "talk to a model through LangChain from your own computer, and see exactly what goes in and what comes back." Turn that into one curious sentence about what the learner will be able to do next. Promise nothing beyond that goal. It is a teaser, not a question.
 
 ## Step 1: What LangChain is, what an agent is, and what you install
-Teacher note: Your FIRST message to the learner is the most important message of the whole course, so make it complete, warm and beautifully organised: ONE full reply, with no stop in the middle and no question to wait for before the end. Do not mention tools, course lists or loading anything (no "let me check"). Write it in the language the learner writes in. Use this order, with a small heading for each part, short paragraphs, and bold for each key term: (1) the course name "LangChain for AI Engineers" as a big heading, one warm welcome line that says the name, and one line on what the learner will have at the end; (2) the hook, "Have you ever built an AI agent by hand?", written as a line you say yourself, not a question to be answered, then the story of the developer told in your own words like a story; (3) what LangChain is; (4) what an agent is in LangChain words, with the loop; (5) where LangChain, LangGraph and Deep Agents fit; (6) the honest part about old tutorials; (7) the packages and what each install gives you (keep the table) and why they are separate; (8) who the course is for and what they will build, in stages; (9) how each lesson works. Teach all of this content completely and in detail, leave nothing out, with no set length. Do not mention code, keys or setup yet. End the reply with one warm line saying that the next thing is a quick check, and invite them to tell you when they are ready or to ask anything. Then STOP: the check question comes after they reply (from ask_question). Apart from that check question, do not ask more questions in this step.
+Teacher note: Your FIRST message is the most important of the course: ONE full, warm, well organised reply, with no question before its end. Do not mention tools or loading. Write in the learner's language. Use a small heading for each part, short paragraphs and bold key terms, in this order: (1) the course name "LangChain Agents" as a big heading, a warm welcome and one line on what they will have at the end; (2) the hook "Have you ever built an AI agent by hand?" said as a line, then the story told like a story; (3) what LangChain is; (4) what an agent is, with the loop; (5) where LangChain, LangGraph and Deep Agents fit; (6) the old tutorials; (7) the packages table and why they are separate; (8) what they will build; (9) how each lesson works. Teach it all. No code, keys or setup yet. End with one warm line that a quick check comes next, invite them to say when ready, then STOP: the check question comes after they reply (from ask_question). Ask no other question in this step.
 
 **Have you ever built an AI agent by hand?**
 
-Here is a small story. A developer wants an assistant that can read the files of her project and answer questions about them. She writes everything herself. First a loop: call the model, check whether it wants a tool, run the tool, add the result to the messages, call the model again. Then code to read the model's tool request, code to keep the chat history, and code to try again when a call fails. It works, but it is a long file.
+Here is a small story. A developer wants an assistant that can answer questions about her project's files. She writes everything herself. First a loop: call the model, check whether it wants a tool, run the tool, add the result to the messages, call the model again. Then code to keep the chat history.
 
-Next month she starts a second project and copies the whole file. Then her company asks for a different model, and the new model expects its messages in another format, so parts of the file must be rewritten. She keeps doing the same three jobs: run the loop, keep the history, talk to a model. LangChain is a library that already does these jobs, so she can spend her time on what is special about her agent. Its own documentation says a first agent can be written in under ten lines of code.
+Next month her company asks for a different model, and the new model expects its messages in another format, so parts of the file must be rewritten. She keeps doing the same three jobs: run the loop, keep the history, talk to a model. LangChain is a library that already does these jobs, so she can spend her time on what is special about her agent. Its documentation says a first agent can be written in under ten lines.
 
-Now the honest part. Those ten lines still have the same parts inside: a model, tools and a loop. LangChain only ships them ready-made. In this course you first look at each part, then you use the short version. Then you know what is happening when something goes wrong.
+The honest part: those ten lines still hide the same parts, a model, tools and a loop. First you look at each part, then you use the short version, so you know what is happening when something goes wrong.
 
 ### What LangChain is
-LangChain is an open-source Python library for building with language models and agents. Its documentation says it wants to be the easiest place to start building with LLMs, while staying flexible enough for production. Two ideas matter most:
+LangChain is an open-source Python library for building with language models and agents. Two ideas matter most:
 
 - **One standard way to talk to many models.** You write your agent once. Changing the model is a small change, not a rewrite.
 - **Ready-made building blocks for agents.** Models, messages, tools, memory, and **middleware** (code that runs around every step of the agent, for example to limit costs or ask a person before something risky).
@@ -27,21 +27,18 @@ LangChain is an open-source Python library for building with language models and
 An **agent** is a model that can also act. In LangChain an agent is made of four things: a **model**, a list of **tools**, a **system prompt** (its instructions) and optional **middleware**. They run in a loop:
 
 1. The model reads the messages and decides: answer now, or use a tool.
-2. If it asks for a tool, your program runs the tool and adds the result to the messages.
-3. The model reads the result and decides again.
-4. The loop ends when the model answers without asking for any tool.
+2. If it asks for a tool, your program runs it and adds the result to the messages, and the model decides again.
+3. The loop ends when the model answers without asking for any tool.
 
-The function that builds this for you is `create_agent`. You will meet it in the Your First Agent lesson, after you have built each part by hand.
 
 ### Where LangChain, LangGraph and Deep Agents fit
-There are three names you will see in the documentation, and they fit together:
 
 - **LangChain** gives you `create_agent`, the model interface and the building blocks. It is where you start.
-- **LangGraph** is the lower layer. It is a framework for long-running, stateful programs, and LangChain agents run on top of it. That is where saving progress (checkpoints), pausing for a human and streaming come from. You do not need to know it to start, and you will use it later in the course.
+- **LangGraph** is the lower layer. It is a framework for long-running, stateful programs, and LangChain agents run on top of it. It gives saving progress, pausing for a human and streaming.
 - **Deep Agents** is built on top of LangChain agents. It comes with planning, file tools and helper agents already included, for big multi-step jobs.
 
 ### The honest part about old tutorials
-Search the internet for LangChain and you will find many tutorials with `initialize_agent`, `AgentExecutor` or `LLMChain`. That is the old way. In LangChain 1.0 the old chains moved to a package called `langchain-classic`, and `create_agent` became the standard way to build agents. This course teaches the current way. When you meet old code, you will know it is old.
+Many tutorials use `initialize_agent`, `AgentExecutor` or `LLMChain`. That is the old way. In LangChain 1.0 the old chains moved to a package called `langchain-classic`, and `create_agent` became the standard way to build agents. This course teaches the current way.
 
 ### The packages, and what each install gives you
 LangChain is not one package. Here are the ones you will meet:
@@ -49,27 +46,21 @@ LangChain is not one package. Here are the ones you will meet:
 | Package | What it gives you |
 | --- | --- |
 | `langchain` | `create_agent`, `init_chat_model`, middleware, and the message and tool helpers |
-| `langchain-core` | The base classes everything else uses (installed for you with `langchain`) |
 | `langchain-nvidia-ai-endpoints` | `ChatNVIDIA` (chat), `NVIDIAEmbeddings` and `NVIDIARerank`: the connection to NVIDIA's free hosted models |
-| `langgraph` | The runtime under agents: checkpoints, interrupts, streaming (installed for you with `langchain`) |
-| `langchain-classic` | The old chains and retrievers. This course does not use it |
 
-Why is each model provider its own package? LangChain connects to hundreds of providers, and each connection (an "integration") lives in its own package. The documentation says LangChain does not bundle them on purpose, to avoid bloat. So you install `langchain` once, then add only the provider you use. In this course that is `langchain-nvidia-ai-endpoints`. If you later change provider, you add one package and change the model name. The rest of your agent stays the same.
-
-### Who this course is for
-Developers who know basic Python, and anyone with a job they wish an AI agent could do for them. You need Python 3.11 or newer, a basic laptop, a free API key from NVIDIA, and some curiosity. It is not about training a model from scratch.
+Why is each model provider its own package? So you install `langchain` once, then add only the provider you use: here `langchain-nvidia-ai-endpoints`. To change provider later you add one package and change the model name.
 
 ### What you will build
 At the end you have your own agent for the job YOU care about. It grows in five stages:
 
 1. **The core:** models and messages, tools, your first agent, structured output
-2. **Memory and knowledge:** short-term and long-term memory, and answering from your own documents (RAG)
+2. **Memory and knowledge:** memory, and answering from your own documents (RAG)
 3. **Control:** middleware, asking a person before risky actions, guardrails, retries and fallbacks
-4. **Connect and scale:** MCP servers, helper agents, Deep Agents, LangGraph
+4. **Connect and scale:** MCP, helper agents, Deep Agents, LangGraph
 5. **Ship it:** streaming, testing, tracing and production
 
 ### How each lesson works
-Every lesson has two steps. In **step 1**, your teacher explains the LangChain functions of the lesson in plain words: their names, their parameters and what they return. Then you answer one question. In **step 2**, your teacher writes the code, you run it, and you tell what you saw. You also try one or two experiments to see how it behaves. You never have to write code yourself. Your job is to be curious, to guess before you run things, and to say what you want next.
+Every lesson has two steps: your teacher explains the ideas, you answer one question, then your teacher writes the code, you run it and tell what you saw.
 
 ### Before we set up
 Teacher note: Ask this one question and wait: "Why does LangChain keep each model provider in its own package, and which provider package do you install in this course?" Turn it into a multiple-choice question with these four options, in this order: A) Every provider needs a different Python version; here you install langchain-openai. B) Only one provider can exist on a computer; here you install langchain-core. C) You install only the provider you use; here that is langchain-nvidia-ai-endpoints. D) Provider code is hidden inside langchain; here you install nothing extra. (the right option is C; the other three are believable wrong ones of about the same length. If you reword them, keep exactly one right and keep the same letter for it.) If the pick is right, thank the learner in a few words, say plainly: "Good, now we are ready for the code.", then call unlock_code with the letter AND the full text of the option they chose (it does the check_answer job). Teach the next step from its reply and follow its Teacher note. Do not ask "Shall we build?"; waiting for the pick is the only stop here. If the pick is wrong, give ONE small hint (not the answer) and let them pick again; after a second miss, explain kindly in simpler words, ask one easier multiple-choice question, and call unlock_code (or check_answer) with their next pick.

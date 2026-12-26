@@ -1,0 +1,384 @@
+{
+  "t": "Models and messages",
+  "sub": "What goes into a call and what comes back.",
+  "min": 7,
+  "ml": [
+    "Call",
+    "Sent",
+    "Memory"
+  ],
+  "N": {
+    "u": [
+      80,
+      70,
+      "q",
+      "You",
+      "blue"
+    ],
+    "l": [
+      300,
+      70,
+      "d",
+      "Messages",
+      "yel"
+    ],
+    "m": [
+      520,
+      70,
+      "m",
+      "Model",
+      "pur"
+    ],
+    "r": [
+      430,
+      250,
+      "a",
+      "AIMessage",
+      "acc2"
+    ]
+  },
+  "E": {
+    "e1": [
+      "u",
+      "l"
+    ],
+    "e2": [
+      "l",
+      "m"
+    ],
+    "e3": [
+      "m",
+      "r"
+    ]
+  },
+  "S": [
+    {
+      "t": "Build the list",
+      "p": "A message has a role and content.",
+      "on": [
+        "u",
+        "l"
+      ],
+      "ed": [
+        "e1"
+      ],
+      "pk": [
+        "u",
+        "l"
+      ],
+      "bub": [
+        "l",
+        "My name is Ravi",
+        ""
+      ],
+      "m": [
+        "First",
+        "List",
+        "None"
+      ],
+      "src": "A message has a role and content",
+      "d": "A message has a role and content. A SystemMessage gives instructions for the model, a HumanMessage is what the user says, an AIMessage is what the model said before, and a ToolMessage is the result of a tool.",
+      "dsrc": [
+        "A message has a role and content.",
+        "Instructions for the model: who it is, how to answer",
+        "What the model said before"
+      ],
+      "deep": [
+        {
+          "h": "Import and combine",
+          "p": "Import the message classes from langchain.messages. A conversation is a list of them, for example a SystemMessage followed by a HumanMessage.",
+          "src": [
+            "Import them from langchain.messages",
+            "A conversation is a list of messages"
+          ]
+        },
+        {
+          "h": "Shortcuts",
+          "p": "A conversation is a list of messages. A plain string means one HumanMessage. A dictionary with a role and content means the same as the message object.",
+          "src": [
+            "a plain string means one `HumanMessage`"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Send it",
+      "p": "A model takes messages.",
+      "on": [
+        "l",
+        "m"
+      ],
+      "ed": [
+        "e2"
+      ],
+      "pk": [
+        "l",
+        "m"
+      ],
+      "bub": [
+        "m",
+        "System + Human",
+        ""
+      ],
+      "m": [
+        "First",
+        "Whole list",
+        "None"
+      ],
+      "src": "A model takes **messages**",
+      "d": "A model takes messages, and a conversation is a list of messages. Two shortcuts work everywhere: a plain string means one HumanMessage, and a dictionary with a role and content means the same as the message object.",
+      "dsrc": [
+        "A conversation is a list of messages",
+        "a plain string means one HumanMessage"
+      ],
+      "deep": [
+        {
+          "h": "Get a model first",
+          "p": "Use the provider class, such as ChatNVIDIA, or init_chat_model, which works for any installed provider. Both return the same kind of object.",
+          "src": [
+            "Both return the same kind of object"
+          ]
+        },
+        {
+          "h": "Parameters",
+          "li": [
+            "model: the name, required",
+            "temperature: lower is steadier, higher is more varied",
+            "max_tokens: the longest answer allowed",
+            "timeout: seconds to wait",
+            "max_retries: tries after a failed request"
+          ],
+          "src": [
+            "How random the answers are"
+          ]
+        },
+        {
+          "h": "Four ways to call",
+          "li": [
+            "invoke waits for the full answer",
+            "stream gives small pieces, so the first words come sooner",
+            "batch runs many inputs in parallel and keeps the order",
+            "batch_as_completed returns each answer when ready"
+          ],
+          "src": [
+            "runs many separate inputs at the same time"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Read the reply",
+      "p": "The reply holds text, tool calls and token counts.",
+      "on": [
+        "m",
+        "r"
+      ],
+      "ed": [
+        "e3"
+      ],
+      "pk": [
+        "m",
+        "r"
+      ],
+      "bub": [
+        "r",
+        "AIMessage returned",
+        "good"
+      ],
+      "m": [
+        "First",
+        "Done",
+        "None"
+      ],
+      "src": "A model call returns an `AIMessage`",
+      "d": "A model call returns an AIMessage. Its content is the text of the answer, tool_calls lists the tools the model asked for, and usage_metadata holds the token counts.",
+      "dsrc": [
+        "A model call returns an AIMessage.",
+        "is the text of the answer",
+        "holds the token counts"
+      ],
+      "deep": [
+        {
+          "h": "Inside an AIMessage",
+          "li": [
+            "content: the answer text",
+            "usage_metadata: input, output and total token counts, or None",
+            "response_metadata: extra facts such as finish_reason"
+          ],
+          "src": [
+            "A model call returns an `AIMessage`"
+          ]
+        },
+        {
+          "h": "Try breaking it: a short limit and a wrong name",
+          "p": "Two small experiments teach you to read the reply. First, set the maximum answer length very low, for example five tokens. The answer is cut off in the middle of a sentence, and the reply tells your program why in its finish reason.",
+          "code": "llm = ChatNVIDIA(model=MODEL, max_tokens=5)\nreply = llm.invoke(\"Explain what a loop is.\")\nprint(reply.content)                          # 'A loop is a way to'\nprint(reply.response_metadata[\"finish_reason\"])   # 'length'  (normal end: 'stop')",
+          "after": "The key name can differ between providers, so look at response_metadata once for yours. A program that never checks the finish reason will pass half answers along as if they were whole. Second, give a wrong model name. You get an error. Read it once, because the same kind of message will appear whenever a model is retired or renamed."
+        }
+      ]
+    },
+    {
+      "t": "A fresh call forgets",
+      "p": "The next call knows only what you send now.",
+      "on": [
+        "m"
+      ],
+      "ed": [],
+      "pk": [
+        "m",
+        "m"
+      ],
+      "bub": [
+        "m",
+        "What name?",
+        "bad"
+      ],
+      "m": [
+        "Second",
+        "Question only",
+        "None"
+      ],
+      "src": "`invoke` does not remember earlier calls",
+      "d": "invoke does not remember earlier calls. A model only knows what is inside the call you send now.",
+      "dsrc": [
+        "invoke does not remember earlier calls.",
+        "A model only knows what is inside the call you send now."
+      ],
+      "deep": [
+        {
+          "h": "Not a bug",
+          "p": "A learner gives her name, then asks for it, and the model does not know. Her program made two separate calls.",
+          "src": [
+            "a call has no memory of any other call"
+          ]
+        },
+        {
+          "h": "See it yourself: a fresh call knows nothing",
+          "p": "Keep the model settings in one function, so every file gets the same model. Then run a test that shows the most surprising fact about models: each call starts from nothing. The same question gets two different answers, depending only on what you put into the call.",
+          "code": "llm = get_model()\n\nllm.invoke(\"My name is Asha.\")\nllm.invoke(\"What is my name?\").content\n# -> \"I don't know your name.\"        (a fresh call forgets)\n\nllm.invoke([\n    (\"user\", \"My name is Asha.\"),\n    (\"assistant\", \"Nice to meet you, Asha.\"),\n    (\"user\", \"What is my name?\"),\n]).content\n# -> \"Your name is Asha.\"             (the history was sent again)",
+          "after": "A chat app that feels like it remembers is only sending the earlier messages again with every new one. This matters for cost, because a longer history means more tokens on every call."
+        }
+      ]
+    },
+    {
+      "t": "Send history again",
+      "p": "Include the earlier messages with the new question.",
+      "on": [
+        "l",
+        "m"
+      ],
+      "ed": [
+        "e2"
+      ],
+      "pk": [
+        "l",
+        "m"
+      ],
+      "bub": [
+        "m",
+        "Your name is Ravi",
+        "good"
+      ],
+      "m": [
+        "Next",
+        "Whole list",
+        "You keep it"
+      ],
+      "src": "To continue a conversation, you send the earlier messages again",
+      "d": "To continue a conversation, you send the earlier messages again: the human's first message, the model's answer as an AIMessage, and the new question. The list grows with every turn.",
+      "dsrc": [
+        "To continue a conversation, you send the earlier messages again",
+        "The list grows with every turn."
+      ],
+      "deep": [
+        {
+          "h": "How to continue",
+          "p": "Send the first message, the model reply as an AIMessage, and the new question. The list grows every turn. Managing it is what memory means.",
+          "src": [
+            "The list grows with every turn"
+          ]
+        },
+        {
+          "h": "Older chain style",
+          "p": "A prompt template, a model and a parser joined by a pipe make a chain. It is called LCEL. It still works, but this course uses create_agent.",
+          "src": [
+            "This is called LCEL"
+          ]
+        },
+        {
+          "h": "What one call cannot do",
+          "p": "One call can only answer in words. It cannot open a file, run a query or check today's date. If the answer needs the real world, the model has to ask for an action and something else has to do it. That asking is called a tool call, and it is the subject of the next stage."
+        }
+      ]
+    }
+  ],
+  "learn": [
+    "Message roles",
+    "What an AIMessage holds",
+    "Why each call is separate"
+  ],
+  "Q": [
+    {
+      "q": "Why did the model forget the name?",
+      "o": [
+        "The temperature was too low",
+        "The key had expired",
+        "The second call did not include the first message"
+      ],
+      "ok": 2,
+      "why": "Right. Each call is separate."
+    },
+    {
+      "q": "What does finish_reason \"length\" mean?",
+      "o": [
+        "The question was too short",
+        "The answer was cut off by max_tokens",
+        "The call failed to start"
+      ],
+      "ok": 1,
+      "why": "Right. Raise max_tokens if you need more."
+    },
+    {
+      "q": "What does a plain string mean as model input?",
+      "o": [
+        "One SystemMessage",
+        "One HumanMessage",
+        "One ToolMessage"
+      ],
+      "ok": 1,
+      "why": "Right. A plain string means one HumanMessage."
+    },
+    {
+      "q": "Which method gives the answer in small pieces while it is written?",
+      "o": [
+        "invoke",
+        "batch",
+        "stream"
+      ],
+      "ok": 2,
+      "why": "Right. stream gives you the answer in small pieces while it is written."
+    }
+  ],
+  "terms": [
+    {
+      "w": "Message",
+      "d": "Something with a role and content, such as a SystemMessage or a HumanMessage.",
+      "src": "A message has a role and content."
+    },
+    {
+      "w": "AIMessage",
+      "d": "What a model call returns. Its content is the text of the answer.",
+      "src": "A model call returns an AIMessage."
+    },
+    {
+      "w": "Token",
+      "d": "A small piece of text, about a short word or part of a word.",
+      "src": "A token is a small piece of text, about a short word or part of a word."
+    },
+    {
+      "w": "init_chat_model",
+      "d": "A function that makes a model for any provider whose package is installed.",
+      "src": "makes a model for any provider whose package is installed"
+    }
+  ]
+}

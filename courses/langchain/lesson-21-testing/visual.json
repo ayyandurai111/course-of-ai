@@ -1,0 +1,363 @@
+{
+  "t": "Testing",
+  "sub": "Unit tests, integration tests and evals.",
+  "min": 6,
+  "ml": [
+    "Step",
+    "At",
+    "Status"
+  ],
+  "N": {
+    "a": [
+      80,
+      80,
+      "d",
+      "Dataset",
+      "blue"
+    ],
+    "b": [
+      300,
+      80,
+      "m",
+      "Agent",
+      "pur"
+    ],
+    "c": [
+      520,
+      80,
+      "g",
+      "Score",
+      "org"
+    ],
+    "d": [
+      300,
+      250,
+      "trophy",
+      "Compare",
+      "acc2"
+    ]
+  },
+  "E": {
+    "e1": [
+      "a",
+      "b"
+    ],
+    "e2": [
+      "b",
+      "c"
+    ],
+    "e3": [
+      "c",
+      "d"
+    ]
+  },
+  "S": [
+    {
+      "t": "Give cases",
+      "p": "An eval runs on a dataset of questions.",
+      "on": [
+        "a",
+        "b"
+      ],
+      "ed": [
+        "e1"
+      ],
+      "pk": [
+        "a",
+        "b"
+      ],
+      "bub": [
+        "b",
+        "Test cases",
+        ""
+      ],
+      "m": [
+        "Give cases",
+        "Agent",
+        "Running"
+      ],
+      "src": "An **eval** runs the agent on a **dataset**",
+      "d": "An eval runs the agent on a dataset of questions and scores the results. Each case holds a question and what you expect.",
+      "dsrc": [
+        "An eval runs the agent on a dataset of questions and scores the results.",
+        "Each case holds a question and what you expect."
+      ],
+      "deep": [
+        {
+          "h": "Why test",
+          "p": "A better tent prompt on Monday breaks shipping answers on Friday. Answers change between runs, calls cost money and correct is a matter of degree.",
+          "src": [
+            "Nobody noticed, because nobody checked"
+          ]
+        },
+        {
+          "h": "Unit tests",
+          "p": "Check small pieces quickly and free. A GenericFakeChatModel returns messages you wrote, so you can test memory and threads.",
+          "src": [
+            "with a **fake chat model** that returns answers you wrote"
+          ]
+        },
+        {
+          "h": "A dataset",
+          "p": "An eval runs on questions, each with what you expect. Your dataset.json has seven.",
+          "src": [
+            "Each case holds a question and what you expect"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Score",
+      "p": "Check the answer and the tools used.",
+      "on": [
+        "b",
+        "c"
+      ],
+      "ed": [
+        "e2"
+      ],
+      "pk": [
+        "b",
+        "c"
+      ],
+      "bub": [
+        "c",
+        "Right tools?",
+        ""
+      ],
+      "m": [
+        "Score",
+        "Score",
+        "Running"
+      ],
+      "src": "which tools did the agent call",
+      "d": "We score two things: the answer, which should contain the facts it must, and the trajectory, which is which tools the agent called. The trajectory is the sequence of messages, including the tool calls.",
+      "dsrc": [
+        "We score two things:",
+        "The trajectory is the sequence of messages, including the tool calls."
+      ],
+      "deep": [
+        {
+          "h": "An example",
+          "p": "For the tent window, the answer must contain 60.",
+          "src": [
+            "for the tent window"
+          ]
+        },
+        {
+          "h": "Four match modes",
+          "li": [
+            "strict: same tools, same order",
+            "unordered: same tools, any order",
+            "superset: at least these",
+            "subset: only these, fewer is fine"
+          ],
+          "src": [
+            "At least the expected tools (extra calls are fine)"
+          ]
+        },
+        {
+          "h": "Which to use",
+          "p": "superset for it must search. strict with no tools for no search on simple maths.",
+          "src": [
+            "Use `superset` for"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Compare",
+      "p": "Is it better than last week?",
+      "on": [
+        "c",
+        "d"
+      ],
+      "ed": [
+        "e3"
+      ],
+      "pk": [
+        "c",
+        "d"
+      ],
+      "bub": [
+        "d",
+        "Better?",
+        ""
+      ],
+      "m": [
+        "Compare",
+        "Compare",
+        "Running"
+      ],
+      "src": "is it better than last week",
+      "d": "You do not ask whether the answer is identical. You ask whether it is good enough, and whether it is better than last week.",
+      "dsrc": [
+        "is it good enough, and is it better than last week?"
+      ],
+      "deep": [
+        {
+          "h": "Ready-made tools",
+          "p": "agentevals has trajectory matching and a model judge. LangSmith tracks results over time. Here you write a small version.",
+          "src": [
+            "another model judges the whole trajectory against a prompt"
+          ]
+        },
+        {
+          "h": "Good habits",
+          "li": [
+            "Keep expected answers checkable",
+            "Run more than once, since one failure may be luck",
+            "Do not tune on the questions you report",
+            "Turn every real failure into a case"
+          ],
+          "src": [
+            "every real failure you find becomes a new case"
+          ]
+        },
+        {
+          "h": "Break it",
+          "li": [
+            "Run the evals twice and compare",
+            "Read a failing answer and fix the agent or the check",
+            "Delete Do not guess and run again"
+          ],
+          "src": [
+            "This is why one run proves little",
+            "Is the agent wrong, or is the check too strict"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Flaky tests",
+      "p": "Real services make tests slow and flaky.",
+      "on": [
+        "c"
+      ],
+      "ed": [],
+      "pk": [
+        "c",
+        "c"
+      ],
+      "bub": [
+        "c",
+        "Unsteady",
+        "bad"
+      ],
+      "m": [
+        "Flaky tests",
+        "Score",
+        "Watch out"
+      ],
+      "src": "They are slow, they cost something",
+      "d": "Integration tests use the real model and real services. They are slow, they cost something, and they can be flaky, because the model is not deterministic. So keep them separate from unit tests.",
+      "dsrc": [
+        "They are slow, they cost something, and they can be flaky, because the model is not deterministic.",
+        "So keep them separate from unit tests."
+      ],
+      "deep": [
+        {
+          "h": "Integration tests",
+          "p": "They use the real model and services to check the parts together, the key and the speed.",
+          "src": [
+            "use the real model and real services"
+          ]
+        },
+        {
+          "h": "Keep them apart",
+          "p": "Mark them integration so pytest.ini skips them by default. Skip without a key, use a small model and check the idea, not exact words.",
+          "src": [
+            "So keep them **separate** from unit tests",
+            "not on exact wording"
+          ]
+        },
+        {
+          "h": "The pieces of a test setup",
+          "p": "A good test setup for an agent has three layers, and each one answers a different question.",
+          "li": [
+            "Scoring: functions that judge a result. Score the answer (does it contain the right fact?) and the trajectory (did it use the right tools, in a sensible order, without extra steps?).",
+            "Evals: a script that runs the agent on a fixed set of questions and prints the scores, so you can compare before and after a change.",
+            "Fake-model tests: fast tests that replace the real model with a scripted one, so the loop, the tools and the middleware are tested with no network and no cost.",
+            "A very small number of live tests with the real model, kept few because they are slow, cost money and can fail for reasons that are not your fault."
+          ],
+          "code": "def trajectory_ok(messages, must_use=(\"search_docs\",), max_tool_calls=4):\n    calls = [c[\"name\"] for m in messages for c in getattr(m, \"tool_calls\", [])]\n    return all(t in calls for t in must_use) and len(calls) <= max_tool_calls\n\ndef test_uses_search_before_answering():\n    result = agent_with_fake_model.invoke({\"messages\": [(\"user\", \"How long is shipping?\")]})\n    assert trajectory_ok(result[\"messages\"])",
+          "after": "Run each live test more than once before you trust a failure, because the same real model can pass and fail on the same input."
+        }
+      ]
+    }
+  ],
+  "learn": [
+    "Give cases",
+    "Score",
+    "Compare"
+  ],
+  "Q": [
+    {
+      "q": "What do unit tests use instead of a real model?",
+      "o": [
+        "A bigger model",
+        "A replacement model",
+        "A customer"
+      ],
+      "ok": 1,
+      "why": "Right. A replacement model."
+    },
+    {
+      "q": "What is the trajectory?",
+      "o": [
+        "The test run time",
+        "The sequence of messages and tool calls",
+        "The dataset size"
+      ],
+      "ok": 1,
+      "why": "Right. The sequence of messages and tool calls."
+    },
+    {
+      "q": "What does the superset mode accept?",
+      "o": [
+        "Only the expected tools",
+        "No tools at all",
+        "At least the expected tools"
+      ],
+      "ok": 2,
+      "why": "Right. At least the expected tools; extra calls are fine."
+    },
+    {
+      "q": "Why keep integration tests separate from unit tests?",
+      "o": [
+        "They are slow, cost something and can be flaky",
+        "They are shorter",
+        "They never fail"
+      ],
+      "ok": 0,
+      "why": "Right. The model is not deterministic, so they can be flaky."
+    }
+  ],
+  "terms": [
+    {
+      "w": "Unit test",
+      "d": "Checks a small, exact piece, quickly and for free.",
+      "src": "Unit tests check small, exact pieces, quickly and for free."
+    },
+    {
+      "w": "Fake chat model",
+      "d": "A stand-in for the real model that returns answers you wrote.",
+      "src": "replace the real model with a fake chat model that returns answers you wrote"
+    },
+    {
+      "w": "Integration test",
+      "d": "Uses the real model and real services to check that the parts work together. Slow, costly and flaky.",
+      "src": "Integration tests use the real model and real services"
+    },
+    {
+      "w": "Eval",
+      "d": "Runs the agent on a dataset of questions and scores the results.",
+      "src": "An eval runs the agent on a dataset of questions and scores the results."
+    },
+    {
+      "w": "Trajectory",
+      "d": "The sequence of messages, including the tool calls.",
+      "src": "The trajectory is the sequence of messages, including the tool calls."
+    }
+  ]
+}

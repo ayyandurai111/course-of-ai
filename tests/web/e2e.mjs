@@ -117,13 +117,13 @@ try {
       !(await page.content()).includes("Secret Draft"),
   );
   check(
-    "course title is shown and links to its course page",
+    "course title is shown and links to its lessons",
     (await page.locator(".st-cds").innerText()).includes(
       "AI Harness Engineering",
     ) &&
       (
         (await page.locator(".st-cc").first().getAttribute("href")) ?? ""
-      ).startsWith("/courses/"),
+      ).startsWith("/learn/"),
   );
   check(
     "header links have a scene to land on",
@@ -175,7 +175,7 @@ try {
     "Google sends the learner back to the dashboard",
     g?.redirectTo === origin + "/dashboard",
   );
-  await page.waitForSelector("h1:has-text('All courses')");
+  await page.waitForSelector("h1:has-text('Start learning')");
   check("signed in and landed on the dashboard", true);
   check(
     "top bar shows only the profile picture, not the name or email",
@@ -204,10 +204,10 @@ try {
 
   // ------------------------------------------------------------------ dashboard before enrolling
   section("Dashboard before enrolling");
-  await page.waitForSelector(".course");
+  await page.waitForSelector(".home-card");
   check(
     "both published courses are listed",
-    (await page.locator(".course").count()) === 2,
+    (await page.locator(".home-card").count()) === 2,
   );
   check(
     "draft course is not listed",
@@ -438,7 +438,7 @@ try {
     (await page.locator("a[href='/admin']").count()) === 0,
   );
   await page.goto(origin + "/admin");
-  await page.waitForSelector("h1:has-text('My courses')");
+  await page.waitForSelector("h1:has-text('learning')");
   check(
     "a normal learner never sees the admin page",
     (await page.locator(".admin").count()) === 0,
@@ -498,7 +498,7 @@ try {
   await page.waitForSelector(".card.auth");
   check(
     "back on the landing page",
-    (await page.locator("h1", { hasText: "My courses" }).count()) === 0,
+    (await page.locator("h1", { hasText: "My learning" }).count()) === 0,
   );
   await page.click("button:has-text('Continue with Google')");
   await page.waitForSelector(".badge");
@@ -543,7 +543,7 @@ try {
   await page.waitForSelector("main .error");
   check("an unknown request shows an error", true);
   await page.goto(origin + "/");
-  await page.waitForSelector("h1:has-text('My courses')");
+  await page.waitForSelector("h1:has-text('learning')");
 
   // ------------------------------------------------------------------ errors
   section("Errors and edge cases");
@@ -562,7 +562,7 @@ try {
   section("Small screen and dark mode");
   await page.setViewportSize({ width: 375, height: 800 });
   await page.reload();
-  await page.waitForSelector(".course");
+  await page.waitForSelector(".home-card");
   check(
     "dashboard has no sideways scrolling on a phone",
     await page.evaluate(

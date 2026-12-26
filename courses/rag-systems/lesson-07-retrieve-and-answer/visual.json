@@ -1,0 +1,327 @@
+{
+  "t": "Retrieve and answer",
+  "sub": "Always show the sources.",
+  "N": {
+    "0": [
+      75,
+      160,
+      "q",
+      "Question",
+      "blue"
+    ],
+    "1": [
+      225,
+      160,
+      "d",
+      "Top chunks",
+      "yel"
+    ],
+    "2": [
+      375,
+      160,
+      "m",
+      "Model",
+      "org"
+    ],
+    "3": [
+      525,
+      160,
+      "a",
+      "Answer",
+      "pur"
+    ]
+  },
+  "E": {
+    "12": [
+      "1",
+      "2"
+    ],
+    "23": [
+      "2",
+      "3"
+    ],
+    "01": [
+      "0",
+      "1"
+    ]
+  },
+  "S": [
+    {
+      "t": "Find the evidence",
+      "p": "The app picks the closest chunks.",
+      "on": [
+        "0",
+        "1"
+      ],
+      "ed": [
+        "01"
+      ],
+      "pk": [
+        "0",
+        "1"
+      ],
+      "bub": [
+        "1",
+        "Return window for tents?",
+        ""
+      ],
+      "m": [
+        "3",
+        "—",
+        "—"
+      ],
+      "src": "finds the top k chunks",
+      "d": "The app finds the top k chunks for the question. k is how many chunks you send: if it is too small, the answer may miss a fact, and if it is too big, noise comes in, the prompt gets long and the cost goes up.",
+      "dsrc": [
+        "The app finds the top k chunks for the question.",
+        "If it is too small, the answer may miss a fact. If it is too big, noise comes in, the prompt gets long and the cost goes up."
+      ],
+      "deep": [
+        {
+          "h": "Join everything",
+          "p": "Now we join everything.",
+          "src": [
+            "Now we join everything.",
+            "The app finds the top k chunks for the question."
+          ]
+        },
+        {
+          "h": "A good start",
+          "p": "A small number such as 3 or 4 is a good start. Change k to 1, then to 8 and compare.",
+          "src": [
+            "A small number such as 3 or 4 is a good start."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Number it",
+      "p": "Rules, chunks [1] [2] [3] and the question go in one prompt.",
+      "on": [
+        "1",
+        "2"
+      ],
+      "ed": [
+        "12"
+      ],
+      "pk": [
+        "1",
+        "2"
+      ],
+      "bub": [
+        "2",
+        "[1] [2] [3] + question",
+        ""
+      ],
+      "m": [
+        "3",
+        "Built",
+        "—"
+      ],
+      "src": "numbered pieces",
+      "d": "The app puts the chunks in the prompt as numbered pieces. It builds one prompt with three parts: the rules for the model, the numbered chunks, and the question.",
+      "dsrc": [
+        "It puts them in the prompt as numbered pieces",
+        "The app builds one prompt with three parts: the rules for the model, the numbered chunks [1], [2], [3], and the question."
+      ],
+      "deep": [
+        {
+          "h": "Number the evidence",
+          "p": "The app puts the chunks in the prompt as numbered pieces, [1], [2], and so on.",
+          "src": [
+            "It puts them in the prompt as numbered pieces"
+          ]
+        },
+        {
+          "h": "The prompt, piece by piece",
+          "li": [
+            "The numbered chunks [1], [2], [3].",
+            "The question."
+          ],
+          "src": [
+            "The app builds one prompt with three parts",
+            "the rules for the model, the numbered chunks [1], [2], [3], and the question."
+          ]
+        },
+        {
+          "h": "One function joins the pieces",
+          "p": "The pipeline is a single function that joins the steps: search, build the prompt, ask the model. Everything a command line, a web page or a chat bot needs is this one function, so keep it free of printing and argument reading. A small command on top calls it.",
+          "code": "def answer(question, top_k=4):\n    q_vec = embed(question)\n    chunks = search(q_vec, top_k)                      # best chunks, with source and page\n    numbered = \"\\n\\n\".join(f\"[{i}] {c['text']}\" for i, c in enumerate(chunks, 1))\n    prompt = (f\"Use the numbered excerpts to answer.\\n\\n{numbered}\\n\\n\"\n              f\"Question: {question}\")\n    return ask_model(prompt), chunks\n\n# a thin command: reads the question, prints the result\nreply, chunks = answer(input(\"Question: \"))",
+          "after": "Returning the chunks together with the answer is deliberate. It lets the caller show the sources, and lets you debug a wrong answer by seeing exactly which excerpts the model was given."
+        }
+      ]
+    },
+    {
+      "t": "Answer with numbers",
+      "p": "The model writes from the chunks and cites them.",
+      "on": [
+        "2",
+        "3"
+      ],
+      "ed": [
+        "23"
+      ],
+      "pk": [
+        "2",
+        "3"
+      ],
+      "bub": [
+        "3",
+        "Answer from [1]",
+        "good"
+      ],
+      "m": [
+        "3",
+        "Sent",
+        "Cited"
+      ],
+      "src": "mention the numbers",
+      "d": "The model reads all of it and writes the answer, mentioning the numbers it used. The app asks it to answer from the chunks and to mention the numbers.",
+      "dsrc": [
+        "The model reads all of it and writes the answer, mentioning the numbers it used.",
+        "It asks the model to answer from them and to mention the numbers."
+      ],
+      "deep": [
+        {
+          "h": "What can go wrong",
+          "li": [
+            "If the right chunk is not in the list, the model cannot use it.",
+            "If a wrong chunk is in the list, the model may use it.",
+            "The model may also add words that are in no chunk."
+          ],
+          "src": [
+            "If the right chunk is not in the list, the model cannot use it.",
+            "If a wrong chunk is in the list, the model may use it.",
+            "The model may also add words that are in no chunk."
+          ]
+        },
+        {
+          "h": "Try something that is not in your documents",
+          "p": "Ask a question your documents cannot answer, such as the name of the company's founder when no document mentions it. Watch the model try to answer anyway. There are two reasons. A search always returns the closest chunks, even when none of them is close enough to matter. And a model that is given excerpts will usually try to be helpful with whatever it was given.",
+          "after": "This is the most important weakness of a first RAG system, and the next stage solves it: tell the model what to do when the excerpts do not contain the answer, and make that behavior testable."
+        }
+      ]
+    },
+    {
+      "t": "Show the sources",
+      "p": "A person can open the file and check.",
+      "on": [
+        "3",
+        "3"
+      ],
+      "ed": [],
+      "pk": [
+        "3",
+        "3"
+      ],
+      "bub": [
+        "3",
+        "Source: returns.md",
+        "good"
+      ],
+      "m": [
+        "3",
+        "Done",
+        "Shown"
+      ],
+      "src": "prints the list of sources",
+      "d": "After the answer, the app prints the list of sources. A person can open the file and check the answer. Without sources, a wrong answer looks the same as a right one.",
+      "dsrc": [
+        "After the answer, the app prints the list of sources.",
+        "A person can open the file and check the answer. Without sources, a wrong answer looks the same as a right one."
+      ],
+      "deep": [
+        {
+          "h": "Why show sources",
+          "p": "Always show the sources.",
+          "src": [
+            "A person can open the file and check the answer.",
+            "Without sources, a wrong answer looks the same as a right one."
+          ]
+        },
+        {
+          "h": "Check it yourself",
+          "p": "Use one of your own questions. Read the answer, then open the source it names. Does the text really say that?",
+          "src": [
+            "Read the answer, then open the source it names."
+          ]
+        }
+      ]
+    }
+  ],
+  "Q": [
+    {
+      "q": "Why show sources?",
+      "o": [
+        "So a person can check the answer",
+        "To make it longer",
+        "To train the model"
+      ],
+      "ok": 0,
+      "why": "Right. Without sources, wrong looks like right."
+    },
+    {
+      "q": "What if the right chunk is not retrieved?",
+      "o": [
+        "The model cannot use it",
+        "The model finds it anyway",
+        "Sources fix it"
+      ],
+      "ok": 0,
+      "why": "Right."
+    },
+    {
+      "q": "What are the three parts of the prompt?",
+      "o": [
+        "The file name and the page",
+        "Rules, numbered chunks and the question",
+        "Only the question"
+      ],
+      "ok": 1,
+      "why": "Right. The rules, the numbered chunks and the question."
+    },
+    {
+      "q": "What is a good start for k?",
+      "o": [
+        "Every chunk",
+        "Zero",
+        "A small number such as three or four"
+      ],
+      "ok": 2,
+      "why": "Right. A small number such as 3 or 4 is a good start."
+    }
+  ],
+  "min": 6,
+  "ml": [
+    "Chunks",
+    "Prompt",
+    "Sources"
+  ],
+  "learn": [
+    "Number it",
+    "Answer with numbers",
+    "Show the sources"
+  ],
+  "terms": [
+    {
+      "w": "k",
+      "d": "How many chunks you send to the model.",
+      "src": "k is how many chunks you send."
+    },
+    {
+      "w": "Numbered chunks",
+      "d": "The retrieved pieces, put in the prompt as numbered pieces, so the model can mention the numbers it used.",
+      "src": "It puts them in the prompt as numbered pieces"
+    },
+    {
+      "w": "Source list",
+      "d": "What the app prints after the answer, so a person can open the file and check.",
+      "src": "After the answer, the app prints the list of sources."
+    },
+    {
+      "w": "Pipeline",
+      "d": "The file that joins search, building the prompt, and asking the model.",
+      "src": "joins the pieces: search, build the prompt, ask the model"
+    }
+  ]
+}

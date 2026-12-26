@@ -1,0 +1,2 @@
+SAMPLE DATA (made up)
+Use the made-up onboarding guide from the last lesson.

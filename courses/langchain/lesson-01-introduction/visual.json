@@ -1,0 +1,456 @@
+{
+  "t": "Why LangChain",
+  "sub": "One library for the loop, the history and the model.",
+  "min": 7,
+  "ml": [
+    "Job",
+    "Code",
+    "Who does it"
+  ],
+  "N": {
+    "d": [
+      80,
+      70,
+      "q",
+      "Developer",
+      "blue"
+    ],
+    "m": [
+      300,
+      70,
+      "m",
+      "Model",
+      "pur"
+    ],
+    "o": [
+      520,
+      70,
+      "o",
+      "Tool",
+      "org"
+    ],
+    "l": [
+      430,
+      250,
+      "d",
+      "Messages",
+      "yel"
+    ],
+    "c": [
+      170,
+      250,
+      "star",
+      "LangChain",
+      "acc2"
+    ]
+  },
+  "E": {
+    "e1": [
+      "d",
+      "m"
+    ],
+    "e2": [
+      "m",
+      "o"
+    ],
+    "e3": [
+      "o",
+      "l"
+    ],
+    "e4": [
+      "l",
+      "m"
+    ],
+    "e5": [
+      "d",
+      "c"
+    ]
+  },
+  "S": [
+    {
+      "t": "Call the model",
+      "p": "She writes her own loop. It starts by calling the model.",
+      "on": [
+        "d",
+        "m"
+      ],
+      "ed": [
+        "e1"
+      ],
+      "pk": [
+        "d",
+        "m"
+      ],
+      "bub": [
+        "m",
+        "Question sent",
+        ""
+      ],
+      "m": [
+        "Loop",
+        "Long",
+        "You"
+      ],
+      "src": "call the model, check whether it wants a tool",
+      "d": "A developer wants an assistant that can read her project files and answer questions. She writes a loop herself: call the model, check whether it wants a tool, run the tool, add the result to the messages, call the model again.",
+      "dsrc": [
+        "First a loop: call the model, check whether it wants a tool, run the tool, add the result to the messages, call the model again."
+      ],
+      "deep": [
+        {
+          "h": "The hand-made agent",
+          "p": "A developer wants an assistant that answers questions about her project files. She writes everything herself, and it starts with a loop.",
+          "li": [
+            "Call the model",
+            "Run the tool and add the result to the messages",
+            "Call the model again"
+          ],
+          "ordered": true,
+          "src": [
+            "call the model, check whether it wants a tool"
+          ]
+        },
+        {
+          "h": "What an agent is",
+          "p": "An agent is a model that can also act. In LangChain it has four parts.",
+          "li": [
+            "A model",
+            "A list of tools",
+            "A system prompt, which is its instructions",
+            "Optional middleware"
+          ],
+          "src": [
+            "An **agent** is a model that can also act"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Run the tool",
+      "p": "If the model wants a tool, her code runs it.",
+      "on": [
+        "m",
+        "o"
+      ],
+      "ed": [
+        "e2"
+      ],
+      "pk": [
+        "m",
+        "o"
+      ],
+      "bub": [
+        "o",
+        "Tool wanted",
+        ""
+      ],
+      "m": [
+        "Loop",
+        "Longer",
+        "You"
+      ],
+      "src": "run the tool, add the result to the messages",
+      "d": "She also writes code to read the model's tool request. If the model wants a tool, her own code has to work out what it asked for and run it.",
+      "dsrc": [
+        "check whether it wants a tool"
+      ],
+      "deep": [
+        {
+          "h": "Who runs the tool",
+          "p": "The model only reads the messages and decides: answer now, or use a tool. If it asks for a tool, your program runs it.",
+          "src": [
+            "If it asks for a tool, your program runs it"
+          ]
+        },
+        {
+          "h": "Tools and middleware",
+          "p": "Tools are one of the ready-made building blocks. So are models, messages and memory. Middleware is code that runs around every step of the agent.",
+          "li": [
+            "It can limit costs",
+            "It can ask a person before something risky"
+          ],
+          "src": [
+            "code that runs around every step of the agent"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Keep the history",
+      "p": "The result is added to the messages.",
+      "on": [
+        "o",
+        "l"
+      ],
+      "ed": [
+        "e3"
+      ],
+      "pk": [
+        "o",
+        "l"
+      ],
+      "bub": [
+        "l",
+        "Result saved",
+        "good"
+      ],
+      "m": [
+        "History",
+        "Longer",
+        "You"
+      ],
+      "src": "code to keep the chat history",
+      "d": "The result goes into the messages, and she needs more code to keep the chat history. She keeps doing the same three jobs: run the loop, keep the history, talk to a model.",
+      "dsrc": [
+        "code to keep the chat history",
+        "She keeps doing the same three jobs: run the loop, keep the history, talk to a model."
+      ],
+      "deep": [
+        {
+          "h": "Why history is her job",
+          "p": "Tool results go into the messages, and the model reads them before it decides again.",
+          "src": [
+            "code to keep the chat history",
+            "adds the result to the messages, and the model decides again"
+          ]
+        },
+        {
+          "h": "What you need to start",
+          "p": "Three things: Python 3.11 or newer, a free API key for a model service, and a place to keep that key safely. This course uses the free models on build.nvidia.com, but every idea works the same with any provider that LangChain supports.",
+          "code": "# .env  (stays on your computer, never goes into code or git)\nNVIDIA_API_KEY=your-key-here\n\n# in Python\nfrom dotenv import load_dotenv\nfrom langchain_nvidia_ai_endpoints import ChatNVIDIA\n\nload_dotenv()                        # puts the key into the environment\nllm = ChatNVIDIA(model=\"your-model-name\")   # reads NVIDIA_API_KEY by itself",
+          "li": [
+            "Free services have a rate limit: only so many calls per minute. If you hit it, you get an error that says so. Wait a minute and run again. In a real program you add retries with a short pause, and LangChain chat models have a setting for the number of retries.",
+            "Pick a model that can call tools. Later lessons need that, and not every model supports it."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Call again",
+      "p": "The model is called again with the messages.",
+      "on": [
+        "l",
+        "m"
+      ],
+      "ed": [
+        "e4"
+      ],
+      "pk": [
+        "l",
+        "m"
+      ],
+      "bub": [
+        "m",
+        "Once more",
+        ""
+      ],
+      "m": [
+        "Loop",
+        "Long file",
+        "You"
+      ],
+      "src": "call the model again",
+      "d": "The model is called again with the messages. In LangChain an agent is made of four things, a model, tools, a system prompt and optional middleware, running in a loop. The model reads the messages and decides: answer now, or use a tool.",
+      "dsrc": [
+        "In LangChain an agent is made of four things: a model, a list of tools, a system prompt (its instructions) and optional middleware.",
+        "The model reads the messages and decides: answer now, or use a tool."
+      ],
+      "deep": [
+        {
+          "h": "When the loop ends",
+          "p": "The loop ends when the model answers without asking for any tool.",
+          "src": [
+            "The loop ends when the model answers without asking for any tool"
+          ]
+        },
+        {
+          "h": "A setup check that costs nothing",
+          "p": "Before your first real call, run a small script that only looks at your computer. It does not call the model, so it is free, and it tells you what is missing in one clear list instead of a confusing error in the middle of a lesson.",
+          "code": "import os, sys, importlib.util\n\ndef have(pkg):\n    return importlib.util.find_spec(pkg) is not None\n\nchecks = {\n    \"Python 3.11 or newer\": sys.version_info >= (3, 11),\n    \"langchain package\": have(\"langchain\"),\n    \"langchain-nvidia-ai-endpoints package\": have(\"langchain_nvidia_ai_endpoints\"),\n    \"API key in the environment\": bool(os.environ.get(\"NVIDIA_API_KEY\")),\n}\nfor name, ok in checks.items():\n    print((\"OK      \" if ok else \"MISSING \") + name)",
+          "after": "Notice that a package is named with a dash when you install it and with an underscore when you import it. That small difference is a very common cause of errors that look like the package is missing."
+        },
+        {
+          "h": "Make your own code importable",
+          "p": "First make a virtual environment and switch it on. That is a private box of packages for one project, so versions from other projects cannot clash with yours. Then install your own code into it in editable mode. After that, every file can import your package by name, from anywhere.",
+          "code": "python -m venv .venv\nsource .venv/bin/activate        # Windows: .venv\\Scripts\\activate\npip install -e .                 # editable: changes to your code apply at once\n\n# pyproject.toml (the part that matters)\n[project]\nname = \"mylc\"\nversion = \"0.1.0\"\ndependencies = [\"langchain\", \"langchain-nvidia-ai-endpoints\"]",
+          "after": "Keep all settings, such as the model name and limits, in one config file that the rest of the code imports. When something needs changing, there is exactly one place to look."
+        }
+      ]
+    },
+    {
+      "t": "A new model arrives",
+      "p": "Another format means rewriting parts of the file.",
+      "on": [
+        "m"
+      ],
+      "ed": [],
+      "pk": [
+        "m",
+        "m"
+      ],
+      "bub": [
+        "m",
+        "Format does not fit",
+        "bad"
+      ],
+      "m": [
+        "Model",
+        "Rewrite",
+        "You"
+      ],
+      "src": "the new model expects its messages in another format",
+      "d": "Her company asks for a different model, and the new model expects its messages in another format, so parts of the file must be rewritten. With LangChain, changing the model is a small change, not a rewrite.",
+      "dsrc": [
+        "the new model expects its messages in another format, so parts of the file must be rewritten",
+        "You write your agent once. Changing the model is a small change, not a rewrite."
+      ],
+      "deep": [
+        {
+          "h": "The real pain",
+          "p": "Next month her company asks for a different model.",
+          "src": [
+            "so parts of the file must be rewritten"
+          ]
+        },
+        {
+          "h": "One standard way",
+          "p": "With LangChain you write your agent once. Each provider has its own package, so you install langchain once and add only the provider you use.",
+          "src": [
+            "Changing the model is a small change, not a rewrite",
+            "add only the provider you use"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Hand over the jobs",
+      "p": "LangChain already does these jobs.",
+      "on": [
+        "d",
+        "c"
+      ],
+      "ed": [
+        "e5"
+      ],
+      "pk": [
+        "d",
+        "c"
+      ],
+      "bub": [
+        "c",
+        "Loop and history handled",
+        "good"
+      ],
+      "m": [
+        "All three",
+        "Short",
+        "LangChain"
+      ],
+      "src": "LangChain is a library that already does these jobs",
+      "d": "LangChain is a library that already does these jobs, so she can spend her time on what is special about her agent. Its own documentation says a first agent can be written in under ten lines of code, and those lines still have a model, tools and a loop inside.",
+      "dsrc": [
+        "LangChain is a library that already does these jobs, so she can spend her time on what is special about her agent.",
+        "Its documentation says a first agent can be written in under ten lines.",
+        "those ten lines still hide the same parts, a model, tools and a loop."
+      ],
+      "deep": [
+        {
+          "h": "Three layers",
+          "li": [
+            "LangChain gives create_agent, the model interface and building blocks. Start here",
+            "LangGraph is the lower layer for long-running programs: saving progress, pausing for a human, streaming",
+            "Deep Agents adds planning, file tools and helper agents for big jobs"
+          ],
+          "src": [
+            "LangGraph** is the lower layer",
+            "built on top of LangChain agents"
+          ]
+        },
+        {
+          "h": "Old tutorials",
+          "p": "Many use initialize_agent, AgentExecutor or LLMChain. That is the old way. In LangChain 1.0 the old chains moved to langchain-classic.",
+          "src": [
+            "old chains moved to a package called `langchain-classic`"
+          ]
+        },
+        {
+          "h": "The five stages of building an agent",
+          "p": "The course grows one agent in five stages. Knowing the map helps you see why each piece exists.",
+          "li": [
+            "The core: a model, messages, tools, and a loop that lets the model use the tools until it has an answer.",
+            "Memory and knowledge: remembering a conversation, remembering across conversations, and looking things up in your own documents.",
+            "Control: structured answers, human approval for risky actions, and rules that limit what the agent may do.",
+            "Connect and scale: using tools from other programs, and splitting work between several agents.",
+            "Ship it: tracing, testing and running the agent for real users."
+          ],
+          "ordered": true,
+          "after": "Pick the job you care about before you start, for example an agent that reads support emails and drafts replies. A real goal makes every stage concrete."
+        }
+      ]
+    }
+  ],
+  "learn": [
+    "What LangChain does for you",
+    "The agent loop",
+    "Why hand-made loops hurt"
+  ],
+  "Q": [
+    {
+      "q": "Which jobs does LangChain already do?",
+      "o": [
+        "The loop, the history and talking to a model",
+        "Designing your web page",
+        "Buying API keys"
+      ],
+      "ok": 0,
+      "why": "Right. Those are the three repeated jobs."
+    },
+    {
+      "q": "What is a LangChain agent made of?",
+      "o": [
+        "Only a long prompt",
+        "A model, tools, a system prompt and optional middleware",
+        "A database and a web server"
+      ],
+      "ok": 1,
+      "why": "Right. These four things run in a loop."
+    },
+    {
+      "q": "Which package gives you create_agent?",
+      "o": [
+        "langchain-classic",
+        "langchain-nvidia-ai-endpoints",
+        "langchain"
+      ],
+      "ok": 2,
+      "why": "Right. The langchain package gives you create_agent, init_chat_model, middleware, and the message and tool helpers."
+    }
+  ],
+  "terms": [
+    {
+      "w": "LangChain",
+      "d": "An open-source Python library for building with language models and agents.",
+      "src": "LangChain is an open-source Python library for building with language models and agents."
+    },
+    {
+      "w": "Agent",
+      "d": "A model that can also act. In LangChain it is a model, tools, a system prompt and optional middleware, running in a loop.",
+      "src": "An agent is a model that can also act."
+    },
+    {
+      "w": "Middleware",
+      "d": "Code that runs around every step of the agent, for example to limit costs or ask a person before something risky.",
+      "src": "code that runs around every step of the agent, for example to limit costs or ask a person before something risky"
+    },
+    {
+      "w": "LangGraph",
+      "d": "The lower layer for long-running, stateful programs. LangChain agents run on top of it.",
+      "src": "It is a framework for long-running, stateful programs, and LangChain agents run on top of it."
+    },
+    {
+      "w": "Deep Agents",
+      "d": "Built on top of LangChain agents, with planning, file tools and helper agents already included.",
+      "src": "It comes with planning, file tools and helper agents already included, for big multi-step jobs."
+    }
+  ]
+}

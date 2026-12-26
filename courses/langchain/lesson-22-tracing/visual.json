@@ -1,0 +1,362 @@
+{
+  "t": "Tracing",
+  "sub": "See every step of a run.",
+  "min": 6,
+  "ml": [
+    "Step",
+    "At",
+    "Status"
+  ],
+  "N": {
+    "a": [
+      80,
+      80,
+      "m",
+      "Agent",
+      "blue"
+    ],
+    "b": [
+      300,
+      80,
+      "d",
+      "Trace",
+      "pur"
+    ],
+    "c": [
+      520,
+      80,
+      "q",
+      "You",
+      "org"
+    ],
+    "d": [
+      300,
+      250,
+      "a",
+      "Fix",
+      "acc2"
+    ]
+  },
+  "E": {
+    "e1": [
+      "a",
+      "b"
+    ],
+    "e2": [
+      "b",
+      "c"
+    ],
+    "e3": [
+      "c",
+      "d"
+    ]
+  },
+  "S": [
+    {
+      "t": "Record",
+      "p": "Environment variables control tracing.",
+      "on": [
+        "a",
+        "b"
+      ],
+      "ed": [
+        "e1"
+      ],
+      "pk": [
+        "a",
+        "b"
+      ],
+      "bub": [
+        "b",
+        "Tracing on",
+        ""
+      ],
+      "m": [
+        "Record",
+        "Trace",
+        "Running"
+      ],
+      "src": "Tracing is controlled by environment variables",
+      "d": "A trace records a whole run as a tree: the agent run at the top, then each model call and each tool call, with the input, the output, the time and the token counts of every step. Tracing is controlled by environment variables.",
+      "dsrc": [
+        "A trace records a whole run as a tree: the agent run at the top, under it each model call and each tool call, with the input, the output, the time and the token counts of every step.",
+        "Tracing is controlled by environment variables"
+      ],
+      "deep": [
+        {
+          "h": "What a trace is",
+          "p": "A customer got a wrong answer you cannot reproduce. A trace records the run as a tree, with input, output, time and tokens for each step.",
+          "src": [
+            "records a whole run as a tree"
+          ]
+        },
+        {
+          "h": "Turn it on",
+          "li": [
+            "LANGSMITH_TRACING set to true turns it on",
+            "LANGSMITH_API_KEY is your key",
+            "LANGSMITH_PROJECT groups traces and is optional"
+          ],
+          "src": [
+            "The project name that groups your traces"
+          ]
+        },
+        {
+          "h": "Trace one block",
+          "p": "tracing_context traces just part of your code. Tags and metadata help you filter later.",
+          "src": [
+            "You can also trace just one block of code"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Read",
+      "p": "Check the tools, arguments and results.",
+      "on": [
+        "b",
+        "c"
+      ],
+      "ed": [
+        "e2"
+      ],
+      "pk": [
+        "b",
+        "c"
+      ],
+      "bub": [
+        "c",
+        "Right tool?",
+        ""
+      ],
+      "m": [
+        "Read",
+        "You",
+        "Running"
+      ],
+      "src": "Did the agent call the right tool",
+      "d": "Read the trace from the top. Did the agent call the right tool? Were the arguments sensible? What came back? Did a retry happen? Which step took the time, and which one used most of the tokens?",
+      "dsrc": [
+        "Read it from the top. Did the agent call the right tool? Were the arguments sensible? What came back? Did a retry happen?",
+        "Which step took the time, and which one used most of the tokens?"
+      ],
+      "deep": [
+        {
+          "h": "Read from the top",
+          "li": [
+            "Right tool and sensible arguments",
+            "What came back",
+            "Any retry",
+            "Which step was slow or used most tokens"
+          ],
+          "src": [
+            "Which step took the time"
+          ]
+        },
+        {
+          "h": "Look in Studio",
+          "p": "LangSmith Studio connects to your local agent and shows messages, tool calls and state.",
+          "src": [
+            "is a visual tool that connects to your agent"
+          ]
+        },
+        {
+          "h": "Set up Studio",
+          "li": [
+            "langgraph.json lists dependencies, graphs and env",
+            "Install the LangGraph CLI with the inmem extra",
+            "Run langgraph dev"
+          ],
+          "ordered": true,
+          "src": [
+            "The setup takes three pieces"
+          ]
+        },
+        {
+          "h": "Studio notes",
+          "p": "Do not add your own checkpointer, since the server saves. Safari may block localhost.",
+          "src": [
+            "the Agent Server manages saving by itself"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Find it",
+      "p": "The trace shows which step to fix.",
+      "on": [
+        "c",
+        "d"
+      ],
+      "ed": [
+        "e3"
+      ],
+      "pk": [
+        "c",
+        "d"
+      ],
+      "bub": [
+        "d",
+        "Found",
+        ""
+      ],
+      "m": [
+        "Find it",
+        "Fix",
+        "Running"
+      ],
+      "src": "Were the arguments sensible",
+      "d": "Most wrong answers are one of three things: a wrong tool or wrong arguments, a tool result that did not contain the answer, or a model that ignored the result. A trace shows which one.",
+      "dsrc": [
+        "Most wrong answers are one of three things: a wrong tool or wrong arguments, a tool result that did not contain the answer, or a model that ignored the result. A trace shows which one."
+      ],
+      "deep": [
+        {
+          "h": "Three usual causes",
+          "li": [
+            "A tool result without the answer"
+          ],
+          "src": [
+            "a tool result that did not contain the answer"
+          ]
+        },
+        {
+          "h": "Turn failures into tests",
+          "p": "Add a bad trace to a dataset, and it becomes an eval case.",
+          "src": [
+            "which is how a real failure becomes an eval case"
+          ]
+        },
+        {
+          "h": "Try the tags",
+          "p": "Tags and metadata are labels you attach to a run, so that you can find it later among thousands. Pass them in the config of a call. Then search for a tag in your tracing tool to see only the runs you care about.",
+          "code": "agent.invoke(\n    {\"messages\": [(\"user\", \"How long is shipping?\")]},\n    {\"tags\": [\"lesson-22\", \"experiment-a\"],\n     \"metadata\": {\"user_id\": \"asha\", \"prompt_version\": \"v3\"}},\n)",
+          "after": "Add a second tag, run again, and find that run with the new tag. Useful metadata is anything you would want to filter by when something goes wrong: who the user was, which prompt version ran, which model."
+        },
+        {
+          "h": "Turning tracing on, and seeing the agent in a studio",
+          "p": "Tracing records every model call, tool call and result as a tree, with timing and token counts. With LangSmith it is switched on with environment variables, and no code changes. A small helper that reports whether tracing is on is useful, because silently untraced runs are a common surprise.",
+          "code": "# .env\nLANGSMITH_TRACING=true\nLANGSMITH_API_KEY=your-key\nLANGSMITH_PROJECT=my-agent\n\n# langgraph.json: lets the local studio open your agent\n{\n  \"dependencies\": [\".\"],\n  \"graphs\": {\"agent\": \"./studio_files.py:agent\"},\n  \"env\": \".env\"\n}",
+          "after": "The studio lets you run the agent in a browser and inspect each step. Expose each agent from a small module that only builds it. Be careful with what you trace: traces can hold private text from real users, so apply your filters first."
+        }
+      ]
+    },
+    {
+      "t": "Private data",
+      "p": "Traces can hold secrets.",
+      "on": [
+        "c"
+      ],
+      "ed": [],
+      "pk": [
+        "c",
+        "c"
+      ],
+      "bub": [
+        "c",
+        "Be careful",
+        "bad"
+      ],
+      "m": [
+        "Private data",
+        "You",
+        "Watch out"
+      ],
+      "src": "That can be personal or secret data",
+      "d": "A trace contains the prompts, the tool arguments and the tool results. That can be personal or secret data, and with tracing on it is sent to the tracing service. Decide on purpose what may be sent.",
+      "dsrc": [
+        "A trace contains the prompts, the tool arguments and the tool results. That can be personal or secret data",
+        "Decide on purpose what may be sent."
+      ],
+      "deep": [
+        {
+          "h": "What leaves your machine",
+          "p": "Traces hold prompts, tool arguments and results, and these go to the service.",
+          "src": [
+            "A trace contains the prompts, the tool arguments and the tool results"
+          ]
+        },
+        {
+          "h": "Decide on purpose",
+          "li": [
+            "Choose what may be sent",
+            "Turn tracing off for sensitive data or self-host",
+            "Never put a secret in a prompt"
+          ],
+          "src": [
+            "never put a secret in a prompt"
+          ]
+        }
+      ]
+    }
+  ],
+  "learn": [
+    "Record",
+    "Read",
+    "Find it"
+  ],
+  "Q": [
+    {
+      "q": "What can a trace contain?",
+      "o": [
+        "Prompts, arguments and results",
+        "Only the final answer",
+        "Only timings"
+      ],
+      "ok": 0,
+      "why": "Right. Prompts, arguments and results."
+    },
+    {
+      "q": "What are tags useful for?",
+      "o": [
+        "Making answers longer",
+        "Hiding errors",
+        "Finding and filtering traces"
+      ],
+      "ok": 2,
+      "why": "Right. Finding and filtering traces."
+    },
+    {
+      "q": "What does setting LANGSMITH_TRACING to false do?",
+      "o": [
+        "It deletes old traces",
+        "No data leaves your machine",
+        "It speeds up the model"
+      ],
+      "ok": 1,
+      "why": "Right. If you set it to false, no data leaves your machine."
+    },
+    {
+      "q": "What can a bad trace become?",
+      "o": [
+        "A budget",
+        "A fallback model",
+        "A new eval case"
+      ],
+      "ok": 2,
+      "why": "Right. A bad trace can be added to a dataset, which is how a real failure becomes an eval case."
+    }
+  ],
+  "terms": [
+    {
+      "w": "Trace",
+      "d": "A record of a whole run as a tree: each model call and tool call, with input, output, time and token counts.",
+      "src": "A trace records a whole run as a tree"
+    },
+    {
+      "w": "LangSmith",
+      "d": "LangChain's service for traces.",
+      "src": "LangSmith is LangChain's service for traces."
+    },
+    {
+      "w": "Tags and metadata",
+      "d": "Labels you attach so you can find and filter traces later.",
+      "src": "are labels you attach, so you can find and filter traces later"
+    },
+    {
+      "w": "LangSmith Studio",
+      "d": "A visual tool that connects to your agent while it runs on your own computer.",
+      "src": "a visual tool that connects to your agent while it runs on your own computer"
+    }
+  ]
+}

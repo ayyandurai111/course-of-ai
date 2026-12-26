@@ -1,0 +1,6 @@
+SAMPLE DATA (made up)
+Name: Sample Employee A
+Employee ID: SAMPLE-0001
+Salary: 1000 per month
+Role: Office Coordinator
+Manager's note: onboarding forms completed

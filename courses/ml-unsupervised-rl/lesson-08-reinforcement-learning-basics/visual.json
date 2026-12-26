@@ -1,0 +1,620 @@
+{
+ "t": "Reinforcement Learning: Basics",
+ "sub": "Learning by acting and getting rewards",
+ "min": 12,
+ "learn": [
+  "Agent and environment",
+  "Reward and return",
+  "Discount"
+ ],
+ "ml": [
+  "Reward",
+  "Return",
+  "Discount"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "game",
+   "Loop",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "d",
+   "Words",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "trophy",
+   "Return",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "q",
+   "Balance",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "star",
+   "Used",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "a",
+   "Calculate",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "Learning without answers",
+   "p": "In reinforcement learning nobody gives the right answer for each step.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Act, observe, reward",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "In reinforcement learning nobody gives the right answer for each step.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Robot",
+     "Takes an action",
+     "Warehouse changes",
+     "Reward comes back"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Learning without answers",
+     "p": "In reinforcement learning nobody gives the right answer for each step. A warehouse robot tries moves and receives a number called the reward. It learns which behaviour collects more reward."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "The words",
+   "p": "The agent is the learner, and the environment is everything it acts in.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "State, action, policy",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "The agent is the learner, and the environment is everything it acts in.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "State",
+      "l": [
+       "Where the robot is"
+      ],
+      "a": "Observe",
+      "c": "yel"
+     },
+     {
+      "h": "Action",
+      "l": [
+       "Left, right, forward"
+      ],
+      "a": "Choose",
+      "c": "blue"
+     },
+     {
+      "h": "Policy",
+      "l": [
+       "State to action"
+      ],
+      "a": "Improve",
+      "c": "org"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "The words",
+     "p": "The agent is the learner, and the environment is everything it acts in. The state is the current situation, the action is what the agent chooses, and a policy is the rule that picks an action in a state."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "Return",
+   "p": "The return is the total reward from now to the end.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "A = 7, B = 5",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "The return is the total reward from now to the end.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "Path A",
+      "v": [
+       {
+        "n": "return",
+        "v": 7,
+        "c": "good"
+       }
+      ]
+     },
+     {
+      "l": "Path B",
+      "v": [
+       {
+        "n": "return",
+        "v": 5,
+        "c": "pred"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Return",
+     "p": "The return is the total reward from now to the end. Each move costs −1 and reaching the shelf gives 10. Path A has rewards −1, −1, −1, 10, so its return is 7. Path B has five moves of −1 and then 10, so its return is 5."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "Discount and exploring",
+   "p": "A discount factor gamma between 0 and 1 makes later rewards count less.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "Explore and exploit",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A discount factor gamma between 0 and 1 makes later rewards count less.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Explore",
+      "l": [
+       "Try something new"
+      ],
+      "a": "Learn more",
+      "c": "yel"
+     },
+     {
+      "h": "Exploit",
+      "l": [
+       "Use the best known"
+      ],
+      "a": "Earn now",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Discount and exploring",
+     "p": "A discount factor gamma between 0 and 1 makes later rewards count less. The agent must also explore, trying actions it is unsure of, as well as exploit what already works."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "Reinforcement learning is used in robotics, games, resource scheduling and in tuning language models.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "Robots and games",
+    ""
+   ],
+   "m": [
+    "10",
+    "4.58",
+    "0.9"
+   ],
+   "src": "Reinforcement learning is used in robotics, games, resource scheduling and in tuning language models.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Robots",
+      "l": [
+       "Movement"
+      ],
+      "a": "Reward progress",
+      "c": "yel"
+     },
+     {
+      "h": "Operations",
+      "l": [
+       "Scheduling"
+      ],
+      "a": "Reward low delay",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "Reinforcement learning is used in robotics, games, resource scheduling and in tuning language models."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Path A with gamma 0.9",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "10",
+    "4.58",
+    "0.9"
+   ],
+   "src": "Weights: 1, 0.9, 0.81, 0.729",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Path A",
+      "cols": [
+       "step",
+       "reward",
+       "weight",
+       "term"
+      ],
+      "rows": [
+       [
+        1,
+        -1,
+        "1",
+        "-1"
+       ],
+       [
+        2,
+        -1,
+        "0.9",
+        "-0.9"
+       ],
+       [
+        3,
+        -1,
+        "0.81",
+        "-0.81"
+       ],
+       [
+        4,
+        10,
+        "0.729",
+        "7.29"
+       ]
+      ],
+      "foot": "G = 4.58"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Path A with gamma 0.9",
+     "li": [
+      "Weights: 1, 0.9, 0.81, 0.729",
+      "Terms: −1, −0.9, −0.81, 7.29",
+      "G = −1 − 0.9 − 0.81 + 7.29 = 4.58"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Path B with gamma 0.9",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "10",
+    "4.58",
+    "0.9"
+   ],
+   "src": "Move terms: −1, −0.9, −0.81, −0.729, −0.6561",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Path B",
+      "cols": [
+       "part",
+       "value"
+      ],
+      "rows": [
+       [
+        "five moves",
+        "-4.0951"
+       ],
+       [
+        "goal",
+        "5.9049"
+       ],
+       [
+        "G",
+        "1.81"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Path B with gamma 0.9",
+     "li": [
+      "Move terms: −1, −0.9, −0.81, −0.729, −0.6561",
+      "Goal term: 10 × 0.59049 = 5.9049",
+      "G = −4.0951 + 5.9049 = 1.81",
+      "Path A is better: 4.58 against 1.81"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The formula",
+   "p": "Multiply each later reward by one more gamma and add them all.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "One line, same steps",
+    ""
+   ],
+   "m": [
+    "10",
+    "4.58",
+    "0.9"
+   ],
+   "src": "G = r₁ + γ r₂ + γ² r₃ + ...",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "G",
+      "rhs": "r₁ + γ r₂ + γ² r₃ + "
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "G = return. Total discounted reward. Path A gives 4.58.",
+      "r₁ = first reward. −1.",
+      "γ = discount factor. Here 0.9.",
+      "γ² = gamma squared. 0.9 × 0.9 = 0.81.",
+      "... = continue. Keep adding until the episode ends."
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Multiply each later reward by one more gamma and add them all."
+    }
+   ]
+  },
+  {
+   "t": "Formula explanation",
+   "p": "One line for each symbol, with the lesson numbers.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Open each symbol",
+    ""
+   ],
+   "m": [
+    "10",
+    "4.58",
+    "0.9"
+   ],
+   "src": "G = return. The total reward of a whole path, with later rewards counted for less. Path A gives G = 4.58",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "G",
+      "n": "return",
+      "d": "The total reward of a whole path, with later rewards counted for less. Path A gives G = 4.58"
+     },
+     {
+      "s": "r₁, r₂, r₃",
+      "n": "rewards",
+      "r": "r-one, r-two, r-three",
+      "d": "The reward received at each step. Path A pays −1 for each of three moves and then 10 at the goal"
+     },
+     {
+      "s": "γ",
+      "n": "discount factor",
+      "r": "gamma",
+      "d": "A number between 0 and 1 that makes later rewards worth less than immediate ones. Here γ = 0.9"
+     },
+     {
+      "s": "γ²",
+      "n": "gamma squared",
+      "d": "The weight of the reward two steps later: 0.9 × 0.9 = 0.81. Each step further away multiplies by γ once more"
+     },
+     {
+      "s": "…",
+      "n": "and so on",
+      "d": "Keep adding terms, each with one more γ, until the episode ends"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "G = return. The total reward of a whole path, with later rewards counted for less. Path A gives G = 4.58",
+      "r₁, r₂, r₃ = rewards (read as: r-one, r-two, r-three). The reward received at each step. Path A pays −1 for each of three moves and then 10 at the goal",
+      "γ = discount factor (read as: gamma). A number between 0 and 1 that makes later rewards worth less than immediate ones. Here γ = 0.9",
+      "γ² = gamma squared. The weight of the reward two steps later: 0.9 × 0.9 = 0.81. Each step further away multiplies by γ once more",
+      "… = and so on. Keep adding terms, each with one more γ, until the episode ends"
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Multiply each later reward by one more gamma and add them all."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "What is a policy?",
+   "o": [
+    "A rule that picks actions",
+    "The environment",
+    "A dataset",
+    "A reward"
+   ],
+   "ok": 0,
+   "why": "It maps states to actions."
+  },
+  {
+   "q": "Rewards −1, −1, 10 give which undiscounted return?",
+   "o": [
+    "10",
+    "8",
+    "12",
+    "9"
+   ],
+   "ok": 1,
+   "why": "−1 − 1 + 10 = 8."
+  },
+  {
+   "q": "A smaller gamma makes the agent",
+   "o": [
+    "explore only",
+    "care more about late rewards",
+    "care more about near rewards",
+    "ignore all rewards"
+   ],
+   "ok": 2,
+   "why": "Later rewards shrink faster."
+  }
+ ]
+}

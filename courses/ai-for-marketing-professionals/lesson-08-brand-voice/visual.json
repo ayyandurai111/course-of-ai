@@ -1,0 +1,462 @@
+{
+ "t": "Brand Voice You Can Test",
+ "sub": "A short voice guide with examples makes drafts sound like your brand, and you can test it.",
+ "min": 8,
+ "learn": [
+  "Show examples: Real pieces teach",
+  "Rules are firm: Rules, not hints",
+  "Do and do not: A pair for each rule"
+ ],
+ "ml": [
+  "Fit",
+  "Clarity",
+  "Risk"
+ ],
+ "N": {
+  "b0": [
+   100,
+   160,
+   "d",
+   "Examples",
+   "yel"
+  ],
+  "b1": [
+   400,
+   60,
+   "lock",
+   "Rules",
+   "blue"
+  ],
+  "b2": [
+   400,
+   160,
+   "p",
+   "Do, don't",
+   "org"
+  ],
+  "b3": [
+   400,
+   260,
+   "r",
+   "Test",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b0",
+   "b2"
+  ],
+  "e2": [
+   "b0",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Show examples",
+   "p": "Give three real pieces that worked. Examples show a voice more clearly than words like friendly.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Real pieces teach",
+    ""
+   ],
+   "m": [
+    "Low",
+    "Low",
+    "High"
+   ],
+   "src": "Give three real pieces that worked. Examples show a voice more clearly than words like friendly.",
+   "d": "Give three real pieces that worked. Examples show a voice more clearly than words like friendly.",
+   "dsrc": [
+    "Give three real pieces that worked. Examples show a voice more clearly than words like friendly."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "Tomas asks the AI for a launch announcement. It writes: \"We are thrilled to announce the revolutionary Loop Bottle Mini!!!\" Brightloop never sounds like that. Nisha gives the AI three past pieces that performed well and asks for a one-page voice guide. Then she runs the same flat draft through the guide, and the voice comes back.",
+     "src": [
+      "Tomas asks the AI for a launch announcement. It writes: \"We are thrilled to announce the revolutionary Loop Bottle Mini!!!\" Brightloop never sounds like that. Nisha gives the AI three past pieces that performed well and asks for a one-page voice guide. Then she runs the same flat draft through the guide, and the voice comes back."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "Rules and word for word. The Claude Academy marketing guide says to treat brand guidelines as rules and to use approved lines word for word.",
+      "Brand review. Its Marketing plugin lists a /brand-review skill that checks content against your brand voice, style guide and messaging pillars."
+     ],
+     "src": [
+      "Rules and word for word. The Claude Academy marketing guide says to treat brand guidelines as rules and to use approved lines word for word.",
+      "Brand review. Its Marketing plugin lists a /brand-review skill that checks content against your brand voice, style guide and messaging pillars."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Voice is not truth. A voice guide shapes style. It does not make a fact true. A beautifully written draft can still carry a wrong number.",
+      "Why a word is banned. If the guide bans a word such as eco-friendly, ask the owner why and write the reason in the guide.",
+      "Rules you can count. Average sentence length and the number of exclamation marks are checks you can do by eye in seconds."
+     ],
+     "src": [
+      "Voice is not truth. A voice guide shapes style. It does not make a fact true. A beautifully written draft can still carry a wrong number.",
+      "Why a word is banned. If the guide bans a word such as eco-friendly, ask the owner why and write the reason in the guide.",
+      "Rules you can count. Average sentence length and the number of exclamation marks are checks you can do by eye in seconds."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Rules are firm",
+   "p": "Words to use, words to avoid and format rules such as no exclamation marks are rules, not hints.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Rules, not hints",
+    ""
+   ],
+   "m": [
+    "Some",
+    "Fair",
+    "Medium"
+   ],
+   "src": "Words to use, words to avoid and format rules such as no exclamation marks are rules, not hints.",
+   "d": "Words to use, words to avoid and format rules such as no exclamation marks are rules, not hints.",
+   "dsrc": [
+    "Words to use, words to avoid and format rules such as no exclamation marks are rules, not hints."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Two or three examples. The Claude Academy content-adapting use case says to upload two or three high-performing pieces so Claude copies tone, structure and phrasing."
+     ],
+     "src": [
+      "Two or three examples. The Claude Academy content-adapting use case says to upload two or three high-performing pieces so Claude copies tone, structure and phrasing."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Examples age. The three pieces performed well. Check that every fact in them is still true before you copy their style.",
+      "Re-test. After you change a rule, run a new flat draft through the guide. Do not test only on the draft you used to write the rule."
+     ],
+     "src": [
+      "Examples age. The three pieces performed well. Check that every fact in them is still true before you copy their style.",
+      "Re-test. After you change a rule, run a new flat draft through the guide. Do not test only on the draft you used to write the rule."
+     ]
+    },
+    {
+     "h": "The demo",
+     "li": [
+      "Weak: Write in our brand voice.",
+      "Strong: Read the three pieces below. Write a one-page voice guide: five rules, a do example and a do-not example for each, a list of words to use and words to avoid. Base every rule on something you can see in the pieces. Pieces: [paste the pieces]",
+      "What changed: The strong prompt gives real examples, sets the size of the guide, and demands that each rule rests on evidence."
+     ],
+     "src": [
+      "Weak: Write in our brand voice.",
+      "Strong: Read the three pieces below. Write a one-page voice guide: five rules, a do example and a do-not example for each, a list of words to use and words to avoid. Base every rule on something you can see in the pieces. Pieces: [paste the pieces]",
+      "What changed: The strong prompt gives real examples, sets the size of the guide, and demands that each rule rests on evidence."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Do and do not",
+   "p": "Pair every rule with one do example and one do-not example.",
+   "on": [
+    "b0",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "A pair for each rule",
+    ""
+   ],
+   "m": [
+    "Good",
+    "Clear",
+    "Lower"
+   ],
+   "src": "Pair every rule with one do example and one do-not example.",
+   "d": "Pair every rule with one do example and one do-not example.",
+   "dsrc": [
+    "Pair every rule with one do example and one do-not example."
+   ],
+   "pk": [
+    "b0",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "One voice line. Its sample project instruction describes the voice as casual but expert, and specific not generic. A short line like that works as a standing rule."
+     ],
+     "src": [
+      "One voice line. Its sample project instruction describes the voice as casual but expert, and specific not generic. A short line like that works as a standing rule."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "One page. A three page guide is not followed by people or by AI. Keep it to one page.",
+      "Worked example (made up). A flat draft has 3 exclamation marks and a 31 word average sentence. The guide says none and about 15 words. After the rewrite you count 0 and 14, and both checks pass."
+     ],
+     "src": [
+      "One page. A three page guide is not followed by people or by AI. Keep it to one page.",
+      "Worked example (made up). A flat draft has 3 exclamation marks and a 31 word average sentence. The guide says none and about 15 words. After the rewrite you count 0 and 14, and both checks pass."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Run the strong prompt with the sample pieces. Then paste the flat draft from the sample file and ask the AI to revise it with your guide. Count the exclamation marks and the longest sentence in the revised draft. Save the guide, the revised draft, your counts and one rule you would change.",
+     "src": [
+      "Your turn: Run the strong prompt with the sample pieces. Then paste the flat draft from the sample file and ask the AI to revise it with your guide. Count the exclamation marks and the longest sentence in the revised draft. Paste the guide, the revised draft, your counts and one rule you would change."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: Which rule in your guide has no example in the three pieces?",
+     "src": [
+      "Hint if stuck: Which rule in your guide has no example in the three pieces?"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Test and fix",
+   "p": "Run a flat draft through the guide, compare, and change any rule that did not work.",
+   "on": [
+    "b0",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Test, then fix",
+    ""
+   ],
+   "m": [
+    "Strong",
+    "Clear",
+    "Low"
+   ],
+   "src": "Run a flat draft through the guide, compare, and change any rule that did not work.",
+   "d": "Run a flat draft through the guide, compare, and change any rule that did not work.",
+   "dsrc": [
+    "Run a flat draft through the guide, compare, and change any rule that did not work."
+   ],
+   "pk": [
+    "b0",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Past work. The same page says to connect Google Drive so Claude can read your past work and match your style."
+     ],
+     "src": [
+      "Past work. The same page says to connect Google Drive so Claude can read your past work and match your style."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Mini-exercise. Write your own voice rule in under ten words, then write one do example and one do-not example for it.",
+      "Common mistake. Describing the voice in adjectives only."
+     ],
+     "src": [
+      "Mini-exercise. Write your own voice rule in under ten words, then write one do example and one do-not example for it.",
+      "Common mistake. Describing the voice in adjectives only."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "Each rule rests on something in the pieces",
+      "The flat draft was revised with the guide",
+      "Exclamation marks and sentence length were counted",
+      "One rule was changed and re-tested"
+     ],
+     "src": [
+      "Each rule rests on something in the pieces",
+      "The flat draft was revised with the guide",
+      "Exclamation marks and sentence length were counted",
+      "One rule was changed and re-tested"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: your voice guide and the revised draft.",
+     "src": [
+      "Keep in your work kit: your voice guide and the revised draft."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "What teaches the AI a voice best?",
+   "o": [
+    "Real examples with firm rules.",
+    "Adjectives like friendly",
+    "A long manual"
+   ],
+   "ok": 0,
+   "why": "Real examples with firm rules."
+  },
+  {
+   "q": "Does a good voice make a claim true?",
+   "o": [
+    "Yes",
+    "No. Facts still need sources.",
+    "Only in emails"
+   ],
+   "ok": 1,
+   "why": "No. Facts still need sources."
+  },
+  {
+   "q": "How can you test a voice rule quickly?",
+   "o": [
+    "Ask the AI if it likes it",
+    "Post it and wait",
+    "Count exclamation marks and check sentence length."
+   ],
+   "ok": 2,
+   "why": "Count exclamation marks and check sentence length."
+  },
+  {
+   "q": "What should you do after you change a rule?",
+   "o": [
+    "Test it again on a new flat draft.",
+    "Delete the guide",
+    "Share it at once"
+   ],
+   "ok": 0,
+   "why": "Test it again on a new flat draft."
+  }
+ ],
+ "sk": {
+  "tpl": "versus",
+  "N": [
+   [
+    "Examples",
+    "yel",
+    "Real pieces teach"
+   ],
+   [
+    "Rules",
+    "blue",
+    "Rules, not hints"
+   ],
+   [
+    "Do, don't",
+    "org",
+    "A pair for each rule"
+   ],
+   [
+    "Test",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Real pieces teach",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Rules, not hints",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     2
+    ],
+    "pk": [
+     0,
+     2
+    ],
+    "tag": [
+     2,
+     "A pair for each rule",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     3
+    ],
+    "pk": [
+     0,
+     3
+    ],
+    "tag": [
+     3,
+     "Test, then fix",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

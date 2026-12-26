@@ -283,7 +283,6 @@
     height: 44px;
   }
   .small-btn,
-  .small-btn.copy-btn,
   .copybox .small-btn {
     min-height: 44px;
   }
@@ -314,4 +313,535 @@
 }
 .transcript .who-tag {
   font-size: 0.75rem;
+}
+
+.study {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* The course picker looks like the site's inputs; the picker and its button sit in the status bar, same height. */
+.study select {
+  font: inherit;
+  font-weight: 500;
+  padding: 0.7rem 2.2rem 0.7rem 0.85rem;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23555' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")
+    no-repeat right 0.85rem center;
+  color: var(--ink);
+  appearance: none;
+  max-width: 100%;
+  min-width: 0;
+  cursor: pointer;
+}
+.study select:focus {
+  outline: none;
+  box-shadow: 3px 3px 0 var(--accent);
+}
+.study-lead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+.study-lead > * {
+  min-height: 46px;
+}
+
+/* Group study: the live call on the left, the lesson on the right, the call controls as icons along the bottom, on the left. */
+.study.wide {
+  max-width: 1680px;
+  padding-bottom: 88px; /* room for the bottom bar */
+}
+.study-room {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+  align-items: start;
+}
+.study-call {
+  position: sticky;
+  top: 12px;
+  z-index: 100; /* its own stacking layer: the fixed control bar inside must sit above the lesson */
+  /* no container: no box, background, shadow or padding around the tiles */
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+/* the people show one by one down the left side */
+.call-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.call-tile {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  margin: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #1b1b1f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.call-tile video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.call-tile.self video {
+  transform: scaleX(-1);
+}
+.call-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.6rem;
+  color: #fff;
+  background: #4a6fa5;
+  object-fit: cover;
+}
+.call-tile {
+  outline: 3px solid transparent;
+  outline-offset: -3px;
+  transition: outline-color 0.12s;
+}
+.call-tile.speaking {
+  outline-color: #4c8dff;
+}
+/* top-right badge, like Google Meet: crossed-out mic when muted, moving bars while speaking */
+.call-badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: #fff;
+}
+.call-badge .btn-ico {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+}
+.muted-badge {
+  background: rgba(32, 33, 36, 0.8);
+}
+.speaking-badge {
+  background: #4c8dff;
+}
+.speaking-badge i {
+  width: 3px;
+  height: 8px;
+  border-radius: 2px;
+  background: #fff;
+  animation: speak-bar 0.7s ease-in-out infinite;
+}
+.speaking-badge i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.speaking-badge i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes speak-bar {
+  0%,
+  100% {
+    transform: scaleY(0.4);
+  }
+  50% {
+    transform: scaleY(1.5);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .speaking-badge i {
+    animation: none;
+  }
+}
+.call-tile figcaption {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 6px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.call-info {
+  margin: 8px 2px 2px;
+}
+/* The control bar: round icon buttons in a small pill (round left and right ends), not a full-width strip. */
+.call-bar {
+  position: fixed;
+  /* lines up with the left edge of the page content, also on very wide screens */
+  left: max(16px, calc((100vw - 1680px) / 2 + 16px));
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  z-index: 100;
+  display: flex;
+  justify-content: flex-start;
+  gap: 10px;
+  width: fit-content;
+  max-width: calc(100vw - 32px);
+  padding: 8px;
+  border-radius: 999px;
+  background: #1f2430;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.3);
+}
+.bar-btn {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: #3a4152;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+.bar-btn:hover:not(:disabled) {
+  background: #4b5367;
+}
+.bar-btn .btn-ico {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+}
+.bar-btn.off {
+  background: #d64545;
+}
+.bar-btn.on {
+  background: #0f9d7a;
+}
+.bar-btn.leave {
+  background: #d64545;
+}
+.bar-btn.leave:hover {
+  background: #b83636;
+}
+.bar-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+/* A narrow window or a phone: the call goes above the lesson as a row of small tiles. */
+@media (max-width: 900px) {
+  .study-room {
+    grid-template-columns: 1fr;
+  }
+  .study-call {
+    position: static;
+    max-height: none;
+  }
+  .call-grid {
+    display: flex;
+    overflow-x: auto;
+  }
+  .call-tile {
+    flex: 0 0 150px;
+    aspect-ratio: auto;
+    height: 112px;
+  }
+}
+
+.study-lesson {
+  min-width: 0;
+}
+.study-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.7);
+}
+.study-follow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+/* ---------- dashboard: Group study tab (make a meeting, meeting cards) ---------- */
+.gs-create form {
+  display: grid;
+  gap: 0.35rem;
+}
+.gs-label {
+  margin: 0.9rem 0 0.15rem;
+  font-weight: 700;
+}
+.gs-h {
+  margin: 1.4rem 0 0.8rem;
+}
+.gs-when-input {
+  margin-top: 0.5rem;
+  max-width: 18rem;
+}
+.gs-wait {
+  font-size: 1.6rem;
+  margin: 0.4rem 0;
+}
+
+/* The course cards: tap one to pick it (like radio buttons, so a screen reader hears "selected"). */
+.gs-courses {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+  gap: 0.7rem;
+}
+.gs-course,
+.gs-person,
+.gs-chip {
+  position: relative;
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border: var(--bw) solid var(--line);
+  cursor: pointer;
+  text-align: left;
+}
+.gs-course {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.5rem;
+  border-radius: 14px;
+  min-width: 0;
+}
+.gs-course-thumb {
+  display: block;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--code);
+  aspect-ratio: 16 / 9;
+}
+.gs-course-thumb .thumb {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gs-course-title {
+  font-weight: 700;
+  font-size: 0.92rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.gs-course.on,
+.gs-person.on,
+.gs-chip.on {
+  background: var(--mint);
+  border-color: var(--accent);
+}
+.gs-tick {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  display: grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.gs-tick svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+.gs-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.gs-chip {
+  min-height: 44px;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+/* Members: a round profile picture and the name; tap to pick. */
+.gs-people {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 0.6rem;
+}
+.gs-person {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 56px;
+  padding: 0.4rem 2.2rem 0.4rem 0.5rem;
+  border-radius: 999px;
+  min-width: 0;
+}
+.gs-person-name {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gs-person .gs-tick {
+  top: 50%;
+  right: 0.6rem;
+  transform: translateY(-50%);
+}
+.avatar {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--lav);
+  color: var(--on-pastel);
+  font-weight: 800;
+}
+.avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gs-made {
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  border-radius: 14px;
+  background: var(--mint);
+  color: var(--on-pastel);
+}
+.gs-made p {
+  margin: 0 0 0.5rem;
+}
+.gs-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.gs-link code {
+  flex: 1 1 14rem;
+  min-width: 0;
+  padding: 0.5rem 0.7rem;
+  border-radius: 10px;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+/* Meeting cards */
+.meet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  gap: 1rem;
+  margin-bottom: 1.4rem;
+}
+.meet-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  min-width: 0;
+}
+.meet-card.live {
+  border-color: var(--accent);
+}
+.meet-thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--code);
+  overflow: hidden;
+}
+.meet-thumb .thumb {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.meet-live {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  padding: 0.15rem 0.7rem;
+  border-radius: 999px;
+  background: var(--err);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.8rem;
+}
+.meet-body {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1rem 1.1rem 1.1rem;
+}
+.meet-body h3 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.meet-body p {
+  margin: 0;
+}
+.meet-timer {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 1.05rem;
+}
+.meet-timer b {
+  font-variant-numeric: tabular-nums;
+  font-size: 1.25rem;
+}
+.meet-card.live .meet-timer b {
+  color: var(--ok);
+}
+.meet-people {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.meet-people li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  font-size: 0.85rem;
+}
+.meet-actions {
+  margin-top: 0.3rem;
+}
+.meet-actions .primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Group study: the text the leader has selected (features/study/mark.ts). */
+::highlight(leader-mark) {
+  background: #ffd54a;
+  color: #111;
 }

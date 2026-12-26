@@ -1,0 +1,518 @@
+{
+ "t": "Fine-tuning: SFT, LoRA, QLoRA",
+ "sub": "Adapt a model at lower cost",
+ "min": 12,
+ "learn": [
+  "SFT",
+  "Low rank",
+  "QLoRA"
+ ],
+ "ml": [
+  "Full",
+  "LoRA",
+  "Share"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "d",
+   "SFT",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "q",
+   "First",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "a",
+   "LoRA",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "m",
+   "QLoRA",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "star",
+   "Used",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "a",
+   "Calculate",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "Supervised fine-tuning",
+   "p": "Supervised fine-tuning, SFT, trains a pretrained model on pairs of an input and a good answer.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Learn from examples",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Supervised fine-tuning, SFT, trains a pretrained model on pairs of an input and a good answer.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Question",
+     "Good answer",
+     "Model learns"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Supervised fine-tuning",
+     "p": "Supervised fine-tuning, SFT, trains a pretrained model on pairs of an input and a good answer. It teaches a style, format or task."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "Try simpler things first",
+   "p": "Better prompts or retrieval of documents may solve the problem without training.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Prompt before training",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Better prompts or retrieval of documents may solve the problem without training.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Prompt",
+     "Retrieval",
+     "Fine-tune"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Try simpler things first",
+     "p": "Better prompts or retrieval of documents may solve the problem without training. Fine-tune when behaviour must be consistent and you have good examples and a test set."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "LoRA",
+   "p": "LoRA freezes the original weights and learns the change as a product of two thin matrices.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "16000 not 1000000",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "LoRA freezes the original weights and learns the change as a product of two thin matrices.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "full",
+      "v": [
+       {
+        "n": "numbers",
+        "v": 1000000,
+        "c": "bad"
+       }
+      ]
+     },
+     {
+      "l": "LoRA rank 8",
+      "v": [
+       {
+        "n": "numbers",
+        "v": 16000,
+        "c": "good"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "LoRA",
+     "p": "LoRA freezes the original weights and learns the change as a product of two thin matrices. For a 1000 by 1000 matrix with rank 8 that is 16000 numbers instead of 1000000."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "QLoRA",
+   "p": "QLoRA keeps the frozen base model in 4-bit form and trains LoRA matrices on top.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "4-bit base, small adapters",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "QLoRA keeps the frozen base model in 4-bit form and trains LoRA matrices on top.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "LoRA",
+      "l": [
+       "Small added matrices"
+      ],
+      "a": "Cheaper",
+      "c": "yel"
+     },
+     {
+      "h": "QLoRA",
+      "l": [
+       "4-bit base model"
+      ],
+      "a": "Less memory",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "QLoRA",
+     "p": "QLoRA keeps the frozen base model in 4-bit form and trains LoRA matrices on top. This lowers memory use a lot."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "LoRA is used to adapt open models to a company’s tone, forms and domain, with one small adapter per task.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "One base, many adapters",
+    ""
+   ],
+   "m": [
+    "1000000",
+    "16000",
+    "1.6 percent"
+   ],
+   "src": "LoRA is used to adapt open models to a company’s tone, forms and domain, with one small adapter per task.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "One base model",
+     "Adapter A",
+     "Adapter B"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "LoRA is used to adapt open models to a company’s tone, forms and domain, with one small adapter per task."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "A tiny product and the count",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "1000000",
+    "16000",
+    "1.6 percent"
+   ],
+   "src": "B is (1, 2) as a column and A is (3, 0, 1) as a row",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Count",
+      "cols": [
+       "method",
+       "numbers"
+      ],
+      "rows": [
+       [
+        "full",
+        1000000
+       ],
+       [
+        "LoRA r = 8",
+        16000
+       ]
+      ],
+      "foot": "1.6 percent"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "A tiny product and the count",
+     "li": [
+      "B is (1, 2) as a column and A is (3, 0, 1) as a row",
+      "B A has rows (3, 0, 1) and (6, 0, 2): 5 numbers describe 6 cells",
+      "Full update: 1000 × 1000 = 1000000",
+      "LoRA: 1000 × 8 + 8 × 1000 = 16000",
+      "Share: 16000 ÷ 1000000 = 1.6 percent"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The formula",
+   "p": "Keep W fixed and add the product of the two small trained matrices.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "One line, same steps",
+    ""
+   ],
+   "m": [
+    "1000000",
+    "16000",
+    "1.6 percent"
+   ],
+   "src": "W_new = W + B A.",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "W_new",
+      "rhs": "W + B A"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "W_new = adapted weights. Used at prediction time.",
+      "W = frozen weights. 1000 by 1000.",
+      "B = tall thin matrix. 1000 by 8.",
+      "A = short wide matrix. 8 by 1000.",
+      "r = rank. 8."
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Keep W fixed and add the product of the two small trained matrices. Libraries also multiply by a scaling factor."
+    }
+   ]
+  },
+  {
+   "t": "Formula explanation",
+   "p": "One line for each symbol, with the lesson numbers.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Open each symbol",
+    ""
+   ],
+   "m": [
+    "1000000",
+    "16000",
+    "1.6 percent"
+   ],
+   "src": "W_new = adapted weights (read as: W new).",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "W_new",
+      "n": "adapted weights",
+      "r": "W new",
+      "d": "The weights used at prediction time: the frozen weights plus the small learned change"
+     },
+     {
+      "s": "W",
+      "n": "frozen weights",
+      "d": "The original pretrained matrix, never changed during LoRA training. Here 1,000 by 1,000"
+     },
+     {
+      "s": "B",
+      "n": "tall thin matrix",
+      "d": "One of the two small matrices that are trained. Here 1,000 by 8"
+     },
+     {
+      "s": "A",
+      "n": "short wide matrix",
+      "d": "The other small trained matrix. Here 8 by 1,000"
+     },
+     {
+      "s": "r",
+      "n": "rank",
+      "d": "The small shared size of B and A. Here r = 8. A bigger r can learn a richer change but costs more numbers"
+     },
+     {
+      "s": "B A",
+      "n": "low-rank update",
+      "d": "The product of B and A is as large as W but is built from few numbers. For B = (1, 2) as a column and A = (3, 0, 1) as a row: rows (3, 0, 1) and (6, 0, 2)"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "W_new = adapted weights (read as: W new). The weights used at prediction time: the frozen weights plus the small learned change",
+      "W = frozen weights. The original pretrained matrix, never changed during LoRA training. Here 1,000 by 1,000",
+      "B = tall thin matrix. One of the two small matrices that are trained. Here 1,000 by 8",
+      "A = short wide matrix. The other small trained matrix. Here 8 by 1,000",
+      "r = rank. The small shared size of B and A. Here r = 8. A bigger r can learn a richer change but costs more numbers",
+      "B A = low-rank update. The product of B and A is as large as W but is built from few numbers. For B = (1, 2) as a column and A = (3, 0, 1) as a row: rows (3, 0, 1) and (6, 0, 2)"
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Keep W fixed and add the product of the two small trained matrices. Libraries also multiply by a scaling factor."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "LoRA trains",
+   "o": [
+    "all original weights",
+    "small added matrices",
+    "only the tokenizer",
+    "nothing"
+   ],
+   "ok": 1,
+   "why": "The base stays frozen."
+  },
+  {
+   "q": "A 100 by 100 matrix with rank 2 adds how many numbers?",
+   "o": [
+    "4",
+    "10000",
+    "400",
+    "200"
+   ],
+   "ok": 2,
+   "why": "100 × 2 + 2 × 100."
+  },
+  {
+   "q": "What should exist before fine-tuning?",
+   "o": [
+    "A bigger screen",
+    "No examples",
+    "A GAN",
+    "A test set"
+   ],
+   "ok": 3,
+   "why": "Otherwise improvement cannot be measured."
+  }
+ ]
+}

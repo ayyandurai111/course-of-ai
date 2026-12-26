@@ -1,0 +1,11 @@
+SAMPLE REVENUE BRIDGE (made up, rupees)
+Last quarter revenue: 9000000
+Price effect: +300000
+Volume effect: +450000
+Mix effect: -120000
+One-time discount: -80000
+This quarter revenue: 9550000
+Caveat: 200000 of the volume gain is orders shipped early from next quarter, so next quarter will be lower by that amount.
+
+FINANCE VERSION
+"Revenue rose 550000 quarter on quarter. Price and volume were favourable, mix and a one-time discount were adverse. Part of the volume effect is timing."

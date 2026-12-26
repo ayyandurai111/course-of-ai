@@ -1,0 +1,442 @@
+{
+ "t": "Welcome to AI Agents and Automation for Office Work",
+ "sub": "Know what this course is for, who it is for and how each lesson runs.",
+ "min": 5,
+ "learn": [
+  "Who: The job it is for",
+  "Do: What you will practise",
+  "Kit: What you keep"
+ ],
+ "ml": [
+  "Evidence",
+  "Checks",
+  "Risk"
+ ],
+ "N": {
+  "b0": [
+   70,
+   160,
+   "g",
+   "Who",
+   "yel"
+  ],
+  "b1": [
+   220,
+   160,
+   "boom",
+   "What",
+   "blue"
+  ],
+  "b2": [
+   370,
+   160,
+   "p",
+   "Lesson",
+   "org"
+  ],
+  "b3": [
+   520,
+   160,
+   "a",
+   "Kit",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Who it is for",
+   "p": "Office professionals who do not write code.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "The job it is for",
+    ""
+   ],
+   "m": [
+    "Low",
+    "Low",
+    "High"
+   ],
+   "src": "Office professionals who do not write code.",
+   "d": "You need no technical skill.",
+   "dsrc": [
+    "You need no technical skill."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "Nisha (made up) is an office administrator. Every week she builds a report from three files. She has heard that an AI agent can do the whole job, but she worries about what it might change or send by mistake. Before she opens the first practice, she wants to know what this course will ask of her.",
+     "src": [
+      "Nisha (made up) is an office administrator. Every week she builds a report from three files. She has heard that an AI agent can do the whole job, but she worries about what it might change or send by mistake. Before she opens the first practice, she wants to know what this course will ask of her."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "Course path. The lessons start with permissions and approvals, then standing context, skills and plugins, then work in the browser and in Office files, then scheduled and proactive agents, and last what to do when it goes wrong.",
+      "Three steps. Step 1 is the idea. Step 2 is a demo of a weak and a strong prompt, then your turn. Step 3 checks your work against a short checklist."
+     ],
+     "src": [
+      "Course path. The lessons start with permissions and approvals, then standing context, skills and plugins, then work in the browser and in Office files, then scheduled and proactive agents, and last what to do when it goes wrong.",
+      "Three steps. Step 1 is the idea. Step 2 is a demo of a weak and a strong prompt, then your turn. Step 3 checks your work against a short checklist."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Method. Pick a real task you repeat. Use it in every lesson, with made-up details. Then each practice builds one piece of your own work kit.",
+      "Worked example (made up). Nisha is an office administrator and repeats weekly reports. Nisha picks 3 lessons that match the task. In each one, Nisha tries the practice on that task.",
+      "Common mistake. Reading the lesson and skipping the practice. The practice is where you learn, because you see the AI answer your own kind of work."
+     ],
+     "src": [
+      "Method. Pick a real task you repeat. Use it in every lesson, with made-up details. Then each practice builds one piece of your own work kit.",
+      "Worked example (made up). Nisha is an office administrator and repeats weekly reports. Nisha picks 3 lessons that match the task. In each one, Nisha tries the practice on that task.",
+      "Common mistake. Reading the lesson and skipping the practice. The practice is where you learn, because you see the AI answer your own kind of work."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "What you will do",
+   "p": "You will hand multi-step work to an AI agent safely.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "What you will practise",
+    ""
+   ],
+   "m": [
+    "Some",
+    "Fair",
+    "Medium"
+   ],
+   "src": "You will hand multi-step work to an AI agent safely.",
+   "d": "You set limits first, give it context and skills, schedule recurring drafts, and learn how to stop it.",
+   "dsrc": [
+    "You set limits first, give it context and skills, schedule recurring drafts, and learn how to stop it."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "One question first. Before each practice, ask yourself one question about the idea. If you are not sure of the answer, read the step again before you try the work.",
+      "Feedback. After you try the practice in your own AI chat, read the answer and name one strength, one fix and one retry yourself. Then answer the check questions at the end of the lesson."
+     ],
+     "src": [
+      "One question first. Before each practice the AI teacher asks you one question about the idea. If you pick a wrong answer, you get a hint first.",
+      "Feedback. After you paste your work, the AI teacher names one strength, one fix and one retry. Then it asks a few check questions."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Ask yourself. What do I want to be able to do after this course that I cannot do today? Write one sentence and keep it.",
+      "Red flags. Stop if you are about to paste a real name, a real number or a private file into a practice chat. Replace it with a made-up one first."
+     ],
+     "src": [
+      "Ask yourself. What do I want to be able to do after this course that I cannot do today? Write one sentence and keep it.",
+      "Red flags. Stop if you are about to paste a real name, a real number or a private file into a practice chat. Replace it with a made-up one first."
+     ]
+    },
+    {
+     "h": "The demo",
+     "li": [
+      "Weak: I want to learn AI.",
+      "Strong: I am office administrator. I need to build the weekly report from three files. I want this course to help me do that faster and check it properly. Use made-up details in every example. Keep answers short.",
+      "What changed: The strong prompt says your job, your task, your aim, and how to treat data."
+     ],
+     "src": [
+      "Weak: I want to learn AI.",
+      "Strong: I am office administrator. I need to build the weekly report from three files. I want this course to help me do that faster and check it properly. Use made-up details in every example. Keep answers short.",
+      "What changed: The strong prompt says your job, your task, your aim, and how to treat data."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "How a lesson runs",
+   "p": "Each lesson has three steps: the idea, a demo with your turn, and a check of your work.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Three steps",
+    ""
+   ],
+   "m": [
+    "Good",
+    "Clear",
+    "Lower"
+   ],
+   "src": "Each lesson has three steps: the idea, a demo with your turn, and a check of your work.",
+   "d": "You do the work, then check it yourself with the list.",
+   "dsrc": [
+    "You do the work and the AI teacher gives feedback."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Made-up data. You practise with made-up names and numbers. No real private data goes into a practice chat."
+     ],
+     "src": [
+      "Made-up data. You practise with made-up names and numbers. No real private data goes into a practice chat."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Variation: no task yet. If you cannot think of a task, use the sample notes in this lesson. You can swap in a real task in a later lesson.",
+      "Keep the kit. Save each work kit item in one folder with the lesson number in its name. Then you can find it at work."
+     ],
+     "src": [
+      "Variation: no task yet. If you cannot think of a task, use the sample notes in this lesson. You can swap in a real task in a later lesson.",
+      "Keep the kit. Save each work kit item in one folder with the lesson number in its name. Then you can find it at work."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Write three lines about yourself: your job, one task you repeat, and one thing you want from this course. Use no real names or private details. Keep them in your notes.",
+     "src": [
+      "Your turn: Write three lines for the AI teacher: your job, one task you repeat, and one thing you want from this course. Use no real names or private details. Paste them here."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: No task in mind? Use the sample notes.",
+     "src": [
+      "Hint if stuck: No task in mind? Use the sample notes."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Your work kit",
+   "p": "Each lesson ends with something to keep.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Prompts you keep",
+    ""
+   ],
+   "m": [
+    "Strong",
+    "Clear",
+    "Low"
+   ],
+   "src": "Each lesson ends with something to keep.",
+   "d": "By the end you hold prompts and checklists that you use at work.",
+   "dsrc": [
+    "By the end you hold prompts and checklists that you use at work."
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "My Before. In lesson 2 you save one task as My Before. In the last lesson you repeat it as My After and compare the two."
+     ],
+     "src": [
+      "My Before. In lesson 2 you save one task as My Before. In the last lesson you repeat it as My After and compare the two."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Mini-exercise. List 3 tasks you do every week. Circle the one that takes the most time. That is your first task for this course.",
+      "Checklist. I know who the course is for. I know the three steps. I chose a task. I will use made-up data."
+     ],
+     "src": [
+      "Mini-exercise. List 3 tasks you do every week. Circle the one that takes the most time. That is your first task for this course.",
+      "Checklist. I know who the course is for. I know the three steps. I chose a task. I will use made-up data."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "Your job, one repeated task and one aim are written",
+      "No real names or private details are used",
+      "The aim is one clear sentence"
+     ],
+     "src": [
+      "Your job, one repeated task and one aim are written",
+      "No real names or private details are used",
+      "The aim is one clear sentence"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: your course goal note.",
+     "src": [
+      "Keep in your work kit: your course goal note."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Why does this course use made-up names and numbers in practice?",
+   "o": [
+    "The AI cannot read real names",
+    "So no real private data is shared while you learn",
+    "Real data is always wrong"
+   ],
+   "ok": 1,
+   "why": "Practice should not put real private data into a chat."
+  },
+  {
+   "q": "What goes into your three-line course goal note?",
+   "o": [
+    "Your password",
+    "Your job, one repeated task and one thing you want from this course",
+    "Your company secret files"
+   ],
+   "ok": 1,
+   "why": "It makes the examples fit your own job. Never put passwords or secrets in it."
+  }
+ ],
+ "sk": {
+  "tpl": "road",
+  "N": [
+   [
+    "Who",
+    "yel",
+    "The job it is for"
+   ],
+   [
+    "What",
+    "blue",
+    "What you will practise"
+   ],
+   [
+    "Lesson",
+    "org",
+    "Three steps"
+   ],
+   [
+    "Kit",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "The job it is for",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "What you will practise",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Three steps",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2,
+     3
+    ],
+    "pk": [
+     2,
+     3
+    ],
+    "tag": [
+     3,
+     "Prompts you keep",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

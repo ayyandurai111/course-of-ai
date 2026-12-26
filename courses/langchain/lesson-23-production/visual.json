@@ -1,0 +1,383 @@
+{
+  "t": "Production",
+  "sub": "From demo to daily service.",
+  "min": 6,
+  "ml": [
+    "Step",
+    "At",
+    "Status"
+  ],
+  "N": {
+    "a": [
+      80,
+      80,
+      "star",
+      "Demo",
+      "blue"
+    ],
+    "b": [
+      300,
+      80,
+      "lock",
+      "Safety",
+      "pur"
+    ],
+    "c": [
+      520,
+      80,
+      "timer",
+      "Reliability",
+      "org"
+    ],
+    "d": [
+      300,
+      250,
+      "trophy",
+      "Production",
+      "acc2"
+    ]
+  },
+  "E": {
+    "e1": [
+      "a",
+      "b"
+    ],
+    "e2": [
+      "b",
+      "c"
+    ],
+    "e3": [
+      "c",
+      "d"
+    ]
+  },
+  "S": [
+    {
+      "t": "Protect",
+      "p": "Ask approval for risky tools.",
+      "on": [
+        "a",
+        "b"
+      ],
+      "ed": [
+        "e1"
+      ],
+      "pk": [
+        "a",
+        "b"
+      ],
+      "bub": [
+        "b",
+        "Approval",
+        ""
+      ],
+      "m": [
+        "Protect",
+        "Safety",
+        "Running"
+      ],
+      "src": "Approval for risky tools, fences in the tools",
+      "d": "Safety in production means approval for risky tools, fences in the tools, filters for personal data, the least power each tool needs, and distrust of any text that comes from a document, a web page or a third-party server.",
+      "dsrc": [
+        "Approval for risky tools, fences in the tools, filters for personal data, the least power each tool needs, and distrust of any text that comes from a document, a web page or a third-party server."
+      ],
+      "deep": [
+        {
+          "h": "Why a checklist",
+          "p": "Things go wrong: a key leaks, a bill explodes, a service is down, a user is tricked or a library changes.",
+          "src": [
+            "a key leaks, a bill explodes"
+          ]
+        },
+        {
+          "h": "Secrets",
+          "p": "Keys live in environment variables or a secret manager, never in code or git. Know how to replace each one.",
+          "src": [
+            "and you must know how to replace each one"
+          ]
+        },
+        {
+          "h": "The capstone: one agent, and the order of its middleware",
+          "p": "The finished agent joins the whole course in one place. The order of middleware matters, because each layer sees what the layer before it let through.",
+          "li": [
+            "First: filters and limits. Remove private data and stop runaway runs before anything else happens.",
+            "Second: errors and retries. A failing tool or model call is handled before it reaches the user.",
+            "Third: approval. A person confirms the risky actions that survived the first two layers.",
+            "Last: context control. Trim and summarize the history that the model will really see.",
+            "Putting limits first and context last is not an accident. Safety checks should never depend on what a trimming step decided to keep."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Be reliable",
+      "p": "Add a fallback and timeouts.",
+      "on": [
+        "b",
+        "c"
+      ],
+      "ed": [
+        "e2"
+      ],
+      "pk": [
+        "b",
+        "c"
+      ],
+      "bub": [
+        "c",
+        "Fallback ready",
+        ""
+      ],
+      "m": [
+        "Be reliable",
+        "Reliability",
+        "Running"
+      ],
+      "src": "Have a fallback model",
+      "d": "Reliability means retrying only what is safe to repeat, having a fallback model, and putting a timeout on every outside call.",
+      "dsrc": [
+        "Retry only what is safe to repeat. Have a fallback model. Put a timeout on every outside call."
+      ],
+      "deep": [
+        {
+          "h": "Have a fallback",
+          "p": "Keep a fallback model ready, as in the Fault Tolerance lesson.",
+          "src": [
+            "Have a fallback model"
+          ]
+        },
+        {
+          "h": "Keep state durable",
+          "p": "In-memory stores lose everything on stop. Use durable ones, put the user id in thread ids and namespaces, and plan deletion and reindexing.",
+          "src": [
+            "lose everything when the program stops"
+          ]
+        },
+        {
+          "h": "Control cost",
+          "p": "Limit model and tool calls, set max_tokens, shrink old context and watch token counts.",
+          "src": [
+            "Set limits on model calls and tool calls"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Run daily",
+      "p": "It must work when you are asleep.",
+      "on": [
+        "c",
+        "d"
+      ],
+      "ed": [
+        "e3"
+      ],
+      "pk": [
+        "c",
+        "d"
+      ],
+      "bub": [
+        "d",
+        "Always on",
+        ""
+      ],
+      "m": [
+        "Run daily",
+        "Production",
+        "Running"
+      ],
+      "src": "when you are asleep",
+      "d": "A demo works once, on your computer, with you watching. A production system works every day, for people you do not know, when you are asleep. The difference is everything that happens when things go wrong.",
+      "dsrc": [
+        "A demo works once, on your computer, with you watching.",
+        "works every day, for people you do not know, when you are asleep",
+        "It is everything that happens when things go wrong"
+      ],
+      "deep": [
+        {
+          "h": "Demo or service",
+          "p": "A demo works once while you watch. Production works every day for strangers. The difference is what happens when things fail.",
+          "src": [
+            "The difference is not more features"
+          ]
+        },
+        {
+          "h": "Quality and watching",
+          "li": [
+            "Unit tests on every change",
+            "Evals before every release",
+            "Look at failed runs",
+            "Have a way to switch the agent off"
+          ],
+          "src": [
+            "evals before every release",
+            "a way to switch the agent off"
+          ]
+        },
+        {
+          "h": "Run it as a server",
+          "li": [
+            "langgraph dev: local, no Docker",
+            "langgraph up: Docker, needs a license key for real production",
+            "langgraph build and dockerfile make images",
+            "langgraph deploy ships to LangSmith"
+          ],
+          "src": [
+            "A light local server, with no Docker",
+            "Pick the one your team can run and watch"
+          ],
+          "p": "Put the agent in your web service. Pick what your team can run and watch."
+        },
+        {
+          "h": "The finished assistant, and a launch checklist",
+          "p": "The finished assistant remembers the user, searches documents and asks before writing or deleting. Before you let real people use anything like it, go through a checklist.",
+          "li": [
+            "Limits: a cap on steps, model calls, tool calls and money for each run.",
+            "Approval: a person confirms every action that changes or sends something.",
+            "Privacy: personal data is filtered, and secrets never enter memory, logs or traces.",
+            "Failures: errors and timeouts are handled, and the user gets a clear message.",
+            "Tracing: you can find any run by user and prompt version.",
+            "Tests: fast tests run on every change, and a small evaluation set runs before every release.",
+            "Memory: you know what is stored, and the user can have it removed."
+          ],
+          "after": "Try one long chat with a real-looking task, then work through the list line by line, and write down every item that you cannot honestly tick."
+        }
+      ]
+    },
+    {
+      "t": "Versions",
+      "p": "Pin the versions you tested.",
+      "on": [
+        "c"
+      ],
+      "ed": [],
+      "pk": [
+        "c",
+        "c"
+      ],
+      "bub": [
+        "c",
+        "Pin them",
+        "bad"
+      ],
+      "m": [
+        "Versions",
+        "Reliability",
+        "Watch out"
+      ],
+      "src": "Pin the exact versions you tested",
+      "d": "LangChain moves fast, so pin the exact versions you tested, including LangGraph and Deep Agents. Read the release notes before an upgrade, and treat beta features with extra care.",
+      "dsrc": [
+        "LangChain moves fast. Pin the exact versions you tested",
+        "Read the release notes before an upgrade.",
+        "Treat beta features"
+      ],
+      "deep": [
+        {
+          "h": "Upgrade with care",
+          "p": "LangChain moves fast. Read release notes first. Deep Agents is still before version 1.0.",
+          "src": [
+            "Read the release notes before an upgrade"
+          ]
+        },
+        {
+          "h": "Beta features",
+          "p": "Treat them with extra care, and keep old code on langchain-classic instead of mixing styles.",
+          "src": [
+            "rather than mixing styles"
+          ]
+        },
+        {
+          "h": "Left out on purpose",
+          "p": "Frontends, hosted LangSmith products and fine-tuning build on the same ideas.",
+          "src": [
+            "and they are built on the same ideas you now know"
+          ]
+        },
+        {
+          "h": "Final checks",
+          "li": [
+            "Tick only what is true today",
+            "Move the approval step to the top and explain the order",
+            "Restart and see that in-memory parts are gone"
+          ],
+          "src": [
+            "Tick only what is really true today",
+            "The in-memory parts are gone",
+            "You started with one call to a model"
+          ],
+          "p": "You have an agent with tools, memory, documents, approval, protection, tests and a plan to ship."
+        }
+      ]
+    }
+  ],
+  "learn": [
+    "Protect",
+    "Be reliable",
+    "Run daily"
+  ],
+  "Q": [
+    {
+      "q": "Which calls should be retried?",
+      "o": [
+        "All of them",
+        "None of them",
+        "Only those safe to repeat"
+      ],
+      "ok": 2,
+      "why": "Right. Only those safe to repeat."
+    },
+    {
+      "q": "Where should keys live?",
+      "o": [
+        "In the code",
+        "Environment variables or a secret manager",
+        "In git"
+      ],
+      "ok": 1,
+      "why": "Right. Environment variables or a secret manager."
+    },
+    {
+      "q": "What should you do with versions in production?",
+      "o": [
+        "Always use the newest",
+        "Pin the exact versions you tested",
+        "Ignore release notes"
+      ],
+      "ok": 1,
+      "why": "Right. LangChain moves fast, so pin the versions you tested."
+    },
+    {
+      "q": "What does langgraph dev do?",
+      "o": [
+        "Starts a light local server with no Docker",
+        "Builds a Docker image",
+        "Deploys to LangSmith"
+      ],
+      "ok": 0,
+      "why": "Right. It is a light local server, with no Docker, for development."
+    }
+  ],
+  "terms": [
+    {
+      "w": "Production",
+      "d": "A system that works every day, for people you do not know, when you are asleep.",
+      "src": "A production system works every day, for people you do not know, when you are asleep."
+    },
+    {
+      "w": "Pinning versions",
+      "d": "Using the exact versions you tested, and reading the release notes before an upgrade.",
+      "src": "Pin the exact versions you tested"
+    },
+    {
+      "w": "Agent Server",
+      "d": "A server with an API for threads, runs and assistants, and a database for saving state.",
+      "src": "Agent Server, with an API for threads, runs and assistants, and a database for saving state"
+    },
+    {
+      "w": "Durable state",
+      "d": "The in-memory checkpointer, store and vector store lose everything when the program stops, so production needs durable ones.",
+      "src": "The in-memory checkpointer, store and vector store lose everything when the program stops."
+    }
+  ]
+}

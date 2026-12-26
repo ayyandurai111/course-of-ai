@@ -1,0 +1,442 @@
+{
+ "t": "The Month-End Close Plan",
+ "sub": "Turn the close into a plan with owners, days and known failure points.",
+ "min": 5,
+ "learn": [
+  "Workback: Owner and day for every task",
+  "Failure points: Where it usually breaks",
+  "Status: One shape for updates"
+ ],
+ "ml": [
+  "Evidence",
+  "Checks",
+  "Risk"
+ ],
+ "N": {
+  "b0": [
+   80,
+   160,
+   "timer",
+   "Workback",
+   "yel"
+  ],
+  "b1": [
+   270,
+   160,
+   "fire",
+   "Failure points",
+   "blue"
+  ],
+  "b2": [
+   480,
+   70,
+   "p",
+   "Status",
+   "org"
+  ],
+  "b3": [
+   480,
+   250,
+   "lock",
+   "Schedule",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b1",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Workback",
+   "p": "Ask for a workback plan: every task from Day 0 to Day 10, each with an owner role and a due day.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Owner and day for every task",
+    ""
+   ],
+   "m": [
+    "Low",
+    "Low",
+    "High"
+   ],
+   "src": "Ask for a workback plan: every task from Day 0 to Day 10, each with an owner role and a due day.",
+   "d": "OpenAI's prompt names the areas to cover: GL close, revenue review, accruals, reconciliations, reporting and reviews.",
+   "dsrc": [
+    "OpenAI's prompt names the areas to cover: GL close, revenue review, accruals, reconciliations, reporting and reviews."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "Last month the close took nine days. Bank reconciliation started on Day 6. Two budget owners sent accrual inputs after Day 4. Nobody had planned for either.",
+     "src": [
+      "Last month the close took nine days. Bank reconciliation started on Day 6. Two budget owners sent accrual inputs after Day 4. Nobody had planned for either."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "Skills in the finance plugin. Anthropic says the finance plugin gives Claude procedures for variance analysis, reconciliation, journal entries and close tasks. You start one by typing a slash and its name.",
+      "Schedule example. Anthropic's example runs a saved skill on weekdays at 8:00 AM when a new export appears in a SharePoint folder. You describe the task and timing, review the proposal and click Schedule."
+     ],
+     "src": [
+      "Skills in the finance plugin. Anthropic says the finance plugin gives Claude procedures for variance analysis, reconciliation, journal entries and close tasks. You start one by typing a slash and its name.",
+      "Schedule example. Anthropic's example runs a saved skill on weekdays at 8:00 AM when a new export appears in a SharePoint folder. You describe the task and timing, review the proposal and click Schedule."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Method. List last month's tasks with the day each started and finished. Mark the three that ran late. Ask for a new workback plan that moves those three earlier.",
+      "Worked example (made up). Last month: bank reconciliation started Day 6 and ended Day 9. The new plan starts it on Day 3 and asks bank statements by Day 2. Accrual inputs are due Day 3, not Day 4.",
+      "Common mistake. Planning only the tasks and not the hand-offs. Most delays happen when one person waits for another."
+     ],
+     "src": [
+      "Method. List last month's tasks with the day each started and finished. Mark the three that ran late. Ask for a new workback plan that moves those three earlier.",
+      "Worked example (made up). Last month: bank reconciliation started Day 6 and ended Day 9. The new plan starts it on Day 3 and asks bank statements by Day 2. Accrual inputs are due Day 3, not Day 4.",
+      "Common mistake. Planning only the tasks and not the hand-offs. Most delays happen when one person waits for another."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Failure points",
+   "p": "Ask for the common failure points of each step, then add your own from last month.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Where it usually breaks",
+    ""
+   ],
+   "m": [
+    "Some",
+    "Fair",
+    "Medium"
+   ],
+   "src": "Ask for the common failure points of each step, then add your own from last month.",
+   "d": "OpenAI's prompt asks the AI to list them.",
+   "dsrc": [
+    "OpenAI's prompt asks the AI to list them."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Other way in. You can also go to Scheduled, then New task, then Create with Claude.",
+      "Only if not sensitive. Anthropic says to schedule only if the export is not sensitive. Otherwise run the skill yourself after close."
+     ],
+     "src": [
+      "Other way in. You can also go to Scheduled, then New task, then Create with Claude.",
+      "Only if not sensitive. Anthropic says to schedule only if the export is not sensitive. Otherwise run the skill yourself after close."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Ask yourself. For each task, who is waiting for it? If nobody, check if it is needed.",
+      "Red flags. Stop if a task has no owner role. Stop if a scheduled task can act without asking and you did not check."
+     ],
+     "src": [
+      "Ask yourself. For each task, who is waiting for it? If nobody, check if it is needed.",
+      "Red flags. Stop if a task has no owner role. Stop if a scheduled task can act without asking and you did not check."
+     ]
+    },
+    {
+     "h": "The demo",
+     "li": [
+      "Weak: Make a close plan.",
+      "Strong: Create a month-end close workback plan for a team of 4 (Controller, AP executive, AR executive, FP&A analyst) covering GL close, revenue review, accruals, reconciliations, reporting and reviews. Use Day 0 to Day 10, with an owner role and a due day for each step. List the common failure points, and use my notes from last month to mark the ones we have already hit."
+     ],
+     "src": [
+      "Weak: Make a close plan.",
+      "Strong: Create a month-end close workback plan for a team of 4 (Controller, AP executive, AR executive, FP&A analyst) covering GL close, revenue review, accruals, reconciliations, reporting and reviews. Use Day 0 to Day 10, with an owner role and a due day for each step. List the common failure points, and use my notes from last month to mark the ones we have already hit."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Status",
+   "p": "Use one standard status template, a decision log and an escalation draft.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "One shape for updates",
+    ""
+   ],
+   "m": [
+    "Good",
+    "Clear",
+    "Lower"
+   ],
+   "src": "Use one standard status template, a decision log and an escalation draft.",
+   "d": "OpenAI lists these as what ChatGPT can produce for a close and its operating cadence.",
+   "dsrc": [
+    "OpenAI lists these as what ChatGPT can produce for a close and its operating cadence."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Check each draft. Anthropic says to check every scheduled draft against its export before you share it.",
+      "Computer must be on. For the Cowork examples, Anthropic says a run that uses a local folder needs your computer on and awake, with the Claude desktop app open."
+     ],
+     "src": [
+      "Check each draft. Anthropic says to check every scheduled draft against its export before you share it.",
+      "Computer must be on. For the Cowork examples, Anthropic says a run that uses a local folder needs your computer on and awake, with the Claude desktop app open."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Variation: quarter close. For a quarter close, use the same plan and add the extra review steps your auditors need. Keep Day 0 as the last day of the period.",
+      "One status shape. Use the same three lines in every update: done, at risk, needs a decision. The controller then scans in seconds."
+     ],
+     "src": [
+      "Variation: quarter close. For a quarter close, use the same plan and add the extra review steps your auditors need. Keep Day 0 as the last day of the period.",
+      "One status shape. Use the same three lines in every update: done, at risk, needs a decision. The controller then scans in seconds."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Use the sample task list and last month's notes. Run the strong prompt in a new chat with no earlier messages. Then turn the answer into a table with Owner, Day and Date (Day 0 is 30 November), and read it for one conflict: a task that starts before the task it depends on has finished. Save the table and your conflict check.",
+     "src": [
+      "Your turn: Use the sample task list and last month's notes. Run the strong prompt in a new chat without this course connected. Then turn the answer into a table with Owner, Day and Date (Day 0 is 30 November), and read it for one conflict: a task that starts before the task it depends on has finished. Paste the table and your conflict check."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: Look at the tasks that need input from another team.",
+     "src": [
+      "Hint if stuck: Look at the tasks that need input from another team."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Schedule",
+   "p": "A scheduled task can repeat part of the close, but check its approval mode after you create it.",
+   "on": [
+    "b1",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Check the approval mode",
+    ""
+   ],
+   "m": [
+    "Strong",
+    "Clear",
+    "Low"
+   ],
+   "src": "A scheduled task can repeat part of the close, but check its approval mode after you create it.",
+   "d": "Anthropic warns that a new scheduled task may be set to act without asking, so open it and check.",
+   "dsrc": [
+    "Anthropic warns that a new scheduled task may be set to act without asking, so open it and check."
+   ],
+   "pk": [
+    "b1",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Measure the change. OpenAI suggests tracking whether reporting gets faster and cleaner. Its signals include shorter reporting cycles and more finance time spent guiding decisions."
+     ],
+     "src": [
+      "Measure the change. OpenAI suggests tracking whether reporting gets faster and cleaner. Its signals include shorter reporting cycles and more finance time spent guiding decisions."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Mini-exercise. Write a Day 0 to Day 10 plan with six tasks, an owner role for each and one failure point for each. Check that no two tasks depend on each other in a loop.",
+      "Checklist. Tasks dated, owners named, failure points listed, status template chosen, approval mode checked, a person reviews each schedule output."
+     ],
+     "src": [
+      "Mini-exercise. Write a Day 0 to Day 10 plan with six tasks, an owner role for each and one failure point for each. Check that no two tasks depend on each other in a loop.",
+      "Checklist. Tasks dated, owners named, failure points listed, status template chosen, approval mode checked, a person reviews each schedule output."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "Every task has an owner and a day",
+      "Last month's failure points are marked",
+      "One dependency conflict was checked"
+     ],
+     "src": [
+      "Every task has an owner and a day",
+      "Last month's failure points are marked",
+      "One dependency conflict was checked"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: your close plan table.",
+     "src": [
+      "Keep in your work kit: your close plan table."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "You just created a scheduled task for the close. What do you do next?",
+   "o": [
+    "Forget it",
+    "Give it your passwords",
+    "Open it and check its approval mode"
+   ],
+   "ok": 2,
+   "why": "A new scheduled task may be set to act without asking."
+  },
+  {
+   "q": "Why ask the AI to list failure points?",
+   "o": [
+    "To watch where the close usually breaks",
+    "To make the plan longer",
+    "To skip the review"
+   ],
+   "ok": 0,
+   "why": "Known weak points get an owner and an earlier day."
+  }
+ ],
+ "sk": {
+  "tpl": "road",
+  "N": [
+   [
+    "Workback",
+    "yel",
+    ""
+   ],
+   [
+    "Failure points",
+    "blue",
+    "Where it usually breaks"
+   ],
+   [
+    "Status",
+    "org",
+    "One shape for updates"
+   ],
+   [
+    "Schedule",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Owner and day for every task",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Where it usually breaks",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "One shape for updates",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     3
+    ],
+    "pk": [
+     1,
+     3
+    ],
+    "tag": [
+     3,
+     "Check the approval mode",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

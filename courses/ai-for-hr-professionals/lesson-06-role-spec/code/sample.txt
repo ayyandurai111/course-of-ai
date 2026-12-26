@@ -1,0 +1,3 @@
+SAMPLE DATA (made up)
+Team: Customer Support (made up)
+Role to open: Support Coordinator (made up)

@@ -1,0 +1,406 @@
+{
+ "t": "Your First Task: The Task Loop",
+ "sub": "Run one task through brief, questions, steering and review, and catch anything Claude made up.",
+ "min": 5,
+ "learn": [
+  "Brief",
+  "Questions",
+  "Steer"
+ ],
+ "ml": [
+  "Idea",
+  "Practice",
+  "Check"
+ ],
+ "N": {
+  "b0": [
+   70,
+   160,
+   "q",
+   "Brief",
+   "blue"
+  ],
+  "b1": [
+   220,
+   160,
+   "p",
+   "Questions",
+   "yel"
+  ],
+  "b2": [
+   370,
+   160,
+   "o",
+   "Steer",
+   "org"
+  ],
+  "b3": [
+   520,
+   160,
+   "a",
+   "Review",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Brief",
+   "p": "Brief. A good brief names the deliverable, names the inputs, and adds any nuance Claude would not know, such as the scenarios you want.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Brief",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Open",
+    "Open"
+   ],
+   "src": "Brief. A good brief names the deliverable, names the inputs, and adds any nuance Claude would not know, such as the scenarios you want.",
+   "d": "Brief. A good brief names the deliverable, names the inputs, and adds any nuance Claude would not know, such as the scenarios you want.",
+   "dsrc": [
+    "Brief. A good brief names the deliverable, names the inputs, and adds any nuance Claude would not know, such as the scenarios you want."
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Upfront work. The Academy says this feels like more upfront work than chatting, and the trade is fewer rounds of \"can you also\" later.",
+      "Source check. It says to start by asking Claude which documents it pulled from, then check them yourself."
+     ],
+     "src": [
+      "Upfront work. The Academy says this feels like more upfront work than chatting, and the trade is fewer rounds of \"can you also\" later.",
+      "Source check. It says to start by asking Claude which documents it pulled from, then check them yourself."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "The loop. Brief, answer, steer, review, then save what worked. The last step is what makes the next task faster.",
+      "Review in three passes. First the goal. Then every number and name against the source. Then tone.",
+      "Worked example (made up). Notes name three owners: Anil, Beena and Chitra. The result lists Dev. Dev is not in the notes, so it is invented. Ask Claude to write \"owner not stated\" instead."
+     ],
+     "src": [
+      "The loop. Brief, answer, steer, review, then save what worked. The last step is what makes the next task faster.",
+      "Review in three passes. First the goal. Then every number and name against the source. Then tone.",
+      "Worked example (made up). Notes name three owners: Anil, Beena and Chitra. The result lists Dev. Dev is not in the notes, so it is invented. Ask Claude to write \"owner not stated\" instead."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Questions",
+   "p": "Questions. Claude may ask a question or two before it starts. These close gaps in what it knows, so answer them specifically.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Questions",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Open"
+   ],
+   "src": "Questions. Claude may ask a question or two before it starts. These close gaps in what it knows, so answer them specifically.",
+   "d": "Questions. Claude may ask a question or two before it starts. These close gaps in what it knows, so answer them specifically.",
+   "dsrc": [
+    "Questions. Claude may ask a question or two before it starts. These close gaps in what it knows, so answer them specifically."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Warning sign. A specific date, name or quote that you cannot trace to an input is a flag, not a feature."
+     ],
+     "src": [
+      "Warning sign. A specific date, name or quote that you cannot trace to an input is a flag, not a feature."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Steer early. A redirect in the first minute costs almost nothing. A redirect after the file is built costs a rebuild.",
+      "Common mistake. Accepting the first result because it looks neat."
+     ],
+     "src": [
+      "Steer early. A redirect in the first minute costs almost nothing. A redirect after the file is built costs a rebuild.",
+      "Common mistake. Accepting the first result because it looks neat."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Steer",
+   "p": "Steer. Watch the plan and progress. If it drifts to the wrong source, format or tone, interrupt. You can also stop the run, refine the prompt and start again.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Steer",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "Steer. Watch the plan and progress. If it drifts to the wrong source, format or tone, interrupt. You can also stop the run, refine the prompt and start again.",
+   "d": "Steer. Watch the plan and progress. If it drifts to the wrong source, format or tone, interrupt. You can also stop the run, refine the prompt and start again.",
+   "dsrc": [
+    "Steer. Watch the plan and progress. If it drifts to the wrong source, format or tone, interrupt. You can also stop the run, refine the prompt and start again."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Edit, do not restart. If the draft is mostly right, tell Claude what to change. If it is wrong in a big way, the prompt was missing a key piece of context, so add it."
+     ],
+     "src": [
+      "Edit, do not restart. If the draft is mostly right, tell Claude what to change. If it is wrong in a big way, the prompt was missing a key piece of context, so add it."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Write the answer key first. Before you run the task, write what a right answer looks like. Then compare.",
+      "Ask for the gaps. End the brief with: list anything you were unsure about."
+     ],
+     "src": [
+      "Write the answer key first. Before you run the task, write what a right answer looks like. Then compare.",
+      "Ask for the gaps. End the brief with: list anything you were unsure about."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Review",
+   "p": "Review. Read the result like a draft from someone you trust but do not fully know. Check the goal, the facts, and anything you cannot trace to an input.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Review",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "Review. Read the result like a draft from someone you trust but do not fully know. Check the goal, the facts, and anything you cannot trace to an input.",
+   "d": "Review. Read the result like a draft from someone you trust but do not fully know. Check the goal, the facts, and anything you cannot trace to an input.",
+   "dsrc": [
+    "Review. Read the result like a draft from someone you trust but do not fully know. Check the goal, the facts, and anything you cannot trace to an input."
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Watch for patterns. The safety guide says you cannot validate every single command, so watch for patterns instead: files or sites you did not mention, or a task whose scope creeps beyond what you asked."
+     ],
+     "src": [
+      "Watch for patterns. The safety guide says you cannot validate every single command, so watch for patterns instead: files or sites you did not mention, or a task whose scope creeps beyond what you asked."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Check dates and owners first. They are the details most often invented.",
+      "Save a good brief. When a brief works, keep it in your work kit and reuse it."
+     ],
+     "src": [
+      "Check dates and owners first. They are the details most often invented.",
+      "Save a good brief. When a brief works, keep it in your work kit and reuse it."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Run the strong prompt on the sample notes in a new chat with no earlier messages. Check every owner and date against the notes. Save the result and your list of anything that was not in the notes.",
+     "src": [
+      "Run the strong prompt on the sample notes in a new chat without this course connected. Check every owner and date against the notes. Paste the result and your list of anything that was not in the notes."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "The brief names deliverable, inputs and the not-stated rule",
+      "Every owner and date was checked",
+      "Invented items, if any, were listed"
+     ],
+     "src": [
+      "The brief names deliverable, inputs and the not-stated rule",
+      "Every owner and date was checked",
+      "Invented items, if any, were listed"
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Claude lists an owner who is not in your notes. What now?",
+   "o": [
+    "Keep it, it looks right",
+    "Delete the notes",
+    "Ask it to say owner not stated and check against the notes"
+   ],
+   "ok": 2,
+   "why": "A name you cannot trace to an input is a flag."
+  },
+  {
+   "q": "When is the best time to steer?",
+   "o": [
+    "Early, when it drifts",
+    "Never",
+    "Only after it is finished"
+   ],
+   "ok": 0,
+   "why": "An early redirect costs almost nothing."
+  }
+ ],
+ "sk": {
+  "tpl": "cycle",
+  "N": [
+   [
+    "Brief",
+    "blue",
+    ""
+   ],
+   [
+    "Questions",
+    "yel",
+    ""
+   ],
+   [
+    "Steer",
+    "org",
+    ""
+   ],
+   [
+    "Review",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Brief",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Questions",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Steer",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2,
+     3
+    ],
+    "pk": [
+     2,
+     3
+    ],
+    "tag": [
+     3,
+     "Review",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

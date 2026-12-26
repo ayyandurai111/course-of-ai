@@ -13,22 +13,37 @@ type Spec = { pk: string[]; json?: string[]; bool?: string[] };
 // Keep in sync with migrations/*.sql.
 export const TABLES: Record<string, Spec> = {
   users: { pk: ["id"] },
+  categories: { pk: ["id"] },
   courses: { pk: ["id"], json: ["highlights", "topics"], bool: ["published"] },
-  lessons: { pk: ["course_id", "number"], json: ["steps", "files"] },
+  lessons: {
+    pk: ["course_id", "number"],
+    json: ["steps", "files", "visual"],
+    bool: ["has_visual"],
+  },
   enrollments: { pk: ["user_id", "course_id"] },
   trial_enrollments: { pk: ["user_id", "course_id"] },
   progress: { pk: ["user_id", "course_id", "lesson"] },
   lesson_state: { pk: ["user_id", "course_id", "lesson"] },
+  visual_progress: { pk: ["user_id", "course_id", "lesson"] },
+  visual_state: { pk: ["user_id", "course_id", "lesson"] },
   learner_goals: { pk: ["user_id", "course_id"] },
   admin_audit: { pk: ["id"], json: ["detail"] },
   orders: { pk: ["id"] },
-  course_prices: { pk: ["course_id", "country"] },
+  plans: { pk: ["id"], json: ["features"], bool: ["published"] },
+  plan_courses: { pk: ["plan_id", "course_id"] },
+  subscriptions: { pk: ["user_id", "plan_id"] },
+  plan_member_removals: { pk: ["id"] },
+  plan_members: { pk: ["owner_id", "plan_id", "email"] },
 };
 
 export type DbError = { message: string };
 // A row is loosely typed on purpose: columns are chosen by the caller, so the shape is only known there.
 export type Row = any; // eslint-disable-line @typescript-eslint/no-explicit-any
-export type DbResult<T> = { data: T | null; error: DbError | null; count: number | null };
+export type DbResult<T> = {
+  data: T | null;
+  error: DbError | null;
+  count: number | null;
+};
 type One = PromiseLike<DbResult<Row>>;
 
 const IDENT = /^[a-z_][a-z0-9_]*$/;
@@ -82,7 +97,9 @@ class Query implements PromiseLike<DbResult<Row[]>> {
   upsert(row: Record<string, unknown>, opts: { onConflict?: string } = {}) {
     this.op = "upsert";
     this.payload = row;
-    this.conflict = opts.onConflict ? opts.onConflict.split(",").map((c) => c.trim()) : null;
+    this.conflict = opts.onConflict
+      ? opts.onConflict.split(",").map((c) => c.trim())
+      : null;
     return this;
   }
   update(patch: Record<string, unknown>) {
@@ -116,7 +133,9 @@ class Query implements PromiseLike<DbResult<Row[]>> {
     return this;
   }
   order(col: string, opts: { ascending?: boolean } = {}) {
-    this.orderBy.push(`${ident(col)} ${opts.ascending === false ? "DESC" : "ASC"}`);
+    this.orderBy.push(
+      `${ident(col)} ${opts.ascending === false ? "DESC" : "ASC"}`,
+    );
     return this;
   }
   limit(n: number) {
@@ -157,7 +176,8 @@ class Query implements PromiseLike<DbResult<Row[]>> {
         }
       }
     }
-    for (const col of this.spec.bool ?? []) if (col in row) row[col] = Boolean(row[col]);
+    for (const col of this.spec.bool ?? [])
+      if (col in row) row[col] = Boolean(row[col]);
     return row;
   }
 
@@ -166,7 +186,11 @@ class Query implements PromiseLike<DbResult<Row[]>> {
       return await this.exec();
     } catch (e) {
       console.error(`db ${this.op} ${this.table} failed:`, e);
-      return { data: null, error: { message: e instanceof Error ? e.message : String(e) }, count: null };
+      return {
+        data: null,
+        error: { message: e instanceof Error ? e.message : String(e) },
+        count: null,
+      };
     }
   }
 
@@ -193,7 +217,8 @@ class Query implements PromiseLike<DbResult<Row[]>> {
       if (this.head) return { data: null, error: null, count };
       let sql = `SELECT ${cols} FROM ${t}${this.whereSql()}`;
       if (this.orderBy.length) sql += ` ORDER BY ${this.orderBy.join(", ")}`;
-      if (this.max !== null || this.offset) sql += ` LIMIT ${this.max ?? -1} OFFSET ${this.offset}`;
+      if (this.max !== null || this.offset)
+        sql += ` LIMIT ${this.max ?? -1} OFFSET ${this.offset}`;
       const { results } = await d1
         .prepare(sql)
         .bind(...this.params)
@@ -201,19 +226,27 @@ class Query implements PromiseLike<DbResult<Row[]>> {
       const rows = (results ?? []).map((r) => this.fromDb({ ...r }));
       if (this.single) {
         if (rows.length > 1)
-          return { data: null, error: { message: "More than one row found." }, count: null };
+          return {
+            data: null,
+            error: { message: "More than one row found." },
+            count: null,
+          };
         return { data: rows[0] ?? null, error: null, count: null };
       }
       return { data: rows, error: null, count };
     }
 
     if (this.op === "insert" || this.op === "upsert") {
-      const keys = Object.keys(this.payload).filter((k) => this.payload[k] !== undefined);
+      const keys = Object.keys(this.payload).filter(
+        (k) => this.payload[k] !== undefined,
+      );
       keys.forEach(ident);
       let sql = `INSERT INTO ${t} (${keys.join(", ")}) VALUES (${keys.map(() => "?").join(", ")})`;
       if (this.op === "upsert") {
         const target = this.conflict ?? this.spec.pk;
-        const set = keys.filter((k) => !target.includes(k) && !this.spec.pk.includes(k));
+        const set = keys.filter(
+          (k) => !target.includes(k) && !this.spec.pk.includes(k),
+        );
         sql += ` ON CONFLICT (${target.map(ident).join(", ")}) `;
         sql += set.length
           ? `DO UPDATE SET ${set.map((k) => `${k} = excluded.${k}`).join(", ")}`
@@ -227,7 +260,9 @@ class Query implements PromiseLike<DbResult<Row[]>> {
     }
 
     if (this.op === "update") {
-      const keys = Object.keys(this.payload).filter((k) => this.payload[k] !== undefined);
+      const keys = Object.keys(this.payload).filter(
+        (k) => this.payload[k] !== undefined,
+      );
       if (keys.length === 0) return { data: null, error: null, count: null };
       keys.forEach(ident);
       const sql = `UPDATE ${t} SET ${keys.map((k) => `${k} = ?`).join(", ")}${this.whereSql()}`;

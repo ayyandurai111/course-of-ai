@@ -1,0 +1,443 @@
+{
+ "t": "Customer Personas From Real Words",
+ "sub": "A persona is useful when each point can be traced to something a customer really said or did.",
+ "min": 8,
+ "learn": [
+  "Real words: Start with real quotes",
+  "Behavior groups: Group by behavior",
+  "Evidence: Quote plus number"
+ ],
+ "ml": [
+  "Evidence",
+  "Clarity",
+  "Risk"
+ ],
+ "N": {
+  "b0": [
+   70,
+   80,
+   "d",
+   "Words",
+   "yel"
+  ],
+  "b1": [
+   370,
+   80,
+   "r",
+   "Groups",
+   "blue"
+  ],
+  "b2": [
+   70,
+   240,
+   "p",
+   "Evidence",
+   "org"
+  ],
+  "b3": [
+   370,
+   240,
+   "q",
+   "Assume",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b2",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Real words",
+   "p": "Start from what customers actually said: comments, reviews and survey answers.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Start with real quotes",
+    ""
+   ],
+   "m": [
+    "Low",
+    "Low",
+    "High"
+   ],
+   "src": "Start from what customers actually said: comments, reviews and survey answers.",
+   "d": "Start from what customers actually said: comments, reviews and survey answers.",
+   "dsrc": [
+    "Start from what customers actually said: comments, reviews and survey answers."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "Tomas asks the AI for a customer persona. It gives him Sarah, 32, who does yoga and drinks three litres of water a day. It is vivid and easy to write for. Nisha asks which customer said that. Nobody did. The AI had invented Sarah. Next day Tomas pastes twelve real comments into the chat and asks again, and every line of the new persona comes with a quote.",
+     "src": [
+      "Tomas asks the AI for a customer persona. It gives him Sarah, 32, who does yoga and drinks three litres of water a day. It is vivid and easy to write for. Nisha asks which customer said that. Nobody did. The AI had invented Sarah. Next day Tomas pastes twelve real comments into the chat and asks again, and every line of the new persona comes with a quote."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "Patterns. The Claude Academy user-feedback use case is described as finding recurring themes and pain points to separate meaningful patterns from noise.",
+      "Sources and assumptions. The Claude Academy marketing guide says to ask Claude to cite its sources so you can trace each point, and to state its assumptions so you can see where context may be missing."
+     ],
+     "src": [
+      "Patterns. The Claude Academy user-feedback use case is described as finding recurring themes and pain points to separate meaningful patterns from noise.",
+      "Sources and assumptions. The Claude Academy marketing guide says to ask Claude to cite its sources so you can trace each point, and to state its assumptions so you can see where context may be missing."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Small samples. With twelve comments, say \"three of twelve mention the lid\". Do not turn it into a percentage of all customers.",
+      "Quotes get tidied. An AI may smooth a quote. Compare each quote with the comment word for word.",
+      "Recurring or one-off. A problem in several comments is a pattern. A problem in one comment is a note to watch."
+     ],
+     "src": [
+      "Small samples. With twelve comments, say \"three of twelve mention the lid\". Do not turn it into a percentage of all customers.",
+      "Quotes get tidied. An AI may smooth a quote. Compare each quote with the comment word for word.",
+      "Recurring or one-off. A problem in several comments is a pattern. A problem in one comment is a note to watch."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Behavior groups",
+   "p": "Group people by what they do and need, not by age or by guesses about their life.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Group by behavior",
+    ""
+   ],
+   "m": [
+    "Some",
+    "Fair",
+    "Medium"
+   ],
+   "src": "Group people by what they do and need, not by age or by guesses about their life.",
+   "d": "Group people by what they do and need, not by age or by guesses about their life.",
+   "dsrc": [
+    "Group people by what they do and need, not by age or by guesses about their life."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Check the tags. The Claude Academy feedback use case describes a view showing which theme each comment got. You use it to catch wrong tags and edge cases before you present."
+     ],
+     "src": [
+      "Check the tags. The Claude Academy feedback use case describes a view showing which theme each comment got. You use it to catch wrong tags and edge cases before you present."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Group by situation. Words like desk, team, train or gym show where and when people use the product. Situations make better groups than ages.",
+      "Names are decoration. Label a persona by what the person does, for example the desk refiller. Do not add an age, a job or a hobby that no comment states."
+     ],
+     "src": [
+      "Group by situation. Words like desk, team, train or gym show where and when people use the product. Situations make better groups than ages.",
+      "Names are decoration. Label a persona by what the person does, for example the desk refiller. Do not add an age, a job or a hobby that no comment states."
+     ]
+    },
+    {
+     "h": "The demo",
+     "li": [
+      "Weak: Make a customer persona for our bottle.",
+      "Strong: Below are 12 customer comments, numbered. Build two personas based on what customers do and need. For every point, give the exact quote and its comment number. Do not add age, job or hobbies that no comment states. List your assumptions separately. Comments: [paste the comments]",
+      "What changed: The strong prompt gives real words, asks for behavior, demands quotes with numbers, and separates assumptions."
+     ],
+     "src": [
+      "Weak: Make a customer persona for our bottle.",
+      "Strong: Below are 12 customer comments, numbered. Build two personas based on what customers do and need. For every point, give the exact quote and its comment number. Do not add age, job or hobbies that no comment states. List your assumptions separately. Comments: [paste the comments]",
+      "What changed: The strong prompt gives real words, asks for behavior, demands quotes with numbers, and separates assumptions."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Evidence",
+   "p": "Every point in a persona carries a quote and a comment number.",
+   "on": [
+    "b2"
+   ],
+   "ed": [],
+   "bub": [
+    "b2",
+    "Quote plus number",
+    ""
+   ],
+   "m": [
+    "Good",
+    "Clear",
+    "Lower"
+   ],
+   "src": "Every point in a persona carries a quote and a comment number.",
+   "d": "Every point in a persona carries a quote and a comment number.",
+   "dsrc": [
+    "Every point in a persona carries a quote and a comment number."
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Who is missing. The page warns that power users, big customers and NPS promoters or detractors can be over or under represented. Ask for a breakdown by segment to check your sample."
+     ],
+     "src": [
+      "Who is missing. The page warns that power users, big customers and NPS promoters or detractors can be over or under represented. Ask for a breakdown by segment to check your sample."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Comments that disagree with you. If a comment contradicts a claim you plan to make, show it to the team. Do not hide it.",
+      "Worked example (made up). Twelve comments: three mention the lid, two mention weight, and seven came from newsletter fans. Write that the sample leans to fans, and treat the lid as a pattern to test, not a fact about all customers."
+     ],
+     "src": [
+      "Comments that disagree with you. If a comment contradicts a claim you plan to make, show it to the team. Do not hide it.",
+      "Worked example (made up). Twelve comments: three mention the lid, two mention weight, and seven came from newsletter fans. Write that the sample leans to fans, and treat the lid as a pattern to test, not a fact about all customers."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Paste the sample comments into the strong prompt and run it. Check every quote against its comment number. Then find one comment that fits neither persona and write what you would do with it. Save the two personas, your check notes and your note about the odd comment.",
+     "src": [
+      "Your turn: Paste the sample comments into the strong prompt and run it. Check every quote against its comment number. Then find one comment that fits neither persona and write what you would do with it. Paste the two personas, your check notes and your note about the odd comment."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: Which words in the persona have no comment number next to them?",
+     "src": [
+      "Hint if stuck: Which words in the persona have no comment number next to them?"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Assumptions",
+   "p": "Anything you guess is labelled an assumption and tested later.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b3",
+    "Label the guesses",
+    ""
+   ],
+   "m": [
+    "Strong",
+    "Clear",
+    "Low"
+   ],
+   "src": "Anything you guess is labelled an assumption and tested later.",
+   "d": "Anything you guess is labelled an assumption and tested later.",
+   "dsrc": [
+    "Anything you guess is labelled an assumption and tested later."
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Say versus do. The page says feedback shows what people say and usage data shows what they do. Put both in a project and ask about gaps between them."
+     ],
+     "src": [
+      "Say versus do. The page says feedback shows what people say and usage data shows what they do. Put both in a project and ask about gaps between them."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Ask yourself. Who wrote these comments, and who did not? A persona from only happy customers describes only them.",
+      "Common mistake. Accepting invented detail because it makes the persona feel real."
+     ],
+     "src": [
+      "Ask yourself. Who wrote these comments, and who did not? A persona from only happy customers describes only them.",
+      "Common mistake. Accepting invented detail because it makes the persona feel real."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "Every quote was compared with its comment",
+      "Nothing in the personas is missing a comment number",
+      "Assumptions are listed separately",
+      "One comment that fits neither persona was handled"
+     ],
+     "src": [
+      "Every quote was compared with its comment",
+      "Nothing in the personas is missing a comment number",
+      "Assumptions are listed separately",
+      "One comment that fits neither persona was handled"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: your two personas and your check notes.",
+     "src": [
+      "Keep in your work kit: your two personas and your check notes."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "What should every point in a persona carry?",
+   "o": [
+    "A real quote and its comment number.",
+    "A nice photo",
+    "An age"
+   ],
+   "ok": 0,
+   "why": "A real quote and its comment number."
+  },
+  {
+   "q": "How should you group customers?",
+   "o": [
+    "By guesses about their age",
+    "By what they do and need.",
+    "By how long their comments are"
+   ],
+   "ok": 1,
+   "why": "By what they do and need."
+  },
+  {
+   "q": "Three of twelve comments mention the lid. How do you say it?",
+   "o": [
+    "A quarter of all customers have lid problems",
+    "Everyone has lid problems",
+    "Three of twelve comments mention the lid."
+   ],
+   "ok": 2,
+   "why": "Three of twelve comments mention the lid."
+  },
+  {
+   "q": "What is an assumption in a persona?",
+   "o": [
+    "A point you guess that is labelled and tested later.",
+    "A fact from a comment",
+    "A quote with a number"
+   ],
+   "ok": 0,
+   "why": "A point you guess that is labelled and tested later."
+  }
+ ],
+ "sk": {
+  "tpl": "pyramid",
+  "N": [
+   [
+    "Words",
+    "yel",
+    "Start with real quotes"
+   ],
+   [
+    "Groups",
+    "blue",
+    "Group by behavior"
+   ],
+   [
+    "Evidence",
+    "org",
+    "Quote plus number"
+   ],
+   [
+    "Assume",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Start with real quotes",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Group by behavior",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2
+    ],
+    "pk": null,
+    "tag": [
+     2,
+     "Quote plus number",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2,
+     3
+    ],
+    "pk": [
+     2,
+     3
+    ],
+    "tag": [
+     3,
+     "Label the guesses",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

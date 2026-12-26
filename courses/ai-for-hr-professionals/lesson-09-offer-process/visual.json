@@ -1,0 +1,445 @@
+{
+ "t": "Offer Process",
+ "sub": "Candidate email, offer fields, and a screenshare-ready deck.",
+ "min": 5,
+ "learn": [
+  "Folder: Candidate and offer files",
+  "Together: Title, numbers, start date agree",
+  "Review: Before the candidate sees it"
+ ],
+ "ml": [
+  "Folder",
+  "Together",
+  "Draft"
+ ],
+ "N": {
+  "b0": [
+   80,
+   160,
+   "d",
+   "Folder",
+   "yel"
+  ],
+  "b1": [
+   270,
+   160,
+   "o",
+   "Together",
+   "blue"
+  ],
+  "b2": [
+   480,
+   70,
+   "p",
+   "Draft",
+   "org"
+  ],
+  "b3": [
+   480,
+   250,
+   "lock",
+   "Review",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b1",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Folder",
+   "p": "Drag the files you'll use (the candidate summary, your offer letter template, the comp approval, the benefits one-pager)",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Offer files in one folder",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Open",
+    "Open"
+   ],
+   "src": "Drag the files you'll use (the candidate summary, your offer letter template, the comp approval, the benefits one-pager)",
+   "d": "Drag the files you'll use (the candidate summary, your offer letter template, the comp approval, the benefits one-pager)",
+   "dsrc": [
+    "Drag the files you'll use (the candidate summary, your offer letter template, the comp approval, the benefits one-pager)"
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "The guide puts the offer files in one folder and makes one request for the whole package.",
+     "src": [
+      "The guide puts the offer files in one folder and makes one request for the whole package."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "Cite the files. Only name systems and people that appear in those files, and cite the files you used.",
+      "State assumptions. Ask it to state its assumptions, so you can see where context may be missing."
+     ],
+     "src": [
+      "Cite the files. Only name systems and people that appear in those files, and cite the files you used.",
+      "State assumptions. Ask it to state its assumptions, so you can see where context may be missing."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "The offer is a process, not one document. Typical steps: approval, compensation check, offer details, candidate email, negotiation, acceptance, documents, handover to onboarding. Mapping the steps shows where mistakes happen.",
+      "Offer fields to verify every time. Title, joining date, location, pay components, probation period, notice period, reporting manager, benefits. One wrong number damages trust.",
+      "Candidate email. Warm opening, the key details in a short list, a clear reply-by date, and a named contact person."
+     ],
+     "src": [
+      "The offer is a process, not one document. Typical steps: approval, compensation check, offer details, candidate email, negotiation, acceptance, documents, handover to onboarding. Mapping the steps shows where mistakes happen.",
+      "Offer fields to verify every time. Title, joining date, location, pay components, probation period, notice period, reporting manager, benefits. One wrong number damages trust.",
+      "Candidate email. Warm opening, the key details in a short list, a clear reply-by date, and a named contact person."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Together",
+   "p": "In one request, the three artifacts agree on title, numbers, and start date because they were written together.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "One request for all three",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Open"
+   ],
+   "src": "In one request, the three artifacts agree on title, numbers, and start date because they were written together.",
+   "d": "In one request, the three artifacts agree on title, numbers, and start date because they were written together.",
+   "dsrc": [
+    "In one request, the three artifacts agree on title, numbers, and start date because they were written together."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Gaps stay visible. The Claude Academy HR tutorial says to mark anything missing or unconfirmed in the plan, not fill it in. For an offer, this protects you from a made-up number.",
+      "Finish with people. The tutorial describes the output as a draft that managers and HR finish together. In Claude Docs, a reply with \"Send to Claude\" checked asks Claude to make the change."
+     ],
+     "src": [
+      "Gaps stay visible. The Claude Academy HR tutorial says to mark anything missing or unconfirmed in the plan, not fill it in. For an offer, this protects you from a made-up number.",
+      "Finish with people. The tutorial describes the output as a draft that managers and HR finish together. In Claude Docs, a reply with \"Send to Claude\" checked asks Claude to make the change."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Deck for a screenshare. One idea per slide: the role, the package, the next steps. Keep sensitive numbers off slides that will be shown to people who should not see them.",
+      "Worked example (made up). Draft the email with placeholders like [Joining date], then fill them from your approved record, not from the AI.",
+      "Common mistake. Letting AI generate salary figures. Numbers come from your approved data only."
+     ],
+     "src": [
+      "Deck for a screenshare. One idea per slide: the role, the package, the next steps. Keep sensitive numbers off slides that will be shown to people who should not see them.",
+      "Worked example (made up). Draft the email with placeholders like [Joining date], then fill them from your approved record, not from the AI.",
+      "Common mistake. Letting AI generate salary figures. Numbers come from your approved data only."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Draft",
+   "p": "Asking for your review \"makes the output a draft you approve\".",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "A draft you approve",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "Asking for your review \"makes the output a draft you approve\".",
+   "d": "Asking for your review \"makes the output a draft you approve\".",
+   "dsrc": [
+    "Asking for your review \"makes the output a draft you approve\"."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Keep pay private. The tutorial warns that other project members can open files, so keep pay, health and performance details about individuals out of shared project files.",
+      "Pay comparison prompt. OpenAI's HR use cases page has a compensation benchmarking prompt that compares internal pay with industry data to find gaps by role, gender and level. It leaves the decision to leadership."
+     ],
+     "src": [
+      "Keep pay private. The tutorial warns that other project members can open files, so keep pay, health and performance details about individuals out of shared project files.",
+      "Pay comparison prompt. OpenAI's HR use cases page has a compensation benchmarking prompt that compares internal pay with industry data to find gaps by role, gender and level. It leaves the decision to leadership."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Method: the offer check in five steps. 1) Open the approved comp record. 2) Compare title, pay parts, joining date and manager in all three drafts. 3) Fill placeholders from the record. 4) Read the email aloud. 5) Send only after approval.",
+      "Worked example (made up). The letter says joining 3 March, the deck says 10 March (made up). Check the approved record, fix both, and note the fix."
+     ],
+     "src": [
+      "Method: the offer check in five steps. 1) Open the approved comp record. 2) Compare title, pay parts, joining date and manager in all three drafts. 3) Fill placeholders from the record. 4) Read the email aloud. 5) Send only after approval.",
+      "Worked example (made up). The letter says joining 3 March, the deck says 10 March (made up). Check the approved record, fix both, and note the fix."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Use the made-up files in the sample. Run the prompt above. Then also ask for a checklist of the next steps after the offer. Save the offer fields and the checklist.",
+     "src": [
+      "Your turn: Use the made-up files in the sample. Run the prompt above. Then also ask for a checklist of the next steps after the offer. Paste the offer fields and the checklist."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: Drag in your files, or give Claude access to a folder in the Claude desktop app.",
+     "src": [
+      "Hint if stuck: Drag in your files, or give Claude access to a folder in the Claude desktop app."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Review",
+   "p": "The package is \"ready for your review before anything goes to the candidate.\"",
+   "on": [
+    "b1",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Review before it goes out",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "The package is \"ready for your review before anything goes to the candidate.\"",
+   "d": "The package is \"ready for your review before anything goes to the candidate.\"",
+   "dsrc": [
+    "The package is \"ready for your review before anything goes to the candidate.\""
+   ],
+   "pk": [
+    "b1",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Check names and dates. The tutorial's first check is that the dates, names and systems in cited files match. Do the same for offer title, numbers and start date."
+     ],
+     "src": [
+      "Check names and dates. The tutorial's first check is that the dates, names and systems in cited files match. Do the same for offer title, numbers and start date."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Self-check. Ask yourself: \"Which number came from the AI, not from the record?\" There should be none.",
+      "Red flags. A pay figure you cannot trace. A deck that shows pay to people outside the approval group. An email that promises something not in the letter."
+     ],
+     "src": [
+      "Self-check. Ask yourself: \"Which number came from the AI, not from the record?\" There should be none.",
+      "Red flags. A pay figure you cannot trace. A deck that shows pay to people outside the approval group. An email that promises something not in the letter."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "The offer fields are filled for your review",
+      "A warm email to the candidate is drafted",
+      "A checklist of next steps is included",
+      "Nothing was sent to the candidate before your review"
+     ],
+     "src": [
+      "The offer fields are filled for your review",
+      "A warm email to the candidate is drafted",
+      "A checklist of next steps is included",
+      "Nothing was sent to the candidate before your review"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: your offer package draft.",
+     "src": [
+      "Keep in your work kit: your offer package draft."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Why does the guide ask for the three items in one request?",
+   "o": [
+    "It is cheaper.",
+    "The AI can only answer once.",
+    "They agree on title, numbers and start date because they were written together."
+   ],
+   "ok": 2,
+   "why": "the three artifacts agree on title, numbers, and start date because they were written together."
+  },
+  {
+   "q": "What happens before anything goes to the candidate?",
+   "o": [
+    "Your review",
+    "A reminder email",
+    "A new template"
+   ],
+   "ok": 0,
+   "why": "The package is ready for your review before anything goes to the candidate."
+  },
+  {
+   "q": "Where should offer numbers come from?",
+   "o": [
+    "Your approved record, not the AI",
+    "The AI's best guess",
+    "Last year's offer"
+   ],
+   "ok": 0,
+   "why": "One wrong number damages trust."
+  }
+ ],
+ "sk": {
+  "tpl": "spine",
+  "N": [
+   [
+    "Folder",
+    "yel",
+    ""
+   ],
+   [
+    "Together",
+    "blue",
+    ""
+   ],
+   [
+    "Draft",
+    "org",
+    "A draft you approve"
+   ],
+   [
+    "Review",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Offer files in one folder",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "One request for all three",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "A draft you approve",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     3
+    ],
+    "pk": [
+     1,
+     3
+    ],
+    "tag": [
+     3,
+     "Review before it goes out",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

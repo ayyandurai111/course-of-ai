@@ -1,0 +1,752 @@
+{
+ "t": "Hierarchical Clustering and DBSCAN",
+ "sub": "Clustering without choosing k first",
+ "min": 12,
+ "learn": [
+  "Merge tree",
+  "Eps and min points",
+  "Noise"
+ ],
+ "ml": [
+  "Threshold",
+  "Clusters",
+  "Noise"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "d",
+   "Stops",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "a",
+   "Merge tree",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "o",
+   "Cut",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "p",
+   "DBSCAN",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "cross",
+   "Noise",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "star",
+   "Used",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "The problem with choosing k",
+   "p": "k-means needs the number of groups before it starts.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Six stops, k unknown",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "k-means needs the number of groups before it starts.",
+   "viz": {
+    "k": "scatter",
+    "xl": "Position on the road (km)",
+    "yl": "stops",
+    "x": [
+     0,
+     22
+    ],
+    "y": [
+     0,
+     2
+    ],
+    "pts": [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      9,
+      1
+     ],
+     [
+      20,
+      1
+     ]
+    ]
+   },
+   "deep": [
+    {
+     "h": "The problem with choosing k",
+     "p": "k-means needs the number of groups before it starts. A courier has six delivery stops at kilometres 1, 2, 3, 8, 9 and 20 and does not know how many areas there are. Both methods here use distance instead of k."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "Hierarchical clustering",
+   "p": "Hierarchical clustering starts with every point alone and keeps merging the two closest groups.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Closest groups merge first",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Hierarchical clustering starts with every point alone and keeps merging the two closest groups.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Gap 1: merge near stops",
+     "Gap 5: join two areas",
+     "Gap 11: add stop at 20"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Hierarchical clustering",
+     "p": "Hierarchical clustering starts with every point alone and keeps merging the two closest groups. Here the distance between two groups is the distance between their closest points, called single linkage. The record of merges is a tree called a dendrogram."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "Cutting the tree",
+   "p": "A distance threshold decides where to stop merging.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Threshold 3: three groups",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A distance threshold decides where to stop merging.",
+   "viz": {
+    "k": "scatter",
+    "xl": "Position on the road (km)",
+    "yl": "stops",
+    "x": [
+     0,
+     22
+    ],
+    "y": [
+     0,
+     2
+    ],
+    "pts": [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      9,
+      1
+     ],
+     [
+      20,
+      1
+     ]
+    ],
+    "note": "Threshold 3 gives three groups"
+   },
+   "deep": [
+    {
+     "h": "Cutting the tree",
+     "p": "A distance threshold decides where to stop merging. With threshold 3 the merges at gap 1 happen, and the merges at gap 5 and 11 do not. The result is three groups: 1, 2, 3 then 8, 9 then 20."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "DBSCAN",
+   "p": "DBSCAN grows groups from crowded places.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "eps 1.5, min points 2",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "DBSCAN grows groups from crowded places.",
+   "viz": {
+    "k": "scatter",
+    "xl": "Position on the road (km)",
+    "yl": "stops",
+    "x": [
+     0,
+     22
+    ],
+    "y": [
+     0,
+     2
+    ],
+    "pts": [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      9,
+      1
+     ],
+     [
+      20,
+      1
+     ]
+    ],
+    "note": "eps = 1.5"
+   },
+   "deep": [
+    {
+     "h": "DBSCAN",
+     "p": "DBSCAN grows groups from crowded places. It has two settings: eps, the radius around a point, and min points, how many points including itself must be inside that radius. A point that meets this is a core point, and a point near a core point that is not core is a border point."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Noise",
+   "p": "A point that belongs to no group is called noise.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "Stop 20 is noise",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A point that belongs to no group is called noise.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Group 1",
+      "l": [
+       "1, 2, 3"
+      ],
+      "a": "Dense area",
+      "c": "yel"
+     },
+     {
+      "h": "Group 2",
+      "l": [
+       "8, 9"
+      ],
+      "a": "Dense area",
+      "c": "blue"
+     },
+     {
+      "h": "Noise",
+      "l": [
+       "20"
+      ],
+      "a": "Check by hand",
+      "c": "org"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Noise",
+     "p": "A point that belongs to no group is called noise. With eps 1.5 and min points 2, the stops form two groups and the stop at 20 is noise. DBSCAN can find groups of any shape, but one eps struggles when groups have very different density."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "Hierarchical clustering is used for product or species family trees, and DBSCAN for location hotspots and unusual records.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Trees and hotspots",
+    ""
+   ],
+   "m": [
+    "3 / 1.5",
+    "3 or 2",
+    "20"
+   ],
+   "src": "Hierarchical clustering is used for product or species family trees, and DBSCAN for location hotspots and unusual records.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Tree needed",
+      "l": [
+       "Nested groups"
+      ],
+      "a": "Hierarchical",
+      "c": "yel"
+     },
+     {
+      "h": "Noise expected",
+      "l": [
+       "GPS points"
+      ],
+      "a": "DBSCAN",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "Hierarchical clustering is used for product or species family trees, and DBSCAN for location hotspots and unusual records."
+    }
+   ]
+  },
+  {
+   "t": "Merge distances",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "3 / 1.5",
+    "3 or 2",
+    "20"
+   ],
+   "src": "Neighbouring gaps: 2 − 1 = 1, 3 − 2 = 1, 8 − 3 = 5, 9 − 8 = 1, 20 − 9 = 11",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Gaps",
+      "cols": [
+       "pair",
+       "gap",
+       "merged at 3"
+      ],
+      "rows": [
+       [
+        "1-2",
+        1,
+        "yes"
+       ],
+       [
+        "2-3",
+        1,
+        "yes"
+       ],
+       [
+        "3-8",
+        5,
+        "no"
+       ],
+       [
+        "8-9",
+        1,
+        "yes"
+       ],
+       [
+        "9-20",
+        11,
+        "no"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Merge distances",
+     "li": [
+      "Neighbouring gaps: 2 − 1 = 1, 3 − 2 = 1, 8 − 3 = 5, 9 − 8 = 1, 20 − 9 = 11",
+      "Merges happen at 1, 1, 1, then 5, then 11",
+      "Threshold 3 keeps only the merges at 1, giving three groups"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Neighbour counts",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "3 / 1.5",
+    "3 or 2",
+    "20"
+   ],
+   "src": "Stop 1 has 1 and 2, so N = 2",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "eps = 1.5, min points 2",
+      "cols": [
+       "stop",
+       "N",
+       "type"
+      ],
+      "rows": [
+       [
+        1,
+        2,
+        "core"
+       ],
+       [
+        2,
+        3,
+        "core"
+       ],
+       [
+        3,
+        2,
+        "core"
+       ],
+       [
+        8,
+        2,
+        "core"
+       ],
+       [
+        9,
+        2,
+        "core"
+       ],
+       [
+        20,
+        1,
+        "noise"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Neighbour counts",
+     "li": [
+      "Stop 1 has 1 and 2, so N = 2",
+      "Stop 2 has 1, 2 and 3, so N = 3",
+      "Stop 3 has 2 and 3, so N = 2",
+      "Stop 8 has 8 and 9, so N = 2, and stop 9 the same",
+      "Stop 20 has only itself, so N = 1: with min points 2 it is noise",
+      "With min points 3 only stop 2 is core: stops 1 and 3 are border, and 8, 9, 20 are noise"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The formula",
+   "p": "Count the points within eps of p, then p is core if N(p) is at least min points.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "One line, same steps",
+    ""
+   ],
+   "m": [
+    "3 / 1.5",
+    "3 or 2",
+    "20"
+   ],
+   "src": "N(p) = number of points q with |p − q| ≤ eps.",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "N(p)",
+      "rhs": "number of points q with |p − q| ≤ eps"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "N(p) = neighbour count. Includes p itself. N(2) = 3.",
+      "p = point. The stop being checked, for example 2.",
+      "q = other point. Any stop, including p.",
+      "|p − q| = distance. Difference without the sign: |2 − 3| = 1.",
+      "≤ = at most. Smaller than or equal to.",
+      "eps = radius. Here 1.5."
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Count the points within eps of p, then p is core if N(p) is at least min points."
+    }
+   ]
+  },
+  {
+   "t": "Formula explanation",
+   "p": "One line for each symbol, with the lesson numbers.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Open each symbol",
+    ""
+   ],
+   "m": [
+    "3 / 1.5",
+    "3 or 2",
+    "20"
+   ],
+   "src": "N(p) = neighbour count (read as: N of p).",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "N(p)",
+      "n": "neighbour count",
+      "r": "N of p",
+      "d": "How many points lie within eps of p, counting p itself. For the stop at 2 km, N(2) = 3"
+     },
+     {
+      "s": "p",
+      "n": "point being checked",
+      "d": "The stop we are looking at, for example 2"
+     },
+     {
+      "s": "q",
+      "n": "other point",
+      "d": "Any stop, including p itself. We test each q against p"
+     },
+     {
+      "s": "|p − q|",
+      "n": "distance",
+      "r": "absolute value of p minus q",
+      "d": "The gap between two stops without its sign. |2 − 3| = 1"
+     },
+     {
+      "s": "≤",
+      "n": "at most",
+      "r": "less than or equal to",
+      "d": "|p − q| ≤ eps means q is inside the circle of radius eps around p"
+     },
+     {
+      "s": "eps",
+      "n": "radius",
+      "r": "epsilon",
+      "d": "How close counts as a neighbour. Here eps = 1.5 km"
+     },
+     {
+      "s": "min points",
+      "n": "core threshold",
+      "d": "A point with at least this many neighbours is a core point. Here min points = 2, so stop 20 with N = 1 is noise"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "N(p) = neighbour count (read as: N of p). How many points lie within eps of p, counting p itself. For the stop at 2 km, N(2) = 3",
+      "p = point being checked. The stop we are looking at, for example 2",
+      "q = other point. Any stop, including p itself. We test each q against p",
+      "|p − q| = distance (read as: absolute value of p minus q). The gap between two stops without its sign. |2 − 3| = 1",
+      "≤ = at most (read as: less than or equal to). |p − q| ≤ eps means q is inside the circle of radius eps around p",
+      "eps = radius (read as: epsilon). How close counts as a neighbour. Here eps = 1.5 km",
+      "min points = core threshold. A point with at least this many neighbours is a core point. Here min points = 2, so stop 20 with N = 1 is noise"
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Count the points within eps of p, then p is core if N(p) is at least min points."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Threshold 6 is used on the tree. How many groups remain?",
+   "o": [
+    "Six",
+    "One",
+    "Two",
+    "Three"
+   ],
+   "ok": 2,
+   "why": "The merge at gap 5 happens and the merge at gap 11 does not."
+  },
+  {
+   "q": "With eps 1.5 and min points 3, which stop is a core point?",
+   "o": [
+    "8",
+    "20",
+    "1",
+    "2"
+   ],
+   "ok": 3,
+   "why": "Stop 2 has three points within 1.5: itself, 1 and 3."
+  },
+  {
+   "q": "What does DBSCAN call a point in no group?",
+   "o": [
+    "Noise",
+    "Leaf",
+    "Centroid",
+    "Core"
+   ],
+   "ok": 0,
+   "why": "Such points are noise."
+  }
+ ]
+}

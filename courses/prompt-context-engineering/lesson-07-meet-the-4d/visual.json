@@ -1,0 +1,435 @@
+{
+ "t": "Meet the 4Ds",
+ "sub": "Diligence means taking responsibility for how you use it.",
+ "min": 5,
+ "learn": [
+  "Delegation: Who does what?",
+  "Description: Say it clearly",
+  "Discernment: Is it good?"
+ ],
+ "ml": [
+  "Context",
+  "Clarity",
+  "Risk"
+ ],
+ "N": {
+  "b0": [
+   80,
+   80,
+   "p",
+   "Delegation",
+   "yel"
+  ],
+  "b1": [
+   230,
+   220,
+   "d",
+   "Description",
+   "blue"
+  ],
+  "b2": [
+   380,
+   80,
+   "r",
+   "Discernment",
+   "org"
+  ],
+  "b3": [
+   520,
+   220,
+   "lock",
+   "Diligence",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Delegation",
+   "p": "Delegation means deciding what you do and what the AI does.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Who does what?",
+    ""
+   ],
+   "m": [
+    "Low",
+    "Low",
+    "High"
+   ],
+   "src": "Delegation means deciding what you do and what the AI does.",
+   "d": "Delegation means deciding what you do and what the AI does.",
+   "dsrc": [
+    "Delegation means deciding what you do and what the AI does."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "Sanjay learned many prompt tricks. Then the app changed and he felt lost. A way of thinking would have stayed with him.",
+     "src": [
+      "Sanjay learned many prompt tricks. Then the app changed and he felt lost. A way of thinking would have stayed with him."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "Safe and smart. Claude Academy says AI Fluency means using AI in ways that are effective, efficient, ethical and safe. The 4Ds are the four skills behind that.",
+      "Wide use. The three ways of working with AI are Automation, Augmentation and Agency. All four Ds apply to each of them."
+     ],
+     "src": [
+      "Safe and smart. Claude Academy says AI Fluency means using AI in ways that are effective, efficient, ethical and safe. The 4Ds are the four skills behind that.",
+      "Wide use. The three ways of working with AI are Automation, Augmentation and Agency. All four Ds apply to each of them."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Method. Before a task, ask four short questions: what do I give, what do I say, how will I judge, and who is responsible.",
+      "Worked example (made up). Sanjay plans a thank-you email. Delegation: AI drafts, he sends. Description: warm, three lines, names the client. Discernment: right name, right date. Diligence: he reads it and owns it."
+     ],
+     "src": [
+      "Method. Before a task, ask four short questions: what do I give, what do I say, how will I judge, and who is responsible.",
+      "Worked example (made up). Sanjay plans a thank-you email. Delegation: AI drafts, he sends. Description: warm, three lines, names the client. Discernment: right name, right date. Diligence: he reads it and owns it."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Description",
+   "p": "Description means telling the AI clearly what you need.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Say it clearly",
+    ""
+   ],
+   "m": [
+    "Some",
+    "Fair",
+    "Medium"
+   ],
+   "src": "Description means telling the AI clearly what you need.",
+   "d": "Description means telling the AI clearly what you need.",
+   "dsrc": [
+    "Description means telling the AI clearly what you need."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Built to last. The course says these skills prepare you for AI abilities that keep changing. That is why a way of thinking outlasts a list of tricks."
+     ],
+     "src": [
+      "Built to last. The course says these skills prepare you for AI abilities that keep changing. That is why a way of thinking outlasts a list of tricks."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Common mistake. Learning only Description and treating the answer as finished.",
+      "Ask yourself. Which D did I skip on my last AI task?"
+     ],
+     "src": [
+      "Common mistake. Learning only Description and treating the answer as finished.",
+      "Ask yourself. Which D did I skip on my last AI task?"
+     ]
+    },
+    {
+     "h": "The demo",
+     "li": [
+      "Weak: Help me with my week.",
+      "Strong: Here is my task list for the week. Put each task under Delegation, Description, Discernment or Diligence concerns, and ask me if a task is unclear."
+     ],
+     "src": [
+      "Weak: Help me with my week.",
+      "Strong: Here is my task list for the week. Put each task under Delegation, Description, Discernment or Diligence concerns, and ask me if a task is unclear."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Discernment",
+   "p": "Discernment means judging what comes back.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Is it good?",
+    ""
+   ],
+   "m": [
+    "Good",
+    "Clear",
+    "Lower"
+   ],
+   "src": "Discernment means judging what comes back.",
+   "d": "Discernment means judging what comes back.",
+   "dsrc": [
+    "Discernment means judging what comes back."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "One question each. The course exercise asks one question per D for a project. For a set of marketing emails, it asks which parts you do yourself and how you will say the tone and goal. It also asks what tells you the drafts are good and what you should be open about."
+     ],
+     "src": [
+      "One question each. The course exercise asks one question per D for a project. For a set of marketing emails, it asks which parts you do yourself and how you will say the tone and goal. It also asks what tells you the drafts are good and what you should be open about."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Red flags. No clear owner of the result, no way to judge it, or a task that is not yours to hand over.",
+      "Variation: team work. Share the four questions with a colleague so you both check the same things."
+     ],
+     "src": [
+      "Red flags. No clear owner of the result, no way to judge it, or a task that is not yours to hand over.",
+      "Variation: team work. Share the four questions with a colleague so you both check the same things."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: List the tasks of one week of your work. Next to each, note which D worries you most. Save the list.",
+     "src": [
+      "Your turn: List the tasks of one week of your work. Next to each, note which D worries you most. Paste the list."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: A task with private data is a Diligence worry.",
+     "src": [
+      "Hint if stuck: A task with private data is a Diligence worry."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Diligence",
+   "p": "Diligence means taking responsibility for how you use it.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "My name on it",
+    ""
+   ],
+   "m": [
+    "Strong",
+    "Clear",
+    "Low"
+   ],
+   "src": "Diligence means taking responsibility for how you use it.",
+   "d": "Diligence means taking responsibility for how you use it.",
+   "dsrc": [
+    "Diligence means taking responsibility for how you use it."
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Self-reflection. The page asks which D you feel strongest in and which needs most work. It also asks you to recall a recent AI chat where the framework would have helped."
+     ],
+     "src": [
+      "Self-reflection. The page asks which D you feel strongest in and which needs most work. It also asks you to recall a recent AI chat where the framework would have helped."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Mini-exercise. Take one task from this week and write one line for each D.",
+      "Checklist. Give, say, judge, own: one line each."
+     ],
+     "src": [
+      "Mini-exercise. Take one task from this week and write one line for each D.",
+      "Checklist. Give, say, judge, own: one line each."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "At least five tasks are listed",
+      "Each has one D",
+      "One task has a reason written"
+     ],
+     "src": [
+      "At least five tasks are listed",
+      "Each has one D",
+      "One task has a reason written"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: your one-week task list.",
+     "src": [
+      "Keep in your work kit: your one-week task list."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Which D is checking the numbers in an AI report?",
+   "o": [
+    "Discernment",
+    "Delegation",
+    "Description"
+   ],
+   "ok": 0,
+   "why": "Judging the output is Discernment."
+  },
+  {
+   "q": "Who is responsible if a wrong AI draft is sent?",
+   "o": [
+    "The AI app",
+    "The person who sends it",
+    "The reader"
+   ],
+   "ok": 1,
+   "why": "The person who sends it."
+  }
+ ],
+ "sk": {
+  "tpl": "cycle",
+  "N": [
+   [
+    "Delegation",
+    "yel",
+    "Who does what?"
+   ],
+   [
+    "Description",
+    "blue",
+    "Say it clearly"
+   ],
+   [
+    "Discernment",
+    "org",
+    "Is it good?"
+   ],
+   [
+    "Diligence",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Who does what?",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Say it clearly",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Is it good?",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2,
+     3
+    ],
+    "pk": [
+     2,
+     3
+    ],
+    "tag": [
+     3,
+     "My name on it",
+     ""
+    ]
+   }
+  ]
+ }
+}

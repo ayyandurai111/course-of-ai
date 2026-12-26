@@ -1,0 +1,17 @@
+[
+  {
+    "id": "developer",
+    "name": "Developer",
+    "sort": 1
+  },
+  {
+    "id": "professional",
+    "name": "Professional",
+    "sort": 2
+  },
+  {
+    "id": "ml-dl-engineer",
+    "name": "ML & DL Engineer",
+    "sort": 3
+  }
+]

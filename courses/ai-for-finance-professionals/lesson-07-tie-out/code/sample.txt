@@ -1,0 +1,19 @@
+SAMPLE SOURCES (made up). Entity: Nila Traders. Currency: INR. Units: rupees. Period: November.
+
+--- ledger-export (posted actuals, newest) ---
+Product sales: 4850000
+Services: 620000
+Total revenue: 5470000
+Note: includes invoice INV-9001, services 150000, dated 29 Nov, posted 6 Dec.
+
+--- model-summary (built 3 Dec) ---
+Product sales: 4850000
+Services: 470000
+Total revenue: 5320000
+
+--- board-memo-text ---
+"November revenue was 5320000. Product sales were 4580000 and services 470000.
+We expect H2 product revenue of 29000000."
+
+--- approved-forecast ---
+Version 3: H2 product revenue 31500000. (Version 2 said 29000000.)

@@ -1,0 +1,185 @@
+{
+ "t": "Loading documents",
+ "sub": "Garbage in, garbage out.",
+ "N": {
+  "0": [
+   80,
+   60,
+   "q",
+   "Files",
+   "blue"
+  ],
+  "1": [
+   227,
+   130,
+   "r",
+   "Reader",
+   "yel"
+  ],
+  "2": [
+   373,
+   200,
+   "m",
+   "Clean",
+   "org"
+  ],
+  "3": [
+   520,
+   270,
+   "a",
+   "Items",
+   "pur"
+  ]
+ },
+ "E": {
+  "12": [
+   "1",
+   "2"
+  ],
+  "23": [
+   "2",
+   "3"
+  ],
+  "01": [
+   "0",
+   "1"
+  ]
+ },
+ "S": [
+  {
+   "t": "A messy web page",
+   "p": "The page holds the real policy, but also menus and a footer.",
+   "on": [
+    "0",
+    "0"
+   ],
+   "ed": [],
+   "pk": [
+    "0",
+    "0"
+   ],
+   "bub": [
+    "0",
+    "Home | Products | © 2020",
+    "bad"
+   ],
+   "m": [
+    "Web page",
+    "—",
+    "High"
+   ],
+   "src": "The app searched the menu and the footer"
+  },
+  {
+   "t": "Pick a reader",
+   "p": "Web pages lose scripts, menus and footers. PDFs are read page by page.",
+   "on": [
+    "0",
+    "1"
+   ],
+   "ed": [
+    "01"
+   ],
+   "pk": [
+    "0",
+    "1"
+   ],
+   "bub": [
+    "1",
+    "returns.html, guide.pdf",
+    ""
+   ],
+   "m": [
+    "HTML",
+    "Reading",
+    "High"
+   ],
+   "src": "Pick a reader for each type"
+  },
+  {
+   "t": "Clean the text",
+   "p": "Extra spaces and blank lines are removed.",
+   "on": [
+    "1",
+    "2"
+   ],
+   "ed": [
+    "12"
+   ],
+   "pk": [
+    "1",
+    "2"
+   ],
+   "bub": [
+    "2",
+    "Visible text only",
+    ""
+   ],
+   "m": [
+    "Text",
+    "Cleaning",
+    "Low"
+   ],
+   "src": "remove extra spaces and blank lines"
+  },
+  {
+   "t": "Remember the source",
+   "p": "Every item keeps its file and page, so answers can point back.",
+   "on": [
+    "2",
+    "3"
+   ],
+   "ed": [
+    "23"
+   ],
+   "pk": [
+    "2",
+    "3"
+   ],
+   "bub": [
+    "3",
+    "source + page",
+    "good"
+   ],
+   "m": [
+    "Text",
+    "Items",
+    "None"
+   ],
+   "src": "Attach the file name and the page"
+  }
+ ],
+ "Q": [
+  {
+   "q": "A scanned PDF gives an empty page. Why?",
+   "o": [
+    "It is a picture of text",
+    "The file is too big",
+    "It has no file name"
+   ],
+   "ok": 0,
+   "why": "Right. There is no text inside to read."
+  },
+  {
+   "q": "Why keep source and page?",
+   "o": [
+    "To make files smaller",
+    "So answers can say where they came from",
+    "To remove menus"
+   ],
+   "ok": 1,
+   "why": "Right."
+  }
+ ],
+ "min": 6,
+ "ml": [
+  "Source",
+  "Output",
+  "Noise"
+ ],
+ "learn": [
+  "Pick a reader",
+  "Clean the text",
+  "Remember the source"
+ ]
+}

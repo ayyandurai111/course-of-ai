@@ -1,0 +1,483 @@
+{
+  "t": "Skills",
+  "sub": "Know-how in small folders, loaded only when a task matches.",
+  "min": 7,
+  "ml": [
+    "Label",
+    "Body",
+    "Files"
+  ],
+  "N": {
+    "l": [
+      75,
+      70,
+      "p",
+      "Labels",
+      "yel"
+    ],
+    "a": [
+      290,
+      70,
+      "m",
+      "Agent",
+      "pur"
+    ],
+    "s": [
+      505,
+      70,
+      "d",
+      "SKILL.md",
+      "org"
+    ],
+    "f": [
+      505,
+      250,
+      "o",
+      "Extra files",
+      "blue"
+    ]
+  },
+  "E": {
+    "e1": [
+      "l",
+      "a"
+    ],
+    "e2": [
+      "a",
+      "s"
+    ],
+    "e3": [
+      "s",
+      "f"
+    ]
+  },
+  "S": [
+    {
+      "t": "The prompt that became a book",
+      "p": "Every call carried forty pages, even for a simple question.",
+      "on": [
+        "a"
+      ],
+      "ed": [],
+      "pk": [
+        "a",
+        "a"
+      ],
+      "bub": [
+        "a",
+        "Forty pages, every call",
+        "bad"
+      ],
+      "m": [
+        "Huge",
+        "—",
+        "—"
+      ],
+      "src": "Every single call now carries all forty pages",
+      "d": "After two months her system prompt is forty pages long. Every single call now carries all forty pages, even for a simple question. The agent is slower and costs more, and it sometimes uses the wrong rules because everything is mixed together.",
+      "dsrc": [
+        "After two months her system prompt is forty pages long.",
+        "Every single call now carries all forty pages",
+        "The agent is slower and costs more."
+      ],
+      "deep": [
+        {
+          "h": "How the prompt grew",
+          "p": "She adds reports, code review, release notes, emails and spreadsheets one at a time. After two months the prompt is forty pages long.",
+          "src": [
+            "After two months her system prompt is forty pages long"
+          ]
+        },
+        {
+          "h": "What goes wrong",
+          "p": "Every call carries all of it. The agent is slower, costs more, and may use release-note rules while reviewing code.",
+          "src": [
+            "The agent is slower and costs more",
+            "because everything is mixed together"
+          ]
+        },
+        {
+          "h": "The fix",
+          "p": "Put each job in its own folder with a one-line label. The agent always sees the labels and opens a folder only when the job matches.",
+          "src": [
+            "She fixes it by putting each job in its own folder, with a one-line label",
+            "It opens a folder only when the job matches"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Layer 1: the label",
+      "p": "Only each name and description is always visible.",
+      "on": [
+        "l",
+        "a"
+      ],
+      "ed": [
+        "e1"
+      ],
+      "pk": [
+        "l",
+        "a"
+      ],
+      "bub": [
+        "a",
+        "Sees name and description",
+        "good"
+      ],
+      "m": [
+        "Seen",
+        "—",
+        "—"
+      ],
+      "src": "At the start, the agent sees only each skill's name and description",
+      "d": "At the start, the agent sees only each skill's name and description. The open standard puts this at roughly 100 tokens per skill, so fifty skills cost a few thousand tokens, not forty pages.",
+      "dsrc": [
+        "At the start, the agent sees only each skill's name and description.",
+        "The open standard puts this at roughly 100 tokens per skill. Fifty skills cost a few thousand tokens, not forty pages."
+      ],
+      "deep": [
+        {
+          "h": "What a skill is",
+          "p": "A skill is a folder with a SKILL.md file. The file starts with a short header holding a name and a description, followed by instructions in plain text. The folder can also hold notes, templates or small scripts that the instructions mention.",
+          "code": "reports/\n  SKILL.md\n  template.md\n\n---\nname: weekly-report\ndescription: Write the weekly status report. Use when the user asks for a report, summary or status update.\n---\nRead the notes folder. Fill in template.md. Keep it under one page.",
+          "after": "The header is what the agent always sees. The rest is loaded only when the skill is needed. That split is the whole design, and the next section shows why it saves so much."
+        },
+        {
+          "h": "The first layer",
+          "p": "Only names and descriptions load at the start. The standard puts this near one hundred tokens per skill, so many skills stay cheap.",
+          "src": [
+            "Fifty skills cost a few thousand tokens, not forty pages"
+          ]
+        },
+        {
+          "h": "Name rules",
+          "li": [
+            "Lowercase letters, numbers and hyphens only.",
+            "No hyphen at the start or end, and no two in a row.",
+            "It must match the folder name."
+          ],
+          "src": [
+            "uses only lowercase letters, numbers and hyphens",
+            "must be the same as the folder name"
+          ]
+        },
+        {
+          "h": "Where it came from",
+          "p": "Anthropic introduced Agent Skills and later published the format as an open standard, so other agents can use the same folders.",
+          "src": [
+            "published the format as an open standard, so other agents can use the same folders"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Layer 2: the instructions",
+      "p": "A matching task loads the whole SKILL.md.",
+      "on": [
+        "a",
+        "s"
+      ],
+      "ed": [
+        "e2"
+      ],
+      "pk": [
+        "a",
+        "s"
+      ],
+      "bub": [
+        "s",
+        "Loaded only when matched",
+        "good"
+      ],
+      "m": [
+        "Seen",
+        "Loaded",
+        "—"
+      ],
+      "src": "When the agent decides a task matches a skill, it loads the whole SKILL.md",
+      "d": "When the agent decides a task matches a skill, it loads the whole SKILL.md. The standard suggests keeping it under 5,000 tokens, and under 500 lines.",
+      "dsrc": [
+        "When the agent decides a task matches a skill, it loads the whole SKILL.md.",
+        "The standard suggests keeping it under 5,000 tokens, and under 500 lines."
+      ],
+      "deep": [
+        {
+          "h": "The second layer",
+          "p": "A matching task loads the whole file. The standard suggests keeping it short, under five thousand tokens.",
+          "src": [
+            "The standard suggests keeping it under 5,000 tokens"
+          ]
+        },
+        {
+          "h": "How a loader works",
+          "p": "The loader does three small things. It scans a skills folder at startup. For each folder it reads only the header and checks that the name and description are there. Then it puts one short line per skill into the system prompt. The full instructions are read later, only when the model picks that skill.",
+          "code": "def load_labels(skills_dir):\n    labels = []\n    for folder in Path(skills_dir).iterdir():\n        text = (folder / \"SKILL.md\").read_text()\n        header = parse_header(text)            # name + description only\n        labels.append(f\"- {header['name']}: {header['description']}\")\n    return \"\\n\".join(labels)",
+          "after": "The folder path is a setting, so tests can point at a test folder. Checking the header at load time catches a broken skill early, with a clear error, instead of in the middle of a task."
+        },
+        {
+          "h": "Trusted on purpose",
+          "p": "Skill text is instructions that the person installed, so it is not wrapped as untrusted data. The cost is that a bad skill can steer the agent.",
+          "src": [
+            "A skill is different: it is instructions, and the person installed it on purpose",
+            "a bad skill can steer the agent the way a bad system prompt can"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Layer 3: extra files",
+      "p": "A format guide loads only when the instructions reach it.",
+      "on": [
+        "s",
+        "f"
+      ],
+      "ed": [
+        "e3"
+      ],
+      "pk": [
+        "s",
+        "f"
+      ],
+      "bub": [
+        "f",
+        "Loaded at that point",
+        "good"
+      ],
+      "m": [
+        "Seen",
+        "Loaded",
+        "Loaded"
+      ],
+      "src": "If the instructions point to another file, such as a format guide, the agent loads that only when it reaches that point",
+      "d": "If the instructions point to another file, such as a format guide, the agent loads that only when it reaches that point. An agent that can run code can even use a script without reading it into its context at all.",
+      "dsrc": [
+        "If the instructions point to another file, such as a format guide, the agent loads that only when it reaches that point.",
+        "an agent that can run code can use a script without reading it into its context at all"
+      ],
+      "deep": [
+        {
+          "h": "The third layer",
+          "p": "Extra files load only when the instructions reach them.",
+          "src": [
+            "an agent that can run code can use a script without reading it into its context at all"
+          ]
+        },
+        {
+          "h": "Keep the main file short",
+          "p": "Add many lines to a skill body and watch the token count. Move detail into other files.",
+          "src": [
+            "keep the main file short and move detail into other files"
+          ]
+        },
+        {
+          "h": "Run it",
+          "li": [
+            "The first request should load report-writing and its format file.",
+            "The second should load find-todos.",
+            "The third should load no skill."
+          ],
+          "ordered": true,
+          "src": [
+            "The third should load no skill at all, because none matches"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "The description decides",
+      "p": "It must say what the skill does and when to use it.",
+      "on": [
+        "l"
+      ],
+      "ed": [],
+      "pk": [
+        "l",
+        "l"
+      ],
+      "bub": [
+        "l",
+        "What + when to use it",
+        "good"
+      ],
+      "m": [
+        "Decides",
+        "—",
+        "—"
+      ],
+      "src": "The agent reads only the description to decide whether to load the skill",
+      "d": "The agent reads only the description to decide whether to load the skill. So the description must say what the skill does and when to use it. A good one even says what the skill is not for.",
+      "dsrc": [
+        "The agent reads only the description to decide whether to load the skill.",
+        "So it must say two things: what the skill does, and when to use it.",
+        "The good one even says what it is not for."
+      ],
+      "deep": [
+        {
+          "h": "The most important line",
+          "p": "A good one can also say what it is not for.",
+          "src": [
+            "it is the most important line you will write",
+            "The good one even says what it is not for"
+          ]
+        },
+        {
+          "h": "Poor and good",
+          "li": [
+            "Poor: helps with reports.",
+            "Good: writes a short status report about files in a folder, for summaries or status updates, not quick questions."
+          ],
+          "src": [
+            "The poor one cannot tell the agent when to load it, or when not to"
+          ]
+        },
+        {
+          "h": "Ways it fails",
+          "li": [
+            "A vague description never triggers.",
+            "Two similar descriptions make the choice a coin flip.",
+            "A bad name gets the skill skipped, with an error message."
+          ],
+          "src": [
+            "they never trigger, because the description does not say when",
+            "Overlapping descriptions make the choice a coin flip"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Know-how on the shelf",
+      "p": "A skill sits unused until a job needs it.",
+      "on": [
+        "s"
+      ],
+      "ed": [],
+      "pk": [
+        "s",
+        "s"
+      ],
+      "bub": [
+        "s",
+        "On the shelf until needed",
+        ""
+      ],
+      "m": [
+        "Light",
+        "Waiting",
+        "—"
+      ],
+      "src": "A skill is know-how: instructions and resources for one kind of job, which sit on the shelf until needed",
+      "d": "A skill is know-how: instructions and resources for one kind of job, which sit on the shelf until needed. It is not a seventh part of the harness, but a way to manage context and tools.",
+      "dsrc": [
+        "A skill is know-how: instructions and resources for one kind of job, which sit on the shelf until needed.",
+        "A skill is not a seventh part of the harness."
+      ],
+      "deep": [
+        {
+          "h": "Skill or something else",
+          "li": [
+            "Needed on every call: system prompt.",
+            "One-time instruction: the goal.",
+            "A fact about what happened: memory.",
+            "A new action: a tool.",
+            "Repeated know-how for some jobs: a skill."
+          ],
+          "src": [
+            "A rule the agent needs on every single call belongs in the system prompt",
+            "A new action belongs in a tool"
+          ]
+        },
+        {
+          "h": "Not a new part",
+          "p": "Skills manage two parts you already have: context and tools.",
+          "src": [
+            "It is a way to manage two parts you already have"
+          ]
+        },
+        {
+          "h": "Do you need it yet?",
+          "p": "With one or two jobs, a longer system prompt is simpler. Move to skills when it starts to hurt.",
+          "src": [
+            "you can move to skills when it starts to hurt"
+          ]
+        },
+        {
+          "h": "What comes next",
+          "p": "Skills in Practice covers writing skills that trigger well, testing them and stopping bad ones.",
+          "src": [
+            "how do you test it, and how do you stop a bad one from doing harm?"
+          ]
+        }
+      ]
+    }
+  ],
+  "learn": [
+    "Why a forty-page prompt hurts",
+    "Three layers of loading",
+    "The description decides"
+  ],
+  "Q": [
+    {
+      "q": "What does the agent see before it loads a skill?",
+      "o": [
+        "Only its name and description",
+        "The whole SKILL.md",
+        "All extra files"
+      ],
+      "ok": 0,
+      "why": "Right. That is layer one of progressive disclosure."
+    },
+    {
+      "q": "A skill never triggers. Where is the usual fault?",
+      "o": [
+        "The description does not say when to use it",
+        "The model is too small",
+        "The folder is too big"
+      ],
+      "ok": 0,
+      "why": "Right. The agent decides from the description alone."
+    },
+    {
+      "q": "What must a skill's description say?",
+      "o": [
+        "Only its name",
+        "How many lines it has",
+        "What the skill does and when to use it"
+      ],
+      "ok": 2,
+      "why": "Right. The agent reads only the description, so it must say what the skill does and when to use it."
+    },
+    {
+      "q": "When does the agent load a skill's extra file?",
+      "o": [
+        "Only when the instructions reach it",
+        "At the start of every call",
+        "Never"
+      ],
+      "ok": 0,
+      "why": "Right. The agent loads it only when it reaches that point."
+    }
+  ],
+  "terms": [
+    {
+      "w": "Skill",
+      "d": "A folder with a file called SKILL.md: a short header with a name and a description, then the instructions.",
+      "src": "A skill is a folder with a file called SKILL.md."
+    },
+    {
+      "w": "Progressive disclosure",
+      "d": "Loading a skill in layers: the label first, then the instructions, then extra files only when needed.",
+      "src": "The idea that makes skills work is loading in layers, called progressive disclosure."
+    },
+    {
+      "w": "Description",
+      "d": "What the skill does and when to use it. The agent reads only this to decide whether to load the skill.",
+      "src": "it is the most important line you will write"
+    },
+    {
+      "w": "Name",
+      "d": "At most 64 characters, lowercase letters, numbers and hyphens, and the same as the folder name.",
+      "src": "must be the same as the folder name"
+    }
+  ]
+}

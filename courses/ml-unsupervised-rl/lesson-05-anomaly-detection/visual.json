@@ -1,0 +1,647 @@
+{
+ "t": "Anomaly Detection",
+ "sub": "Finding the unusual row",
+ "min": 12,
+ "learn": [
+  "Normal behaviour",
+  "z-score",
+  "Density"
+ ],
+ "ml": [
+  "Mean",
+  "Score",
+  "Alert"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "d",
+   "Data",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "a",
+   "Distance",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "o",
+   "Density",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "q",
+   "Threshold",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "star",
+   "Used",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "a",
+   "Calculate",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "What an anomaly is",
+   "p": "An anomaly is a value that does not look like the rest.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "One value stands out",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "An anomaly is a value that does not look like the rest.",
+   "viz": {
+    "k": "scatter",
+    "xl": "Request number",
+    "yl": "Response time (ms)",
+    "x": [
+     0,
+     7
+    ],
+    "y": [
+     80,
+     180
+    ],
+    "pts": [
+     [
+      1,
+      100
+     ],
+     [
+      2,
+      102
+     ],
+     [
+      3,
+      98
+     ],
+     [
+      4,
+      101
+     ],
+     [
+      5,
+      99
+     ],
+     [
+      6,
+      160
+     ]
+    ]
+   },
+   "deep": [
+    {
+     "h": "What an anomaly is",
+     "p": "An anomaly is a value that does not look like the rest. A server usually answers in 100, 102, 98, 101 and 99 milliseconds, and then one request takes 160. Anomalies are rare, so we often have too few labelled examples to train a normal classifier."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "Distance from normal",
+   "p": "The z-score counts how many standard deviations a value is from the mean of normal data.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Alert beyond 3",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "The z-score counts how many standard deviations a value is from the mean of normal data.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "101",
+      "v": [
+       {
+        "n": "z-score",
+        "v": 0.71,
+        "c": "good"
+       }
+      ]
+     },
+     {
+      "l": "103",
+      "v": [
+       {
+        "n": "z-score",
+        "v": 2.12,
+        "c": "pred"
+       }
+      ]
+     },
+     {
+      "l": "160",
+      "v": [
+       {
+        "n": "z-score",
+        "v": 42.43,
+        "c": "bad"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Distance from normal",
+     "p": "The z-score counts how many standard deviations a value is from the mean of normal data. Standard deviation is the typical distance of values from their mean. Here a value with a z-score beyond 3 raises an alert."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "Density",
+   "p": "A second idea is density: how close a point is to its neighbours.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Empty area is unusual",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A second idea is density: how close a point is to its neighbours.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "101",
+      "l": [
+       "near 100 and 102"
+      ],
+      "a": "Dense: normal",
+      "c": "yel"
+     },
+     {
+      "h": "160",
+      "l": [
+       "near 102 and 101"
+      ],
+      "a": "Empty: unusual",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Density",
+     "p": "A second idea is density: how close a point is to its neighbours. A point with far neighbours is in an empty area. Local Outlier Factor compares this density with the density around the neighbours, and Isolation Forest isolates unusual points with fewer random splits."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "The threshold is a trade",
+   "p": "A low threshold catches more problems but raises more false alarms.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "Alarms against misses",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A low threshold catches more problems but raises more false alarms.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Low threshold",
+      "l": [
+       "More alerts",
+       "More false alarms"
+      ],
+      "a": "Cheap checks",
+      "c": "yel"
+     },
+     {
+      "h": "High threshold",
+      "l": [
+       "Fewer alerts",
+       "More misses"
+      ],
+      "a": "Costly checks",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "The threshold is a trade",
+     "p": "A low threshold catches more problems but raises more false alarms. Choose it using past incidents and how much checking the team can do."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "Anomaly detection is used for card fraud, machine faults and server monitoring.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "Fraud and faults",
+    ""
+   ],
+   "m": [
+    "100",
+    "42.43",
+    "yes"
+   ],
+   "src": "Anomaly detection is used for card fraud, machine faults and server monitoring.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "New value",
+     "Score it",
+     "Compare to threshold",
+     "Alert a person"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "Anomaly detection is used for card fraud, machine faults and server monitoring."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Mean and standard deviation",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "100",
+    "42.43",
+    "yes"
+   ],
+   "src": "Mean = (100 + 102 + 98 + 101 + 99) ÷ 5 = 500 ÷ 5 = 100",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Normal data",
+      "cols": [
+       "x",
+       "x − μ",
+       "squared"
+      ],
+      "rows": [
+       [
+        100,
+        0,
+        0
+       ],
+       [
+        102,
+        2,
+        4
+       ],
+       [
+        98,
+        -2,
+        4
+       ],
+       [
+        101,
+        1,
+        1
+       ],
+       [
+        99,
+        -1,
+        1
+       ]
+      ],
+      "foot": "variance = 10 ÷ 5 = 2"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Mean and standard deviation",
+     "li": [
+      "Mean = (100 + 102 + 98 + 101 + 99) ÷ 5 = 500 ÷ 5 = 100",
+      "Squared gaps: 0, 4, 4, 1, 1, and their sum is 10",
+      "Variance = 10 ÷ 5 = 2 and σ = √2 = 1.41"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Score new values",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "100",
+    "42.43",
+    "yes"
+   ],
+   "src": "For 101: 1 ÷ 1.41 = 0.71",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Scores",
+      "cols": [
+       "x",
+       "z",
+       "alert"
+      ],
+      "rows": [
+       [
+        101,
+        "0.71",
+        "no"
+       ],
+       [
+        103,
+        "2.12",
+        "no"
+       ],
+       [
+        160,
+        "42.43",
+        "yes"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Score new values",
+     "li": [
+      "For 101: 1 ÷ 1.41 = 0.71",
+      "For 103: 3 ÷ 1.41 = 2.12, below 3",
+      "For 160: 60 ÷ 1.41 = 42.43, far above 3",
+      "Using the two nearest normal values, 160 is 58 and 59 away, average 58.5"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The formula",
+   "p": "Subtract the mean, drop the sign and divide by the standard deviation.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "One line, same steps",
+    ""
+   ],
+   "m": [
+    "100",
+    "42.43",
+    "yes"
+   ],
+   "src": "z = |x − μ| ÷ σ.",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "z",
+      "rhs": "|x − μ| ÷ σ"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "z = z-score. How unusual x is. For 160 it is 42.43.",
+      "x = observed value. The new response time, 160.",
+      "μ = mean. Mean of normal data, 100.",
+      "σ = standard deviation. Typical distance from the mean, 1.41.",
+      "| | = absolute value. Keeps the size and drops the sign."
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Subtract the mean, drop the sign and divide by the standard deviation."
+    }
+   ]
+  },
+  {
+   "t": "Formula explanation",
+   "p": "One line for each symbol, with the lesson numbers.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Open each symbol",
+    ""
+   ],
+   "m": [
+    "100",
+    "42.43",
+    "yes"
+   ],
+   "src": "z = z-score (read as: zee).",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "z",
+      "n": "z-score",
+      "r": "zee",
+      "d": "How many standard deviations a value is from the mean. The value 160 has z = 42.43, so it is extremely unusual"
+     },
+     {
+      "s": "x",
+      "n": "observed value",
+      "d": "The new response time we are checking. Here x = 160"
+     },
+     {
+      "s": "μ",
+      "n": "mean",
+      "r": "mu",
+      "d": "The average of the normal data: (100 + 102 + 98 + 101 + 99) ÷ 5 = 100"
+     },
+     {
+      "s": "σ",
+      "n": "standard deviation",
+      "r": "sigma",
+      "d": "The typical distance from the mean. √2 = 1.41"
+     },
+     {
+      "s": "| |",
+      "n": "absolute value",
+      "d": "Keeps the size of a number and drops its sign, so a value too low counts like one too high. |98 − 100| = 2"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "z = z-score (read as: zee). How many standard deviations a value is from the mean. The value 160 has z = 42.43, so it is extremely unusual",
+      "x = observed value. The new response time we are checking. Here x = 160",
+      "μ = mean (read as: mu). The average of the normal data: (100 + 102 + 98 + 101 + 99) ÷ 5 = 100",
+      "σ = standard deviation (read as: sigma). The typical distance from the mean. √2 = 1.41",
+      "| | = absolute value. Keeps the size of a number and drops its sign, so a value too low counts like one too high. |98 − 100| = 2"
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Subtract the mean, drop the sign and divide by the standard deviation."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Mean 100, standard deviation 1.41. What is the z-score of 103?",
+   "o": [
+    "3",
+    "2.12",
+    "103",
+    "0.47"
+   ],
+   "ok": 1,
+   "why": "3 divided by 1.41 is 2.12."
+  },
+  {
+   "q": "What happens if the threshold is lowered?",
+   "o": [
+    "The mean changes",
+    "Fewer alerts",
+    "More alerts",
+    "No change"
+   ],
+   "ok": 2,
+   "why": "More values cross a lower line."
+  },
+  {
+   "q": "Why compute the mean from normal data only?",
+   "o": [
+    "It removes rows",
+    "It adds labels",
+    "It is faster",
+    "The anomaly would pull the mean and spread"
+   ],
+   "ok": 3,
+   "why": "Outliers inflate the spread and hide themselves."
+  }
+ ]
+}

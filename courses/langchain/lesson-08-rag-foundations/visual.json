@@ -1,0 +1,358 @@
+{
+  "t": "RAG foundations",
+  "sub": "Load, split, embed, store, then search.",
+  "min": 6,
+  "ml": [
+    "Step",
+    "At",
+    "Status"
+  ],
+  "N": {
+    "a": [
+      80,
+      80,
+      "d",
+      "Documents",
+      "blue"
+    ],
+    "b": [
+      300,
+      80,
+      "o",
+      "Chunks",
+      "pur"
+    ],
+    "c": [
+      520,
+      80,
+      "m",
+      "Embedder",
+      "org"
+    ],
+    "d": [
+      300,
+      250,
+      "r",
+      "Vector store",
+      "acc2"
+    ]
+  },
+  "E": {
+    "e1": [
+      "a",
+      "b"
+    ],
+    "e2": [
+      "b",
+      "c"
+    ],
+    "e3": [
+      "c",
+      "d"
+    ]
+  },
+  "S": [
+    {
+      "t": "Split",
+      "p": "Long documents are cut into chunks.",
+      "on": [
+        "a",
+        "b"
+      ],
+      "ed": [
+        "e1"
+      ],
+      "pk": [
+        "a",
+        "b"
+      ],
+      "bub": [
+        "b",
+        "Smaller pieces",
+        ""
+      ],
+      "m": [
+        "Split",
+        "Chunks",
+        "Running"
+      ],
+      "src": "So we cut it into **chunks**",
+      "d": "A whole document is a poor search unit: it is long and about many things, so we cut it into chunks. Too-big chunks mix topics and waste the prompt.",
+      "dsrc": [
+        "A whole document is a poor search unit: it is long and about many things. So we cut it into chunks.",
+        "Too-big chunks mix topics and waste the prompt."
+      ],
+      "deep": [
+        {
+          "h": "Why RAG",
+          "p": "A customer asks about returning a tent. The model never saw the shop rules, so it invents an answer. Pasting every document is slow and costly. RAG retrieves only the passages that matter.",
+          "src": [
+            "your program **retrieves** the few passages that matter"
+          ]
+        },
+        {
+          "h": "Load first: what a Document is",
+          "p": "Every RAG system starts with documents turned into a common shape. In LangChain a Document has two parts: page_content, which is the text, and metadata, a dictionary that travels with the text. The metadata is what lets an answer name its source later.",
+          "code": "from langchain_core.documents import Document\nfrom pathlib import Path\n\ndocs = [\n    Document(page_content=p.read_text(), metadata={\"source\": p.name})\n    for p in Path(\"docs\").glob(\"*.md\")\n]\n\n# after splitting, every chunk keeps its source:\n# Document(page_content=\"Shipping takes 3 to 5 days...\", metadata={\"source\": \"shipping.md\"})",
+          "after": "Plain files are easy to read yourself, so for text and markdown you do not need a special loader. Loaders exist for PDFs, web pages and many other sources, and they all return the same Document shape."
+        },
+        {
+          "h": "Splitter settings",
+          "li": [
+            "chunk_size: the longest chunk, counted in characters by default",
+            "chunk_overlap: text shared by neighbours, so a cut sentence is not lost",
+            "add_start_index: records the position in the file",
+            "separators: what to cut at, biggest first"
+          ],
+          "src": [
+            "The longest chunk"
+          ]
+        },
+        {
+          "h": "Pick a good size",
+          "p": "The splitter tries big separators first, so paragraphs stay together. Small chunks lose context.",
+          "src": [
+            "Too-small chunks lose context",
+            "Too-big chunks mix topics and waste the prompt"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Embed",
+      "p": "Each chunk becomes a vector.",
+      "on": [
+        "b",
+        "c"
+      ],
+      "ed": [
+        "e2"
+      ],
+      "pk": [
+        "b",
+        "c"
+      ],
+      "bub": [
+        "c",
+        "Meaning as numbers",
+        ""
+      ],
+      "m": [
+        "Embed",
+        "Embedder",
+        "Running"
+      ],
+      "src": "turns a text into a list of numbers",
+      "d": "An embedding model turns a text into a list of numbers, a vector, so that texts with similar meaning sit close together. Send back a tent and return a camping shelter get nearby vectors even though they share no words.",
+      "dsrc": [
+        "turns a text into a list of numbers, a vector, in a way that puts texts with similar meaning close together",
+        "get nearby vectors even though they share no words"
+      ],
+      "deep": [
+        {
+          "h": "Meaning as numbers",
+          "p": "Texts with similar meaning get nearby vectors, even with no shared words.",
+          "src": [
+            "puts texts with similar meaning close together"
+          ]
+        },
+        {
+          "h": "Two methods",
+          "li": [
+            "embed_documents: one vector for each chunk",
+            "embed_query: one vector for the question",
+            "truncate END cuts a too-long text instead of raising an error"
+          ],
+          "src": [
+            "returns one vector per text",
+            "Without it, a too-long text raises an error"
+          ]
+        },
+        {
+          "h": "See it work",
+          "p": "Ask about giving back a camping shelter. Check whether search still finds the tent chunk.",
+          "src": [
+            "Does it still find the tent chunk"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Store",
+      "p": "Store the vectors, then search them.",
+      "on": [
+        "c",
+        "d"
+      ],
+      "ed": [
+        "e3"
+      ],
+      "pk": [
+        "c",
+        "d"
+      ],
+      "bub": [
+        "d",
+        "Searchable",
+        ""
+      ],
+      "m": [
+        "Store",
+        "Vector store",
+        "Running"
+      ],
+      "src": "load, split, embed, store",
+      "d": "Building the searchable collection takes four steps: load, split, embed, store. A vector store keeps the chunks with their vectors and finds the closest ones.",
+      "dsrc": [
+        "Building the searchable collection takes four steps: load, split, embed, store.",
+        "A vector store keeps the chunks with their vectors and finds the closest ones."
+      ],
+      "deep": [
+        {
+          "h": "The vector store",
+          "li": [
+            "add_documents embeds and saves chunks",
+            "similarity_search returns the closest k",
+            "similarity_search_with_score adds a score, where higher is closer",
+            "dump and load keep the index in a file"
+          ],
+          "src": [
+            "keeps the chunks with their vectors and finds the closest ones",
+            "higher is closer"
+          ]
+        },
+        {
+          "h": "Ingest once, search many times",
+          "p": "Turning text into vectors, called embedding, costs time and model calls. So split the work into two programs. An ingest program reads the documents, splits them, embeds the chunks and saves the index to disk. A search program loads that saved index and answers questions. You run ingest again only when the documents change.",
+          "code": "# ingest, run once\nchunks = splitter.split_documents(docs)\nstore = InMemoryVectorStore.from_documents(chunks, embeddings)\nstore.dump(\"data/index/store.json\")\n\n# search, run as often as you like\nstore = InMemoryVectorStore.load(\"data/index/store.json\", embeddings)\nstore.similarity_search(\"How long does shipping take?\", k=3)",
+          "after": "If you ever change the embedding model, rebuild the index. Vectors from two different models cannot be compared with each other."
+        },
+        {
+          "h": "One honest limit",
+          "p": "Ask a tent shop about kayaks and you still get three chunks, only with lower scores. A program must tell good results from poor ones.",
+          "src": [
+            "A search always returns the closest chunks, even when nothing close exists"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Mixed models",
+      "p": "Questions and chunks need the same model.",
+      "on": [
+        "c"
+      ],
+      "ed": [],
+      "pk": [
+        "c",
+        "c"
+      ],
+      "bub": [
+        "c",
+        "Do not mix",
+        "bad"
+      ],
+      "m": [
+        "Mixed models",
+        "Embedder",
+        "Watch out"
+      ],
+      "src": "must be embedded with the **same model**",
+      "d": "The chunks and the question must be embedded with the same model. A vector from one model has no meaning in another model's space.",
+      "dsrc": [
+        "the chunks and the question must be embedded with the same model",
+        "A vector from one model has no meaning in another model's space, so the distance between them is nonsense."
+      ],
+      "deep": [
+        {
+          "h": "Keep one interface",
+          "p": "Other vector stores follow the same interface, so you can change the store later without rewriting the rest.",
+          "src": [
+            "so you can change store later without rewriting the rest"
+          ]
+        },
+        {
+          "h": "Try chunk size",
+          "p": "Set CHUNK_SIZE to 80, ingest again and look for cut sentences. Then set it back to 300 and ingest again.",
+          "src": [
+            "are sentences cut in the middle"
+          ]
+        }
+      ]
+    }
+  ],
+  "learn": [
+    "Split",
+    "Embed",
+    "Store"
+  ],
+  "Q": [
+    {
+      "q": "Which models must match?",
+      "o": [
+        "The chat model and the splitter",
+        "The ones embedding chunks and questions",
+        "None of them"
+      ],
+      "ok": 1,
+      "why": "Right. The ones embedding chunks and questions."
+    },
+    {
+      "q": "Why split documents into chunks?",
+      "o": [
+        "A whole document is a poor search unit",
+        "Models cannot read files named md",
+        "To delete old text"
+      ],
+      "ok": 0,
+      "why": "Right. A whole document is a poor search unit."
+    },
+    {
+      "q": "What does an embedding model turn a text into?",
+      "o": [
+        "A longer paragraph",
+        "A tool call",
+        "A vector"
+      ],
+      "ok": 2,
+      "why": "Right. It turns a text into a list of numbers, a vector."
+    },
+    {
+      "q": "Why does a search always return results?",
+      "o": [
+        "It returns the closest chunks even when nothing close exists",
+        "The store is always empty",
+        "It never checks scores"
+      ],
+      "ok": 0,
+      "why": "Right. A search always returns the closest chunks, even when nothing close exists."
+    }
+  ],
+  "terms": [
+    {
+      "w": "RAG",
+      "d": "Retrieval-augmented generation: before the model answers, retrieve the few passages that matter and put only those in the prompt.",
+      "src": "Before the model answers, your program retrieves the few passages that matter and puts only those in the prompt."
+    },
+    {
+      "w": "Chunk",
+      "d": "A piece of a document, cut so it is a better search unit.",
+      "src": "So we cut it into chunks"
+    },
+    {
+      "w": "Embedding",
+      "d": "A list of numbers, a vector, that puts texts with similar meaning close together.",
+      "src": "turns a text into a list of numbers, a vector"
+    },
+    {
+      "w": "Vector store",
+      "d": "Keeps the chunks with their vectors and finds the closest ones.",
+      "src": "A vector store keeps the chunks with their vectors and finds the closest ones."
+    },
+    {
+      "w": "Document",
+      "d": "LangChain's object for text. It has page_content (the text) and metadata.",
+      "src": "It has two fields: page_content (the text) and metadata"
+    }
+  ]
+}

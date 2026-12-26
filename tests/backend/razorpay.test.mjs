@@ -12,10 +12,14 @@ import {
 } from "../../server/razorpay.ts";
 
 const SECRET = "test_key_secret";
-const sign = (secret, text) => createHmac("sha256", secret).update(text).digest("hex");
+const sign = (secret, text) =>
+  createHmac("sha256", secret).update(text).digest("hex");
 
 test("hmacHex matches Node's own HMAC", async () => {
-  assert.equal(await hmacHex(SECRET, "order_ABC123|pay_XYZ789"), sign(SECRET, "order_ABC123|pay_XYZ789"));
+  assert.equal(
+    await hmacHex(SECRET, "order_ABC123|pay_XYZ789"),
+    sign(SECRET, "order_ABC123|pay_XYZ789"),
+  );
 });
 
 test("safeEqual", () => {
@@ -27,20 +31,43 @@ test("safeEqual", () => {
 
 test("a real checkout signature passes", async () => {
   const sig = sign(SECRET, "order_ABC123|pay_XYZ789");
-  assert.equal(await verifyCheckoutSignature("order_ABC123", "pay_XYZ789", sig, SECRET), true);
+  assert.equal(
+    await verifyCheckoutSignature("order_ABC123", "pay_XYZ789", sig, SECRET),
+    true,
+  );
 });
 
 test("a forged checkout signature unlocks nothing", async () => {
   const forged = sign("another_secret", "order_ABC123|pay_XYZ789");
-  assert.equal(await verifyCheckoutSignature("order_ABC123", "pay_XYZ789", forged, SECRET), false);
-  assert.equal(await verifyCheckoutSignature("order_ABC123", "pay_XYZ789", "", SECRET), false);
-  assert.equal(await verifyCheckoutSignature("order_ABC123", "pay_XYZ789", sign(SECRET, "x"), ""), false);
+  assert.equal(
+    await verifyCheckoutSignature("order_ABC123", "pay_XYZ789", forged, SECRET),
+    false,
+  );
+  assert.equal(
+    await verifyCheckoutSignature("order_ABC123", "pay_XYZ789", "", SECRET),
+    false,
+  );
+  assert.equal(
+    await verifyCheckoutSignature(
+      "order_ABC123",
+      "pay_XYZ789",
+      sign(SECRET, "x"),
+      "",
+    ),
+    false,
+  );
 });
 
 test("a signature for another order or payment does not pass", async () => {
   const sig = sign(SECRET, "order_ABC123|pay_XYZ789");
-  assert.equal(await verifyCheckoutSignature("order_OTHER1", "pay_XYZ789", sig, SECRET), false);
-  assert.equal(await verifyCheckoutSignature("order_ABC123", "pay_OTHER1", sig, SECRET), false);
+  assert.equal(
+    await verifyCheckoutSignature("order_OTHER1", "pay_XYZ789", sig, SECRET),
+    false,
+  );
+  assert.equal(
+    await verifyCheckoutSignature("order_ABC123", "pay_OTHER1", sig, SECRET),
+    false,
+  );
 });
 
 test("webhook: the signature covers the exact raw body", async () => {

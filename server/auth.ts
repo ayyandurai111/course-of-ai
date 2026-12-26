@@ -1,4 +1,5 @@
-// Who is asking? Sign-in is our own Google OAuth (Better Auth, see betterAuth.ts). This file turns a credential into
+// Who is asking? Sign-in is our own Google OAuth (Better Auth, see betterAuth.ts); the website's session cookie is
+// checked against D1 by session.ts. This file turns a credential into
 // an AuthUser and applies our rules on top: throttling, and who counts as an admin.
 //
 // Two doors, and each accepts ONE kind of credential:
@@ -7,7 +8,8 @@
 //           clicked "Allow". Such a token can never open the account API (admin actions, checkout, prices):
 //           the site door ignores bearer tokens, and the mcp door ignores cookies.
 import { getEnv } from "./env.ts";
-import { personFromAccessToken, personFromSession } from "./betterAuth.ts";
+import { personFromAccessToken } from "./betterAuth.ts";
+import { personFromSession } from "./session.ts";
 import { clientIp } from "./http.ts";
 import { isAdminEmail } from "./order.ts";
 import { isLimited, record } from "./ratelimit.ts";
@@ -42,13 +44,19 @@ export class AuthThrottled extends Error {
 const BAD_TOKENS_PER_MINUTE = 60;
 
 // One call for both entry points: credential in, learner out (or null).
-export async function authenticate(req: Request, opts: { door: Door }): Promise<AuthUser | null> {
+export async function authenticate(
+  req: Request,
+  opts: { door: Door },
+): Promise<AuthUser | null> {
   const env = getEnv();
   // Something was presented (a login cookie, or a token). Requests with NOTHING are not counted as failures.
-  const presented = Boolean(bearerToken(req)) || /session_token=/.test(req.headers.get("cookie") ?? "");
+  const presented =
+    Boolean(bearerToken(req)) ||
+    /session_token=/.test(req.headers.get("cookie") ?? "");
   const ip = clientIp(req);
   const strikeKey = `badtoken:${ip}`;
-  if (presented && ip && isLimited(strikeKey, BAD_TOKENS_PER_MINUTE)) throw new AuthThrottled();
+  if (presented && ip && isLimited(strikeKey, BAD_TOKENS_PER_MINUTE))
+    throw new AuthThrottled();
   const token = bearerToken(req);
   const person =
     opts.door === "site"
@@ -72,5 +80,10 @@ export async function authenticate(req: Request, opts: { door: Door }): Promise<
 
 // The one rule for "is this person an admin": the address is in ADMIN_EMAILS, Google confirmed it, and the
 // person signed in with Google.
-export const isAdminUser = (user: AuthUser, adminEmails: string | undefined): boolean =>
-  user.emailConfirmed && user.providers.includes("google") && isAdminEmail(user.email, adminEmails);
+export const isAdminUser = (
+  user: AuthUser,
+  adminEmails: string | undefined,
+): boolean =>
+  user.emailConfirmed &&
+  user.providers.includes("google") &&
+  isAdminEmail(user.email, adminEmails);

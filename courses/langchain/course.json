@@ -1,6 +1,7 @@
 {
-  "title": "LangChain for AI Engineers",
+  "title": "LangChain Agents",
   "description": "Build your own AI agent with the current LangChain 1.x, one small lesson at a time: models and messages, tools, create_agent, structured output, memory, RAG, middleware, human approval, MCP, multi-agent, Deep Agents, LangGraph, streaming, testing and tracing. It runs on a basic laptop with NVIDIA's free hosted models. In every lesson your teacher first explains the LangChain functions and their parameters, then writes the code with you.",
+  "category": "developer",
   "published": false,
   "sort": 3,
   "topics": [

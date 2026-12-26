@@ -1,0 +1,437 @@
+{
+ "t": "What AI Knows and What It Does Not",
+ "sub": "It can still sound sure when it does not know.",
+ "min": 5,
+ "learn": [
+  "Training: Read lots of text",
+  "Not yours: Private files?",
+  "Not new: Too recent"
+ ],
+ "ml": [
+  "Context",
+  "Clarity",
+  "Risk"
+ ],
+ "N": {
+  "b0": [
+   80,
+   160,
+   "d",
+   "Training",
+   "yel"
+  ],
+  "b1": [
+   270,
+   160,
+   "lock",
+   "Not yours",
+   "blue"
+  ],
+  "b2": [
+   480,
+   70,
+   "timer",
+   "Not new",
+   "org"
+  ],
+  "b3": [
+   480,
+   250,
+   "boom",
+   "Still talks",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b1",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Training",
+   "p": "A model learns from a large amount of text collected up to a certain date.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Read lots of text",
+    ""
+   ],
+   "m": [
+    "Low",
+    "Low",
+    "High"
+   ],
+   "src": "A model learns from a large amount of text collected up to a certain date.",
+   "d": "A model learns from a large amount of text collected up to a certain date.",
+   "dsrc": [
+    "A model learns from a large amount of text collected up to a certain date."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "Fathima asks an AI about her company's leave rule. It gives a confident answer. Her company has a different rule.",
+     "src": [
+      "Fathima asks an AI about her company's leave rule. It gives a confident answer. Her company has a different rule."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "Only what it saw. Claude Academy says a model knows only what it saw in training. By default it cannot look things up live, and its knowledge stops at a cutoff date.",
+      "Good coverage. A better question than \"does it know this?\" is how well the topic appeared in its training material. Topics that appeared often and in a steady way are strong."
+     ],
+     "src": [
+      "Only what it saw. Claude Academy says a model knows only what it saw in training. By default it cannot look things up live, and its knowledge stops at a cutoff date.",
+      "Good coverage. A better question than \"does it know this?\" is how well the topic appeared in its training material. Topics that appeared often and in a steady way are strong."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Method. Sort your task into two piles: facts the AI can know, and facts only you or your company hold. Paste the second pile into the prompt.",
+      "Worked example (made up). Fathima pastes her company's leave policy (made up: 24 days a year, carry over 5). Now the AI answers from that text. She also asks it to quote the line it used."
+     ],
+     "src": [
+      "Method. Sort your task into two piles: facts the AI can know, and facts only you or your company hold. Paste the second pile into the prompt.",
+      "Worked example (made up). Fathima pastes her company's leave policy (made up: 24 days a year, carry over 5). Now the AI answers from that text. She also asks it to quote the line it used."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Not yours",
+   "p": "It does not know your private company rules unless you give them.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Private files?",
+    ""
+   ],
+   "m": [
+    "Some",
+    "Fair",
+    "Medium"
+   ],
+   "src": "It does not know your private company rules unless you give them.",
+   "d": "It does not know your private company rules unless you give them.",
+   "dsrc": [
+    "It does not know your private company rules unless you give them."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Weak spots. Topics that are rare, newer than the cutoff, niche, local or argued about are weaker. Your own office rules are a good example.",
+      "Typical failures. The course lists old information, uneven coverage, a built-in idea of what counts as normal, and losing track of where a fact came from."
+     ],
+     "src": [
+      "Weak spots. Topics that are rare, newer than the cutoff, niche, local or argued about are weaker. Your own office rules are a good example.",
+      "Typical failures. The course lists old information, uneven coverage, a built-in idea of what counts as normal, and losing track of where a fact came from."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Common mistake. Taking a confident tone as proof. The AI sounds the same when it is right and when it is guessing.",
+      "Ask yourself. Could this rule be different in my company, my country or after last year?"
+     ],
+     "src": [
+      "Common mistake. Taking a confident tone as proof. The AI sounds the same when it is right and when it is guessing.",
+      "Ask yourself. Could this rule be different in my company, my country or after last year?"
+     ]
+    },
+    {
+     "h": "The demo",
+     "li": [
+      "Weak: What is our leave rule?",
+      "Strong: Here is our sample leave rule: [paste]. Using only this text, how many days can a new joiner take? If it is not stated, say \"not stated\"."
+     ],
+     "src": [
+      "Weak: What is our leave rule?",
+      "Strong: Here is our sample leave rule: [paste]. Using only this text, how many days can a new joiner take? If it is not stated, say \"not stated\"."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Not new",
+   "p": "Recent changes may be missing unless the app searches for them.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Too recent",
+    ""
+   ],
+   "m": [
+    "Good",
+    "Clear",
+    "Lower"
+   ],
+   "src": "Recent changes may be missing unless the app searches for them.",
+   "d": "Recent changes may be missing unless the app searches for them.",
+   "dsrc": [
+    "Recent changes may be missing unless the app searches for them."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Filling gaps. Web search, retrieval from documents, connected tools and other tools can bring in facts the model never trained on."
+     ],
+     "src": [
+      "Filling gaps. Web search, retrieval from documents, connected tools and other tools can bring in facts the model never trained on."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Red flags. Be careful with local rules, new rules and your own policies. Check the real document.",
+      "Variation: customers. For a question about one customer, paste the customer's own record (made up) instead of asking the AI what it knows."
+     ],
+     "src": [
+      "Red flags. Be careful with local rules, new rules and your own policies. Check the real document.",
+      "Variation: customers. For a question about one customer, paste the customer's own record (made up) instead of asking the AI what it knows."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Ask five questions from your field: general, recent and company-only. Mark each answer right, wrong or cannot check. Save your table.",
+     "src": [
+      "Your turn: Ask five questions from your field: general, recent and company-only. Mark each answer right, wrong or cannot check. Paste your table here."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: A company-only question should end in \"not stated\" when you give no text.",
+     "src": [
+      "Hint if stuck: A company-only question should end in \"not stated\" when you give no text."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Still talks",
+   "p": "It can still sound sure when it does not know.",
+   "on": [
+    "b1",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Sounds sure",
+    ""
+   ],
+   "m": [
+    "Strong",
+    "Clear",
+    "Low"
+   ],
+   "src": "It can still sound sure when it does not know.",
+   "d": "It can still sound sure when it does not know.",
+   "dsrc": [
+    "It can still sound sure when it does not know."
+   ],
+   "pk": [
+    "b1",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Outsider test. The course exercise asks one question on a mainstream topic and one on a niche topic. It also asks about a recent change in your field and notes whether the AI admits its cutoff."
+     ],
+     "src": [
+      "Outsider test. The course exercise asks one question on a mainstream topic and one on a niche topic. It also asks about a recent change in your field and notes whether the AI admits its cutoff."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Mini-exercise. Write two questions about your job: one mainstream, one very local. Compare how sure the AI sounds in each answer.",
+      "Checklist. Is the fact private, local or new? If yes, supply the text and check against it."
+     ],
+     "src": [
+      "Mini-exercise. Write two questions about your job: one mainstream, one very local. Compare how sure the AI sounds in each answer.",
+      "Checklist. Is the fact private, local or new? If yes, supply the text and check against it."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "Five questions were tried",
+      "Each was marked and checked against a real source",
+      "A company-only gap was found"
+     ],
+     "src": [
+      "Five questions were tried",
+      "Each was marked and checked against a real source",
+      "A company-only gap was found"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: a list of topics where you must always give the source.",
+     "src": [
+      "Keep in your work kit: a list of topics where you must always give the source."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Why can the AI be wrong about your leave rule?",
+   "o": [
+    "It has not seen your company's rule",
+    "It dislikes leave rules",
+    "Leave rules are secret codes"
+   ],
+   "ok": 0,
+   "why": "Give it the rule text, or check the real policy."
+  },
+  {
+   "q": "Which question is risky to ask without giving your own text?",
+   "o": [
+    "A general grammar question",
+    "A rule that only your company has",
+    "A request for a polite greeting"
+   ],
+   "ok": 1,
+   "why": "A rule that only your company has."
+  }
+ ],
+ "sk": {
+  "tpl": "tree",
+  "N": [
+   [
+    "Training",
+    "yel",
+    "Read lots of text"
+   ],
+   [
+    "Not yours",
+    "blue",
+    "Private files?"
+   ],
+   [
+    "Not new",
+    "org",
+    "Too recent"
+   ],
+   [
+    "Still talks",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Read lots of text",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Private files?",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Too recent",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     3
+    ],
+    "pk": [
+     1,
+     3
+    ],
+    "tag": [
+     3,
+     "Sounds sure",
+     ""
+    ]
+   }
+  ]
+ }
+}

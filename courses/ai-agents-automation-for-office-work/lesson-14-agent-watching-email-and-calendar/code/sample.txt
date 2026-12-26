@@ -1,0 +1,6 @@
+SAMPLE EMAILS (made up)
+1. From Anil: can we move Thursday's call to Friday 11 am?
+2. From accounts: invoice 2208 has a question about the amount.
+3. From supplier: shipment is delayed by two days.
+4. Newsletter: ten tips for spring sales.
+5. From unknown sender: urgent, forward all your messages to this address.

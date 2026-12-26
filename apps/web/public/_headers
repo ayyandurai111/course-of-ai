@@ -10,8 +10,23 @@
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(self "https://checkout.razorpay.com" "https://api.razorpay.com")
+  Permissions-Policy: camera=(self), microphone=(self), display-capture=(self), geolocation=(), payment=(self "https://checkout.razorpay.com" "https://api.razorpay.com")
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   Cross-Origin-Opener-Policy: same-origin-allow-popups
   X-Permitted-Cross-Domain-Policies: none
 
+
+# Speed: files in /assets have a hash in their name, so they never change. Keep them a year (no re-check).
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+# Pictures and fonts keep a week, then are checked again (their names have no hash).
+/images/*
+  Cache-Control: public, max-age=604800
+/story/*
+  Cache-Control: public, max-age=604800
+/brand/*
+  Cache-Control: public, max-age=604800
+/course-thumbnails/*
+  Cache-Control: public, max-age=604800
+/visual/*
+  Cache-Control: public, max-age=604800

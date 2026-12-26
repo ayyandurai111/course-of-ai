@@ -11,13 +11,19 @@ export const LOGIN_PATH = "/oauth/login";
 const token = (req) => {
   const a = req.headers.get("authorization") ?? "";
   if (/^bearer /i.test(a)) return a.slice(7).trim();
-  return /(?:^|;\s*)fake_session=([^;]+)/.exec(req.headers.get("cookie") ?? "")?.[1] ?? "";
+  return (
+    /(?:^|;\s*)fake_session=([^;]+)/.exec(
+      req.headers.get("cookie") ?? "",
+    )?.[1] ?? ""
+  );
 };
 
 // An OAuth app's access token carries a `client_id` claim (the real ones do too). The website never accepts one.
 function claims(t) {
   try {
-    return JSON.parse(Buffer.from(t.split(".")[1] ?? "", "base64url").toString());
+    return JSON.parse(
+      Buffer.from(t.split(".")[1] ?? "", "base64url").toString(),
+    );
   } catch {
     return {};
   }
@@ -27,9 +33,12 @@ async function who(env, t) {
   if (!t) return null;
   let res;
   try {
-    res = await fetch(`${env.TEST_AUTH_URL.replace(/\/+$/, "")}/test-auth/user`, {
-      headers: { Authorization: `Bearer ${t}` },
-    });
+    res = await fetch(
+      `${env.TEST_AUTH_URL.replace(/\/+$/, "")}/test-auth/user`,
+      {
+        headers: { Authorization: `Bearer ${t}` },
+      },
+    );
   } catch {
     return null;
   }
@@ -51,7 +60,12 @@ async function who(env, t) {
       "INSERT INTO users (id, email, created_at, last_sign_in_at) VALUES (?, ?, COALESCE(?, strftime('%Y-%m-%dT%H:%M:%fZ','now')), ?) " +
         "ON CONFLICT(id) DO UPDATE SET email = excluded.email, last_sign_in_at = excluded.last_sign_in_at",
     )
-      .bind(person.id, person.email ?? "(no email)", person.createdAt, person.lastSignInAt)
+      .bind(
+        person.id,
+        person.email ?? "(no email)",
+        person.createdAt,
+        person.lastSignInAt,
+      )
       .run();
   }
   return person;
@@ -62,9 +76,26 @@ export async function personFromSession(req, env) {
   const p = await who(env, token(req));
   return p && !p.oauthClient ? p : null;
 }
+export async function handleSession(req, env) {
+  const p = await personFromSession(req, env);
+  return Response.json(
+    p && {
+      session: { id: "fake-session-id" },
+      user: {
+        id: p.id,
+        email: p.email,
+        emailVerified: p.emailVerified,
+        name: p.email.split("@")[0],
+        image: null,
+      },
+    },
+  );
+}
 export const personFromAccessToken = (_req, env, t) => who(env, t);
-export const handleAuthRoute = async () => new Response("not in tests", { status: 404 });
-export const handleWellKnown = async () => new Response("not in tests", { status: 404 });
+export const handleAuthRoute = async () =>
+  new Response("not in tests", { status: 404 });
+export const handleWellKnown = async () =>
+  new Response("not in tests", { status: 404 });
 export const getAuth = () => {
   throw new Error("The fake sign-in has no Better Auth object.");
 };

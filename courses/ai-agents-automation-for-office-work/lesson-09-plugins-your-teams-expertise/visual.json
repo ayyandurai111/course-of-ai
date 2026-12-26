@@ -1,0 +1,408 @@
+{
+ "t": "Plugins: Your Team's Expertise",
+ "sub": "Explain what a plugin bundles, choose whether to install one, and check it before you trust it.",
+ "min": 5,
+ "learn": [
+  "A bundle",
+  "Two shapes",
+  "Start from a shelf"
+ ],
+ "ml": [
+  "Idea",
+  "Practice",
+  "Check"
+ ],
+ "N": {
+  "b0": [
+   70,
+   160,
+   "q",
+   "A bundle",
+   "blue"
+  ],
+  "b1": [
+   220,
+   160,
+   "r",
+   "Two shapes",
+   "yel"
+  ],
+  "b2": [
+   370,
+   160,
+   "lock",
+   "Start from a shelf",
+   "org"
+  ],
+  "b3": [
+   520,
+   160,
+   "a",
+   "Trust check",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "A bundle",
+   "p": "A bundle. A plugin packages several skills built around a job, plus the connectors and helper subagents they depend on. A skill is one playbook and a plugin is several.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "A bundle",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Open",
+    "Open"
+   ],
+   "src": "A bundle. A plugin packages several skills built around a job, plus the connectors and helper subagents they depend on. A skill is one playbook and a plugin is several.",
+   "d": "A bundle. A plugin packages several skills built around a job, plus the connectors and helper subagents they depend on. A skill is one playbook and a plugin is several.",
+   "dsrc": [
+    "A bundle. A plugin packages several skills built around a job, plus the connectors and helper subagents they depend on. A skill is one playbook and a plugin is several."
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Where. The Academy says to find plugins in Customize, then Plugins, install one and approve the connectors it uses. The December 7 2026 changelog says Enterprise plans now get one Plugins page that lists your own plugins first.",
+      "Customize. After installing you can open Customize on the plugin and work with Claude to adapt it, for example by giving it your own past examples."
+     ],
+     "src": [
+      "Where. The Academy says to find plugins in Customize, then Plugins, install one and approve the connectors it uses. The December 7 2026 changelog says Enterprise plans now get one Plugins page that lists your own plugins first.",
+      "Customize. After installing you can open Customize on the plugin and work with Claude to adapt it, for example by giving it your own past examples."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Five questions before installing. Who published it? Which connectors does it ask for? Do they read or change things? Can I test it on sample data? Who in my team owns it?",
+      "Start with one skill. Most teams start with one skill, then add. When there are three or four skills and the connectors that matter, it is worth sharing.",
+      "Worked example (made up). Plugin A reads a sheet and drafts a summary. Plugin B changes records in a finance tool. Install A first on sample data. Treat B as a change tool and ask for approval on each action."
+     ],
+     "src": [
+      "Five questions before installing. Who published it? Which connectors does it ask for? Do they read or change things? Can I test it on sample data? Who in my team owns it?",
+      "Start with one skill. Most teams start with one skill, then add. When there are three or four skills and the connectors that matter, it is worth sharing.",
+      "Worked example (made up). Plugin A reads a sheet and drafts a summary. Plugin B changes records in a finance tool. Install A first on sample data. Treat B as a change tool and ask for approval on each action."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Two shapes",
+   "p": "Two shapes. One shape bundles a whole process with steps in order. The other bundles a team's most-used skills that do not depend on each other.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Two shapes",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Open"
+   ],
+   "src": "Two shapes. One shape bundles a whole process with steps in order. The other bundles a team's most-used skills that do not depend on each other.",
+   "d": "Two shapes. One shape bundles a whole process with steps in order. The other bundles a team's most-used skills that do not depend on each other.",
+   "dsrc": [
+    "Two shapes. One shape bundles a whole process with steps in order. The other bundles a team's most-used skills that do not depend on each other."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Setup interview. The Academy says typing /setup-claude starts a short interview and Claude suggests a plugin for your work.",
+      "Safety guide. The Help Center safety guide says plugins bundle skills, connectors and subagents, so installing one can widen Claude's scope a lot. Local servers inside a plugin run on your computer with the permissions of any program, and on Enterprise an organization can scan skills and plugins when installed."
+     ],
+     "src": [
+      "Setup interview. The Academy says typing /setup-claude starts a short interview and Claude suggests a plugin for your work.",
+      "Safety guide. The Help Center safety guide says plugins bundle skills, connectors and subagents, so installing one can widen Claude's scope a lot. Local servers inside a plugin run on your computer with the permissions of any program, and on Enterprise an organization can scan skills and plugins when installed."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Customize with examples. A generic plugin uses a generic version of your work. Your own templates make it fit.",
+      "Common mistake. Installing a plugin because it sounds useful, without reading what it connects to."
+     ],
+     "src": [
+      "Customize with examples. A generic plugin uses a generic version of your work. Your own templates make it fit.",
+      "Common mistake. Installing a plugin because it sounds useful, without reading what it connects to."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Start from a shelf",
+   "p": "Start from a shelf. Anthropic publishes plugins for common roles. You can install one, customize it for your team, or build your own. Check whether your admin already published one.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Start from a shelf",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "Start from a shelf. Anthropic publishes plugins for common roles. You can install one, customize it for your team, or build your own. Check whether your admin already published one.",
+   "d": "Start from a shelf. Anthropic publishes plugins for common roles. You can install one, customize it for your team, or build your own. Check whether your admin already published one.",
+   "dsrc": [
+    "Start from a shelf. Anthropic publishes plugins for common roles. You can install one, customize it for your team, or build your own. Check whether your admin already published one."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Verified sources. The safety guide advises sticking to verified extensions from the Claude Desktop directory and carefully evaluating the permissions any extension or plugin requests before installing."
+     ],
+     "src": [
+      "Verified sources. The safety guide advises sticking to verified extensions from the Claude Desktop directory and carefully evaluating the permissions any extension or plugin requests before installing."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Owner and review date. Write who owns each plugin and when you will review it.",
+      "Remove what you do not use. Fewer plugins means less to worry about."
+     ],
+     "src": [
+      "Owner and review date. Write who owns each plugin and when you will review it.",
+      "Remove what you do not use. Fewer plugins means less to worry about."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Trust check",
+   "p": "Trust check. A plugin can widen what Claude can do. Check what permissions it asks for and stay with verified sources.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Trust check",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "Trust check. A plugin can widen what Claude can do. Check what permissions it asks for and stay with verified sources.",
+   "d": "Trust check. A plugin can widen what Claude can do. Check what permissions it asks for and stay with verified sources.",
+   "dsrc": [
+    "Trust check. A plugin can widen what Claude can do. Check what permissions it asks for and stay with verified sources."
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Scope grows. It also says that because a plugin bundles skills, connectors and sub-agents, installing one can significantly expand Claude's scope of action."
+     ],
+     "src": [
+      "Scope grows. It also says that because a plugin bundles skills, connectors and sub-agents, installing one can significantly expand Claude's scope of action."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Match connectors to tasks. Read each connector line by line and match it to a task you really have.",
+      "Trial on sample data first. Never run a plugin on real customer data for the first time."
+     ],
+     "src": [
+      "Match connectors to tasks. Read each connector line by line and match it to a task you really have.",
+      "Trial on sample data first. Never run a plugin on real customer data for the first time."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Read the three sample plugin descriptions. For each, write what it reads, what it could change, and whether you would install it for a team and why. Then write your own five-question checklist. Save both.",
+     "src": [
+      "Read the three sample plugin descriptions. For each, write what it reads, what it could change, and whether you would install it for a team and why. Then write your own five-question checklist. Paste both."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "Each plugin has a read and change list",
+      "A decision with a reason is written",
+      "The checklist has five questions"
+     ],
+     "src": [
+      "Each plugin has a read and change list",
+      "A decision with a reason is written",
+      "The checklist has five questions"
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "What does a plugin bundle?",
+   "o": [
+    "Only one sentence",
+    "A password",
+    "Several skills plus the connectors they need"
+   ],
+   "ok": 2,
+   "why": "A plugin packages skills, connectors and subagents around a job."
+  },
+  {
+   "q": "Where do local servers bundled in a plugin run?",
+   "o": [
+    "On your computer with the permissions of any program",
+    "On the moon",
+    "Nowhere"
+   ],
+   "ok": 0,
+   "why": "They run on your computer, so choose carefully."
+  }
+ ],
+ "sk": {
+  "tpl": "kit",
+  "N": [
+   [
+    "A bundle",
+    "blue",
+    ""
+   ],
+   [
+    "Two shapes",
+    "yel",
+    ""
+   ],
+   [
+    "Start from a shelf",
+    "org",
+    ""
+   ],
+   [
+    "Trust check",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "A bundle",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Two shapes",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Start from a shelf",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2,
+     3
+    ],
+    "pk": [
+     2,
+     3
+    ],
+    "tag": [
+     3,
+     "Trust check",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

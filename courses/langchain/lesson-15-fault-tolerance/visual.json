@@ -1,0 +1,374 @@
+{
+  "t": "Fault tolerance",
+  "sub": "Pick the right cure for each failure.",
+  "min": 6,
+  "ml": [
+    "Step",
+    "At",
+    "Status"
+  ],
+  "N": {
+    "a": [
+      80,
+      80,
+      "boom",
+      "Failure",
+      "blue"
+    ],
+    "b": [
+      300,
+      80,
+      "timer",
+      "Retry",
+      "pur"
+    ],
+    "c": [
+      520,
+      80,
+      "m",
+      "Fallback",
+      "org"
+    ],
+    "d": [
+      300,
+      250,
+      "cross",
+      "Stop",
+      "acc2"
+    ]
+  },
+  "E": {
+    "e1": [
+      "a",
+      "b"
+    ],
+    "e2": [
+      "b",
+      "c"
+    ],
+    "e3": [
+      "c",
+      "d"
+    ]
+  },
+  "S": [
+    {
+      "t": "Short problem",
+      "p": "Wait and try again.",
+      "on": [
+        "a",
+        "b"
+      ],
+      "ed": [
+        "e1"
+      ],
+      "pk": [
+        "a",
+        "b"
+      ],
+      "bub": [
+        "b",
+        "Connection dropped",
+        ""
+      ],
+      "m": [
+        "Short problem",
+        "Retry",
+        "Running"
+      ],
+      "src": "waiting and trying again will work",
+      "d": "The order service does not answer for two seconds, the tool raises ConnectionError, and the whole run crashes. A short problem like this is fixed by waiting and trying again. This is retry.",
+      "dsrc": [
+        "The agent calls the tool, the tool raises ConnectionError, and the whole run crashes with a long error message.",
+        "waiting and trying again will work. This is retry."
+      ],
+      "deep": [
+        {
+          "h": "When things fail",
+          "p": "The order service is silent for two seconds, the tool raises ConnectionError and the run crashes. Networks drop, services time out and models have outages.",
+          "src": [
+            "the whole run crashes with a long error message"
+          ]
+        },
+        {
+          "h": "Retry settings",
+          "li": [
+            "max_retries: retries after the first try, default 2",
+            "initial_delay and backoff_factor: each wait grows",
+            "max_delay: the longest single wait",
+            "jitter: a little randomness so clients do not retry together",
+            "retry_on: which errors to retry"
+          ],
+          "src": [
+            "It stops many clients from retrying at the same moment",
+            "How many retries after the first try"
+          ]
+        },
+        {
+          "h": "Order with errors",
+          "p": "Put ToolErrorMiddleware first and the retry after it, with on_failure set to error. After the last retry the error becomes a message.",
+          "src": [
+            "after the last retry the error reaches the error middleware and becomes a message"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Model broken",
+      "p": "Switch to another model.",
+      "on": [
+        "b",
+        "c"
+      ],
+      "ed": [
+        "e2"
+      ],
+      "pk": [
+        "b",
+        "c"
+      ],
+      "bub": [
+        "c",
+        "Next model",
+        ""
+      ],
+      "m": [
+        "Model broken",
+        "Fallback",
+        "Running"
+      ],
+      "src": "switch to another one",
+      "d": "If the main model is broken, switch to another one. This is fallback. ModelFallbackMiddleware tries the next model when the main one fails.",
+      "dsrc": [
+        "switch to another one. This is fallback.",
+        "tries the next model when the main one fails"
+      ],
+      "deep": [
+        {
+          "h": "Model names",
+          "p": "Give the models as strings or as model objects. The first is the main one, followed by the backups.",
+          "src": [
+            "The models can be strings like"
+          ]
+        },
+        {
+          "h": "Retry inside, fallback outside",
+          "p": "Put the fallback earlier in the list. The agent first retries the main model and only then switches.",
+          "src": [
+            "so the agent first retries the main model, and only then switches"
+          ]
+        },
+        {
+          "h": "Try it",
+          "p": "The fallback demo builds a model that is always down. Change max_retries to zero and count how often it is tried.",
+          "src": [
+            "builds a model that is always down and lets the fallback answer"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Still permanent",
+      "p": "Stop and tell the user.",
+      "on": [
+        "c",
+        "d"
+      ],
+      "ed": [
+        "e3"
+      ],
+      "pk": [
+        "c",
+        "d"
+      ],
+      "bub": [
+        "d",
+        "Cannot continue",
+        ""
+      ],
+      "m": [
+        "Still permanent",
+        "Stop",
+        "Running"
+      ],
+      "src": "Stop and tell the user",
+      "d": "A permanent problem is different: retrying only wastes time. Stop and tell the user.",
+      "dsrc": [
+        "retrying only wastes time. Stop and tell the user."
+      ],
+      "deep": [
+        {
+          "h": "Do not waste time",
+          "p": "A permanent problem will not heal. Retrying only costs time, so stop and say so.",
+          "src": [
+            "retrying only wastes time"
+          ]
+        },
+        {
+          "h": "Silence is a failure",
+          "p": "Set a timeout so a hanging call is cut off and can be retried. Support differs, so check your provider class.",
+          "src": [
+            "Many failures are not errors but silence"
+          ]
+        },
+        {
+          "h": "Risky retries",
+          "p": "A tool that emails, charges a card or creates an order may act twice.",
+          "li": [
+            "Retry only the safe tools",
+            "Make the risky one safe to repeat, for example with a request id",
+            "Or use approval instead"
+          ],
+          "src": [
+            "a retry after an unclear failure can do it",
+            "or leave it without a retry and use approval"
+          ]
+        },
+        {
+          "h": "Think it through",
+          "p": "Which of your own tools would be unsafe to retry, and what would you do?",
+          "src": [
+            "which of its tools would be unsafe to retry"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Fixable mistake",
+      "p": "An error message lets the model try again.",
+      "on": [
+        "c"
+      ],
+      "ed": [],
+      "pk": [
+        "c",
+        "c"
+      ],
+      "bub": [
+        "c",
+        "Wrong argument",
+        "bad"
+      ],
+      "m": [
+        "Fixable mistake",
+        "Fallback",
+        "Watch out"
+      ],
+      "src": "tell the model what went wrong",
+      "d": "A mistake the model can fix, such as a wrong argument, calls for an error message. Tell the model what went wrong, and it can try again with better input.",
+      "dsrc": [
+        "A mistake the model can fix (a wrong argument)",
+        "tell the model what went wrong, and it can try again with better input"
+      ],
+      "deep": [
+        {
+          "h": "ToolErrorMiddleware",
+          "p": "It turns a tool exception into an error ToolMessage that the model reads. on_error returns text, or None to stop the run.",
+          "src": [
+            "it turns it into an error `ToolMessage` that the model reads"
+          ]
+        },
+        {
+          "h": "Say only what is safe",
+          "p": "Prefer naming the error type over the raw message, which can carry internal details. It does not retry by itself.",
+          "src": [
+            "which can carry internal details",
+            "It does not retry anything by itself"
+          ]
+        },
+        {
+          "h": "Compare three ways to run the same flaky tool",
+          "p": "The best way to understand fault tolerance is to run one question against a tool that sometimes fails, in three setups.",
+          "li": [
+            "No protection: one failure raises an error and the whole run crashes. The user sees a stack trace.",
+            "Error middleware: a failing tool now returns its error as a message. The model reads it and can fix a mistake, such as a wrong argument, and try again.",
+            "Error middleware plus retry: a temporary failure, such as a timeout, is retried with growing pauses before the model even hears about it."
+          ],
+          "code": "from langchain.agents.middleware import ToolErrorMiddleware, ToolRetryMiddleware\n\nsafe = create_agent(model, tools, middleware=[\n    ToolRetryMiddleware(max_retries=2, backoff_factor=2.0),   # temporary failures\n    ToolErrorMiddleware(),                                     # everything else\n])",
+          "after": "The two tools solve different problems. Retry helps when trying the same call again can work. It does not help with a mistake, because the same wrong call will fail again. For mistakes, the model needs to see the error and change something."
+        },
+        {
+          "h": "Break it",
+          "p": "Allow only one retry. The tool fails twice, so see what the agent says and count the calls.",
+          "src": [
+            "The tool fails twice, so one retry is not enough"
+          ]
+        }
+      ]
+    }
+  ],
+  "learn": [
+    "Short problem",
+    "Model broken",
+    "Still permanent"
+  ],
+  "Q": [
+    {
+      "q": "What helps a wrong argument?",
+      "o": [
+        "Telling the model what went wrong",
+        "Waiting longer",
+        "Buying more tokens"
+      ],
+      "ok": 0,
+      "why": "Right. Telling the model what went wrong."
+    },
+    {
+      "q": "What does a fallback do?",
+      "o": [
+        "Tries another model",
+        "Deletes the tool",
+        "Clears memory"
+      ],
+      "ok": 0,
+      "why": "Right. Tries another model."
+    },
+    {
+      "q": "What fixes a short problem like a dropped connection?",
+      "o": [
+        "Fallback",
+        "Stopping the agent",
+        "Retry"
+      ],
+      "ok": 2,
+      "why": "Right. Waiting and trying again will work."
+    },
+    {
+      "q": "Why not retry a tool that sends an email blindly?",
+      "o": [
+        "A retry can do it twice",
+        "Emails cannot fail",
+        "Retries are free"
+      ],
+      "ok": 0,
+      "why": "Right. A retry after an unclear failure can do it twice."
+    }
+  ],
+  "terms": [
+    {
+      "w": "Fault tolerance",
+      "d": "The agent survives moments when networks drop, services time out and models have outages.",
+      "src": "Fault tolerance means the agent survives these moments."
+    },
+    {
+      "w": "Retry",
+      "d": "Wait and try again. It works for a short problem such as a dropped connection or a rate limit.",
+      "src": "waiting and trying again will work"
+    },
+    {
+      "w": "Fallback",
+      "d": "Switch to another model when the main one is broken.",
+      "src": "switch to another one"
+    },
+    {
+      "w": "Jitter",
+      "d": "Random variation added to each wait, so many clients do not retry at the same moment.",
+      "src": "It stops many clients from retrying at the same moment."
+    },
+    {
+      "w": "Timeout",
+      "d": "A limit that cuts off a call that hangs, so it can be retried.",
+      "src": "Set a timeout, so a call that hangs is cut off and can be retried."
+    }
+  ]
+}

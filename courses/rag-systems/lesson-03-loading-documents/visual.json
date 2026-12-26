@@ -1,0 +1,359 @@
+{
+  "t": "Loading documents",
+  "sub": "Garbage in, garbage out.",
+  "N": {
+    "0": [
+      80,
+      60,
+      "d",
+      "Files",
+      "blue"
+    ],
+    "1": [
+      227,
+      130,
+      "o",
+      "Reader",
+      "yel"
+    ],
+    "2": [
+      373,
+      200,
+      "p",
+      "Clean",
+      "org"
+    ],
+    "3": [
+      520,
+      270,
+      "g",
+      "Items",
+      "pur"
+    ]
+  },
+  "E": {
+    "12": [
+      "1",
+      "2"
+    ],
+    "23": [
+      "2",
+      "3"
+    ],
+    "01": [
+      "0",
+      "1"
+    ]
+  },
+  "S": [
+    {
+      "t": "A messy web page",
+      "p": "The page holds the real policy, but also menus and a footer.",
+      "on": [
+        "0",
+        "0"
+      ],
+      "ed": [],
+      "pk": [
+        "0",
+        "0"
+      ],
+      "bub": [
+        "0",
+        "Home | Products | © 2020",
+        "bad"
+      ],
+      "m": [
+        "Web page",
+        "—",
+        "High"
+      ],
+      "src": "The app searched the menu and the footer",
+      "d": "A team loads a web page into a search app, and a customer question returns the menu and the footer. The app searched them because nobody removed them. The model can only be as good as the text it is given.",
+      "dsrc": [
+        "The app searched the menu and the footer, because nobody removed them.",
+        "The model can only be as good as the text it is given."
+      ],
+      "deep": [
+        {
+          "h": "Garbage in, garbage out",
+          "p": "A team loads their website page into a search app. Later a customer question returns a menu and a footer line. The app searched the menu and the footer, because nobody removed them.",
+          "src": [
+            "A team loads their website page into a search app.",
+            "The app searched the menu and the footer, because nobody removed them."
+          ]
+        },
+        {
+          "h": "The rule to remember",
+          "p": "Good answers start with clean text and a known source.",
+          "src": [
+            "The model can only be as good as the text it is given.",
+            "Good answers start with clean text and a known source."
+          ]
+        },
+        {
+          "h": "Look before you go on",
+          "p": "Always look at the loaded text before you go on. A bad start cannot be fixed later in the pipeline.",
+          "src": [
+            "Always look at the loaded text before you go on.",
+            "A bad start cannot be fixed later in the pipeline."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Pick a reader",
+      "p": "Web pages lose scripts, menus and footers. PDFs are read page by page.",
+      "on": [
+        "0",
+        "1"
+      ],
+      "ed": [
+        "01"
+      ],
+      "pk": [
+        "0",
+        "1"
+      ],
+      "bub": [
+        "1",
+        "returns.html, guide.pdf",
+        ""
+      ],
+      "m": [
+        "HTML",
+        "Reading",
+        "High"
+      ],
+      "src": "Pick a reader for each type",
+      "d": "Each type of file gets its own reader. Text and Markdown are read as they are. Web pages go through a reader that drops scripts, menus and footers. PDFs are read page by page.",
+      "dsrc": [
+        "Text and Markdown are read as they are. Web pages go through a reader that drops scripts, menus and footers. PDFs are read page by page."
+      ],
+      "deep": [
+        {
+          "h": "How loading works",
+          "li": [
+            "Find the files in the data folder.",
+            "Pick a reader for each type.",
+            "Clean the text.",
+            "Attach the file name and the page to every piece of text."
+          ],
+          "ordered": true,
+          "src": [
+            "Find the files in the data folder.",
+            "Pick a reader for each type.",
+            "Clean the text",
+            "Attach the file name and the page to every piece of text."
+          ]
+        },
+        {
+          "h": "Scanned PDFs",
+          "p": "A scanned PDF is a picture of text, so it has no text and gives an empty page. Those pages are skipped.",
+          "src": [
+            "A scanned PDF is a picture of text, so it has no text and gives an empty page.",
+            "Those pages are skipped."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Clean the text",
+      "p": "Extra spaces and blank lines are removed.",
+      "on": [
+        "1",
+        "2"
+      ],
+      "ed": [
+        "12"
+      ],
+      "pk": [
+        "1",
+        "2"
+      ],
+      "bub": [
+        "2",
+        "Visible text only",
+        ""
+      ],
+      "m": [
+        "Text",
+        "Cleaning",
+        "Low"
+      ],
+      "src": "remove extra spaces and blank lines",
+      "d": "The clean step removes extra spaces and blank lines. Good answers start with clean text and a known source.",
+      "dsrc": [
+        "Clean the text: remove extra spaces and blank lines.",
+        "Good answers start with clean text and a known source."
+      ],
+      "deep": [
+        {
+          "h": "The clean-up step",
+          "p": "The function clean() fixes extra spaces and blank lines.",
+          "src": [
+            "the function clean() fixes extra spaces and blank lines."
+          ]
+        },
+        {
+          "h": "Where it goes wrong",
+          "li": [
+            "Scanned PDFs have no text, only pictures, so they come out empty.",
+            "Tables turn into messy lines.",
+            "Strange characters can appear."
+          ],
+          "src": [
+            "Scanned PDFs have no text, only pictures, so they come out empty.",
+            "Tables turn into messy lines.",
+            "Strange characters can appear."
+          ]
+        },
+        {
+          "h": "Try it",
+          "p": "Add an empty file. It is skipped. Look at a page with a table. Tables often come out as messy text. Note it, because you may need to fix it later.",
+          "src": [
+            "Add an empty file. It is skipped.",
+            "Tables often come out as messy text."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Remember the source",
+      "p": "Every item keeps its file and page, so answers can point back.",
+      "on": [
+        "2",
+        "3"
+      ],
+      "ed": [
+        "23"
+      ],
+      "pk": [
+        "2",
+        "3"
+      ],
+      "bub": [
+        "3",
+        "source + page",
+        "good"
+      ],
+      "m": [
+        "Text",
+        "Items",
+        "None"
+      ],
+      "src": "Attach the file name and the page",
+      "d": "Every item keeps its source, the file, and its page, so later answers can say where they came from. The result is a list of small records, each holding the text, the file name and the page.",
+      "dsrc": [
+        "every item keeps source (the file) and page, so later answers can say where they came from",
+        "The result is a list of small records. Each one holds the text, the file name and the page."
+      ],
+      "deep": [
+        {
+          "h": "Every piece remembers its source",
+          "p": "Each one holds the text, the file name and the page.",
+          "src": [
+            "so later answers can say where they came from.",
+            "Each one holds the text, the file name and the page."
+          ]
+        },
+        {
+          "h": "Load and look",
+          "p": "Always print what the loader read before you build anything on top of it. One line per document or page is enough: the file name, the page, the number of characters and the first words.",
+          "code": "policy.pdf   page 1   1,840 chars   Returns Policy. Items may be returned within 30 days...\npolicy.pdf   page 2   0 chars       (empty)\nshipping.md  -        2,310 chars   Shipping takes 3 to 5 working days...",
+          "li": [
+            "A page with zero characters usually means a scanned image. A normal PDF reader cannot read it, and it needs OCR.",
+            "Strange characters, words glued together or text in the wrong order point to a broken PDF extraction.",
+            "A missing file means the pattern for finding files was wrong. Everything later depends on this step being right, so spend a minute here."
+          ]
+        },
+        {
+          "h": "Keep documents out of the code",
+          "p": "Documents go in a data folder, outside the code. Then you can swap the documents for a different set without changing a line of code, and you never commit private files by accident. The code that reads them belongs in its own folder, and in Python a folder is a package when it holds a file named __init__.py, which may be empty.",
+          "code": "project/\n  data/                     your documents (swap freely)\n  src/rag/ingestion/\n    __init__.py             makes the folder a package\n    docs.py                 reads and cuts documents"
+        },
+        {
+          "h": "A reader that keeps the source",
+          "p": "The reader returns one small record for each page or file: the text, the file name and the page number. Keeping the source from the very first step is what later lets the answer say where it came from.",
+          "code": "from pathlib import Path\nfrom pypdf import PdfReader\n\ndef load_documents(folder):\n    docs = []\n    for path in sorted(Path(folder).iterdir()):\n        if path.suffix == \".pdf\":\n            for n, page in enumerate(PdfReader(path).pages, start=1):\n                docs.append({\"text\": page.extract_text() or \"\", \"source\": path.name, \"page\": n})\n        elif path.suffix in {\".md\", \".txt\"}:\n            docs.append({\"text\": path.read_text(), \"source\": path.name, \"page\": None})\n    return docs",
+          "after": "A small command that calls load_documents and prints one line per record is all you need to check it."
+        }
+      ]
+    }
+  ],
+  "Q": [
+    {
+      "q": "A scanned PDF gives an empty page. Why?",
+      "o": [
+        "It is a picture of text",
+        "The file is too big",
+        "It has no file name"
+      ],
+      "ok": 0,
+      "why": "Right. There is no text inside to read."
+    },
+    {
+      "q": "Why keep source and page?",
+      "o": [
+        "To make files smaller",
+        "So answers can say where they came from",
+        "To remove menus"
+      ],
+      "ok": 1,
+      "why": "Right."
+    },
+    {
+      "q": "Why does a scanned PDF come out empty?",
+      "o": [
+        "The file is too large",
+        "It is a picture of text, so it has no text",
+        "PDFs cannot be read"
+      ],
+      "ok": 1,
+      "why": "Right. A scanned PDF is a picture of text, so it has no text and gives an empty page."
+    },
+    {
+      "q": "What should you do before moving on?",
+      "o": [
+        "Look at the loaded text",
+        "Skip loading",
+        "Delete the data folder"
+      ],
+      "ok": 0,
+      "why": "Right. A bad start cannot be fixed later in the pipeline."
+    }
+  ],
+  "min": 6,
+  "ml": [
+    "Source",
+    "Output",
+    "Noise"
+  ],
+  "learn": [
+    "Pick a reader",
+    "Clean the text",
+    "Remember the source"
+  ],
+  "terms": [
+    {
+      "w": "Reader",
+      "d": "The code that reads one type of file. Web pages drop scripts, menus and footers; PDFs are read page by page.",
+      "src": "Pick a reader for each type."
+    },
+    {
+      "w": "Clean-up",
+      "d": "Fixes extra spaces and blank lines.",
+      "src": "the function clean() fixes extra spaces and blank lines"
+    },
+    {
+      "w": "Source and page",
+      "d": "Every item keeps its file and page, so answers can say where they came from.",
+      "src": "so later answers can say where they came from"
+    },
+    {
+      "w": "Scanned PDF",
+      "d": "A picture of text, so it has no text and gives an empty page.",
+      "src": "A scanned PDF is a picture of text, so it has no text and gives an empty page."
+    }
+  ]
+}

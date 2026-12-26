@@ -1,0 +1,912 @@
+{
+ "t": "Classification Metrics",
+ "sub": "Judging a yes or no model",
+ "min": 22,
+ "learn": [
+  "The confusion matrix",
+  "Precision and recall",
+  "ROC and calibration"
+ ],
+ "ml": [
+  "Precision",
+  "Recall",
+  "AUC"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "d",
+   "Why accuracy",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "m",
+   "The confusio",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "cross",
+   "Precision wh",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "boom",
+   "Recall how m",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "a",
+   "Accuracy and",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "trophy",
+   "The ROC curv",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "Why accuracy is not enough",
+   "p": "Accuracy can look good while the model misses what matters.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A bank scores 20 loan applications.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Predictions",
+     "Count 4 outcomes",
+     "Ratios",
+     "Judgement"
+    ]
+   },
+   "deep": [
+    {
+     "h": "A loan example",
+     "p": "A bank scores 20 loan applications. 9 applicants truly default and 11 repay. If the model said nobody would default it would be right 11 times out of 20, which is 55 percent, and it would be useless."
+    },
+    {
+     "h": "What we need",
+     "p": "We need to count the different kinds of right and wrong answers separately."
+    }
+   ],
+   "on": [
+    "b0"
+   ],
+   "ed": []
+  },
+  {
+   "t": "The confusion matrix",
+   "p": "Four counts describe everything a classifier did.",
+   "m": [
+    "0.75",
+    "0.67",
+    "-"
+   ],
+   "src": "True positive (TP): predicted default, and it defaulted",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Confusion matrix",
+      "cols": [
+       "case",
+       "predicted default",
+       "predicted repay"
+      ],
+      "rows": [
+       [
+        "actual default",
+        "TP = 6",
+        "FN = 3"
+       ],
+       [
+        "actual repay",
+        "FP = 2",
+        "TN = 9"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "The four outcomes",
+     "li": [
+      "True positive (TP): predicted default, and it defaulted",
+      "False positive (FP): predicted default, but it repaid",
+      "False negative (FN): predicted repay, but it defaulted",
+      "True negative (TN): predicted repay, and it repaid"
+     ]
+    },
+    {
+     "h": "Our model",
+     "p": "With the threshold 0.5 the model gives TP = 6, FP = 2, FN = 3 and TN = 9. They add up to 20."
+    }
+   ],
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "Precision: when it says yes",
+   "p": "Precision is the share of predicted defaults that really defaulted.",
+   "m": [
+    "0.75",
+    "0.67",
+    "-"
+   ],
+   "src": "Of the 8 applicants the model flagged, 6 really defaulted.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "Precision",
+      "v": [
+       {
+        "n": "flagged, defaulted",
+        "v": 0.75,
+        "c": "act"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Meaning",
+     "p": "Of the 8 applicants the model flagged, 6 really defaulted. Precision = 6 ÷ 8 = 0.75."
+    },
+    {
+     "h": "When it matters",
+     "p": "High precision matters when a false alarm is costly, for example blocking a good customer's card."
+    }
+   ],
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "Recall: how many it finds",
+   "p": "Recall is the share of real defaults the model caught.",
+   "m": [
+    "0.75",
+    "0.67",
+    "-"
+   ],
+   "src": "Of the 9 applicants who really defaulted, the model caught 6.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "Precision",
+      "v": [
+       {
+        "n": "score",
+        "v": 0.75,
+        "c": "act"
+       }
+      ]
+     },
+     {
+      "l": "Recall",
+      "v": [
+       {
+        "n": "score",
+        "v": 0.6666666666666666,
+        "c": "pred"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Meaning",
+     "p": "Of the 9 applicants who really defaulted, the model caught 6. Recall = 6 ÷ 9 = 0.67."
+    },
+    {
+     "h": "When it matters",
+     "p": "High recall matters when a miss is costly, for example missing a fraud or a disease."
+    },
+    {
+     "h": "The trade-off",
+     "p": "Lowering the threshold catches more defaults (higher recall) but flags more good applicants (lower precision)."
+    }
+   ],
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "Accuracy and F1",
+   "p": "Two summary numbers combine the counts.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "The share of all answers that were right: (6 + 9) ÷ 20 = 0.75.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "Accuracy",
+      "v": [
+       {
+        "n": "score",
+        "v": 0.75,
+        "c": "act"
+       }
+      ]
+     },
+     {
+      "l": "F1",
+      "v": [
+       {
+        "n": "score",
+        "v": 0.7058823529411765,
+        "c": "good"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Accuracy",
+     "p": "The share of all answers that were right: (6 + 9) ÷ 20 = 0.75. It misleads when one class is rare."
+    },
+    {
+     "h": "F1 score",
+     "p": "F1 is a single number that is high only when precision and recall are both high: F1 = 2 × precision × recall ÷ (precision + recall) = 0.71."
+    }
+   ],
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "The ROC curve",
+   "p": "The ROC curve shows the trade-off at every threshold.",
+   "m": [
+    "0.75",
+    "0.67",
+    "0.88"
+   ],
+   "src": "True positive rate (TPR) is the recall: TP ÷ (TP + FN)",
+   "viz": {
+    "k": "scatter",
+    "xl": "false positive rate",
+    "yl": "true positive rate",
+    "x": [
+     0,
+     1
+    ],
+    "y": [
+     0,
+     1.05
+    ],
+    "pts": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.1111111111111111
+     ],
+     [
+      0.0,
+      0.2222222222222222
+     ],
+     [
+      0.0,
+      0.3333333333333333
+     ],
+     [
+      0.0,
+      0.4444444444444444
+     ],
+     [
+      0.0,
+      0.5555555555555556
+     ],
+     [
+      0.0,
+      0.6666666666666666
+     ],
+     [
+      0.09090909090909091,
+      0.6666666666666666
+     ],
+     [
+      0.18181818181818182,
+      0.6666666666666666
+     ],
+     [
+      0.2727272727272727,
+      0.7777777777777778
+     ],
+     [
+      0.36363636363636365,
+      0.8888888888888888
+     ],
+     [
+      0.45454545454545453,
+      0.8888888888888888
+     ],
+     [
+      0.5454545454545454,
+      1.0
+     ],
+     [
+      0.6363636363636364,
+      1.0
+     ],
+     [
+      0.7272727272727273,
+      1.0
+     ],
+     [
+      0.8181818181818182,
+      1.0
+     ],
+     [
+      0.9090909090909091,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ],
+    "lines": [
+     {
+      "p": [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.1111111111111111
+       ],
+       [
+        0.0,
+        0.2222222222222222
+       ],
+       [
+        0.0,
+        0.3333333333333333
+       ],
+       [
+        0.0,
+        0.4444444444444444
+       ],
+       [
+        0.0,
+        0.5555555555555556
+       ],
+       [
+        0.0,
+        0.6666666666666666
+       ],
+       [
+        0.09090909090909091,
+        0.6666666666666666
+       ],
+       [
+        0.18181818181818182,
+        0.6666666666666666
+       ],
+       [
+        0.2727272727272727,
+        0.7777777777777778
+       ],
+       [
+        0.36363636363636365,
+        0.8888888888888888
+       ],
+       [
+        0.45454545454545453,
+        0.8888888888888888
+       ],
+       [
+        0.5454545454545454,
+        1.0
+       ],
+       [
+        0.6363636363636364,
+        1.0
+       ],
+       [
+        0.7272727272727273,
+        1.0
+       ],
+       [
+        0.8181818181818182,
+        1.0
+       ],
+       [
+        0.9090909090909091,
+        1.0
+       ],
+       [
+        1.0,
+        1.0
+       ],
+       [
+        1.0,
+        1.0
+       ]
+      ],
+      "c": "good"
+     },
+     {
+      "p": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "c": "pred",
+      "dash": true
+     }
+    ],
+    "note": "AUC = 0.88"
+   },
+   "deep": [
+    {
+     "h": "Two rates",
+     "li": [
+      "True positive rate (TPR) is the recall: TP ÷ (TP + FN)",
+      "False positive rate (FPR) is FP ÷ (FP + TN): the share of repaying applicants wrongly flagged"
+     ]
+    },
+    {
+     "h": "The curve",
+     "p": "Move the threshold from high to low and plot (FPR, TPR) at each step. A curve hugging the top-left corner is a strong model, and the diagonal is guessing."
+    },
+    {
+     "h": "AUC",
+     "p": "The area under the curve (AUC) is one number between 0 and 1. For our model AUC = 0.88. 1 is perfect and 0.5 is guessing."
+    }
+   ],
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Calibration",
+   "p": "A calibrated model's probabilities match reality.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "If a model says 0.8 for 100 applicants, about 80 of them should default.",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Calibration",
+      "cols": [
+       "predicted range",
+       "cases",
+       "mean prediction",
+       "actual default rate"
+      ],
+      "rows": [
+       [
+        "0.00 to 0.33",
+        "7",
+        "0.19",
+        "0.14"
+       ],
+       [
+        "0.33 to 0.66",
+        "9",
+        "0.48",
+        "0.44"
+       ],
+       [
+        "0.66 to 1.00",
+        "4",
+        "0.81",
+        "1.00"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "The idea",
+     "p": "If a model says 0.8 for 100 applicants, about 80 of them should default. Then the probability can be trusted as a probability, not only used for ranking."
+    },
+    {
+     "h": "Checking",
+     "p": "Group the cases by predicted probability and compare the average prediction with the actual share of defaults in each group."
+    },
+    {
+     "h": "Where it is used",
+     "p": "Calibration matters when probabilities feed decisions, such as pricing a loan or ranking risks."
+    }
+   ],
+   "on": [
+    "b5"
+   ],
+   "ed": []
+  },
+  {
+   "t": "Formulas",
+   "p": "Four ratios.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Accuracy = (TP + TN) ÷ (TP + TN + FP + FN)",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "Precision",
+      "rhs": "TP ÷ (TP + FP)",
+      "note": "when it says yes"
+     },
+     {
+      "lhs": "Recall",
+      "rhs": "TP ÷ (TP + FN)",
+      "note": "real yes cases found"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Formulas",
+     "li": [
+      "Accuracy = (TP + TN) ÷ (TP + TN + FP + FN)",
+      "Precision = TP ÷ (TP + FP)",
+      "Recall = TP ÷ (TP + FN)",
+      "F1 = 2 × precision × recall ÷ (precision + recall)"
+     ]
+    },
+    {
+     "h": "How to read them",
+     "p": "Each one answers a different question. Precision: when it says yes, how often is it right? Recall: of all the real yes cases, how many did it find?"
+    }
+   ],
+   "on": [
+    "b5"
+   ],
+   "ed": []
+  },
+  {
+   "t": "Symbol guide",
+   "p": "Read this only if some symbols are unclear.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "TP = true positives.",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "TP",
+      "n": "true positives",
+      "d": "Defaults the model caught. TP = 6"
+     },
+     {
+      "s": "FP",
+      "n": "false positives",
+      "d": "Good applicants wrongly flagged. FP = 2"
+     },
+     {
+      "s": "FN",
+      "n": "false negatives",
+      "d": "Defaults the model missed. FN = 3"
+     },
+     {
+      "s": "TN",
+      "n": "true negatives",
+      "d": "Good applicants correctly passed. TN = 9"
+     },
+     {
+      "s": "÷",
+      "n": "divide",
+      "d": "6 ÷ 8 means TP divided by TP plus FP"
+     },
+     {
+      "s": "TPR, FPR",
+      "n": "true and false positive rate",
+      "d": "The two axes of the ROC curve"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Symbols",
+     "li": [
+      "TP = true positives. Defaults the model caught. TP = 6",
+      "FP = false positives. Good applicants wrongly flagged. FP = 2",
+      "FN = false negatives. Defaults the model missed. FN = 3",
+      "TN = true negatives. Good applicants correctly passed. TN = 9",
+      "÷ = divide. 6 ÷ 8 means TP divided by TP plus FP",
+      "TPR, FPR = true and false positive rate. The two axes of the ROC curve"
+     ]
+    }
+   ],
+   "on": [
+    "b5"
+   ],
+   "ed": []
+  },
+  {
+   "t": "Worked metrics",
+   "p": "All four metrics from TP = 6, FP = 2, FN = 3 and TN = 9.",
+   "m": [
+    "0.75",
+    "0.67",
+    "-"
+   ],
+   "src": "(6 + 9) ÷ 20 = 15 ÷ 20 = 0.75",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Metrics",
+      "cols": [
+       "metric",
+       "formula",
+       "value"
+      ],
+      "rows": [
+       [
+        "accuracy",
+        "(6+9) ÷ 20",
+        "0.75"
+       ],
+       [
+        "precision",
+        "6 ÷ 8",
+        "0.75"
+       ],
+       [
+        "recall",
+        "6 ÷ 9",
+        "0.67"
+       ],
+       [
+        "F1",
+        "2·P·R ÷ (P+R)",
+        "0.71"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Accuracy",
+     "p": "(6 + 9) ÷ 20 = 15 ÷ 20 = 0.75"
+    },
+    {
+     "h": "Precision",
+     "p": "6 ÷ (6 + 2) = 6 ÷ 8 = 0.75"
+    },
+    {
+     "h": "Recall",
+     "p": "6 ÷ (6 + 3) = 6 ÷ 9 = 0.67"
+    },
+    {
+     "h": "F1",
+     "p": "2 × 0.75 × 0.67 ÷ (0.75 + 0.67) = 0.71"
+    }
+   ],
+   "on": [
+    "b5"
+   ],
+   "ed": []
+  },
+  {
+   "t": "Worked ROC points",
+   "p": "Moving the threshold and recomputing the two rates.",
+   "m": [
+    "0.75",
+    "0.67",
+    "0.88"
+   ],
+   "src": "For each threshold, predict default when the score is at least the threshold, count TP and FP, then divide by 9 real defaults and 11 real repayments.",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "ROC points",
+      "cols": [
+       "threshold",
+       "TP",
+       "FP",
+       "TPR",
+       "FPR"
+      ],
+      "rows": [
+       [
+        "0.8",
+        "3",
+        "0",
+        "0.33",
+        "0.00"
+       ],
+       [
+        "0.6",
+        "6",
+        "0",
+        "0.67",
+        "0.00"
+       ],
+       [
+        "0.5",
+        "6",
+        "2",
+        "0.67",
+        "0.18"
+       ],
+       [
+        "0.4",
+        "8",
+        "4",
+        "0.89",
+        "0.36"
+       ],
+       [
+        "0.2",
+        "9",
+        "8",
+        "1.00",
+        "0.73"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "How",
+     "p": "For each threshold, predict default when the score is at least the threshold, count TP and FP, then divide by 9 real defaults and 11 real repayments."
+    },
+    {
+     "h": "Result",
+     "p": "The points (FPR, TPR) join into the curve, and the area under it is AUC = 0.88."
+    }
+   ],
+   "on": [
+    "b5"
+   ],
+   "ed": []
+  }
+ ],
+ "Q": [
+  {
+   "q": "TP = 8, FP = 2. What is the precision?",
+   "o": [
+    "0.2",
+    "0.8",
+    "0.5",
+    "1.0"
+   ],
+   "ok": 1,
+   "why": "8 ÷ (8 + 2) = 0.8."
+  },
+  {
+   "q": "TP = 8, FN = 2. What is the recall?",
+   "o": [
+    "0.2",
+    "0.8",
+    "0.5",
+    "1.0"
+   ],
+   "ok": 1,
+   "why": "8 ÷ (8 + 2) = 0.8."
+  },
+  {
+   "q": "Missing a fraud case is very costly. Which metric matters most?",
+   "o": [
+    "Precision",
+    "Recall",
+    "Neither",
+    "Mean squared error"
+   ],
+   "ok": 1,
+   "why": "Recall measures how many real cases are caught."
+  }
+ ]
+}

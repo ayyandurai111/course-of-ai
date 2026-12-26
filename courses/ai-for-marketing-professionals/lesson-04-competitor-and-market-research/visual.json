@@ -1,0 +1,462 @@
+{
+ "t": "Competitor and Market Research With Sources",
+ "sub": "A research table is useful only when every claim has a link that you have opened.",
+ "min": 8,
+ "learn": [
+  "Use search: Search, do not remember",
+  "Table and links: One row each",
+  "Check links: Open every link"
+ ],
+ "ml": [
+  "Evidence",
+  "Clarity",
+  "Risk"
+ ],
+ "N": {
+  "b0": [
+   70,
+   160,
+   "r",
+   "Search",
+   "blue"
+  ],
+  "b1": [
+   230,
+   160,
+   "p",
+   "Table",
+   "yel"
+  ],
+  "b2": [
+   400,
+   70,
+   "o",
+   "Check",
+   "org"
+  ],
+  "b3": [
+   400,
+   250,
+   "star",
+   "Mark",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b1",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Use search",
+   "p": "Ask the AI to search the web and name the pages it used. Without search it writes from memory.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Search, do not remember",
+    ""
+   ],
+   "m": [
+    "Low",
+    "Low",
+    "High"
+   ],
+   "src": "Ask the AI to search the web and name the pages it used. Without search it writes from memory.",
+   "d": "Ask the AI to search the web and name the pages it used. Without search it writes from memory.",
+   "dsrc": [
+    "Ask the AI to search the web and name the pages it used. Without search it writes from memory."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "Aisha asks the AI for a table of three competitors. It comes back neat, with a message, a tone and a link for each. The first row says AquaTrail has the \"lightest bottle on the market\". Nisha opens the link. The page says \"our lightest bottle yet\", which compares the bottle with the company's own older one. The third link says page not found. The table looked finished, and two rows were not.",
+     "src": [
+      "Aisha asks the AI for a table of three competitors. It comes back neat, with a message, a tone and a link for each. The first row says AquaTrail has the \"lightest bottle on the market\". Nisha opens the link. The page says \"our lightest bottle yet\", which compares the bottle with the company's own older one. The third link says page not found. The table looked finished, and two rows were not."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "Research. The Claude Academy campaign-performance use case says Research looks across your connected tools and online sources, takes a few minutes, and returns a report with citations you can verify.",
+      "Benchmarks. The same page suggests using Research to find industry benchmarks and compare your numbers with them."
+     ],
+     "src": [
+      "Research. The Claude Academy campaign-performance use case says Research looks across your connected tools and online sources, takes a few minutes, and returns a report with citations you can verify.",
+      "Benchmarks. The same page suggests using Research to find industry benchmarks and compare your numbers with them."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Message and proof. Keep two columns: what the competitor says and what the page proves. They are often not the same.",
+      "Hidden baselines. \"Lightest yet\" can mean lighter than the company's own old bottle. Ask: lighter than what?",
+      "Partial cover. A ten year warranty on the steel body does not cover the lid. Read the small print before you write \"ten years\"."
+     ],
+     "src": [
+      "Message and proof. Keep two columns: what the competitor says and what the page proves. They are often not the same.",
+      "Hidden baselines. \"Lightest yet\" can mean lighter than the company's own old bottle. Ask: lighter than what?",
+      "Partial cover. A ten year warranty on the steel body does not cover the lid. Read the small print before you write \"ten years\"."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Table and links",
+   "p": "Ask for one row per competitor: message, tone, proof they give and a link.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "One row each",
+    ""
+   ],
+   "m": [
+    "Some",
+    "Fair",
+    "Medium"
+   ],
+   "src": "Ask for one row per competitor: message, tone, proof they give and a link.",
+   "d": "Ask for one row per competitor: message, tone, proof they give and a link.",
+   "dsrc": [
+    "Ask for one row per competitor: message, tone, proof they give and a link."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Whole page. The FTC small business guide says an ad is judged by how a reasonable consumer reads it in context, not by single words. So read a competitor's headline together with its small print."
+     ],
+     "src": [
+      "Whole page. The FTC small business guide says an ad is judged by how a reasonable consumer reads it in context, not by single words. So read a competitor's headline together with its small print."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Dead link. A page that does not open is not found. It is not probably true. The AI may remember a page that no longer exists.",
+      "Public pages only. Use public pages: product pages, price pages, public reviews. Never use private competitor data."
+     ],
+     "src": [
+      "Dead link. A page that does not open is not found. It is not probably true. The AI may remember a page that no longer exists.",
+      "Public pages only. Use public pages: product pages, price pages, public reviews. Never use private competitor data."
+     ]
+    },
+    {
+     "h": "The demo",
+     "li": [
+      "Weak: Tell me about our competitors.",
+      "Strong: Search the web for three reusable bottle brands that sell to office workers: [names]. Make a table with columns: Brand, Main message, Tone, Proof they give, Link. Use only pages you actually opened. If you cannot open a page, write not found. Do not guess.",
+      "What changed: The strong prompt names the brands, asks for search, sets the columns, and forbids guessing."
+     ],
+     "src": [
+      "Weak: Tell me about our competitors.",
+      "Strong: Search the web for three reusable bottle brands that sell to office workers: [names]. Make a table with columns: Brand, Main message, Tone, Proof they give, Link. Use only pages you actually opened. If you cannot open a page, write not found. Do not guess.",
+      "What changed: The strong prompt names the brands, asks for search, sets the columns, and forbids guessing."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Check links",
+   "p": "Open every link and read what the page really says.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Open every link",
+    ""
+   ],
+   "m": [
+    "Good",
+    "Clear",
+    "Lower"
+   ],
+   "src": "Open every link and read what the page really says.",
+   "d": "Open every link and read what the page really says.",
+   "dsrc": [
+    "Open every link and read what the page really says."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Study claims. The FTC policy statement says a claim such as tests prove or studies show needs at least the support the ad itself states. So ask where the competitor's test is."
+     ],
+     "src": [
+      "Study claims. The FTC policy statement says a claim such as tests prove or studies show needs at least the support the ad itself states. So ask where the competitor's test is."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Never copy their claim. If you want to say something similar, you need your own proof for your own product.",
+      "Worked example (made up). A row says AquaTrail: tests prove 24 hours cold. The evidence column holds no test link, only the headline. Status: guess, not checked."
+     ],
+     "src": [
+      "Never copy their claim. If you want to say something similar, you need your own proof for your own product.",
+      "Worked example (made up). A row says AquaTrail: tests prove 24 hours cold. The evidence column holds no test link, only the headline. Status: guess, not checked."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Run the strong prompt with three real competitors of your own business, or three public brands that sell reusable bottles. Add a column called My check. Open every link and mark each row checked, not found or guess, with one sentence of why. Paste your table. If your app cannot search the web, use the sample table and page notes and do the same marking.",
+     "src": [
+      "Your turn: Run the strong prompt with three real competitors of your own business, or three public brands that sell reusable bottles. Add a column called My check. Open every link and mark each row checked, not found or guess, with one sentence of why. Paste your table. If your app cannot search the web, use the sample table and page notes and do the same marking."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: Read the exact words on the page. Does the row say more than the page says?",
+     "src": [
+      "Hint if stuck: Read the exact words on the page. Does the row say more than the page says?"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Mark the status",
+   "p": "Mark each row checked, not found or guess.",
+   "on": [
+    "b1",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Three honest marks",
+    ""
+   ],
+   "m": [
+    "Strong",
+    "Clear",
+    "Low"
+   ],
+   "src": "Mark each row checked, not found or guess.",
+   "d": "Mark each row checked, not found or guess.",
+   "dsrc": [
+    "Mark each row checked, not found or guess."
+   ],
+   "pk": [
+    "b1",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Connected tools. The campaign-performance use case says Research gets more context when more integrations are connected."
+     ],
+     "src": [
+      "Connected tools. The campaign-performance use case says Research gets more context when more integrations are connected."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Ask yourself. If I covered the headline, what would the page still show as proof? If the answer is nothing, the claim has no support there.",
+      "Common mistake. Trusting a table because it has links. A link proves nothing until you open it."
+     ],
+     "src": [
+      "Ask yourself. If I covered the headline, what would the page still show as proof? If the answer is nothing, the claim has no support there.",
+      "Common mistake. Trusting a table because it has links. A link proves nothing until you open it."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "Every link was opened",
+      "Each row has a mark and one sentence of why",
+      "Message and proof are in separate columns",
+      "No competitor claim was copied as your own"
+     ],
+     "src": [
+      "Every link was opened",
+      "Each row has a mark and one sentence of why",
+      "Message and proof are in separate columns",
+      "No competitor claim was copied as your own"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: your checked research table.",
+     "src": [
+      "Keep in your work kit: your checked research table."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "What does a link prove before you open it?",
+   "o": [
+    "Nothing. You must open it and read the page.",
+    "That the claim is true",
+    "That the competitor agrees"
+   ],
+   "ok": 0,
+   "why": "Nothing. You must open it and read the page."
+  },
+  {
+   "q": "What status goes with a page that does not open?",
+   "o": [
+    "Checked",
+    "Not found.",
+    "Probably true"
+   ],
+   "ok": 1,
+   "why": "Not found."
+  },
+  {
+   "q": "Why is \"lightest yet\" not the same as \"lightest on the market\"?",
+   "o": [
+    "It is shorter",
+    "It is in a different font",
+    "It compares with the company's own older bottle, not with other brands."
+   ],
+   "ok": 2,
+   "why": "It compares with the company's own older bottle, not with other brands."
+  },
+  {
+   "q": "What does Research give you that a simple search may not?",
+   "o": [
+    "A report with citations you can verify.",
+    "A guaranteed true answer",
+    "A faster answer in seconds"
+   ],
+   "ok": 0,
+   "why": "A report with citations you can verify."
+  }
+ ],
+ "sk": {
+  "tpl": "funnel",
+  "N": [
+   [
+    "Search",
+    "blue",
+    "Search, do not remember"
+   ],
+   [
+    "Table",
+    "yel",
+    "One row each"
+   ],
+   [
+    "Check",
+    "org",
+    "Open every link"
+   ],
+   [
+    "Mark",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Search, do not remember",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "One row each",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Open every link",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     3
+    ],
+    "pk": [
+     1,
+     3
+    ],
+    "tag": [
+     3,
+     "Three honest marks",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

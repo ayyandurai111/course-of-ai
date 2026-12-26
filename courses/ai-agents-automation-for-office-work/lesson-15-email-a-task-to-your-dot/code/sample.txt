@@ -1,0 +1,5 @@
+SAMPLE THREAD (made up)
+Supplier: Quote A is 4,200 with delivery in 10 days. Quote B is 3,900 with delivery in 21 days.
+You: We need it before month end.
+Supplier: Quote A can include free installation if confirmed this week.
+You: Let us check the budget and reply.

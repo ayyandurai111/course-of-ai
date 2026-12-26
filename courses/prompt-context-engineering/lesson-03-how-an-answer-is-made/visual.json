@@ -1,0 +1,435 @@
+{
+ "t": "How an AI Answer Is Made",
+ "sub": "So the same question can bring a different answer.",
+ "min": 5,
+ "learn": [
+  "Your words: A holiday notice",
+  "Next piece: What comes next?",
+  "A choice: Several could fit"
+ ],
+ "ml": [
+  "Context",
+  "Clarity",
+  "Risk"
+ ],
+ "N": {
+  "b0": [
+   80,
+   80,
+   "p",
+   "Your words",
+   "yel"
+  ],
+  "b1": [
+   230,
+   220,
+   "m",
+   "Next piece",
+   "blue"
+  ],
+  "b2": [
+   380,
+   80,
+   "r",
+   "A choice",
+   "org"
+  ],
+  "b3": [
+   520,
+   220,
+   "a",
+   "Answer",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Your words",
+   "p": "The model reads your words first.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "A holiday notice",
+    ""
+   ],
+   "m": [
+    "Low",
+    "Low",
+    "High"
+   ],
+   "src": "The model reads your words first.",
+   "d": "The model reads your words first.",
+   "dsrc": [
+    "The model reads your words first."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "Ravi asks for a subject line for a holiday notice. He asks again and gets a different one.",
+     "src": [
+      "Ravi asks for a subject line for a holiday notice. He asks again and gets a different one."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "Like autocomplete. Claude Academy compares a generative AI to a very advanced autocomplete rather than a search engine. It writes one word at a time, based on what usually follows what.",
+      "One cause, two effects. The same way of working gives smooth, fluent writing and also made-up content. You cannot have one without a risk of the other."
+     ],
+     "src": [
+      "Like autocomplete. Claude Academy compares a generative AI to a very advanced autocomplete rather than a search engine. It writes one word at a time, based on what usually follows what.",
+      "One cause, two effects. The same way of working gives smooth, fluent writing and also made-up content. You cannot have one without a risk of the other."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Method. When wording matters, ask for three versions, pick the best parts and edit them yourself. Different answers are a feature here.",
+      "Worked example (made up). Ravi asks three times for a holiday notice subject line and gets 3 different lines. He joins the first half of one with the date from another. The final line is his choice, not luck."
+     ],
+     "src": [
+      "Method. When wording matters, ask for three versions, pick the best parts and edit them yourself. Different answers are a feature here.",
+      "Worked example (made up). Ravi asks three times for a holiday notice subject line and gets 3 different lines. He joins the first half of one with the date from another. The final line is his choice, not luck."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Next piece",
+   "p": "It writes the answer one small piece at a time, called a token.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "What comes next?",
+    ""
+   ],
+   "m": [
+    "Some",
+    "Fair",
+    "Medium"
+   ],
+   "src": "It writes the answer one small piece at a time, called a token.",
+   "d": "It writes the answer one small piece at a time, called a token.",
+   "dsrc": [
+    "It writes the answer one small piece at a time, called a token."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Details at risk. Made-up content gathers in specific details such as names, dates, citations, statistics, URLs and quotes. The more exact a claim is, the more it needs checking."
+     ],
+     "src": [
+      "Details at risk. Made-up content gathers in specific details such as names, dates, citations, statistics, URLs and quotes. The more exact a claim is, the more it needs checking."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Common mistake. Asking the same question again and again hoping for the one right answer. If the facts matter, give them in the prompt instead.",
+      "Ask yourself. Is this task about style, where many answers are fine, or about a fact, where only one answer is right?"
+     ],
+     "src": [
+      "Common mistake. Asking the same question again and again hoping for the one right answer. If the facts matter, give them in the prompt instead.",
+      "Ask yourself. Is this task about style, where many answers are fine, or about a fact, where only one answer is right?"
+     ]
+    },
+    {
+     "h": "The demo",
+     "li": [
+      "Weak: Write a holiday notice.",
+      "Strong: Write a notice to all office staff. The office is closed on 14 January and opens on 18 January. Friendly tone, under 60 words. Add no other dates."
+     ],
+     "src": [
+      "Weak: Write a holiday notice.",
+      "Strong: Write a notice to all office staff. The office is closed on 14 January and opens on 18 January. Friendly tone, under 60 words. Add no other dates."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "A choice",
+   "p": "For each piece several choices can fit, and it picks one.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Several could fit",
+    ""
+   ],
+   "m": [
+    "Good",
+    "Clear",
+    "Lower"
+   ],
+   "src": "For each piece several choices can fit, and it picks one.",
+   "d": "For each piece several choices can fit, and it picks one.",
+   "dsrc": [
+    "For each piece several choices can fit, and it picks one."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Familiar or new. Tasks that match patterns the model has seen often, such as summarizing or reformatting, go well. New or thin topics go less well, as does any job that needs true facts told apart from true-sounding ones."
+     ],
+     "src": [
+      "Familiar or new. Tasks that match patterns the model has seen often, such as summarizing or reformatting, go well. New or thin topics go less well, as does any job that needs true facts told apart from true-sounding ones."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Red flags. Be careful when the answer has an exact name, date or figure that you did not provide. Check it before you use it.",
+      "Variation: reports. For a number in a report, paste the number yourself and ask the AI only to write around it."
+     ],
+     "src": [
+      "Red flags. Be careful when the answer has an exact name, date or figure that you did not provide. Check it before you use it.",
+      "Variation: reports. For a number in a report, paste the number yourself and ask the AI only to write around it."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Run a weak prompt in three new chats, then a strong one in three new chats. Save everything and say which set differed more.",
+     "src": [
+      "Your turn: Run a weak prompt in three new chats, then a strong one in three new chats. Paste everything here and say which set differed more."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: Who reads it, what must be in it, how long?",
+     "src": [
+      "Hint if stuck: Who reads it, what must be in it, how long?"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Answer",
+   "p": "So the same question can bring a different answer.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "A different line",
+    ""
+   ],
+   "m": [
+    "Strong",
+    "Clear",
+    "Low"
+   ],
+   "src": "So the same question can bring a different answer.",
+   "d": "So the same question can bring a different answer.",
+   "dsrc": [
+    "So the same question can bring a different answer."
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Verification test. The course exercise asks for five checkable details, such as sources, an author and a figure. You check each one and score the result out of five. Then you repeat the request in a fresh chat and compare what changed."
+     ],
+     "src": [
+      "Verification test. The course exercise asks for five checkable details, such as sources, an author and a figure. You check each one and score the result out of five. Then you repeat the request in a fresh chat and compare what changed."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Mini-exercise. Ask for a subject line twice in two fresh chats. Write down what stayed the same and what changed.",
+      "Checklist. Exact details found, each checked against a source, and the final wording chosen by you."
+     ],
+     "src": [
+      "Mini-exercise. Ask for a subject line twice in two fresh chats. Write down what stayed the same and what changed.",
+      "Checklist. Exact details found, each checked against a source, and the final wording chosen by you."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "Both sets were compared",
+      "Any made-up detail was spotted",
+      "What stayed the same was named"
+     ],
+     "src": [
+      "Both sets were compared",
+      "Any made-up detail was spotted",
+      "What stayed the same was named"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: your strong prompt with the facts left blank.",
+     "src": [
+      "Keep in your work kit: your strong prompt with the facts left blank."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "You asked twice and got two versions. What explains it best?",
+   "o": [
+    "The first answer was deleted",
+    "It saves answers and takes turns",
+    "It builds the answer piece by piece and can pick differently"
+   ],
+   "ok": 2,
+   "why": "Each pick shapes the rest of the answer."
+  },
+  {
+   "q": "An AI gives a date you never supplied. What do you do?",
+   "o": [
+    "Check it or remove it",
+    "Keep it, it sounds right",
+    "Ask it to sound surer"
+   ],
+   "ok": 0,
+   "why": "Check it or remove it."
+  }
+ ],
+ "sk": {
+  "tpl": "belt",
+  "N": [
+   [
+    "Your words",
+    "yel",
+    "A holiday notice"
+   ],
+   [
+    "Next piece",
+    "blue",
+    "What comes next?"
+   ],
+   [
+    "A choice",
+    "org",
+    "Several could fit"
+   ],
+   [
+    "Answer",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "A holiday notice",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "What comes next?",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Several could fit",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2,
+     3
+    ],
+    "pk": [
+     2,
+     3
+    ],
+    "tag": [
+     3,
+     "A different line",
+     ""
+    ]
+   }
+  ]
+ }
+}

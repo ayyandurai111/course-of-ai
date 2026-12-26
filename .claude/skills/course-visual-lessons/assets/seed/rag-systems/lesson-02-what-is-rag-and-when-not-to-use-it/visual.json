@@ -1,0 +1,321 @@
+{
+ "t": "When NOT to use RAG",
+ "sub": "RAG is powerful, but it is extra work. Pick the simplest tool that works.",
+ "min": 7,
+ "ml": [
+  "Setup",
+  "Cost",
+  "Best for"
+ ],
+ "N": {
+  "q": [
+   80,
+   158,
+   "q",
+   "Question",
+   "blue"
+  ],
+  "p": [
+   330,
+   50,
+   "p",
+   "Paste it in",
+   "yel"
+  ],
+  "o": [
+   330,
+   158,
+   "o",
+   "Database",
+   "org"
+  ],
+  "g": [
+   330,
+   266,
+   "g",
+   "RAG",
+   "pur"
+  ],
+  "a": [
+   525,
+   158,
+   "a",
+   "Answer",
+   "acc2"
+  ]
+ },
+ "E": {
+  "qp": [
+   "q",
+   "p"
+  ],
+  "qo": [
+   "q",
+   "o"
+  ],
+  "qg": [
+   "q",
+   "g"
+  ],
+  "pa": [
+   "p",
+   "a"
+  ],
+  "oa": [
+   "o",
+   "a"
+  ],
+  "ga": [
+   "g",
+   "a"
+  ]
+ },
+ "S": [
+  {
+   "t": "Not every question needs RAG",
+   "p": "RAG means building a pipeline: load, split, embed, store, search. That is real work. First ask: is there something simpler?",
+   "on": [
+    "q"
+   ],
+   "ed": [],
+   "bub": [
+    "q",
+    "Which tool fits?"
+   ],
+   "m": [
+    "—",
+    "—",
+    "—"
+   ],
+   "src": "The documents are tiny"
+  },
+  {
+   "t": "A small document? Paste it in",
+   "p": "A tiny document fits inside the model’s context. Put it straight in the prompt. No pipeline needed.",
+   "on": [
+    "q",
+    "p"
+   ],
+   "ed": [
+    "qp"
+   ],
+   "pk": [
+    "q",
+    "p"
+   ],
+   "bub": [
+    "p",
+    "“Summarise this short memo”",
+    "good"
+   ],
+   "m": [
+    "None",
+    "Very low",
+    "Small docs"
+   ],
+   "src": "Just paste them all into the prompt"
+  },
+  {
+   "t": "Summary from the prompt",
+   "p": "Summary from the prompt reaches the user.",
+   "on": [
+    "p",
+    "a"
+   ],
+   "ed": [
+    "pa"
+   ],
+   "pk": [
+    "p",
+    "a"
+   ],
+   "bub": [
+    "a",
+    "Summary from the prompt",
+    "good"
+   ],
+   "m": [
+    "None",
+    "Very low",
+    "Small docs"
+   ],
+   "src": "Just paste them all into the prompt"
+  },
+  {
+   "t": "Changes every second? Ask a database",
+   "p": "Stock prices change every second. Indexed documents go stale. A database gives the fresh number.",
+   "on": [
+    "q",
+    "o"
+   ],
+   "ed": [
+    "qo"
+   ],
+   "pk": [
+    "q",
+    "o"
+   ],
+   "bub": [
+    "o",
+    "“Stock price right now?”",
+    "good"
+   ],
+   "m": [
+    "Small",
+    "Low",
+    "Live data"
+   ],
+   "src": "The data changes every second"
+  },
+  {
+   "t": "Fresh value",
+   "p": "Fresh value reaches the user.",
+   "on": [
+    "o",
+    "a"
+   ],
+   "ed": [
+    "oa"
+   ],
+   "pk": [
+    "o",
+    "a"
+   ],
+   "bub": [
+    "a",
+    "Fresh value",
+    "good"
+   ],
+   "m": [
+    "Small",
+    "Low",
+    "Live data"
+   ],
+   "src": "The data changes every second"
+  },
+  {
+   "t": "Big, private, changing docs? RAG",
+   "p": "A big pile of policy PDFs will never fit in a prompt, and the model has never seen them. Search them, then answer from the best pages.",
+   "on": [
+    "q",
+    "g"
+   ],
+   "ed": [
+    "qg"
+   ],
+   "pk": [
+    "q",
+    "g"
+   ],
+   "bub": [
+    "g",
+    "“What does our policy say about X?”",
+    "good"
+   ],
+   "m": [
+    "Build it",
+    "Medium",
+    "Big private docs"
+   ],
+   "src": "Retrieve**: find the right pieces"
+  },
+  {
+   "t": "Answer from the pages",
+   "p": "Answer from the pages reaches the user.",
+   "on": [
+    "g",
+    "a"
+   ],
+   "ed": [
+    "ga"
+   ],
+   "pk": [
+    "g",
+    "a"
+   ],
+   "bub": [
+    "a",
+    "Answer from the pages",
+    "good"
+   ],
+   "m": [
+    "Build it",
+    "Medium",
+    "Big private docs"
+   ],
+   "src": "Retrieve**: find the right pieces"
+  },
+  {
+   "t": "The rule of thumb",
+   "p": "Small → paste it. Changing every second → ask a database. Big and private → RAG. Choose the simplest one that answers correctly. Want a new skill or style? That is fine-tuning, not RAG.",
+   "on": [
+    "p",
+    "o",
+    "g",
+    "a"
+   ],
+   "ed": [
+    "pa",
+    "oa",
+    "ga"
+   ],
+   "bub": [
+    "a",
+    "Simplest tool that works"
+   ],
+   "m": [
+    "Pick small",
+    "Pick cheap",
+    "Pick right"
+   ],
+   "src": "The documents are tiny"
+  }
+ ],
+ "learn": [
+  "What RAG costs you to build",
+  "Three tools: paste, database, RAG",
+  "How to pick the simplest one"
+ ],
+ "Q": [
+  {
+   "q": "“Summarise this short memo.”",
+   "o": [
+    "Paste it in",
+    "Database",
+    "Build RAG"
+   ],
+   "ok": 0,
+   "why": "Right. It fits in the prompt. No pipeline needed."
+  },
+  {
+   "q": "“What is this stock price right now?”",
+   "o": [
+    "Paste it in",
+    "Database",
+    "Build RAG"
+   ],
+   "ok": 1,
+   "why": "Right. Data that changes every second belongs in a database."
+  },
+  {
+   "q": "“Answer from our big pile of policy PDFs.”",
+   "o": [
+    "Paste it in",
+    "Database",
+    "Build RAG"
+   ],
+   "ok": 2,
+   "why": "Right. Too big for a prompt and private to you."
+  },
+  {
+   "q": "You want the model to learn a writing style. What fits?",
+   "o": [
+    "Build RAG",
+    "Fine-tuning",
+    "Paste it in"
+   ],
+   "ok": 1,
+   "why": "Right. Learning a style is fine-tuning, not RAG."
+  }
+ ]
+}

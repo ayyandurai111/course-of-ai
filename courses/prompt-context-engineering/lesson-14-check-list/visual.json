@@ -1,0 +1,435 @@
+{
+ "t": "Build Your Own Checklist",
+ "sub": "Read it once as the person who will receive it.",
+ "min": 5,
+ "learn": [
+  "Facts: Source open",
+  "Numbers: Totals",
+  "Names: Spelling"
+ ],
+ "ml": [
+  "Context",
+  "Clarity",
+  "Risk"
+ ],
+ "N": {
+  "b0": [
+   70,
+   160,
+   "r",
+   "Facts",
+   "yel"
+  ],
+  "b1": [
+   220,
+   160,
+   "p",
+   "Numbers",
+   "blue"
+  ],
+  "b2": [
+   370,
+   160,
+   "d",
+   "Names",
+   "org"
+  ],
+  "b3": [
+   520,
+   160,
+   "heart",
+   "Tone",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Facts",
+   "p": "Check facts with the source open.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Source open",
+    ""
+   ],
+   "m": [
+    "Low",
+    "Low",
+    "High"
+   ],
+   "src": "Check facts with the source open.",
+   "d": "Check facts with the source open.",
+   "dsrc": [
+    "Check facts with the source open."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "Noor checks her AI drafts in a different way each time. Some days she forgets the dates.",
+     "src": [
+      "Noor checks her AI drafts in a different way each time. Some days she forgets the dates."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "Specifics first. Claude Academy says names, dates, figures, citations, links and quotes are where made-up content gathers. Put them on your list.",
+      "Open the source. OpenAI's guide says to open cited links and check the details before you rely on an answer."
+     ],
+     "src": [
+      "Specifics first. Claude Academy says names, dates, figures, citations, links and quotes are where made-up content gathers. Put them on your list.",
+      "Open the source. OpenAI's guide says to open cited links and check the details before you rely on an answer."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Method. Write 4 lines: facts, numbers, names, tone. Tick each line every time before you send.",
+      "Worked example (made up). Noor's list: dates match the calendar, the total matches the sheet, the client name is spelled right, and the tone is polite. She finds one wrong date."
+     ],
+     "src": [
+      "Method. Write 4 lines: facts, numbers, names, tone. Tick each line every time before you send.",
+      "Worked example (made up). Noor's list: dates match the calendar, the total matches the sheet, the client name is spelled right, and the tone is polite. She finds one wrong date."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Numbers",
+   "p": "Check totals, dates and amounts.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Totals",
+    ""
+   ],
+   "m": [
+    "Some",
+    "Fair",
+    "Medium"
+   ],
+   "src": "Check totals, dates and amounts.",
+   "d": "Check totals, dates and amounts.",
+   "dsrc": [
+    "Check totals, dates and amounts."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Ask for confidence. Claude 101 says you can ask the AI for its sources or how confident it is. Use this as a clue, not as proof."
+     ],
+     "src": [
+      "Ask for confidence. Claude 101 says you can ask the AI for its sources or how confident it is. Use this as a clue, not as proof."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Common mistake. Checking only what looks suspicious.",
+      "Ask yourself. Did I use the same list as last time?"
+     ],
+     "src": [
+      "Common mistake. Checking only what looks suspicious.",
+      "Ask yourself. Did I use the same list as last time?"
+     ]
+    },
+    {
+     "h": "The demo",
+     "li": [
+      "Weak: Check my email.",
+      "Strong: Using my checklist below, go through this draft line by line and mark each item pass or fail with the reason. Do not rewrite it."
+     ],
+     "src": [
+      "Weak: Check my email.",
+      "Strong: Using my checklist below, go through this draft line by line and mark each item pass or fail with the reason. Do not rewrite it."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Names",
+   "p": "Check names and titles.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Spelling",
+    ""
+   ],
+   "m": [
+    "Good",
+    "Clear",
+    "Lower"
+   ],
+   "src": "Check names and titles.",
+   "d": "Check names and titles.",
+   "dsrc": [
+    "Check names and titles."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Old facts. The course says to ask about a recent change in your field and see whether the AI admits its cutoff or treats old information as current."
+     ],
+     "src": [
+      "Old facts. The course says to ask about a recent change in your field and see whether the AI admits its cutoff or treats old information as current."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Red flags. Skipping the list because you are in a hurry. That is when errors get through.",
+      "Variation: money. Add a line: totals and currency match the source."
+     ],
+     "src": [
+      "Red flags. Skipping the list because you are in a hurry. That is when errors get through.",
+      "Variation: money. Add a line: totals and currency match the source."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Write a one-page checklist for your own work and use it on one draft. Save the checklist and the marks.",
+     "src": [
+      "Your turn: Write a one-page checklist for your own work and use it on one draft. Paste the checklist and the marks."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: Start from mistakes you made before.",
+     "src": [
+      "Hint if stuck: Start from mistakes you made before."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Tone",
+   "p": "Read it once as the person who will receive it.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Reader",
+    ""
+   ],
+   "m": [
+    "Strong",
+    "Clear",
+    "Low"
+   ],
+   "src": "Read it once as the person who will receive it.",
+   "d": "Read it once as the person who will receive it.",
+   "dsrc": [
+    "Read it once as the person who will receive it."
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Test on known answers. The delegation loop in Claude 101 uses past data where you already know the answer. This helps you learn what to check."
+     ],
+     "src": [
+      "Test on known answers. The delegation loop in Claude 101 uses past data where you already know the answer. This helps you learn what to check."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Mini-exercise. Write your own 4 line list on a card. Use it on your next AI draft.",
+      "Checklist. Facts, numbers, names, tone, plus one line that is yours alone."
+     ],
+     "src": [
+      "Mini-exercise. Write your own 4 line list on a card. Use it on your next AI draft.",
+      "Checklist. Facts, numbers, names, tone, plus one line that is yours alone."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "The list fits on a page",
+      "Facts, numbers, names and tone are covered",
+      "It was used on a real draft"
+     ],
+     "src": [
+      "The list fits on a page",
+      "Facts, numbers, names and tone are covered",
+      "It was used on a real draft"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: your one-page checklist.",
+     "src": [
+      "Keep in your work kit: your one-page checklist."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Why use a written checklist?",
+   "o": [
+    "So the AI cannot make mistakes",
+    "So you check the same things every time",
+    "So the text becomes longer"
+   ],
+   "ok": 1,
+   "why": "A list protects you on busy days."
+  },
+  {
+   "q": "When should you update your checklist?",
+   "o": [
+    "Never",
+    "Only when the app changes",
+    "When a new mistake slips through"
+   ],
+   "ok": 2,
+   "why": "When a new mistake slips through."
+  }
+ ],
+ "sk": {
+  "tpl": "check",
+  "N": [
+   [
+    "Facts",
+    "yel",
+    "Source open"
+   ],
+   [
+    "Numbers",
+    "blue",
+    "Totals"
+   ],
+   [
+    "Names",
+    "org",
+    "Spelling"
+   ],
+   [
+    "Tone",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Source open",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Totals",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Spelling",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2,
+     3
+    ],
+    "pk": [
+     2,
+     3
+    ],
+    "tag": [
+     3,
+     "Reader",
+     ""
+    ]
+   }
+  ]
+ }
+}

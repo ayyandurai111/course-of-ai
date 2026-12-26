@@ -4,7 +4,10 @@
 
 const enc = new TextEncoder();
 
-export async function hmacHex(secret: string, message: string): Promise<string> {
+export async function hmacHex(
+  secret: string,
+  message: string,
+): Promise<string> {
   const key = await crypto.subtle.importKey(
     "raw",
     enc.encode(secret),
@@ -12,7 +15,9 @@ export async function hmacHex(secret: string, message: string): Promise<string> 
     false,
     ["sign"],
   );
-  const sig = new Uint8Array(await crypto.subtle.sign("HMAC", key, enc.encode(message)));
+  const sig = new Uint8Array(
+    await crypto.subtle.sign("HMAC", key, enc.encode(message)),
+  );
   return [...sig].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
@@ -21,7 +26,8 @@ export function safeEqual(a: string, b: string): boolean {
   const x = enc.encode(a);
   const y = enc.encode(b);
   let diff = x.length ^ y.length;
-  for (let i = 0; i < Math.max(x.length, y.length); i++) diff |= (x[i] ?? 0) ^ (y[i] ?? 0);
+  for (let i = 0; i < Math.max(x.length, y.length); i++)
+    diff |= (x[i] ?? 0) ^ (y[i] ?? 0);
   return diff === 0;
 }
 
@@ -33,7 +39,10 @@ export async function verifyCheckoutSignature(
   keySecret: string,
 ): Promise<boolean> {
   if (!orderId || !paymentId || !signature || !keySecret) return false;
-  return safeEqual(await hmacHex(keySecret, `${orderId}|${paymentId}`), signature.toLowerCase());
+  return safeEqual(
+    await hmacHex(keySecret, `${orderId}|${paymentId}`),
+    signature.toLowerCase(),
+  );
 }
 
 // What Razorpay sends to our webhook: the raw body, signed with the webhook secret.
@@ -43,7 +52,10 @@ export async function verifyWebhookSignature(
   webhookSecret: string,
 ): Promise<boolean> {
   if (!signature || !webhookSecret) return false;
-  return safeEqual(await hmacHex(webhookSecret, rawBody), signature.toLowerCase());
+  return safeEqual(
+    await hmacHex(webhookSecret, rawBody),
+    signature.toLowerCase(),
+  );
 }
 
 // Razorpay ids look like order_Abc123 and pay_Abc123.
@@ -65,7 +77,10 @@ async function rzp<T>(
     body: init.body === undefined ? undefined : JSON.stringify(init.body),
     signal: AbortSignal.timeout(10_000), // a stuck gateway must not hold a request open for ever
   });
-  if (!response.ok) throw new Error(`Razorpay answered ${response.status} for ${init.method} ${path}`);
+  if (!response.ok)
+    throw new Error(
+      `Razorpay answered ${response.status} for ${init.method} ${path}`,
+    );
   return (await response.json()) as T;
 }
 
@@ -80,8 +95,19 @@ export type RzpPayment = {
 
 export const createRzpOrder = (
   keys: RzpKeys,
-  order: { amount: number; currency: string; receipt: string; notes: Record<string, string> },
-) => rzp<{ id: string; amount: number; currency: string }>(keys, "/orders", { method: "POST", body: order });
+  order: {
+    amount: number;
+    currency: string;
+    receipt: string;
+    notes: Record<string, string>;
+  },
+) =>
+  rzp<{ id: string; amount: number; currency: string }>(keys, "/orders", {
+    method: "POST",
+    body: order,
+  });
 
 export const fetchRzpPayment = (keys: RzpKeys, paymentId: string) =>
-  rzp<RzpPayment>(keys, `/payments/${encodeURIComponent(paymentId)}`, { method: "GET" });
+  rzp<RzpPayment>(keys, `/payments/${encodeURIComponent(paymentId)}`, {
+    method: "GET",
+  });

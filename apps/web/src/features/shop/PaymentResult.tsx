@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 import { getStatus } from "../../lib/api";
-import { courseFromSearch } from "./routes";
+import { planFromSearch } from "./routes";
 import { ResultSkeleton } from "../../components/Skeleton";
 import Icon from "../../components/Icon";
 
 // /payment/success: shown after the server has checked the payment. This page never unlocks anything
 // by itself: it only asks the server whether the course is open, and waits a little if it is not yet.
 export function PaymentSuccess() {
-  const course = courseFromSearch(window.location.search);
+  const plan = planFromSearch(window.location.search);
   const [title, setTitle] = useState<string | null>(null);
   const [open, setOpen] = useState<boolean | null>(null);
 
@@ -17,9 +17,11 @@ export function PaymentSuccess() {
     async function check() {
       try {
         const s = await getStatus();
-        const c = s.courses.find((x) => x.id === course);
-        if (c) setTitle(c.title);
-        if (c?.enrolled) return setOpen(true);
+        const sub = s.subscriptions.find(
+          (x) => x.planId === plan && !x.sharedBy,
+        );
+        if (sub) setTitle(`${sub.planName} plan`);
+        if (sub && !sub.expired) return setOpen(true);
       } catch {
         /* try again below */
       }
@@ -31,16 +33,16 @@ export function PaymentSuccess() {
     return () => {
       stop = true;
     };
-  }, [course]);
+  }, [plan]);
 
   if (open === false)
     return (
       <main className="shop narrow">
         <h1>We are still confirming your payment</h1>
         <p>
-          This can take a few minutes. Your course opens by itself as soon as
-          the bank confirms. Check <a href="/purchases">My purchases</a> in a
-          little while. If it does not open within an hour, write to us from{" "}
+          This can take a few minutes. Your plan opens by itself as soon as the
+          bank confirms. Check <a href="/purchases">My purchases</a> in a little
+          while. If it does not open within an hour, write to us from{" "}
           <a href="/contact">the Contact page</a> and add your payment ID.
         </p>
       </main>
@@ -59,11 +61,12 @@ export function PaymentSuccess() {
       {open && (
         <>
           <p>
-            Thank you. <strong>{title ?? "Your course"}</strong> is now open.
-            Your order is listed in <a href="/purchases">My purchases</a>.
+            Thank you. <strong>{title ?? "Your plan"}</strong> is now open:
+            every course in it is on your dashboard. Your order is listed in{" "}
+            <a href="/purchases">My purchases</a>.
           </p>
           <ol className="steps-list">
-            <li>Open My courses and connect your AI app (one time).</li>
+            <li>Open your dashboard and connect your AI app (one time).</li>
             <li>Tell your AI app “Start my course.”</li>
             <li>Build your agent, lesson by lesson.</li>
           </ol>
@@ -81,11 +84,11 @@ export function PaymentSuccess() {
 
 // /payment/failed: the payment did not go through.
 export function PaymentFailed() {
-  const course = courseFromSearch(window.location.search);
+  const plan = planFromSearch(window.location.search);
   return (
     <main className="shop narrow">
       <h1>The payment did not go through</h1>
-      <p>No problem. You have not got the course yet, and you can try again.</p>
+      <p>No problem. You have not got the plan yet, and you can try again.</p>
       <ul>
         <li>
           Check that your card, UPI app or bank has enough balance and is
@@ -98,8 +101,8 @@ export function PaymentFailed() {
         </li>
       </ul>
       <p className="hero-actions">
-        {course && (
-          <a className="primary buy-btn" href={`/checkout/${course}`}>
+        {plan && (
+          <a className="primary buy-btn" href={`/checkout/${plan}`}>
             <Icon name="refresh" />
             Try again
           </a>

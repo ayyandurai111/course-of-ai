@@ -1,0 +1,344 @@
+{
+ "t": "Encoder Models (BERT) and Embedding Models",
+ "sub": "Models that read",
+ "min": 12,
+ "learn": [
+  "Bidirectional",
+  "Masked words",
+  "Sentence vectors"
+ ],
+ "ml": [
+  "Tokens",
+  "Masked",
+  "Vector"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "q",
+   "Direction",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "d",
+   "Masking",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "m",
+   "Tasks",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "a",
+   "Vectors",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "star",
+   "Used",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "trophy",
+   "Result",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "Reading both ways",
+   "p": "An encoder such as BERT lets each token look at words on both sides.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Both sides or past only",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "An encoder such as BERT lets each token look at words on both sides.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Encoder",
+      "l": [
+       "Left and right"
+      ],
+      "a": "Understand",
+      "c": "yel"
+     },
+     {
+      "h": "Decoder",
+      "l": [
+       "Left only"
+      ],
+      "a": "Generate",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Reading both ways",
+     "p": "An encoder such as BERT lets each token look at words on both sides. A generator looks only at earlier words."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "Masked language modelling",
+   "p": "BERT was pretrained by hiding some tokens and guessing them from the rest.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Guess hidden words",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "BERT was pretrained by hiding some tokens and guessing them from the rest.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "The bank [MASK] the loan",
+     "Read both sides",
+     "Guess: approved"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Masked language modelling",
+     "p": "BERT was pretrained by hiding some tokens and guessing them from the rest. About 15 percent of tokens were chosen for guessing, so about 15 of 100."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "Fine-tuning for tasks",
+   "p": "A small layer on top turns the encoder into a classifier or a name finder.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Add a small head",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A small layer on top turns the encoder into a classifier or a name finder.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Pretrained encoder",
+     "Small head",
+     "Sentiment, names, topics"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Fine-tuning for tasks",
+     "p": "A small layer on top turns the encoder into a classifier or a name finder. It needs far less labelled data than training from nothing."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "Embedding models",
+   "p": "An embedding model turns a whole text into one vector, so that texts with similar meaning are near.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "One vector per text",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "An embedding model turns a whole text into one vector, so that texts with similar meaning are near.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Sentence",
+     "Embedding model",
+     "One vector"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Embedding models",
+     "p": "An embedding model turns a whole text into one vector, so that texts with similar meaning are near. They are trained for this purpose, and a plain BERT average is usually weaker."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "Encoders and embedding models are used for search, classification, clustering and retrieval for chat systems.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "Search and labelling",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Encoders and embedding models are used for search, classification, clustering and retrieval for chat systems.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Search",
+      "l": [
+       "Nearest texts"
+      ],
+      "a": "Embedding model",
+      "c": "yel"
+     },
+     {
+      "h": "Labels",
+      "l": [
+       "Ticket type"
+      ],
+      "a": "Classifier",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "Encoders and embedding models are used for search, classification, clustering and retrieval for chat systems."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Which can use words to the right?",
+   "o": [
+    "An encoder",
+    "Neither",
+    "A tokenizer",
+    "A causal decoder"
+   ],
+   "ok": 0,
+   "why": "Encoders read both ways."
+  },
+  {
+   "q": "Which suits finding similar documents?",
+   "o": [
+    "Temperature",
+    "An embedding model",
+    "Greedy decoding",
+    "Dropout"
+   ],
+   "ok": 1,
+   "why": "It gives comparable vectors."
+  },
+  {
+   "q": "With 200 tokens and 15 percent masking, how many are chosen?",
+   "o": [
+    "3",
+    "15",
+    "30",
+    "50"
+   ],
+   "ok": 2,
+   "why": "0.15 × 200 = 30."
+  }
+ ]
+}

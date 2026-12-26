@@ -1,0 +1,2 @@
+SAMPLE DATA (made up)
+Use the made-up leave policy from the last lesson, with numbered sections.

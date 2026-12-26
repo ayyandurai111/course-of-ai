@@ -1,0 +1,2 @@
+SAMPLE DATA (made up)
+Tasks: approve leave, write notice, sum expense sheet, choose a vendor

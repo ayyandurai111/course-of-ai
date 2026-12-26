@@ -1,0 +1,439 @@
+{
+ "t": "Projects: A Place for Repeated Work",
+ "sub": "Remove old files so old facts are not used.",
+ "min": 5,
+ "learn": [
+  "Files: Our templates",
+  "Rules: Our tone",
+  "New chat: Already set"
+ ],
+ "ml": [
+  "Context",
+  "Clarity",
+  "Risk"
+ ],
+ "N": {
+  "b0": [
+   80,
+   80,
+   "d",
+   "Files",
+   "yel"
+  ],
+  "b1": [
+   230,
+   220,
+   "p",
+   "Rules",
+   "blue"
+  ],
+  "b2": [
+   380,
+   80,
+   "o",
+   "New chat",
+   "org"
+  ],
+  "b3": [
+   520,
+   220,
+   "lock",
+   "Care",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Files",
+   "p": "A project can hold the files you use again and again.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Our templates",
+    ""
+   ],
+   "m": [
+    "Low",
+    "Low",
+    "High"
+   ],
+   "src": "A project can hold the files you use again and again.",
+   "d": "A project can hold the files you use again and again.",
+   "dsrc": [
+    "A project can hold the files you use again and again."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "Every week Divya explains her team, tone and format again from the start.",
+     "src": [
+      "Every week Divya explains her team, tone and format again from the start."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "What a project is. Claude Academy describes a project as a self-contained workspace with its own chats, knowledge files and settings. It suits ongoing work, not one-off questions.",
+      "Instructions. Project instructions tell Claude how to behave in every chat of that project. Good ones cover context, the process to follow, tone and any must-haves."
+     ],
+     "src": [
+      "What a project is. Claude Academy describes a project as a self-contained workspace with its own chats, knowledge files and settings. It suits ongoing work, not one-off questions.",
+      "Instructions. Project instructions tell Claude how to behave in every chat of that project. Good ones cover context, the process to follow, tone and any must-haves."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Method. List what you explain every week. Move what stays true into instructions or files.",
+      "Worked example (made up). Divya's project has a file called Team-Style-2026 (made up) and an instruction: write in plain English, max 150 words, end with the next step."
+     ],
+     "src": [
+      "Method. List what you explain every week. Move what stays true into instructions or files.",
+      "Worked example (made up). Divya's project has a file called Team-Style-2026 (made up) and an instruction: write in plain English, max 150 words, end with the next step."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Rules",
+   "p": "It can hold instructions such as tone and format.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Our tone",
+    ""
+   ],
+   "m": [
+    "Some",
+    "Fair",
+    "Medium"
+   ],
+   "src": "It can hold instructions such as tone and format.",
+   "d": "It can hold instructions such as tone and format.",
+   "dsrc": [
+    "It can hold instructions such as tone and format."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Knowledge files. You can add PDF, DOCX, CSV, TXT and HTML files, or connect Google Drive. Clear file names help, such as a year and a topic.",
+      "Big libraries. When files get close to the window limit, Claude switches to searching the files and pulling only what is relevant."
+     ],
+     "src": [
+      "Knowledge files. You can add PDF, DOCX, CSV, TXT and HTML files, or connect Google Drive. Clear file names help, such as a year and a topic.",
+      "Big libraries. When files get close to the window limit, Claude switches to searching the files and pulling only what is relevant."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Common mistake. Leaving old files in the project so the AI quotes old facts.",
+      "Ask yourself. Which files are out of date today?"
+     ],
+     "src": [
+      "Common mistake. Leaving old files in the project so the AI quotes old facts.",
+      "Ask yourself. Which files are out of date today?"
+     ]
+    },
+    {
+     "h": "The demo",
+     "li": [
+      "Weak: Here is our format again...",
+      "Strong: Project instruction: I coordinate an office team. Write in simple, polite English. Weekly updates use Done, Pending, Help needed."
+     ],
+     "src": [
+      "Weak: Here is our format again...",
+      "Strong: Project instruction: I coordinate an office team. Write in simple, polite English. Weekly updates use Done, Pending, Help needed."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "New chat",
+   "p": "New chats inside it start with that setup.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Already set",
+    ""
+   ],
+   "m": [
+    "Good",
+    "Clear",
+    "Lower"
+   ],
+   "src": "New chats inside it start with that setup.",
+   "d": "New chats inside it start with that setup.",
+   "dsrc": [
+    "New chats inside it start with that setup."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Separate uploads. A file added inside one chat is separate from the project files. Context is not shared across chats unless it is added to the project.",
+      "Sharing. On Team and Enterprise plans, a project can be shared. Can view, Can edit and Owner are the permission levels."
+     ],
+     "src": [
+      "Separate uploads. A file added inside one chat is separate from the project files. Context is not shared across chats unless it is added to the project.",
+      "Sharing. On Team and Enterprise plans, a project can be shared. Can view, Can edit and Owner are the permission levels."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Red flags. Passwords, private staff data or one-time notes inside a project.",
+      "Variation: client work. Make one project per client, with that client's rules only."
+     ],
+     "src": [
+      "Red flags. Passwords, private staff data or one-time notes inside a project.",
+      "Variation: client work. Make one project per client, with that client's rules only."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Set up one project with an instruction and a sample file, then ask for a weekly update in a new chat there. If your plan has no projects, keep the instruction in a note and paste it first. Save the result.",
+     "src": [
+      "Your turn: Set up one project with an instruction and a sample file, then ask for a weekly update in a new chat there. If your plan has no projects, keep the instruction in a note and paste it first. Paste the result."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: Keep the instruction short and true.",
+     "src": [
+      "Hint if stuck: Keep the instruction short and true."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Care",
+   "p": "Remove old files so old facts are not used.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Keep it clean",
+    ""
+   ],
+   "m": [
+    "Strong",
+    "Clear",
+    "Low"
+   ],
+   "src": "Remove old files so old facts are not used.",
+   "d": "Remove old files so old facts are not used.",
+   "dsrc": [
+    "Remove old files so old facts are not used."
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Keep it fresh. The lesson advises starting with one focused use, keeping files current and writing specific instructions."
+     ],
+     "src": [
+      "Keep it fresh. The lesson advises starting with one focused use, keeping files current and writing specific instructions."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Mini-exercise. Write a 4 line instruction for one repeated task and test it in a new chat.",
+      "Checklist. One focused use, clear instructions, current files, nothing private."
+     ],
+     "src": [
+      "Mini-exercise. Write a 4 line instruction for one repeated task and test it in a new chat.",
+      "Checklist. One focused use, clear instructions, current files, nothing private."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "The instruction is short and clear",
+      "Only safe files were added",
+      "A new chat followed the setup"
+     ],
+     "src": [
+      "The instruction is short and clear",
+      "Only safe files were added",
+      "A new chat followed the setup"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: your project instruction.",
+     "src": [
+      "Keep in your work kit: your project instruction."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "What belongs in a project's instructions?",
+   "o": [
+    "Your password",
+    "One-time jokes",
+    "Your usual tone, format and rules"
+   ],
+   "ok": 2,
+   "why": "Put in what stays true across many chats."
+  },
+  {
+   "q": "Why remove old files from a project?",
+   "o": [
+    "Old facts may be used",
+    "They change your password",
+    "The chat becomes private"
+   ],
+   "ok": 0,
+   "why": "Old facts may be used."
+  }
+ ],
+ "sk": {
+  "tpl": "kit",
+  "N": [
+   [
+    "Files",
+    "yel",
+    "Our templates"
+   ],
+   [
+    "Rules",
+    "blue",
+    "Our tone"
+   ],
+   [
+    "New chat",
+    "org",
+    "Already set"
+   ],
+   [
+    "Care",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Our templates",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Our tone",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Already set",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2,
+     3
+    ],
+    "pk": [
+     2,
+     3
+    ],
+    "tag": [
+     3,
+     "Keep it clean",
+     ""
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,25 @@
+SAMPLE RECONCILIATION (made up, rupees). Opening balance: 500000 in both books.
+
+--- bank statement, November ---
+02 Nov  Receipt Customer A        +120000
+05 Nov  Rent                       -60000
+08 Nov  Receipt Customer B         +85000
+12 Nov  Kaveri Couriers            -23400
+13 Nov  Kaveri Couriers            -23400
+15 Nov  Metro IT Services          -52000
+20 Nov  Receipt Customer C        +150000
+22 Nov  Salary run                -210000
+30 Nov  Bank charges                  -350
+30 Nov  Interest credit             +1245
+Closing balance: 487095
+
+--- ledger cash book, November ---
+02 Nov  Receipt Customer A        +120000
+05 Nov  Rent                       -60000
+08 Nov  Receipt Customer B         +85000
+10 Nov  Kaveri Couriers            -23400
+15 Nov  Metro IT Services          -52000
+20 Nov  Receipt Customer C        +150000
+22 Nov  Salary run                -210000
+29 Nov  Cheque Anand Travels       -45000
+Closing balance: 464600

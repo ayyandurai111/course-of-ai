@@ -1144,21 +1144,6 @@ details summary {
 }
 
 /* course access period: line on the dashboard course card */
-.access-line {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  margin: 0 0 0.6rem;
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: var(--muted);
-}
-.access-line svg {
-  flex: none;
-}
-.access-line.soon {
-  color: var(--err);
-}
 
 /* learners tab */
 .filters {
@@ -1753,8 +1738,7 @@ details summary {
 }
 
 /* "New" and "Updated" tags (shown until the learner finishes the lesson again) */
-.flag,
-.flag-updated {
+.flag {
   border-radius: 999px;
   padding: 0 0.6rem;
   font-size: 0.72rem;
@@ -1762,14 +1746,6 @@ details summary {
   white-space: nowrap;
   border: 1px solid var(--line);
   margin-left: 0.4rem;
-}
-.flag-new {
-  background: var(--accent);
-  color: var(--accent-ink);
-}
-.flag-updated {
-  background: var(--lav);
-  color: var(--on-pastel);
 }
 
 /* ---------- dashboard: learning path, course rows, AI app tabs ---------- */
@@ -1845,29 +1821,9 @@ details summary {
 .dash-side .card h2 {
   font-size: 1.25rem;
 }
-.order-note {
-  margin: -0.3rem 0 0.4rem;
-}
 
 /* one enrolled course */
-.course-row {
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 1rem 1.1rem;
-  margin: 0.9rem 0 0;
-  background: var(--surface);
-  box-shadow: var(--shadow-sm);
-}
-.course.course-row:first-of-type {
-  border: 1px solid var(--line); /* keep the full border: plain .course:first-of-type drops the top one */
-  padding: 1rem 1.1rem;
-}
 /* simple medium card: thumbnail on the left, name + progress + one button on the right */
-.mc-grid {
-  display: flex;
-  align-items: center;
-  gap: 1.1rem;
-}
 .mc-thumb {
   flex: 0 0 13rem;
 }
@@ -1879,74 +1835,10 @@ details summary {
   max-width: none;
   border-radius: 12px;
 }
-.mc-body {
-  flex: 1 1 0;
-  min-width: 0;
-}
-.mc-body .progress {
-  margin: 0.8rem 0 0.4rem;
-}
-.mc-body .progress-text {
-  margin: 0 0 0.7rem;
-}
-.mc-body .resume-line {
-  margin: 0 0 0.5rem;
-}
-.mc-body .goal {
-  margin: 0 0 0.7rem;
-}
-.mc-body .hero-actions,
-.mc-body .copy-line {
-  margin: 0;
-}
-.row-title {
-  flex: 1 1 11rem;
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.3rem 0.6rem;
-}
 /* The share icon floats at the card's top-right corner. Reserve its width (icon + gap) so the status and
    "Updated" tags wrap before they reach it instead of sliding underneath. */
-.course-row .row-title {
-  padding-right: 2.4rem;
-}
 /* the tags in a row-title already have their own gap: drop the extra left margin the lesson tags carry */
-.row-title .flag-updated {
-  margin-left: 0;
-}
 /* the sentence to say to the AI teacher, with a small Copy button beside it */
-.copy-line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 0.6rem;
-}
-.copy-text {
-  min-width: 0;
-  padding: 0.3rem 0.7rem;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--code);
-  color: var(--ink);
-  font-size: 0.9rem;
-  font-weight: 700;
-  overflow-wrap: anywhere;
-}
-.copy-btn {
-  flex: none;
-  background: var(--accent);
-  min-width: 4.5rem;
-  min-height: 2.25rem;
-}
-.copy-btn:hover {
-  background: var(--accent-hover);
-}
-.row-title h3 {
-  margin: 0;
-  font-size: 1.15rem;
-}
 .badge.prog {
   background: var(--sun);
   color: var(--on-pastel);
@@ -1987,23 +1879,11 @@ details summary {
   display: block;
 }
 @media (max-width: 640px) {
-  .mc-grid {
-    flex-direction: column;
-    align-items: stretch;
-  }
   .mc-thumb {
     flex: none;
     max-width: 16rem;
   }
   /* stacked card: leave a row at the top for the share icon, so it never covers the thumbnail or the tags */
-  .course.course-row,
-  .course.course-row:first-of-type,
-  .course-row.sk-mc {
-    padding-top: 3.1rem;
-  }
-  .course-row .row-title {
-    padding-right: 0;
-  }
 }
 
 /* ---------- legal pages ---------- */
@@ -2582,45 +2462,7 @@ button.buy-btn {
 }
 
 /* ---------- "Free" ribbon on a poster card, and the free Enroll button ---------- */
-.free-ribbon {
-  position: absolute;
-  top: 1.1rem;
-  left: -2.6rem;
-  width: 9.5rem;
-  transform: rotate(-45deg);
-  background: var(--ok);
-  color: var(--accent-ink);
-  text-align: center;
-  font-weight: 800;
-  font-size: 0.85rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 0.25rem 0;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-  pointer-events: none;
-  z-index: 2;
-}
 /* A course the learner joined for free (trial) sits in My courses with the ribbon at its top-right corner. */
-.course.trial-card {
-  position: relative;
-  overflow: hidden;
-  border: 2px solid var(--hair);
-  border-radius: 14px;
-  padding: 1.1rem;
-  margin-bottom: 0.9rem;
-}
-.trial-card .free-ribbon {
-  left: auto;
-  right: -3.1rem;
-  top: 1.3rem;
-  width: 10.5rem;
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
-  transform: rotate(45deg);
-}
-.trial-card h3 {
-  padding-right: 3.5rem;
-}
 .free-tag {
   display: inline-block;
   background: var(--ok-soft);
@@ -2790,34 +2632,6 @@ button.buy-btn {
 .dash > .sk.sk-sub {
   margin: -0.3rem 0 1.2rem; /* same spacing as .dash-sub */
 }
-.sk-mc {
-  /* same box as .course-row so nothing moves when the real card arrives */
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 1rem 1.1rem;
-  background: var(--surface);
-  box-shadow: var(--shadow-sm);
-}
-.sk-mc .sk-mc-thumb {
-  flex: 0 0 13rem;
-  width: 13rem;
-}
-.sk-mc .sk-mc-body {
-  flex: 1 1 0;
-  min-width: 0;
-  display: grid;
-  gap: 0.7rem;
-}
-.sk-mc .sk-course-head {
-  justify-content: flex-start;
-}
-@media (max-width: 720px) {
-  .sk-mc .sk-mc-thumb {
-    flex: none;
-    width: 100%;
-    max-width: 16rem;
-  }
-}
 
 /* ---------- dashboard: section bar (bottom of the screen on phones, a row of pills on wide screens) ---------- */
 .bottom-tabs {
@@ -2870,6 +2684,197 @@ button.buy-btn {
   min-height: 44px;
   padding: 0.4rem 0.2rem;
   border-bottom: 1px solid var(--line);
+}
+/* Account page: a plain full-width settings page, not boxed cards. Each section is a row separated by a hairline:
+   the title on the left, its content on the right (stacked on a phone). */
+.acct-grid {
+  display: block;
+  border-bottom: 1px solid var(--line);
+}
+.acct-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 1.7rem 0;
+  border-top: 1px solid var(--line);
+}
+.acct-card > * {
+  min-width: 0;
+}
+@media (min-width: 900px) {
+  .acct-card {
+    grid-template-columns: 15rem minmax(0, 44rem);
+    column-gap: 3.5rem;
+    padding: 2.2rem 0;
+  }
+  .acct-card > h2 {
+    grid-column: 1;
+    grid-row: 1 / span 12;
+    align-self: start;
+  }
+  .acct-card > :not(h2) {
+    grid-column: 2;
+  }
+  .acct-card > h2 + * {
+    margin-top: 0;
+  }
+  .acct-card:not(:has(> h2)) > * {
+    grid-column: 1 / -1;
+  }
+}
+.acct-card h2 {
+  margin-top: 0;
+}
+.acct-id {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 0.8rem;
+}
+.acct-photo {
+  width: 4rem;
+  height: 4rem;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  object-fit: cover;
+}
+.acct-initial {
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.acct-id-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  min-width: 0;
+}
+.acct-id-text span {
+  overflow-wrap: anywhere;
+}
+.acct-name {
+  font-size: 1.15rem;
+}
+.acct-facts {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0 0 0.8rem;
+}
+.acct-facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--hair);
+}
+.acct-facts dt {
+  color: var(--muted);
+}
+.acct-facts dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+.acct-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: 0.4rem;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+.acct-id-text .acct-chip {
+  margin-left: 0;
+}
+.acct-chip svg {
+  width: 0.9em;
+  height: 0.9em;
+}
+.acct-chip.soon {
+  background: var(--orange-soft);
+  color: var(--orange-ink);
+}
+.acct-chip.bad {
+  background: var(--err-soft);
+  color: var(--err);
+}
+.acct-plan {
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--hair);
+}
+.acct-plan-head {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.acct-plan-head .acct-chip {
+  margin-left: 0;
+}
+.acct-sub {
+  margin: 1rem 0 0.2rem;
+  font-size: 1rem;
+}
+.acct-list {
+  list-style: none;
+  margin: 0.5rem 0;
+  padding: 0;
+}
+.acct-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--hair);
+}
+.acct-list li > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.acct-confirm {
+  display: flex;
+  gap: 0.4rem;
+  flex: none;
+}
+.acct-danger {
+  border-top-color: var(--err);
+}
+.acct-danger h2 {
+  color: var(--err);
+}
+.acct-del-list {
+  margin: 0.5rem 0 0.8rem;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.92rem;
+}
+.acct-del-label {
+  display: block;
+  margin: 0.8rem 0 0.4rem;
+  font-size: 0.92rem;
+  overflow-wrap: anywhere;
+}
+.acct-del-input {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 44px;
+  font-size: 1rem; /* 16px: iOS does not zoom the page when this field is focused */
+}
+.acct-danger .danger:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 @media (max-width: 720px) {
   body:has(.bottom-tabs) {
@@ -3110,100 +3115,12 @@ button.buy-btn {
   text-align: left;
   cursor: pointer;
 }
-.mc-open {
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-}
-.title-btn {
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  color: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-.title-btn:hover {
-  text-decoration: underline;
-}
-.lessons-btn {
-  margin: 0.6rem 0.5rem 0.2rem 0;
-}
-.lessons-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  overflow-y: auto;
-  background: var(--bg);
-  color: var(--ink);
-}
-.lessons-modal-bar {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  display: flex;
-  justify-content: flex-end;
-  padding: 0.7rem 1rem;
-  background: var(--surface);
-  border-bottom: 1px solid var(--line);
-}
-.lessons-modal-body {
-  max-width: 880px;
-  margin: 0 auto;
-  padding: 1.2rem 1rem 3rem;
-}
-.lessons-hero {
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
-  margin-bottom: 1.4rem;
-}
-.lessons-hero-thumb {
-  border-radius: 14px;
-  overflow: hidden;
-}
-.lessons-hero-thumb .thumb {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-.lessons-hero h2 {
-  margin: 0 0 0.2rem;
-}
 .lesson-list {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
   gap: 0.6rem;
-}
-.lesson-item {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  padding: 0.8rem 1rem;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-}
-.lesson-item.locked {
-  opacity: 0.75;
-}
-.lesson-name {
-  flex: 1 1 auto;
-  min-width: 0;
-  font-weight: 700;
-  overflow-wrap: anywhere;
-}
-.lesson-item .flag {
-  margin-left: 0;
-}
-.lesson-state {
-  flex: 0 0 auto;
-  font-size: 0.78rem;
-  color: var(--muted);
 }
 
 /* ---------- login skeleton: same boxes as the real login page (see shell.css) ---------- */
@@ -3236,4 +3153,471 @@ button.buy-btn {
   width: 100%;
   margin-top: 1.2rem;
   gap: 0.75rem;
+}
+
+/* Admin > Courses: the same thumbnail the learners see, kept small. No thumbnail file: the box stays empty. */
+.admin-course-thumb {
+  max-width: 14rem;
+}
+.admin-course-thumb:empty {
+  display: none;
+}
+.admin-course-thumb .thumb {
+  margin-bottom: 0.7rem;
+}
+
+/* ---------- subscription plans ---------- */
+.plan-form {
+  display: grid;
+  gap: 1rem;
+}
+.plan-field {
+  display: grid;
+  gap: 0.4rem;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.plan-label {
+  font-weight: 800;
+  font-size: 0.9rem;
+  padding: 0;
+}
+.plan-field input:not([type="checkbox"]),
+.plan-field select,
+.plan-field textarea {
+  width: 100%;
+  max-width: 28rem;
+  font: inherit;
+}
+.plan-price-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+.plan-price-row .price-input {
+  width: 8rem;
+}
+.plan-price-row select {
+  width: auto;
+}
+.plan-course-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.plan-course-list,
+.plan-courses-list {
+  list-style: none;
+  margin: 0.4rem 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+.plan-price {
+  font-weight: 800;
+  font-size: 1.1rem;
+  margin: 0.2rem 0 0.6rem;
+}
+.tick-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.4rem 0 0.8rem;
+  display: grid;
+  gap: 0.35rem;
+}
+.tick-list li {
+  padding-left: 1.5rem;
+  position: relative;
+}
+.tick-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--ok);
+  font-weight: 800;
+}
+.plan-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+  margin: 1.2rem 0;
+}
+.plan-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.plan-tile h2 {
+  margin: 0;
+}
+.plan-amount {
+  font-size: 1.8rem;
+  margin: 0.2rem 0 0.6rem;
+}
+.plan-sub {
+  font-size: 0.95rem;
+  margin: 0.6rem 0 0.2rem;
+}
+.plan-tile .buy-btn {
+  margin-top: auto;
+}
+.plan-courses-list a {
+  font-weight: 600;
+}
+.plan-mini {
+  list-style: none;
+  padding: 0;
+  margin: 0.3rem 0 0.8rem;
+  display: grid;
+  gap: 0.4rem;
+}
+.plan-mini li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+/* ---------- dashboard home: a classic course listing, one row per course ---------- */
+.home-head {
+  margin-bottom: 0.6rem;
+}
+.home-head h1 {
+  margin: 0 0 0.3rem;
+  font-size: clamp(1.6rem, 5vw, 2.1rem);
+}
+.home-head p {
+  margin: 0;
+}
+.home-list {
+  border-top: 1px solid var(--line);
+  margin-top: 1.2rem;
+}
+.home-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 7.2rem minmax(0, 1fr);
+  gap: 0.2rem 1rem;
+  padding: 1.2rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.home-thumb {
+  position: relative;
+  grid-row: 1 / span 2;
+  align-self: start;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--mint);
+  display: grid;
+  place-items: center;
+  padding: 0.5rem;
+  text-align: center;
+  font-size: 0.8rem;
+  line-height: 1.15;
+  font-weight: 800;
+  color: #1a1b2e;
+  text-decoration: none;
+}
+.home-thumb .thumb {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  margin: 0;
+  border-radius: 0;
+}
+.home-info {
+  min-width: 0;
+  padding-right: 3.3rem; /* room for the share icon */
+}
+.home-info h2 {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.25;
+  font-weight: 800;
+}
+.home-info h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+.home-info h2 a:hover {
+  text-decoration: underline;
+}
+.home-about {
+  display: none;
+  margin: 0.2rem 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.home-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 0.7rem;
+  margin: 0.3rem 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.home-buy {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.6rem;
+}
+.home-price {
+  margin: 0;
+  font-weight: 800;
+}
+.home-price small {
+  display: block;
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.home-btn {
+  display: inline-block;
+  padding: 0.6rem 1.15rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.home-btn.ghost {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.home-row .card-share {
+  top: 1rem;
+  right: 0;
+}
+@media (min-width: 900px) {
+  .home-row {
+    grid-template-columns: 13rem minmax(0, 1fr) auto;
+    gap: 0.2rem 1.4rem;
+    padding: 1.4rem 0;
+  }
+  .home-thumb {
+    font-size: 1rem;
+  }
+  .home-info {
+    padding-right: 0;
+  }
+  .home-about {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .home-buy {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: flex-start;
+    margin-top: 0;
+    padding-top: 2.2rem; /* below the share icon */
+    text-align: right;
+    min-width: 9rem;
+  }
+}
+
+/* ---------- skeletons: dashboard sections, lessons ---------- */
+.sk.sk-home-thumb {
+  grid-row: 1 / span 2;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  border-radius: 8px;
+}
+.sk-lesson-row {
+  min-height: 44px;
+  padding: 0 12px;
+}
+.sk-lab {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1rem;
+}
+.sk.sk-stage {
+  height: clamp(320px, 52vh, 520px);
+}
+.plan-tile.sk-stack {
+  display: grid;
+  gap: 0.8rem;
+  align-content: start;
+}
+/* The lab's stage follows the real diagram's height in the two-column layout. */
+@media (min-width: 1060px) {
+  .visual .work .sk.sk-stage {
+    height: clamp(230px, 38vh, 380px);
+  }
+  .visual .work .deeper.sk-lab {
+    height: auto;
+    display: grid;
+    align-content: start;
+  }
+}
+
+/* ---------- dashboard home: category tabs and search ---------- */
+.home-bar {
+  display: flex;
+  flex-wrap: wrap-reverse;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem 1.2rem;
+  margin-top: 1.2rem;
+}
+.home-cats {
+  display: flex;
+  gap: 0.5rem;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 2px;
+  scrollbar-width: none;
+}
+.home-cats button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 40px;
+  margin: 0;
+  padding: 0.45rem 0.6rem 0.45rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: none;
+  color: var(--ink);
+  font: 700 0.9rem var(--font);
+  cursor: pointer;
+}
+.home-cats button span {
+  min-width: 1.6rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  background: var(--code);
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-align: center;
+}
+.home-cats button.on {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--surface);
+}
+.home-cats button.on span {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.home-search {
+  position: relative;
+  flex: 1 1 16rem;
+  max-width: 24rem;
+  margin-left: auto;
+}
+.home-search svg {
+  position: absolute;
+  left: 0.9rem;
+  top: 50%;
+  translate: 0 -50%;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.home-search input {
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  padding: 0 2.6rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 500 1rem var(--font);
+}
+.home-search input::-webkit-search-cancel-button {
+  display: none;
+}
+.home-search button {
+  position: absolute;
+  right: 0.35rem;
+  top: 50%;
+  translate: 0 -50%;
+  width: 34px;
+  height: 34px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--muted);
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.home-cats button:focus-visible,
+.home-search input:focus-visible,
+.home-search button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.home-cat {
+  font-weight: 700;
+  color: var(--link);
+}
+.home-empty {
+  margin-top: 1.2rem;
+  padding: 2rem 1rem;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+@media (max-width: 700px) {
+  /* Two equal columns, so the buttons line up instead of wrapping unevenly. */
+  .home-cats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+  .home-cats button {
+    justify-content: center;
+    gap: 0.35rem;
+    padding-inline: 0.4rem;
+    font-size: 0.82rem;
+  }
+  .home-cats button span {
+    min-width: 1.4rem;
+  }
+  .home-search {
+    flex-basis: 100%;
+    max-width: none;
+  }
+}
+.connect-cats {
+  margin-bottom: 1rem;
+}
+.connect-steps {
+  margin: 0.9rem 0 0.4rem;
+  padding-left: 1.3rem;
+  display: grid;
+  gap: 0.45rem;
+}
+.copybox.prose pre {
+  word-break: normal;
+  overflow-wrap: break-word;
 }

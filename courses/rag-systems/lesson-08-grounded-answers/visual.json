@@ -1,0 +1,394 @@
+{
+  "t": "Grounded answers",
+  "sub": "Saying “I don’t know” is allowed.",
+  "N": {
+    "0": [
+      90,
+      160,
+      "q",
+      "Question",
+      "blue"
+    ],
+    "1": [
+      280,
+      160,
+      "trophy",
+      "Score gate",
+      "yel"
+    ],
+    "2": [
+      490,
+      260,
+      "m",
+      "Model",
+      "org"
+    ],
+    "3": [
+      490,
+      60,
+      "a",
+      "Reply",
+      "pur"
+    ]
+  },
+  "E": {
+    "12": [
+      "1",
+      "2"
+    ],
+    "13": [
+      "1",
+      "3"
+    ],
+    "01": [
+      "0",
+      "1"
+    ],
+    "23": [
+      "2",
+      "3"
+    ]
+  },
+  "S": [
+    {
+      "t": "Not in your documents",
+      "p": "A customer asks about a product the shop does not sell.",
+      "on": [
+        "0",
+        "0"
+      ],
+      "ed": [],
+      "pk": [
+        "0",
+        "0"
+      ],
+      "bub": [
+        "0",
+        "Do you sell kayaks?",
+        ""
+      ],
+      "m": [
+        "—",
+        "—",
+        "—"
+      ],
+      "src": "a product the shop does not sell",
+      "d": "A customer asks about a product the shop does not sell. The search still returns four chunks, because search always returns something. The model wants to be helpful, and invents a friendly answer.",
+      "dsrc": [
+        "The search still returns four chunks, because search always returns something.",
+        "The model sees them, wants to be helpful, and invents a friendly answer."
+      ],
+      "deep": [
+        {
+          "h": "A bot that invents",
+          "p": "A team launches a support bot.",
+          "src": [
+            "A team launches a support bot.",
+            "The search still returns four chunks, because search always returns something."
+          ]
+        },
+        {
+          "h": "What the model does",
+          "p": "The model sees them, wants to be helpful, and invents a friendly answer. It sounds right. It is wrong.",
+          "src": [
+            "The model sees them, wants to be helpful, and invents a friendly answer.",
+            "It sounds right. It is wrong."
+          ]
+        },
+        {
+          "h": "The cure",
+          "p": "Two defences stop this. Use both. A wrong answer is worse than no answer.",
+          "src": [
+            "Two defences stop this. Use both.",
+            "A wrong answer is worse than no answer."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Check the best score",
+      "p": "Search always returns something, so check how close it is.",
+      "on": [
+        "0",
+        "1"
+      ],
+      "ed": [
+        "01"
+      ],
+      "pk": [
+        "0",
+        "1"
+      ],
+      "bub": [
+        "1",
+        "Best score is low",
+        "bad"
+      ],
+      "m": [
+        "Low",
+        "No",
+        "High"
+      ],
+      "src": "If even the best chunk is below",
+      "d": "Every chunk has a similarity score. If even the best chunk is below MIN_SCORE, nothing in the documents is close to the question.",
+      "dsrc": [
+        "Every chunk has a similarity score. If even the best chunk is below MIN_SCORE, nothing in the documents is close to the question."
+      ],
+      "deep": [
+        {
+          "h": "Choosing the score threshold",
+          "p": "If it is too high, the app refuses good questions. If it is too low, nonsense gets through to the model.",
+          "src": [
+            "If it is too high, the app refuses good questions.",
+            "If it is too low, nonsense gets through to the model."
+          ]
+        },
+        {
+          "h": "How to find the value",
+          "p": "The right value depends on your model and your documents. You find it by testing real questions, and the lesson Measure Retrieval shows how to measure it.",
+          "src": [
+            "The right value depends on your model and your documents.",
+            "You find it by testing real questions"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Skip the model",
+      "p": "Below the minimum score, reply at once. This saves time and money.",
+      "on": [
+        "1",
+        "3"
+      ],
+      "ed": [
+        "13"
+      ],
+      "pk": [
+        "1",
+        "3"
+      ],
+      "bub": [
+        "3",
+        "I don’t know",
+        "good"
+      ],
+      "m": [
+        "Low",
+        "Skipped",
+        "None"
+      ],
+      "src": "the app skips the model call",
+      "d": "Then the app skips the model call and answers I do not know at once, which saves time and money.",
+      "dsrc": [
+        "Then the app skips the model call.",
+        "and it saves time and money"
+      ],
+      "deep": [
+        {
+          "h": "Skip the model call",
+          "p": "If the best chunk is below the minimum score, the app skips the model call. It answers I don't know at once, and it saves time and money.",
+          "src": [
+            "Then the app skips the model call.",
+            "and it saves time and money."
+          ]
+        },
+        {
+          "h": "Break it: too high",
+          "p": "Set MIN_SCORE very high and ask the real question. Everything is refused, because no score is that high.",
+          "src": [
+            "Everything is refused, because no score is that high."
+          ]
+        },
+        {
+          "h": "Break it: zero",
+          "p": "Set MIN_SCORE to zero and ask the nonsense again. Nothing is refused any more, and the prompt rules are your only defence.",
+          "src": [
+            "Nothing is refused any more, and the prompt rules are your only defence."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Second defence",
+      "p": "When the score passes, prompt rules still say: use only the context.",
+      "on": [
+        "1",
+        "2"
+      ],
+      "ed": [
+        "12"
+      ],
+      "pk": [
+        "1",
+        "2"
+      ],
+      "bub": [
+        "2",
+        "Context only, cite [1]",
+        "good"
+      ],
+      "m": [
+        "High",
+        "Yes",
+        "Low"
+      ],
+      "src": "use only the context",
+      "d": "The system prompt gets four rules: use only the context, cite your sources, reply with one exact sentence when the answer is missing, and mention it when two sources disagree. The model can break a prompt rule, but the threshold is plain code, and it always works.",
+      "dsrc": [
+        "use only the context, cite your sources like [1], reply with one exact sentence when the answer is missing, and mention it when two sources disagree",
+        "The model can break a prompt rule. The threshold is plain code, and it always works."
+      ],
+      "deep": [
+        {
+          "h": "Defence 1: the prompt",
+          "p": "The system prompt (the fixed instructions sent with every question) gets four rules.",
+          "li": [
+            "Use only the context.",
+            "Cite your sources like [1]."
+          ],
+          "src": [
+            "The system prompt (the fixed instructions sent with every question) gets four rules",
+            "use only the context, cite your sources like [1], reply with one exact sentence when the answer is missing, and mention it when two sources disagree."
+          ]
+        },
+        {
+          "h": "Why two defences",
+          "p": "Together they are stronger than either one alone.",
+          "src": [
+            "The model can break a prompt rule.",
+            "The threshold is plain code, and it always works.",
+            "Together they are stronger than either one alone."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "The model replies",
+      "p": "The model answers from the context and cites it. If the answer is missing, it replies with one exact sentence.",
+      "on": [
+        "2",
+        "3"
+      ],
+      "ed": [
+        "23"
+      ],
+      "pk": [
+        "2",
+        "3"
+      ],
+      "bub": [
+        "3",
+        "Answer [1] or I don’t know",
+        "good"
+      ],
+      "m": [
+        "High",
+        "Done",
+        "Low"
+      ],
+      "src": "reply with one exact sentence",
+      "d": "The refusal is one fixed sentence. Your program can check a fixed sentence easily, and users learn to recognise it. If the model worded it differently each time, your program could not tell a refusal from an answer.",
+      "dsrc": [
+        "The refusal is one fixed sentence. Your program can check a fixed sentence easily, and users learn to recognise it.",
+        "your program cannot tell a refusal from an answer"
+      ],
+      "deep": [
+        {
+          "h": "Why not let the model choose",
+          "p": "If the model words the refusal in its own way each time, your program cannot tell a refusal from an answer.",
+          "src": [
+            "your program cannot tell a refusal from an answer."
+          ]
+        },
+        {
+          "h": "Run both cases",
+          "p": "Test the grounding with two questions. First, a nonsense question, or one that your documents do not cover. Then a real question about your own documents. You should see the exact refusal sentence for the first, and a cited answer for the second.",
+          "code": "RULES = \"\"\"Answer only from the numbered excerpts.\nCite the excerpt numbers you used, like [1] or [2].\nIf the excerpts do not contain the answer, reply exactly:\nI could not find this in the documents.\"\"\"\n\nanswer(\"What is the airspeed of a swallow?\")\n# -> I could not find this in the documents.\n\nanswer(\"How many days do I have to return an item?\")\n# -> You have 30 days to return an item. [2]",
+          "after": "Check both parts of the second answer: is the fact right, and does the cited number point to an excerpt that really says it? A reply with the right fact and a wrong citation is a failure too. An exact refusal sentence is useful, because your program can compare for it and show a friendlier message or hand over to a person."
+        },
+        {
+          "h": "The idea in one line",
+          "p": "A good RAG app is allowed to say I don't know.",
+          "src": [
+            "A good RAG app is allowed to say"
+          ]
+        }
+      ]
+    }
+  ],
+  "Q": [
+    {
+      "q": "Best score is below the minimum. What happens?",
+      "o": [
+        "Reply “I don’t know” without the model",
+        "The model guesses",
+        "The app searches the internet"
+      ],
+      "ok": 0,
+      "why": "Yes. A wrong answer is worse than no answer."
+    },
+    {
+      "q": "Search finds chunks for any question. So…",
+      "o": [
+        "Always trust them",
+        "Remove search",
+        "Check the score first"
+      ],
+      "ok": 2,
+      "why": "Right."
+    },
+    {
+      "q": "Why do you need both defences?",
+      "o": [
+        "Prompts never work",
+        "Thresholds cost money",
+        "The model can break a prompt rule, and the threshold is plain code"
+      ],
+      "ok": 2,
+      "why": "Right. The threshold is plain code, and it always works."
+    },
+    {
+      "q": "What happens if the score threshold is too high?",
+      "o": [
+        "Nonsense gets through to the model",
+        "The app refuses good questions",
+        "Nothing changes"
+      ],
+      "ok": 1,
+      "why": "Right. If it is too high, the app refuses good questions."
+    }
+  ],
+  "min": 6,
+  "ml": [
+    "Score",
+    "Model call",
+    "Risk"
+  ],
+  "learn": [
+    "Check the best score",
+    "Skip the model",
+    "Second defence"
+  ],
+  "terms": [
+    {
+      "w": "System prompt",
+      "d": "The fixed instructions sent with every question.",
+      "src": "The system prompt (the fixed instructions sent with every question)"
+    },
+    {
+      "w": "Score threshold",
+      "d": "If even the best chunk is below MIN_SCORE, nothing in the documents is close to the question, so the model is skipped.",
+      "src": "If even the best chunk is below MIN_SCORE, nothing in the documents is close to the question."
+    },
+    {
+      "w": "Exact refusal sentence",
+      "d": "One fixed sentence, easy for your program to check.",
+      "src": "An exact sentence is easy for your program to check."
+    },
+    {
+      "w": "Two defences",
+      "d": "The prompt rules and the score threshold. Together they are stronger than either one alone.",
+      "src": "Together they are stronger than either one alone."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+SAMPLE SHEET (made up)
+Product A: 120
+Product B: 80
+Product C: 45
+Total: 245
+
+SAMPLE MEMO (made up)
+Total sales this month were 254 across three products. Product A led.

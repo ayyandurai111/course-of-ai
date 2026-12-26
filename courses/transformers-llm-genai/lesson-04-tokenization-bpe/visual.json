@@ -1,0 +1,631 @@
+{
+ "t": "Tokenization (BPE)",
+ "sub": "Cutting text into pieces",
+ "min": 12,
+ "learn": [
+  "Token",
+  "Merge",
+  "Vocabulary"
+ ],
+ "ml": [
+  "Pair count",
+  "Merges",
+  "Tokens"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "d",
+   "Token",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "m",
+   "BPE",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "a",
+   "Merge 1",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "o",
+   "Merge 2",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "q",
+   "Effects",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "star",
+   "Used",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "What a token is",
+   "p": "A language model reads tokens, which are words or pieces of words, each with an id number.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Pieces of words",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A language model reads tokens, which are words or pieces of words, each with an id number.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "unhelpful",
+     "un",
+     "help",
+     "ful"
+    ]
+   },
+   "deep": [
+    {
+     "h": "What a token is",
+     "p": "A language model reads tokens, which are words or pieces of words, each with an id number. Whole words only would fail on new words, and single letters make text very long."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "Byte Pair Encoding",
+   "p": "BPE starts from small units and repeatedly merges the most frequent neighbouring pair.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Merge the frequent pair",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "BPE starts from small units and repeatedly merges the most frequent neighbouring pair.",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Training text",
+      "cols": [
+       "word",
+       "count"
+      ],
+      "rows": [
+       [
+        "l o w",
+        5
+       ],
+       [
+        "l o w e r",
+        2
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Byte Pair Encoding",
+     "p": "BPE starts from small units and repeatedly merges the most frequent neighbouring pair. Our text has the word low 5 times and lower 2 times."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "First merge",
+   "p": "The pair l o appears 7 times, as does o w, and we break the tie by taking l o.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "l + o becomes lo",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "The pair l o appears 7 times, as does o w, and we break the tie by taking l o.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "l o",
+      "v": [
+       {
+        "n": "count",
+        "v": 7,
+        "c": "good"
+       }
+      ]
+     },
+     {
+      "l": "o w",
+      "v": [
+       {
+        "n": "count",
+        "v": 7,
+        "c": "pred"
+       }
+      ]
+     },
+     {
+      "l": "w e",
+      "v": [
+       {
+        "n": "count",
+        "v": 2,
+        "c": "act"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "First merge",
+     "p": "The pair l o appears 7 times, as does o w, and we break the tie by taking l o. It becomes one token, lo."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "Second merge",
+   "p": "Now the pair lo w appears 7 times and becomes low.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "lo + w becomes low",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Now the pair lo w appears 7 times and becomes low.",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "After merges",
+      "cols": [
+       "word",
+       "tokens"
+      ],
+      "rows": [
+       [
+        "low",
+        "low"
+       ],
+       [
+        "lower",
+        "low e r"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Second merge",
+     "p": "Now the pair lo w appears 7 times and becomes low. The text shrinks from 25 units to 11."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Practical effects",
+   "p": "The merge list is learned once and reused to cut new text.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "Tokens drive cost",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "The merge list is learned once and reused to cut new text.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Cost",
+      "l": [
+       "Priced per token"
+      ],
+      "a": "Count them",
+      "c": "yel"
+     },
+     {
+      "h": "Language",
+      "l": [
+       "Tamil and others"
+      ],
+      "a": "May need more",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Practical effects",
+     "p": "The merge list is learned once and reused to cut new text. The number of tokens affects cost and context length, and languages with less training text often need more tokens."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "BPE and related methods are used by most large language models.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Before every model",
+    ""
+   ],
+   "m": [
+    "7",
+    "2",
+    "11"
+   ],
+   "src": "BPE and related methods are used by most large language models.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Text",
+     "Tokens",
+     "Ids",
+     "Model"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "BPE and related methods are used by most large language models."
+    }
+   ]
+  },
+  {
+   "t": "Count the pairs",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "7",
+    "2",
+    "11"
+   ],
+   "src": "l o: 5 × 1 + 2 × 1 = 7",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Pairs",
+      "cols": [
+       "pair",
+       "count"
+      ],
+      "rows": [
+       [
+        "l o",
+        7
+       ],
+       [
+        "o w",
+        7
+       ],
+       [
+        "w e",
+        2
+       ],
+       [
+        "e r",
+        2
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Count the pairs",
+     "li": [
+      "l o: 5 × 1 + 2 × 1 = 7",
+      "o w: 5 × 1 + 2 × 1 = 7",
+      "w e: 2 × 1 = 2 and e r: 2 × 1 = 2"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Count the units",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "7",
+    "2",
+    "11"
+   ],
+   "src": "Before: 5 × 3 + 2 × 5 = 25",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Units",
+      "cols": [
+       "stage",
+       "units"
+      ],
+      "rows": [
+       [
+        "start",
+        25
+       ],
+       [
+        "merge 1",
+        18
+       ],
+       [
+        "merge 2",
+        11
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Count the units",
+     "li": [
+      "Before: 5 × 3 + 2 × 5 = 25",
+      "After merge 1: 5 × 2 + 2 × 4 = 18",
+      "After merge 2: 5 × 1 + 2 × 3 = 11"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The formula",
+   "p": "Add the pair’s occurrences over all words, each multiplied by the word count.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "One line, same steps",
+    ""
+   ],
+   "m": [
+    "7",
+    "2",
+    "11"
+   ],
+   "src": "count(pair) = Σ (word count × times the pair appears in it).",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "count(pair)",
+      "rhs": "Σ (word count × times the pair appears in it)"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "count(pair) = pair frequency. l o has 7.",
+      "Σ = summation. 5 + 2.",
+      "× = multiply. 5 × 1 = 5."
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Add the pair’s occurrences over all words, each multiplied by the word count."
+    }
+   ]
+  },
+  {
+   "t": "Formula explanation",
+   "p": "One line for each symbol, with the lesson numbers.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Open each symbol",
+    ""
+   ],
+   "m": [
+    "7",
+    "2",
+    "11"
+   ],
+   "src": "count(pair) = pair frequency.",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "count(pair)",
+      "n": "pair frequency",
+      "d": "How often two neighbouring symbols occur together in the whole data. The pair l o occurs 7 times"
+     },
+     {
+      "s": "Σ",
+      "n": "summation",
+      "r": "sigma",
+      "d": "Add the pair's occurrences over all words: 5 + 2 = 7"
+     },
+     {
+      "s": "×",
+      "n": "multiply",
+      "d": "Each word's count multiplies how often the pair appears inside that word. 5 × 1 = 5 for the word low"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "count(pair) = pair frequency. How often two neighbouring symbols occur together in the whole data. The pair l o occurs 7 times",
+      "Σ = summation (read as: sigma). Add the pair's occurrences over all words: 5 + 2 = 7",
+      "× = multiply. Each word's count multiplies how often the pair appears inside that word. 5 × 1 = 5 for the word low"
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Add the pair’s occurrences over all words, each multiplied by the word count."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "What does BPE merge?",
+   "o": [
+    "The most frequent pair",
+    "Whole sentences",
+    "Ids",
+    "The rarest pair"
+   ],
+   "ok": 0,
+   "why": "Frequent neighbours are joined."
+  },
+  {
+   "q": "After learning low, how is lower cut here?",
+   "o": [
+    "l o w e r",
+    "low e r",
+    "lowe r",
+    "one token"
+   ],
+   "ok": 1,
+   "why": "Only two merges were learned."
+  },
+  {
+   "q": "More tokens for the same text means",
+   "o": [
+    "better accuracy",
+    "lower cost",
+    "higher cost and more context used",
+    "no change"
+   ],
+   "ok": 2,
+   "why": "Models process each token."
+  }
+ ]
+}

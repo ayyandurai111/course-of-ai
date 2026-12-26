@@ -1,0 +1,406 @@
+{
+ "t": "One File Through Word, Excel, PowerPoint and Outlook",
+ "sub": "Carry one set of facts through several Office apps and check that the numbers stay the same.",
+ "min": 5,
+ "learn": [
+  "Inside the file",
+  "One thread",
+  "Right tool"
+ ],
+ "ml": [
+  "Idea",
+  "Practice",
+  "Check"
+ ],
+ "N": {
+  "b0": [
+   70,
+   160,
+   "d",
+   "Inside the file",
+   "blue"
+  ],
+  "b1": [
+   220,
+   160,
+   "m",
+   "One thread",
+   "yel"
+  ],
+  "b2": [
+   370,
+   160,
+   "r",
+   "Right tool",
+   "org"
+  ],
+  "b3": [
+   520,
+   160,
+   "a",
+   "Data travels",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Inside the file",
+   "p": "Inside the file. Claude can work as an add-in inside Word, Excel, PowerPoint and Outlook, on the file you have open.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Inside the file",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Open",
+    "Open"
+   ],
+   "src": "Inside the file. Claude can work as an add-in inside Word, Excel, PowerPoint and Outlook, on the file you have open.",
+   "d": "Inside the file. Claude can work as an add-in inside Word, Excel, PowerPoint and Outlook, on the file you have open.",
+   "dsrc": [
+    "Inside the file. Claude can work as an add-in inside Word, Excel, PowerPoint and Outlook, on the file you have open."
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "In each app. The Academy says Excel work includes formulas, error debugging and cell references. PowerPoint can follow your slide master and make native charts. Word can use comments and tracked changes. Outlook can triage mail and draft replies.",
+      "Setup. The Academy points to the Help Center for add-in setup and plan availability. Outlook is a separate beta, and IT may manage add-ins."
+     ],
+     "src": [
+      "In each app. The Academy says Excel work includes formulas, error debugging and cell references. PowerPoint can follow your slide master and make native charts. Word can use comments and tracked changes. Outlook can triage mail and draft replies.",
+      "Setup. The Academy points to the Help Center for add-in setup and plan availability. Outlook is a separate beta, and IT may manage add-ins."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Tie out at each hop. After every handoff, compare the key numbers with the source file. Do it before the next hop, not at the end.",
+      "One source of truth. Name the sheet as the source. Tell Claude: numbers come only from the sheet.",
+      "Worked example (made up). Sheet: 120 + 80 + 45 = 245. A memo with 254 has swapped digits. A good check finds it in seconds."
+     ],
+     "src": [
+      "Tie out at each hop. After every handoff, compare the key numbers with the source file. Do it before the next hop, not at the end.",
+      "One source of truth. Name the sheet as the source. Tell Claude: numbers come only from the sheet.",
+      "Worked example (made up). Sheet: 120 + 80 + 45 = 245. A memo with 254 has swapped digits. A good check finds it in seconds."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "One thread",
+   "p": "One thread. One conversation can carry context between apps, such as Excel analysis to a slide or a Word memo to an email reply.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "One thread",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Open"
+   ],
+   "src": "One thread. One conversation can carry context between apps, such as Excel analysis to a slide or a Word memo to an email reply.",
+   "d": "One thread. One conversation can carry context between apps, such as Excel analysis to a slide or a Word memo to an email reply.",
+   "dsrc": [
+    "One thread. One conversation can carry context between apps, such as Excel analysis to a slide or a Word memo to an email reply."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Cross-app data. The safety guide says that with the Excel and PowerPoint add-ins Claude may pass data between them without you naming the transfer."
+     ],
+     "src": [
+      "Cross-app data. The safety guide says that with the Excel and PowerPoint add-ins Claude may pass data between them without you naming the transfer."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Drafts stay drafts. The Outlook reply stays unsent until you read it.",
+      "Common mistake. Fixing the slide but not the memo. Fix the source and refresh every copy."
+     ],
+     "src": [
+      "Drafts stay drafts. The Outlook reply stays unsent until you read it.",
+      "Common mistake. Fixing the slide but not the memo. Fix the source and refresh every copy."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Right tool",
+   "p": "Right tool. Use Cowork when work pulls from many sources and ends in a deliverable. Use the add-in when you edit a file you already have.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Right tool",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "Right tool. Use Cowork when work pulls from many sources and ends in a deliverable. Use the add-in when you edit a file you already have.",
+   "d": "Right tool. Use Cowork when work pulls from many sources and ends in a deliverable. Use the add-in when you edit a file you already have.",
+   "dsrc": [
+    "Right tool. Use Cowork when work pulls from many sources and ends in a deliverable. Use the add-in when you edit a file you already have."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Both together. The Academy says most real work uses both: Claude drafts, you refine in the file with Claude beside you."
+     ],
+     "src": [
+      "Both together. The Academy says most real work uses both: Claude drafts, you refine in the file with Claude beside you."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Name the source of truth. Write: numbers come only from this sheet and this tab.",
+      "Add the parts yourself. Add the parts and compare with the total before you trust it."
+     ],
+     "src": [
+      "Name the source of truth. Write: numbers come only from this sheet and this tab.",
+      "Add the parts yourself. Add the parts and compare with the total before you trust it."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Data travels",
+   "p": "Data travels. With Cowork active, data can move from one app to another, so avoid sensitive information in these add-ins.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Data travels",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "Data travels. With Cowork active, data can move from one app to another, so avoid sensitive information in these add-ins.",
+   "d": "Data travels. With Cowork active, data can move from one app to another, so avoid sensitive information in these add-ins.",
+   "dsrc": [
+    "Data travels. With Cowork active, data can move from one app to another, so avoid sensitive information in these add-ins."
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Isolated, not limited. The safety guide says isolation protects your computer and network from the code Claude runs, but it does not change what Claude can read or do through the access you granted."
+     ],
+     "src": [
+      "Isolated, not limited. The safety guide says isolation protects your computer and network from the code Claude runs, but it does not change what Claude can read or do through the access you granted."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Compare units and dates. A slide that says thousands when the sheet says units is a common slip.",
+      "Leave drafts unsent. An Outlook reply stays a draft until you have read it once."
+     ],
+     "src": [
+      "Compare units and dates. A slide that says thousands when the sheet says units is a common slip.",
+      "Leave drafts unsent. An Outlook reply stays a draft until you have read it once."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Using the sample sheet and memo, ask your AI for a slide headline and a reply email. Compare each number with the sheet and write the one that is wrong. If you have no add-ins, paste the sample into a chat. Save your result and your finding.",
+     "src": [
+      "Using the sample sheet and memo, ask your AI for a slide headline and a reply email. Compare each number with the sheet and write the one that is wrong. If you have no add-ins, paste the sample into a chat. Paste your result and your finding."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "Every number was compared with the sheet",
+      "The wrong number was named",
+      "The email was left unsent"
+     ],
+     "src": [
+      "Every number was compared with the sheet",
+      "The wrong number was named",
+      "The email was left unsent"
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Which is a good time to use the add-in instead of Cowork?",
+   "o": [
+    "Building a brief from twenty source files",
+    "Editing a file you already have open",
+    "Running a schedule"
+   ],
+   "ok": 1,
+   "why": "The add-in is for refining a file in place."
+  },
+  {
+   "q": "What should be the source of every number?",
+   "o": [
+    "The first draft",
+    "One named sheet",
+    "A guess"
+   ],
+   "ok": 1,
+   "why": "Name one source and check each copy against it."
+  }
+ ],
+ "sk": {
+  "tpl": "road",
+  "N": [
+   [
+    "Inside the file",
+    "blue",
+    ""
+   ],
+   [
+    "One thread",
+    "yel",
+    ""
+   ],
+   [
+    "Right tool",
+    "org",
+    ""
+   ],
+   [
+    "Data travels",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Inside the file",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "One thread",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Right tool",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2,
+     3
+    ],
+    "pk": [
+     2,
+     3
+    ],
+    "tag": [
+     3,
+     "Data travels",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

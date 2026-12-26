@@ -1,0 +1,587 @@
+{
+ "t": "Data Leakage and Pipelines",
+ "sub": "Do not let the answer sneak in",
+ "min": 12,
+ "learn": [
+  "Leakage",
+  "Split first",
+  "Pipeline"
+ ],
+ "ml": [
+  "Leaky",
+  "Honest",
+  "Gap"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "broken",
+   "Leak",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "cross",
+   "Future",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "a",
+   "Mean",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "lock",
+   "Pipeline",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "timer",
+   "Splits",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "star",
+   "Used",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "What leakage is",
+   "p": "Leakage means the model sees information in training that it will not have at prediction time.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "0.99 then 0.78",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Leakage means the model sees information in training that it will not have at prediction time.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "leaky test",
+      "v": [
+       {
+        "n": "score",
+        "v": 0.99,
+        "c": "bad"
+       }
+      ]
+     },
+     {
+      "l": "real use",
+      "v": [
+       {
+        "n": "score",
+        "v": 0.78,
+        "c": "good"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "What leakage is",
+     "p": "Leakage means the model sees information in training that it will not have at prediction time. The test score then looks far better than real use."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "A column from the future",
+   "p": "To predict whether a customer will leave, a column called cancellation date gives the answer away.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Check when it is known",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "To predict whether a customer will leave, a column called cancellation date gives the answer away.",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Churn table",
+      "cols": [
+       "column",
+       "safe"
+      ],
+      "rows": [
+       [
+        "age",
+        "yes"
+       ],
+       [
+        "plan",
+        "yes"
+       ],
+       [
+        "cancel date",
+        "no"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "A column from the future",
+     "p": "To predict whether a customer will leave, a column called cancellation date gives the answer away. Remove anything created after the moment of prediction."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "Preparing before splitting",
+   "p": "Training sizes are 10, 20, 30 and the test size is 100.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "20 is right, 40 leaks",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Training sizes are 10, 20, 30 and the test size is 100.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "training only",
+      "v": [
+       {
+        "n": "mean",
+        "v": 20,
+        "c": "good"
+       }
+      ]
+     },
+     {
+      "l": "all data",
+      "v": [
+       {
+        "n": "mean",
+        "v": 40,
+        "c": "bad"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Preparing before splitting",
+     "p": "Training sizes are 10, 20, 30 and the test size is 100. The mean of training alone is 20, while the mean of all four is 40 and carries test information."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "Pipelines",
+   "p": "A pipeline joins preparation and model into one object.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "Fit on training only",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A pipeline joins preparation and model into one object.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Split",
+     "Fit scaler on train",
+     "Fit model",
+     "Apply to test"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Pipelines",
+     "p": "A pipeline joins preparation and model into one object. During cross-validation it fits the preparation on each training part only."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Groups and time",
+   "p": "Rows from the same person should not be on both sides of a split.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "Split the way you use it",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Rows from the same person should not be on both sides of a split.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Same person",
+      "l": [
+       "many rows"
+      ],
+      "a": "Group split",
+      "c": "yel"
+     },
+     {
+      "h": "Time series",
+      "l": [
+       "dates"
+      ],
+      "a": "Past then future",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Groups and time",
+     "p": "Rows from the same person should not be on both sides of a split. For forecasting, train on the past and test on the later period."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "Every evaluation needs these checks, above all when a score looks too good.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Check good scores",
+    ""
+   ],
+   "m": [
+    "0.99",
+    "0.78",
+    "0.21"
+   ],
+   "src": "Every evaluation needs these checks, above all when a score looks too good.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Suspicious score",
+      "l": [
+       "near 1.0"
+      ],
+      "a": "Look for leaks",
+      "c": "yel"
+     },
+     {
+      "h": "Before release",
+      "l": [
+       "list columns"
+      ],
+      "a": "Time of creation",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "Every evaluation needs these checks, above all when a score looks too good."
+    }
+   ]
+  },
+  {
+   "t": "Two comparisons",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "0.99",
+    "0.78",
+    "0.21"
+   ],
+   "src": "Score gap: 0.99 − 0.78 = 0.21",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Before and after",
+      "cols": [
+       "case",
+       "value"
+      ],
+      "rows": [
+       [
+        "leaky score",
+        "0.99"
+       ],
+       [
+        "honest score",
+        "0.78"
+       ],
+       [
+        "gap",
+        "0.21"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Two comparisons",
+     "li": [
+      "Score gap: 0.99 − 0.78 = 0.21",
+      "Training mean: (10 + 20 + 30) ÷ 3 = 20",
+      "Mean with test row: (10 + 20 + 30 + 100) ÷ 4 = 40",
+      "The scores are an example for illustration"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The formula",
+   "p": "Compare the score before and after removing the leak.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "One line, same steps",
+    ""
+   ],
+   "m": [
+    "0.99",
+    "0.78",
+    "0.21"
+   ],
+   "src": "gap = leaky score − honest score.",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "gap",
+      "rhs": "leaky score − honest score"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "gap = inflation. 0.21.",
+      "leaky score = score with the leak. 0.99.",
+      "honest score = score without it. 0.78."
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Compare the score before and after removing the leak."
+    }
+   ]
+  },
+  {
+   "t": "Formula explanation",
+   "p": "One line for each symbol, with the lesson numbers.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Open each symbol",
+    ""
+   ],
+   "m": [
+    "0.99",
+    "0.78",
+    "0.21"
+   ],
+   "src": "gap = score inflation.",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "gap",
+      "n": "score inflation",
+      "d": "How much the leak makes the model look better than it is. 0.99 − 0.78 = 0.21"
+     },
+     {
+      "s": "leaky score",
+      "n": "score with the leak",
+      "d": "The score when information that will not exist in real use is in the data. Here 0.99"
+     },
+     {
+      "s": "honest score",
+      "n": "score without the leak",
+      "d": "The score after the leak is removed, which is what to expect on new data. Here 0.78"
+     },
+     {
+      "s": "−",
+      "n": "subtract",
+      "d": "leaky score − honest score is the part of the score that is not real"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "gap = score inflation. How much the leak makes the model look better than it is. 0.99 − 0.78 = 0.21",
+      "leaky score = score with the leak. The score when information that will not exist in real use is in the data. Here 0.99",
+      "honest score = score without the leak. The score after the leak is removed, which is what to expect on new data. Here 0.78",
+      "− = subtract. leaky score − honest score is the part of the score that is not real"
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Compare the score before and after removing the leak."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "A score of 0.999 on a hard task should make you",
+   "o": [
+    "add layers",
+    "delete the test set",
+    "ship at once",
+    "look for leakage"
+   ],
+   "ok": 3,
+   "why": "It is suspicious."
+  },
+  {
+   "q": "The scaler should be fitted on",
+   "o": [
+    "training data",
+    "test data",
+    "labels",
+    "all data"
+   ],
+   "ok": 0,
+   "why": "Test data must stay unseen."
+  },
+  {
+   "q": "For sales forecasting, the test set should be",
+   "o": [
+    "random rows",
+    "a later period",
+    "the first rows",
+    "the training rows"
+   ],
+   "ok": 1,
+   "why": "It matches real use."
+  }
+ ]
+}

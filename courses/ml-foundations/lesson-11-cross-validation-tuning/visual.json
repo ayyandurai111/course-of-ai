@@ -1,0 +1,653 @@
+{
+ "t": "Cross-Validation and Hyperparameter Tuning",
+ "sub": "Choosing settings without cheating",
+ "min": 18,
+ "learn": [
+  "Parameters and hyperparameters",
+  "k-fold cross-validation",
+  "Grid search"
+ ],
+ "ml": [
+  "Degree",
+  "CV score",
+  "Best"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "d",
+   "Parameters a",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "m",
+   "The problem",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "cross",
+   "kfold crossv",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "boom",
+   "Scoring one",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "a",
+   "Grid search",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "trophy",
+   "Where it is",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "Parameters and hyperparameters",
+   "p": "Parameters are learned from data; hyperparameters are chosen by us.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "The weights of a model are parameters.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Parameters",
+      "l": [
+       "weights, intercept"
+      ],
+      "a": "Learned by training",
+      "c": "blue"
+     },
+     {
+      "h": "Hyperparameters",
+      "l": [
+       "degree, α, learning rate"
+      ],
+      "a": "Chosen by us",
+      "c": "yel"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Parameters",
+     "p": "The weights of a model are parameters. Training finds them."
+    },
+    {
+     "h": "Hyperparameters",
+     "p": "Some settings are not learned. We must choose them before training: the degree of a polynomial, the strength α of a penalty, the learning rate. These are hyperparameters."
+    },
+    {
+     "h": "The question",
+     "p": "How do we pick a good value? Trying values and looking at the test score would use up the test set. We need a fair way."
+    }
+   ],
+   "on": [
+    "b0"
+   ],
+   "ed": []
+  },
+  {
+   "t": "The problem with one split",
+   "p": "A single split gives a noisy score.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "One random split may be lucky or unlucky, especially with few houses.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "One split",
+     "Noisy score",
+     "Doubtful choice"
+    ]
+   },
+   "deep": [
+    {
+     "h": "As in lesson 8",
+     "p": "One random split may be lucky or unlucky, especially with few houses. A choice made from it may be a poor choice."
+    },
+    {
+     "h": "The aim",
+     "p": "We want a score that uses all the data and does not depend on one split."
+    }
+   ],
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "k-fold cross-validation",
+   "p": "Split the data into k folds and let each fold be the test set once.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Cut the 12 houses into k = 4 folds of 3 houses each.",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Which fold each house belongs to",
+      "cols": [
+       "fold",
+       "houses"
+      ],
+      "rows": [
+       [
+        "1",
+        "1, 5, 9"
+       ],
+       [
+        "2",
+        "2, 6, 10"
+       ],
+       [
+        "3",
+        "3, 7, 11"
+       ],
+       [
+        "4",
+        "4, 8, 12"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "The method",
+     "p": "Cut the 12 houses into k = 4 folds of 3 houses each. Train on 3 folds (9 houses) and test on the remaining fold. Repeat 4 times so that every fold is the test set exactly once."
+    },
+    {
+     "h": "The score",
+     "p": "Average the 4 test scores. This cross-validation score uses every house for testing and is much less sensitive to luck."
+    },
+    {
+     "h": "Cost",
+     "p": "The model is trained k times, so it takes k times as long. For small data that is fine."
+    }
+   ],
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "Scoring one degree",
+   "p": "For each degree we get 4 fold scores and their average.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "The 4 fold scores for degree 1 are 32.8, 23.4, 35.0, 29.8.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "degree 1",
+      "v": [
+       {
+        "n": "fold 1",
+        "v": 32.7766666666667,
+        "c": "act"
+       },
+       {
+        "n": "fold 2",
+        "v": 23.363333333333333,
+        "c": "act"
+       },
+       {
+        "n": "fold 3",
+        "v": 34.97666666666668,
+        "c": "act"
+       }
+      ]
+     },
+     {
+      "l": "degree 5",
+      "v": [
+       {
+        "n": "fold 1",
+        "v": 9.926666666666657,
+        "c": "act"
+       },
+       {
+        "n": "fold 2",
+        "v": 55.68666666666666,
+        "c": "act"
+       },
+       {
+        "n": "fold 3",
+        "v": 47.619999999999976,
+        "c": "act"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "A straight line",
+     "p": "The 4 fold scores for degree 1 are 32.8, 23.4, 35.0, 29.8. Their average is 30.2."
+    },
+    {
+     "h": "A degree 5 curve",
+     "p": "The 4 fold scores for degree 5 are 9.9, 55.7, 47.6, 19.0. Their average is 33.1."
+    }
+   ],
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "Grid search",
+   "p": "Try each candidate value, cross-validate it, and keep the best.",
+   "m": [
+    "-",
+    "30.2",
+    "degree 1"
+   ],
+   "src": "List the candidates, here degrees 1, 2, 3, 5.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "degree 1",
+      "v": [
+       {
+        "n": "CV MSE",
+        "v": 30.22166666666668,
+        "c": "good"
+       }
+      ]
+     },
+     {
+      "l": "degree 2",
+      "v": [
+       {
+        "n": "CV MSE",
+        "v": 36.21749999999999,
+        "c": "pred"
+       }
+      ]
+     },
+     {
+      "l": "degree 3",
+      "v": [
+       {
+        "n": "CV MSE",
+        "v": 38.13833333333332,
+        "c": "pred"
+       }
+      ]
+     },
+     {
+      "l": "degree 5",
+      "v": [
+       {
+        "n": "CV MSE",
+        "v": 33.050833333333316,
+        "c": "pred"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "The method",
+     "p": "List the candidates, here degrees 1, 2, 3, 5. Compute the cross-validation score of each. Choose the lowest."
+    },
+    {
+     "h": "The winner",
+     "p": "Degree 1 has the lowest cross-validation MSE, 30.2. Higher degrees fit the training folds better but are worse on the held-out fold."
+    },
+    {
+     "h": "After choosing",
+     "p": "Train the final model on all the data with the chosen degree. If a separate test set was kept aside, use it once now for the final honest score."
+    }
+   ],
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "Cross-validation is the standard way to tune a model.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Choosing α for Ridge and Lasso",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Candidates",
+     "Cross-validate",
+     "Pick best",
+     "Final test"
+    ]
+   },
+   "deep": [
+    {
+     "h": "In practice",
+     "li": [
+      "Choosing α for Ridge and Lasso",
+      "Choosing the depth of a decision tree",
+      "Comparing different kinds of model fairly"
+     ]
+    },
+    {
+     "h": "Caution",
+     "p": "Anything that learns from data, such as scaling, must be done inside each fold to avoid leaking information. The next course has a lesson on data leakage."
+    }
+   ],
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Formula",
+   "p": "The cross-validation score is the average fold score.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "CV score = (1/k) × Σ MSEⱼ",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "CV score",
+      "rhs": "(1/k) × Σ MSEⱼ",
+      "note": "j from 1 to k"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Formula",
+     "p": "CV score = (1/k) × Σ MSEⱼ"
+    },
+    {
+     "h": "How to read it",
+     "li": [
+      "Compute the test MSE for each fold",
+      "Add the k results with Σ",
+      "Divide by k with 1/k"
+     ]
+    }
+   ],
+   "on": [
+    "b5"
+   ],
+   "ed": []
+  },
+  {
+   "t": "Symbol guide",
+   "p": "Read this only if some symbols are unclear.",
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "k = number of folds.",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "k",
+      "n": "number of folds",
+      "d": "Here k = 4"
+     },
+     {
+      "s": "MSEⱼ",
+      "n": "error on fold j",
+      "r": "MSE-j",
+      "d": "The MSE when fold j is the test set. For degree 1 and fold 1: 32.8"
+     },
+     {
+      "s": "j",
+      "n": "index",
+      "d": "Which fold. j runs from 1 to k"
+     },
+     {
+      "s": "Σ",
+      "n": "summation",
+      "r": "sigma",
+      "d": "Add up everything that follows, for j from 1 to k"
+     },
+     {
+      "s": "1/k",
+      "n": "mean",
+      "d": "Divide by k. (32.8 + 23.4 + 35.0 + 29.8) ÷ 4 = 30.2"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Symbols",
+     "li": [
+      "k = number of folds. Here k = 4",
+      "MSEⱼ = error on fold j (read as: MSE-j). The MSE when fold j is the test set. For degree 1 and fold 1: 32.8",
+      "j = index. Which fold. j runs from 1 to k",
+      "Σ = summation (read as: sigma). Add up everything that follows, for j from 1 to k",
+      "1/k = mean. Divide by k. (32.8 + 23.4 + 35.0 + 29.8) ÷ 4 = 30.2"
+     ]
+    }
+   ],
+   "on": [
+    "b5"
+   ],
+   "ed": []
+  },
+  {
+   "t": "Worked scores",
+   "p": "All fold scores and the averages.",
+   "m": [
+    "-",
+    "30.2",
+    "degree 1"
+   ],
+   "src": "Folds: 32.8, 23.4, 35.0, 29.8",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Fold test MSE",
+      "cols": [
+       "degree",
+       "fold 1",
+       "fold 2",
+       "fold 3",
+       "fold 4",
+       "mean"
+      ],
+      "rows": [
+       [
+        "1",
+        "32.8",
+        "23.4",
+        "35.0",
+        "29.8",
+        "30.2"
+       ],
+       [
+        "2",
+        "44.8",
+        "23.4",
+        "35.4",
+        "41.3",
+        "36.2"
+       ],
+       [
+        "3",
+        "42.8",
+        "28.6",
+        "41.1",
+        "40.1",
+        "38.1"
+       ],
+       [
+        "5",
+        "9.9",
+        "55.7",
+        "47.6",
+        "19.0",
+        "33.1"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Degree 1",
+     "li": [
+      "Folds: 32.8, 23.4, 35.0, 29.8",
+      "Sum: 120.9",
+      "Divide by 4: 30.2"
+     ]
+    },
+    {
+     "h": "Degree 5",
+     "li": [
+      "Folds: 9.9, 55.7, 47.6, 19.0",
+      "Sum: 132.2",
+      "Divide by 4: 33.1"
+     ]
+    },
+    {
+     "h": "Choice",
+     "p": "The lowest average belongs to degree 1."
+    }
+   ],
+   "on": [
+    "b5"
+   ],
+   "ed": []
+  }
+ ],
+ "Q": [
+  {
+   "q": "Which of these is a hyperparameter?",
+   "o": [
+    "A weight",
+    "The degree of a polynomial",
+    "The intercept",
+    "A prediction"
+   ],
+   "ok": 1,
+   "why": "We choose the degree before training."
+  },
+  {
+   "q": "In 5-fold cross-validation, how many times is each example used for testing?",
+   "o": [
+    "Once",
+    "Five times",
+    "Never",
+    "Twice"
+   ],
+   "ok": 0,
+   "why": "Each fold is the test set exactly once."
+  },
+  {
+   "q": "The CV scores for three settings are 12.0, 9.5 and 15.0. Which setting do you choose?",
+   "o": [
+    "The first",
+    "The second",
+    "The third",
+    "Any"
+   ],
+   "ok": 1,
+   "why": "Lower error is better, so 9.5."
+  }
+ ]
+}

@@ -1,0 +1,607 @@
+{
+ "t": "Efficient LLMs: Quantization, MoE, Distributed Training, Long Context",
+ "sub": "Making large models practical",
+ "min": 12,
+ "learn": [
+  "Bits",
+  "Experts",
+  "Context"
+ ],
+ "ml": [
+  "Bits",
+  "Memory",
+  "Pairs"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "d",
+   "Why",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "a",
+   "Bits",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "m",
+   "MoE",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "o",
+   "Devices",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "timer",
+   "Context",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "star",
+   "Used",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "Why efficiency",
+   "p": "Large models need a lot of memory and computation, which costs money and time.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Memory is costly",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Large models need a lot of memory and computation, which costs money and time.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "32-bit",
+      "v": [
+       {
+        "n": "GB",
+        "v": 28,
+        "c": "bad"
+       }
+      ]
+     },
+     {
+      "l": "4-bit",
+      "v": [
+       {
+        "n": "GB",
+        "v": 3.5,
+        "c": "good"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Why efficiency",
+     "p": "Large models need a lot of memory and computation, which costs money and time. Several techniques reduce or share that load."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "Quantization",
+   "p": "Quantization stores weights with fewer bits.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Fewer bits, less memory",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Quantization stores weights with fewer bits.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "32 and 16 bit",
+      "v": [
+       {
+        "n": "32",
+        "v": 28,
+        "c": "bad"
+       },
+       {
+        "n": "16",
+        "v": 14,
+        "c": "pred"
+       }
+      ]
+     },
+     {
+      "l": "8 and 4 bit",
+      "v": [
+       {
+        "n": "8",
+        "v": 7,
+        "c": "pred"
+       },
+       {
+        "n": "4",
+        "v": 3.5,
+        "c": "good"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Quantization",
+     "p": "Quantization stores weights with fewer bits. A model with 7 billion weights needs about 28 GB at 32 bits, 14 at 16, 7 at 8 and 3.5 at 4, for weights alone."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "Mixture of experts",
+   "p": "A mixture of experts layer has several feed-forward experts and a router that sends each token to a few of them.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Use only some experts",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A mixture of experts layer has several feed-forward experts and a router that sends each token to a few of them.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Token",
+     "Router",
+     "2 of 8 experts",
+     "Output"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Mixture of experts",
+     "p": "A mixture of experts layer has several feed-forward experts and a router that sends each token to a few of them. Less computation is used per token, but all experts still take memory."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "Distributed training",
+   "p": "Training is split across many devices: data parallelism gives each device different data, while model and pipeline parallelism split the model itself.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "Split data or model",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Training is split across many devices: data parallelism gives each device different data, while model and pipeline parallelism split the model itself.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Data parallel",
+      "l": [
+       "Copy model",
+       "Split data"
+      ],
+      "a": "Combine gradients",
+      "c": "yel"
+     },
+     {
+      "h": "Model parallel",
+      "l": [
+       "Split model"
+      ],
+      "a": "Pass activations",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Distributed training",
+     "p": "Training is split across many devices: data parallelism gives each device different data, while model and pipeline parallelism split the model itself."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Long context",
+   "p": "Plain attention compares every token with every other, so 10 times more tokens means about 100 times more comparisons.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "10× tokens, 100× pairs",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Plain attention compares every token with every other, so 10 times more tokens means about 100 times more comparisons.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "1000 tokens",
+      "v": [
+       {
+        "n": "million pairs",
+        "v": 1,
+        "c": "good"
+       }
+      ]
+     },
+     {
+      "l": "10000 tokens",
+      "v": [
+       {
+        "n": "million pairs",
+        "v": 100,
+        "c": "bad"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Long context",
+     "p": "Plain attention compares every token with every other, so 10 times more tokens means about 100 times more comparisons. Faster kernels, sliding windows and other variants reduce this cost."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "These techniques let models run on smaller hardware and serve many users.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Laptop to data centre",
+    ""
+   ],
+   "m": [
+    "4",
+    "3.5 GB",
+    "100×"
+   ],
+   "src": "These techniques let models run on smaller hardware and serve many users.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Laptop",
+      "l": [
+       "4-bit weights"
+      ],
+      "a": "Quantize",
+      "c": "yel"
+     },
+     {
+      "h": "Data centre",
+      "l": [
+       "Many GPUs"
+      ],
+      "a": "Parallel",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "These techniques let models run on smaller hardware and serve many users."
+    }
+   ]
+  },
+  {
+   "t": "Memory, rounding and pairs",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "4",
+    "3.5 GB",
+    "100×"
+   ],
+   "src": "7 × 32 ÷ 8 = 28, 7 × 16 ÷ 8 = 14, 7 × 8 ÷ 8 = 7, 7 × 4 ÷ 8 = 3.5 (billion bytes)",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Weights",
+      "cols": [
+       "bits",
+       "GB"
+      ],
+      "rows": [
+       [
+        32,
+        28
+       ],
+       [
+        16,
+        14
+       ],
+       [
+        8,
+        7
+       ],
+       [
+        4,
+        "3.5"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Memory, rounding and pairs",
+     "li": [
+      "7 × 32 ÷ 8 = 28, 7 × 16 ÷ 8 = 14, 7 × 8 ÷ 8 = 7, 7 × 4 ÷ 8 = 3.5 (billion bytes)",
+      "Values (1.27, −0.5, 0.02) with scale 1.27 ÷ 127 = 0.01 become (127, −50, 2)",
+      "Pairs: 1000 × 1000 = 1000000 and 10000 × 10000 = 100000000"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The formula",
+   "p": "Multiply the number of weights by the bits for each and divide by 8 to get bytes.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "One line, same steps",
+    ""
+   ],
+   "m": [
+    "4",
+    "3.5 GB",
+    "100×"
+   ],
+   "src": "memory = N × bits ÷ 8.",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "memory",
+      "rhs": "N × bits ÷ 8"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "memory = weight storage. 28 GB at 32 bits.",
+      "N = number of weights. 7 billion.",
+      "bits = bits per weight. 32, 16, 8 or 4.",
+      "÷ 8 = bits to bytes. 8 bits make 1 byte."
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Multiply the number of weights by the bits for each and divide by 8 to get bytes."
+    }
+   ]
+  },
+  {
+   "t": "Formula explanation",
+   "p": "One line for each symbol, with the lesson numbers.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Open each symbol",
+    ""
+   ],
+   "m": [
+    "4",
+    "3.5 GB",
+    "100×"
+   ],
+   "src": "memory = weight storage.",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "memory",
+      "n": "weight storage",
+      "d": "The memory the weights occupy. A 7 billion weight model at 32 bits needs 28 GB"
+     },
+     {
+      "s": "N",
+      "n": "number of weights",
+      "d": "How many parameters the model has. Here N = 7 billion"
+     },
+     {
+      "s": "bits",
+      "n": "bits per weight",
+      "d": "How precisely each weight is stored: 32, 16, 8 or 4. Fewer bits mean a smaller but rougher model"
+     },
+     {
+      "s": "÷ 8",
+      "n": "bits to bytes",
+      "d": "8 bits make 1 byte. 7 × 32 ÷ 8 = 28 billion bytes = 28 GB"
+     },
+     {
+      "s": "scale",
+      "n": "quantization scale",
+      "d": "The step between neighbouring stored values: the largest absolute value ÷ 127. Here 1.27 ÷ 127 = 0.01, so 1.27 becomes 127"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "memory = weight storage. The memory the weights occupy. A 7 billion weight model at 32 bits needs 28 GB",
+      "N = number of weights. How many parameters the model has. Here N = 7 billion",
+      "bits = bits per weight. How precisely each weight is stored: 32, 16, 8 or 4. Fewer bits mean a smaller but rougher model",
+      "÷ 8 = bits to bytes. 8 bits make 1 byte. 7 × 32 ÷ 8 = 28 billion bytes = 28 GB",
+      "scale = quantization scale. The step between neighbouring stored values: the largest absolute value ÷ 127. Here 1.27 ÷ 127 = 0.01, so 1.27 becomes 127"
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Multiply the number of weights by the bits for each and divide by 8 to get bytes."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "7 billion weights at 8 bits need about",
+   "o": [
+    "7 GB",
+    "3.5 GB",
+    "56 GB",
+    "28 GB"
+   ],
+   "ok": 0,
+   "why": "One byte each."
+  },
+  {
+   "q": "In a mixture of experts, each token uses",
+   "o": [
+    "all experts",
+    "a few experts",
+    "no expert",
+    "only the router"
+   ],
+   "ok": 1,
+   "why": "The router picks some."
+  },
+  {
+   "q": "Doubling the tokens in plain attention gives about",
+   "o": [
+    "half the pairs",
+    "2 times the pairs",
+    "4 times the pairs",
+    "the same pairs"
+   ],
+   "ok": 2,
+   "why": "It grows with the square."
+  }
+ ]
+}

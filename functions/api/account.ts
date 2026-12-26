@@ -2,4 +2,5 @@
 import { handleAccount } from "../../server/account.ts";
 import type { Env } from "../../server/env.ts";
 
-export const onRequest: PagesFunction<Env> = ({ request, env }) => handleAccount(request, env);
+export const onRequest: PagesFunction<Env> = ({ request, env }) =>
+  handleAccount(request, env);

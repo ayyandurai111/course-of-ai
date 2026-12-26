@@ -15,7 +15,14 @@ describe("isPrivatePath", () => {
       expect(isPrivatePath(p)).toBe(true);
   });
   it("keeps public pages public", () => {
-    for (const p of ["/", "/faq", "/contact", "/courses/rag-systems", "/privacy", "/dashboardx"])
+    for (const p of [
+      "/",
+      "/faq",
+      "/contact",
+      "/courses/rag-systems",
+      "/privacy",
+      "/dashboardx",
+    ])
       expect(isPrivatePath(p)).toBe(false);
   });
 });

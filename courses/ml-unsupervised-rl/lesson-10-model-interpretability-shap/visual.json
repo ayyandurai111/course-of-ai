@@ -1,0 +1,619 @@
+{
+ "t": "Model Interpretability (SHAP)",
+ "sub": "Why did the model say that?",
+ "min": 12,
+ "learn": [
+  "Base value",
+  "Contribution",
+  "Fair sharing"
+ ],
+ "ml": [
+  "Base",
+  "Contribution",
+  "Prediction"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "q",
+   "Why",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "a",
+   "Parts",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "p",
+   "Fair share",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "cross",
+   "Care",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "star",
+   "Used",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "a",
+   "Calculate",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "Why explain a prediction",
+   "p": "A model says a house is worth 55 lakh, and the buyer asks why.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Explain one prediction",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A model says a house is worth 55 lakh, and the buyer asks why.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "House details",
+     "Model",
+     "55 lakh",
+     "Why?"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Why explain a prediction",
+     "p": "A model says a house is worth 55 lakh, and the buyer asks why. Interpretability means showing what led to the output. It also helps find a model that relies on the wrong thing."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "Base value and contributions",
+   "p": "The base value is the average prediction, here 50 lakh.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "50 + 11 − 6 = 55",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "The base value is the average prediction, here 50 lakh.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "Base",
+      "v": [
+       {
+        "n": "lakh",
+        "v": 50,
+        "c": "act"
+       }
+      ]
+     },
+     {
+      "l": "Size (+)",
+      "v": [
+       {
+        "n": "lakh",
+        "v": 11,
+        "c": "good"
+       }
+      ]
+     },
+     {
+      "l": "Age (−)",
+      "v": [
+       {
+        "n": "lakh",
+        "v": 6,
+        "c": "bad"
+       }
+      ]
+     },
+     {
+      "l": "Prediction",
+      "v": [
+       {
+        "n": "lakh",
+        "v": 55,
+        "c": "pred"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Base value and contributions",
+     "p": "The base value is the average prediction, here 50 lakh. SHAP gives each feature a contribution that adds to or subtracts from the base. Size adds 11 and age subtracts 6, so 50 + 11 − 6 = 55."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "Sharing fairly",
+   "p": "A feature can add a different amount depending on which features are already known.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Average over orders",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A feature can add a different amount depending on which features are already known.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Order 1: size, then age",
+     "Order 2: age, then size",
+     "Average each feature"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Sharing fairly",
+     "p": "A feature can add a different amount depending on which features are already known. SHAP, based on Shapley values from game theory, averages that added amount over all orders of adding features."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "Read with care",
+   "p": "A SHAP value explains the model, not the real world.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "Model, not cause",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A SHAP value explains the model, not the real world.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "It says",
+      "l": [
+       "What the model used"
+      ],
+      "a": "Debug the model",
+      "c": "yel"
+     },
+     {
+      "h": "It does not say",
+      "l": [
+       "What causes price"
+      ],
+      "a": "Do not claim cause",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Read with care",
+     "p": "A SHAP value explains the model, not the real world. A large value does not prove that the feature causes the price, and related features can share or shift credit."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "SHAP is used to explain loan decisions, check medical models and find data leakage.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "Local and global",
+    ""
+   ],
+   "m": [
+    "50",
+    "+11, −6",
+    "55"
+   ],
+   "src": "SHAP is used to explain loan decisions, check medical models and find data leakage.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "One case",
+      "l": [
+       "Why this person"
+      ],
+      "a": "Local view",
+      "c": "yel"
+     },
+     {
+      "h": "Many cases",
+      "l": [
+       "Average size"
+      ],
+      "a": "Global view",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "SHAP is used to explain loan decisions, check medical models and find data leakage."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Predictions with known features",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "50",
+    "+11, −6",
+    "55"
+   ],
+   "src": "No features known: 50",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Model outputs",
+      "cols": [
+       "known",
+       "prediction"
+      ],
+      "rows": [
+       [
+        "none",
+        50
+       ],
+       [
+        "size",
+        60
+       ],
+       [
+        "age",
+        43
+       ],
+       [
+        "both",
+        55
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Predictions with known features",
+     "li": [
+      "No features known: 50",
+      "Only size known: 60",
+      "Only age known: 43",
+      "Both known: 55"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Average the added amounts",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "50",
+    "+11, −6",
+    "55"
+   ],
+   "src": "Size first adds 60 − 50 = 10, size second adds 55 − 43 = 12",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Shapley average",
+      "cols": [
+       "feature",
+       "order 1",
+       "order 2",
+       "value"
+      ],
+      "rows": [
+       [
+        "size",
+        10,
+        12,
+        11
+       ],
+       [
+        "age",
+        -5,
+        -7,
+        -6
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Average the added amounts",
+     "li": [
+      "Size first adds 60 − 50 = 10, size second adds 55 − 43 = 12",
+      "Size = (10 + 12) ÷ 2 = 11",
+      "Age first adds 43 − 50 = −7, age second adds 55 − 60 = −5",
+      "Age = (−7 − 5) ÷ 2 = −6",
+      "Check: 50 + 11 − 6 = 55"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The formula",
+   "p": "Start at the base value and add every feature contribution, including negative ones.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "One line, same steps",
+    ""
+   ],
+   "m": [
+    "50",
+    "+11, −6",
+    "55"
+   ],
+   "src": "f(x) = base + Σ φᵢ.",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "f(x)",
+      "rhs": "base + Σ φᵢ"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "f(x) = model prediction. 55 lakh.",
+      "base = base value. Average prediction, 50.",
+      "Σ = summation. 11 + (−6) = 5.",
+      "φᵢ = SHAP value. Contribution of feature i. Size: 11.",
+      "i = feature index. 1 for size, 2 for age."
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Start at the base value and add every feature contribution, including negative ones."
+    }
+   ]
+  },
+  {
+   "t": "Formula explanation",
+   "p": "One line for each symbol, with the lesson numbers.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Open each symbol",
+    ""
+   ],
+   "m": [
+    "50",
+    "+11, −6",
+    "55"
+   ],
+   "src": "f(x) = model prediction (read as: f of x).",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "f(x)",
+      "n": "model prediction",
+      "r": "f of x",
+      "d": "What the model predicts for this house. Here 55 lakh"
+     },
+     {
+      "s": "base",
+      "n": "base value",
+      "d": "The average prediction when nothing is known about the house. Here 50 lakh"
+     },
+     {
+      "s": "Σ",
+      "n": "summation",
+      "r": "sigma",
+      "d": "Add up all the feature contributions, positive and negative: 11 + (−6) = 5"
+     },
+     {
+      "s": "φᵢ",
+      "n": "SHAP value",
+      "r": "phi-i",
+      "d": "How much feature i pushed the prediction up or down, averaged over the order in which features are revealed. Size: +11, age: −6"
+     },
+     {
+      "s": "i",
+      "n": "feature index",
+      "d": "Which feature we mean: 1 for size, 2 for age"
+     },
+     {
+      "s": "base + Σ φᵢ",
+      "n": "the check",
+      "d": "50 + 11 − 6 = 55, which is exactly the model's prediction"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "f(x) = model prediction (read as: f of x). What the model predicts for this house. Here 55 lakh",
+      "base = base value. The average prediction when nothing is known about the house. Here 50 lakh",
+      "Σ = summation (read as: sigma). Add up all the feature contributions, positive and negative: 11 + (−6) = 5",
+      "φᵢ = SHAP value (read as: phi-i). How much feature i pushed the prediction up or down, averaged over the order in which features are revealed. Size: +11, age: −6",
+      "i = feature index. Which feature we mean: 1 for size, 2 for age",
+      "base + Σ φᵢ = the check. 50 + 11 − 6 = 55, which is exactly the model's prediction"
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Start at the base value and add every feature contribution, including negative ones."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Base 50, contributions +11 and −6. Prediction?",
+   "o": [
+    "61",
+    "67",
+    "55",
+    "45"
+   ],
+   "ok": 2,
+   "why": "50 + 11 − 6 = 55."
+  },
+  {
+   "q": "A feature with a large SHAP value",
+   "o": [
+    "is always correct",
+    "is the label",
+    "causes the outcome",
+    "had a large effect on this model output"
+   ],
+   "ok": 3,
+   "why": "It describes the model."
+  },
+  {
+   "q": "Why average over orders?",
+   "o": [
+    "A feature’s added amount depends on what came before",
+    "To remove the base",
+    "To add features",
+    "To save time"
+   ],
+   "ok": 0,
+   "why": "This gives a fair split."
+  }
+ ]
+}

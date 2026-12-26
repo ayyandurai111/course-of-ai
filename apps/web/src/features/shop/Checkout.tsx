@@ -3,18 +3,15 @@ import type { Session } from "../../lib/auth";
 import AuthForm from "../auth/AuthForm";
 import {
   createOrder,
-  getCourseDetail,
+  getPublicPlans,
   getStatus,
   verifyPayment,
 } from "../../lib/api";
-import type { CourseDetail, RazorpayResult } from "../../lib/api";
-import { formatMoney } from "../../lib/money";
-import { countryName } from "../../lib/countries";
+import type { PublicPlan, RazorpayResult } from "../../lib/api";
+import { formatMoney, periodLong } from "../../lib/money";
 import { SITE_NAME } from "../../config/site";
 import { CheckoutSkeleton } from "../../components/Skeleton";
-import CourseThumb from "../../components/CourseThumb";
 import Icon from "../../components/Icon";
-import FreeEnrollButton from "../../components/FreeEnrollButton";
 
 // Razorpay Checkout is a small script from Razorpay. It opens the payment box (cards, UPI, net banking).
 type RazorpayOptions = {
@@ -50,6 +47,7 @@ function loadRazorpay(): Promise<boolean> {
   });
 }
 
+// /checkout/<plan id>: pay for a subscription plan. One payment opens every course of the plan for its period.
 export default function Checkout({
   id,
   session,
@@ -57,23 +55,36 @@ export default function Checkout({
   id: string;
   session: Session | null;
 }) {
-  const [course, setCourse] = useState<CourseDetail | null>(null);
+  const [plan, setPlan] = useState<PublicPlan | null>(null);
   const [owned, setOwned] = useState(false);
   const [agree, setAgree] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    getCourseDetail(id)
-      .then(setCourse)
+  const load = () =>
+    getPublicPlans()
+      .then((all) => {
+        const found = all.find((p) => p.id === id);
+        if (found) setPlan(found);
+        else setError("That plan is not available.");
+      })
       .catch((e: Error) => setError(e.message));
+  useEffect(() => {
+    void load();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
   const signedIn = Boolean(session);
   useEffect(() => {
     if (!signedIn) return;
     getStatus()
-      .then((s) => setOwned(s.courses.some((c) => c.id === id && c.enrolled)))
+      .then((s) =>
+        setOwned(
+          s.subscriptions.some(
+            (x) => x.planId === id && !x.expired && !x.sharedBy,
+          ),
+        ),
+      )
       .catch(() => {
         /* the server checks again when the order is made */
       });
@@ -82,27 +93,27 @@ export default function Checkout({
   if (!session)
     return (
       <main className="center">
-        <h2>Log in to buy</h2>
+        <h2>Log in to subscribe</h2>
         <p className="muted">
           Log in with Google first. You come back to this page after that.
         </p>
         <AuthForm />
       </main>
     );
-  if (error && !course)
+  if (error && !plan)
     return (
       <main className="center">
         <p className="error">{error}</p>
         <p>
-          <a href="/">← See all courses</a>
+          <a href="/pricing">← See all plans</a>
         </p>
       </main>
     );
-  if (!course) return <CheckoutSkeleton />;
+  if (!plan) return <CheckoutSkeleton />;
   if (owned)
     return (
       <main className="shop">
-        <h1>You already have this course</h1>
+        <h1>You are already subscribed to {plan.name}</h1>
         <p>
           <a className="primary buy-btn" href="/dashboard">
             <Icon name="book" />
@@ -111,56 +122,18 @@ export default function Checkout({
         </p>
       </main>
     );
-  if (course.price_cents <= 0)
-    return (
-      <main className="shop">
-        <p>
-          <a href={`/courses/${course.id}`}>← Back to the course</a>
-        </p>
-        <h1>Enroll</h1>
-        <div className="checkout-grid">
-          <section className="checkout-course" aria-label="Course">
-            <CourseThumb courseId={course.id} title={course.title} />
-            <h2>{course.title}</h2>
-            <p className="lead">{course.description}</p>
-            {course.highlights.length > 0 && (
-              <ul className="tick-list">
-                {course.highlights.map((h) => (
-                  <li key={h}>{h.replace(/^Lesson \d+:\s*/, "")}</li>
-                ))}
-              </ul>
-            )}
-          </section>
-          <section className="card order-box" aria-label="Enrollment summary">
-            <h2>You pay</h2>
-            <dl className="order-lines">
-              <div className="total">
-                <dt>You pay</dt>
-                <dd>
-                  <span className="free-tag">Free</span>
-                </dd>
-              </div>
-            </dl>
-            <p className="muted small">
-              No payment is needed. Updates are included.
-            </p>
-            <FreeEnrollButton courseId={course.id} signedIn />
-          </section>
-        </div>
-      </main>
-    );
 
-  const price = formatMoney(course.price_cents, course.currency);
+  const price = formatMoney(plan.priceCents, plan.currency);
 
   async function pay() {
-    if (!course || !session) return;
+    if (!plan || !session) return;
     setBusy(true);
     setError(null);
     try {
       // Say which price is on the screen. If it changed meanwhile, the server refuses instead of charging another amount.
-      const order = await createOrder(course.id, {
-        amount: course.price_cents,
-        currency: course.currency,
+      const order = await createOrder(plan.id, {
+        amount: plan.priceCents,
+        currency: plan.currency,
       });
       if (!(await loadRazorpay()) || !window.Razorpay)
         throw new Error(
@@ -172,7 +145,7 @@ export default function Checkout({
         amount: order.amount,
         currency: order.currency,
         name: SITE_NAME,
-        description: order.courseTitle,
+        description: `${order.planName} plan`,
         prefill: { email: order.email },
         theme: { color: "#22c55e" },
         // Razorpay says "paid". We do not believe the browser: the server checks the signature and asks Razorpay.
@@ -181,13 +154,13 @@ export default function Checkout({
           verifyPayment(r)
             .then((v) => {
               window.location.assign(
-                `/payment/success?course=${encodeURIComponent(v.courseId)}${v.status === "pending" ? "&pending=1" : ""}`,
+                `/payment/success?plan=${encodeURIComponent(v.planId)}${v.status === "pending" ? "&pending=1" : ""}`,
               );
             })
             .catch((e: Error) => {
               setBusy(false);
               setError(
-                `${e.message} If money was taken from your account, your course opens by itself in a few minutes. Check My purchases, or write to us.`,
+                `${e.message} If money was taken from your account, your plan opens by itself in a few minutes. Check My purchases, or write to us.`,
               );
             });
         },
@@ -209,41 +182,47 @@ export default function Checkout({
       setError(message);
       setBusy(false);
       // The price changed while this page was open: show the new price, so the next click pays what is on screen.
-      if (/price changed/i.test(message))
-        getCourseDetail(id).then(setCourse, () => undefined);
+      if (/price changed/i.test(message)) void load();
     }
   }
 
   return (
     <main className="shop">
       <p>
-        <a href={`/courses/${course.id}`}>← Back to the course</a>
+        <a href="/pricing">← Back to the plans</a>
       </p>
       <h1>Checkout</h1>
       <div className="checkout-grid">
-        <section className="checkout-course" aria-label="Course">
-          <CourseThumb courseId={course.id} title={course.title} />
-          <h2>{course.title}</h2>
-          <p className="lead">{course.description}</p>
-          {course.highlights.length > 0 && (
+        <section className="checkout-course" aria-label="Plan">
+          <h2>{plan.name}</h2>
+          {plan.features.length > 0 && (
             <ul className="tick-list">
-              {course.highlights.map((h) => (
-                <li key={h}>{h.replace(/^Lesson \d+:\s*/, "")}</li>
+              {plan.features.map((f) => (
+                <li key={f}>{f}</li>
               ))}
             </ul>
           )}
+          <h3 className="plan-sub">
+            {plan.courses.length === 1
+              ? "Includes 1 course"
+              : `Includes ${plan.courses.length} courses`}
+          </h3>
+          <ul className="plan-courses-list">
+            {plan.courses.map((c) => (
+              <li key={c.id}>{c.title}</li>
+            ))}
+          </ul>
         </section>
         <section className="card order-box" aria-label="Order summary">
           <h2>Order summary</h2>
           <dl className="order-lines">
             <div>
-              <dt>
-                Price
-                {course.price_country
-                  ? ` for ${countryName(course.price_country)}`
-                  : ""}
-              </dt>
+              <dt>{plan.name} plan</dt>
               <dd>{price}</dd>
+            </div>
+            <div>
+              <dt>Access for</dt>
+              <dd>{periodLong(plan.durationMonths)}</dd>
             </div>
             <div>
               <dt>GST</dt>
@@ -293,7 +272,7 @@ export default function Checkout({
           </button>
           <p className="muted small">
             Secure payment by Razorpay: cards, UPI and net banking. We never see
-            your card details.
+            your card details. The plan does not renew by itself.
           </p>
         </section>
       </div>

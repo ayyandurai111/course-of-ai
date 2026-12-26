@@ -1,0 +1,510 @@
+{
+  "t": "Production",
+  "sub": "Make the agent safe to run for other people while nobody is watching.",
+  "min": 7,
+  "ml": [
+    "Queue",
+    "Saved",
+    "Cost"
+  ],
+  "N": {
+    "q": [
+      75,
+      70,
+      "d",
+      "Job queue",
+      "yel"
+    ],
+    "w": [
+      290,
+      70,
+      "m",
+      "Worker",
+      "pur"
+    ],
+    "c": [
+      505,
+      70,
+      "o",
+      "Checkpoint",
+      "org"
+    ],
+    "b": [
+      290,
+      250,
+      "timer",
+      "Token budget",
+      "blue"
+    ],
+    "r": [
+      505,
+      250,
+      "trophy",
+      "Result",
+      "acc2"
+    ]
+  },
+  "E": {
+    "e1": [
+      "q",
+      "w"
+    ],
+    "e2": [
+      "w",
+      "c"
+    ],
+    "e3": [
+      "c",
+      "r"
+    ],
+    "e4": [
+      "w",
+      "b"
+    ]
+  },
+  "S": [
+    {
+      "t": "It works on my laptop",
+      "p": "Built for one person at a keyboard, it meets a crowd.",
+      "on": [
+        "q"
+      ],
+      "ed": [],
+      "pk": [
+        "q",
+        "q"
+      ],
+      "bub": [
+        "q",
+        "Nobody is watching",
+        "bad"
+      ],
+      "m": [
+        "Crowd",
+        "None",
+        "Unbounded"
+      ],
+      "src": "Her harness was built for one person at a keyboard, and now nobody is watching",
+      "d": "She puts her agent on a server so her team can use it. In the first week, two people start long jobs at once and the provider refuses some requests. One job crashes at step thirty and loses its work. A retry sends the same message to a customer twice. And the bill comes in at ten times what she planned.",
+      "dsrc": [
+        "Two people start long jobs at the same time, and the provider starts refusing some requests because there are too many.",
+        "One job crashes at step thirty and loses all its work. A retry sends the same message to a customer twice.",
+        "And the bill comes in at ten times what she planned."
+      ],
+      "deep": [
+        {
+          "h": "The first week",
+          "li": [
+            "A job crashes and loses all its work.",
+            "A retry sends a customer the same message twice.",
+            "The bill is ten times the plan."
+          ],
+          "src": [
+            "In the first week, four things happen",
+            "A retry sends the same message to a customer twice"
+          ]
+        },
+        {
+          "h": "Five things change",
+          "li": [
+            "Failures become normal.",
+            "Jobs get long and must survive crashes.",
+            "Many people use the agent.",
+            "Costs add up unseen.",
+            "No person is there to click allow."
+          ],
+          "src": [
+            "Five things change when nobody is watching"
+          ]
+        },
+        {
+          "h": "Show people progress",
+          "p": "A blank screen looks broken. Show progress, let people cancel, explain approvals in plain words and keep the trace.",
+          "src": [
+            "Show progress",
+            "explain approvals in plain words, not raw JSON"
+          ]
+        },
+        {
+          "h": "Run it on a server",
+          "p": "The Dockerfile builds a small image and starts the worker. var/ is a volume so results and checkpoints survive restarts. The key is passed at run time.",
+          "src": [
+            "Your key is passed at run time and is never baked into the image"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Queue the work",
+      "p": "A queue turns a burst into an orderly line.",
+      "on": [
+        "q",
+        "w"
+      ],
+      "ed": [
+        "e1"
+      ],
+      "pk": [
+        "q",
+        "w"
+      ],
+      "bub": [
+        "w",
+        "Runs up to two at once",
+        "good"
+      ],
+      "m": [
+        "Ordered",
+        "None",
+        "Unbounded"
+      ],
+      "src": "You need a queue, so a burst of work does not turn into a burst of failed requests",
+      "d": "You need a queue, so a burst of work does not turn into a burst of failed requests. You also need a limit on how many jobs run at once, to stay under rate limits.",
+      "dsrc": [
+        "You need a queue, so a burst of work does not turn into a burst of failed requests",
+        "a limit on how many jobs run at once, to stay under rate limits"
+      ],
+      "deep": [
+        {
+          "h": "The queue",
+          "p": "You need a queue, a limit on jobs running at once, and separate files, notes and traces for each user.",
+          "src": [
+            "a limit on how many jobs run at once, to stay under rate limits",
+            "each user's files, notes and traces kept apart"
+          ]
+        },
+        {
+          "h": "The worker",
+          "p": "A worker is a program that does jobs while nobody watches. It looks for job files in a folder, runs a small number of them at the same time, and writes one result file for each job. Limiting how many run at once matters, because every running agent uses model calls that cost money and may hit the provider's rate limits.",
+          "code": "from concurrent.futures import ThreadPoolExecutor\n\ndef run_job(path):\n    job = json.loads(path.read_text())\n    result = run_agent(job[\"goal\"])\n    (RESULTS / path.name).write_text(json.dumps({\"result\": result}))\n\nwith ThreadPoolExecutor(max_workers=2) as pool:      # at most two at once\n    pool.map(run_job, sorted(JOBS.glob(\"*.json\")))",
+          "after": "Keep the code that does the work in a module, and the command that starts it as a thin script. The same module can then be tested, run from a schedule, or put behind a web service later. A job that fails should write a result that says so, instead of vanishing."
+        },
+        {
+          "h": "Two kinds of error",
+          "li": [
+            "429: your account hit a limit. Wait for the time the server gives.",
+            "5xx: the provider has a problem. Back off and try later.",
+            "A 429 with no retry-after that keeps coming: stop and tell someone."
+          ],
+          "src": [
+            "For a 429, wait for the time the server gives you",
+            "stop retrying and tell someone"
+          ]
+        },
+        {
+          "h": "Retry traps",
+          "li": [
+            "Retries multiply when your code and the package both retry.",
+            "They add up in waiting time.",
+            "They can repeat an action."
+          ],
+          "src": [
+            "Retries have three traps"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Save a checkpoint",
+      "p": "After every step the messages list goes to a file.",
+      "on": [
+        "w",
+        "c"
+      ],
+      "ed": [
+        "e2"
+      ],
+      "pk": [
+        "w",
+        "c"
+      ],
+      "bub": [
+        "c",
+        "Step saved to a file",
+        "good"
+      ],
+      "m": [
+        "Ordered",
+        "Saved",
+        "Unbounded"
+      ],
+      "src": "after every step, save the messages list to a file",
+      "d": "A long job will sometimes die. The answer is a checkpoint: after every step, save the messages list to a file. Write the new file in one move so a crash mid-write cannot leave half a file.",
+      "dsrc": [
+        "The answer is a checkpoint: after every step, save the messages list to a file.",
+        "Write the new file in one move so a crash mid-write cannot leave half a file."
+      ],
+      "deep": [
+        {
+          "h": "Why checkpoint",
+          "p": "If messages live only in memory, a crash loses every step and you pay for them again.",
+          "src": [
+            "If the messages list lives only in memory, all thirty steps are lost and you pay for them again"
+          ]
+        },
+        {
+          "h": "How a checkpoint is saved",
+          "p": "A checkpoint is the messages list of one run, saved under the run's id after every step. Because the messages list is the agent's whole memory for a run, saving it is enough to continue later.",
+          "code": "def save(run_id, messages):\n    Path(f\"var/runs/{run_id}.json\").write_text(json.dumps(messages))\n\ndef load(run_id):\n    p = Path(f\"var/runs/{run_id}.json\")\n    return json.loads(p.read_text()) if p.exists() else None\n\n# at the start of a run\nmessages = load(run_id) or [{\"role\": \"user\", \"content\": goal}]",
+          "after": "If the machine restarts in the middle of a job, the worker loads the saved messages and carries on from the last completed step, instead of paying for everything again. One rule: write the file completely before you replace the old one, for example by writing to a temporary name and renaming it, so a crash cannot leave half a file."
+        },
+        {
+          "h": "Where to look",
+          "p": "While a job runs its checkpoint is in var/runs/, and it is removed when the job finishes. Results go to var/results/.",
+          "src": [
+            "its checkpoint lives in var/runs/ and is removed when the job finishes"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Crash, then continue",
+      "p": "Restart with the same id, load the file, carry on.",
+      "on": [
+        "c",
+        "r"
+      ],
+      "ed": [
+        "e3"
+      ],
+      "pk": [
+        "c",
+        "r"
+      ],
+      "bub": [
+        "r",
+        "Resumes, not from step one",
+        "good"
+      ],
+      "m": [
+        "Ordered",
+        "Resumed",
+        "Unbounded"
+      ],
+      "src": "If the job stops, start it again with the same id, load the file, and continue",
+      "d": "If the job stops, start it again with the same id, load the file, and continue. A crash can happen after a tool ran but before the checkpoint was saved, so the tool may run again after the restart.",
+      "dsrc": [
+        "If the job stops, start it again with the same id, load the file, and continue.",
+        "a crash can happen after a tool ran but before the checkpoint was saved, so the tool may run again after the restart"
+      ],
+      "deep": [
+        {
+          "h": "Resume",
+          "p": "Start a task with several steps, press Ctrl+C, and start again. Does it continue or begin at step one?",
+          "src": [
+            "Does the job continue, or start from step one?"
+          ]
+        },
+        {
+          "h": "At least once",
+          "p": "A crash can come after a tool ran but before saving. The tool may run again, so checkpoints give at least once, not exactly once.",
+          "src": [
+            "so the tool may run again after the restart"
+          ]
+        },
+        {
+          "h": "A wrong model name",
+          "p": "A job with an unknown model should fail with a clear message and not retry forever.",
+          "src": [
+            "with a clear message, and not retry forever"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Give every run a budget",
+      "p": "Stop when it has read too many tokens.",
+      "on": [
+        "w",
+        "b"
+      ],
+      "ed": [
+        "e4"
+      ],
+      "pk": [
+        "w",
+        "b"
+      ],
+      "bub": [
+        "b",
+        "Caps a runaway bill",
+        "good"
+      ],
+      "m": [
+        "Ordered",
+        "Resumed",
+        "Capped"
+      ],
+      "src": "Give every run a budget and stop it when it has read too many tokens",
+      "d": "Give every run a budget and stop it when it has read too many tokens. Use the cheapest setup that works, such as a smaller model for simple steps like helper tasks.",
+      "dsrc": [
+        "Give every run a budget and stop it when it has read too many tokens.",
+        "a smaller model for simple steps such as helper tasks"
+      ],
+      "deep": [
+        {
+          "h": "Cost control",
+          "li": [
+            "Give each run a token budget.",
+            "Send work that can wait to a batch service, if there is one.",
+            "A free tier still needs a budget because of rate limits."
+          ],
+          "src": [
+            "Cost is a design choice",
+            "With a free tier the price is zero, but a budget still matters"
+          ]
+        },
+        {
+          "h": "Watch and learn",
+          "p": "Watch cost, steps, errors and time for every run. Read a few traces each week and turn failures into tests.",
+          "src": [
+            "cost, steps, errors and time"
+          ]
+        },
+        {
+          "h": "Models change",
+          "p": "Providers retire models. Keep the name in configuration, note the retirement date, test each new model and roll out slowly with a way back.",
+          "src": [
+            "Treat the model like any dependency"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Safe to repeat",
+      "p": "The same call twice must have the same effect as once.",
+      "on": [
+        "w"
+      ],
+      "ed": [],
+      "pk": [
+        "w",
+        "w"
+      ],
+      "bub": [
+        "w",
+        "Send once, even if retried",
+        "good"
+      ],
+      "m": [
+        "Ordered",
+        "Resumed",
+        "Capped"
+      ],
+      "src": "make your tools safe to repeat",
+      "d": "Make your tools safe to repeat, meaning the same call twice has the same effect as once. Reading a file is safe to repeat. Sending a message is not, unless you give it a unique key and check the key first.",
+      "dsrc": [
+        "make your tools safe to repeat, meaning the same call twice has the same effect as once",
+        "Reading a file is safe to repeat.",
+        "unless you give it a unique key and check the key first"
+      ],
+      "deep": [
+        {
+          "h": "Before you ship",
+          "li": [
+            "Tools are safe to repeat.",
+            "Every run has a step limit, budget and timeout.",
+            "Retries are set in one place.",
+            "Long jobs resume, and users are kept apart.",
+            "Risky actions are denied or approved.",
+            "Every run leaves a trace, and tests run before changes.",
+            "Only approved skills load, hard rules are hooks and answers are checked."
+          ],
+          "src": [
+            "Use this list before you let other people use an agent",
+            "Rules that must always hold are hooks, not lines in the prompt"
+          ]
+        },
+        {
+          "h": "Where this is going",
+          "p": "Standards are moving to neutral homes. Models improve, so expect to delete code too. Deciding what the model sees and may do stays hard.",
+          "src": [
+            "So expect to delete code, not only add it",
+            "no model release removes them"
+          ]
+        },
+        {
+          "h": "Your next step",
+          "p": "Build an agent for a job that matters to you. Start simple, add parts when a real failure shows the need, and read your traces.",
+          "src": [
+            "add a part only when a real failure shows you need it"
+          ]
+        }
+      ]
+    }
+  ],
+  "learn": [
+    "Queue the work and cap cost",
+    "Checkpoint so a crash does not lose the job",
+    "Make tools safe to repeat"
+  ],
+  "Q": [
+    {
+      "q": "A job dies at step thirty. What saves the work?",
+      "o": [
+        "A checkpoint after every step",
+        "A longer timeout",
+        "A bigger model"
+      ],
+      "ok": 0,
+      "why": "Right. Restart with the same id and load the saved list."
+    },
+    {
+      "q": "A retry sent a customer the same message twice. What is the fix?",
+      "o": [
+        "Make the tool safe to repeat",
+        "Remove all retries",
+        "Use a free model"
+      ],
+      "ok": 0,
+      "why": "Right. The same call twice must have the same effect as once."
+    },
+    {
+      "q": "Which four numbers should you watch for every run?",
+      "o": [
+        "Models, prompts, tools and notes",
+        "Cost, steps, errors and time",
+        "Users, queues, files and keys"
+      ],
+      "ok": 1,
+      "why": "Right. Watch cost, steps, errors and time for every run."
+    },
+    {
+      "q": "What is a rolling alias?",
+      "o": [
+        "A model name that moves to the newest version",
+        "One exact model that will never change",
+        "A kind of checkpoint"
+      ],
+      "ok": 0,
+      "why": "Right. It moves to the newest version and can change your agent's behavior with no change in your code."
+    }
+  ],
+  "terms": [
+    {
+      "w": "Queue",
+      "d": "A line that turns a burst of work into an orderly flow, so it does not become a burst of failed requests.",
+      "src": "You need a queue, so a burst of work does not turn into a burst of failed requests"
+    },
+    {
+      "w": "Checkpoint",
+      "d": "After every step, the messages list is saved to a file, so a stopped job can continue.",
+      "src": "after every step, save the messages list to a file"
+    },
+    {
+      "w": "Safe to repeat",
+      "d": "A tool where the same call twice has the same effect as once.",
+      "src": "make your tools safe to repeat, meaning the same call twice has the same effect as once"
+    },
+    {
+      "w": "Budget",
+      "d": "A limit per run. The run stops when it has read too many tokens.",
+      "src": "Give every run a budget and stop it when it has read too many tokens."
+    },
+    {
+      "w": "Rolling alias",
+      "d": "A model name that moves to the newest version and can change your agent's behavior with no change in your code.",
+      "src": "a rolling alias (moves to the newest version and can change your agent's behavior with no change in your code)"
+    }
+  ]
+}

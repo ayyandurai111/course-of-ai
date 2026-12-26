@@ -42,11 +42,18 @@ export function safeRedirect(value: unknown): string | null {
   } catch {
     return null;
   }
-  if (BLOCKED.has(url.protocol) || BLOCKED_PREFIX.some((p) => url.protocol.startsWith(p))) return null;
+  if (
+    BLOCKED.has(url.protocol) ||
+    BLOCKED_PREFIX.some((p) => url.protocol.startsWith(p))
+  )
+    return null;
   // "https://trusted.com@evil.com" is a classic way to make a bad address look good.
   if (url.username || url.password) return null;
   if (url.protocol === "http:") {
-    const local = url.hostname === "localhost" || url.hostname === "127.0.0.1" || url.hostname === "[::1]";
+    const local =
+      url.hostname === "localhost" ||
+      url.hostname === "127.0.0.1" ||
+      url.hostname === "[::1]";
     return local ? url.href : null;
   }
   return url.href;

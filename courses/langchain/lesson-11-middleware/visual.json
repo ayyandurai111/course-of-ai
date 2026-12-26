@@ -1,0 +1,351 @@
+{
+  "t": "Middleware",
+  "sub": "Your code around the agent loop.",
+  "min": 6,
+  "ml": [
+    "Step",
+    "At",
+    "Status"
+  ],
+  "N": {
+    "a": [
+      80,
+      80,
+      "q",
+      "Request",
+      "blue"
+    ],
+    "b": [
+      300,
+      80,
+      "g",
+      "Before hook",
+      "pur"
+    ],
+    "c": [
+      520,
+      80,
+      "o",
+      "Wrap hook",
+      "org"
+    ],
+    "d": [
+      300,
+      250,
+      "m",
+      "Model",
+      "acc2"
+    ]
+  },
+  "E": {
+    "e1": [
+      "a",
+      "b"
+    ],
+    "e2": [
+      "b",
+      "c"
+    ],
+    "e3": [
+      "c",
+      "d"
+    ]
+  },
+  "S": [
+    {
+      "t": "Run a node hook",
+      "p": "It runs at one moment and may update state.",
+      "on": [
+        "a",
+        "b"
+      ],
+      "ed": [
+        "e1"
+      ],
+      "pk": [
+        "a",
+        "b"
+      ],
+      "bub": [
+        "b",
+        "before_model",
+        ""
+      ],
+      "m": [
+        "Run a node hook",
+        "Before hook",
+        "Running"
+      ],
+      "src": "**Node hooks** run at one moment",
+      "d": "Node hooks run at one moment, one after another. before_agent and after_agent run once per run, and before_model and after_model run around every model call. A node hook returns None or a dictionary that updates the state.",
+      "dsrc": [
+        "Node hooks run at one moment, one after another:",
+        "It returns None (change nothing) or a dictionary that updates the state."
+      ],
+      "deep": [
+        {
+          "h": "What middleware solves",
+          "p": "A developer wants to log model calls, time tools and add the date to the prompt. Editing the loop for each is painful. Middleware runs around the steps and leaves the loop alone.",
+          "src": [
+            "without changing the loop itself"
+          ]
+        },
+        {
+          "h": "Four node hooks",
+          "li": [
+            "before_agent: once at the start",
+            "before_model: before every model call",
+            "after_model: after every model call",
+            "after_agent: once at the end"
+          ],
+          "src": [
+            "Once, when the run starts",
+            "Once, when the run ends"
+          ]
+        },
+        {
+          "h": "Hooks sit on the loop",
+          "p": "The loop calls the model, runs tools and repeats. Middleware has hooks at each point of it.",
+          "src": [
+            "Middleware has hooks at each point of that loop"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Enter the wrap",
+      "p": "A wrap hook surrounds one call.",
+      "on": [
+        "b",
+        "c"
+      ],
+      "ed": [
+        "e2"
+      ],
+      "pk": [
+        "b",
+        "c"
+      ],
+      "bub": [
+        "c",
+        "Wrapping",
+        ""
+      ],
+      "m": [
+        "Enter the wrap",
+        "Wrap hook",
+        "Running"
+      ],
+      "src": "**Wrap hooks** surround one call",
+      "d": "Wrap hooks surround one call, and they control it. wrap_model_call surrounds each model call, and wrap_tool_call surrounds each tool call.",
+      "dsrc": [
+        "Wrap hooks surround one call, and they control it:",
+        "Each model call",
+        "Each tool call"
+      ],
+      "deep": [
+        {
+          "h": "The tool request",
+          "p": "In wrap_tool_call, request.tool_call is a dictionary with name, args and id, so you can see which tool is asked for.",
+          "src": [
+            "is the model's request"
+          ]
+        },
+        {
+          "h": "Decorators",
+          "p": "The quickest way is a decorator on a plain function, from langchain.agents.middleware.",
+          "src": [
+            "The quickest way is a decorator on a plain function"
+          ]
+        },
+        {
+          "h": "A dynamic prompt",
+          "p": "With dynamic_prompt your function returns a string that becomes the system prompt for that call. Return the whole prompt. It can use fresh facts like the date or the user plan.",
+          "src": [
+            "The function must return the whole prompt"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Call the handler",
+      "p": "The handler runs the real thing.",
+      "on": [
+        "c",
+        "d"
+      ],
+      "ed": [
+        "e3"
+      ],
+      "pk": [
+        "c",
+        "d"
+      ],
+      "bub": [
+        "d",
+        "handler(request)",
+        ""
+      ],
+      "m": [
+        "Call the handler",
+        "Model",
+        "Running"
+      ],
+      "src": "runs the real thing",
+      "d": "A wrap hook gets a request and a handler. Calling the handler runs the real thing: the model, the tool, or the next middleware. Because you decide whether and how to call it, a wrap hook can retry, skip, change the request, time it, or catch an error.",
+      "dsrc": [
+        "Calling handler(request) runs the real thing (the model, the tool, or the next middleware).",
+        "a wrap hook can retry, skip, change the request, time it, or catch an error"
+      ],
+      "deep": [
+        {
+          "h": "Use a class",
+          "p": "When one middleware needs several hooks or settings, subclass AgentMiddleware. Names must be unique, so two copies need different names.",
+          "src": [
+            "The agent refuses two middleware with the same name"
+          ]
+        },
+        {
+          "h": "Good habits",
+          "li": [
+            "One job for each middleware",
+            "Catch your own errors so it never crashes the agent",
+            "Test the plain logic in plain functions"
+          ],
+          "src": [
+            "Keep each middleware small and about one job"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Order matters",
+      "p": "The first in the list is outermost.",
+      "on": [
+        "c"
+      ],
+      "ed": [],
+      "pk": [
+        "c",
+        "c"
+      ],
+      "bub": [
+        "c",
+        "Check the order",
+        "bad"
+      ],
+      "m": [
+        "Order matters",
+        "Wrap hook",
+        "Watch out"
+      ],
+      "src": "The first in the list is the outermost",
+      "d": "With a list of middleware, before hooks run first to last, after hooks run last to first, and wrap hooks nest. The first in the list is the outermost.",
+      "dsrc": [
+        "before_* hooks run first to last",
+        "after_* hooks run last to first",
+        "The first in the list is the outermost."
+      ],
+      "deep": [
+        {
+          "h": "The order rules",
+          "p": "For a list A, B, C:",
+          "li": [
+            "wrap hooks nest, so A wraps B and B wraps C"
+          ],
+          "src": [
+            "hooks run **last to first**"
+          ]
+        },
+        {
+          "h": "Why it matters",
+          "p": "Later, a retry must be inside a fallback, and a filter must run before a tool.",
+          "src": [
+            "a retry must be inside a fallback, a filter must run before a tool"
+          ]
+        },
+        {
+          "h": "Try it",
+          "li": [
+            "Run with the order flag and compare with your guess",
+            "Put the same logger in the list twice and read the error",
+            "Add an instruction to answer in French to the dated prompt"
+          ],
+          "src": [
+            "compare the printed order with your guess",
+            "The loop did not change, only a hook did"
+          ]
+        }
+      ]
+    }
+  ],
+  "learn": [
+    "Run a node hook",
+    "Enter the wrap",
+    "Call the handler"
+  ],
+  "Q": [
+    {
+      "q": "In which order do after hooks run?",
+      "o": [
+        "Last to first",
+        "First to last",
+        "At random"
+      ],
+      "ok": 0,
+      "why": "Right. Last to first."
+    },
+    {
+      "q": "What can a wrap hook do?",
+      "o": [
+        "Change your API key",
+        "Install packages",
+        "Retry or skip a call"
+      ],
+      "ok": 2,
+      "why": "Right. Retry or skip a call."
+    },
+    {
+      "q": "Which wrap hook is outermost?",
+      "o": [
+        "The last in the list",
+        "The first in the list",
+        "They run side by side"
+      ],
+      "ok": 1,
+      "why": "Right. The first in the list is the outermost."
+    },
+    {
+      "q": "Which hook runs once when the run ends?",
+      "o": [
+        "before_model",
+        "wrap_tool_call",
+        "after_agent"
+      ],
+      "ok": 2,
+      "why": "Right. after_agent runs once, when the run ends."
+    }
+  ],
+  "terms": [
+    {
+      "w": "Middleware",
+      "d": "Code that runs around the steps of the loop, without changing the loop itself.",
+      "src": "It is code that runs around the steps of the loop, without changing the loop itself."
+    },
+    {
+      "w": "Node hook",
+      "d": "A hook that runs at one moment, such as before every model call.",
+      "src": "Node hooks run at one moment"
+    },
+    {
+      "w": "Wrap hook",
+      "d": "A hook that surrounds one call, and controls it through a handler.",
+      "src": "Wrap hooks surround one call, and they control it:"
+    },
+    {
+      "w": "dynamic_prompt",
+      "d": "A function that returns a string, which becomes the system prompt for that model call.",
+      "src": "which becomes the system prompt for that model call"
+    }
+  ]
+}

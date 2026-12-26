@@ -1,0 +1,620 @@
+{
+ "t": "Activation Functions and the Forward Pass",
+ "sub": "How an input becomes an output",
+ "min": 12,
+ "learn": [
+  "ReLU",
+  "Sigmoid",
+  "Forward pass"
+ ],
+ "ml": [
+  "Input",
+  "Hidden",
+  "Output"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "q",
+   "Bend",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "m",
+   "Functions",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "a",
+   "Forward",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "cross",
+   "Problems",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "star",
+   "Used",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "a",
+   "Calculate",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "Why a bend is needed",
+   "p": "If layers only multiply and add, many layers collapse into one straight relation.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Without it: only straight",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "If layers only multiply and add, many layers collapse into one straight relation.",
+   "viz": {
+    "k": "scatter",
+    "xl": "z",
+    "yl": "output",
+    "x": [
+     -3,
+     3
+    ],
+    "y": [
+     -0.5,
+     3
+    ],
+    "pts": [
+     [
+      -2,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    "lines": [
+     {
+      "p": [
+       [
+        -3,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        3,
+        3
+       ]
+      ],
+      "c": "good"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Why a bend is needed",
+     "p": "If layers only multiply and add, many layers collapse into one straight relation. An activation function adds a bend so the network can learn curves."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "ReLU, sigmoid and tanh",
+   "p": "ReLU keeps positive values and turns negative values into 0.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Three common shapes",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "ReLU keeps positive values and turns negative values into 0.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "ReLU",
+      "l": [
+       "max(0, z)"
+      ],
+      "a": "Hidden layers",
+      "c": "yel"
+     },
+     {
+      "h": "Sigmoid",
+      "l": [
+       "0 to 1"
+      ],
+      "a": "Yes or no output",
+      "c": "blue"
+     },
+     {
+      "h": "Tanh",
+      "l": [
+       "−1 to 1"
+      ],
+      "a": "Some recurrent nets",
+      "c": "org"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "ReLU, sigmoid and tanh",
+     "p": "ReLU keeps positive values and turns negative values into 0. Sigmoid squeezes a value into 0 to 1, and tanh into −1 to 1. ReLU and related functions are the usual choice in hidden layers."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "The forward pass",
+   "p": "The forward pass sends the input through each layer in order until the output.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Input to output",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "The forward pass sends the input through each layer in order until the output.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "input (1, 2)",
+     "weighted sums",
+     "ReLU",
+     "output 3"
+    ]
+   },
+   "deep": [
+    {
+     "h": "The forward pass",
+     "p": "The forward pass sends the input through each layer in order until the output. Our input is (1, 2) and there are two hidden neurons and one output neuron."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "Dead and saturated units",
+   "p": "A ReLU neuron that is always negative gives 0 and stops learning.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "Dead or flat units",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A ReLU neuron that is always negative gives 0 and stops learning.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Dead ReLU",
+      "l": [
+       "Always 0"
+      ],
+      "a": "Check learning rate",
+      "c": "yel"
+     },
+     {
+      "h": "Flat sigmoid",
+      "l": [
+       "Large |z|"
+      ],
+      "a": "Weak gradient",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Dead and saturated units",
+     "p": "A ReLU neuron that is always negative gives 0 and stops learning. Sigmoid and tanh become flat for large values, which makes gradients small."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "Every prediction a trained network makes is one forward pass.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "Every prediction",
+    ""
+   ],
+   "m": [
+    "(1, 2)",
+    "(0, 0.5)",
+    "3"
+   ],
+   "src": "Every prediction a trained network makes is one forward pass.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "New input",
+     "Forward pass",
+     "Prediction"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "Every prediction a trained network makes is one forward pass."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Hidden layer",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "(1, 2)",
+    "(0, 0.5)",
+    "3"
+   ],
+   "src": "Neuron 1: 1 × 1 + (−1) × 2 + 0 = −1",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Hidden",
+      "cols": [
+       "neuron",
+       "z",
+       "ReLU"
+      ],
+      "rows": [
+       [
+        1,
+        -1,
+        0
+       ],
+       [
+        2,
+        0.5,
+        0.5
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Hidden layer",
+     "li": [
+      "Neuron 1: 1 × 1 + (−1) × 2 + 0 = −1",
+      "Neuron 2: 0.5 × 1 + 0.5 × 2 − 1 = 0.5",
+      "ReLU gives (0, 0.5)"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Output neuron",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "(1, 2)",
+    "(0, 0.5)",
+    "3"
+   ],
+   "src": "Output weights are 2 and 4, bias 1",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Output",
+      "cols": [
+       "part",
+       "value"
+      ],
+      "rows": [
+       [
+        "2 × 0",
+        0
+       ],
+       [
+        "4 × 0.5",
+        2
+       ],
+       [
+        "bias",
+        1
+       ],
+       [
+        "total",
+        3
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Output neuron",
+     "li": [
+      "Output weights are 2 and 4, bias 1",
+      "2 × 0 + 4 × 0.5 + 1 = 3",
+      "As a probability, sigmoid(3) = 0.953"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The formula",
+   "p": "Multiply the weights by the input, add the bias, then turn negatives into 0.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "One line, same steps",
+    ""
+   ],
+   "m": [
+    "(1, 2)",
+    "(0, 0.5)",
+    "3"
+   ],
+   "src": "h = ReLU(W x + b).",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "h",
+      "rhs": "ReLU(W x + b)"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "h = hidden values. (0, 0.5).",
+      "ReLU = rectified linear unit. max(0, z).",
+      "W = weight matrix. Rows (1, −1) and (0.5, 0.5).",
+      "x = input. (1, 2).",
+      "b = bias. (0, −1)."
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Multiply the weights by the input, add the bias, then turn negatives into 0."
+    }
+   ]
+  },
+  {
+   "t": "Formula explanation",
+   "p": "One line for each symbol, with the lesson numbers.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Open each symbol",
+    ""
+   ],
+   "m": [
+    "(1, 2)",
+    "(0, 0.5)",
+    "3"
+   ],
+   "src": "h = hidden values.",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "h",
+      "n": "hidden values",
+      "d": "The outputs of the hidden layer. Here h = (0, 0.5)"
+     },
+     {
+      "s": "ReLU",
+      "n": "rectified linear unit",
+      "r": "re-loo",
+      "d": "An activation: keep positive numbers and turn negative numbers into 0, max(0, z). ReLU(−1) = 0 and ReLU(0.5) = 0.5. It is what lets a network learn curves and not only straight lines"
+     },
+     {
+      "s": "W",
+      "n": "weight matrix",
+      "d": "One row of weights for each neuron. Here the rows are (1, −1) and (0.5, 0.5)"
+     },
+     {
+      "s": "x",
+      "n": "input",
+      "d": "The numbers fed into the layer. Here x = (1, 2)"
+     },
+     {
+      "s": "b",
+      "n": "bias",
+      "d": "One constant per neuron. Here b = (0, −1)"
+     },
+     {
+      "s": "W x + b",
+      "n": "pre-activation",
+      "d": "The weighted sum before ReLU. Neuron 1: 1 × 1 + (−1) × 2 + 0 = −1. Neuron 2: 0.5 × 1 + 0.5 × 2 − 1 = 0.5"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "h = hidden values. The outputs of the hidden layer. Here h = (0, 0.5)",
+      "ReLU = rectified linear unit (read as: re-loo). An activation: keep positive numbers and turn negative numbers into 0, max(0, z). ReLU(−1) = 0 and ReLU(0.5) = 0.5. It is what lets a network learn curves and not only straight lines",
+      "W = weight matrix. One row of weights for each neuron. Here the rows are (1, −1) and (0.5, 0.5)",
+      "x = input. The numbers fed into the layer. Here x = (1, 2)",
+      "b = bias. One constant per neuron. Here b = (0, −1)",
+      "W x + b = pre-activation. The weighted sum before ReLU. Neuron 1: 1 × 1 + (−1) × 2 + 0 = −1. Neuron 2: 0.5 × 1 + 0.5 × 2 − 1 = 0.5"
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Multiply the weights by the input, add the bias, then turn negatives into 0."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "ReLU(−4) is",
+   "o": [
+    "0",
+    "−4",
+    "1",
+    "4"
+   ],
+   "ok": 0,
+   "why": "Negative values become 0."
+  },
+  {
+   "q": "Why are activations needed?",
+   "o": [
+    "To save memory",
+    "So the network can learn curves",
+    "To remove weights",
+    "To load data"
+   ],
+   "ok": 1,
+   "why": "They make it non-linear."
+  },
+  {
+   "q": "Which maps to 0 to 1?",
+   "o": [
+    "None",
+    "ReLU",
+    "Sigmoid",
+    "Tanh"
+   ],
+   "ok": 2,
+   "why": "Sigmoid gives 0 to 1."
+  }
+ ]
+}

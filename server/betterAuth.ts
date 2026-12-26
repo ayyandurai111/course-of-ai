@@ -2,7 +2,8 @@
 // No Supabase, no third-party sign-in server.
 //
 // Two doors, two kinds of credential:
-//   - The website: Better Auth sets a signed, HttpOnly session cookie after "Continue with Google".
+//   - The website: Better Auth sets a signed, HttpOnly session cookie after "Continue with Google" and removes it at
+//     sign-out. CHECKING that cookie on each request is not done here: server/session.ts reads D1 itself.
 //   - AI apps (Claude, Cursor...): our own OAuth 2.1 server (the Better Auth "mcp" plugin) hands them a signed
 //     JWT access token after the learner clicks Allow. It is checked here against our own public keys (JWKS).
 //
@@ -15,9 +16,15 @@ import { D1Dialect } from "kysely-d1";
 import type { Env } from "./env.ts";
 import { clientIp, jsonResponse } from "./http.ts";
 import { tooMany } from "./ratelimit.ts";
+import { SESSION_SECONDS, SESSION_UPDATE_AGE } from "./session.ts";
+import {
+  ALL_MCP_PATHS,
+  mcpPath,
+  mcpRoute,
+  DEFAULT_CATEGORY,
+} from "./categories.ts";
 
 export const AUTH_BASE_PATH = "/api/auth";
-export const MCP_PATH = "/mcp";
 /** How long an OAuth access token for an AI app lives (seconds). */
 export const ACCESS_TOKEN_SECONDS = 30 * 60;
 /** The page on the website that asks "Allow this app?". Better Auth sends the browser there. */
@@ -61,7 +68,11 @@ export function createAuth(env: Env, origin: string) {
     // every enrollment, payment and progress row keeps pointing at the same learner.
     user: {
       modelName: "users",
-      fields: { emailVerified: "email_verified", createdAt: "created_at", updatedAt: "updated_at" },
+      fields: {
+        emailVerified: "email_verified",
+        createdAt: "created_at",
+        updatedAt: "updated_at",
+      },
     },
     account: {
       // The first Google sign-in of a learner who already exists (same email) joins that learner.
@@ -73,8 +84,8 @@ export function createAuth(env: Env, origin: string) {
       encryptOAuthTokens: true,
     },
     session: {
-      expiresIn: 60 * 60 * 24 * 30,
-      updateAge: 60 * 60 * 24,
+      expiresIn: SESSION_SECONDS,
+      updateAge: SESSION_UPDATE_AGE,
       // Cookie caching would let a signed-out person stay signed in for a few minutes. We want sign-out at once.
       cookieCache: { enabled: false },
     },
@@ -95,7 +106,9 @@ export function createAuth(env: Env, origin: string) {
         create: {
           // The admin panel shows "last sign-in", so remember it on the learner.
           after: async (session) => {
-            await env.DB.prepare("UPDATE users SET last_sign_in_at = ? WHERE id = ?")
+            await env.DB.prepare(
+              "UPDATE users SET last_sign_in_at = ? WHERE id = ?",
+            )
               .bind(new Date().toISOString(), session.userId)
               .run();
           },
@@ -111,11 +124,20 @@ export function createAuth(env: Env, origin: string) {
       //      access tokens with this same issuer, so it must stay the library default (.../api/auth).
       //   3. personFromAccessToken below demands the `at+jwt` token type and a client_id, which only the
       //      OAuth server's access tokens carry.
-      jwt({ disableSettingJwtHeader: true, jwt: { audience: `${origin}${AUTH_BASE_PATH}/site-session` } }),
+      jwt({
+        disableSettingJwtHeader: true,
+        jwt: { audience: `${origin}${AUTH_BASE_PATH}/site-session` },
+      }),
       mcp({
         loginPage: LOGIN_PATH,
         consentPage: CONSENT_PATH,
-        resource: `${origin}${MCP_PATH}`,
+        // One OAuth resource per category MCP address (plus the old /mcp), so an app can ask for a token for the
+        // exact address it connects to (RFC 8707). Every address is also given to each newly registered app.
+        resource: `${origin}${mcpPath(DEFAULT_CATEGORY)}`,
+        resources: ALL_MCP_PATHS.map((path) => `${origin}${path}`),
+        clientRegistrationDefaultResources: ALL_MCP_PATHS.map(
+          (path) => `${origin}${path}`,
+        ),
         // AI apps register themselves (RFC 7591), which is how Claude Code and Cursor connect.
         // The learner still has to click Allow on our consent page for every app.
         allowDynamicClientRegistration: true,
@@ -132,27 +154,18 @@ export function createAuth(env: Env, origin: string) {
 
 export type Auth = ReturnType<typeof createAuth>;
 
-// One Better Auth object per site address and database, kept for the life of the isolate.
-const cache = new WeakMap<object, Map<string, Auth>>();
-
+// A new Better Auth object for every request. Never keep one between requests: it holds start-up promises that
+// belong to the request that made them, and Cloudflare throws "promise was created by a request that has since
+// ended" when a later request awaits one. Better Auth catches that itself inside sign-in and answers with an error,
+// so it cannot be repaired from outside. (Its rate-limit counts live at module level and are not lost.)
 export function getAuth(env: Env, origin: string): Auth {
-  let byOrigin = cache.get(env.DB as unknown as object);
-  if (!byOrigin) cache.set(env.DB as unknown as object, (byOrigin = new Map()));
-  let auth = byOrigin.get(origin);
-  if (!auth) byOrigin.set(origin, (auth = createAuth(env, origin)));
-  return auth;
-}
-
-/** Throw away a Better Auth object that stopped answering, so the next request builds a fresh one. */
-function dropAuth(env: Env, origin: string, auth: Auth) {
-  const byOrigin = cache.get(env.DB as unknown as object);
-  if (byOrigin?.get(origin) === auth) byOrigin.delete(origin);
+  return createAuth(env, origin);
 }
 
 // Cloudflare Workers quirk: a promise made while handling a request is tied to that request. If the browser
 // cancels the request (closes the tab, navigates away, aborts a fetch), that promise can stay "pending" forever.
 // Better Auth keeps some start-up promises on the cached auth object, so one cancelled request can leave EVERY
-// later /get-session on that isolate waiting with no answer (the 524 after ~2 minutes you saw).
+// later request on that isolate waiting with no answer (the 524 after ~2 minutes you saw).
 // Fix: never wait forever. If Better Auth does not answer in time, drop it, build a fresh one, and try again.
 export const HANG = Symbol("hang");
 //
@@ -162,9 +175,14 @@ export const HANG = Symbol("hang");
 // Cloudflare error 1101 on /api/auth/oauth2/authorize and on /.well-known/oauth-authorization-server. It is the
 // same problem as a hang, so it gets the same answer: drop the cached object, build a fresh one, try again.
 export const isStalePromiseError = (e: unknown): boolean =>
-  /promise was created by a request that has since ended/i.test(e instanceof Error ? e.message : String(e));
+  /promise was created by a request that has since ended/i.test(
+    e instanceof Error ? e.message : String(e),
+  );
 
-export async function raceHang<T>(promise: Promise<T>, ms: number): Promise<T | typeof HANG> {
+export async function raceHang<T>(
+  promise: Promise<T>,
+  ms: number,
+): Promise<T | typeof HANG> {
   let timer: ReturnType<typeof setTimeout> | undefined;
   const timeout = new Promise<typeof HANG>((resolve) => {
     timer = setTimeout(() => resolve(HANG), ms);
@@ -183,22 +201,24 @@ export async function raceHang<T>(promise: Promise<T>, ms: number): Promise<T | 
 // Better Auth finishes its own start-up lazily, on the first request. Pin that start-up to waitUntil, which keeps
 // running even if the browser cancels the request, so the start-up promise can always finish.
 const anchored = new WeakSet<object>();
-function anchorInit(auth: Auth, ctx?: { waitUntil(p: Promise<unknown>): void }) {
+function anchorInit(
+  auth: Auth,
+  ctx?: { waitUntil(p: Promise<unknown>): void },
+) {
   if (!ctx || anchored.has(auth)) return;
   anchored.add(auth);
   const ready = (auth as unknown as { $context?: Promise<unknown> }).$context;
-  if (ready) ctx.waitUntil(raceHang(ready, 10_000).then(() => undefined, () => undefined));
+  if (ready)
+    ctx.waitUntil(
+      raceHang(ready, 10_000).then(
+        () => undefined,
+        () => undefined,
+      ),
+    );
 }
 
 type Waiter = { waitUntil(p: Promise<unknown>): void };
 const HANDLER_MS = 15_000;
-// /get-session runs on every page load and the page gives up waiting after 10 s (see App.tsx). So it gets short
-// attempts (4 s, then 5 s on a fresh object = 9 s at most) and the page always hears back before it gives up.
-// A healthy answer takes well under a second, so a short wait costs nothing; every other path keeps 15 s.
-const SESSION_FIRST_MS = 4_000;
-const SESSION_RETRY_MS = 5_000;
-const isGetSession = (req: Request) => new URL(req.url).pathname === `${AUTH_BASE_PATH}/get-session`;
-
 const originOf = (req: Request) => new URL(req.url).origin;
 /** The address of our OAuth server. It is also the `iss` of every token we sign. */
 const issuerOf = (origin: string) => `${origin}${AUTH_BASE_PATH}`;
@@ -214,7 +234,11 @@ const REGISTER_PATH = `${AUTH_BASE_PATH}/oauth2/register`;
 const REGISTRATIONS_PER_MINUTE = 10;
 
 /** /api/auth/*  (sign-in, callback, sign-out, OAuth authorize / token / register, keys). */
-export const handleAuthRoute = async (req: Request, env: Env, ctx?: Waiter): Promise<Response> => {
+export const handleAuthRoute = async (
+  req: Request,
+  env: Env,
+  ctx?: Waiter,
+): Promise<Response> => {
   if (req.method === "POST" && new URL(req.url).pathname === REGISTER_PATH) {
     const ip = clientIp(req);
     if (ip && tooMany(`oauth-register:${ip}`, REGISTRATIONS_PER_MINUTE)) {
@@ -226,18 +250,18 @@ export const handleAuthRoute = async (req: Request, env: Env, ctx?: Waiter): Pro
   const retryCopy = req.method === "GET" ? req.clone() : null;
   const auth = getAuth(env, origin);
   anchorInit(auth, ctx);
-  const quick = req.method === "GET" && isGetSession(req);
-  const first = await raceHang(auth.handler(req), quick ? SESSION_FIRST_MS : HANDLER_MS);
+  const first = await raceHang(auth.handler(req), HANDLER_MS);
   if (first !== HANG) return first;
 
-  dropAuth(env, origin, auth);
-  console.warn("auth_hang", { path: new URL(req.url).pathname, retry: Boolean(retryCopy) });
+  console.warn("auth_hang", {
+    path: new URL(req.url).pathname,
+    retry: Boolean(retryCopy),
+  });
   if (retryCopy) {
     const fresh = getAuth(env, origin);
     anchorInit(fresh, ctx);
-    const second = await raceHang(fresh.handler(retryCopy), quick ? SESSION_RETRY_MS : HANDLER_MS);
+    const second = await raceHang(fresh.handler(retryCopy), HANDLER_MS);
     if (second !== HANG) return second;
-    dropAuth(env, origin, fresh);
   }
   // Fail fast with a clear answer. The website shows "Retry" instead of a skeleton that never ends.
   return jsonResponse({ error: "auth_timeout" }, 503);
@@ -260,9 +284,11 @@ export async function handleWellKnown(
   for (let attempt = 0; attempt < 2; attempt++) {
     const auth = getAuth(env, url.origin);
     anchorInit(auth, ctx);
-    const answer = await raceHang(auth.handler(new Request(url, { method: "GET", headers: req.headers })), HANDLER_MS);
+    const answer = await raceHang(
+      auth.handler(new Request(url, { method: "GET", headers: req.headers })),
+      HANDLER_MS,
+    );
     if (answer !== HANG) return answer;
-    dropAuth(env, url.origin, auth);
     console.warn("auth_hang", { where: "handleWellKnown", kind, attempt });
   }
   return jsonResponse({ error: "auth_timeout" }, 503);
@@ -282,37 +308,17 @@ const toPerson = (u: {
   providers: ["google"],
 });
 
-/** The website door: who owns the session cookie on this request? */
-export async function personFromSession(req: Request, env: Env, ctx?: Waiter): Promise<VerifiedPerson | null> {
-  // A cookie rides along with every request the browser makes, even ones another website triggers. A request
-  // that says it comes from some other address is therefore never treated as the learner's own.
-  const from = req.headers.get("origin");
-  if (from && from !== originOf(req)) return null;
-  const origin = originOf(req);
-  const auth = getAuth(env, origin);
-  anchorInit(auth, ctx);
-  let found = await raceHang(auth.api.getSession({ headers: req.headers }), 4_000);
-  if (found === HANG) {
-    dropAuth(env, origin, auth);
-    const fresh = getAuth(env, origin);
-    anchorInit(fresh, ctx);
-    found = await raceHang(fresh.api.getSession({ headers: req.headers }), 6_000);
-    console.warn("auth_hang", { where: "personFromSession", recovered: found !== HANG });
-    if (found === HANG) {
-      dropAuth(env, origin, fresh);
-      return null;
-    }
-  }
-  return found?.user ? toPerson(found.user) : null;
-}
-
-/** The /mcp door: who was this OAuth access token issued to? Checks signature, issuer, audience and expiry. */
+/** The MCP door: who was this OAuth access token issued to? Checks signature, issuer, audience and expiry.
+ *  The audience must be the address of the MCP server being called (/developer/mcp, ...): a token for one
+ *  category address is refused at another. */
 export async function personFromAccessToken(
   req: Request,
   env: Env,
   token: string,
 ): Promise<VerifiedPerson | null> {
   const origin = originOf(req);
+  const route = mcpRoute(new URL(req.url).pathname);
+  if (!route) return null;
   let auth = getAuth(env, origin);
   try {
     let jwks;
@@ -321,14 +327,13 @@ export async function personFromAccessToken(
     } catch (e) {
       if (!isStalePromiseError(e)) throw e;
       // The cached Better Auth object belongs to a request that has ended: build a fresh one, once.
-      dropAuth(env, origin, auth);
       auth = getAuth(env, origin);
       jwks = await auth.api.getJwks();
     }
     const keys = createLocalJWKSet(jwks);
     const { payload } = await jwtVerify(token, keys, {
       issuer: issuerOf(origin),
-      audience: `${origin}${MCP_PATH}`,
+      audience: `${origin}${route.resourcePath}`,
       // Only asymmetric signatures (never "none" or a shared-secret HS*), and only the OAuth server's access-token
       // type. A JWT minted for a website session has neither the type nor a client_id.
       algorithms: ["EdDSA", "ES256", "RS256"],
@@ -336,12 +341,18 @@ export async function personFromAccessToken(
     });
     const id = typeof payload.sub === "string" ? payload.sub : "";
     if (!id) return null;
-    if (typeof payload.client_id !== "string" || !payload.client_id) return null;
+    if (typeof payload.client_id !== "string" || !payload.client_id)
+      return null;
     const row = await env.DB.prepare(
       "SELECT id, email, email_verified AS emailVerified, created_at AS createdAt FROM users WHERE id = ?",
     )
       .bind(id)
-      .first<{ id: string; email: string; emailVerified: number; createdAt: string }>();
+      .first<{
+        id: string;
+        email: string;
+        emailVerified: number;
+        createdAt: string;
+      }>();
     if (!row) return null;
     return toPerson({ ...row, emailVerified: Boolean(row.emailVerified) });
   } catch {

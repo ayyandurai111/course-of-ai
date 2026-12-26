@@ -1,0 +1,631 @@
+{
+ "t": "Q-Learning",
+ "sub": "Learning the value of each action",
+ "min": 12,
+ "learn": [
+  "Q-value",
+  "Target",
+  "Learning rate"
+ ],
+ "ml": [
+  "Q-value",
+  "Target",
+  "Error"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "d",
+   "Q table",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "game",
+   "Choose",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "a",
+   "Target",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "o",
+   "Update",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "star",
+   "Used",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "a",
+   "Calculate",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "A table of values",
+   "p": "A Q-value is the expected return of taking an action in a state and then acting well.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "State and action values",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A Q-value is the expected return of taking an action in a state and then acting well.",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Q table",
+      "cols": [
+       "state",
+       "left",
+       "right"
+      ],
+      "rows": [
+       [
+        "s1",
+        "0",
+        "2"
+       ],
+       [
+        "s2",
+        "8",
+        "3"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "A table of values",
+     "p": "A Q-value is the expected return of taking an action in a state and then acting well. Q-learning keeps these values in a table with one row per state and one column per action."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "Act with epsilon-greedy",
+   "p": "Most of the time the agent picks the action with the highest Q-value.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Mostly the best action",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Most of the time the agent picks the action with the highest Q-value.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Greedy",
+      "l": [
+       "Highest Q"
+      ],
+      "a": "Exploit",
+      "c": "yel"
+     },
+     {
+      "h": "Random",
+      "l": [
+       "Chance epsilon"
+      ],
+      "a": "Explore",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Act with epsilon-greedy",
+     "p": "Most of the time the agent picks the action with the highest Q-value. With a small chance epsilon it picks a random action so that it keeps exploring."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "A better estimate",
+   "p": "After one move the agent sees a reward and a new state.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Reward plus best next",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "After one move the agent sees a reward and a new state.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "State s1",
+     "Action right",
+     "Reward −1",
+     "State s2, best 8"
+    ]
+   },
+   "deep": [
+    {
+     "h": "A better estimate",
+     "p": "After one move the agent sees a reward and a new state. The target is the reward plus the discounted best Q-value of the new state. The robot takes right in s1, gets −1 and lands in s2, where the best value is 8."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "Move part of the way",
+   "p": "The learning rate alpha says how far the old value moves towards the target.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "Half way to target",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "The learning rate alpha says how far the old value moves towards the target.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "Old Q",
+      "v": [
+       {
+        "n": "value",
+        "v": 2,
+        "c": "bad"
+       }
+      ]
+     },
+     {
+      "l": "New Q",
+      "v": [
+       {
+        "n": "value",
+        "v": 4.1,
+        "c": "pred"
+       }
+      ]
+     },
+     {
+      "l": "Target",
+      "v": [
+       {
+        "n": "value",
+        "v": 6.2,
+        "c": "good"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Move part of the way",
+     "p": "The learning rate alpha says how far the old value moves towards the target. With alpha 0.5 it goes half way. After many visits the table settles, under suitable conditions such as trying every action often enough."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "Q-learning suits small problems with few states, and deep Q-networks replace the table with a neural network for large ones.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "Table or network",
+    ""
+   ],
+   "m": [
+    "5.15",
+    "6.2",
+    "2.1"
+   ],
+   "src": "Q-learning suits small problems with few states, and deep Q-networks replace the table with a neural network for large ones.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Few states",
+      "l": [
+       "Grid, simple control"
+      ],
+      "a": "Table",
+      "c": "yel"
+     },
+     {
+      "h": "Many states",
+      "l": [
+       "Screens, sensors"
+      ],
+      "a": "Network",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "Q-learning suits small problems with few states, and deep Q-networks replace the table with a neural network for large ones."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "First update",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "5.15",
+    "6.2",
+    "2.1"
+   ],
+   "src": "Target = −1 + 0.9 × 8 = −1 + 7.2 = 6.2",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Visit 1",
+      "cols": [
+       "part",
+       "value"
+      ],
+      "rows": [
+       [
+        "target",
+        "6.2"
+       ],
+       [
+        "gap",
+        "4.2"
+       ],
+       [
+        "step",
+        "2.1"
+       ],
+       [
+        "new Q",
+        "4.1"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "First update",
+     "li": [
+      "Target = −1 + 0.9 × 8 = −1 + 7.2 = 6.2",
+      "Gap = 6.2 − 2 = 4.2",
+      "Step = 0.5 × 4.2 = 2.1",
+      "New Q = 2 + 2.1 = 4.1"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Second update",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "5.15",
+    "6.2",
+    "2.1"
+   ],
+   "src": "The same move happens again with the same next value",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Visit 2",
+      "cols": [
+       "part",
+       "value"
+      ],
+      "rows": [
+       [
+        "old Q",
+        "4.1"
+       ],
+       [
+        "gap",
+        "2.1"
+       ],
+       [
+        "new Q",
+        "5.15"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Second update",
+     "li": [
+      "The same move happens again with the same next value",
+      "Gap = 6.2 − 4.1 = 2.1",
+      "Step = 0.5 × 2.1 = 1.05",
+      "New Q = 4.1 + 1.05 = 5.15"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The formula",
+   "p": "Find the target, subtract the old value, take a fraction alpha of the gap and add it to the old value.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "One line, same steps",
+    ""
+   ],
+   "m": [
+    "5.15",
+    "6.2",
+    "2.1"
+   ],
+   "src": "Q(s,a) ← Q(s,a) + α × [r + γ × max Q(s′,a′) − Q(s,a)].",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "Q(s,a)",
+      "rhs": "Q(s,a) + α × [r + γ × max Q(s′,a′) − Q(s,a)]"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "Q(s,a) = action value. Value of right in s1. Old value 2.",
+      "← = update. Replace the left side with the right side.",
+      "α = learning rate. 0.5.",
+      "r = reward. −1.",
+      "γ = discount factor. 0.9.",
+      "max Q(s′,a′) = best next value. 8 in state s2."
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Find the target, subtract the old value, take a fraction alpha of the gap and add it to the old value."
+    }
+   ]
+  },
+  {
+   "t": "Formula explanation",
+   "p": "One line for each symbol, with the lesson numbers.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Open each symbol",
+    ""
+   ],
+   "m": [
+    "5.15",
+    "6.2",
+    "2.1"
+   ],
+   "src": "Q(s,a) = action value (read as: Q of s and a).",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "Q(s,a)",
+      "n": "action value",
+      "r": "Q of s and a",
+      "d": "How good it is to take action a in state s. The action right in state s1 starts with the old value 2"
+     },
+     {
+      "s": "←",
+      "n": "update",
+      "d": "Replace the left side with the value on the right"
+     },
+     {
+      "s": "α",
+      "n": "learning rate",
+      "r": "alpha",
+      "d": "How big a step to take toward the new target. α = 0.5 moves half of the way"
+     },
+     {
+      "s": "r",
+      "n": "reward",
+      "d": "What the move earned right now. Here r = −1"
+     },
+     {
+      "s": "γ",
+      "n": "discount factor",
+      "r": "gamma",
+      "d": "How much the future counts. Here γ = 0.9"
+     },
+     {
+      "s": "max Q(s′,a′)",
+      "n": "best next value",
+      "r": "max of Q of s prime and a prime",
+      "d": "The value of the best action in the next state s′. In state s2 it is 8"
+     },
+     {
+      "s": "target",
+      "n": "target value",
+      "d": "r + γ × max Q is what the value should be, according to this one experience. −1 + 0.9 × 8 = 6.2"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "Q(s,a) = action value (read as: Q of s and a). How good it is to take action a in state s. The action right in state s1 starts with the old value 2",
+      "← = update. Replace the left side with the value on the right",
+      "α = learning rate (read as: alpha). How big a step to take toward the new target. α = 0.5 moves half of the way",
+      "r = reward. What the move earned right now. Here r = −1",
+      "γ = discount factor (read as: gamma). How much the future counts. Here γ = 0.9",
+      "max Q(s′,a′) = best next value (read as: max of Q of s prime and a prime). The value of the best action in the next state s′. In state s2 it is 8",
+      "target = target value. r + γ × max Q is what the value should be, according to this one experience. −1 + 0.9 × 8 = 6.2"
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Find the target, subtract the old value, take a fraction alpha of the gap and add it to the old value."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Q = 4, target = 10, alpha = 0.5. New Q?",
+   "o": [
+    "10",
+    "7",
+    "6",
+    "14"
+   ],
+   "ok": 1,
+   "why": "4 + 0.5 × 6 = 7."
+  },
+  {
+   "q": "If the next state is terminal, the target is",
+   "o": [
+    "the old Q",
+    "gamma only",
+    "the reward only",
+    "zero"
+   ],
+   "ok": 2,
+   "why": "There is no next action."
+  },
+  {
+   "q": "Why choose random actions sometimes?",
+   "o": [
+    "To lower alpha",
+    "To end early",
+    "To save memory",
+    "To explore"
+   ],
+   "ok": 3,
+   "why": "Untried actions may be better."
+  }
+ ]
+}

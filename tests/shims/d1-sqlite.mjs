@@ -27,5 +27,22 @@ export function createD1() {
       return { success: true, meta: { changes: Number(info.changes) } };
     },
   });
-  return { prepare: (sql) => statement(sql), exec: async (sql) => sqlite.exec(sql), sqlite };
+  return {
+    prepare: (sql) => statement(sql),
+    exec: async (sql) => sqlite.exec(sql),
+    // Like D1: the statements run in order, in one transaction.
+    async batch(statements) {
+      sqlite.exec("BEGIN");
+      try {
+        const out = [];
+        for (const s of statements) out.push(await s.run());
+        sqlite.exec("COMMIT");
+        return out;
+      } catch (e) {
+        sqlite.exec("ROLLBACK");
+        throw e;
+      }
+    },
+    sqlite,
+  };
 }

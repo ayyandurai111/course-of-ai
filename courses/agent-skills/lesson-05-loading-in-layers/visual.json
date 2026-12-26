@@ -1,0 +1,400 @@
+{
+ "t": "Three levels of loading",
+ "sub": "The agent reads more only when it needs more.",
+ "min": 7,
+ "learn": [
+  "Level 1, 2 and 3 of a skill",
+  "Why a script beats mental arithmetic",
+  "The walls around files and scripts"
+ ],
+ "ml": [
+  "In prompt",
+  "Loaded",
+  "Run"
+ ],
+ "N": {
+  "a": [
+   70,
+   160,
+   "d",
+   "Level 1",
+   "pur"
+  ],
+  "b": [
+   210,
+   70,
+   "p",
+   "Level 2",
+   "blue"
+  ],
+  "c": [
+   350,
+   160,
+   "g",
+   "Level 3",
+   "yel"
+  ],
+  "s": [
+   490,
+   70,
+   "o",
+   "Script",
+   "org"
+  ],
+  "r": [
+   490,
+   250,
+   "a",
+   "Result",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e1": [
+   "a",
+   "b"
+  ],
+  "e2": [
+   "b",
+   "c"
+  ],
+  "e3": [
+   "c",
+   "s"
+  ],
+  "e4": [
+   "s",
+   "r"
+  ]
+ },
+ "S": [
+  {
+   "t": "Level 1: always there",
+   "p": "Name and description.",
+   "on": [
+    "a"
+   ],
+   "ed": [],
+   "pk": [
+    "a",
+    "a"
+   ],
+   "bub": [
+    "a",
+    "Always in the prompt",
+    "good"
+   ],
+   "m": [
+    "Small",
+    "None",
+    "None"
+   ],
+   "src": "About a hundred tokens for each skill. Always in the prompt.",
+   "d": "Level 1 is the name and the description. It costs about a hundred tokens for each skill and it is always in the prompt.",
+   "dsrc": [
+    "About a hundred tokens for each skill. Always in the prompt."
+   ],
+   "deep": [
+    {
+     "h": "The forty-skill problem",
+     "p": "A team has forty skills. At first, they put every skill's full text in the prompt. The agent becomes slow and expensive, and it starts to mix up the instructions of different skills. Then they change one thing: the agent sees only a short entry for each skill, and loads the full text of a skill only when it needs that skill.",
+     "src": [
+      "The agent becomes slow and expensive, and it starts to mix up the instructions of different skills."
+     ]
+    },
+    {
+     "h": "Progressive disclosure",
+     "p": "This idea has a name: progressive disclosure. Show a little first, and more only when it is needed. A skill has three levels, and the agent reads a level only when it needs it.",
+     "li": [
+      "Level 1: the name and the description. About a hundred tokens for each skill. Always in the prompt.",
+      "Level 2: the body. The instructions in SKILL.md. Loaded only when the agent picks this skill.",
+      "Level 3: the files. Notes in references/ and programs in scripts/. Read or run only when the body says to."
+     ],
+     "src": [
+      "This idea is called progressive disclosure."
+     ]
+    },
+    {
+     "h": "What it saves",
+     "p": "Take forty skills at about a hundred tokens each. Level 1 costs about four thousand tokens for all of them. Loading forty full bodies up front would cost far more, and most of it would be about jobs that the request has nothing to do with."
+    }
+   ]
+  },
+  {
+   "t": "The skill is picked",
+   "p": "Level 2: the body.",
+   "on": [
+    "a",
+    "b"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "pk": [
+    "a",
+    "b"
+   ],
+   "bub": [
+    "b",
+    "Body loaded",
+    "good"
+   ],
+   "m": [
+    "Small",
+    "Body",
+    "None"
+   ],
+   "src": "The instructions in SKILL.md, loaded only when the agent picks this skill.",
+   "d": "Level 2 is the body. It is loaded only when the agent picks this skill.",
+   "dsrc": [
+    "The instructions in SKILL.md, loaded only when the agent picks this skill."
+   ],
+   "deep": [
+    {
+     "h": "Level 2 is the body",
+     "p": "The body loads when the agent picks the skill. The format recommends keeping it under 5,000 tokens. That is why the last lesson asked for short bodies: now you can see where the cost is paid.",
+     "src": [
+      "The format recommends keeping it under 5,000 tokens."
+     ]
+    },
+    {
+     "h": "Only the picked skill pays",
+     "p": "Of forty skills, one body is loaded. The other thirty-nine stay at level 1. The agent keeps room for your actual request and for what the skill needs, instead of filling the prompt with other jobs."
+    },
+    {
+     "h": "A question with no skill",
+     "p": "Ask the agent something no skill covers, such as the capital of France. It should load no skill at all. If it does, a description is too broad. This is a cheap test that is easy to forget."
+    }
+   ]
+  },
+  {
+   "t": "The body asks for more",
+   "p": "Level 3: files and scripts.",
+   "on": [
+    "b",
+    "c"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "pk": [
+    "b",
+    "c"
+   ],
+   "bub": [
+    "c",
+    "Files and scripts",
+    "good"
+   ],
+   "m": [
+    "Small",
+    "Body",
+    "Asked"
+   ],
+   "src": "The agent reads or runs one only when the body says to.",
+   "d": "Level 3 is the files in references and the programs in scripts. Each one is used only when the body says so.",
+   "dsrc": [
+    "The agent reads or runs one only when the body says to."
+   ],
+   "deep": [
+    {
+     "h": "Level 3: files and programs",
+     "p": "Notes live in references/ and programs live in scripts/. The agent reads or runs one only when the body tells it to. A reference file can be as long as you want, because it costs nothing until it is read.",
+     "src": [
+      "A reference file can be as long as you want, because it costs nothing until it is read."
+     ]
+    },
+    {
+     "h": "Facts that change belong in a reference file",
+     "p": "Suppose a company policy has a limit for one meal. Put that limit in a reference file and not in the body. When the limit changes, you change one line in one file, and the skill still works. The body never needs to be rewritten for a number.",
+     "src": [
+      "so it is the right place for facts that change."
+     ]
+    },
+    {
+     "h": "The three actions an agent needs",
+     "li": [
+      "Load a skill: bring its body into the conversation.",
+      "Read a file that belongs to the skill.",
+      "Run a script that belongs to the skill."
+     ],
+     "after": "With these three, a skill can hold a lot of detail, and the agent still starts small.",
+     "src": [
+      "So a skill can hold a lot of detail, and the agent still starts small."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "A script runs",
+   "p": "With walls around it.",
+   "on": [
+    "c",
+    "s"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "pk": [
+    "c",
+    "s"
+   ],
+   "bub": [
+    "s",
+    "No secrets, time limit",
+    "good"
+   ],
+   "m": [
+    "Small",
+    "Body",
+    "Run"
+   ],
+   "src": "The script runs with no secrets from your environment, a time limit, and a cap on its output.",
+   "d": "The loader checks every path, runs only Python files in scripts, and gives the script no secrets, a time limit and a cap on its output.",
+   "dsrc": [
+    "The script runs with no secrets from your environment, a time limit, and a cap on its output."
+   ],
+   "deep": [
+    {
+     "h": "Why a script beats mental arithmetic",
+     "p": "Models are good at judgment and weak at exact work, such as adding thirty numbers. A small program is exact, fast and always the same. So instead of telling the agent to add up the amounts, the skill says: run the script and copy its numbers. The agent decides. The program calculates.",
+     "src": [
+      "The agent decides. The program calculates."
+     ]
+    },
+    {
+     "h": "Four walls around files and scripts",
+     "li": [
+      "A file path must stay inside the skill folder.",
+      "Only Python files in the skill's scripts/ folder can run.",
+      "A script runs with no secrets from your environment, a time limit, and a cap on its output.",
+      "File paths given to a script must stay inside your project."
+     ],
+     "src": [
+      "A file path must stay inside the skill folder."
+     ]
+    },
+    {
+     "h": "Why '..' matters",
+     "p": "In a path, '..' means 'go up one folder'. A path such as ../../secrets climbs out of the skill folder to reach files that do not belong to it. A skill folder can come from someone else, and the agent does what the instructions say, so the loader must refuse such a path.",
+     "src": [
+      "A skill folder may come from someone else, and the agent will do what the instructions say."
+     ]
+    },
+    {
+     "h": "An honest limit",
+     "p": "These walls are for learning. They stop honest mistakes and simple tricks. They are not a replacement for a real sandbox, and a later lesson returns to trust.",
+     "src": [
+      "These walls are for learning."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Only the output returns",
+   "p": "Not the code.",
+   "on": [
+    "s",
+    "r"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "pk": [
+    "s",
+    "r"
+   ],
+   "bub": [
+    "r",
+    "Exact numbers",
+    "good"
+   ],
+   "m": [
+    "Small",
+    "Body",
+    "Done"
+   ],
+   "src": "And only the output of the program enters the conversation, not the code.",
+   "d": "The program is exact and always the same, and only what it prints enters the conversation.",
+   "dsrc": [
+    "And only the output of the program enters the conversation, not the code."
+   ],
+   "deep": [
+    {
+     "h": "Only the output returns",
+     "p": "When a script runs, only its output enters the conversation, not its code. The conversation stays short, and the same script gives the same answer each time.",
+     "src": [
+      "And only the output of the program enters the conversation, not the code."
+     ]
+    },
+    {
+     "h": "A cap on the output",
+     "p": "A script that prints too much is cut at a limit. So a good script prints only the numbers the agent needs. A table of nine expenses becomes one total and a few flagged lines."
+    },
+    {
+     "h": "See the three levels",
+     "p": "A small view can show how much text each skill has at level 1, level 2 and level 3, with no model call and no cost. Look for the skill with the biggest level 3. It holds the most detail and still costs the least at the start. That is the whole point of the design."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "When does the body of a skill reach the model?",
+   "o": [
+    "Always",
+    "When the agent picks that skill",
+    "Never"
+   ],
+   "ok": 1,
+   "why": "Level 2, the body, is loaded only when the agent picks the skill."
+  },
+  {
+   "q": "Why does a skill run a script for adding numbers?",
+   "o": [
+    "Scripts are exact and always the same",
+    "Models cannot read",
+    "It is required"
+   ],
+   "ok": 0,
+   "why": "Models are good at judgment and weak at exact work."
+  },
+  {
+   "q": "What is wrong with the path ../../secrets?",
+   "o": [
+    "It points outside the skill folder",
+    "It is too long",
+    "It has no extension"
+   ],
+   "ok": 0,
+   "why": "A path must stay inside the skill folder."
+  }
+ ],
+ "terms": [
+  {
+   "w": "Progressive disclosure",
+   "d": "Show a little first and more only when needed. A skill has three levels that the agent reads one at a time.",
+   "src": "This idea is called progressive disclosure."
+  },
+  {
+   "w": "Level 1",
+   "d": "The name and the description. About a hundred tokens for each skill, always in the prompt.",
+   "src": "Level 1: the name and the description."
+  },
+  {
+   "w": "Level 2",
+   "d": "The body: the instructions in SKILL.md, loaded only when the agent picks this skill.",
+   "src": "Level 2: the body."
+  },
+  {
+   "w": "Level 3",
+   "d": "The files: notes in references and programs in scripts, read or run only when the body says to.",
+   "src": "Level 3: the files."
+  },
+  {
+   "w": "Script",
+   "d": "A small program inside a skill. It is exact, fast and always the same, so it does the calculating while the agent decides.",
+   "src": "A small program is exact, fast and always the same."
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+  "title": "ML Foundations",
+  "description": "Learn machine learning from zero: models, loss, gradient descent, overfitting, regularization and metrics. Every calculation is worked with real numbers, and every lesson has an optional Google Colab snippet.",
+  "category": "ml-dl-engineer",
+  "published": false,
+  "sort": 1,
+  "topics": ["Model", "Loss", "Gradient descent", "Overfitting", "Metrics"]
+}

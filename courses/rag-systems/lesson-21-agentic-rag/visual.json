@@ -1,0 +1,477 @@
+{
+  "t": "Agentic RAG",
+  "sub": "Route, plan, search, grade.",
+  "min": 6,
+  "learn": [
+    "Route: none, single or multi",
+    "Plan, search and grade",
+    "Fail closed"
+  ],
+  "ml": [
+    "Route",
+    "Plan",
+    "Grade"
+  ],
+  "N": {
+    "0": [
+      75,
+      70,
+      "q",
+      "Question",
+      "blue"
+    ],
+    "1": [
+      265,
+      70,
+      "m",
+      "Route",
+      "pur"
+    ],
+    "2": [
+      455,
+      70,
+      "p",
+      "Plan",
+      "yel"
+    ],
+    "3": [
+      455,
+      250,
+      "r",
+      "Search",
+      "org"
+    ],
+    "4": [
+      265,
+      250,
+      "trophy",
+      "Grade",
+      "acc2"
+    ],
+    "5": [
+      75,
+      250,
+      "a",
+      "Answer",
+      "pur"
+    ]
+  },
+  "E": {
+    "a": [
+      "0",
+      "1"
+    ],
+    "b": [
+      "1",
+      "2"
+    ],
+    "c": [
+      "2",
+      "3"
+    ],
+    "d": [
+      "3",
+      "4"
+    ],
+    "e": [
+      "4",
+      "5"
+    ]
+  },
+  "S": [
+    {
+      "t": "Route",
+      "p": "The question needs two facts.",
+      "on": [
+        "0",
+        "1"
+      ],
+      "ed": [
+        "a"
+      ],
+      "pk": [
+        "0",
+        "1"
+      ],
+      "bub": [
+        "1",
+        "Compare tent and shoe rules",
+        ""
+      ],
+      "m": [
+        "Multi",
+        "—",
+        "—"
+      ],
+      "src": "Route: multi, because it needs two facts",
+      "d": "A comparison question needs two facts, so the route is multi. Plain RAG searches once and may find the tent rule and miss the shoes.",
+      "dsrc": [
+        "Route: multi, because it needs two facts.",
+        "It may find the tent rule and miss the shoes."
+      ],
+      "deep": [
+        {
+          "h": "One search is not enough",
+          "p": "Plain RAG searches once. A greeting does not need a search at all.",
+          "src": [
+            "Plain RAG searches once. It may find the tent rule and miss the shoes.",
+            "does not need a search at all"
+          ]
+        },
+        {
+          "h": "The example question",
+          "p": "Compare the tent return rule with the shoe return rule.",
+          "src": [
+            "Compare the tent return rule with the shoe return rule."
+          ]
+        },
+        {
+          "h": "Three routes",
+          "p": "An agent makes small decisions before it answers. The first decision is the route.",
+          "li": [
+            "None: just chat.",
+            "Single: one lookup.",
+            "Multi: several facts."
+          ],
+          "src": [
+            "An agent makes small decisions before it answers.",
+            "none (just chat), single (one lookup) or multi (several facts)"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Plan",
+      "p": "Split it into simple questions.",
+      "on": [
+        "1",
+        "2"
+      ],
+      "ed": [
+        "b"
+      ],
+      "pk": [
+        "1",
+        "2"
+      ],
+      "bub": [
+        "2",
+        "Split into 2 small questions",
+        ""
+      ],
+      "m": [
+        "Multi",
+        "Split",
+        "—"
+      ],
+      "src": "split the question into 2 or 3 simple ones",
+      "d": "For multi, the plan splits the question into 2 or 3 simple ones, such as one for the tent rule and one for the shoe rule.",
+      "dsrc": [
+        "for multi, split the question into 2 or 3 simple ones",
+        "two small questions"
+      ],
+      "deep": [
+        {
+          "h": "Split the question",
+          "p": "For a multi route, the agent splits the question into two or three simple ones.",
+          "src": [
+            "for multi, split the question into 2 or 3 simple ones"
+          ]
+        },
+        {
+          "h": "The small questions",
+          "p": "The example becomes two small questions.",
+          "li": [
+            "Tent return rule",
+            "Shoe return rule"
+          ],
+          "src": [
+            "two small questions",
+            "tent return rule",
+            "shoe return rule"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Search each",
+      "p": "Each small question is searched.",
+      "on": [
+        "2",
+        "3"
+      ],
+      "ed": [
+        "c"
+      ],
+      "pk": [
+        "2",
+        "3"
+      ],
+      "bub": [
+        "3",
+        "tent rule, shoe rule",
+        ""
+      ],
+      "m": [
+        "Multi",
+        "Split",
+        "Found"
+      ],
+      "src": "each small question is searched",
+      "d": "Each small question is searched on its own.",
+      "dsrc": [
+        "each small question is searched"
+      ],
+      "deep": [
+        {
+          "h": "The agent calls retrieve directly",
+          "p": "The agent calls retrieve directly, so there are no caching worries when you run it.",
+          "src": [
+            "the agent calls `retrieve` directly"
+          ]
+        },
+        {
+          "h": "An agent decides what to do next",
+          "p": "A fixed RAG pipeline does the same steps for every question. An agent decides its next step itself. For a question with two parts, such as How long is the return window, and who pays for shipping on a return?, the agent can search for each part separately, read both results and then answer. Give it search as a tool and a clear stop rule.",
+          "code": "@tool\ndef search_docs(query: str) -> str:\n    \"\"\"Search the documents. Ask for ONE fact per search.\"\"\"\n    return format_chunks(search(query, top_k=4))\n\nRULES = \"Break a question into parts. Search for each part. Answer only from results. Stop after at most 5 searches.\"\nagent = build_agent(tools=[search_docs], system_prompt=RULES, max_steps=8)",
+          "after": "Agents cost more model calls and are harder to predict, so use one only when the plain pipeline fails on multi-part questions. Keep the agent in its own module, apart from the fixed pipeline, because it follows different rules."
+        }
+      ]
+    },
+    {
+      "t": "Grade",
+      "p": "Do the chunks really answer it?",
+      "on": [
+        "3",
+        "4"
+      ],
+      "ed": [
+        "d"
+      ],
+      "pk": [
+        "3",
+        "4"
+      ],
+      "bub": [
+        "4",
+        "Do the chunks answer it?",
+        ""
+      ],
+      "m": [
+        "Multi",
+        "Split",
+        "Checking"
+      ],
+      "src": "do the chunks really answer it",
+      "d": "Then the grade: do the chunks found really answer the question?",
+      "dsrc": [
+        "Grade: do the chunks really answer it?",
+        "do the chunks found really answer the question?"
+      ],
+      "deep": [
+        {
+          "h": "Check the chunks",
+          "p": "After the search, the agent grades the chunks.",
+          "src": [
+            "do the chunks found really answer the question?"
+          ]
+        },
+        {
+          "h": "Every decision costs",
+          "p": "Every decision is a model call, so an agent costs more, is slower, and has more ways to fail. Use it only where plain RAG gets answers wrong.",
+          "src": [
+            "Every decision is a model call, so an agent costs more, is slower, and has more ways to fail.",
+            "Use it only where plain RAG gets answers wrong."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Try again",
+      "p": "Rephrase and search again, up to 3 times.",
+      "on": [
+        "4"
+      ],
+      "ed": [],
+      "pk": [
+        "4",
+        "4"
+      ],
+      "bub": [
+        "4",
+        "Not enough? Rephrase, max 3",
+        "bad"
+      ],
+      "m": [
+        "Multi",
+        "Split",
+        "Retry"
+      ],
+      "src": "rephrase and search again, up to 3 times",
+      "d": "If not, the agent rephrases and searches again, up to 3 times. The limit is MAX_STEPS.",
+      "dsrc": [
+        "If not, rephrase and search again, up to 3 times.",
+        "at most `MAX_STEPS = 3` times"
+      ],
+      "deep": [
+        {
+          "h": "Rephrase and search again",
+          "p": "If the chunks do not answer the question, the agent rephrases and searches again, at most MAX_STEPS = 3 times.",
+          "src": [
+            "If not, rephrase and search again, at most `MAX_STEPS = 3` times."
+          ]
+        },
+        {
+          "h": "Fail closed",
+          "p": "If there is still nothing, the app says it does not know. This is called failing closed.",
+          "src": [
+            "If still nothing, say",
+            "This is called failing closed."
+          ]
+        },
+        {
+          "h": "Try a low limit",
+          "p": "Set MAX_STEPS = 1 and ask a hard question.",
+          "src": [
+            "First, set `MAX_STEPS = 1` and ask a hard question."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Answer",
+      "p": "Or say I don't know.",
+      "on": [
+        "4",
+        "5"
+      ],
+      "ed": [
+        "e"
+      ],
+      "pk": [
+        "4",
+        "5"
+      ],
+      "bub": [
+        "5",
+        "Answer, or I don't know",
+        "good"
+      ],
+      "m": [
+        "Multi",
+        "Split",
+        "Done"
+      ],
+      "src": "if the facts are not there",
+      "d": "The answer comes from all the chunks together, or the app says it does not know if the facts are not there. This is called failing closed.",
+      "dsrc": [
+        "Answer: from all the chunks together",
+        "This is called failing closed."
+      ],
+      "deep": [
+        {
+          "h": "The final answer",
+          "p": "The answer is made from all the chunks together. If the facts are not there, the app says I don't know.",
+          "src": [
+            "from all the chunks together, or",
+            "if the facts are not there"
+          ]
+        },
+        {
+          "h": "What the demo prints",
+          "p": "It prints the route, any rephrase steps, the answer, and how many chunks it used.",
+          "src": [
+            "It prints the route, any rephrase steps, the answer, and how many chunks it used."
+          ]
+        },
+        {
+          "h": "Try these",
+          "li": [
+            "Send a greeting such as hello. The route should be none.",
+            "Ask something your documents do not cover and watch the rephrase steps end in I don't know."
+          ],
+          "src": [
+            "The route should be none.",
+            "Third, ask something your documents do not cover and watch the rephrase steps end in"
+          ]
+        },
+        {
+          "h": "When not to use it",
+          "p": "For simple questions, plain RAG is faster and cheaper. Use an agent for comparisons and for questions with several parts.",
+          "src": [
+            "For simple questions, plain RAG is faster and cheaper. Use an agent for comparisons and for questions with several parts."
+          ]
+        }
+      ]
+    }
+  ],
+  "Q": [
+    {
+      "q": "When should you use an agent?",
+      "o": [
+        "For every question",
+        "For comparisons and multi-part questions",
+        "Never"
+      ],
+      "ok": 1,
+      "why": "Right. Plain RAG is faster for simple questions."
+    },
+    {
+      "q": "After 3 tries there is still nothing good. What now?",
+      "o": [
+        "Search forever",
+        "Make up an answer",
+        "Say I don't know"
+      ],
+      "ok": 2,
+      "why": "Right. This is called failing closed."
+    },
+    {
+      "q": "What is the route for a greeting like hello?",
+      "o": [
+        "multi",
+        "none",
+        "single"
+      ],
+      "ok": 1,
+      "why": "Right. A greeting does not need a search at all, so the route is none."
+    },
+    {
+      "q": "Why does an agent cost more than plain RAG?",
+      "o": [
+        "Every decision is a model call",
+        "It has no cache",
+        "It reads pictures"
+      ],
+      "ok": 0,
+      "why": "Right. Every decision is a model call."
+    }
+  ],
+  "terms": [
+    {
+      "w": "Route",
+      "d": "The first decision: none (just chat), single (one lookup) or multi (several facts).",
+      "src": "none (just chat), single (one lookup) or multi (several facts)"
+    },
+    {
+      "w": "Plan",
+      "d": "For multi, split the question into 2 or 3 simple ones.",
+      "src": "for multi, split the question into 2 or 3 simple ones"
+    },
+    {
+      "w": "Grade",
+      "d": "Do the chunks found really answer the question? If not, rephrase and search again.",
+      "src": "do the chunks found really answer the question?"
+    },
+    {
+      "w": "Failing closed",
+      "d": "If there is still nothing after the tries, say I don't know instead of guessing.",
+      "src": "This is called failing closed."
+    },
+    {
+      "w": "MAX_STEPS",
+      "d": "The most times the agent rephrases and searches again. It is 3 in this lesson.",
+      "src": "at most `MAX_STEPS = 3` times"
+    }
+  ]
+}

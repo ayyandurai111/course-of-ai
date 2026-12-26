@@ -1,0 +1,570 @@
+{
+ "t": "Encoding and Scaling",
+ "sub": "Numbers a model can use",
+ "min": 12,
+ "learn": [
+  "One-hot",
+  "Standardize",
+  "Min-max"
+ ],
+ "ml": [
+  "Mean",
+  "Std",
+  "Scaled"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "d",
+   "Raw",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "m",
+   "One-hot",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "a",
+   "Standard",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "q",
+   "When",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "star",
+   "Used",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "a",
+   "Calculate",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "Models need numbers",
+   "p": "Text categories such as a city name must become numbers.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Text and mixed ranges",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Text categories such as a city name must become numbers.",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Raw",
+      "cols": [
+       "city",
+       "size"
+      ],
+      "rows": [
+       [
+        "Chennai",
+        10
+       ],
+       [
+        "Madurai",
+        20
+       ],
+       [
+        "Salem",
+        30
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Models need numbers",
+     "p": "Text categories such as a city name must become numbers. Numbers on very different ranges can also mislead some models."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "One-hot encoding",
+   "p": "One-hot encoding makes one column per category with 1 for the matching one.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "One column per city",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "One-hot encoding makes one column per category with 1 for the matching one.",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "One-hot",
+      "cols": [
+       "city",
+       "C",
+       "M",
+       "S"
+      ],
+      "rows": [
+       [
+        "Chennai",
+        1,
+        0,
+        0
+       ],
+       [
+        "Madurai",
+        0,
+        1,
+        0
+       ],
+       [
+        "Salem",
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "One-hot encoding",
+     "p": "One-hot encoding makes one column per category with 1 for the matching one. Numbering cities 1, 2, 3 would suggest a false order."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "Standardization",
+   "p": "Standardization subtracts the mean and divides by the standard deviation.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Mean 0, spread 1",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Standardization subtracts the mean and divides by the standard deviation.",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Standardized",
+      "cols": [
+       "size",
+       "scaled"
+      ],
+      "rows": [
+       [
+        10,
+        "-1.22"
+       ],
+       [
+        20,
+        "0"
+       ],
+       [
+        30,
+        "1.22"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Standardization",
+     "p": "Standardization subtracts the mean and divides by the standard deviation. Sizes 10, 20, 30 become −1.22, 0 and 1.22."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "Min-max and when to scale",
+   "p": "Min-max scaling maps the smallest value to 0 and the largest to 1.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "Trees care little",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Min-max scaling maps the smallest value to 0 and the largest to 1.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Needs scaling",
+      "l": [
+       "kNN, SVM, linear"
+      ],
+      "a": "Scale",
+      "c": "yel"
+     },
+     {
+      "h": "Usually not",
+      "l": [
+       "Trees, forests"
+      ],
+      "a": "Skip",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Min-max and when to scale",
+     "p": "Min-max scaling maps the smallest value to 0 and the largest to 1. Scaling matters for kNN, SVM and gradient based models, and much less for trees."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "Encoding and scaling sit at the start of most model pipelines.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "Start of the pipeline",
+    ""
+   ],
+   "m": [
+    "20",
+    "8.16",
+    "−1.22 to 1.22"
+   ],
+   "src": "Encoding and scaling sit at the start of most model pipelines.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Fit on training",
+     "Transform",
+     "Model"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "Encoding and scaling sit at the start of most model pipelines."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Both scalings",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "20",
+    "8.16",
+    "−1.22 to 1.22"
+   ],
+   "src": "Mean = (10 + 20 + 30) ÷ 3 = 20",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Scaled",
+      "cols": [
+       "x",
+       "standard",
+       "min-max"
+      ],
+      "rows": [
+       [
+        10,
+        "-1.22",
+        "0"
+       ],
+       [
+        20,
+        "0",
+        "0.5"
+       ],
+       [
+        30,
+        "1.22",
+        "1"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Both scalings",
+     "li": [
+      "Mean = (10 + 20 + 30) ÷ 3 = 20",
+      "σ = √((100 + 0 + 100) ÷ 3) = 8.16",
+      "Standard: −10 ÷ 8.16 = −1.22, 0, 10 ÷ 8.16 = 1.22",
+      "Min-max: (x − 10) ÷ 20 gives 0, 0.5, 1"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The formula",
+   "p": "Subtract the mean and divide by the standard deviation.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "One line, same steps",
+    ""
+   ],
+   "m": [
+    "20",
+    "8.16",
+    "−1.22 to 1.22"
+   ],
+   "src": "z = (x − μ) ÷ σ.",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "z",
+      "rhs": "(x − μ) ÷ σ"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "z = scaled value. 1.22 for 30.",
+      "x = original value. 30.",
+      "μ = mean. 20.",
+      "σ = standard deviation. 8.16."
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Subtract the mean and divide by the standard deviation."
+    }
+   ]
+  },
+  {
+   "t": "Formula explanation",
+   "p": "One line for each symbol, with the lesson numbers.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Open each symbol",
+    ""
+   ],
+   "m": [
+    "20",
+    "8.16",
+    "−1.22 to 1.22"
+   ],
+   "src": "z = scaled value (z-score) (read as: zee).",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "z",
+      "n": "scaled value (z-score)",
+      "r": "zee",
+      "d": "How many standard deviations a value is above or below the mean. The value 30 becomes z = 1.22"
+     },
+     {
+      "s": "x",
+      "n": "original value",
+      "d": "The number before scaling. Here x = 30"
+     },
+     {
+      "s": "μ",
+      "n": "mean",
+      "r": "mu",
+      "d": "The average of the column. (10 + 20 + 30) ÷ 3 = 20"
+     },
+     {
+      "s": "σ",
+      "n": "standard deviation",
+      "r": "sigma",
+      "d": "The typical distance from the mean. √((100 + 0 + 100) ÷ 3) = 8.16"
+     },
+     {
+      "s": "x − μ",
+      "n": "deviation from the mean",
+      "d": "How far a value is from the average. 30 − 20 = 10"
+     },
+     {
+      "s": "÷ σ",
+      "n": "divide by the spread",
+      "d": "Puts the deviation on a common scale. 10 ÷ 8.16 = 1.22"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "z = scaled value (z-score) (read as: zee). How many standard deviations a value is above or below the mean. The value 30 becomes z = 1.22",
+      "x = original value. The number before scaling. Here x = 30",
+      "μ = mean (read as: mu). The average of the column. (10 + 20 + 30) ÷ 3 = 20",
+      "σ = standard deviation (read as: sigma). The typical distance from the mean. √((100 + 0 + 100) ÷ 3) = 8.16",
+      "x − μ = deviation from the mean. How far a value is from the average. 30 − 20 = 10",
+      "÷ σ = divide by the spread. Puts the deviation on a common scale. 10 ÷ 8.16 = 1.22"
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Subtract the mean and divide by the standard deviation."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Min-max scaling of 20 in the range 10 to 30?",
+   "o": [
+    "0",
+    "0.5",
+    "1",
+    "2"
+   ],
+   "ok": 1,
+   "why": "10 ÷ 20 = 0.5."
+  },
+  {
+   "q": "Why one-hot instead of 1, 2, 3 for cities?",
+   "o": [
+    "It adds labels",
+    "It is shorter",
+    "Numbers would suggest an order",
+    "It removes rows"
+   ],
+   "ok": 2,
+   "why": "Cities have no order."
+  },
+  {
+   "q": "Mean and std for scaling come from",
+   "o": [
+    "each row alone",
+    "labels",
+    "test data",
+    "training data"
+   ],
+   "ok": 3,
+   "why": "Fit on training only."
+  }
+ ]
+}

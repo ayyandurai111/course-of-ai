@@ -1,0 +1,468 @@
+{
+ "t": "Optional: Connect a Marketing Tool, Read or Change",
+ "sub": "A connected tool lets Claude look things up or change them, and you decide which one it may do and confirm before anything changes.",
+ "min": 8,
+ "learn": [
+  "A connector: Look up, no exports",
+  "Same access: Your access, not more",
+  "Read or change: Sort every action"
+ ],
+ "ml": [
+  "Control",
+  "Clarity",
+  "Risk"
+ ],
+ "N": {
+  "b0": [
+   70,
+   160,
+   "o",
+   "Connect",
+   "yel"
+  ],
+  "b1": [
+   220,
+   160,
+   "p",
+   "Access",
+   "blue"
+  ],
+  "b2": [
+   370,
+   160,
+   "lock",
+   "Read/change",
+   "org"
+  ],
+  "b3": [
+   520,
+   160,
+   "star",
+   "Approve",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "A connector",
+   "p": "A connector gives Claude access to a tool your team already uses, so it can look up numbers instead of you exporting them.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Look up, no exports",
+    ""
+   ],
+   "m": [
+    "Low",
+    "Low",
+    "High"
+   ],
+   "src": "A connector gives Claude access to a tool your team already uses, so it can look up numbers instead of you exporting them.",
+   "d": "A connector gives Claude access to a tool your team already uses, so it can look up numbers instead of you exporting them.",
+   "dsrc": [
+    "A connector gives Claude access to a tool your team already uses, so it can look up numbers instead of you exporting them."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "Kenji connects the team's email tool so Claude can pull results without exports. It works well. Then he asks Claude to tidy up the old campaigns, and Claude proposes deleting six records. Nisha stops it. Looking up a campaign and deleting a campaign are different actions with different risks, and she wants every change to need a yes from a person.",
+     "src": [
+      "Kenji connects the team's email tool so Claude can pull results without exports. It works well. Then he asks Claude to tidy up the old campaigns, and Claude proposes deleting six records. Nisha stops it. Looking up a campaign and deleting a campaign are different actions with different risks, and she wants every change to need a yes from a person."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "Connectors. The Claude Academy marketing guide gives examples such as HubSpot, Amplitude and Google Drive, and says that in each tool Claude has the same access you do.",
+      "Approvals. The guide says that depending on your permission setting, Claude asks for approval before actions such as saving a draft or changing a record."
+     ],
+     "src": [
+      "Connectors. The Claude Academy marketing guide gives examples such as HubSpot, Amplitude and Google Drive, and says that in each tool Claude has the same access you do.",
+      "Approvals. The guide says that depending on your permission setting, Claude asks for approval before actions such as saving a draft or changing a record."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Three levels. Read means look up. Draft means write something for you to review. Change means create, edit, delete or send.",
+      "Least access. Connect only the tools you need and start with read tasks.",
+      "Delete is the hardest to undo. Ask for a list of what would be deleted first. Never delete in the same step as the first request."
+     ],
+     "src": [
+      "Three levels. Read means look up. Draft means write something for you to review. Change means create, edit, delete or send.",
+      "Least access. Connect only the tools you need and start with read tasks.",
+      "Delete is the hardest to undo. Ask for a list of what would be deleted first. Never delete in the same step as the first request."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Same access",
+   "p": "Claude works through your account, so it can reach what you can reach.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Your access, not more",
+    ""
+   ],
+   "m": [
+    "Some",
+    "Fair",
+    "Medium"
+   ],
+   "src": "Claude works through your account, so it can reach what you can reach.",
+   "d": "Claude works through your account, so it can reach what you can reach.",
+   "dsrc": [
+    "Claude works through your account, so it can reach what you can reach."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Scheduled tasks. It adds that a scheduled task has its own approval mode and a new one may be set to act without asking, so open it after you create it and check the mode.",
+      "Admin. On Team and Enterprise plans the guide says your admin chooses which connectors and plugins members can add."
+     ],
+     "src": [
+      "Scheduled tasks. It adds that a scheduled task has its own approval mode and a new one may be set to act without asking, so open it after you create it and check the mode.",
+      "Admin. On Team and Enterprise plans the guide says your admin chooses which connectors and plugins members can add."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Practice data. Test on made-up or test records before you touch real ones.",
+      "Write a stop rule. Add a line to your request: if an action would change a record, stop and ask me first."
+     ],
+     "src": [
+      "Practice data. Test on made-up or test records before you touch real ones.",
+      "Write a stop rule. Add a line to your request: if an action would change a record, stop and ask me first."
+     ]
+    },
+    {
+     "h": "The demo",
+     "li": [
+      "Weak: Clean up our campaigns in the tool.",
+      "Strong: Using the connected tool, show me the campaigns that start next month and who owns each one. Only read. Do not create, edit, delete, post or send anything. If an action would change a record, stop and ask me first.",
+      "What changed: The strong prompt limits the task to reading, bans changes, and adds a stop rule."
+     ],
+     "src": [
+      "Weak: Clean up our campaigns in the tool.",
+      "Strong: Using the connected tool, show me the campaigns that start next month and who owns each one. Only read. Do not create, edit, delete, post or send anything. If an action would change a record, stop and ask me first.",
+      "What changed: The strong prompt limits the task to reading, bans changes, and adds a stop rule."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Read or change",
+   "p": "Looking something up is different from creating, editing or deleting. Sort each action before you allow it.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Sort every action",
+    ""
+   ],
+   "m": [
+    "Good",
+    "Clear",
+    "Lower"
+   ],
+   "src": "Looking something up is different from creating, editing or deleting. Sort each action before you allow it.",
+   "d": "Looking something up is different from creating, editing or deleting. Sort each action before you allow it.",
+   "dsrc": [
+    "Looking something up is different from creating, editing or deleting. Sort each action before you allow it."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "A safe rule. The guide's sample instructions end with: do not post or send anything.",
+      "What first. The Claude Academy guide says to connect HubSpot and Amplitude first, then Google Drive. Other tools can be found by browsing connectors in Claude."
+     ],
+     "src": [
+      "A safe rule. The guide's sample instructions end with: do not post or send anything.",
+      "What first. The Claude Academy guide says to connect HubSpot and Amplitude first, then Google Drive. Other tools can be found by browsing connectors in Claude."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Keep a log. Write down which actions you approved and when.",
+      "Worked example (made up). Six requests: look up open rates (read), write a draft reply (draft), update a status field (change), delete six old records (change, ask first), list what would be deleted (read), send a campaign (change). Three are changes and need your approval."
+     ],
+     "src": [
+      "Keep a log. Write down which actions you approved and when.",
+      "Worked example (made up). Six requests: look up open rates (read), write a draft reply (draft), update a status field (change), delete six old records (change, ask first), list what would be deleted (read), send a campaign (change). Three are changes and need your approval."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: If you have a connector and your admin allows it, run the strong prompt on made-up or test data only and stop at the draft. If you do not, do the paper practice: write a campaign draft record as a table from the sample details, writing open for the end date, then mark each action in the sample action list as read or change. Save your table and your marks.",
+     "src": [
+      "Your turn: If you have a connector and your admin allows it, run the strong prompt on made-up or test data only and stop at the draft. If you do not, do the paper practice: write a campaign draft record as a table from the sample details, writing open for the end date, then mark each action in the sample action list as read or change. Paste your table and your marks."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: Ask of each action: does it only look, or does it leave something different afterwards?",
+     "src": [
+      "Hint if stuck: Ask of each action: does it only look, or does it leave something different afterwards?"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Approve",
+   "p": "Check your approval setting. Claude may ask before it saves a draft or changes a record, and a scheduled task can have its own setting.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Confirm before change",
+    ""
+   ],
+   "m": [
+    "Strong",
+    "Clear",
+    "Low"
+   ],
+   "src": "Check your approval setting. Claude may ask before it saves a draft or changes a record, and a scheduled task can have its own setting.",
+   "d": "Check your approval setting. Claude may ask before it saves a draft or changes a record, and a scheduled task can have its own setting.",
+   "dsrc": [
+    "Check your approval setting. Claude may ask before it saves a draft or changes a record, and a scheduled task can have its own setting."
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Design tools. The guide also lists Canva as a connector for designs and templates.",
+      "Runs without a tool. It says that if a connector needs your approval during a scheduled run, the run may wait for you or finish without that tool."
+     ],
+     "src": [
+      "Design tools. The guide also lists Canva as a connector for designs and templates.",
+      "Runs without a tool. It says that if a connector needs your approval during a scheduled run, the run may wait for you or finish without that tool."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Ask yourself. What is the worst this action could do if I approve it without reading? Can I undo it?",
+      "Common mistake. Approving a batch of actions without reading the list."
+     ],
+     "src": [
+      "Ask yourself. What is the worst this action could do if I approve it without reading? Can I undo it?",
+      "Common mistake. Approving a batch of actions without reading the list."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "Only made-up or test data was used",
+      "Each action in the list is marked read or change",
+      "The end date is marked open, not invented",
+      "Nothing was changed, posted or sent"
+     ],
+     "src": [
+      "Only made-up or test data was used",
+      "Each action in the list is marked read or change",
+      "The end date is marked open, not invented",
+      "Nothing was changed, posted or sent"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: your campaign draft table and your read or change marks.",
+     "src": [
+      "Keep in your work kit: your campaign draft table and your read or change marks."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "What access does a connected tool give Claude?",
+   "o": [
+    "The same access you have in that tool.",
+    "More than you have",
+    "None until the admin logs in"
+   ],
+   "ok": 0,
+   "why": "The same access you have in that tool."
+  },
+  {
+   "q": "Which is a change?",
+   "o": [
+    "Show the campaign list",
+    "Delete an old campaign record.",
+    "Look up an owner"
+   ],
+   "ok": 1,
+   "why": "Delete an old campaign record."
+  },
+  {
+   "q": "What do you check after you create a scheduled task?",
+   "o": [
+    "Its colour",
+    "Its name",
+    "Its approval mode."
+   ],
+   "ok": 2,
+   "why": "Its approval mode."
+  },
+  {
+   "q": "What line makes a request safer?",
+   "o": [
+    "If an action would change a record, stop and ask me first.",
+    "Do it quickly",
+    "Use all tools"
+   ],
+   "ok": 0,
+   "why": "If an action would change a record, stop and ask me first."
+  }
+ ],
+ "sk": {
+  "tpl": "gate",
+  "N": [
+   [
+    "Connect",
+    "yel",
+    "Look up, no exports"
+   ],
+   [
+    "Access",
+    "blue",
+    "Your access, not more"
+   ],
+   [
+    "Read/change",
+    "org",
+    "Sort every action"
+   ],
+   [
+    "Approve",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Look up, no exports",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Your access, not more",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Sort every action",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2,
+     3
+    ],
+    "pk": [
+     2,
+     3
+    ],
+    "tag": [
+     3,
+     "Confirm before change",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

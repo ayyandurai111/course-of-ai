@@ -1,0 +1,443 @@
+{
+ "t": "Employee FAQ",
+ "sub": "Write an employee-facing FAQ to support our return-to-office transition.",
+ "min": 5,
+ "learn": [
+  "Background: The key plan details",
+  "Concerns: Warm and clear",
+  "Trace: Cite the sources"
+ ],
+ "ml": [
+  "Background",
+  "Concerns",
+  "Size"
+ ],
+ "N": {
+  "b0": [
+   80,
+   80,
+   "d",
+   "Background",
+   "yel"
+  ],
+  "b1": [
+   230,
+   220,
+   "heart",
+   "Concerns",
+   "blue"
+  ],
+  "b2": [
+   380,
+   80,
+   "p",
+   "Size",
+   "org"
+  ],
+  "b3": [
+   520,
+   220,
+   "r",
+   "Trace",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Background",
+   "p": "Use this background information [insert key RTO plan details].",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Give the key plan details",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Open",
+    "Open"
+   ],
+   "src": "Use this background information [insert key RTO plan details].",
+   "d": "Use this background information [insert key RTO plan details].",
+   "dsrc": [
+    "Use this background information [insert key RTO plan details]."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "The ChatGPT guide for HR has a prompt called \"Draft a return-to-office FAQ\". It is the pattern for any employee FAQ.",
+     "src": [
+      "The ChatGPT guide for HR has a prompt called \"Draft a return-to-office FAQ\". It is the pattern for any employee FAQ."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "State assumptions. Ask it to state its assumptions, so you can see where context may be missing.",
+      "Be specific. Be specific about the output format and constraints you want."
+     ],
+     "src": [
+      "State assumptions. Ask it to state its assumptions, so you can see where context may be missing.",
+      "Be specific. Be specific about the output format and constraints you want."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Why an FAQ. The same questions arrive again and again. One approved set of answers gives consistent replies and saves HR time.",
+      "Gather real questions first. Use anonymised questions from emails and chats. Group them into themes such as schedule, commute, equipment, exceptions.",
+      "Write answers from approved policy only. Paste the actual policy text and tell the AI to answer only from it and say \"ask HR\" when unsure."
+     ],
+     "src": [
+      "Why an FAQ. The same questions arrive again and again. One approved set of answers gives consistent replies and saves HR time.",
+      "Gather real questions first. Use anonymised questions from emails and chats. Group them into themes such as schedule, commute, equipment, exceptions.",
+      "Write answers from approved policy only. Paste the actual policy text and tell the AI to answer only from it and say \"ask HR\" when unsure."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Concerns",
+   "p": "Cover top employee concerns (e.g. hybrid schedules, health protocols, expectations) in a warm and clear tone.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Warm and clear tone",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Open"
+   ],
+   "src": "Cover top employee concerns (e.g. hybrid schedules, health protocols, expectations) in a warm and clear tone.",
+   "d": "Cover top employee concerns (e.g. hybrid schedules, health protocols, expectations) in a warm and clear tone.",
+   "dsrc": [
+    "Cover top employee concerns (e.g. hybrid schedules, health protocols, expectations) in a warm and clear tone."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Answer only from files. The Claude HR tutorial suggests project instructions that say to answer only from project documents, cite the section and heading, and flag gaps. That fits an FAQ.",
+      "Who it applies to. The same instructions say to name the employee group and location each answer applies to. Add a \"Who this covers\" line to every answer."
+     ],
+     "src": [
+      "Answer only from files. The Claude HR tutorial suggests project instructions that say to answer only from project documents, cite the section and heading, and flag gaps. That fits an FAQ.",
+      "Who it applies to. The same instructions say to name the employee group and location each answer applies to. Add a \"Who this covers\" line to every answer."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Structure each answer. Short answer, who it applies to, what to do next, who to contact.",
+      "Tone for change. Return-to-office questions can feel emotional. Acknowledge concerns, stay factual, avoid blame.",
+      "Worked example (made up). Q: \"Can I work from home on Fridays?\" A: summary of the approved rule, how to request an exception, and the contact."
+     ],
+     "src": [
+      "Structure each answer. Short answer, who it applies to, what to do next, who to contact.",
+      "Tone for change. Return-to-office questions can feel emotional. Acknowledge concerns, stay factual, avoid blame.",
+      "Worked example (made up). Q: \"Can I work from home on Fridays?\" A: summary of the approved rule, how to request an exception, and the contact."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Size",
+   "p": "Include 5–7 questions with answers.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Questions with answers",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "Include 5–7 questions with answers.",
+   "d": "Include 5–7 questions with answers.",
+   "dsrc": [
+    "Include 5–7 questions with answers."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Do not decide for people. The tutorial's instructions say to avoid recommending decisions about individuals. Send personal cases to HR."
+     ],
+     "src": [
+      "Do not decide for people. The tutorial's instructions say to avoid recommending decisions about individuals. Send personal cases to HR."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Common mistake. Letting the AI invent policy details that do not exist.",
+      "Method: build the FAQ in four steps. 1) Collect 20 real questions with names removed. 2) Group them by theme. 3) Answer each from the policy and give the section number. 4) Have the policy owner approve."
+     ],
+     "src": [
+      "Common mistake. Letting the AI invent policy details that do not exist.",
+      "Method: build the FAQ in four steps. 1) Collect 20 real questions with names removed. 2) Group them by theme. 3) Answer each from the policy and give the section number. 4) Have the policy owner approve."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Use the made-up leave policy from the last lesson as the background. Change the last line of the prompt to ask for 15 questions, and ask for the section number of the policy with each answer. Save the FAQ.",
+     "src": [
+      "Your turn: Use the made-up leave policy from the last lesson as the background. Change the last line of the prompt to ask for 15 questions, and ask for the section number of the policy with each answer. Paste the FAQ."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: Only name systems and people that appear in those files, and cite the files you used.",
+     "src": [
+      "Hint if stuck: Only name systems and people that appear in those files, and cite the files you used."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Trace",
+   "p": "Ask Claude to cite its sources, so you can trace each point.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Cite sources to trace points",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "Ask Claude to cite its sources, so you can trace each point.",
+   "d": "Ask Claude to cite its sources, so you can trace each point.",
+   "dsrc": [
+    "Ask Claude to cite its sources, so you can trace each point."
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Where the prompt sits. OpenAI's HR page lists the return-to-office FAQ under policy and program development. Its prompt asks for a warm, clear tone."
+     ],
+     "src": [
+      "Where the prompt sits. OpenAI's HR page lists the return-to-office FAQ under policy and program development. Its prompt asks for a warm, clear tone."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Self-check. Ask yourself: \"Could this answer cause a dispute if the reader follows it exactly?\" If yes, check the policy again.",
+      "Red flags. An answer without a section number. A date or amount not in the policy. A tone that blames the employee."
+     ],
+     "src": [
+      "Self-check. Ask yourself: \"Could this answer cause a dispute if the reader follows it exactly?\" If yes, check the policy again.",
+      "Red flags. An answer without a section number. A date or amount not in the policy. A tone that blames the employee."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "The answers come from the policy",
+      "Each answer shows its section number",
+      "The tone is warm and clear",
+      "You checked each answer against the policy"
+     ],
+     "src": [
+      "The answers come from the policy",
+      "Each answer shows its section number",
+      "The tone is warm and clear",
+      "You checked each answer against the policy"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: your employee FAQ.",
+     "src": [
+      "Keep in your work kit: your employee FAQ."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "What tone does the prompt ask for?",
+   "o": [
+    "Stern and short.",
+    "Warm and clear.",
+    "Funny."
+   ],
+   "ok": 1,
+   "why": "Cover top employee concerns (e.g. hybrid schedules, health protocols, expectations) in a warm and clear tone."
+  },
+  {
+   "q": "Why ask Claude to cite its sources?",
+   "o": [
+    "So you can trace each point",
+    "So the answer is longer",
+    "So the chat is private"
+   ],
+   "ok": 0,
+   "why": "Ask Claude to cite its sources, so you can trace each point."
+  },
+  {
+   "q": "How should the AI answer FAQ questions?",
+   "o": [
+    "Only from approved policy text, saying \"ask HR\" when unsure",
+    "From its own knowledge",
+    "With guesses"
+   ],
+   "ok": 0,
+   "why": "Never let the AI invent policy details."
+  }
+ ],
+ "sk": {
+  "tpl": "tree",
+  "N": [
+   [
+    "Background",
+    "yel",
+    ""
+   ],
+   [
+    "Concerns",
+    "blue",
+    "Warm and clear tone"
+   ],
+   [
+    "Size",
+    "org",
+    "Questions with answers"
+   ],
+   [
+    "Trace",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Give the key plan details",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Warm and clear tone",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Questions with answers",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2,
+     3
+    ],
+    "pk": [
+     2,
+     3
+    ],
+    "tag": [
+     3,
+     "Cite sources to trace points",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

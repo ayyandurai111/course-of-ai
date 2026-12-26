@@ -1,0 +1,442 @@
+{
+ "t": "From Variance to Three Management Slides",
+ "sub": "Name each slide, point to a template, and keep the detail in the notes.",
+ "min": 5,
+ "learn": [
+  "Three parts: Headline, drivers, outlook",
+  "Template: Last quarter's deck",
+  "Chart: Say the chart type"
+ ],
+ "ml": [
+  "Evidence",
+  "Checks",
+  "Risk"
+ ],
+ "N": {
+  "b0": [
+   80,
+   160,
+   "p",
+   "Three parts",
+   "yel"
+  ],
+  "b1": [
+   270,
+   160,
+   "d",
+   "Template",
+   "blue"
+  ],
+  "b2": [
+   480,
+   70,
+   "r",
+   "Chart",
+   "org"
+  ],
+  "b3": [
+   480,
+   250,
+   "g",
+   "Notes",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b1",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Three parts",
+   "p": "Name each part of the output: a headline page with result against plan, a drivers page, and an outlook page.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Headline, drivers, outlook",
+    ""
+   ],
+   "m": [
+    "Low",
+    "Low",
+    "High"
+   ],
+   "src": "Name each part of the output: a headline page with result against plan, a drivers page, and an outlook page.",
+   "d": "The drivers page has the top movers above your materiality threshold, with the known one-timers called out.",
+   "dsrc": [
+    "The drivers page has the top movers above your materiality threshold, with the known one-timers called out."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "Anitha's variance workbook has forty rows. The CFO wants three slides before Thursday, and Anitha has one hour.",
+     "src": [
+      "Anitha's variance workbook has forty rows. The CFO wants three slides before Thursday, and Anitha has one hour."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "Inputs in one folder. Anthropic's example puts the variance workbook, last quarter's deck and a list of known one-time items in one folder. Claude writes the finished .pptx back there.",
+      "Project instructions. Anthropic suggests a project for the board-prep folder. Store the materiality threshold, the slide template and the CFO's preferred phrasing in its instructions so they last."
+     ],
+     "src": [
+      "Inputs in one folder. Anthropic's example puts the variance workbook, last quarter's deck and a list of known one-time items in one folder. Claude writes the finished .pptx back there.",
+      "Project instructions. Anthropic suggests a project for the board-prep folder. Store the materiality threshold, the slide template and the CFO's preferred phrasing in its instructions so they last."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Method. Write one sentence per slide: the point it must make. Then list the figures that prove the point. A figure with no point goes to the notes.",
+      "Worked example (made up). Anitha's headline: revenue 12.4 million against plan 12.0 million, up 3%. Drivers: two lines over the rule, one one-time item of 150,000. Outlook: one risk and one action for next quarter.",
+      "Common mistake. Putting the whole table on the slide. The CFO then reads numbers and misses the message."
+     ],
+     "src": [
+      "Method. Write one sentence per slide: the point it must make. Then list the figures that prove the point. A figure with no point goes to the notes.",
+      "Worked example (made up). Anitha's headline: revenue 12.4 million against plan 12.0 million, up 3%. Drivers: two lines over the rule, one one-time item of 150,000. Outlook: one risk and one action for next quarter.",
+      "Common mistake. Putting the whole table on the slide. The CFO then reads numbers and misses the message."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Template",
+   "p": "Point to last quarter's deck as the example.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Last quarter's deck",
+    ""
+   ],
+   "m": [
+    "Some",
+    "Fair",
+    "Medium"
+   ],
+   "src": "Point to last quarter's deck as the example.",
+   "d": "Anthropic says the template is the example, not a description of one.",
+   "dsrc": [
+    "Anthropic says the template is the example, not a description of one."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Reusable skill. Tell Claude your rules and save the workflow as a custom skill, for example /variance-slides. Review it before saving.",
+      "Group sharing. Anthropic says sharing a skill with a group needs an Enterprise plan and an Owner who enables it. HIPAA-ready organizations have sharing off by default."
+     ],
+     "src": [
+      "Reusable skill. Tell Claude your rules and save the workflow as a custom skill, for example /variance-slides. Review it before saving.",
+      "Group sharing. Anthropic says sharing a skill with a group needs an Enterprise plan and an Owner who enables it. HIPAA-ready organizations have sharing off by default."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Ask yourself. If the CFO reads only the slide titles, do they get the story?",
+      "Red flags. Stop if a chart total differs from the workbook. Stop if a one-timer is missing from the call-outs."
+     ],
+     "src": [
+      "Ask yourself. If the CFO reads only the slide titles, do they get the story?",
+      "Red flags. Stop if a chart total differs from the workbook. Stop if a one-timer is missing from the call-outs."
+     ]
+    },
+    {
+     "h": "The demo",
+     "li": [
+      "Weak: Make slides from the variance.",
+      "Strong: Build three slides from the November variance data below: a headline page with result against plan; a drivers page with the top movers above our threshold of 10% or 50000, with the known one-timers called out, using a waterfall; and an outlook page with what carries into December. Match last quarter's layout. Put the supporting detail in the speaker notes, not on the slide."
+     ],
+     "src": [
+      "Weak: Make slides from the variance.",
+      "Strong: Build three slides from the November variance data below: a headline page with result against plan; a drivers page with the top movers above our threshold of 10% or 50000, with the known one-timers called out, using a waterfall; and an outlook page with what carries into December. Match last quarter's layout. Put the supporting detail in the speaker notes, not on the slide."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Chart",
+   "p": "Name the chart type you want.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Say the chart type",
+    ""
+   ],
+   "m": [
+    "Good",
+    "Clear",
+    "Lower"
+   ],
+   "src": "Name the chart type you want.",
+   "d": "Anthropic's example asks for a waterfall on the drivers page.",
+   "dsrc": [
+    "Anthropic's example asks for a waterfall on the drivers page."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Polish afterwards. Anthropic says you can polish the slides in Claude for PowerPoint or edit the workbook in Claude for Excel.",
+      "Checks before sending. Confirm the threshold matches current policy. Check that the one-timers list is current, because it drives the call-outs. Review the numbers and charts against the workbook, and read the speaker notes."
+     ],
+     "src": [
+      "Polish afterwards. Anthropic says you can polish the slides in Claude for PowerPoint or edit the workbook in Claude for Excel.",
+      "Checks before sending. Confirm the threshold matches current policy. Check that the one-timers list is current, because it drives the call-outs. Review the numbers and charts against the workbook, and read the speaker notes."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Title as message. Write each title as a full sentence with the finding, not as a label such as Drivers.",
+      "Variation: department pack. For a department head, keep the three-part structure but use their own cost centres and drop the others."
+     ],
+     "src": [
+      "Title as message. Write each title as a full sentence with the finding, not as a label such as Drivers.",
+      "Variation: department pack. For a department head, keep the three-part structure but use their own cost centres and drop the others."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Run the strong prompt in a new chat with no earlier messages. If your app cannot make slides, ask for a slide-by-slide text outline instead. Then check every number on the slides against the sample table. Save the three slide texts, the speaker notes and your check.",
+     "src": [
+      "Your turn: Run the strong prompt in a new chat without this course connected. If your app cannot make slides, ask for a slide-by-slide text outline instead. Then check every number on the slides against the sample table. Paste the three slide texts, the speaker notes and your check."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: Count the slides. Three means three.",
+     "src": [
+      "Hint if stuck: Count the slides. Three means three."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Notes",
+   "p": "Ask for the supporting detail in the speaker notes.",
+   "on": [
+    "b1",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Detail in the notes",
+    ""
+   ],
+   "m": [
+    "Strong",
+    "Clear",
+    "Low"
+   ],
+   "src": "Ask for the supporting detail in the speaker notes.",
+   "d": "Anthropic's tip is to put the detail in the notes pane, not on the slide.",
+   "dsrc": [
+    "Anthropic's tip is to put the detail in the notes pane, not on the slide."
+   ],
+   "pk": [
+    "b1",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "When to use slides. Anthropic's tutorial says slides fit when you will present the numbers. A doc fits when a reviewer will read closely and edit."
+     ],
+     "src": [
+      "When to use slides. Anthropic's tutorial says slides fit when you will present the numbers. A doc fits when a reviewer will read closely and edit."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Mini-exercise. Write three slide titles for a made-up result, using a full sentence for each. Add one line of detail for the speaker notes of each.",
+      "Checklist. Three parts named, template shown, chart type named, notes used, numbers tied to workbook, one-timers checked, reviewer named."
+     ],
+     "src": [
+      "Mini-exercise. Write three slide titles for a made-up result, using a full sentence for each. Add one line of detail for the speaker notes of each.",
+      "Checklist. Three parts named, template shown, chart type named, notes used, numbers tied to workbook, one-timers checked, reviewer named."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "There are exactly three slides",
+      "Every number matches the sample table",
+      "Detail is in the speaker notes"
+     ],
+     "src": [
+      "There are exactly three slides",
+      "Every number matches the sample table",
+      "Detail is in the speaker notes"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: your three-slide prompt.",
+     "src": [
+      "Keep in your work kit: your three-slide prompt."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Which request gives the CFO the slides they expect?",
+   "o": [
+    "Three slides: result against plan, drivers above the threshold with one-timers called out, and outlook",
+    "Make a nice deck",
+    "As many slides as possible"
+   ],
+   "ok": 0,
+   "why": "Naming each part stops filler and matches what the CFO expects."
+  },
+  {
+   "q": "Where does the supporting detail go?",
+   "o": [
+    "On the slide",
+    "In the speaker notes",
+    "Nowhere"
+   ],
+   "ok": 1,
+   "why": "Notes keep the slide clean."
+  }
+ ],
+ "sk": {
+  "tpl": "pyramid",
+  "N": [
+   [
+    "Three parts",
+    "yel",
+    ""
+   ],
+   [
+    "Template",
+    "blue",
+    "Last quarter's deck"
+   ],
+   [
+    "Chart",
+    "org",
+    "Say the chart type"
+   ],
+   [
+    "Notes",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Headline, drivers, outlook",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Last quarter's deck",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Say the chart type",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     3
+    ],
+    "pk": [
+     1,
+     3
+    ],
+    "tag": [
+     3,
+     "Detail in the notes",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

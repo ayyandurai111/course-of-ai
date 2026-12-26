@@ -1,0 +1,406 @@
+{
+  "t": "Access control",
+  "sub": "Check permission before the model sees anything.",
+  "min": 6,
+  "learn": [
+    "Permissions at retrieval",
+    "Groups in every cache key",
+    "Purge deleted documents"
+  ],
+  "ml": [
+    "Groups",
+    "Cache",
+    "Purge"
+  ],
+  "N": {
+    "0": [
+      75,
+      160,
+      "q",
+      "Asker",
+      "blue"
+    ],
+    "1": [
+      265,
+      160,
+      "lock",
+      "Filter",
+      "yel"
+    ],
+    "2": [
+      455,
+      70,
+      "d",
+      "Allowed",
+      "pur"
+    ],
+    "3": [
+      455,
+      250,
+      "cross",
+      "Locked",
+      "org"
+    ]
+  },
+  "E": {
+    "a": [
+      "0",
+      "1"
+    ],
+    "b": [
+      "1",
+      "2"
+    ],
+    "c": [
+      "1",
+      "3"
+    ]
+  },
+  "S": [
+    {
+      "t": "Nobody planned that",
+      "p": "A handbook is in the index.",
+      "on": [
+        "0"
+      ],
+      "ed": [],
+      "pk": [
+        "0",
+        "0"
+      ],
+      "bub": [
+        "0",
+        "Is there a staff discount?",
+        "bad"
+      ],
+      "m": [
+        "Open",
+        "—",
+        "—"
+      ],
+      "src": "Is there a staff discount?",
+      "d": "A staff handbook is added to the index and says staff get 30% off. A customer asks about a staff discount and the app answers. Nobody planned that.",
+      "dsrc": [
+        "It says staff get 30% off.",
+        "Nobody planned that."
+      ],
+      "deep": [
+        {
+          "h": "A handbook in the index",
+          "p": "A team adds a staff handbook to the index. A customer asks if there is a staff discount, and the app answers. Nobody planned that.",
+          "src": [
+            "Say a team adds a staff handbook to the index. It says staff get 30% off.",
+            "Is there a staff discount?",
+            "Nobody planned that."
+          ]
+        },
+        {
+          "h": "Public files and group files",
+          "p": "The simplest working rule uses folders. A file at the top of the data folder is public. A file inside a folder belongs to that folder's group, so staff/internal-hr.md is for the staff group. The default, when nothing else is known, is public only.",
+          "code": "def group_of(path):\n    parts = Path(path).parts\n    return parts[0] if len(parts) > 1 else \"public\"     # staff/internal-hr.md -> 'staff'\n\ndef allowed(chunk, user_groups):\n    return chunk[\"group\"] in set(user_groups) | {\"public\"}",
+          "after": "Filter before the chunks reach the prompt. A secret that was retrieved and then hidden by the model's good manners is already a leak."
+        }
+      ]
+    },
+    {
+      "t": "Check first",
+      "p": "Before the model sees anything.",
+      "on": [
+        "0",
+        "1"
+      ],
+      "ed": [
+        "a"
+      ],
+      "pk": [
+        "0",
+        "1"
+      ],
+      "bub": [
+        "1",
+        "Groups checked first",
+        ""
+      ],
+      "m": [
+        "Checked",
+        "—",
+        "—"
+      ],
+      "src": "check permission at retrieval time, before the model sees anything",
+      "d": "The rule is to check permission early, not late.",
+      "dsrc": [
+        "check permission at retrieval time, before the model sees anything",
+        "Filtering the answer afterwards is too late, because the secret is already in the prompt."
+      ],
+      "deep": [
+        {
+          "h": "Check at retrieval time",
+          "p": "Check permission at retrieval time, before the model sees anything.",
+          "src": [
+            "check permission at retrieval time, before the model sees anything"
+          ]
+        },
+        {
+          "h": "Why afterwards is too late",
+          "p": "Filtering the answer afterwards is too late, because the secret is already in the prompt.",
+          "src": [
+            "Filtering the answer afterwards is too late, because the secret is already in the prompt."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Search allowed",
+      "p": "Only the asker's groups.",
+      "on": [
+        "1",
+        "2"
+      ],
+      "ed": [
+        "b"
+      ],
+      "pk": [
+        "1",
+        "2"
+      ],
+      "bub": [
+        "2",
+        "Only the asker's groups",
+        "good"
+      ],
+      "m": [
+        "Checked",
+        "—",
+        "—"
+      ],
+      "src": "only the chunks of the asker's groups are searched",
+      "d": "Each chunk is saved with the groups that may read it. At question time, only the chunks of the asker's groups are searched.",
+      "dsrc": [
+        "Each chunk is saved with the groups that may read it.",
+        "only the chunks of the asker's groups are searched"
+      ],
+      "deep": [
+        {
+          "h": "Run the three commands",
+          "p": "Run three commands. Say what each one should print. The first should say it does not know. The second should answer with a source.",
+          "src": [
+            "The first should say it does not know. The second should answer with a source."
+          ]
+        },
+        {
+          "h": "Stale permissions",
+          "p": "Permissions go stale when a folder moves. Re-index after any move.",
+          "src": [
+            "Permissions go stale when a folder moves. Re-index after any move."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Blocked",
+      "p": "The rest stays hidden.",
+      "on": [
+        "1",
+        "3"
+      ],
+      "ed": [
+        "c"
+      ],
+      "pk": [
+        "1",
+        "3"
+      ],
+      "bub": [
+        "3",
+        "Model never sees these",
+        "good"
+      ],
+      "m": [
+        "Checked",
+        "—",
+        "—"
+      ],
+      "src": "The model never sees the rest",
+      "d": "Blocked chunks never reach the model.",
+      "dsrc": [
+        "The model never sees the rest, so it cannot leak them."
+      ],
+      "deep": [
+        {
+          "h": "The rest stays hidden",
+          "p": "The model never sees the rest, so it cannot leak them.",
+          "src": [
+            "The model never sees the rest, so it cannot leak them."
+          ]
+        },
+        {
+          "h": "When you are unsure",
+          "p": "When you are unsure, fail closed. Give less, not more.",
+          "src": [
+            "When you are unsure, fail closed: give less, not more."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Cache leak",
+      "p": "Put groups in every cache key.",
+      "on": [
+        "2"
+      ],
+      "ed": [],
+      "pk": [
+        "2",
+        "2"
+      ],
+      "bub": [
+        "2",
+        "Groups go in cache keys",
+        "good"
+      ],
+      "m": [
+        "Checked",
+        "Keyed",
+        "—"
+      ],
+      "src": "The fix is to put the groups in every cache key",
+      "d": "A cache can give one group's answer to another group.",
+      "dsrc": [
+        "A cached answer made for staff is served to the public.",
+        "The fix is to put the groups in every cache key."
+      ],
+      "deep": [
+        {
+          "h": "Caches can undo permissions",
+          "p": "A cached answer made for staff is served to the public. The fix is to put the groups in every cache key.",
+          "src": [
+            "A cached answer made for staff is served to the public. The fix is to put the groups in every cache key."
+          ]
+        },
+        {
+          "h": "Watch the leak",
+          "p": "A cache can undo your access control. If the cache key is only the question, then a staff member asks a question and the answer, built from a private document, is cached. A moment later a public user asks the same question and gets that answer. Nothing was retrieved for the second user, and the secret still escaped.",
+          "code": "# wrong: the answer is shared by everybody\nkey = hash(question)\n\n# right: the groups are part of the key\nkey = hash(question + \"|\" + \",\".join(sorted(user_groups)))",
+          "after": "Test this on purpose: take the groups out of the key, ask as staff, then ask as public, and watch the leak. Then put the groups back. The same rule applies to every shared store: if the content depends on who is asking, who is asking must be part of the key."
+        }
+      ]
+    },
+    {
+      "t": "Deleted file",
+      "p": "Remove its chunks and cached answers.",
+      "on": [
+        "3"
+      ],
+      "ed": [],
+      "pk": [
+        "3",
+        "3"
+      ],
+      "bub": [
+        "3",
+        "Deleted file? Purge it",
+        "good"
+      ],
+      "m": [
+        "Checked",
+        "Keyed",
+        "Purged"
+      ],
+      "src": "store.purge_source",
+      "d": "A deleted document can still be in the index or in cached answers. The fix is store.purge_source, which deletes its chunks and clears the caches.",
+      "dsrc": [
+        "A deleted document is still in the index or in cached answers.",
+        "which deletes its chunks and clears the caches"
+      ],
+      "deep": [
+        {
+          "h": "A deleted document can live on",
+          "p": "A deleted document is still in the index or in cached answers.",
+          "src": [
+            "A deleted document is still in the index or in cached answers."
+          ]
+        },
+        {
+          "h": "The fix is purge",
+          "p": "The fix is store.purge_source. It deletes the document's chunks and clears the caches.",
+          "src": [
+            "The fix is `store.purge_source`, which deletes its chunks and clears the caches."
+          ]
+        },
+        {
+          "h": "Files change and disappear",
+          "p": "People delete and edit files. If the index keeps chunks of a deleted file, the system keeps answering from a document that no longer exists, which is a privacy problem as well as a wrong-answer problem. So the index must follow the folder, and updating it should touch only what changed."
+        }
+      ]
+    }
+  ],
+  "Q": [
+    {
+      "q": "When do you check permission?",
+      "o": [
+        "After the answer",
+        "At retrieval, before the model sees anything",
+        "Never"
+      ],
+      "ok": 1,
+      "why": "Right. Filtering afterwards is too late."
+    },
+    {
+      "q": "A cached staff answer reaches the public. What is the fix?",
+      "o": [
+        "Put the groups in every cache key",
+        "Shorter answers",
+        "A bigger model"
+      ],
+      "ok": 0,
+      "why": "Right. Then the key differs per group."
+    },
+    {
+      "q": "Why is filtering the answer afterwards too late?",
+      "o": [
+        "The secret is already in the prompt",
+        "Answers are too short",
+        "Filters are slow"
+      ],
+      "ok": 0,
+      "why": "Right. The secret is already in the prompt."
+    },
+    {
+      "q": "A folder moves. What should you do?",
+      "o": [
+        "Nothing",
+        "Delete the cache by hand",
+        "Re-index after the move"
+      ],
+      "ok": 2,
+      "why": "Right. Permissions go stale when a folder moves. Re-index after any move."
+    }
+  ],
+  "terms": [
+    {
+      "w": "Group",
+      "d": "A label on a chunk that says who may read it. A file inside a folder belongs to that folder's group.",
+      "src": "A file inside a folder belongs to that folder's group"
+    },
+    {
+      "w": "Retrieval time",
+      "d": "The moment to check permission, before the model sees anything.",
+      "src": "check permission at retrieval time, before the model sees anything"
+    },
+    {
+      "w": "Leaky cache",
+      "d": "A cached answer made for staff that is served to the public.",
+      "src": "A cached answer made for staff is served to the public."
+    },
+    {
+      "w": "Purge",
+      "d": "Delete a document's chunks and clear the caches. The call is store.purge_source.",
+      "src": "which deletes its chunks and clears the caches"
+    },
+    {
+      "w": "Fail closed",
+      "d": "When you are unsure, give less, not more.",
+      "src": "When you are unsure, fail closed: give less, not more."
+    }
+  ]
+}

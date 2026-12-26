@@ -1,0 +1,454 @@
+{
+  "t": "Measure answers",
+  "sub": "Found is not the same as answered well.",
+  "min": 6,
+  "learn": [
+    "Faithful and correct",
+    "A second model is the judge",
+    "Judge the judge"
+  ],
+  "ml": [
+    "Faithful",
+    "Correct",
+    "Judge"
+  ],
+  "N": {
+    "0": [
+      75,
+      70,
+      "a",
+      "Answer",
+      "blue"
+    ],
+    "1": [
+      75,
+      250,
+      "d",
+      "Chunks",
+      "yel"
+    ],
+    "2": [
+      265,
+      160,
+      "m",
+      "Judge",
+      "pur"
+    ],
+    "3": [
+      455,
+      160,
+      "trophy",
+      "Verdict",
+      "acc2"
+    ],
+    "4": [
+      265,
+      270,
+      "p",
+      "Reference",
+      "org"
+    ]
+  },
+  "E": {
+    "a": [
+      "0",
+      "2"
+    ],
+    "b": [
+      "1",
+      "2"
+    ],
+    "c": [
+      "4",
+      "2"
+    ],
+    "d": [
+      "2",
+      "3"
+    ]
+  },
+  "S": [
+    {
+      "t": "Found, but not good",
+      "p": "Retrieval scores cannot see this.",
+      "on": [
+        "1"
+      ],
+      "ed": [],
+      "pk": [
+        "1",
+        "1"
+      ],
+      "bub": [
+        "1",
+        "Found, but extra sentence",
+        "bad"
+      ],
+      "m": [
+        "—",
+        "—",
+        "—"
+      ],
+      "src": "the model still added a sentence that was not in the document",
+      "d": "A team sees a perfect retrieval score, but users still complain. The right chunk was found and the model still added a sentence that was not in the document.",
+      "dsrc": [
+        "the model still added a sentence that was not in the document",
+        "Retrieval scores cannot see that."
+      ],
+      "deep": [
+        {
+          "h": "Perfect retrieval, unhappy users",
+          "p": "A team sees a perfect retrieval score. But users still complain. The right chunk was found, and the model still added a sentence that was not in the document.",
+          "src": [
+            "A team sees a perfect retrieval score. But users still complain.",
+            "the model still added a sentence that was not in the document."
+          ]
+        },
+        {
+          "h": "The gap",
+          "p": "Retrieval scores cannot see that.",
+          "src": [
+            "Retrieval scores cannot see that."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Give the answer",
+      "p": "The judge reads the question, the chunks and the answer.",
+      "on": [
+        "0",
+        "2"
+      ],
+      "ed": [
+        "a"
+      ],
+      "pk": [
+        "0",
+        "2"
+      ],
+      "bub": [
+        "2",
+        "The answer",
+        ""
+      ],
+      "m": [
+        "—",
+        "—",
+        "Reading"
+      ],
+      "src": "It reads the question, the reference, the chunks and the answer",
+      "d": "A second model call, the judge, reads the question, the reference, the chunks and the answer.",
+      "dsrc": [
+        "It reads the question, the reference, the chunks and the answer",
+        "We ask a second model call, the judge, to grade both."
+      ],
+      "deep": [
+        {
+          "h": "The judge",
+          "p": "We ask a second model call, the judge, to grade both. It reads the question, the reference, the chunks and the answer, and replies with JSON.",
+          "src": [
+            "We ask a second model call, the judge, to grade both.",
+            "It reads the question, the reference, the chunks and the answer"
+          ]
+        },
+        {
+          "h": "How it runs",
+          "p": "For each test question, the app gets an answer. Then it makes a second call.",
+          "src": [
+            "For each test question, the app gets an answer. Then it makes a second call."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Give the chunks",
+      "p": "The judge sees what the model saw.",
+      "on": [
+        "1",
+        "2"
+      ],
+      "ed": [
+        "b"
+      ],
+      "pk": [
+        "1",
+        "2"
+      ],
+      "bub": [
+        "2",
+        "The chunks",
+        ""
+      ],
+      "m": [
+        "—",
+        "—",
+        "Reading"
+      ],
+      "src": "It reads the question, the reference, the chunks and the answer",
+      "d": "The judge also sees the chunks, so it can check whether every claim is supported by the retrieved text.",
+      "dsrc": [
+        "is every claim in the answer supported by the retrieved text?",
+        "It reads the question, the reference, the chunks and the answer"
+      ],
+      "deep": [
+        {
+          "h": "Faithful",
+          "p": "Faithful asks: is every claim in the answer supported by the retrieved text? This is the check for made-up facts (hallucination).",
+          "src": [
+            "is every claim in the answer supported by the retrieved text?",
+            "This is the check for made-up facts (hallucination)."
+          ]
+        },
+        {
+          "h": "I don't know",
+          "p": "A refusal counts as faithful. One test question has no answer in your documents, to check that the refusal works.",
+          "src": [
+            "counts as faithful.",
+            "One test question has no answer in your documents"
+          ]
+        },
+        {
+          "h": "Cost of the judge",
+          "p": "It makes one or two extra calls per question, so a free tier may say 429 and ask you to wait.",
+          "src": [
+            "It also makes one or two extra calls per question, so a free tier may say 429 and ask you to wait."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Give the reference",
+      "p": "A person wrote the reference answer.",
+      "on": [
+        "4",
+        "2"
+      ],
+      "ed": [
+        "c"
+      ],
+      "pk": [
+        "4",
+        "2"
+      ],
+      "bub": [
+        "2",
+        "Reference answer",
+        ""
+      ],
+      "m": [
+        "—",
+        "—",
+        "Reading"
+      ],
+      "src": "does the answer agree with a reference answer that a person wrote",
+      "d": "The reference answer is written by a person. Correct means the answer agrees with it.",
+      "dsrc": [
+        "does the answer agree with a reference answer that a person wrote?"
+      ],
+      "deep": [
+        {
+          "h": "Correct",
+          "p": "Correct asks: does the answer agree with a reference answer that a person wrote?",
+          "src": [
+            "does the answer agree with a reference answer that a person wrote?"
+          ]
+        },
+        {
+          "h": "Read the two scores",
+          "li": [
+            "If faithful is low, the model adds things that are not in the chunks, so tighten the prompt.",
+            "If correct is low but faithful is high, the right chunk was probably not found, or the reference answer is out of date."
+          ],
+          "src": [
+            "If faithful is low, the model adds things that are not in the chunks, so tighten the prompt.",
+            "If correct is low but faithful is high, the right chunk was probably not found, or the reference answer is out of date."
+          ]
+        },
+        {
+          "h": "The two scores point to different fixes",
+          "p": "Read them separately.",
+          "src": [
+            "The two scores point to different fixes."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Grade it",
+      "p": "The judge replies in JSON.",
+      "on": [
+        "2",
+        "3"
+      ],
+      "ed": [
+        "d"
+      ],
+      "pk": [
+        "2",
+        "3"
+      ],
+      "bub": [
+        "3",
+        "JSON: faithful, correct, reason",
+        "good"
+      ],
+      "m": [
+        "Graded",
+        "Graded",
+        "Done"
+      ],
+      "src": "replies in JSON with faithful, correct and a short reason",
+      "d": "The judge grades faithful and correct, and replies in JSON with a short reason. The faithful check is for made-up facts, and I don't know counts as faithful.",
+      "dsrc": [
+        "replies in JSON with faithful, correct and a short reason",
+        "This is the check for made-up facts (hallucination)."
+      ],
+      "deep": [
+        {
+          "h": "The judge replies in JSON",
+          "p": "The judge replies in JSON with faithful, correct and a short reason.",
+          "src": [
+            "replies in JSON with faithful, correct and a short reason."
+          ]
+        },
+        {
+          "h": "extract_json",
+          "p": "extract_json finds the JSON inside the judge's reply, even if the model adds extra words. If it finds nothing, the answer is counted as a failure.",
+          "src": [
+            "finds the JSON inside the judge's reply, even if the model adds extra words.",
+            "the answer is counted as a failure."
+          ]
+        },
+        {
+          "h": "The output",
+          "p": "Each line shows faithful, correct and a short reason. At the end you get two percentages. If you see HTTP 429, wait and try again.",
+          "src": [
+            "At the end you get two percentages.",
+            "If you see HTTP 429, wait and try again."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Judge the judge",
+      "p": "A judge can be too kind.",
+      "on": [
+        "3"
+      ],
+      "ed": [],
+      "pk": [
+        "3",
+        "3"
+      ],
+      "bub": [
+        "3",
+        "Read some reasons by hand",
+        "good"
+      ],
+      "m": [
+        "Checked",
+        "Checked",
+        "Checked"
+      ],
+      "src": "Read a sample of its reasons by hand",
+      "d": "A judge can be too kind, can like long answers, and can repeat a mistake of the first model. Read a sample of its reasons by hand.",
+      "dsrc": [
+        "A judge can be too kind, can like long answers, and can repeat a mistake of the first model.",
+        "Read a sample of its reasons by hand."
+      ],
+      "deep": [
+        {
+          "h": "The judge is not perfect",
+          "p": "Judge the judge.",
+          "src": [
+            "A judge can be too kind, can like long answers, and can repeat a mistake of the first model.",
+            "Judge the judge."
+          ]
+        },
+        {
+          "h": "Break it",
+          "li": [
+            "Change one reference answer to a wrong one. Correctness should drop, faithfulness should not.",
+            "Read every reason and find one you disagree with.",
+            "Check that the question with no answer was refused."
+          ],
+          "src": [
+            "Correctness should drop, faithfulness should not.",
+            "find one you disagree with.",
+            "Check that the question with no answer was refused"
+          ]
+        }
+      ]
+    }
+  ],
+  "Q": [
+    {
+      "q": "What does faithful mean?",
+      "o": [
+        "The answer matches a reference",
+        "Every claim is supported by the retrieved text",
+        "The answer is long"
+      ],
+      "ok": 1,
+      "why": "Right. I don't know counts as faithful."
+    },
+    {
+      "q": "What should you do about the judge?",
+      "o": [
+        "Trust it fully",
+        "Never use it",
+        "Read a sample of its reasons by hand"
+      ],
+      "ok": 2,
+      "why": "Right. Judge the judge."
+    },
+    {
+      "q": "Faithful is low. What does that mean?",
+      "o": [
+        "The model adds things not in the chunks",
+        "The reference is old",
+        "Search failed"
+      ],
+      "ok": 0,
+      "why": "Right. If faithful is low, the model adds things that are not in the chunks, so tighten the prompt."
+    },
+    {
+      "q": "Does I don't know count as faithful?",
+      "o": [
+        "No",
+        "Yes",
+        "Only for long answers"
+      ],
+      "ok": 1,
+      "why": "Right. I don't know counts as faithful."
+    }
+  ],
+  "terms": [
+    {
+      "w": "Faithful",
+      "d": "Is every claim in the answer supported by the retrieved text? It checks for made-up facts.",
+      "src": "is every claim in the answer supported by the retrieved text?"
+    },
+    {
+      "w": "Correct",
+      "d": "Does the answer agree with a reference answer that a person wrote?",
+      "src": "does the answer agree with a reference answer that a person wrote?"
+    },
+    {
+      "w": "Judge",
+      "d": "A second model call that grades the answer.",
+      "src": "We ask a second model call, the judge, to grade both."
+    },
+    {
+      "w": "Hallucination",
+      "d": "A made-up fact. The faithful check looks for it.",
+      "src": "This is the check for made-up facts (hallucination)."
+    },
+    {
+      "w": "extract_json",
+      "d": "Finds the JSON inside the judge's reply, even if the model adds extra words.",
+      "src": "extract_json finds the JSON inside the judge's reply, even if the model adds extra words."
+    }
+  ]
+}

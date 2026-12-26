@@ -1,0 +1,2415 @@
+/* Visual lessons. Uses the website's own colours and fonts (styles/globals.css); light theme only.
+   One raised surface (the diagram lab). Everything else sits on the page and is separated by hairlines. */
+.visual {
+  --card: var(--surface);
+  --acc2: var(--accent-soft);
+  --bad: var(--err);
+  /* diagram box tints: the site's pastels */
+  --blue: #dbe5fb;
+  --org: var(--peach-deep);
+  --pur: #e6e1fa;
+  --yel: #fff1b8;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 20px 20px 64px;
+  min-height: 70vh;
+  color: var(--ink);
+  font: 15px/1.6 var(--font);
+}
+.visual h1,
+.visual h2,
+.visual h3 {
+  font-family: var(--display);
+  letter-spacing: -0.01em;
+}
+.visual a {
+  color: var(--link);
+}
+.visual .muted {
+  color: var(--muted);
+  margin: 6px 0 0;
+}
+.visual button:focus-visible,
+.visual a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- top bar ---------- */
+.visual .top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 0 0 14px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.visual .top .back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.visual .top .back:hover {
+  text-decoration: underline;
+}
+.visual .top strong {
+  font-size: 15px;
+  padding-left: 14px;
+  border-left: 1px solid var(--line);
+}
+.visual .progress {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.visual .progress .bar {
+  width: 140px;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--hair);
+  overflow: hidden;
+}
+.visual .progress .bar i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 99px;
+  transition: width 0.4s ease;
+}
+.visual .progress small {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+/* ---------- layout ---------- */
+.visual .layout {
+  display: grid;
+  gap: 28px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 900px) {
+  .visual .layout {
+    grid-template-columns: 268px minmax(0, 1fr);
+    align-items: start;
+  }
+  .visual nav {
+    position: sticky;
+    top: 16px;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+}
+
+/* ---------- lesson list ---------- */
+.visual nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.visual .lesson {
+  flex: none; /* in the scrolling list a long title keeps its full height instead of being squeezed and cut */
+  position: relative;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  margin: 0;
+  padding: 9px 12px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.visual .lesson:hover:not(:disabled):not([aria-current]) {
+  background: var(--hair);
+}
+.visual .lesson[aria-current] {
+  background: var(--accent-soft);
+  font-weight: 700;
+}
+.visual .lesson[aria-current]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--accent);
+}
+.visual .lesson:disabled {
+  color: var(--muted);
+  cursor: not-allowed;
+}
+.visual .lesson .num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.visual .lesson[aria-current] .num {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.visual .lesson.is-done .num {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.visual .lesson:disabled .num {
+  background: var(--hair);
+  border-color: transparent;
+}
+.visual .lesson .name {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.visual .lesson small {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 12.5px;
+}
+.visual .lesson.is-done small {
+  color: var(--ok);
+  font-weight: 600;
+}
+.visual .legend {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  margin: 10px 4px 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.visual .legend svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+/* ---------- lesson header ---------- */
+.visual .content {
+  min-width: 0;
+}
+.visual .lead h1 {
+  margin: 0 0 6px;
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+  line-height: 1.15;
+}
+.visual .sub {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+  max-width: 62ch;
+}
+.visual .facts {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+.visual .facts li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--surface);
+  white-space: nowrap;
+}
+.visual .facts svg {
+  color: var(--accent);
+}
+.visual .learn {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  display: grid;
+  gap: 12px 28px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+.visual .learn li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.visual .learn svg {
+  margin-top: 2px;
+  color: var(--accent);
+}
+
+/* ---------- the lab: the one raised surface ---------- */
+.visual .lab {
+  margin-top: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+.visual .state {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid var(--line);
+  background: #fbfbfe;
+}
+.visual .state .cell {
+  padding: 11px 18px;
+  border-left: 1px solid var(--line);
+  min-width: 0;
+  transition: background 0.3s;
+}
+.visual .state .cell:first-child {
+  border-left: 0;
+}
+.visual .state small {
+  display: block;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.visual .state b {
+  display: block;
+  font-size: 1rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  animation: settle 0.5s ease;
+}
+.visual .state .changed {
+  background: var(--accent-soft);
+}
+.visual .state .changed b {
+  color: var(--link);
+}
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.visual .stage {
+  position: relative;
+  background: var(--surface);
+}
+/* Only the diagram stretches. Small icons (check, clock, chevrons...) keep the size they are given. */
+.visual .viewport > svg {
+  display: block;
+  width: 100%;
+}
+.visual svg.lucide {
+  flex: none;
+}
+.visual .viewport {
+  position: relative;
+  overflow: hidden;
+}
+.visual .viewport svg {
+  height: clamp(320px, 52vh, 520px);
+  cursor: default;
+  touch-action: pan-y;
+  /* the diagram is something to move, never something to select: no text highlight while dragging */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.visual .viewport svg *::selection {
+  background: transparent;
+}
+.visual .viewport .hint {
+  -webkit-user-select: none;
+  user-select: none;
+}
+.visual .hint {
+  position: absolute;
+  left: 14px;
+  bottom: 10px;
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+/* diagram parts */
+.visual .floor polyline {
+  stroke: var(--hair);
+}
+.visual .edge {
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-dasharray: 6 6;
+  opacity: 0.22;
+}
+.visual .edge.on {
+  stroke: var(--accent);
+  stroke-width: 3.5;
+  stroke-dasharray: none;
+  opacity: 1;
+  stroke-linecap: round;
+}
+.visual .nd {
+  cursor: move;
+  transition: opacity 0.3s;
+}
+.visual svg.lit .nd:not(.on) {
+  opacity: 0.62;
+}
+.visual .nd .face {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.visual .nd.on .face {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+.visual .nd .shadow,
+.visual .nd .shade {
+  fill: #000;
+}
+.visual .nd .shadow {
+  opacity: 0.1;
+}
+.visual .nd .pill {
+  fill: #fff;
+  stroke: var(--line);
+  stroke-width: 1;
+  opacity: 0.94;
+}
+.visual .nd.on .pill {
+  stroke: var(--accent);
+}
+.visual svg text {
+  fill: var(--ink);
+  text-anchor: middle;
+  font: 700 13.5px var(--font);
+  /* crisp, even letters; the pointer passes through so the text can never be picked up */
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.visual .pk {
+  fill: var(--accent);
+  stroke: #fff;
+  stroke-width: 3;
+}
+.visual .bub rect {
+  fill: var(--acc2);
+  stroke: var(--accent);
+}
+.visual .bub.bad rect {
+  fill: var(--org);
+  stroke: var(--bad);
+}
+.visual .move {
+  transform: translate(var(--b));
+  animation: flow 1.8s ease-in-out;
+}
+@keyframes flow {
+  from {
+    transform: translate(var(--a));
+  }
+  to {
+    transform: translate(var(--b));
+  }
+}
+
+/* step rail, docked under the diagram */
+.visual .rail {
+  list-style: none;
+  display: flex;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  background: #fbfbfe;
+  overflow-x: auto;
+}
+.visual .rail li {
+  flex: 1 0 0;
+  min-width: 84px;
+  position: relative;
+  border-left: 1px solid var(--line);
+}
+.visual .rail li:first-child {
+  border-left: 0;
+}
+.visual .rail li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: transparent;
+}
+.visual .rail li.done::after {
+  background: var(--accent);
+  opacity: 0.45;
+}
+.visual .rail li.now::after {
+  background: var(--accent);
+}
+.visual .rail button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 11px 14px 14px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  color: var(--muted);
+}
+.visual .rail button:hover {
+  background: var(--hair);
+}
+.visual .rail .now button {
+  background: var(--surface);
+  color: var(--ink);
+}
+.visual .rail .dot {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--hair);
+  font-size: 12px;
+  font-weight: 700;
+}
+.visual .rail .done .dot {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.visual .rail .now .dot {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.visual .rail .cap {
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+@media (max-width: 719px) {
+  .visual .rail .cap {
+    display: none;
+  }
+  .visual .rail li {
+    min-width: 52px;
+  }
+  .visual .rail button {
+    align-items: center;
+  }
+}
+
+/* narration under the diagram */
+.visual .step {
+  padding: 20px 24px 22px;
+  border-top: 1px solid var(--line);
+}
+.visual .step small {
+  color: var(--link);
+  font-weight: 700;
+  font-size: 13px;
+}
+.visual .step h2 {
+  margin: 2px 0 6px;
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+.visual .step p {
+  margin: 0;
+  max-width: 62ch;
+}
+
+/* ---------- "Go deeper": the full detail of the step that is on screen ---------- */
+.visual .deeper {
+  margin-top: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  animation: rise 0.35s ease;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.visual .deeper header {
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, #fbfbfe, var(--surface));
+}
+.visual .deeper .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--link);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.visual .deeper .eyebrow i {
+  font-style: normal;
+  opacity: 0.5;
+}
+.visual .deeper h2 {
+  margin: 6px 0 0;
+  font-size: 1.45rem;
+  line-height: 1.2;
+}
+.visual .deeper .lede {
+  margin: 12px 0 0;
+  max-width: 68ch;
+  font-size: 1.04rem;
+  line-height: 1.65;
+  color: var(--ink);
+}
+.visual .deeper .topics {
+  padding: 6px 24px 10px;
+  counter-reset: topic;
+}
+.visual .deeper .topic {
+  position: relative;
+  padding: 18px 0 18px 40px;
+  border-top: 1px solid var(--hair);
+  counter-increment: topic;
+}
+.visual .deeper .topic:first-child {
+  border-top: 0;
+}
+.visual .deeper .topic::before {
+  content: counter(topic);
+  position: absolute;
+  left: 0;
+  top: 18px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--link);
+  font-size: 12.5px;
+  font-weight: 800;
+}
+.visual .deeper .topic h3 {
+  margin: 3px 0 8px;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+.visual .deeper .topic p {
+  margin: 0 0 8px;
+  color: var(--ink);
+}
+.visual .deeper .topic pre.eg {
+  margin: 4px 0 10px;
+  padding: 10px 12px;
+  overflow-x: auto;
+  border-radius: 10px;
+  background: #f3f6f5;
+  border: 1px solid #dfe7e4;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  white-space: pre;
+}
+.visual .deeper .topic pre.eg code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.visual .deeper .topic ul,
+.visual .deeper .topic ol {
+  margin: 0;
+  padding-left: 20px;
+}
+.visual .deeper .topic li {
+  margin: 0 0 6px;
+  padding-left: 4px;
+  line-height: 1.55;
+}
+.visual .deeper .topic li:last-child {
+  margin-bottom: 0;
+}
+.visual .deeper > footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 14px 24px 18px;
+  border-top: 1px solid var(--line);
+  background: #fbfbfe;
+}
+.visual .deeper > footer button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 10px 16px;
+  min-height: 56px;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: left;
+}
+.visual .deeper > footer button span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.visual .deeper > footer button small {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+.visual .deeper > footer .next-step {
+  justify-content: space-between;
+  text-align: right;
+  border-color: var(--accent);
+}
+.visual .deeper > footer button:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+@media (max-width: 560px) {
+  .visual .deeper header {
+    padding: 18px 16px 14px;
+  }
+  .visual .deeper .topics {
+    padding: 4px 16px 8px;
+  }
+  .visual .deeper > footer {
+    padding: 12px 16px 16px;
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- diagram on the left, reading on the right ---------- */
+.visual .work {
+  display: grid;
+  gap: 20px;
+  margin-top: 24px;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+.visual .work .lab,
+.visual .work .deeper {
+  margin-top: 0;
+}
+@media (min-width: 1060px) {
+  .visual .work {
+    grid-template-columns: minmax(0, 1.2fr) minmax(340px, 0.8fr);
+  }
+  .visual .work {
+    align-items: stretch;
+  }
+  /* Go deeper is exactly as tall as the diagram card; its text scrolls inside */
+  .visual .work .deeper {
+    height: 0;
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .visual .work .deeper .reader {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+  .visual .work .deeper > footer {
+    flex: none;
+  }
+  .visual .work .viewport svg {
+    height: clamp(230px, 38vh, 380px);
+  }
+  .visual .work .rail button {
+    padding: 9px 10px 11px;
+  }
+  .visual .work .rail li {
+    min-width: 0;
+  }
+  .visual .work .rail .cap {
+    display: none;
+  }
+  .visual .work .rail button {
+    align-items: center;
+  }
+  .visual .work .step {
+    padding: 16px 20px 18px;
+  }
+  .visual .work .step h2 {
+    font-size: 1.15rem;
+  }
+  .visual .work .step p {
+    font-size: 14.5px;
+  }
+  .visual .work .controls {
+    margin-top: 12px;
+  }
+  /* the step title is already on the left; the reading column starts with its label */
+  .visual .work .deeper h2 {
+    display: none;
+  }
+  .visual .work .deeper .lede {
+    margin-top: 10px;
+    font-size: 1rem;
+  }
+}
+
+/* arrow: shows or hides the lesson list (a slide-over on phones and tablets) */
+.visual .navtoggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+.visual .navtoggle:hover,
+.visual .navtoggle[aria-expanded="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.visual .top strong {
+  padding-left: 0;
+  border-left: 0;
+}
+.visual .top .progress {
+  margin-left: auto;
+}
+.visual .scrim {
+  display: none;
+}
+@media (max-width: 899px) {
+  .visual nav:not([hidden]) {
+    position: fixed;
+    z-index: 50;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: min(320px, 86vw);
+    padding: 18px 12px;
+    background: var(--surface);
+    box-shadow: 8px 0 32px rgba(26, 27, 46, 0.18);
+    overflow-y: auto;
+  }
+  .visual .scrim {
+    display: block;
+    position: fixed;
+    z-index: 40;
+    inset: 0;
+    background: var(--scrim);
+  }
+}
+.visual nav[hidden] {
+  display: none;
+}
+@media (min-width: 900px) {
+  .visual .layout.nav-off {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* buttons */
+.visual .controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.visual .controls button,
+.visual .up-next button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 8px 14px;
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+.visual .controls button:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+.visual button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.visual button.primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+.visual button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ---------- reading sections ---------- */
+.visual .more,
+.visual .terms,
+.visual .quiz,
+.visual .quiz-locked {
+  margin-top: 40px;
+}
+.visual .more > h2,
+.visual .terms > h2,
+.visual .quiz h2 {
+  margin: 0 0 14px;
+  font-size: 1.3rem;
+}
+.visual .topics {
+  display: grid;
+  gap: 28px 40px;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+.visual .topic {
+  padding-top: 14px;
+  border-top: 2px solid var(--ink);
+}
+.visual .topic h3 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+}
+.visual .topic p {
+  margin: 0 0 8px;
+  color: var(--muted);
+}
+.visual .topic ul,
+.visual .topic ol {
+  margin: 6px 0 0;
+  padding-left: 20px;
+}
+.visual .topic li {
+  margin: 0 0 6px;
+  padding-left: 2px;
+}
+.visual .topic li::marker {
+  color: var(--accent);
+  font-weight: 700;
+}
+.visual .terms dl {
+  margin: 0;
+  display: grid;
+  gap: 0 40px;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+.visual .terms dl > div {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.visual .terms dt {
+  font-weight: 700;
+}
+.visual .terms dd {
+  margin: 2px 0 0;
+  color: var(--muted);
+}
+
+/* "Go deeper" can be folded; it starts closed on a phone */
+.visual details.more > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 14px;
+  cursor: pointer;
+  list-style: none;
+}
+.visual details.more > summary::-webkit-details-marker {
+  display: none;
+}
+.visual details.more > summary h2 {
+  margin: 0;
+}
+.visual details.more > summary svg {
+  flex: none;
+  color: var(--muted);
+  transition: transform 0.2s ease;
+}
+.visual details.more[open] > summary svg {
+  transform: rotate(180deg);
+}
+.visual details.more:not([open]) > summary {
+  margin-bottom: 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.visual details.more > summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .visual details.more > summary svg {
+    transition: none;
+  }
+}
+
+/* ---------- quiz ---------- */
+.visual .quiz-locked {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 14px 16px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  color: var(--muted);
+}
+.visual .quiz-locked p {
+  margin: 0;
+}
+.visual .quiz-locked b {
+  color: var(--ink);
+}
+.visual .quiz-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.visual .quiz .tally {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 13.5px;
+}
+.visual .quiz .card {
+  margin-top: 14px;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+}
+.visual .quiz .card h3 {
+  display: flex;
+  gap: 10px;
+  margin: 0 0 12px;
+  font-size: 1.02rem;
+  line-height: 1.35;
+}
+.visual .quiz .qn {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 12px;
+}
+.visual .options {
+  display: grid;
+  gap: 8px;
+}
+.visual .options button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: 0;
+  padding: 10px 14px;
+  min-height: 46px;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+}
+.visual .options button:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: #f7fcfa;
+}
+.visual .options .letter {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--hair);
+  font-size: 12px;
+  font-weight: 700;
+}
+.visual .options button.right {
+  border-color: var(--accent);
+  background: var(--acc2);
+  opacity: 1;
+  font-weight: 600;
+}
+.visual .options button.right .letter {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.visual .options button.wrong {
+  border-color: var(--bad);
+  background: var(--err-soft);
+}
+.visual .options button.wrong .letter {
+  background: var(--bad);
+  color: #fff;
+}
+.visual .options button:disabled:not(.right) {
+  opacity: 0.55;
+}
+.visual .ok {
+  color: var(--ok);
+  font-weight: 600;
+  margin: 12px 0 0;
+}
+.visual .no {
+  color: var(--bad);
+  margin: 12px 0 0;
+}
+.visual .ok.done {
+  padding: 14px 16px;
+  background: var(--ok-soft);
+  border-radius: 12px;
+  margin-top: 18px;
+}
+
+/* ---------- build it with the AI teacher (MCP) ---------- */
+/* ---------- after the quiz: move on, or see the plans ---------- */
+.visual .up-next {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px 24px;
+}
+.visual .up-next .upsell {
+  flex: 1 1 280px;
+}
+.visual .up-next .upsell h3 {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+}
+.visual .up-next .upsell p {
+  margin: 0;
+  color: var(--muted);
+}
+.visual .up-next-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.visual .up-next .see-plans {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  color: var(--link);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.visual .next {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: var(--ink);
+  color: #fff;
+}
+.visual .next .ns-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+.visual .next .kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px 2px 8px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--teal-light);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+.visual .next h2 {
+  margin: 7px 0 0;
+  font-size: 1.08rem;
+  line-height: 1.35;
+  color: #fff;
+}
+.visual .next .recommended {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.65);
+}
+.visual .next .ns-apps {
+  display: flex;
+  gap: 7px;
+}
+.visual .next .ns-apps button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+  opacity: 0.45;
+  transition:
+    opacity 0.18s,
+    transform 0.18s,
+    box-shadow 0.18s;
+}
+.visual .next .ns-apps button:hover {
+  opacity: 0.85;
+}
+.visual .next .ns-apps button[aria-pressed="true"] {
+  opacity: 1;
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 2px var(--teal-light);
+}
+.visual .next .ns-steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 0;
+}
+.visual .next .ns-steps li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto 1fr;
+  gap: 2px 9px;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  transition:
+    border-color 0.25s,
+    background-color 0.25s;
+}
+.visual .next .ns-steps li.ns-now {
+  border-color: var(--teal-light);
+  background: rgba(255, 255, 255, 0.07);
+}
+.visual .next .ns-steps .ns-num {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  font-size: 11px;
+  font-weight: 800;
+}
+.visual .next .ns-steps .ns-now .ns-num,
+.visual .next .ns-steps .ns-done .ns-num {
+  background: var(--accent);
+}
+.visual .next .ns-steps strong {
+  font-size: 13.5px;
+}
+.visual .next .ns-steps small {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.62);
+}
+.visual .next .ns-steps .acts {
+  grid-column: 1 / -1;
+  align-self: end;
+  margin-top: 8px;
+}
+.visual .next .acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+.visual .next .btn,
+.visual .next .ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  min-height: 34px;
+  padding: 5px 12px;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.visual .next .btn {
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+.visual .next .btn:hover {
+  background: var(--accent-hover);
+}
+.visual .next .ghost {
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: transparent;
+  color: #fff;
+}
+.visual .next .ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+.visual .next .ns-ready {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  margin-top: 16px;
+  padding: 12px;
+  border: 1px solid var(--teal-light);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.07);
+}
+.visual .next .ns-ready p {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.visual .next .ns-link,
+.visual .next .ns-guide {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.62);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.visual .next .ns-guide {
+  display: inline-block;
+  margin-top: 10px;
+}
+.visual .next .by-hand {
+  flex-basis: 100%;
+  font-size: 0.75rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.visual .next .ns-copy p {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.72);
+}
+.visual .next .flow {
+  list-style: none;
+  counter-reset: f;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 14px;
+  margin: 10px 0 0;
+  padding: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.visual .next .flow li {
+  counter-increment: f;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.visual .next .flow li::before {
+  content: counter(f);
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--accent);
+  font-size: 10.5px;
+  font-weight: 800;
+}
+.visual .next .recommended {
+  margin-top: 12px;
+}
+.visual .next dialog {
+  width: min(440px, calc(100vw - 28px));
+  max-height: calc(100dvh - 28px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  background: var(--ink);
+  color: #fff;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+.visual .next dialog::backdrop {
+  background: rgba(20, 20, 35, 0.6);
+  backdrop-filter: blur(3px);
+}
+.visual .next .ns-panel {
+  padding: 18px;
+}
+.visual .next .ns-panel .ns-head {
+  flex-wrap: nowrap;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.visual .next .ns-panel h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #fff;
+}
+.visual .next .ns-close {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) {
+  .visual .next * {
+    transition: none !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .visual .state b {
+    font-size: 0.92rem;
+  }
+  .visual {
+    padding: 14px 14px 48px;
+  }
+  .visual .progress {
+    margin-left: 0;
+    width: 100%;
+  }
+  .visual .state .cell {
+    padding: 9px 12px;
+  }
+  .visual .step {
+    padding: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .visual .move,
+  .visual .deeper,
+  .visual .state b {
+    animation: none;
+  }
+  .visual .progress .bar i,
+  .visual .nd,
+  .visual .state .cell {
+    transition: none;
+  }
+}
+
+/* ---------- compact lesson header: the diagram should be on screen at once ---------- */
+.visual .lead {
+  max-width: none; /* the site has a global .lead rule for page intros */
+  display: grid;
+  gap: 4px 24px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+}
+.visual .lead h1 {
+  grid-column: 1;
+  font-size: clamp(1.45rem, 2.2vw, 1.8rem);
+}
+.visual .lead .sub {
+  grid-column: 1;
+  font-size: 0.98rem;
+}
+.visual .lead .facts {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  margin: 0;
+}
+.visual .lead .learn {
+  grid-column: 1 / -1;
+  margin: 12px 0 0;
+  padding: 10px 16px;
+  border-radius: 12px;
+  gap: 6px 24px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  font-size: 13.5px;
+}
+.visual .lead .learn li {
+  font-size: 13.5px;
+}
+.visual .work {
+  margin-top: 16px;
+}
+@media (max-width: 720px) {
+  .visual .lead {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .visual .lead .facts {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: 10px;
+  }
+}
+.visual .deeper > footer .next-step {
+  justify-content: space-between;
+  text-align: left;
+}
+
+.visual .lead .sub {
+  max-width: 70ch;
+}
+@media (min-width: 1060px) {
+  .visual .lead .learn {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.visual .deeper > footer button b {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.visual .deeper > footer .next-step span {
+  text-align: left;
+}
+.visual .deeper > footer button {
+  min-height: 52px;
+}
+
+/* Group study: the lesson sits in a column next to the meeting, so it uses that column's width. */
+.visual.embedded {
+  max-width: none;
+  margin: 0;
+  padding: 12px 12px 24px;
+  min-height: 0;
+}
+.visual.embedded .layout.nav-off {
+  display: block;
+}
+
+/* ---------- storyboard (Professional courses): a hand-drawn comic panel instead of the 3D diagram ---------- */
+.visual .sb-stage {
+  --hand: "Patrick Hand", "Segoe Print", "Bradley Hand", cursive;
+  background-color: #fffefb;
+  background-image: radial-gradient(#d9dcec 1.1px, transparent 1.2px);
+  background-size: 24px 24px;
+  padding: 30px 18px 26px;
+}
+.visual .sb {
+  max-width: 560px;
+  margin: 0 auto;
+}
+.visual .sb-panel {
+  position: relative;
+  transform: rotate(var(--r)) translateY(-4px) scale(1.01);
+  animation: sb-slide 0.45s ease-out both;
+}
+@keyframes sb-slide {
+  from {
+    opacity: 0;
+    transform: translateX(48px) rotate(var(--r));
+  }
+  to {
+    opacity: 1;
+    transform: rotate(var(--r)) translateY(-4px) scale(1.01);
+  }
+}
+.visual .sb-frame {
+  position: relative;
+  background: #fff;
+  box-shadow: 0 18px 26px -14px rgba(11, 148, 121, 0.55);
+}
+.visual .sb-frame::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 78px;
+  height: 22px;
+  margin-left: -39px;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(26, 27, 46, 0.1);
+  transform: rotate(var(--t));
+  z-index: 2;
+}
+.visual .sb-art {
+  display: block;
+  width: 100%;
+  height: auto !important; /* beats the 3D diagram's fixed height rule */
+  aspect-ratio: 280 / 200;
+}
+.visual .sb-frame .rough {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100% !important;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 3;
+}
+.visual .sb-frame .rough path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.8;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.95;
+}
+.visual .sb-frame .rough path + path {
+  opacity: 0.25;
+}
+.visual .sb-num {
+  position: absolute;
+  left: -8px;
+  top: -10px;
+  z-index: 4;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font: 400 19px var(--hand);
+  transform: rotate(-6deg);
+}
+.visual .sb-cap {
+  position: relative;
+  margin: 12px 6px 0;
+  padding: 8px 12px;
+  background: var(--c);
+  color: var(--ink);
+  font: 400 19px/1.25 var(--hand);
+  box-shadow: 0 8px 14px -10px rgba(26, 27, 46, 0.5);
+  transform: rotate(var(--cr));
+}
+/* the drawing: same classes as the demo, kept under .sb-art so nothing else on the page is touched */
+.visual .sb-art * {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.visual .sb-art .s {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.2;
+}
+.visual .sb-art .s.r {
+  stroke: var(--err);
+}
+.visual .sb-art .s.w {
+  stroke: #fff;
+}
+.visual .sb-art .f {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.visual .sb-art text.t {
+  text-anchor: start; /* beats the 3D diagram's centred labels (.visual svg text) */
+  font: 400 15px var(--hand);
+  fill: var(--ink);
+  stroke: none;
+}
+.visual .sb-art .t.sm {
+  font-size: 13px;
+}
+.visual .sb-art .t.r {
+  fill: var(--err);
+}
+.visual .sb-art text.t.mid {
+  text-anchor: middle;
+}
+.visual .sb-art .t.g {
+  fill: var(--accent);
+}
+.visual .sb-art .d {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: sb-draw 1.1s ease-out forwards;
+}
+@keyframes sb-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.visual .sb-art .pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sb-bub 0.5s 0.5s both;
+}
+@keyframes sb-bub {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 720px) {
+  .visual .sb-stage {
+    padding: 26px 12px 20px;
+  }
+  .visual .sb-cap {
+    font-size: 17px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .visual .sb-panel,
+  .visual .sb-art .pop {
+    animation: none;
+  }
+  .visual .sb-art .d {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ---------- sticky-note sketch (Professional courses): notes on a grid, moved by arrows ---------- */
+.visual .stage.sk-stage {
+  padding: 0;
+  background: none;
+}
+.visual .sketch {
+  --paper: #fbfcfe;
+  --grid: #d8e0ee;
+  --ink: #1d2540;
+  --soft: #5b6486;
+  --pen: #e4572e;
+  --card: #fff;
+  --bad: #d62839;
+  --good: #2f9e6b;
+  --hand: Caveat, "Segoe Print", "Bradley Hand", cursive;
+  font-family: var(--hand);
+  color: var(--ink);
+}
+.visual .sketch {
+  position: relative;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  border: 2px solid var(--ink);
+  border-radius: 14px 4px 12px 5px/5px 12px 4px 14px;
+  overflow: hidden;
+  touch-action: pan-y;
+  /* The sketch has its own class name (not "sk", which is the grey loading skeleton), so the two never mix. */
+  animation: none;
+  background-position: 0 0;
+}
+.visual .sketch svg.ink,
+.visual .sketch svg.bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.visual .sketch svg.ink {
+  z-index: 6;
+}
+.visual .sketch .note {
+  position: absolute;
+  min-height: 68px;
+  padding: 12px 9px 9px;
+  color: #2a2733;
+  border-radius: 3px 4px 3px 22px/3px 4px 3px 10px;
+  box-shadow: 3px 5px 0 rgba(20, 25, 60, 0.16);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transition:
+    transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1),
+    box-shadow 0.3s,
+    opacity 0.3s;
+  opacity: 0.88;
+  z-index: 2;
+}
+.visual .sketch .note::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 44px;
+  height: 15px;
+  margin-left: -22px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  transform: rotate(-3deg);
+}
+.visual .sketch .note b {
+  display: block;
+  font-weight: 700;
+  font-size: 23px;
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+.visual .sketch .note i {
+  display: block;
+  font:
+    500 18px/1.1 Caveat,
+    cursive;
+  font-style: normal;
+  margin-top: 3px;
+  opacity: 0.8;
+}
+.visual .sketch .note.on {
+  opacity: 1;
+  box-shadow: 5px 9px 0 rgba(20, 25, 60, 0.22);
+  z-index: 3;
+}
+.visual .sketch .note.drag {
+  cursor: grabbing;
+  z-index: 5;
+}
+.visual .sketch .note.on.pop {
+  animation: sk-wig 0.7s ease;
+}
+@keyframes sk-wig {
+  0% {
+    transform: rotate(var(--r)) scale(1);
+  }
+  25% {
+    transform: rotate(calc(var(--r) - 5deg)) scale(1.1);
+  }
+  55% {
+    transform: rotate(calc(var(--r) + 4deg)) scale(1.1);
+  }
+  100% {
+    transform: rotate(0) scale(1.07);
+  }
+}
+.visual .sketch .pn {
+  opacity: 0;
+  transform: translateY(-90px) rotate(calc(var(--r) * 4));
+  pointer-events: none;
+}
+.visual .sketch .pn.in {
+  opacity: 0.95;
+  transform: rotate(var(--r));
+  pointer-events: auto;
+}
+.visual .sketch .pn.in.on {
+  opacity: 1;
+  transform: rotate(0) scale(1.05);
+}
+.visual .sketch .pn.hot {
+  outline: 3px solid var(--bad);
+  outline-offset: 3px;
+}
+.visual .sketch .pn.slip {
+  opacity: 0;
+  transform: translate(60px, 190px) rotate(55deg);
+  transition-delay: 0s, 0.9s, 0.9s;
+  transition-duration: 0.9s;
+  pointer-events: none;
+}
+.visual .sketch.late .pn.left {
+  opacity: 0.3 !important;
+  filter: grayscale(0.6);
+}
+.visual .sketch .win {
+  position: absolute;
+  top: 12%;
+  height: 82%;
+  border: 2px dashed var(--ink);
+  border-radius: 10px 4px 12px 5px/5px 12px 4px 10px;
+  background: rgba(255, 255, 255, 0.14);
+  transition:
+    opacity 0.5s,
+    transform 0.5s;
+}
+.visual .sketch .win.hid {
+  opacity: 0;
+  transform: scale(0.92);
+}
+.visual .sketch .win.shk {
+  animation: sk-shk 0.5s 0.2s;
+}
+@keyframes sk-shk {
+  20% {
+    transform: translateX(-5px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+}
+.visual .sketch .wl {
+  position: absolute;
+  top: 2px;
+  left: 8px;
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--soft);
+}
+.visual .sketch .lim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 20%;
+  border-top: 2px dashed var(--pen);
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.visual .sketch .lim em {
+  position: absolute;
+  right: 6px;
+  top: -21px;
+  font:
+    700 19px Caveat,
+    cursive;
+  color: var(--pen);
+  font-style: normal;
+}
+.visual .sketch .tag {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  transform: translateX(-50%) rotate(-2deg);
+  white-space: nowrap;
+  background: var(--card);
+  color: var(--ink);
+  border: 2px solid var(--pen);
+  border-radius: 12px 4px 12px 4px;
+  padding: 1px 10px;
+  font-weight: 700;
+  font-size: 21px;
+  line-height: 1.2;
+  animation: sk-tagin 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+  z-index: 7;
+  max-width: 92vw;
+}
+.visual .sketch .tag.bad {
+  border-color: var(--bad);
+}
+.visual .sketch .tag.good {
+  border-color: var(--good);
+}
+@keyframes sk-tagin {
+  from {
+    transform: translateX(-50%) scale(0.2) rotate(-12deg);
+    opacity: 0;
+  }
+}
+.visual .sketch .draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: sk-dr 1.1s ease forwards;
+}
+@keyframes sk-dr {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.visual .sketch .belt {
+  stroke-dasharray: 9 9;
+  animation: sk-bl 1s linear infinite;
+}
+@keyframes sk-bl {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .visual .sketch .note,
+  .visual .sketch .win {
+    transition: none;
+  }
+  .visual .sketch .note.on.pop,
+  .visual .sketch .tag,
+  .visual .sketch .draw,
+  .visual .sketch .win.shk,
+  .visual .sketch .belt {
+    animation: none;
+  }
+  .visual .sketch .draw {
+    stroke-dashoffset: 0;
+  }
+}
+.visual .sketch .note b,
+.visual .sketch .note i,
+.visual .sketch .tag,
+.visual .sketch .wl,
+.visual .sketch .lim em {
+  font-family: var(--hand);
+}
+.visual .sketch,
+.visual .sketch * {
+  box-sizing: border-box;
+}
+
+/* a board narrower than the page it was drawn for: the text scales with it, and long tags wrap */
+.visual .sketch {
+  container-type: inline-size;
+}
+.visual .sketch .note b {
+  font-size: clamp(15px, 5cqw, 23px);
+}
+.visual .sketch .note i {
+  font-size: clamp(13px, 3.9cqw, 18px);
+}
+.visual .sketch .tag {
+  white-space: normal;
+  width: max-content;
+  max-width: min(230px, 68cqw);
+  text-align: center;
+  font-size: clamp(16px, 4.6cqw, 21px);
+}
+.visual .sketch .tag.below {
+  bottom: auto;
+  top: calc(100% + 10px);
+}
+
+/* The loading header is one column. Without this the bars land in the 2-column lesson header and collapse to lines. */
+.visual .lead.sk-stack {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0.7rem;
+}
+
+/* Machine-learning category: the picture of each step (MlStage.tsx). */
+.ml-stage {
+  --ml-act: #2b59c3;
+  --ml-pred: #e4572e;
+  --ml-good: #2f9e6b;
+  --ml-bad: #d62839;
+  overflow-x: auto;
+}
+.ml-body svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.ml-body text {
+  fill: var(--ink);
+  font-size: 14px;
+}
+.ml-body .ml-small {
+  font-size: 12px;
+  fill: var(--muted);
+}
+.ml-body .ml-label {
+  font-size: 16px;
+  font-weight: 600;
+}
+.ml-body .ml-note {
+  font-size: 15px;
+  font-weight: 700;
+  fill: var(--ml-bad);
+}
+.ml-body .ml-start,
+.ml-body .ml-start text {
+  text-anchor: start;
+}
+.ml-body .ml-end {
+  text-anchor: end;
+}
+/* The chart is scaled to fit its card, so its labels are drawn larger. */
+.ml-body .ml-small {
+  font-size: 20px;
+}
+.ml-body .ml-note {
+  font-size: 22px;
+}
+@media (min-width: 721px) {
+  .ml-body .ml-small {
+    font-size: 16px;
+  }
+  .ml-body .ml-note {
+    font-size: 18px;
+  }
+}
+/* flow: a column on phones, a row where there is room */
+.ml-flow {
+  list-style: none;
+  margin: 0;
+  padding: 18px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.ml-flow li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(100%, 260px);
+}
+.ml-flow li > div {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  text-align: center;
+  font-weight: 600;
+  color: #1d2540;
+  overflow-wrap: anywhere;
+}
+.ml-flow li + li::before {
+  content: "";
+  width: 3px;
+  height: 18px;
+  background: var(--accent);
+}
+@media (min-width: 721px) {
+  .ml-flow {
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: center;
+  }
+  .ml-flow li {
+    flex: 1;
+    flex-direction: row;
+    align-items: stretch;
+    min-width: 0;
+    width: auto;
+  }
+  .ml-flow li > div {
+    display: grid;
+    place-items: center;
+  }
+  .ml-flow li + li::before {
+    width: 18px;
+    height: 3px;
+    flex: none;
+    align-self: center;
+  }
+}
+.ml-bars {
+  padding: 16px 14px;
+  display: grid;
+  gap: 16px;
+}
+.ml-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+.ml-bar > span {
+  flex: 1;
+  min-width: 0;
+}
+.ml-bar i {
+  display: block;
+  height: 22px;
+}
+.ml-bar small {
+  width: 38%;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.ml-axis {
+  stroke: var(--line);
+  fill: none;
+}
+.ml-arrow {
+  stroke: var(--accent);
+  stroke-width: 3;
+  fill: none;
+}
+.ml-yel {
+  fill: #fff1b8;
+}
+.ml-blue {
+  fill: #dbe5fb;
+}
+.ml-org {
+  fill: #ffdcc7;
+}
+.ml-pad {
+  padding: 18px 10px;
+  text-align: center;
+}
+.ml-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+.ml-chip {
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  padding: 4px 12px;
+  font: inherit;
+  font-size: 20px;
+  color: var(--ink);
+}
+button.ml-chip {
+  cursor: pointer;
+}
+.ml-chip.on {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.ml-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  text-align: left;
+}
+.ml-card b {
+  font-size: 22px;
+}
+.ml-card small {
+  display: block;
+  color: var(--muted);
+}
+.ml-card p {
+  margin: 6px 0 0;
+}
+.ml-frow {
+  margin: 14px 0;
+  font-size: 20px;
+}
+.ml-frow small {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+.ml-two {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 10px;
+}
+.ml-tbw {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px;
+  overflow-x: auto;
+}
+.ml-tb {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.ml-tb th,
+.ml-tb td {
+  padding: 3px 6px;
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+}
+.ml-tb th {
+  color: var(--muted);
+  font-weight: 600;
+}
+.ml-tbw p {
+  margin: 8px 0 0;
+  font-size: 14px;
+}
+.ml-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+  padding: 8px;
+}
+.ml-cards > div {
+  border-radius: 14px;
+  padding: 14px;
+}
+.ml-cards h4 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+.ml-cards p {
+  margin: 2px 0;
+}
+.ml-cards strong {
+  display: block;
+  margin-top: 12px;
+}
+div.ml-yel {
+  background: #fff1b8;
+}
+div.ml-blue {
+  background: #dbe5fb;
+}
+div.ml-org {
+  background: #ffdcc7;
+}
+.ml-cards > div {
+  color: #1d2540;
+}
+.ml-pop {
+  animation: ml-pop 0.5s both;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+.ml-grow {
+  animation: ml-grow 0.7s both;
+  transform-origin: left center;
+  transform-box: fill-box;
+}
+.ml-draw {
+  stroke-dasharray: 600;
+  animation: ml-draw 1.6s both;
+}
+@keyframes ml-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ml-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes ml-draw {
+  from {
+    stroke-dashoffset: 600;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ml-pop,
+  .ml-grow,
+  .ml-draw {
+    animation: none;
+  }
+}
+
+/* step rail on phones: the steps share the width, so none is cut off */
+@media (max-width: 720px) {
+  .visual .rail li {
+    min-width: 40px;
+  }
+  .visual .rail button {
+    align-items: center;
+    padding: 11px 4px 14px;
+  }
+}
+
+/* The MCP address, in the banner and in its popup. */
+.visual .next .ns-url {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin: 10px 0;
+  font-size: 0.75rem;
+}
+.visual .next .ns-url > span {
+  flex-basis: 100%;
+  font-weight: 600;
+}
+.visual .next .ns-url > code:not(.by-hand) {
+  flex: 1 1 12rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  user-select: all;
+}

@@ -1,0 +1,5 @@
+SAMPLE DATA (made up)
+Framework (made up): Competency A is Communication. Competency B is Teamwork.
+Rating definition (made up): Meets means the work is complete and on time.
+Manager note 1 (made up): Sent the weekly update on time every week.
+Manager note 2 (made up): Helped a new joiner finish setup.

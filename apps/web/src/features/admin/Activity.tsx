@@ -7,6 +7,7 @@ import { ago, longDate } from "./format";
 const EVENT_TEXT = {
   signup: "signed up",
   enrollment: "enrolled",
+  subscription: "subscribed to",
   completion: "finished",
 } as const;
 const ACTION_TEXT = {
@@ -15,7 +16,9 @@ const ACTION_TEXT = {
   restore: "restored access",
   publish: "published",
   unpublish: "unpublished",
+  plan: "changed a plan",
   price: "changed the price of",
+  duration: "changed the access period of",
 } as const;
 
 export default function Activity({ version }: { version: number }) {
@@ -37,7 +40,8 @@ export default function Activity({ version }: { version: number }) {
       <section className="card" aria-label="Recent events">
         <h2>Recent events</h2>
         <p className="muted small">
-          Sign-ups, enrollments and finished lessons. The latest 50.
+          Sign-ups, subscriptions, enrollments and finished lessons. The latest
+          50.
         </p>
         {data.events.length === 0 ? (
           <Empty>Nothing has happened yet.</Empty>
@@ -49,6 +53,7 @@ export default function Activity({ version }: { version: number }) {
                 <span>
                   <strong className="email-text">{e.email}</strong>{" "}
                   {EVENT_TEXT[e.type]}
+                  {e.type === "subscription" && e.detail && <> {e.detail}</>}
                   {e.courseTitle && (
                     <>
                       {" "}

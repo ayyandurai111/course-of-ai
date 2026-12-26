@@ -1,0 +1,5 @@
+SAMPLE PERSON (made up)
+Role: operations coordinator at a small distributor.
+Shorthand: QBR = quarterly business review. SLA = service level agreement.
+Recurring work: weekly status email, monthly supplier review.
+Habit: wants the recommendation first and one page maximum.

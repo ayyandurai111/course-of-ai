@@ -1,0 +1,399 @@
+{
+ "t": "What goes in the instructions",
+ "sub": "Only what the model cannot guess.",
+ "min": 6,
+ "learn": [
+  "Steps, a format and gotchas",
+  "What to leave out",
+  "How to measure what the skill changed"
+ ],
+ "ml": [
+  "Parts",
+  "Guessable",
+  "Quality"
+ ],
+ "N": {
+  "b": [
+   70,
+   160,
+   "p",
+   "Body",
+   "pur"
+  ],
+  "t": [
+   210,
+   70,
+   "r",
+   "Steps",
+   "yel"
+  ],
+  "f": [
+   350,
+   70,
+   "d",
+   "Format",
+   "blue"
+  ],
+  "g": [
+   490,
+   160,
+   "cross",
+   "Gotchas",
+   "org"
+  ],
+  "a": [
+   350,
+   250,
+   "a",
+   "Answer",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e1": [
+   "b",
+   "t"
+  ],
+  "e2": [
+   "t",
+   "f"
+  ],
+  "e3": [
+   "f",
+   "g"
+  ],
+  "e4": [
+   "g",
+   "a"
+  ]
+ },
+ "S": [
+  {
+   "t": "Your steps",
+   "p": "In what order do you work?",
+   "on": [
+    "b",
+    "t"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "pk": [
+    "b",
+    "t"
+   ],
+   "bub": [
+    "t",
+    "Read, list, write",
+    ""
+   ],
+   "m": [
+    "One",
+    "Hidden",
+    "Low"
+   ],
+   "src": "Your steps. In what order do you work?",
+   "d": "The model cannot guess your order of work, so write the steps down: first read the whole text, then list decisions, then action items.",
+   "dsrc": [
+    "Your steps. In what order do you work?"
+   ],
+   "deep": [
+    {
+     "h": "Why 'be accurate and clear' changes nothing",
+     "p": "A team gives its agent a meeting transcript. The first summary is fine, the next has a different shape, and in the third one the agent writes an owner for a task that nobody took. So the team writes a skill whose body says: be accurate, be clear, write high quality notes. The next summary looks the same as before. The model already tries to be accurate and clear. Words that only repeat what the model does anyway add length and no value.",
+     "src": [
+      "A skill only helps with things the model cannot guess."
+     ]
+    },
+    {
+     "h": "What a step is",
+     "p": "A step is one thing to do, in the order you really do it. Number them. Keep one action in each step. The order matters, because later steps often use what the earlier ones found.",
+     "li": [
+      "First read the whole text.",
+      "Then list the decisions.",
+      "Then list the action items."
+     ],
+     "ordered": true,
+     "src": [
+      "First read the whole text."
+     ]
+    },
+    {
+     "h": "Write the order you really use",
+     "p": "Do not write an ideal order that you never follow. Write the order you actually work in. If you always check a total before you send, the check is a step. The model cannot guess it, so if it is not written, it will not happen."
+    }
+   ]
+  },
+  {
+   "t": "Your format",
+   "p": "Show the shape, do not describe it.",
+   "on": [
+    "t",
+    "f"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "pk": [
+    "t",
+    "f"
+   ],
+   "bub": [
+    "f",
+    "Show the shape",
+    "good"
+   ],
+   "m": [
+    "Two",
+    "Hidden",
+    "Medium"
+   ],
+   "src": "Your format. The exact shape of the answer. Show it, do not describe it.",
+   "d": "Put the exact shape of the answer in the body as an example.",
+   "dsrc": [
+    "Your format. The exact shape of the answer. Show it, do not describe it."
+   ],
+   "deep": [
+    {
+     "h": "Show the format, do not describe it",
+     "p": "A model copies a shape it can see much more closely than a shape you describe in words. So put the exact shape of the answer in the skill. An example of such a shape:",
+     "code": "## Decisions\n- what was decided\n\n## Action items\n- owner: task (date, or 'no date')\n\n## Open questions\n- what is still unanswered",
+     "after": "Three sections, always in this order, always with these headings.",
+     "src": [
+      "The exact shape of the answer."
+     ]
+    },
+    {
+     "h": "Choose a shape you can check",
+     "p": "When the shape is fixed, a few lines of plain code can check it: does the answer have all three sections? Code cannot tell you if a summary is good. It can tell you if the shape is right, and that is already worth a lot, because a wrong shape breaks whatever reads the answer next.",
+     "src": [
+      "A plain checker cannot tell you if a summary is good, but it can tell you if the shape is right."
+     ]
+    },
+    {
+     "h": "Say what to write when something is missing",
+     "p": "A format is not only the headings. It also says what to do when a piece is missing. For a task with no date, the format says to write 'no date'. Without that rule, the model fills the gap with a date it made up."
+    }
+   ]
+  },
+  {
+   "t": "Your gotchas",
+   "p": "The mistakes the model makes.",
+   "on": [
+    "f",
+    "g"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "pk": [
+    "f",
+    "g"
+   ],
+   "bub": [
+    "g",
+    "Never invent an owner",
+    "good"
+   ],
+   "m": [
+    "Three",
+    "Hidden",
+    "High"
+   ],
+   "src": "Your gotchas. The specific mistakes the model makes without being told.",
+   "d": "Gotchas come from real failures, so they are often the most valuable part of a skill.",
+   "dsrc": [
+    "Your gotchas. The specific mistakes the model makes without being told."
+   ],
+   "deep": [
+    {
+     "h": "Gotchas come from real failures",
+     "p": "A gotcha is a specific mistake the model makes when nobody warns it. 'Never invent an owner.' This is often the most valuable part of a skill, because it is written from real failures, not from guesses about what might go wrong.",
+     "src": [
+      "This is often the most valuable part of a skill, because it comes from real failures."
+     ]
+    },
+    {
+     "h": "Three gotchas for meeting notes",
+     "li": [
+      "Never invent an owner. If nobody took the task, say so.",
+      "Do not write 'we should' as a decision. A wish is not a decision.",
+      "Write 'no date' when a date is missing."
+     ]
+    },
+    {
+     "h": "How to collect gotchas",
+     "li": [
+      "Run the task on real, messy input.",
+      "Read every result with care.",
+      "Note each mistake that appears more than once.",
+      "Write one short rule for each mistake.",
+      "Run the task again, and see if the mistake is gone."
+     ],
+     "ordered": true
+    }
+   ]
+  },
+  {
+   "t": "A better answer",
+   "p": "Right shape, no made-up owner.",
+   "on": [
+    "g",
+    "a"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "pk": [
+    "g",
+    "a"
+   ],
+   "bub": [
+    "a",
+    "No invented owner",
+    "good"
+   ],
+   "m": [
+    "Three",
+    "Hidden",
+    "High"
+   ],
+   "src": "A skill only helps with things the model cannot guess.",
+   "d": "Words like be accurate and be clear change nothing, because the model already tries to do that.",
+   "dsrc": [
+    "A skill only helps with things the model cannot guess."
+   ],
+   "deep": [
+    {
+     "h": "What a better answer looks like",
+     "p": "With steps, a format and gotchas in the skill, the answer has the right shape and has no made-up owner. Each of the three parts you wrote shows in the result. If you cannot point to the part of the skill that caused a good line in the answer, that part of the skill may not be needed."
+    },
+    {
+     "h": "What to leave out",
+     "li": [
+      "Things the model already does, such as 'write clearly'.",
+      "Vague words such as 'as appropriate' or 'use your judgment'. Say what you mean.",
+      "Long background that is only sometimes needed. It belongs in a separate file, which the next lesson shows."
+     ],
+     "src": [
+      "Things the model already does, such as \"write clearly\"."
+     ]
+    },
+    {
+     "h": "How long should it be?",
+     "p": "A short body works best. The format recommends fewer than 500 lines and under 5,000 tokens, because once a skill is loaded, every line costs the model some attention. A good rule: be specific where a mistake is costly, such as a number format, and leave freedom where many ways are fine.",
+     "src": [
+      "A short body works best."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Measure the effect",
+   "p": "Same task, with and without.",
+   "on": [
+    "a"
+   ],
+   "ed": [],
+   "pk": [
+    "a",
+    "a"
+   ],
+   "bub": [
+    "a",
+    "Count the sections",
+    "good"
+   ],
+   "m": [
+    "Three",
+    "Hidden",
+    "Measured"
+   ],
+   "src": "Do the same task twice, once without the skill and once with it, and compare.",
+   "d": "A simple check can tell you whether the shape of the answer is right, even if it cannot tell you whether the summary is good.",
+   "dsrc": [
+    "Do the same task twice, once without the skill and once with it, and compare."
+   ],
+   "deep": [
+    {
+     "h": "A before and after",
+     "p": "How do you know the instructions help? Do the same task twice, once without the skill and once with it, and compare. Use the same input and the same model, so the skill is the only thing that changed.",
+     "src": [
+      "Do the same task twice, once without the skill and once with it, and compare."
+     ]
+    },
+    {
+     "h": "A body linter gives hints",
+     "p": "A small program can read a body and give hints: too long, no steps, no gotchas, no format example, vague phrases. Treat these as hints, not rules. Some will be true, and some you will rightly ignore. Ask of each hint: is it true here, and would fixing it change the answer?"
+    },
+    {
+     "h": "Take one part out and watch",
+     "li": [
+      "Delete the gotchas, and the old mistake comes back.",
+      "Replace the steps with one line, 'Summarise the meeting well', and the shape of the answer changes.",
+      "Each part you remove shows what that part was doing."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Which belongs in a skill body?",
+   "o": [
+    "Write clearly",
+    "If the date was not said, write no date",
+    "Be a great assistant"
+   ],
+   "ok": 1,
+   "why": "The model cannot guess your rule for a missing date. It already tries to write clearly."
+  },
+  {
+   "q": "What is often the most valuable part of a skill?",
+   "o": [
+    "The gotchas",
+    "The title",
+    "The license"
+   ],
+   "ok": 0,
+   "why": "Gotchas come from real failures."
+  },
+  {
+   "q": "How do you check that instructions help?",
+   "o": [
+    "Do the task with and without the skill and compare",
+    "Read the file again",
+    "Make the body longer"
+   ],
+   "ok": 0,
+   "why": "Compare the same task twice, with and without the skill."
+  }
+ ],
+ "terms": [
+  {
+   "w": "Steps",
+   "d": "The order in which you do the job. The model cannot guess your order, so you write it.",
+   "src": "Your steps. In what order do you work?"
+  },
+  {
+   "w": "Format",
+   "d": "The exact shape of the answer. Show it, do not describe it.",
+   "src": "Your format. The exact shape of the answer."
+  },
+  {
+   "w": "Gotcha",
+   "d": "A specific mistake the model makes without being told, such as inventing an owner. Often the most valuable part of a skill.",
+   "src": "Your gotchas. The specific mistakes the model makes without being told."
+  },
+  {
+   "w": "Body linter",
+   "d": "A small program that gives hints about a body: too long, no steps, no gotchas, no format example, vague phrases.",
+   "src": "gives hints about a body:"
+  },
+  {
+   "w": "Before and after",
+   "d": "Do the same task once without the skill and once with it, then compare the two answers.",
+   "src": "Do the same task twice, once without the skill and once with it, and compare."
+  }
+ ]
+}

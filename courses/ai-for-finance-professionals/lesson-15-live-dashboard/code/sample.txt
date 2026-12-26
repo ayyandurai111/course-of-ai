@@ -1,0 +1,7 @@
+SAMPLE CLOSE TABLE (made up, rupees). November.
+metric,actual,plan,owner,source,last_refreshed
+Revenue,5470000,5600000,FP&A analyst,ledger export,6 Dec
+Operating cost cost centre 410,667000,585000,Controller,budget-vs-actuals export,6 Dec
+Cash at bank,487095,not set,AR executive,bank statement,6 Dec
+
+Source rules: actuals from posted accounting results. Forecast from the approved model, version 3. Working scenarios stay separate.

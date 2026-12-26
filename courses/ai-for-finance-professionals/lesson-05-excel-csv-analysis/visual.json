@@ -1,0 +1,442 @@
+{
+ "t": "Excel and CSV Analysis: Ask for One Specific Task",
+ "sub": "Ask for a list of problems first, then one specific task, and check the formula yourself.",
+ "min": 5,
+ "learn": [
+  "Specific: One task, not a broad ask",
+  "Upload: Real rows, masked",
+  "Check first: Problems before fixes"
+ ],
+ "ml": [
+  "Evidence",
+  "Checks",
+  "Risk"
+ ],
+ "N": {
+  "b0": [
+   80,
+   160,
+   "q",
+   "Specific",
+   "yel"
+  ],
+  "b1": [
+   270,
+   160,
+   "g",
+   "Upload",
+   "blue"
+  ],
+  "b2": [
+   480,
+   70,
+   "r",
+   "Check first",
+   "org"
+  ],
+  "b3": [
+   480,
+   250,
+   "a",
+   "Formulas",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b1",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Specific",
+   "p": "In a spreadsheet, give a specific task rather than a broad question.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "One task, not a broad ask",
+    ""
+   ],
+   "m": [
+    "Low",
+    "Low",
+    "High"
+   ],
+   "src": "In a spreadsheet, give a specific task rather than a broad question.",
+   "d": "OpenAI's finance guide gives examples: identify drivers of variance, check for anomalies, or summarize trends.",
+   "dsrc": [
+    "OpenAI's finance guide gives examples: identify drivers of variance, check for anomalies, or summarize trends."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "Priya uploads a vendor spend file and types \"analyse this\". She gets a long general note about spending trends. She needed three things: which vendors are duplicates, which lines look mis-coded, and a total by category.",
+     "src": [
+      "Priya uploads a vendor spend file and types \"analyse this\". She gets a long general note about spending trends. She needed three things: which vendors are duplicates, which lines look mis-coded, and a total by category."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "Connect your files. OpenAI says connectors to Google Drive or SharePoint can pull in budgets, planning documents and policies. This gives the AI real source material beside your spreadsheet.",
+      "Combine two kinds of input. OpenAI says the strongest results come from combining connected context with data analysis. You then turn both into a recommendation, a summary or a decision memo."
+     ],
+     "src": [
+      "Connect your files. OpenAI says connectors to Google Drive or SharePoint can pull in budgets, planning documents and policies. This gives the AI real source material beside your spreadsheet.",
+      "Combine two kinds of input. OpenAI says the strongest results come from combining connected context with data analysis. You then turn both into a recommendation, a summary or a decision memo."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Method. Write the request as a list of checks: what to find, which columns to use, and what to leave unchanged. Ask for a findings list before any fix.",
+      "Worked example (made up). Priya's file has 900 rows. She asks for: similar vendor names, lines whose category looks wrong, and a total by category. The reply lists 6 vendor pairs, 14 lines and 5 totals. She checks that the 5 totals add up to the file total.",
+      "Common mistake. Asking 'clean this file' and accepting the result. Changes you did not see cannot be reviewed."
+     ],
+     "src": [
+      "Method. Write the request as a list of checks: what to find, which columns to use, and what to leave unchanged. Ask for a findings list before any fix.",
+      "Worked example (made up). Priya's file has 900 rows. She asks for: similar vendor names, lines whose category looks wrong, and a total by category. The reply lists 6 vendor pairs, 14 lines and 5 totals. She checks that the 5 totals add up to the file total.",
+      "Common mistake. Asking 'clean this file' and accepting the result. Changes you did not see cannot be reviewed."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Upload",
+   "p": "Upload the Excel or CSV file so the AI works on the real rows.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Real rows, masked",
+    ""
+   ],
+   "m": [
+    "Some",
+    "Fair",
+    "Medium"
+   ],
+   "src": "Upload the Excel or CSV file so the AI works on the real rows.",
+   "d": "OpenAI says its data analysis works directly with CSV and Excel files and can return tables, charts and explanations.",
+   "dsrc": [
+    "OpenAI says its data analysis works directly with CSV and Excel files and can return tables, charts and explanations."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Examples of analysis. OpenAI's examples include finding costs that rise faster than expected, comparing actuals to plan by team or category, and spotting budget or revenue shifts early.",
+      "Data checks. OpenAI lists anomaly investigation, metric validation and discrepancy resolution as a use case. The outputs it names are QA checklists, discrepancy hypotheses, validation steps and questions for owners."
+     ],
+     "src": [
+      "Examples of analysis. OpenAI's examples include finding costs that rise faster than expected, comparing actuals to plan by team or category, and spotting budget or revenue shifts early.",
+      "Data checks. OpenAI lists anomaly investigation, metric validation and discrepancy resolution as a use case. The outputs it names are QA checklists, discrepancy hypotheses, validation steps and questions for owners."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Ask yourself. Can I name the three columns this question needs? If not, the question is still too broad.",
+      "Red flags. Stop if the row count after the analysis differs from the file. Stop if a total has no formula or row behind it."
+     ],
+     "src": [
+      "Ask yourself. Can I name the three columns this question needs? If not, the question is still too broad.",
+      "Red flags. Stop if the row count after the analysis differs from the file. Stop if a total has no formula or row behind it."
+     ]
+    },
+    {
+     "h": "The demo",
+     "li": [
+      "Weak: Analyse this file.",
+      "Strong: I will upload a vendor spend extract with invoice, date, vendor, category and amount. Do not change anything yet. First list: similar vendor names, duplicate invoice numbers, dates in different formats, blank or text amounts, and lines that look mis-coded. Then give the top 5 vendors by spend after merging similar names. Then give a formula for total by category, with a small example using cell references."
+     ],
+     "src": [
+      "Weak: Analyse this file.",
+      "Strong: I will upload a vendor spend extract with invoice, date, vendor, category and amount. Do not change anything yet. First list: similar vendor names, duplicate invoice numbers, dates in different formats, blank or text amounts, and lines that look mis-coded. Then give the top 5 vendors by spend after merging similar names. Then give a formula for total by category, with a small example using cell references."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Check first",
+   "p": "Ask for the problems first and approve each fix after.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Problems before fixes",
+    ""
+   ],
+   "m": [
+    "Good",
+    "Clear",
+    "Lower"
+   ],
+   "src": "Ask for the problems first and approve each fix after.",
+   "d": "OpenAI's finance prompts ask the AI to spot duplication such as similar vendor names, to flag lines that look mis-coded or unusual, and to check for math errors and inconsistent dates.",
+   "dsrc": [
+    "OpenAI's finance prompts ask the AI to spot duplication such as similar vendor names, to flag lines that look mis-coded or unusual, and to check for math errors and inconsistent dates."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Spend review prompt. OpenAI's spend review prompt asks for the top changes against the last period, possible mis-coding or unusual items, and follow-up questions for owners.",
+      "Fill the placeholders. OpenAI says many of its prompts have bracketed placeholders. Fill them in before you use the prompt."
+     ],
+     "src": [
+      "Spend review prompt. OpenAI's spend review prompt asks for the top changes against the last period, possible mis-coding or unusual items, and follow-up questions for owners.",
+      "Fill the placeholders. OpenAI says many of its prompts have bracketed placeholders. Fill them in before you use the prompt."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Test on three rows. Before you trust a formula on 900 rows, test it on three rows where you know the answer.",
+      "Variation: headcount file. For a headcount list, ask for inconsistent start dates, duplicate employee IDs and missing cost centres. Ask for a list first, again."
+     ],
+     "src": [
+      "Test on three rows. Before you trust a formula on 900 rows, test it on three rows where you know the answer.",
+      "Variation: headcount file. For a headcount list, ask for inconsistent start dates, duplicate employee IDs and missing cost centres. Ask for a list first, again."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Paste the sample extract into a sheet or save it as a CSV. In a new chat with no earlier messages, run the strong prompt. Check three things yourself: one duplicate the AI found, one vendor total, and the formula on three rows. Save the AI's list and your three checks.",
+     "src": [
+      "Your turn: Paste the sample extract into a sheet or save it as a CSV. In a new chat without this course connected, run the strong prompt. Check three things yourself: one duplicate the AI found, one vendor total, and the formula on three rows. Paste the AI's list and your three checks."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: Add up one vendor by hand before you trust the top 5.",
+     "src": [
+      "Hint if stuck: Add up one vendor by hand before you trust the top 5."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Formulas",
+   "p": "Ask for the formula and a small example with cell references.",
+   "on": [
+    "b1",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Readable formula",
+    ""
+   ],
+   "m": [
+    "Strong",
+    "Clear",
+    "Low"
+   ],
+   "src": "Ask for the formula and a small example with cell references.",
+   "d": "OpenAI's own prompt for ARR and retention formulas asks for exactly that.",
+   "dsrc": [
+    "OpenAI's own prompt for ARR and retention formulas asks for exactly that."
+   ],
+   "pk": [
+    "b1",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Check the figures. OpenAI says to verify figures against the source data. A table from the AI is a draft until you tie it to your file."
+     ],
+     "src": [
+      "Check the figures. OpenAI says to verify figures against the source data. A table from the AI is a draft until you tie it to your file."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Mini-exercise. Write one request with three checks for a file you know. Add one line that says 'do not change the file'.",
+      "Checklist. Masked copy used, specific task named, findings first, fixes approved one by one, totals tied to the source."
+     ],
+     "src": [
+      "Mini-exercise. Write one request with three checks for a file you know. Add one line that says 'do not change the file'.",
+      "Checklist. Masked copy used, specific task named, findings first, fixes approved one by one, totals tied to the source."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "The AI listed problems before changing anything",
+      "A vendor total was checked by hand",
+      "The formula was tested on three rows"
+     ],
+     "src": [
+      "The AI listed problems before changing anything",
+      "A vendor total was checked by hand",
+      "The formula was tested on three rows"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: your specific-task prompt.",
+     "src": [
+      "Keep in your work kit: your specific-task prompt."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Which request gives the most useful answer on a vendor file?",
+   "o": [
+    "Analyse this file",
+    "List similar vendor names, mis-coded lines and mixed date formats before changing anything",
+    "Make it look professional"
+   ],
+   "ok": 1,
+   "why": "A specific list of checks gives a specific answer, and nothing changes silently."
+  },
+  {
+   "q": "How do you check a formula the AI gave you?",
+   "o": [
+    "Trust it if it looks long",
+    "Ask the AI if it is sure",
+    "Apply it by hand to three rows"
+   ],
+   "ok": 2,
+   "why": "Your own test on a few rows is the real check."
+  }
+ ],
+ "sk": {
+  "tpl": "funnel",
+  "N": [
+   [
+    "Specific",
+    "yel",
+    ""
+   ],
+   [
+    "Upload",
+    "blue",
+    "Real rows, masked"
+   ],
+   [
+    "Check first",
+    "org",
+    "Problems before fixes"
+   ],
+   [
+    "Formulas",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "One task, not a broad ask",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Real rows, masked",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Problems before fixes",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     3
+    ],
+    "pk": [
+     1,
+     3
+    ],
+    "tag": [
+     3,
+     "Readable formula",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

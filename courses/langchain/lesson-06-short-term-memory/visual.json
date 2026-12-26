@@ -1,0 +1,360 @@
+{
+  "t": "Short-term memory",
+  "sub": "Save the conversation between calls.",
+  "min": 6,
+  "ml": [
+    "Step",
+    "At",
+    "Status"
+  ],
+  "N": {
+    "a": [
+      80,
+      80,
+      "q",
+      "Message",
+      "blue"
+    ],
+    "b": [
+      300,
+      80,
+      "m",
+      "Agent",
+      "pur"
+    ],
+    "c": [
+      520,
+      80,
+      "d",
+      "Checkpointer",
+      "org"
+    ],
+    "d": [
+      300,
+      250,
+      "r",
+      "Thread",
+      "acc2"
+    ]
+  },
+  "E": {
+    "e1": [
+      "a",
+      "b"
+    ],
+    "e2": [
+      "b",
+      "c"
+    ],
+    "e3": [
+      "c",
+      "d"
+    ]
+  },
+  "S": [
+    {
+      "t": "Send a message",
+      "p": "The agent keeps messages in its state.",
+      "on": [
+        "a",
+        "b"
+      ],
+      "ed": [
+        "e1"
+      ],
+      "pk": [
+        "a",
+        "b"
+      ],
+      "bub": [
+        "b",
+        "My name is Meena",
+        ""
+      ],
+      "m": [
+        "Send a message",
+        "Agent",
+        "Running"
+      ],
+      "src": "keeps its messages inside its **state**",
+      "d": "A LangChain agent keeps its messages inside its state. The state is the data the agent carries from step to step: the list of messages, and anything else you add. Short-term memory is that state, saved between calls.",
+      "dsrc": [
+        "A LangChain agent keeps its messages inside its state.",
+        "The state is the data the agent carries from step to step: the list of messages, and anything else you add."
+      ],
+      "deep": [
+        {
+          "h": "Why it forgot",
+          "p": "Meena tells the agent her name. Later it says it does not remember. Every call stands alone, and each invoke starts with only the messages you send.",
+          "src": [
+            "every call stands alone",
+            "starts with only the messages you send"
+          ]
+        },
+        {
+          "h": "The fix",
+          "p": "Short-term memory keeps the messages of a conversation, so the next call continues from them.",
+          "src": [
+            "the next call continues from them"
+          ]
+        },
+        {
+          "h": "Extra fields",
+          "p": "You can store more in the state with state_schema, a class built on AgentState, for example a user_id.",
+          "src": [
+            "You can also store extra fields in the state"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Save the state",
+      "p": "A checkpointer saves after every step.",
+      "on": [
+        "b",
+        "c"
+      ],
+      "ed": [
+        "e2"
+      ],
+      "pk": [
+        "b",
+        "c"
+      ],
+      "bub": [
+        "c",
+        "Saved",
+        ""
+      ],
+      "m": [
+        "Save the state",
+        "Checkpointer",
+        "Running"
+      ],
+      "src": "It saves the state after every step",
+      "d": "To save the state, you give the agent a checkpointer. It saves the state after every step, so the conversation can be picked up again later.",
+      "dsrc": [
+        "To save the state, you give the agent a checkpointer. It saves the state after every step",
+        "so the conversation can be picked up again later"
+      ],
+      "deep": [
+        {
+          "h": "Add a checkpointer",
+          "p": "Pass it as the checkpointer parameter of create_agent. It saves after every model call and tool run, so you can pick up the conversation later.",
+          "src": [
+            "so the conversation can be picked up again later"
+          ]
+        },
+        {
+          "h": "Memory in code: a checkpointer and a thread id",
+          "p": "A checkpointer saves the state of a conversation after every step. A thread id names one conversation. Give the agent a checkpointer once, and pass a thread id with each call. Same id, same conversation. A different id starts a clean one.",
+          "code": "from langgraph.checkpoint.memory import InMemorySaver\n\nagent = create_agent(model, tools, checkpointer=InMemorySaver())\n\nasha  = {\"configurable\": {\"thread_id\": \"asha\"}}\nravi  = {\"configurable\": {\"thread_id\": \"ravi\"}}\n\nagent.invoke({\"messages\": [(\"user\", \"My name is Asha.\")]}, asha)\nagent.invoke({\"messages\": [(\"user\", \"What is my name?\")]}, asha)   # remembers\nagent.invoke({\"messages\": [(\"user\", \"What is my name?\")]}, ravi)   # does not know",
+          "li": [
+            "Two threads side by side never see each other's messages, so one agent can serve many users.",
+            "InMemorySaver lives in your program's memory, so everything is lost when the program stops. For real use, pick a saver that stores to a file or a database, so conversations survive a restart.",
+            "A chat program built on this needs very little: a command such as /new that starts a fresh thread id, and one like /history that counts the saved messages."
+          ]
+        },
+        {
+          "h": "Look inside",
+          "p": "get_state returns a snapshot of one thread. Its values hold the full message list. It shows what the agent remembers and how big it has become.",
+          "src": [
+            "returns a snapshot of the saved state of one thread"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Name the thread",
+      "p": "The thread id says which conversation.",
+      "on": [
+        "c",
+        "d"
+      ],
+      "ed": [
+        "e3"
+      ],
+      "pk": [
+        "c",
+        "d"
+      ],
+      "bub": [
+        "d",
+        "thread_id",
+        ""
+      ],
+      "m": [
+        "Name the thread",
+        "Thread",
+        "Running"
+      ],
+      "src": "A conversation is called a **thread**",
+      "d": "A conversation is called a thread, and you name it with a thread_id in the config. The same thread_id continues the same conversation. A new thread_id starts a new, empty one, and the threads never mix.",
+      "dsrc": [
+        "A conversation is called a thread, and you name it with a thread_id in the config",
+        "The same thread_id continues the same conversation. A new thread_id starts a new, empty one, and the threads never mix."
+      ],
+      "deep": [
+        {
+          "h": "Name the conversation",
+          "p": "Put thread_id in the config, the second argument of invoke and stream. The same id continues. A new id starts empty, and threads never mix.",
+          "src": [
+            "The same `thread_id` continues the same conversation",
+            "the threads never mix"
+          ]
+        },
+        {
+          "h": "Choosing an id",
+          "p": "Think of a thread like one email conversation. A real app often uses a user id, a session id or a ticket number.",
+          "src": [
+            "a user id, a session id or a ticket number"
+          ]
+        },
+        {
+          "h": "If you forget it",
+          "p": "With a checkpointer and no thread id, LangGraph cannot know which conversation to load. Expect an error that asks for it.",
+          "src": [
+            "LangGraph cannot know which conversation to load"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Program stops",
+      "p": "The in-memory saver loses everything then.",
+      "on": [
+        "c"
+      ],
+      "ed": [],
+      "pk": [
+        "c",
+        "c"
+      ],
+      "bub": [
+        "c",
+        "All gone",
+        "bad"
+      ],
+      "m": [
+        "Program stops",
+        "Checkpointer",
+        "Watch out"
+      ],
+      "src": "the conversations are gone when the program stops",
+      "d": "InMemorySaver keeps everything in the memory of your running program, so the conversations are gone when the program stops. That is fine for learning. For a real product you use a checkpointer that saves to a database.",
+      "dsrc": [
+        "so the conversations are gone when the program stops",
+        "For a real product you use a checkpointer that saves to a database"
+      ],
+      "deep": [
+        {
+          "h": "Change one line",
+          "p": "The checkpointer is the only thing you swap for a database. The LangGraph documentation lists several.",
+          "src": [
+            "and the LangGraph documentation lists several",
+            "You change only that one line"
+          ]
+        },
+        {
+          "h": "History keeps growing",
+          "p": "Each turn adds messages, and tool calls add more. A long thread can outgrow the context window, so calls get slow, costly or fail.",
+          "li": [
+            "Trim old messages",
+            "Delete some",
+            "Summarize them, with middleware in a later lesson"
+          ],
+          "src": [
+            "A long thread can grow bigger than the model",
+            "trim old messages, delete some, or summarize them"
+          ]
+        },
+        {
+          "h": "Break it",
+          "li": [
+            "Remove the checkpointer and see where memory comes from",
+            "Type /new and ask for your name",
+            "Chat for ten turns and watch /history grow"
+          ],
+          "src": [
+            "take the checkpointer away",
+            "notice that tool calls count too"
+          ]
+        }
+      ]
+    }
+  ],
+  "learn": [
+    "Send a message",
+    "Save the state",
+    "Name the thread"
+  ],
+  "Q": [
+    {
+      "q": "What continues the same conversation?",
+      "o": [
+        "Using the same thread_id",
+        "A longer prompt",
+        "A new agent"
+      ],
+      "ok": 0,
+      "why": "Right. Using the same thread_id."
+    },
+    {
+      "q": "What does get_state show?",
+      "o": [
+        "The saved state of one thread",
+        "The model's price",
+        "Every installed package"
+      ],
+      "ok": 0,
+      "why": "Right. The saved state of one thread."
+    },
+    {
+      "q": "What does a checkpointer save?",
+      "o": [
+        "Only the final answer",
+        "The state after every step",
+        "Only the tools"
+      ],
+      "ok": 1,
+      "why": "Right. It saves the state after every step."
+    },
+    {
+      "q": "What starts a new, empty conversation?",
+      "o": [
+        "The same thread_id",
+        "A longer prompt",
+        "A new thread_id"
+      ],
+      "ok": 2,
+      "why": "Right. A new thread_id starts a new, empty conversation."
+    }
+  ],
+  "terms": [
+    {
+      "w": "Short-term memory",
+      "d": "The agent keeps the messages of a conversation, and the next call continues from them.",
+      "src": "the agent keeps the messages of a conversation, and the next call continues from them"
+    },
+    {
+      "w": "State",
+      "d": "The data the agent carries from step to step: the list of messages, and anything else you add.",
+      "src": "The state is the data the agent carries from step to step"
+    },
+    {
+      "w": "Checkpointer",
+      "d": "Saves the state after every step so a conversation can be picked up later.",
+      "src": "It saves the state after every step"
+    },
+    {
+      "w": "Thread",
+      "d": "One conversation. You name it with a thread_id in the config.",
+      "src": "A conversation is called a thread"
+    },
+    {
+      "w": "get_state",
+      "d": "Returns a snapshot of the saved state of one thread.",
+      "src": "returns a snapshot of the saved state of one thread"
+    }
+  ]
+}

@@ -1,0 +1,509 @@
+{
+  "t": "The agent loop",
+  "sub": "Call the model, run the tool, call again. Stop with a limit.",
+  "min": 7,
+  "ml": [
+    "Step",
+    "Messages",
+    "State"
+  ],
+  "N": {
+    "g": [
+      75,
+      70,
+      "q",
+      "Goal",
+      "blue"
+    ],
+    "m": [
+      290,
+      70,
+      "m",
+      "Model",
+      "pur"
+    ],
+    "a": [
+      505,
+      70,
+      "a",
+      "Answer",
+      "acc2"
+    ],
+    "t": [
+      430,
+      250,
+      "o",
+      "Tool",
+      "org"
+    ],
+    "l": [
+      150,
+      250,
+      "d",
+      "Messages",
+      "yel"
+    ]
+  },
+  "E": {
+    "e1": [
+      "g",
+      "m"
+    ],
+    "e2": [
+      "m",
+      "t"
+    ],
+    "e3": [
+      "t",
+      "l"
+    ],
+    "e4": [
+      "l",
+      "m"
+    ],
+    "e5": [
+      "m",
+      "a"
+    ]
+  },
+  "S": [
+    {
+      "t": "A loop with no brake",
+      "p": "The agent could not find a file, so it tried again and again, all night.",
+      "on": [
+        "m"
+      ],
+      "ed": [],
+      "pk": [
+        "m",
+        "m"
+      ],
+      "bub": [
+        "m",
+        "Same call, again and again",
+        "bad"
+      ],
+      "m": [
+        "Hundreds",
+        "Growing",
+        "No stop"
+      ],
+      "src": "The loop simply had no way to stop",
+      "d": "An agent runs overnight with no step limit. It cannot find a file, so it tries again and again. Nothing in the code is broken: the loop simply has no way to stop.",
+      "dsrc": [
+        "The agent cannot find a file, so it tries again.",
+        "The loop simply had no way to stop."
+      ],
+      "deep": [
+        {
+          "h": "The loop that never stopped",
+          "p": "A developer starts an agent in the evening and goes home. The loop has no step limit, so by morning it has called the model hundreds of times.",
+          "src": [
+            "The agent cannot find a file, so it tries again.",
+            "The loop has no step limit"
+          ]
+        },
+        {
+          "h": "Nothing was broken",
+          "p": "Nothing in the code was broken. The loop simply had no way to stop. Her first change the next day was one line: a limit on the number of steps.",
+          "src": [
+            "Nothing in the code was broken. The loop simply had no way to stop.",
+            "Her first change the next day was one line"
+          ]
+        },
+        {
+          "h": "Easy idea, hard details",
+          "p": "The idea of the loop is easy. The details are where agents go wrong.",
+          "src": [
+            "The idea is easy. The details are where agents go wrong."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Goal goes in",
+      "p": "Every call sends the whole conversation, starting with the goal.",
+      "on": [
+        "g",
+        "m"
+      ],
+      "ed": [
+        "e1"
+      ],
+      "pk": [
+        "g",
+        "m"
+      ],
+      "bub": [
+        "g",
+        "Read files and report",
+        ""
+      ],
+      "m": [
+        "Start",
+        "Goal",
+        "Running"
+      ],
+      "src": "your goal, every tool request, and every result so far",
+      "d": "The model remembers nothing between calls. So on every step the loop sends the whole conversation again: your goal, every tool request, and every result so far.",
+      "dsrc": [
+        "So on every step, the loop sends the whole conversation again: your goal, every tool request, and every result so far."
+      ],
+      "deep": [
+        {
+          "h": "The list is the memory",
+          "p": "That list of messages is the only memory the agent has during a run. When you build an agent, you are really building and growing one list.",
+          "src": [
+            "That list of messages is the only memory the agent has during a run.",
+            "when you build an agent, you are really building and growing one list"
+          ]
+        },
+        {
+          "h": "Watch it grow",
+          "p": "Long runs get slow and expensive, because the list gets longer every step. To see it, print the length of the list inside the loop. The number grows at every step. You will learn to control this cost in Context Engineering.",
+          "src": [
+            "It is also why long runs get slow and expensive",
+            "The number grows at every step, because the whole history is sent every time."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "The model asks for a tool",
+      "p": "It cannot act itself. It asks your program to run something.",
+      "on": [
+        "m",
+        "t"
+      ],
+      "ed": [
+        "e2"
+      ],
+      "pk": [
+        "m",
+        "t"
+      ],
+      "bub": [
+        "t",
+        "read_file requested",
+        ""
+      ],
+      "m": [
+        "Asked",
+        "Goal",
+        "Running"
+      ],
+      "src": "A tool call is the model asking your program to run something",
+      "d": "A tool call is the model asking your program to run something, such as reading a file. The model never keeps going on its own: each time it answers, it stops.",
+      "dsrc": [
+        "A tool call is the model asking your program to run something, such as reading a file.",
+        "Each time it answers, it stops."
+      ],
+      "deep": [
+        {
+          "h": "Three simple things",
+          "p": "An agent is built from three simple things.",
+          "li": [
+            "A model call sends text to the model and gets text back.",
+            "A loop repeats some code until a condition is met."
+          ],
+          "src": [
+            "A model call sends text to the model and gets text back.",
+            "A tool call is the model asking your program to run something, such as reading a file.",
+            "A loop repeats some code until a condition is met."
+          ]
+        },
+        {
+          "h": "Matching ids",
+          "p": "Every tool request has an id. Every result goes back in a message with the role tool and the same tool_call_id. If you forget one, the API refuses the next call. This is one of the most common bugs in a first loop.",
+          "src": [
+            "Every tool request has an id, and every result goes back in a message with the role tool and the same tool_call_id.",
+            "If you forget one, the API refuses the next call.",
+            "This is one of the most common bugs in a first loop."
+          ]
+        },
+        {
+          "h": "Arguments are JSON text",
+          "p": "The model sends the tool arguments as JSON text. The loop turns them into a dictionary with json.loads. If the text is broken, the try catches it, and the model gets the error and can try again.",
+          "src": [
+            "the model sends the tool arguments as JSON text, so the loop turns them into a dictionary with json.loads",
+            "If the text is broken, the try catches it, and the model gets the error and can try again."
+          ]
+        },
+        {
+          "h": "A setting about thinking",
+          "p": "Some models first write a long private note to themselves, often called reasoning or thinking, before the real answer starts. That note is made of tokens, and it uses part of the max_tokens limit you set for the answer. If the limit is small, the thinking can eat all of it, and you get an empty or cut-off answer even though nothing is wrong with your code.",
+          "li": [
+            "A small agent that picks tools and reads files rarely needs long thinking. It makes every call slower and more expensive.",
+            "If you switch to a model that thinks by default, look in the provider's documentation for the setting that turns thinking off or sets its budget. The name of that setting differs from one provider to another, so keep it in your one settings file.",
+            "When an answer is suddenly empty or cut in the middle, check the stop reason in the reply first. A reason such as length means the limit was reached, and the fix is a bigger limit or less thinking."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "The result joins the list",
+      "p": "The tool runs and its result is added to the list of messages.",
+      "on": [
+        "t",
+        "l"
+      ],
+      "ed": [
+        "e3"
+      ],
+      "pk": [
+        "t",
+        "l"
+      ],
+      "bub": [
+        "l",
+        "Result added to the list",
+        "good"
+      ],
+      "m": [
+        "Done",
+        "Longer",
+        "Running"
+      ],
+      "src": "add the result to the list of messages, and ask again",
+      "d": "If the model asks for a tool, your program runs the tool, adds the result to the list of messages, and asks the model again.",
+      "dsrc": [
+        "If it asks for a tool, run the tool, add the result to the list of messages, and ask again."
+      ],
+      "deep": [
+        {
+          "h": "Run the tool, add the result",
+          "p": "If the model asks for a tool, run the tool, add the result to the list of messages, and ask again.",
+          "src": [
+            "run the tool, add the result to the list of messages, and ask again"
+          ]
+        },
+        {
+          "h": "Errors go back to the model",
+          "p": "When a tool fails, the loop does not crash. It sends the error text back as the result, and the text starts with Error:. Often the model reads the error and tries something else. A crash gives it no chance to recover.",
+          "src": [
+            "When a tool fails, the loop does not crash.",
+            "Often the model reads the error and tries something else. A crash gives it no chance to recover."
+          ]
+        },
+        {
+          "h": "Several tools at once",
+          "p": "The model can ask for several tools in one answer. The loop goes through every request and adds one tool message for each.",
+          "src": [
+            "the model can ask for several tools in one answer",
+            "adds one tool message for each"
+          ]
+        },
+        {
+          "h": "Test it: a missing file",
+          "p": "Ask the agent to read a file that does not exist. Watch what the model does after the error comes back. It recovers because you sent the error back instead of crashing.",
+          "src": [
+            "It recovers because you sent the error back instead of crashing."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Call again",
+      "p": "The model remembers nothing, so the whole list goes in again.",
+      "on": [
+        "l",
+        "m"
+      ],
+      "ed": [
+        "e4"
+      ],
+      "pk": [
+        "l",
+        "m"
+      ],
+      "bub": [
+        "m",
+        "Whole list sent again",
+        ""
+      ],
+      "m": [
+        "Next",
+        "Longer",
+        "Running"
+      ],
+      "src": "call, act, call again",
+      "d": "If your program wants a second step, the program must call the model again. The loop is just that: call, act, call again.",
+      "dsrc": [
+        "If your program wants a second step, the program must call the model again.",
+        "The loop is just that: call, act, call again."
+      ],
+      "deep": [
+        {
+          "h": "The model stops each time",
+          "p": "The model never keeps going on its own. Each time it answers, it stops.",
+          "src": [
+            "Each time it answers, it stops. If your program wants a second step, the program must call the model again."
+          ]
+        },
+        {
+          "h": "Call, act, call again",
+          "p": "That is the whole loop: call, act, call again.",
+          "src": [
+            "The loop is just that"
+          ]
+        },
+        {
+          "h": "Count the model calls: a worked example",
+          "p": "Here is a goal and the trace of one run. Goal: Which Python file comes first in the folder, and what does it do?",
+          "code": "step 1: list_files(\".\")            -> helpers.py, inventory.py, main.py\nstep 2: read_file(\"helpers.py\")    -> def cents_to_text(cents): ...\n(final answer: helpers.py turns a price in cents into text)",
+          "after": "The loop printed two step lines, and the model was called three times. The last call prints no step line, because it asks for no tool, so the number of model calls is always one more than the number of tool rounds. You can use this to predict a run before you start it. Guess first, then check. It trains your sense of what the agent will do, and that sense is the most useful skill in debugging agents."
+        },
+        {
+          "h": "Keep the loop separate from the thing that starts it",
+          "p": "Put the loop in code that other code can import, and keep the command that starts it small. Then you can test the loop without calling a real model, by handing it a fake one that replies from a script.",
+          "code": "def run_agent(goal, ask_model, tools, max_steps=10):\n    messages = [{\"role\": \"user\", \"content\": goal}]\n    for step in range(max_steps):\n        reply = ask_model(messages)            # the model call\n        messages.append(reply)\n        calls = reply.get(\"tool_calls\")\n        if not calls:                          # stop check\n            return reply[\"content\"]\n        for call in calls:                     # act, then look\n            result = run_tool(tools, call)\n            messages.append({\"role\": \"tool\",\n                             \"tool_call_id\": call[\"id\"],\n                             \"content\": result})\n    return \"Stopped: too many steps.\"",
+          "after": "Because ask_model is a parameter, a test can pass a function that first asks for a tool and then gives a fixed answer. The loop runs in a millisecond, costs nothing and never gives a random result. That is how you protect the most important code in your agent."
+        }
+      ]
+    },
+    {
+      "t": "No tool request: done",
+      "p": "With no tool asked for, show the answer. A step limit also stops the loop.",
+      "on": [
+        "m",
+        "a"
+      ],
+      "ed": [
+        "e5"
+      ],
+      "pk": [
+        "m",
+        "a"
+      ],
+      "bub": [
+        "a",
+        "Job done",
+        "good"
+      ],
+      "m": [
+        "Stop",
+        "Final",
+        "Done"
+      ],
+      "src": "If it does not ask for a tool, the job is done and you show the answer",
+      "d": "If the model does not ask for a tool, the job is done and you show the answer. The loop also stops when the step limit is reached.",
+      "dsrc": [
+        "If it does not ask for a tool, the job is done and you show the answer.",
+        "Also stop when the step limit is reached."
+      ],
+      "deep": [
+        {
+          "h": "The stop check",
+          "p": "The loop ends when the answer has no tool requests in it. The model decides when the job is done. If the answer was cut off by max_tokens, a real program should treat that case on its own.",
+          "src": [
+            "The loop ends when the answer has no tool requests in it",
+            "The model decides when the job is done.",
+            "the answer was cut off by max_tokens"
+          ]
+        },
+        {
+          "h": "The step limit",
+          "p": "MAX_STEPS is not optional. Without it, a confused agent can loop until your money runs out. Pick a small number first and raise it only when real tasks need more.",
+          "src": [
+            "MAX_STEPS is not optional. Without it, a confused agent can loop until your money runs out.",
+            "Pick a small number first and raise it only when real tasks need more."
+          ]
+        },
+        {
+          "h": "Other reasons to stop",
+          "p": "You should not trust the model alone to say it is done. Real loops also stop in these cases.",
+          "li": [
+            "A time or money limit is reached.",
+            "The user cancels.",
+            "The agent keeps repeating the same tool call with the same input. It is usually stuck."
+          ],
+          "src": [
+            "you should not trust it alone",
+            "Real loops also stop when the step limit is reached, when a time or money limit is reached, when the user cancels, or when the agent keeps repeating the same tool call with the same input",
+            "It is much easier to raise a limit later than to explain a surprise bill."
+          ]
+        },
+        {
+          "h": "Two honest limits",
+          "p": "First, test a step limit that is too small. With a limit of one, the agent gets one move, uses it on a tool, and stops with no answer. Think about the message a user then sees. Stopped: too many steps tells nobody what to do next. A better message says how many steps ran, what the last tool was and what the user can try.",
+          "code": "return (f\"Stopped after {max_steps} steps without a final answer. \"\n        f\"The last tool was {last_tool}. Try a more specific goal.\")",
+          "after": "Second, a tool that opens a path takes whatever path the model gives it. A path such as ../ can leave the folder you meant, so this first loop can read any file that you can read. That is fine for a test on your own computer with nothing private on it. It is not fine for anything else, and the lesson on safety and sandboxing shows the fence that fixes it."
+        }
+      ]
+    }
+  ],
+  "learn": [
+    "Call, act, call again",
+    "The messages list is the memory",
+    "Why a step limit is not optional"
+  ],
+  "Q": [
+    {
+      "q": "A job needs three steps. What must your program do?",
+      "o": [
+        "Call the model again after each tool result",
+        "Wait for the model to continue by itself",
+        "Restart the program"
+      ],
+      "ok": 0,
+      "why": "Right. The model stops after each answer, so the program loops."
+    },
+    {
+      "q": "Why is a step limit not optional?",
+      "o": [
+        "A confused agent can loop until the money runs out",
+        "It makes answers shorter",
+        "The model needs it to think"
+      ],
+      "ok": 0,
+      "why": "Right. Without a limit nothing stops a stuck loop."
+    },
+    {
+      "q": "What is the only memory an agent has during a run?",
+      "o": [
+        "The model's own memory",
+        "The list of messages",
+        "The step limit"
+      ],
+      "ok": 1,
+      "why": "Right. The model remembers nothing between calls, so the list of messages is its only memory during a run."
+    },
+    {
+      "q": "Why does a long run get slow and expensive?",
+      "o": [
+        "The list of messages gets longer every step",
+        "The model forgets the goal",
+        "Tools get slower each time"
+      ],
+      "ok": 0,
+      "why": "Right. The whole list is sent again on every step, and it grows every step."
+    }
+  ],
+  "terms": [
+    {
+      "w": "Model call",
+      "d": "Your program sends text to the model and gets text back.",
+      "src": "A model call sends text to the model and gets text back."
+    },
+    {
+      "w": "Tool call",
+      "d": "The model asking your program to run something, such as reading a file.",
+      "src": "A tool call is the model asking your program to run something, such as reading a file."
+    },
+    {
+      "w": "Loop",
+      "d": "Code that repeats until a condition is met.",
+      "src": "A loop repeats some code until a condition is met."
+    },
+    {
+      "w": "Messages list",
+      "d": "The only memory the agent has during a run. It grows on every step.",
+      "src": "That list of messages is the only memory the agent has during a run."
+    },
+    {
+      "w": "Step limit",
+      "d": "A cap on the number of steps, so the loop always has a way to stop.",
+      "src": "a limit on the number of steps"
+    }
+  ]
+}

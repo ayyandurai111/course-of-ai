@@ -1,0 +1,458 @@
+{
+  "t": "Measure retrieval",
+  "sub": "Feeling is not a number. Use a test set.",
+  "min": 6,
+  "learn": [
+    "Build a test set",
+    "hit@k and MRR",
+    "Compare after every change"
+  ],
+  "ml": [
+    "Change",
+    "hit@k",
+    "MRR"
+  ],
+  "N": {
+    "0": [
+      75,
+      70,
+      "d",
+      "Test set",
+      "blue"
+    ],
+    "1": [
+      265,
+      70,
+      "r",
+      "Retrieve",
+      "yel"
+    ],
+    "2": [
+      455,
+      70,
+      "trophy",
+      "Scores",
+      "pur"
+    ],
+    "3": [
+      265,
+      250,
+      "p",
+      "Compare",
+      "org"
+    ]
+  },
+  "E": {
+    "a": [
+      "0",
+      "1"
+    ],
+    "b": [
+      "1",
+      "2"
+    ],
+    "c": [
+      "2",
+      "3"
+    ],
+    "d": [
+      "3",
+      "1"
+    ]
+  },
+  "S": [
+    {
+      "t": "It feels better",
+      "p": "Only three questions were checked.",
+      "on": [
+        "3"
+      ],
+      "ed": [],
+      "pk": [
+        "3",
+        "3"
+      ],
+      "bub": [
+        "3",
+        "Chunk size 500 to 800",
+        "bad"
+      ],
+      "m": [
+        "Changed",
+        "—",
+        "—"
+      ],
+      "src": "changes the chunk size from 500 to 800 characters",
+      "d": "A developer changes the chunk size from 500 to 800 characters and checks only three questions. The answers look good, so she says it feels better. Next week a customer finds a question that now fails.",
+      "dsrc": [
+        "changes the chunk size from 500 to 800 characters",
+        "She asks three questions",
+        "She never checked the old questions again."
+      ],
+      "deep": [
+        {
+          "h": "It feels better",
+          "p": "A developer changes the chunk size from 500 to 800 characters. She asks three questions, the answers look good, and she says it feels better.",
+          "src": [
+            "A developer changes the chunk size from 500 to 800 characters.",
+            "the answers look good"
+          ]
+        },
+        {
+          "h": "What went wrong",
+          "p": "The next week a customer finds a question that now fails. She never checked the old questions again.",
+          "src": [
+            "The next week a customer finds a question that now fails.",
+            "She never checked the old questions again."
+          ]
+        },
+        {
+          "h": "Measure retrieval first",
+          "p": "If the right chunk is never found, no prompt can save the answer.",
+          "src": [
+            "If the right chunk is never found, no prompt can save the answer."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Run the test set",
+      "p": "Real questions, and the file with each answer.",
+      "on": [
+        "0",
+        "1"
+      ],
+      "ed": [
+        "a"
+      ],
+      "pk": [
+        "0",
+        "1"
+      ],
+      "bub": [
+        "1",
+        "Real question + right file",
+        ""
+      ],
+      "m": [
+        "Changed",
+        "—",
+        "—"
+      ],
+      "src": "a list of real questions, and for each one, the file that holds the answer",
+      "d": "The fix is a test set: a list of real questions, and for each one, the file that holds the answer.",
+      "dsrc": [
+        "a list of real questions, and for each one, the file that holds the answer",
+        "It is a list of real questions"
+      ],
+      "deep": [
+        {
+          "h": "Building a good test set",
+          "li": [
+            "Take questions from real users, in their own words, if you can.",
+            "Do not copy the questions from the document.",
+            "Include easy and hard questions.",
+            "Twenty to fifty is a good start. Eight is only a demo."
+          ],
+          "src": [
+            "take questions from real users, in their own words, and do not copy them from the document.",
+            "Include easy and hard questions.",
+            "Twenty to fifty is a good start. Eight is only a demo."
+          ]
+        },
+        {
+          "h": "Draft with a model, check by a person",
+          "p": "The make_eval_set script lets the model draft one question per chunk. It is only a draft. A person must read every question and fix or delete the bad ones.",
+          "src": [
+            "lets the model draft one question per chunk. It is only a draft.",
+            "A person must read every question and fix or delete the bad ones."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "hit@k",
+      "p": "Is the right file in the top k?",
+      "on": [
+        "1",
+        "2"
+      ],
+      "ed": [
+        "b"
+      ],
+      "pk": [
+        "1",
+        "2"
+      ],
+      "bub": [
+        "2",
+        "hit@4: 7 of 8 = 88%",
+        "good"
+      ],
+      "m": [
+        "Changed",
+        "88%",
+        "—"
+      ],
+      "src": "If 7 of 8 questions find it, hit@4 is 88%",
+      "d": "hit@k asks whether the right file is in the top k results. If 7 of 8 questions find it, hit@4 is 88%.",
+      "dsrc": [
+        "is the right file in the top k results?",
+        "If 7 of 8 questions find it, hit@4 is 88%."
+      ],
+      "deep": [
+        {
+          "h": "hit@k",
+          "p": "hit@k asks: is the right file in the top k results?",
+          "src": [
+            "asks: is the right file in the top k results?",
+            "If 7 of 8 questions find it, hit@4 is 88%."
+          ]
+        },
+        {
+          "h": "A stricter test",
+          "p": "Run a stricter test, where only the top 2 results count. You can also run with k set to 1.",
+          "src": [
+            "where only the top 2 results count"
+          ]
+        },
+        {
+          "h": "What it tells you",
+          "p": "hit@k tells you if the right file is found at all. If hit is low, look at loading, chunking and search.",
+          "src": [
+            "hit@k tells you if the right file is found at all.",
+            "If hit is low, look at loading, chunking and search."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "MRR",
+      "p": "How high is the right file?",
+      "on": [
+        "2"
+      ],
+      "ed": [],
+      "pk": [
+        "2",
+        "2"
+      ],
+      "bub": [
+        "2",
+        "MRR 1.00: always first",
+        "good"
+      ],
+      "m": [
+        "Changed",
+        "88%",
+        "1.00"
+      ],
+      "src": "An MRR of 1.00 means the right file is always first",
+      "d": "MRR asks how high the right file is. First place gives 1, second gives 0.5, third gives 0.33. An MRR of 1.00 means the right file is always first.",
+      "dsrc": [
+        "asks: how high is the right file?",
+        "First place gives 1, second gives 0.5, third gives 0.33.",
+        "An MRR of 1.00 means the right file is always first."
+      ],
+      "deep": [
+        {
+          "h": "MRR",
+          "p": "MRR (mean reciprocal rank) asks: how high is the right file? First place gives 1, second gives a half, third gives a third.",
+          "src": [
+            "how high is the right file?",
+            "First place gives 1"
+          ]
+        },
+        {
+          "h": "Hit high, MRR low",
+          "p": "If hit is high and MRR is low, the right chunk is found but buried, so reranking may help.",
+          "src": [
+            "If hit is high and MRR is low, the right chunk is found but buried, so reranking may help."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Compare",
+      "p": "Compare with the last number.",
+      "on": [
+        "2",
+        "3"
+      ],
+      "ed": [
+        "c"
+      ],
+      "pk": [
+        "2",
+        "3"
+      ],
+      "bub": [
+        "3",
+        "Compare with last number",
+        ""
+      ],
+      "m": [
+        "Compared",
+        "88%",
+        "1.00"
+      ],
+      "src": "compare with the last number",
+      "d": "After every change, compare with the last number. If hit is high and MRR is low, the right chunk is found but buried, so reranking may help.",
+      "dsrc": [
+        "compare with the last number",
+        "If hit is high and MRR is low, the right chunk is found but buried, so reranking may help."
+      ],
+      "deep": [
+        {
+          "h": "Compare with the last number",
+          "p": "After every change, run the test again and compare with the last number.",
+          "src": [
+            "After every change, run the test again and compare with the last number."
+          ]
+        },
+        {
+          "h": "Try a change and score again",
+          "p": "A score is only useful for comparing. Change one thing, such as the chunking mode, run the same evaluation set, and compare the numbers. If the score goes up, keep the change. If it falls, undo it. Then add one hard question that uses different words than the document, and see whether the score drops.",
+          "after": "That drop is valuable. It shows a weakness that your easy questions were hiding. An evaluation set made only of easy questions will always make the system look good."
+        },
+        {
+          "h": "Limits",
+          "p": "A test set measures only what is in it. If a model drafts the questions, a person must read every one.",
+          "src": [
+            "A test set measures only what is in it.",
+            "If a model drafts the questions, a person must read every one."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Run it again",
+      "p": "Run after every change.",
+      "on": [
+        "3",
+        "1"
+      ],
+      "ed": [
+        "d"
+      ],
+      "pk": [
+        "3",
+        "1"
+      ],
+      "bub": [
+        "1",
+        "Run after every change",
+        "good"
+      ],
+      "m": [
+        "Checked",
+        "88%",
+        "1.00"
+      ],
+      "src": "You run it after every change and compare the score",
+      "d": "Run the test after every change. Measure retrieval first, because if the right chunk is never found, no prompt can save the answer.",
+      "dsrc": [
+        "You run it after every change and compare the score.",
+        "If the right chunk is never found, no prompt can save the answer."
+      ],
+      "deep": [
+        {
+          "h": "Run it after every change",
+          "p": "You run it after every change and compare the score.",
+          "src": [
+            "You run it after every change and compare the score."
+          ]
+        },
+        {
+          "h": "What the script does",
+          "p": "The eval_retrieval script reads evals/eval_set.json, runs retrieve for every question, and prints HIT or MISS with the rank, then both scores.",
+          "src": [
+            "runs `retrieve` for every question, and prints HIT or MISS with the rank, then both scores."
+          ]
+        },
+        {
+          "h": "A folder for questions",
+          "p": "Your test questions get their own folder, evals/. They are data about quality, not code, and you will edit them often.",
+          "src": [
+            "They are data about quality, not code, and you will edit them often."
+          ]
+        },
+        {
+          "h": "The two numbers, and how to get an evaluation set",
+          "p": "For each test question you know which chunk holds the answer. Two simple numbers describe retrieval. Hit rate at k: how often the right chunk is among the first k results. MRR, mean reciprocal rank: the average of one divided by the position of the right chunk, so rank 1 counts 1, rank 2 counts 0.5 and rank 4 counts 0.25.",
+          "code": "def evaluate(eval_set, search, k=5):\n    hits, rr = 0, 0.0\n    for item in eval_set:                       # {\"question\": ..., \"chunk_id\": ...}\n        ids = search(item[\"question\"], k)\n        if item[\"chunk_id\"] in ids:\n            hits += 1\n            rr += 1 / (ids.index(item[\"chunk_id\"]) + 1)\n    n = len(eval_set)\n    return {\"hit_rate\": hits / n, \"mrr\": rr / n}",
+          "after": "Writing questions by hand is slow, so you can ask a model to write one question for each of a sample of chunks, and store the chunk id as the answer key. Read the generated questions before you trust them, and add your own hard ones."
+        }
+      ]
+    }
+  ],
+  "Q": [
+    {
+      "q": "7 of 8 questions find the right file in the top 4. What is hit@4?",
+      "o": [
+        "50%",
+        "88%",
+        "1.00"
+      ],
+      "ok": 1,
+      "why": "Right. 7 of 8 is 88%."
+    },
+    {
+      "q": "hit is high but MRR is low. What does that mean?",
+      "o": [
+        "The right chunk is found but buried",
+        "Nothing is found",
+        "The test is too long"
+      ],
+      "ok": 0,
+      "why": "Right. Reranking may help."
+    },
+    {
+      "q": "hit is low. Where do you look?",
+      "o": [
+        "Only the prompt",
+        "Loading, chunking and search",
+        "Nowhere"
+      ],
+      "ok": 1,
+      "why": "Right. If hit is low, look at loading, chunking and search."
+    },
+    {
+      "q": "What does an MRR of 1.00 mean?",
+      "o": [
+        "The right file is always first",
+        "The right file is never found",
+        "Eight questions were used"
+      ],
+      "ok": 0,
+      "why": "Right. An MRR of 1.00 means the right file is always first."
+    }
+  ],
+  "terms": [
+    {
+      "w": "Test set",
+      "d": "A list of real questions, and for each one, the file that holds the answer.",
+      "src": "It is a list of real questions, and for each one, the file that holds the answer."
+    },
+    {
+      "w": "hit@k",
+      "d": "Is the right file in the top k results? It tells you if the file is found at all.",
+      "src": "hit@k tells you if the right file is found at all"
+    },
+    {
+      "w": "MRR",
+      "d": "Mean reciprocal rank: how high is the right file? 1.00 means always first.",
+      "src": "MRR (mean reciprocal rank) asks: how high is the right file?"
+    },
+    {
+      "w": "Buried",
+      "d": "The right chunk is found but ranked low: hit is high and MRR is low.",
+      "src": "the right chunk is found but buried"
+    },
+    {
+      "w": "Draft questions",
+      "d": "A model can draft test questions, but a person must read every one.",
+      "src": "A person must read every question and fix or delete the bad ones."
+    }
+  ]
+}

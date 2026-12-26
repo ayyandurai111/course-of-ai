@@ -71,7 +71,7 @@ export const YOU_NEED = [
 export const FAQ: [string, string][] = [
   [
     "Do I pay again when a course changes?",
-    "No. Updates to a course you joined are included. Some courses are free and some are paid. The price is on each course.",
+    "No. Updates to a course in your plan are included for as long as your plan lasts. One subscription plan opens many courses.",
   ],
   [
     "What happens to a lesson I already finished?",

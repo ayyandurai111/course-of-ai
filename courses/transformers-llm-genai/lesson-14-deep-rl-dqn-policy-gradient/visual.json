@@ -1,0 +1,582 @@
+{
+ "t": "Deep RL: DQN, Policy Gradient",
+ "sub": "Reinforcement learning with networks",
+ "min": 12,
+ "learn": [
+  "DQN",
+  "Policy",
+  "Gradient"
+ ],
+ "ml": [
+  "Policy",
+  "Return",
+  "New policy"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "d",
+   "Network",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "m",
+   "DQN",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "r",
+   "Policy",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "a",
+   "Update",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "q",
+   "Stable",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "star",
+   "Used",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "From table to network",
+   "p": "A Q table cannot hold every possible screen or sensor state.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Replaces the table",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A Q table cannot hold every possible screen or sensor state.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "State",
+     "Network",
+     "Values or probabilities"
+    ]
+   },
+   "deep": [
+    {
+     "h": "From table to network",
+     "p": "A Q table cannot hold every possible screen or sensor state. A deep network takes the state and estimates values or action probabilities."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "DQN",
+   "p": "DQN learns Q-values with a network.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Replay and target net",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "DQN learns Q-values with a network.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Replay buffer",
+      "l": [
+       "Mix old steps"
+      ],
+      "a": "Less correlation",
+      "c": "yel"
+     },
+     {
+      "h": "Target network",
+      "l": [
+       "Updated slowly"
+      ],
+      "a": "Stable target",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "DQN",
+     "p": "DQN learns Q-values with a network. It stores past steps in a replay buffer and samples from it, and uses a slowly updated target network to steady training."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "Policy gradient",
+   "p": "A policy gradient method adjusts the policy itself.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Good actions more likely",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A policy gradient method adjusts the policy itself.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Act",
+     "Get return",
+     "Raise good actions"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Policy gradient",
+     "p": "A policy gradient method adjusts the policy itself. Actions followed by high return become more likely."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "One update",
+   "p": "Two actions start with probability 0.5 each, action 1 is taken and the return is 2.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "0.5 becomes 0.550",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Two actions start with probability 0.5 each, action 1 is taken and the return is 2.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "before",
+      "v": [
+       {
+        "n": "action 1",
+        "v": 0.5,
+        "c": "act"
+       }
+      ]
+     },
+     {
+      "l": "after",
+      "v": [
+       {
+        "n": "action 1",
+        "v": 0.55,
+        "c": "good"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "One update",
+     "p": "Two actions start with probability 0.5 each, action 1 is taken and the return is 2. After one update its probability is 0.550."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Baselines and safety",
+   "p": "Returns are noisy, so a baseline is subtracted to compare with what was expected.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "Baseline and PPO",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Returns are noisy, so a baseline is subtracted to compare with what was expected.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Baseline",
+      "l": [
+       "Return minus usual"
+      ],
+      "a": "Less noise",
+      "c": "yel"
+     },
+     {
+      "h": "PPO",
+      "l": [
+       "Small policy steps"
+      ],
+      "a": "Stable",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Baselines and safety",
+     "p": "Returns are noisy, so a baseline is subtracted to compare with what was expected. PPO also limits how far the policy moves in one update."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "Deep reinforcement learning is used in games, robotics and in aligning language models.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Games, robots, LLMs",
+    ""
+   ],
+   "m": [
+    "0.5, 0.5",
+    "2",
+    "0.550"
+   ],
+   "src": "Deep reinforcement learning is used in games, robotics and in aligning language models.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Games",
+      "l": [
+       "Screen input"
+      ],
+      "a": "DQN or PPO",
+      "c": "yel"
+     },
+     {
+      "h": "LLMs",
+      "l": [
+       "Feedback reward"
+      ],
+      "a": "Policy methods",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "Deep reinforcement learning is used in games, robotics and in aligning language models."
+    }
+   ]
+  },
+  {
+   "t": "One policy gradient step",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "0.5, 0.5",
+    "2",
+    "0.550"
+   ],
+   "src": "Probabilities are (0.5, 0.5)",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Update",
+      "cols": [
+       "action",
+       "θ",
+       "probability"
+      ],
+      "rows": [
+       [
+        1,
+        "0.1",
+        "0.550"
+       ],
+       [
+        2,
+        "-0.1",
+        "0.450"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "One policy gradient step",
+     "li": [
+      "Probabilities are (0.5, 0.5)",
+      "Gradient for action 1 = (1, 0) − (0.5, 0.5) = (0.5, −0.5)",
+      "Times G: (1, −1)",
+      "Times 0.1: θ = (0.1, −0.1)",
+      "New probability = e^0.1 ÷ (e^0.1 + e^−0.1) = 1.105 ÷ 2.010 = 0.550"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The formula",
+   "p": "Move the policy numbers in the direction that raises the chosen action, scaled by the return.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "One line, same steps",
+    ""
+   ],
+   "m": [
+    "0.5, 0.5",
+    "2",
+    "0.550"
+   ],
+   "src": "θ ← θ + α × G × ∇ln π(a).",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "θ",
+      "rhs": "θ + α × G × ∇ln π(a)"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "θ = policy parameters. Two action scores, starting at (0, 0).",
+      "α = learning rate. 0.1.",
+      "G = return. 2.",
+      "∇ = gradient. Direction of fastest increase.",
+      "ln π(a) = log probability of action. For softmax the gradient is (0.5, −0.5) here."
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Move the policy numbers in the direction that raises the chosen action, scaled by the return."
+    }
+   ]
+  },
+  {
+   "t": "Formula explanation",
+   "p": "One line for each symbol, with the lesson numbers.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Open each symbol",
+    ""
+   ],
+   "m": [
+    "0.5, 0.5",
+    "2",
+    "0.550"
+   ],
+   "src": "θ = policy parameters (read as: theta).",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "θ",
+      "n": "policy parameters",
+      "r": "theta",
+      "d": "The numbers that decide the policy. Here two action scores, starting at (0, 0)"
+     },
+     {
+      "s": "α",
+      "n": "learning rate",
+      "r": "alpha",
+      "d": "The step size. Here α = 0.1"
+     },
+     {
+      "s": "G",
+      "n": "return",
+      "d": "The total reward the episode earned. A positive G pushes toward the action that was taken. Here G = 2"
+     },
+     {
+      "s": "∇",
+      "n": "gradient",
+      "r": "nabla",
+      "d": "The direction in which a quantity rises fastest. ∇ ln π(a) points toward making the chosen action likelier"
+     },
+     {
+      "s": "ln π(a)",
+      "n": "log probability of the action",
+      "r": "log pi of a",
+      "d": "The log of the policy's probability for the action it took. For softmax scores its gradient is (1, 0) − (0.5, 0.5) = (0.5, −0.5)"
+     },
+     {
+      "s": "←",
+      "n": "update",
+      "d": "Replace θ with θ + α × G × ∇ ln π(a): (0, 0) + 0.1 × 2 × (0.5, −0.5) = (0.1, −0.1)"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "θ = policy parameters (read as: theta). The numbers that decide the policy. Here two action scores, starting at (0, 0)",
+      "α = learning rate (read as: alpha). The step size. Here α = 0.1",
+      "G = return. The total reward the episode earned. A positive G pushes toward the action that was taken. Here G = 2",
+      "∇ = gradient (read as: nabla). The direction in which a quantity rises fastest. ∇ ln π(a) points toward making the chosen action likelier",
+      "ln π(a) = log probability of the action (read as: log pi of a). The log of the policy's probability for the action it took. For softmax scores its gradient is (1, 0) − (0.5, 0.5) = (0.5, −0.5)",
+      "← = update. Replace θ with θ + α × G × ∇ ln π(a): (0, 0) + 0.1 × 2 × (0.5, −0.5) = (0.1, −0.1)"
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Move the policy numbers in the direction that raises the chosen action, scaled by the return."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "What does the replay buffer store?",
+   "o": [
+    "Images of the GPU",
+    "Weights",
+    "Past experience",
+    "Labels only"
+   ],
+   "ok": 2,
+   "why": "Old steps are reused."
+  },
+  {
+   "q": "With a positive return, the chosen action becomes",
+   "o": [
+    "impossible",
+    "unchanged",
+    "less likely",
+    "more likely"
+   ],
+   "ok": 3,
+   "why": "The gradient raises it."
+  },
+  {
+   "q": "A baseline is used to",
+   "o": [
+    "reduce noise in the update",
+    "remove the policy",
+    "stop learning",
+    "add actions"
+   ],
+   "ok": 0,
+   "why": "It centres the returns."
+  }
+ ]
+}

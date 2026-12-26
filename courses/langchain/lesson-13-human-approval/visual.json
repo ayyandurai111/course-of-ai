@@ -1,0 +1,369 @@
+{
+  "t": "Human approval",
+  "sub": "Pause before risky actions.",
+  "min": 6,
+  "ml": [
+    "Step",
+    "At",
+    "Status"
+  ],
+  "N": {
+    "a": [
+      80,
+      80,
+      "m",
+      "Model",
+      "blue"
+    ],
+    "b": [
+      300,
+      80,
+      "lock",
+      "Pause",
+      "pur"
+    ],
+    "c": [
+      520,
+      80,
+      "q",
+      "Person",
+      "org"
+    ],
+    "d": [
+      300,
+      250,
+      "o",
+      "Tool",
+      "acc2"
+    ]
+  },
+  "E": {
+    "e1": [
+      "a",
+      "b"
+    ],
+    "e2": [
+      "b",
+      "c"
+    ],
+    "e3": [
+      "c",
+      "d"
+    ]
+  },
+  "S": [
+    {
+      "t": "Risky call",
+      "p": "The model proposes deleting a file.",
+      "on": [
+        "a",
+        "b"
+      ],
+      "ed": [
+        "e1"
+      ],
+      "pk": [
+        "a",
+        "b"
+      ],
+      "bub": [
+        "b",
+        "delete_file",
+        ""
+      ],
+      "m": [
+        "Risky call",
+        "Pause",
+        "Running"
+      ],
+      "src": "The model proposes tool calls",
+      "d": "The agent has a delete_file tool, and it picks the wrong file. A deleted file does not come back. The model proposes tool calls, and for the risky ones you want the agent to stop and ask a person first.",
+      "dsrc": [
+        "The agent has a delete_file tool, and it picks the wrong file.",
+        "A deleted file does not come back.",
+        "The model proposes tool calls."
+      ],
+      "deep": [
+        {
+          "h": "Why ask first",
+          "p": "Meena says to clean up her workspace and the agent picks the wrong file. Reading is harmless. Deleting, emailing or paying is not.",
+          "src": [
+            "A deleted file does not come back"
+          ]
+        },
+        {
+          "h": "Set the rules",
+          "p": "HumanInTheLoopMiddleware takes interrupt_on, from a tool name to a rule.",
+          "li": [
+            "True pauses with every decision allowed",
+            "False never pauses",
+            "allowed_decisions lists the permitted answers",
+            "description sets the reviewer text"
+          ],
+          "src": [
+            "a dictionary from a tool name to a rule"
+          ]
+        },
+        {
+          "h": "The risky tools",
+          "p": "write_file and delete_file are added with the same workspace fence. RISKY_TOOLS keeps them apart from the safe TOOLS.",
+          "src": [
+            "keeps them apart from the safe `TOOLS`"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Interrupt",
+      "p": "The state is saved and the run stops.",
+      "on": [
+        "b",
+        "c"
+      ],
+      "ed": [
+        "e2"
+      ],
+      "pk": [
+        "b",
+        "c"
+      ],
+      "bub": [
+        "c",
+        "Waiting",
+        ""
+      ],
+      "m": [
+        "Interrupt",
+        "Person",
+        "Running"
+      ],
+      "src": "it saves the whole state, stops",
+      "d": "LangGraph can interrupt a run: it saves the whole state, stops, and lets the program continue much later from the same point. That is why two things are required: a checkpointer to save the state, and a thread id to find it again.",
+      "dsrc": [
+        "it saves the whole state, stops, and lets the program continue much later (even in another process) from the same point",
+        "That is why two things are required: a checkpointer to save the state, and a thread id to find it again."
+      ],
+      "deep": [
+        {
+          "h": "Seen before",
+          "p": "The checkpointer and thread id are the same two things you used for short-term memory.",
+          "src": [
+            "The same two things you used for short-term memory"
+          ]
+        },
+        {
+          "h": "At the pause",
+          "p": "invoke returns and the run waits. Read get_state interrupts. Each value holds action_requests with name, args and a description.",
+          "src": [
+            "returns, and the run is paused"
+          ]
+        },
+        {
+          "h": "Once or per call",
+          "p": "By default it pauses once per model turn. The per_call mode pauses once per tool call. The docs recommend it for new agents. This course uses the default.",
+          "src": [
+            "We use the default, because the code is simpler"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Decide",
+      "p": "A person can approve, edit or reject.",
+      "on": [
+        "c",
+        "d"
+      ],
+      "ed": [
+        "e3"
+      ],
+      "pk": [
+        "c",
+        "d"
+      ],
+      "bub": [
+        "d",
+        "Approved",
+        ""
+      ],
+      "m": [
+        "Decide",
+        "Tool",
+        "Running"
+      ],
+      "src": "The list says which answers the person may give",
+      "d": "The person may approve, edit or reject. Approve runs the tool as the model asked. Edit runs it with the person's own arguments. Reject does not run it, and the message goes back to the model as the reason.",
+      "dsrc": [
+        "The list says which answers the person may give",
+        "The tool runs as the model asked",
+        "The tool runs with YOUR arguments instead",
+        "The tool does not run, and the message goes back to the model as the reason, so it can change its plan"
+      ],
+      "deep": [
+        {
+          "h": "Resume",
+          "p": "Send a Command with the decisions on the same thread. Give one decision per action, in the same order.",
+          "src": [
+            "one decision per action, in the same order"
+          ]
+        },
+        {
+          "h": "Three decisions",
+          "li": [
+            "approve: the tool runs as asked",
+            "edit: it runs with your arguments",
+            "reject: it does not run, and your message goes back to the model"
+          ],
+          "src": [
+            "The tool runs with YOUR arguments instead",
+            "The tool does not run, and the message goes back to the model"
+          ]
+        },
+        {
+          "h": "The fourth",
+          "p": "respond is for tools where a person acts as the tool, such as asking the user.",
+          "src": [
+            "for tools where a human acts as the tool"
+          ]
+        },
+        {
+          "h": "Human approval in code: pause, decide, resume",
+          "p": "Approval is a pause in the middle of a run. You name the tools that need a person, the agent stops right before running one, and your program shows the request and sends back a decision. Pausing needs a checkpointer, because the run must be saved while it waits, possibly for hours.",
+          "code": "from langchain.agents.middleware import HumanInTheLoopMiddleware\nfrom langgraph.types import Command\n\nagent = create_agent(model, tools, checkpointer=InMemorySaver(),\n    middleware=[HumanInTheLoopMiddleware(interrupt_on={\"send_email\": True})])\n\ndef run_with_decisions(user_msg, cfg, decide):\n    result = agent.invoke({\"messages\": [(\"user\", user_msg)]}, cfg)\n    while result.get(\"__interrupt__\"):                      # the agent is waiting\n        requests = result[\"__interrupt__\"][0].value[\"action_requests\"]\n        decisions = [decide(r) for r in requests]          # ask the person\n        result = agent.invoke(Command(resume={\"decisions\": decisions}), cfg)\n    return result",
+          "li": [
+            "A decision can approve the call as it is, edit its arguments, reject it with a reason the model can read, or respond with text in place of running the tool.",
+            "The decide function can be a prompt in the terminal, a button in a web page or a message to a phone. The agent does not care, because it only waits for the answer.",
+            "Only the risky tools need approval: sending, deleting, paying. Asking for every read makes people click yes without looking."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Not listed",
+      "p": "A tool not in the list runs without a pause.",
+      "on": [
+        "c"
+      ],
+      "ed": [],
+      "pk": [
+        "c",
+        "c"
+      ],
+      "bub": [
+        "c",
+        "No pause",
+        "bad"
+      ],
+      "m": [
+        "Not listed",
+        "Person",
+        "Watch out"
+      ],
+      "src": "A tool that is not listed also runs without a pause",
+      "d": "A tool set to False never pauses, and a tool that is not listed also runs without a pause. True means pause, and allow all decisions.",
+      "dsrc": [
+        "means never pause for this tool",
+        "A tool that is not listed also runs without a pause.",
+        "means pause, and allow all decisions"
+      ],
+      "deep": [
+        {
+          "h": "Ask only when needed",
+          "p": "If every tool asks, people stop reading and just click approve. Show the exact arguments.",
+          "src": [
+            "or people stop reading and click",
+            "Show the exact arguments"
+          ]
+        },
+        {
+          "h": "One layer of many",
+          "p": "Approval does not replace the fence. An approved path outside the workspace is still refused.",
+          "src": [
+            "approval does not replace the other defenses"
+          ]
+        },
+        {
+          "h": "Break it",
+          "li": [
+            "Run with automatic reject and read the final answer",
+            "Edit the path to scratch2.txt and see what the agent does",
+            "Approve a file outside the folder and watch the fence refuse"
+          ],
+          "src": [
+            "it had to change its plan",
+            "approval is one layer, not the only one"
+          ]
+        }
+      ]
+    }
+  ],
+  "learn": [
+    "Risky call",
+    "Interrupt",
+    "Decide"
+  ],
+  "Q": [
+    {
+      "q": "What should need approval?",
+      "o": [
+        "Risky actions such as deleting",
+        "Every file read",
+        "Nothing at all"
+      ],
+      "ok": 0,
+      "why": "Right. Risky actions such as deleting."
+    },
+    {
+      "q": "What does an interrupt save?",
+      "o": [
+        "Only the last word",
+        "Nothing",
+        "The whole state"
+      ],
+      "ok": 2,
+      "why": "Right. The whole state."
+    },
+    {
+      "q": "What does a reject decision do?",
+      "o": [
+        "The tool runs twice",
+        "The tool does not run, and the message goes back to the model",
+        "The agent stops forever"
+      ],
+      "ok": 1,
+      "why": "Right. The message goes back to the model as the reason, so it can change its plan."
+    },
+    {
+      "q": "Why ask for approval only on risky tools?",
+      "o": [
+        "Or people stop reading and click approve without thinking",
+        "Safe tools cannot be approved",
+        "Approval is slow for the model"
+      ],
+      "ok": 0,
+      "why": "Right. If everything needs a click, people stop reading."
+    }
+  ],
+  "terms": [
+    {
+      "w": "Human-in-the-loop",
+      "d": "The agent stops and asks a person before a risky action.",
+      "src": "you want the agent to stop and ask a person first"
+    },
+    {
+      "w": "Interrupt",
+      "d": "LangGraph saves the whole state, stops, and lets the program continue later from the same point.",
+      "src": "it saves the whole state, stops, and lets the program continue much later"
+    },
+    {
+      "w": "interrupt_on",
+      "d": "A dictionary from a tool name to a rule that says whether to pause and which decisions are allowed.",
+      "src": "a dictionary from a tool name to a rule"
+    },
+    {
+      "w": "Command",
+      "d": "What you send to continue the same thread with the person's decisions.",
+      "src": "You continue the same thread by sending a Command"
+    }
+  ]
+}

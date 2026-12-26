@@ -1,0 +1,404 @@
+{
+ "t": "Which Work Suits an Agent",
+ "sub": "Spot the three patterns of work that suit an agent and pick one real task to hand over.",
+ "min": 5,
+ "learn": [
+  "Many steps",
+  "Real files",
+  "Many tools"
+ ],
+ "ml": [
+  "Idea",
+  "Practice",
+  "Check"
+ ],
+ "N": {
+  "b0": [
+   70,
+   160,
+   "p",
+   "Many steps",
+   "blue"
+  ],
+  "b1": [
+   220,
+   160,
+   "o",
+   "Real files",
+   "yel"
+  ],
+  "b2": [
+   370,
+   160,
+   "g",
+   "Many tools",
+   "org"
+  ],
+  "b3": [
+   520,
+   160,
+   "star",
+   "Not everything",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Many steps",
+   "p": "Many steps. A task that needs several steps, such as gathering context, comparing sources, researching and formatting, suits an agent because you hand over the whole arc.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Many steps",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Open",
+    "Open"
+   ],
+   "src": "Many steps. A task that needs several steps, such as gathering context, comparing sources, researching and formatting, suits an agent because you hand over the whole arc.",
+   "d": "Many steps. A task that needs several steps, such as gathering context, comparing sources, researching and formatting, suits an agent because you hand over the whole arc.",
+   "dsrc": [
+    "Many steps. A task that needs several steps, such as gathering context, comparing sources, researching and formatting, suits an agent because you hand over the whole arc."
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Examples from Anthropic. The Academy gives examples: sorting a week of feedback emails into themes with quotes, building a monthly metrics report from raw sheets with charts, and drafting follow-ups from a calendar invite and notes."
+     ],
+     "src": [
+      "Examples from Anthropic. The Academy gives examples: sorting a week of feedback emails into themes with quotes, building a monthly metrics report from raw sheets with charts, and drafting follow-ups from a calendar invite and notes."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Three-question test. Is it multi-step? Does it end in a file? Does it touch two or more tools? Score one point for each yes.",
+      "Reading the score. Three points: a strong candidate. One point: probably chat. Zero: do it yourself.",
+      "Also check the stakes. A task can score three and still be wrong to delegate if a mistake would be hard to undo. Use the next lesson to decide."
+     ],
+     "src": [
+      "Three-question test. Is it multi-step? Does it end in a file? Does it touch two or more tools? Score one point for each yes.",
+      "Reading the score. Three points: a strong candidate. One point: probably chat. Zero: do it yourself.",
+      "Also check the stakes. A task can score three and still be wrong to delegate if a mistake would be hard to undo. Use the next lesson to decide."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Real files",
+   "p": "Real files. A task whose result is a real file, such as a document, spreadsheet, deck or PDF, built from files you already have, suits an agent.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Real files",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Open"
+   ],
+   "src": "Real files. A task whose result is a real file, such as a document, spreadsheet, deck or PDF, built from files you already have, suits an agent.",
+   "d": "Real files. A task whose result is a real file, such as a document, spreadsheet, deck or PDF, built from files you already have, suits an agent.",
+   "dsrc": [
+    "Real files. A task whose result is a real file, such as a document, spreadsheet, deck or PDF, built from files you already have, suits an agent."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "From your phone. The Academy says a task started from the web or phone reaches your connectors but not folders that exist only on your computer, so start from the desktop app if the files are local."
+     ],
+     "src": [
+      "From your phone. The Academy says a task started from the web or phone reaches your connectors but not folders that exist only on your computer, so start from the desktop app if the files are local."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Worked example (made up). Monthly metrics report: steps yes, file yes, tools yes. Three points. A one-line reply to a friend: zero points.",
+      "Common mistake. Choosing a task because it is annoying, not because it fits the three patterns."
+     ],
+     "src": [
+      "Worked example (made up). Monthly metrics report: steps yes, file yes, tools yes. Three points. A one-line reply to a friend: zero points.",
+      "Common mistake. Choosing a task because it is annoying, not because it fits the three patterns."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Many tools",
+   "p": "Many tools. A task that spans the tools you already use, such as email, chat, calendar and a CRM, suits an agent because it plans across them as one job.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Many tools",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "Many tools. A task that spans the tools you already use, such as email, chat, calendar and a CRM, suits an agent because it plans across them as one job.",
+   "d": "Many tools. A task that spans the tools you already use, such as email, chat, calendar and a CRM, suits an agent because it plans across them as one job.",
+   "dsrc": [
+    "Many tools. A task that spans the tools you already use, such as email, chat, calendar and a CRM, suits an agent because it plans across them as one job."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Where a scheduled task runs. A task that needs only connectors can run remotely. A task that needs your local files runs on your computer, so the desktop app must be open."
+     ],
+     "src": [
+      "Where a scheduled task runs. A task that needs only connectors can run remotely. A task that needs your local files runs on your computer, so the desktop app must be open."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Rank by weekly time. List your tasks with minutes per week. A good first candidate scores high on the test and takes an hour or more each week.",
+      "Rank by risk. Mark each task as read-only, drafts, or changes things. Start with read-only."
+     ],
+     "src": [
+      "Rank by weekly time. List your tasks with minutes per week. A good first candidate scores high on the test and takes an hour or more each week.",
+      "Rank by risk. Mark each task as read-only, drafts, or changes things. Start with read-only."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Not everything",
+   "p": "Not everything. Not every task is a fit. The judgment stays with you: Claude plans, does and asks, and you decide what is sent, shared or shipped.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Not everything",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "Not everything. Not every task is a fit. The judgment stays with you: Claude plans, does and asks, and you decide what is sent, shared or shipped.",
+   "d": "Not everything. Not every task is a fit. The judgment stays with you: Claude plans, does and asks, and you decide what is sent, shared or shipped.",
+   "dsrc": [
+    "Not everything. Not every task is a fit. The judgment stays with you: Claude plans, does and asks, and you decide what is sent, shared or shipped."
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Files on your computer. The safety guide says a cloud session can reach a computer linked to your account only when Claude Desktop is open, only for the folders you connected there, and with the permissions you already set."
+     ],
+     "src": [
+      "Files on your computer. The safety guide says a cloud session can reach a computer linked to your account only when Claude Desktop is open, only for the folders you connected there, and with the permissions you already set."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Keep the judgment parts. Decisions, approvals, tone with a client and anything with legal or money effect stay with you.",
+      "One at a time. Hand over one task, learn from it, then pick the next."
+     ],
+     "src": [
+      "Keep the judgment parts. Decisions, approvals, tone with a client and anything with legal or money effect stay with you.",
+      "One at a time. Hand over one task, learn from it, then pick the next."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Score the six sample tasks with the three-question test. Then pick one real task from your own week, score it, and write one line on why it fits or does not. Save your scores and your pick.",
+     "src": [
+      "Score the six sample tasks with the three-question test. Then pick one real task from your own week, score it, and write one line on why it fits or does not. Paste your scores and your pick."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "All six sample tasks have a score",
+      "One real task was scored",
+      "A reason for the pick is written"
+     ],
+     "src": [
+      "All six sample tasks have a score",
+      "One real task was scored",
+      "A reason for the pick is written"
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Which task fits an agent best?",
+   "o": [
+    "Pull numbers from two sheets, compare them with last month's report and write a one-page summary",
+    "Rewrite one sentence politely",
+    "Pick a lunch place"
+   ],
+   "ok": 0,
+   "why": "It is multi-step, uses real files and ends in a file."
+  },
+  {
+   "q": "What does an agent hand back for a file-based task?",
+   "o": [
+    "Only advice",
+    "A real file you review",
+    "Nothing"
+   ],
+   "ok": 1,
+   "why": "The result is a real file you review."
+  }
+ ],
+ "sk": {
+  "tpl": "matrix",
+  "N": [
+   [
+    "Many steps",
+    "blue",
+    ""
+   ],
+   [
+    "Real files",
+    "yel",
+    ""
+   ],
+   [
+    "Many tools",
+    "org",
+    ""
+   ],
+   [
+    "Not everything",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Many steps",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Real files",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Many tools",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2,
+     3
+    ],
+    "pk": [
+     2,
+     3
+    ],
+    "tag": [
+     3,
+     "Not everything",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

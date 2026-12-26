@@ -1,0 +1,386 @@
+{
+  "t": "Parent-child chunks",
+  "sub": "Small chunks find. Big chunks answer.",
+  "min": 6,
+  "learn": [
+    "Cut sections into small children",
+    "Search the children",
+    "Send the parent to the model"
+  ],
+  "ml": [
+    "Child",
+    "Parent",
+    "Prompt"
+  ],
+  "N": {
+    "0": [
+      75,
+      70,
+      "d",
+      "Section",
+      "blue"
+    ],
+    "1": [
+      265,
+      70,
+      "p",
+      "Children",
+      "yel"
+    ],
+    "2": [
+      265,
+      250,
+      "q",
+      "Question",
+      "org"
+    ],
+    "3": [
+      455,
+      70,
+      "d",
+      "Parent",
+      "pur"
+    ],
+    "4": [
+      455,
+      250,
+      "m",
+      "Model",
+      "acc2"
+    ]
+  },
+  "E": {
+    "a": [
+      "0",
+      "1"
+    ],
+    "b": [
+      "2",
+      "1"
+    ],
+    "c": [
+      "1",
+      "3"
+    ],
+    "d": [
+      "3",
+      "4"
+    ]
+  },
+  "S": [
+    {
+      "t": "Cut into children",
+      "p": "Each section becomes small children.",
+      "on": [
+        "0",
+        "1"
+      ],
+      "ed": [
+        "a"
+      ],
+      "pk": [
+        "0",
+        "1"
+      ],
+      "bub": [
+        "1",
+        "120 characters each",
+        ""
+      ],
+      "m": [
+        "Cut",
+        "—",
+        "—"
+      ],
+      "src": "small children (here 120 characters)",
+      "d": "Each section is cut into small children, here 120 characters. Each child is saved with a link to its parent, the whole section.",
+      "dsrc": [
+        "each section is cut into small children (here 120 characters)",
+        "Each child is saved with a link to its parent, the whole section."
+      ],
+      "deep": [
+        {
+          "h": "The chunk size problem",
+          "p": "Small chunks match a question very precisely. But a small chunk is too short for the model to answer well.",
+          "src": [
+            "Small chunks match a question very precisely.",
+            "a small chunk is too short for the model to answer well."
+          ]
+        },
+        {
+          "h": "Big chunks",
+          "p": "Big chunks give the model enough to read, but they match less precisely because they hold many ideas.",
+          "src": [
+            "Big chunks give the model enough to read, but they match less precisely because they hold many ideas."
+          ]
+        },
+        {
+          "h": "Use both",
+          "p": "Cut each section into small child chunks. Each child also stores its parent: the whole section. Here the children are only 120 characters. That is small on purpose, so you can see the effect.",
+          "src": [
+            "Cut each section into small child chunks, and search those.",
+            "That is small on purpose, so you can see the effect."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Search the children",
+      "p": "Search runs over the children only.",
+      "on": [
+        "2",
+        "1"
+      ],
+      "ed": [
+        "b"
+      ],
+      "pk": [
+        "2",
+        "1"
+      ],
+      "bub": [
+        "1",
+        "Search children only",
+        ""
+      ],
+      "m": [
+        "Matched",
+        "—",
+        "—"
+      ],
+      "src": "search runs over the children only",
+      "d": "At question time, search runs over the children only. Small chunks match a question very precisely.",
+      "dsrc": [
+        "At question time, search runs over the children only.",
+        "Small chunks match a question very precisely."
+      ],
+      "deep": [
+        {
+          "h": "Search the children only",
+          "p": "When you build the index, each section is cut into small children.",
+          "src": [
+            "each section is cut into small children",
+            "search runs over the children only"
+          ]
+        },
+        {
+          "h": "Choosing the child size",
+          "p": "Children should be small enough to hold one idea.",
+          "src": [
+            "Children should be small enough to hold one idea."
+          ]
+        },
+        {
+          "h": "Small chunks find",
+          "p": "Small chunks find. Big chunks answer.",
+          "src": [
+            "Small chunks find. Big chunks answer."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Swap for the parent",
+      "p": "A matching child is swapped for its parent.",
+      "on": [
+        "1",
+        "3"
+      ],
+      "ed": [
+        "c"
+      ],
+      "pk": [
+        "1",
+        "3"
+      ],
+      "bub": [
+        "3",
+        "Child swapped for parent",
+        "good"
+      ],
+      "m": [
+        "Matched",
+        "Found",
+        "—"
+      ],
+      "src": "the app swaps the child for its parent",
+      "d": "For each match, the app swaps the child for its parent. A small chunk is too short for the model to answer well, but the parent gives it enough to read.",
+      "dsrc": [
+        "For each match, the app swaps the child for its parent.",
+        "But a small chunk is too short for the model to answer well."
+      ],
+      "deep": [
+        {
+          "h": "Each child knows its parent",
+          "p": "Each child is saved with a link to its parent, the whole section.",
+          "src": [
+            "Each child is saved with a link to its parent, the whole section."
+          ]
+        },
+        {
+          "h": "Choosing the parent size",
+          "p": "Parents should be big enough to hold the full answer, but not so big that they fill the prompt.",
+          "src": [
+            "Parents should be big enough to hold the full answer, but not so big that they fill the prompt."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Share once",
+      "p": "Two children with one parent: send the parent once.",
+      "on": [
+        "3"
+      ],
+      "ed": [],
+      "pk": [
+        "3",
+        "3"
+      ],
+      "bub": [
+        "3",
+        "Shared parent sent once",
+        "good"
+      ],
+      "m": [
+        "Matched",
+        "Found",
+        "Once"
+      ],
+      "src": "If two children share a parent, it is shown once",
+      "d": "If two children share a parent, the parent is sent once.",
+      "dsrc": [
+        "If two children share a parent, the parent is sent once."
+      ],
+      "deep": [
+        {
+          "h": "A very long section",
+          "p": "A very long section makes a very long parent, which costs more and adds noise.",
+          "src": [
+            "A very long section makes a very long parent, which costs more and adds noise."
+          ]
+        },
+        {
+          "h": "Break it: a very long parent",
+          "p": "Parent-child search finds a small chunk, the child, and then gives the model the larger section it came from, the parent. That brings back the context a small chunk lacks. But if a section is very long, the parent may be too big for the prompt, or may fill it with text that has nothing to do with the question.",
+          "code": "MAX_PARENT_CHARS = 6000\n\ndef parent_for(child):\n    parent = parents[child[\"parent_id\"]]\n    if len(parent) <= MAX_PARENT_CHARS:\n        return parent\n    start = max(0, child[\"start\"] - MAX_PARENT_CHARS // 2)      # a window around the child\n    return parent[start : start + MAX_PARENT_CHARS]",
+          "after": "The simplest protection is a cap, with a fall-back to a window around the child. When two children share one parent, send that parent only once."
+        }
+      ]
+    },
+    {
+      "t": "Send to the model",
+      "p": "The prompt shows the parent.",
+      "on": [
+        "3",
+        "4"
+      ],
+      "ed": [
+        "d"
+      ],
+      "pk": [
+        "3",
+        "4"
+      ],
+      "bub": [
+        "4",
+        "Whole section in prompt",
+        "good"
+      ],
+      "m": [
+        "Matched",
+        "Sent",
+        "Shown"
+      ],
+      "src": "the prompt shows the parent",
+      "d": "When a child matches, the prompt shows the parent. Small chunks find. Big chunks answer.",
+      "dsrc": [
+        "When a child matches, the prompt shows the parent.",
+        "Small chunks find. Big chunks answer."
+      ],
+      "deep": [
+        {
+          "h": "The prompt shows the parent",
+          "p": "The model gets the whole section to read.",
+          "src": [
+            "When a child matches, the prompt shows the parent."
+          ]
+        },
+        {
+          "h": "Compare",
+          "p": "Delete var/rag.db, then build with the parent option. Does the answer have more detail than before?",
+          "src": [
+            "Does the answer have more detail than before?"
+          ]
+        },
+        {
+          "h": "When to use it",
+          "p": "It works well for long documents where each section tells one story, such as policies and manuals. For short notes it adds little.",
+          "src": [
+            "It works well for long documents where each section tells one story, such as policies and manuals.",
+            "For short notes it adds little."
+          ]
+        }
+      ]
+    }
+  ],
+  "Q": [
+    {
+      "q": "Which chunks does the search run over?",
+      "o": [
+        "The parents",
+        "The children",
+        "Both"
+      ],
+      "ok": 1,
+      "why": "Right. Small chunks find."
+    },
+    {
+      "q": "Two children share one parent. What is sent?",
+      "o": [
+        "The parent once",
+        "The parent twice",
+        "Only the children"
+      ],
+      "ok": 0,
+      "why": "Right. A shared parent is shown once."
+    },
+    {
+      "q": "What do small chunks do well?",
+      "o": [
+        "Hold the full answer",
+        "Match a question precisely",
+        "Replace the parent"
+      ],
+      "ok": 1,
+      "why": "Right. Small chunks find. Big chunks answer."
+    },
+    {
+      "q": "Why not make parents very large?",
+      "o": [
+        "They fill the prompt, cost more and add noise",
+        "They cannot be saved",
+        "Search cannot see them"
+      ],
+      "ok": 0,
+      "why": "Right. A very long section makes a very long parent, which costs more and adds noise."
+    }
+  ],
+  "terms": [
+    {
+      "w": "Child chunk",
+      "d": "A small chunk cut from a section. Search runs over the children.",
+      "src": "Cut each section into small child chunks, and search those."
+    },
+    {
+      "w": "Parent chunk",
+      "d": "The whole section a child came from. The prompt shows the parent.",
+      "src": "Each child also stores its parent: the whole section."
+    },
+    {
+      "w": "Swap",
+      "d": "For each match, the app replaces the child with its parent.",
+      "src": "the app swaps the child for its parent"
+    }
+  ]
+}

@@ -1,0 +1,433 @@
+{
+  "t": "Tools",
+  "sub": "The model asks. Your program runs.",
+  "min": 7,
+  "ml": [
+    "Move",
+    "Who acts",
+    "Reply"
+  ],
+  "N": {
+    "u": [
+      80,
+      70,
+      "q",
+      "Question",
+      "blue"
+    ],
+    "m": [
+      300,
+      70,
+      "m",
+      "Model",
+      "pur"
+    ],
+    "p": [
+      520,
+      70,
+      "o",
+      "Your code",
+      "org"
+    ],
+    "a": [
+      430,
+      250,
+      "a",
+      "Answer",
+      "acc2"
+    ],
+    "r": [
+      170,
+      250,
+      "d",
+      "ToolMessage",
+      "yel"
+    ]
+  },
+  "E": {
+    "e1": [
+      "u",
+      "m"
+    ],
+    "e2": [
+      "m",
+      "p"
+    ],
+    "e3": [
+      "p",
+      "r"
+    ],
+    "e4": [
+      "r",
+      "m"
+    ],
+    "e5": [
+      "m",
+      "a"
+    ]
+  },
+  "S": [
+    {
+      "t": "Ask about files",
+      "p": "The model has the tool definitions, but only writes words.",
+      "on": [
+        "u",
+        "m"
+      ],
+      "ed": [
+        "e1"
+      ],
+      "pk": [
+        "u",
+        "m"
+      ],
+      "bub": [
+        "m",
+        "Longest file?",
+        ""
+      ],
+      "m": [
+        "Ask",
+        "Model",
+        "None yet"
+      ],
+      "src": "A model only works with text",
+      "d": "A model only works with text. It cannot read a folder, run a program or open a web page. It can only write words. A tool fixes this: it is a normal Python function that the model may ask your program to run.",
+      "dsrc": [
+        "A model only works with text. It cannot read a folder, run a program or open a web page. It can only write words.",
+        "A tool is a normal Python function that the model may ask your program to run."
+      ],
+      "deep": [
+        {
+          "h": "Only words",
+          "p": "A developer asks which file in her project is the longest. The model guesses confidently, but it never opened a file.",
+          "li": [
+            "It cannot run a program",
+            "It cannot open a web page"
+          ],
+          "src": [
+            "It cannot read a folder, run a program or open a web page"
+          ]
+        },
+        {
+          "h": "The decorator",
+          "p": "Turn a function into a tool with @tool, imported from langchain.tools. You can give another name or a description inside the decorator.",
+          "src": [
+            "LangChain turns a function into a tool with the decorator `@tool`"
+          ]
+        },
+        {
+          "h": "What the model sees",
+          "p": "The model sees only three things about each tool. A missing description is an error.",
+          "li": [
+            "Name: from the function name, or chosen in @tool",
+            "Description: from the docstring. It decides when the tool is used, so write it for the model",
+            "Arguments: from the parameters and type hints. A default value makes one optional"
+          ],
+          "src": [
+            "The model sees exactly three things about every tool",
+            "LangChain refuses to build it"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "A request comes back",
+      "p": "tool_calls names the tool and its arguments.",
+      "on": [
+        "m",
+        "p"
+      ],
+      "ed": [
+        "e2"
+      ],
+      "pk": [
+        "m",
+        "p"
+      ],
+      "bub": [
+        "p",
+        "list_files please",
+        ""
+      ],
+      "m": [
+        "Request",
+        "Model",
+        "Empty text"
+      ],
+      "src": "its answer (an `AIMessage`) has an empty text and a list in `.tool_calls`",
+      "d": "When the model wants a tool, its answer has an empty text and a list in tool_calls. If tool_calls is empty, the model just answered in text.",
+      "dsrc": [
+        "its answer (an AIMessage) has an empty text and a list in .tool_calls",
+        "If .tool_calls is empty, the model just answered in text."
+      ],
+      "deep": [
+        {
+          "h": "Tell the model first",
+          "p": "model.bind_tools returns a new model that sends the tool definitions with every call. Keep that result. It is the model you call.",
+          "src": [
+            "returns a new model that sends the tool definitions with every call"
+          ]
+        },
+        {
+          "h": "Inside tool_calls",
+          "p": "An empty list means the model just answered in text.",
+          "li": [
+            "name: which tool",
+            "args: the arguments",
+            "id: links the request to its result"
+          ],
+          "src": [
+            "Each item is a dictionary with three keys"
+          ]
+        },
+        {
+          "h": "See your tools the way the model sees them",
+          "p": "The model never sees your Python code. It sees three things: the name, the description and the argument list of each tool. You can print exactly those and read them as if you were the model. If you could not tell what the tool does from this text, neither can the model.",
+          "code": "@tool\ndef read_file(path: str) -> str:\n    \"\"\"Read a text file and return its contents.\"\"\"\n    ...\n\nprint(read_file.name)         # read_file\nprint(read_file.description)  # Read a text file and return its contents.\nprint(read_file.args)         # {'path': {'title': 'Path', 'type': 'string'}}",
+          "after": "The docstring became the description and the type hint became the argument type. Write them with care."
+        }
+      ]
+    },
+    {
+      "t": "Run it and wrap it",
+      "p": "Your code runs the tool. The id links result to request.",
+      "on": [
+        "p",
+        "r"
+      ],
+      "ed": [
+        "e3"
+      ],
+      "pk": [
+        "p",
+        "r"
+      ],
+      "bub": [
+        "r",
+        "Result with id",
+        "good"
+      ],
+      "m": [
+        "Run",
+        "Your code",
+        "Result"
+      ],
+      "src": "Wrap each result in a `ToolMessage",
+      "d": "Your own code runs the tool with the arguments from the request. Then you wrap each result in a ToolMessage. The id tells the model which request this answers.",
+      "dsrc": [
+        "Wrap each result in a ToolMessage",
+        "The id tells the model which request this answers."
+      ],
+      "deep": [
+        {
+          "h": "Run it yourself",
+          "p": "tool.invoke takes a dictionary with the argument names. An agent does exactly this later, and it makes tools easy to test.",
+          "src": [
+            "The input is a dictionary with the argument names"
+          ]
+        },
+        {
+          "h": "Good results",
+          "p": "The return value goes back to the model. Keep it short.",
+          "li": [
+            "Cut a huge file and say how much was cut",
+            "For a wrong path, return a helpful hint instead of crashing",
+            "The model can read the hint and try again"
+          ],
+          "src": [
+            "Return short text",
+            "the model can read the hint and try again"
+          ]
+        },
+        {
+          "h": "The fence",
+          "p": "The tools touch only one folder, the workspace. A path that leads outside it is refused. The model can be tricked or make mistakes.",
+          "src": [
+            "so the safety must live in your code, not in the prompt"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Call again",
+      "p": "The whole list goes back to the model.",
+      "on": [
+        "r",
+        "m"
+      ],
+      "ed": [
+        "e4"
+      ],
+      "pk": [
+        "r",
+        "m"
+      ],
+      "bub": [
+        "m",
+        "Here are the facts",
+        ""
+      ],
+      "m": [
+        "Call again",
+        "Model",
+        "Result"
+      ],
+      "src": "Call the model again with the whole list",
+      "d": "You call the model again with the whole list: your first messages, the model's own AIMessage with the tool calls, and the ToolMessage results.",
+      "dsrc": [
+        "Call the model again with the whole list: your first messages, the model's own AIMessage with the tool calls, and the ToolMessage results."
+      ],
+      "deep": [
+        {
+          "h": "Match each result",
+          "p": "Each ToolMessage carries the tool_call_id of its request, so the model knows which answer belongs to which question.",
+          "src": [
+            "The id tells the model which request this answers"
+          ]
+        },
+        {
+          "h": "How a set of tools is organized",
+          "p": "Keep the real work in plain functions that can be tested alone, and wrap each one with @tool in a separate step. The wrapper turns a failure into a hint the model can use, instead of crashing the loop.",
+          "code": "@tool\ndef read_file(path: str) -> str:\n    \"\"\"Read a text file inside the work folder.\"\"\"\n    try:\n        return files.read_file(path)         # plain, testable function\n    except ValueError as e:\n        return f\"Error: {e}\"                # a hint, not a crash\n\nTOOLS = [list_files, read_file, search_text]",
+          "li": [
+            "One list, TOOLS, is what you hand to the agent. Adding a tool means adding one line.",
+            "A fence function, such as in_workspace, checks every path before any tool opens it.",
+            "Use a small sample folder as a test bed, because you know every answer in it."
+          ]
+        },
+        {
+          "h": "Test without a key",
+          "p": "The plain functions know nothing about LangChain. The fast tests need no model and no key.",
+          "src": [
+            "which makes them easy to test",
+            "They need no model and no key"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Answer from facts",
+      "p": "With the results, the model can write its answer.",
+      "on": [
+        "m",
+        "a"
+      ],
+      "ed": [
+        "e5"
+      ],
+      "pk": [
+        "m",
+        "a"
+      ],
+      "bub": [
+        "a",
+        "Real answer",
+        "good"
+      ],
+      "m": [
+        "Finish",
+        "Model",
+        "Text"
+      ],
+      "src": "Now the model can write its answer",
+      "d": "Now the model can write its answer. It may ask for more tools again. Repeating the moves until it stops is a loop, and that loop is what create_agent gives you in the next lesson.",
+      "dsrc": [
+        "Now the model can write its answer.",
+        "Repeating the moves until it stops is a loop, and that loop is what create_agent gives you in the next lesson."
+      ],
+      "deep": [
+        {
+          "h": "It can become a loop",
+          "p": "So far you asked for one tool call and ran it yourself. The natural next step is to wrap this in a loop: ask the model, run the tools it requests, add the results to the messages, and ask again until it answers in plain text. You could write that loop by hand, and it is about twenty lines. LangChain gives it to you ready-made in a function called create_agent, which is the next stage."
+        },
+        {
+          "h": "Break it",
+          "li": [
+            "Delete one docstring and read the error, then put it back",
+            "Ask it to read ../../etc/passwd and watch your code refuse",
+            "Check the descriptions are clear enough to pick the right tool"
+          ],
+          "src": [
+            "delete the docstring of one tool",
+            "your code answers with a hint and does not leave the folder"
+          ]
+        }
+      ]
+    }
+  ],
+  "learn": [
+    "Name, description, arguments",
+    "The four moves of a tool call",
+    "Why safety lives in code"
+  ],
+  "Q": [
+    {
+      "q": "Who runs the tool?",
+      "o": [
+        "The model itself",
+        "Your program",
+        "The provider's website"
+      ],
+      "ok": 1,
+      "why": "Right. The model only writes a request."
+    },
+    {
+      "q": "Where does a tool's description come from by default?",
+      "o": [
+        "The function's docstring",
+        "The file name",
+        "The system clock"
+      ],
+      "ok": 0,
+      "why": "Right. Write it for the model."
+    },
+    {
+      "q": "What does the model see about a tool?",
+      "o": [
+        "Its source code",
+        "Its name, description and arguments",
+        "Only its name"
+      ],
+      "ok": 1,
+      "why": "Right. The model sees exactly three things about every tool: the name, the description and the arguments."
+    },
+    {
+      "q": "What does the id in a tool call do?",
+      "o": [
+        "It links the request to its result",
+        "It names the model",
+        "It sets the step limit"
+      ],
+      "ok": 0,
+      "why": "Right. The id tells the model which request a ToolMessage answers."
+    }
+  ],
+  "terms": [
+    {
+      "w": "Tool",
+      "d": "A normal Python function that the model may ask your program to run.",
+      "src": "A tool is a normal Python function that the model may ask your program to run."
+    },
+    {
+      "w": "tool_calls",
+      "d": "The list in the model's answer. Each item has a name, args and an id that links the request to its result.",
+      "src": "a label that links this request to its result"
+    },
+    {
+      "w": "ToolMessage",
+      "d": "Wraps a tool's result. Its id tells the model which request it answers.",
+      "src": "The id tells the model which request this answers."
+    },
+    {
+      "w": "bind_tools",
+      "d": "Returns a new model that sends the tool definitions with every call.",
+      "src": "returns a new model that sends the tool definitions with every call"
+    },
+    {
+      "w": "Workspace",
+      "d": "The one folder the tools in this course may touch. A path outside it is refused.",
+      "src": "The tools in this course touch only one folder, called the workspace."
+    }
+  ]
+}

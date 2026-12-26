@@ -17,12 +17,21 @@ type Entity = {
   currency?: string;
   status?: string;
 };
-type Payload = { event?: string; payload?: Record<string, { entity?: Entity } | undefined> };
+type Payload = {
+  event?: string;
+  payload?: Record<string, { entity?: Entity } | undefined>;
+};
 
-export async function handleRazorpayWebhook(req: Request, env: Env): Promise<Response> {
+export async function handleRazorpayWebhook(
+  req: Request,
+  env: Env,
+): Promise<Response> {
   setEnv(env);
   const reply = (status: number, text = "") =>
-    new Response(text, { status, headers: { ...API_HEADERS, "Content-Type": "text/plain; charset=utf-8" } });
+    new Response(text, {
+      status,
+      headers: { ...API_HEADERS, "Content-Type": "text/plain; charset=utf-8" },
+    });
   if (req.method !== "POST") return reply(405, "Use POST.");
   if (!env.RAZORPAY_WEBHOOK_SECRET) return reply(503, "Webhook is not set up.");
   const raw = await readBodyLimited(req, MAX_BYTES);
@@ -61,19 +70,29 @@ export async function handleRazorpayWebhook(req: Request, env: Env): Promise<Res
         .eq("provider_order_id", p.order_id)
         .maybeSingle();
       if (!order) return reply(200, "Unknown order.");
-      if (p.amount !== order.amount || String(p.currency).toUpperCase() !== order.currency)
+      if (
+        p.amount !== order.amount ||
+        String(p.currency).toUpperCase() !== order.currency
+      )
         return reply(200, "Amount does not match.");
       await completeOrder(p.order_id, p.id);
       return reply(200, "OK");
     }
     if (type === "refund.processed") {
       const r = event.payload?.refund?.entity;
-      if (!r?.payment_id || !RZP_ID.test(r.payment_id) || typeof r.amount !== "number")
+      if (
+        !r?.payment_id ||
+        !RZP_ID.test(r.payment_id) ||
+        typeof r.amount !== "number"
+      )
         return reply(200, "Ignored.");
       // Refunds can arrive in parts. Razorpay also sends the payment with its running total, so a full price
       // paid back in two parts still closes the course. (The body is signed, so the number can be trusted.)
       const total = event.payload?.payment?.entity?.amount_refunded;
-      const refunded = Math.max(r.amount, typeof total === "number" && Number.isFinite(total) ? total : 0);
+      const refunded = Math.max(
+        r.amount,
+        typeof total === "number" && Number.isFinite(total) ? total : 0,
+      );
       await refundOrderByPayment(r.payment_id, refunded);
       return reply(200, "OK");
     }

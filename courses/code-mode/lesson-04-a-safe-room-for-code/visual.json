@@ -1,0 +1,417 @@
+{
+ "t": "A safe room for code",
+ "sub": "The code only asks. Your agent runs the tool and sends back the answer.",
+ "min": 7,
+ "learn": [
+  "Four ways model-written code can hurt",
+  "The layers: process, empty world, limits, inner walls",
+  "Why the tools stay outside the sandbox"
+ ],
+ "ml": [
+  "Power",
+  "Secrets",
+  "Answers"
+ ],
+ "N": {
+  "s": [
+   70,
+   70,
+   "lock",
+   "Sandbox",
+   "pur"
+  ],
+  "q": [
+   210,
+   70,
+   "q",
+   "Tool ask",
+   "yel"
+  ],
+  "a": [
+   350,
+   160,
+   "p",
+   "Your agent",
+   "blue"
+  ],
+  "t": [
+   490,
+   70,
+   "o",
+   "Tool",
+   "org"
+  ],
+  "r": [
+   210,
+   250,
+   "a",
+   "Answer",
+   "acc2"
+  ],
+  "k": [
+   70,
+   250,
+   "p",
+   "Code",
+   "pur"
+  ]
+ },
+ "E": {
+  "e1": [
+   "s",
+   "q"
+  ],
+  "e2": [
+   "q",
+   "a"
+  ],
+  "e3": [
+   "a",
+   "t"
+  ],
+  "e4": [
+   "t",
+   "r"
+  ],
+  "e5": [
+   "r",
+   "k"
+  ]
+ },
+ "S": [
+  {
+   "t": "The code asks",
+   "p": "It cannot call a tool itself.",
+   "on": [
+    "s",
+    "q"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "pk": [
+    "s",
+    "q"
+   ],
+   "bub": [
+    "q",
+    "Please call get_customer",
+    ""
+   ],
+   "m": [
+    "None",
+    "Hidden",
+    "None"
+   ],
+   "src": "The code in the sandbox only asks",
+   "d": "The code in the sandbox only asks for a tool. It cannot run the tool itself.",
+   "dsrc": [
+    "The code in the sandbox only asks"
+   ],
+   "deep": [
+    {
+     "h": "A key on the same laptop",
+     "p": "A team lets its agent run code on a laptop. On the same laptop there is a file named .env with the team's API key. One day a customer note, read by the agent, contains a line that looks like an instruction. The model writes code that prints the settings of the computer. If the code runs in the same program as the agent, the key is right there, in the environment.",
+     "src": [
+      "Nobody was hacked by a genius."
+     ]
+    },
+    {
+     "h": "A program that was allowed to do too much",
+     "p": "Nobody was hacked by a genius. A program that was allowed to do too much met a text that asked for too much. The fix is not to hope the model never meets such a text. The fix is to make sure that, when it does, the code has nothing dangerous to reach.",
+     "src": [
+      "A program that was allowed to do too much met a text that asked for too much."
+     ]
+    },
+    {
+     "h": "Four ways code can hurt",
+     "li": [
+      "It never ends. A loop with no exit, and your agent hangs.",
+      "It eats memory. One line can ask for ten billion characters.",
+      "It reads what it should not. Files, your key, other programs.",
+      "It reaches out. It opens a network connection, or starts another program."
+     ],
+     "src": [
+      "One line can ask for ten billion characters."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The request reaches your agent",
+   "p": "Outside the sandbox.",
+   "on": [
+    "q",
+    "a"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "pk": [
+    "q",
+    "a"
+   ],
+   "bub": [
+    "a",
+    "Outside, with the secrets",
+    "good"
+   ],
+   "m": [
+    "None",
+    "Hidden",
+    "None"
+   ],
+   "src": "Your agent, outside, runs the tool and sends back the answer.",
+   "d": "The request travels to your agent, which lives outside the sandbox.",
+   "dsrc": [
+    "Your agent, outside, runs the tool and sends back the answer."
+   ],
+   "deep": [
+    {
+     "h": "The layers, from the outside in",
+     "p": "No single wall is enough, so we build several.",
+     "li": [
+      "A separate process. The code runs in its own program and cannot touch the variables of your agent.",
+      "An empty world. The new process gets an empty environment and an empty temporary folder. Your key is not in its world.",
+      "Limits. A time limit, a memory limit, a limit on how many tools the code may call, and a limit on how much it may print.",
+      "Walls inside. Only a short list of built-in names, only a few modules, and an audit hook."
+     ],
+     "ordered": true,
+     "src": [
+      "No single wall is enough, so we build several, from the outside in."
+     ]
+    },
+    {
+     "h": "What an audit hook is",
+     "p": "Python itself reports every file open, every network connection and every new program. An audit hook listens to those reports and says no. It sits where the action happens, not at the name of a function. That is why it is harder to get around than hiding names: a trick that reaches the real open through an allowed module still triggers the report.",
+     "src": [
+      "an audit hook: Python itself reports every file open, network connection and new program, and the hook says no."
+     ]
+    },
+    {
+     "h": "How the two programs talk",
+     "p": "The agent and the sandbox talk with one JSON message per line.",
+     "li": [
+      "The agent sends the code and the names of the tools.",
+      "The sandbox sends: I want to call this tool with these arguments.",
+      "The agent runs the tool and sends back the result.",
+      "At the end the sandbox sends what the code printed."
+     ],
+     "ordered": true,
+     "src": [
+      "The two programs talk with one JSON message per line."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Your agent runs the tool",
+   "p": "Secrets and real permissions stay here.",
+   "on": [
+    "a",
+    "t"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "pk": [
+    "a",
+    "t"
+   ],
+   "bub": [
+    "t",
+    "Runs outside",
+    "good"
+   ],
+   "m": [
+    "None",
+    "Safe",
+    "None"
+   ],
+   "src": "The shop tools do not run in the sandbox.",
+   "d": "The shop tools do not run in the sandbox. That is also where secrets and real permissions stay.",
+   "dsrc": [
+    "The shop tools do not run in the sandbox.",
+    "That is also where secrets and real permissions stay."
+   ],
+   "deep": [
+    {
+     "h": "The tools stay outside",
+     "p": "Here is the key idea. The shop tools do not run in the sandbox. The code in the sandbox only asks: please call get_customer with 100. Your agent, outside, runs the tool and sends back the answer. The code gets answers, never power.",
+     "src": [
+      "The code gets answers, never power."
+     ]
+    },
+    {
+     "h": "Why secrets stay with the agent",
+     "p": "Real permissions, such as a database login or an API key, stay with your agent. The sandbox never holds them. So even if the code is bad, there is nothing in its world to steal. This is also why the tool functions look the same to the model but are very different from the inside: in the sandbox they are only a request, outside they do the real work."
+    },
+    {
+     "h": "A limit on tool calls",
+     "p": "A runaway loop of tool calls is another way code can hurt. Suppose code calls one function a hundred times in a loop. A limit on how many tools the code may call stops it after a few. Set the limit to what a normal job needs, not to a very large number."
+    }
+   ]
+  },
+  {
+   "t": "The result comes back",
+   "p": "Through the agent.",
+   "on": [
+    "t",
+    "r"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "pk": [
+    "t",
+    "r"
+   ],
+   "bub": [
+    "r",
+    "Result in hand",
+    "good"
+   ],
+   "m": [
+    "None",
+    "Safe",
+    "One"
+   ],
+   "src": "runs the tool and sends back the answer",
+   "d": "The tool gives its result to your agent, which sends back the answer.",
+   "dsrc": [
+    "runs the tool and sends back the answer"
+   ],
+   "deep": [
+    {
+     "h": "The result comes back through the agent",
+     "p": "After the agent runs the tool, it sends the result back to the sandbox as one more message. The code carries on from there. At no point does the code touch the real tool, the real database or the real key. It only ever sees the data it asked for."
+    },
+    {
+     "h": "The empty world, in detail",
+     "p": "The new process gets an empty environment and an empty temporary folder. If code tries to read the environment, it finds nothing. This is a second layer doing its job: even if you loosen one wall, for example by allowing one more module, the secret still does not show, because it was never in that world."
+    },
+    {
+     "h": "What each wall stops",
+     "li": [
+      "A loop that never ends is stopped by the time limit. In the demo it stops after 2 seconds.",
+      "A memory grab fails because of the memory limit.",
+      "An attempt to read a secret or a file fails, because the world is empty and the hook says no.",
+      "Too many tool calls are stopped by the call limit.",
+      "Too much printing is cut by the print limit."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The sandbox gets answers",
+   "p": "Never power.",
+   "on": [
+    "r",
+    "k"
+   ],
+   "ed": [
+    "e5"
+   ],
+   "pk": [
+    "r",
+    "k"
+   ],
+   "bub": [
+    "k",
+    "Answers, never power",
+    "good"
+   ],
+   "m": [
+    "None",
+    "Safe",
+    "One"
+   ],
+   "src": "The code gets answers, never power.",
+   "d": "The sandbox receives only the answer. It never gets the tool, the key or the permission.",
+   "dsrc": [
+    "The code gets answers, never power."
+   ],
+   "deep": [
+    {
+     "h": "An honest limit",
+     "p": "This sandbox is good for learning and for code written by a model that is not trying to attack you. It is not a replacement for a container, a virtual machine, or a service built for running untrusted code. If the code might be hostile, use one of those. Real products do, and they often combine them with the same ideas you see here.",
+     "src": [
+      "It is not a replacement for a container, a virtual machine, or a service built for running untrusted code."
+     ]
+    },
+    {
+     "h": "What this lesson changes in your design",
+     "p": "Before this lesson the model's code ran in your own program. After it, the code runs in a separate process with limits, and every tool call goes through your agent. The model's job is the same. Your risk is much smaller."
+    },
+    {
+     "h": "What to remember",
+     "li": [
+      "The code gets answers, never power.",
+      "No single wall is enough: use layers.",
+      "Secrets and real permissions stay outside.",
+      "For hostile code, use a real container or a virtual machine."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Where do the shop tools run?",
+   "o": [
+    "In the sandbox",
+    "In your agent, outside the sandbox",
+    "In the model"
+   ],
+   "ok": 1,
+   "why": "The shop tools do not run in the sandbox. Your agent runs them."
+  },
+  {
+   "q": "Which is a layer of the sandbox?",
+   "o": [
+    "A separate process",
+    "A faster model",
+    "A longer prompt"
+   ],
+   "ok": 0,
+   "why": "The first layer is a separate process. Then an empty world, limits, and walls inside."
+  },
+  {
+   "q": "Is this sandbox enough for hostile code?",
+   "o": [
+    "Yes, always",
+    "No, use a container or a service built for it",
+    "Only with a longer timeout"
+   ],
+   "ok": 1,
+   "why": "It is good for learning, not a replacement for a container, a virtual machine, or a service built for untrusted code."
+  }
+ ],
+ "terms": [
+  {
+   "w": "Sandbox",
+   "d": "A safe room for the model's code: its own process, an empty world, limits and walls inside.",
+   "src": "No single wall is enough, so we build several, from the outside in."
+  },
+  {
+   "w": "Separate process",
+   "d": "The code runs in its own program and cannot touch the variables of your agent.",
+   "src": "The code runs in its own program."
+  },
+  {
+   "w": "Empty world",
+   "d": "The new process gets an empty environment and an empty temporary folder, so your key is not in its world.",
+   "src": "The new process gets an empty environment and an empty temporary folder."
+  },
+  {
+   "w": "Audit hook",
+   "d": "A listener inside Python. It sees every file open, network connection and new program, and can say no.",
+   "src": "an audit hook: Python itself reports every file open, network connection and new program, and the hook says no."
+  },
+  {
+   "w": "Limits",
+   "d": "A time limit, a memory limit, a limit on tool calls and a limit on how much the code may print.",
+   "src": "A time limit, a memory limit, a limit on how many tools the code may call, and a limit on how much it may print."
+  }
+ ]
+}

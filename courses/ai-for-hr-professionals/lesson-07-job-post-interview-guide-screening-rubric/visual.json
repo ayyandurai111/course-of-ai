@@ -1,0 +1,445 @@
+{
+ "t": "Job Post, Interview Guide, Screening Rubric",
+ "sub": "Claude builds the hiring packet: job post, interview guide and screening rubric.",
+ "min": 5,
+ "learn": [
+  "Job post: Short intro and duties",
+  "Interview: Grouped by competency",
+  "Rubric: Third part of the packet"
+ ],
+ "ml": [
+  "Role spec",
+  "Job post",
+  "Interview"
+ ],
+ "N": {
+  "b0": [
+   130,
+   160,
+   "d",
+   "Role spec",
+   "yel"
+  ],
+  "b1": [
+   420,
+   60,
+   "p",
+   "Job post",
+   "blue"
+  ],
+  "b2": [
+   420,
+   160,
+   "a",
+   "Interview",
+   "org"
+  ],
+  "b3": [
+   420,
+   260,
+   "r",
+   "Rubric",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b0",
+   "b2"
+  ],
+  "e2": [
+   "b0",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Role spec",
+   "p": "All three start from the same role spec.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "One role spec for all three",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Open",
+    "Open"
+   ],
+   "src": "All three start from the same role spec.",
+   "d": "All three start from the same role spec.",
+   "dsrc": [
+    "All three start from the same role spec."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "From open role to first 90 days. An operations manager has an open seat for a development associate.",
+     "src": [
+      "From open role to first 90 days. An operations manager has an open seat for a development associate."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "Be specific. Be specific about the output format and constraints you want.",
+      "In order. Provide instructions as sequential steps using numbered lists or bullet points when the order or completeness of steps matters."
+     ],
+     "src": [
+      "Be specific. Be specific about the output format and constraints you want.",
+      "In order. Provide instructions as sequential steps using numbered lists or bullet points when the order or completeness of steps matters."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "One spec, three documents. The job post attracts, the interview guide tests, the rubric scores. All three must use the same must-haves. If they disagree, you will hire on gut feeling.",
+      "Job post. Lead with the work and impact, not a wish list. State location, pay range if you can, and the steps of the process.",
+      "Interview guide. Use the same core questions for every candidate. Prefer behaviour questions (\"Tell me about a time you...\") and add a follow-up probe for each."
+     ],
+     "src": [
+      "One spec, three documents. The job post attracts, the interview guide tests, the rubric scores. All three must use the same must-haves. If they disagree, you will hire on gut feeling.",
+      "Job post. Lead with the work and impact, not a wish list. State location, pay range if you can, and the steps of the process.",
+      "Interview guide. Use the same core questions for every candidate. Prefer behaviour questions (\"Tell me about a time you...\") and add a follow-up probe for each."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Job post",
+   "p": "Include a short intro, responsibilities, required qualifications, and what makes the role appealing.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Intro, duties, qualifications",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Open"
+   ],
+   "src": "Include a short intro, responsibilities, required qualifications, and what makes the role appealing.",
+   "d": "Include a short intro, responsibilities, required qualifications, and what makes the role appealing.",
+   "dsrc": [
+    "Include a short intro, responsibilities, required qualifications, and what makes the role appealing."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Examples help. Anthropic's prompting guide says three to five examples work best, and they should be relevant and varied. Give one sample of a good interview question.",
+      "Job post parts. OpenAI's HR use cases page describes the job description draft as an intro, responsibilities, required qualifications, and what makes the role appealing."
+     ],
+     "src": [
+      "Examples help. Anthropic's prompting guide says three to five examples work best, and they should be relevant and varied. Give one sample of a good interview question.",
+      "Job post parts. OpenAI's HR use cases page describes the job description draft as an intro, responsibilities, required qualifications, and what makes the role appealing."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Screening rubric. Score each criterion on a simple 1-4 scale with a written description of what each score means. Scored evidence is easier to defend than impressions.",
+      "Worked example (made up). Criterion: \"Handles pressure\". 1 = no example. 2 = vague example. 3 = clear example with outcome. 4 = clear example, outcome and learning.",
+      "Common mistake. Using \"culture fit\" as a vague test, which can hide bias. The guide's interview prompt above mentions it, so turn it into specific, job-related criteria from your role spec."
+     ],
+     "src": [
+      "Screening rubric. Score each criterion on a simple 1-4 scale with a written description of what each score means. Scored evidence is easier to defend than impressions.",
+      "Worked example (made up). Criterion: \"Handles pressure\". 1 = no example. 2 = vague example. 3 = clear example with outcome. 4 = clear example, outcome and learning.",
+      "Common mistake. Using \"culture fit\" as a vague test, which can hide bias. The guide's interview prompt above mentions it, so turn it into specific, job-related criteria from your role spec."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Interview",
+   "p": "We want to assess both technical skills and culture fit. Provide 6–8 questions grouped by competency.",
+   "on": [
+    "b0",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Questions grouped by competency",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "We want to assess both technical skills and culture fit. Provide 6–8 questions grouped by competency.",
+   "d": "We want to assess both technical skills and culture fit. Provide 6–8 questions grouped by competency.",
+   "dsrc": [
+    "We want to assess both technical skills and culture fit. Provide 6–8 questions grouped by competency."
+   ],
+   "pk": [
+    "b0",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Interview question set. The same page asks for 6 to 8 behavioural questions tied to company values, grouped by competency, for a specific role.",
+      "Bias check on tools. The ICO says some recruitment tools let recruiters filter people by protected characteristics, which is unfair processing. Keep such filters out of your rubric."
+     ],
+     "src": [
+      "Interview question set. The same page asks for 6 to 8 behavioural questions tied to company values, grouped by competency, for a specific role.",
+      "Bias check on tools. The ICO says some recruitment tools let recruiters filter people by protected characteristics, which is unfair processing. Keep such filters out of your rubric."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Method: build the packet from the spec. 1) Copy the must-haves from the role spec. 2) Ask for the post. 3) Ask for one question per must-have. 4) Ask for a rubric row per must-have. 5) Check each row traces back to the spec.",
+      "Worked example (made up). Must-have: \"writes clear reports\". Question: \"Tell me about a report you wrote that others used.\" Rubric 1-4: 1 no example, 4 clear example with results and what you changed."
+     ],
+     "src": [
+      "Method: build the packet from the spec. 1) Copy the must-haves from the role spec. 2) Ask for the post. 3) Ask for one question per must-have. 4) Ask for a rubric row per must-have. 5) Check each row traces back to the spec.",
+      "Worked example (made up). Must-have: \"writes clear reports\". Question: \"Tell me about a report you wrote that others used.\" Rubric 1-4: 1 no example, 4 clear example with results and what you changed."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Use the role spec from the last lesson. Paste it where the prompts say to insert information. Make the job post, the interview questions and the screening rubric. Save all three.",
+     "src": [
+      "Your turn: Use the role spec from the last lesson. Paste it where the prompts say to insert information. Make the job post, the interview questions and the screening rubric. Paste all three."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: Both prompts ask you to insert your own information. Use your role spec for that.",
+     "src": [
+      "Hint if stuck: Both prompts ask you to insert your own information. Use your role spec for that."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Rubric",
+   "p": "The screening rubric is the third part of the hiring packet.",
+   "on": [
+    "b0",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Third part of the packet",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "The screening rubric is the third part of the hiring packet.",
+   "d": "The screening rubric is the third part of the hiring packet.",
+   "dsrc": [
+    "The screening rubric is the third part of the hiring packet."
+   ],
+   "pk": [
+    "b0",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Tell candidates. The ICO says candidates should be told how a tool uses their data, including how they can challenge automated decisions."
+     ],
+     "src": [
+      "Tell candidates. The ICO says candidates should be told how a tool uses their data, including how they can challenge automated decisions."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Self-check. Ask yourself: \"Is any question or row not linked to a must-have?\" Delete it or add it to the spec first.",
+      "Red flags. A job post with 15 requirements. Questions that ask about age, family plans or home town. A rubric with no score descriptions."
+     ],
+     "src": [
+      "Self-check. Ask yourself: \"Is any question or row not linked to a must-have?\" Delete it or add it to the spec first.",
+      "Red flags. A job post with 15 requirements. Questions that ask about age, family plans or home town. A rubric with no score descriptions."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "The job post has a short intro, responsibilities, required qualifications, and what makes the role appealing",
+      "The interview questions are grouped by competency",
+      "A screening rubric is included",
+      "All three come from the same role spec"
+     ],
+     "src": [
+      "The job post has a short intro, responsibilities, required qualifications, and what makes the role appealing",
+      "The interview questions are grouped by competency",
+      "A screening rubric is included",
+      "All three come from the same role spec"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: your hiring packet.",
+     "src": [
+      "Keep in your work kit: your hiring packet."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "How does the interview prompt group the questions?",
+   "o": [
+    "By competency.",
+    "By date.",
+    "By salary."
+   ],
+   "ok": 0,
+   "why": "We want to assess both technical skills and culture fit. Provide 6–8 questions grouped by competency."
+  },
+  {
+   "q": "Which three things make the hiring packet?",
+   "o": [
+    "Job post, interview guide, screening rubric",
+    "Offer, payslip, badge",
+    "Policy, survey, poster"
+   ],
+   "ok": 0,
+   "why": "Claude builds the hiring packet: job post, interview guide and screening rubric."
+  },
+  {
+   "q": "Why must the job post, interview guide and rubric share one spec?",
+   "o": [
+    "So they use the same must-haves",
+    "So they look alike",
+    "So they are shorter"
+   ],
+   "ok": 0,
+   "why": "If they disagree you will hire on gut feeling."
+  }
+ ],
+ "sk": {
+  "tpl": "hub",
+  "N": [
+   [
+    "Role spec",
+    "yel",
+    ""
+   ],
+   [
+    "Job post",
+    "blue",
+    ""
+   ],
+   [
+    "Interview",
+    "org",
+    ""
+   ],
+   [
+    "Rubric",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "One role spec for all three",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Intro, duties, qualifications",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     2
+    ],
+    "pk": [
+     0,
+     2
+    ],
+    "tag": [
+     2,
+     "Questions grouped by competency",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     3
+    ],
+    "pk": [
+     0,
+     3
+    ],
+    "tag": [
+     3,
+     "Third part of the packet",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

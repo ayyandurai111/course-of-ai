@@ -1,0 +1,406 @@
+{
+ "t": "Skills: Save a Way of Working",
+ "sub": "Turn one repeated process into a skill and test it with a new example.",
+ "min": 5,
+ "learn": [
+  "A playbook",
+  "Four parts",
+  "Build with Claude"
+ ],
+ "ml": [
+  "Idea",
+  "Practice",
+  "Check"
+ ],
+ "N": {
+  "b0": [
+   70,
+   160,
+   "p",
+   "A playbook",
+   "blue"
+  ],
+  "b1": [
+   220,
+   160,
+   "o",
+   "Four parts",
+   "yel"
+  ],
+  "b2": [
+   370,
+   160,
+   "g",
+   "Build with Claude",
+   "org"
+  ],
+  "b3": [
+   520,
+   160,
+   "star",
+   "Change it by asking",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "A playbook",
+   "p": "A playbook. A skill is a reusable playbook that teaches Claude how to do one kind of work your way. When a task matches, Claude loads it, or you can ask for it by name.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "A playbook",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Open",
+    "Open"
+   ],
+   "src": "A playbook. A skill is a reusable playbook that teaches Claude how to do one kind of work your way. When a task matches, Claude loads it, or you can ask for it by name.",
+   "d": "A playbook. A skill is a reusable playbook that teaches Claude how to do one kind of work your way. When a task matches, Claude loads it, or you can ask for it by name.",
+   "dsrc": [
+    "A playbook. A skill is a reusable playbook that teaches Claude how to do one kind of work your way. When a task matches, Claude loads it, or you can ask for it by name."
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Instructions file. The Academy calls the instructions file SKILL.md and says to write it like a runbook for a new colleague, specific enough that they can do the work.",
+      "Use what is needed. Some skills are only instructions. Others have all four parts. Include what the work needs and nothing more."
+     ],
+     "src": [
+      "Instructions file. The Academy calls the instructions file SKILL.md and says to write it like a runbook for a new colleague, specific enough that they can do the work.",
+      "Use what is needed. Some skills are only instructions. Others have all four parts. Include what the work needs and nothing more."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Pick a repeat. Good candidates have fixed steps and a fixed output shape. A weekly report is better than a one-off letter.",
+      "Write what to do when data is missing. Add a line: if the sample does not say, write \"not stated\". This stops invention.",
+      "Test with a new example. A skill that only works on the example you built it from is not tested yet."
+     ],
+     "src": [
+      "Pick a repeat. Good candidates have fixed steps and a fixed output shape. A weekly report is better than a one-off letter.",
+      "Write what to do when data is missing. Add a line: if the sample does not say, write \"not stated\". This stops invention.",
+      "Test with a new example. A skill that only works on the example you built it from is not tested yet."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Four parts",
+   "p": "Four parts. A skill can hold instructions, assets such as templates, references such as examples of good work, and scripts for steps that must run the same way each time.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Four parts",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Open"
+   ],
+   "src": "Four parts. A skill can hold instructions, assets such as templates, references such as examples of good work, and scripts for steps that must run the same way each time.",
+   "d": "Four parts. A skill can hold instructions, assets such as templates, references such as examples of good work, and scripts for steps that must run the same way each time.",
+   "dsrc": [
+    "Four parts. A skill can hold instructions, assets such as templates, references such as examples of good work, and scripts for steps that must run the same way each time."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Works in projects. A skill you build shows up whenever its task comes up, including inside a project."
+     ],
+     "src": [
+      "Works in projects. A skill you build shows up whenever its task comes up, including inside a project."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Worked example (made up). Steps: list wins, list blockers with owners, list next week's three tasks, one-page maximum, \"not stated\" for gaps.",
+      "Common mistake. Saving a skill that mixes two jobs. Give each skill one job."
+     ],
+     "src": [
+      "Worked example (made up). Steps: list wins, list blockers with owners, list next week's three tasks, one-page maximum, \"not stated\" for gaps.",
+      "Common mistake. Saving a skill that mixes two jobs. Give each skill one job."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Build with Claude",
+   "p": "Build with Claude. Tell Claude which repeated process you want to save. It asks what the skill should do, when it should apply and what good looks like, then makes the files.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Build with Claude",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "Build with Claude. Tell Claude which repeated process you want to save. It asks what the skill should do, when it should apply and what good looks like, then makes the files.",
+   "d": "Build with Claude. Tell Claude which repeated process you want to save. It asks what the skill should do, when it should apply and what good looks like, then makes the files.",
+   "dsrc": [
+    "Build with Claude. Tell Claude which repeated process you want to save. It asks what the skill should do, when it should apply and what good looks like, then makes the files."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Skill or project. A skill saves a method. A project saves a workspace."
+     ],
+     "src": [
+      "Skill or project. A skill saves a method. A project saves a workspace."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Name it by the job. Weekly status report, not Report 2.",
+      "Add what to avoid. One line on what not to do helps Claude avoid it."
+     ],
+     "src": [
+      "Name it by the job. Weekly status report, not Report 2.",
+      "Add what to avoid. One line on what not to do helps Claude avoid it."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Change it by asking",
+   "p": "Change it by asking. If the skill needs a fix, tell Claude the correction and ask it to update the skill, then save it.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Change it by asking",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "Change it by asking. If the skill needs a fix, tell Claude the correction and ask it to update the skill, then save it.",
+   "d": "Change it by asking. If the skill needs a fix, tell Claude the correction and ask it to update the skill, then save it.",
+   "dsrc": [
+    "Change it by asking. If the skill needs a fix, tell Claude the correction and ask it to update the skill, then save it."
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Scanning. The safety guide says that on the Enterprise plan an organization can turn on skill scanning to check skills and plugins for malicious content when they are installed."
+     ],
+     "src": [
+      "Scanning. The safety guide says that on the Enterprise plan an organization can turn on skill scanning to check skills and plugins for malicious content when they are installed."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Test with missing data. Run the skill with one input removed and check it says not stated.",
+      "Keep a version note. Write what you changed and why, so you can undo a bad change."
+     ],
+     "src": [
+      "Test with missing data. Run the skill with one input removed and check it says not stated.",
+      "Keep a version note. Write what you changed and why, so you can undo a bad change."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Write the steps of one repeated task of yours as a skill, ask your AI to apply them to the sample notes, then fix one weak step. If your app has no skills feature, save the steps as a note and paste them into the chat. Save your steps and the output.",
+     "src": [
+      "Write the steps of one repeated task of yours as a skill, ask your AI to apply them to the sample notes, then fix one weak step. If your app has no skills feature, save the steps as a note and paste them into the chat. Paste your steps and the output."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "Steps are clear and in order",
+      "A line handles missing information",
+      "It was tested and one step was improved"
+     ],
+     "src": [
+      "Steps are clear and in order",
+      "A line handles missing information",
+      "It was tested and one step was improved"
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Which task is the best candidate for a skill?",
+   "o": [
+    "A one-time birthday wish",
+    "A weekly report with fixed steps",
+    "A question you will never ask again"
+   ],
+   "ok": 1,
+   "why": "Skills pay off when the steps repeat."
+  },
+  {
+   "q": "How do you change a skill?",
+   "o": [
+    "Tell Claude the correction and ask it to update the skill",
+    "Delete your account",
+    "You cannot"
+   ],
+   "ok": 0,
+   "why": "You give the correction and ask Claude to update the skill."
+  }
+ ],
+ "sk": {
+  "tpl": "spine",
+  "N": [
+   [
+    "A playbook",
+    "blue",
+    ""
+   ],
+   [
+    "Four parts",
+    "yel",
+    ""
+   ],
+   [
+    "Build with Claude",
+    "org",
+    ""
+   ],
+   [
+    "Change it by asking",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "A playbook",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Four parts",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Build with Claude",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2,
+     3
+    ],
+    "pk": [
+     2,
+     3
+    ],
+    "tag": [
+     3,
+     "Change it by asking",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

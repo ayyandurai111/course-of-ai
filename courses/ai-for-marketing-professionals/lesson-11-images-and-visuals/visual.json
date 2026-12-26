@@ -1,0 +1,464 @@
+{
+ "t": "Images and Visuals You Can Trust",
+ "sub": "A visual brief, a small moodboard and a product check keep campaign pictures on brand and true.",
+ "min": 8,
+ "learn": [
+  "Brief the picture: Say what to avoid too",
+  "Moodboard first: Four ideas, then one",
+  "Check the product: Match the real product"
+ ],
+ "ml": [
+  "Fit",
+  "Accuracy",
+  "Risk"
+ ],
+ "N": {
+  "b0": [
+   70,
+   160,
+   "p",
+   "Brief",
+   "yel"
+  ],
+  "b1": [
+   220,
+   160,
+   "r",
+   "Moodboard",
+   "blue"
+  ],
+  "b2": [
+   370,
+   160,
+   "lock",
+   "Product",
+   "org"
+  ],
+  "b3": [
+   520,
+   160,
+   "star",
+   "Brand fit",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Brief the picture",
+   "p": "Describe the scene, the light, the colours, the mood and what must not appear.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Say what to avoid too",
+    ""
+   ],
+   "m": [
+    "Low",
+    "Low",
+    "High"
+   ],
+   "src": "Describe the scene, the light, the colours, the mood and what must not appear.",
+   "d": "Describe the scene, the light, the colours, the mood and what must not appear.",
+   "dsrc": [
+    "Describe the scene, the light, the colours, the mood and what must not appear."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "Aisha asks an AI for a hero picture of the Loop Bottle Mini on a desk. It looks beautiful. The bottle has a handle, a straw and a cloud of steam above it. The real bottle has no handle, no straw, and hot drinks were never tested. The picture said three things that Brightloop could not say in words.",
+     "src": [
+      "Aisha asks an AI for a hero picture of the Loop Bottle Mini on a desk. It looks beautiful. The bottle has a handle, a straw and a cloud of steam above it. The real bottle has no handle, no straw, and hot drinks were never tested. The picture said three things that Brightloop could not say in words."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "Implied claims. The FTC says advertising must be judged by all the claims it communicates to reasonable consumers, and both express and implied claims need support.",
+      "Before you export. The Claude Academy marketing guide says a posted graphic is hard to correct, so check a design before you export it."
+     ],
+     "src": [
+      "Implied claims. The FTC says advertising must be judged by all the claims it communicates to reasonable consumers, and both express and implied claims need support.",
+      "Before you export. The Claude Academy marketing guide says a posted graphic is hard to correct, so check a design before you export it."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Generators draw likely products. An image tool draws what bottles usually look like, so it adds handles, straws and the wrong lid. Make a feature list from your facts: lid, handle, straw, colours, logo place.",
+      "A picture can claim. Steam says hot drinks work. A gym scene says it is made for sport. Ask what each picture suggests, not only what it shows.",
+      "People in pictures. Do not use pictures that look like a real person without permission. A customer photo that is embargoed stays out."
+     ],
+     "src": [
+      "Generators draw likely products. An image tool draws what bottles usually look like, so it adds handles, straws and the wrong lid. Make a feature list from your facts: lid, handle, straw, colours, logo place.",
+      "A picture can claim. Steam says hot drinks work. A gym scene says it is made for sport. Ask what each picture suggests, not only what it shows.",
+      "People in pictures. Do not use pictures that look like a real person without permission. A customer photo that is embargoed stays out."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Moodboard first",
+   "p": "Ask for four small ideas first. They are cheaper to change than final pictures.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Four ideas, then one",
+    ""
+   ],
+   "m": [
+    "Some",
+    "Fair",
+    "Medium"
+   ],
+   "src": "Ask for four small ideas first. They are cheaper to change than final pictures.",
+   "d": "Ask for four small ideas first. They are cheaper to change than final pictures.",
+   "dsrc": [
+    "Ask for four small ideas first. They are cheaper to change than final pictures."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Know the readings. The FTC policy statement says advertisers are expected to know the reasonable ways their ads can be read. So list what a picture suggests, not just what it shows.",
+      "Picture and caption together. The FTC small business guide says to judge an ad in context. A picture and its caption are read as one message."
+     ],
+     "src": [
+      "Know the readings. The FTC policy statement says advertisers are expected to know the reasonable ways their ads can be read. So list what a picture suggests, not just what it shows.",
+      "Picture and caption together. The FTC small business guide says to judge an ad in context. A picture and its caption are read as one message."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "No image tool. If your app cannot make images, ask for a written description of each visual and run the same checks on the words.",
+      "Keep a log. Write down the prompt, the version and the result of your check for each picture."
+     ],
+     "src": [
+      "No image tool. If your app cannot make images, ask for a written description of each visual and run the same checks on the words.",
+      "Keep a log. Write down the prompt, the version and the result of your check for each picture."
+     ]
+    },
+    {
+     "h": "The demo",
+     "li": [
+      "Weak: Make a picture of our bottle for the launch.",
+      "Strong: Using the brand guide and product facts below, make a moodboard of four visuals for the Loop Bottle Mini: a desk, a bag, a commute and a lunch table. Show only features in the facts: steel body, screw-on plastic lid, no handle, no straw, logo near the bottom, colours sand, forest and night. No text on the pictures except the logo. No steam and no hot drinks. After each visual, list the facts it shows. Facts: [paste the guide and facts]",
+      "What changed: The strong prompt names the scenes, lists the true features, bans what is not true, and asks for the facts each picture shows."
+     ],
+     "src": [
+      "Weak: Make a picture of our bottle for the launch.",
+      "Strong: Using the brand guide and product facts below, make a moodboard of four visuals for the Loop Bottle Mini: a desk, a bag, a commute and a lunch table. Show only features in the facts: steel body, screw-on plastic lid, no handle, no straw, logo near the bottom, colours sand, forest and night. No text on the pictures except the logo. No steam and no hot drinks. After each visual, list the facts it shows. Facts: [paste the guide and facts]",
+      "What changed: The strong prompt names the scenes, lists the true features, bans what is not true, and asks for the facts each picture shows."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Check the product",
+   "p": "Compare every picture with the product facts, feature by feature.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Match the real product",
+    ""
+   ],
+   "m": [
+    "Good",
+    "Clear",
+    "Lower"
+   ],
+   "src": "Compare every picture with the product facts, feature by feature.",
+   "d": "Compare every picture with the product facts, feature by feature.",
+   "dsrc": [
+    "Compare every picture with the product facts, feature by feature."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Brand assets. The Claude Academy guide describes design systems, in beta, as holding your colors, type and logos for new designs."
+     ],
+     "src": [
+      "Brand assets. The Claude Academy guide describes design systems, in beta, as holding your colors, type and logos for new designs."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Captions count. Any fact in a caption needs the same check as a fact in a post.",
+      "Worked example (made up). Feature list: screw lid, no handle, no straw, sand colour, logo on the base. A picture shows a handle and a straw: 2 of 5 checks fail, so it is rejected."
+     ],
+     "src": [
+      "Captions count. Any fact in a caption needs the same check as a fact in a post.",
+      "Worked example (made up). Feature list: screw lid, no handle, no straw, sand colour, logo on the base. A picture shows a handle and a straw: 2 of 5 checks fail, so it is rejected."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Run the strong prompt with the sample brand guide and product facts. If your app cannot make images, ask for a written description of each of the four visuals. Compare each visual or description with the product facts and list every feature that does not match, and every thing a picture suggests that you cannot claim. Save the moodboard or descriptions and your list.",
+     "src": [
+      "Your turn: Run the strong prompt with the sample brand guide and product facts. If your app cannot make images, ask for a written description of each of the four visuals. Compare each visual or description with the product facts and list every feature that does not match, and every thing a picture suggests that you cannot claim. Paste the moodboard or descriptions and your list."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: Check the lid, the handle, the straw, the logo place and anything in the scene that suggests a hot drink.",
+     "src": [
+      "Hint if stuck: Check the lid, the handle, the straw, the logo place and anything in the scene that suggests a hot drink."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Check brand fit",
+   "p": "Compare each picture with the brand guide: colours, style, no text except the logo.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Match the brand",
+    ""
+   ],
+   "m": [
+    "Strong",
+    "Clear",
+    "Low"
+   ],
+   "src": "Compare each picture with the brand guide: colours, style, no text except the logo.",
+   "d": "Compare each picture with the brand guide: colours, style, no text except the logo.",
+   "dsrc": [
+    "Compare each picture with the brand guide: colours, style, no text except the logo."
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Endorsers. The FTC endorsement FAQ says advertisers are responsible for what endorsers say for them. A customer quote on a picture counts."
+     ],
+     "src": [
+      "Endorsers. The FTC endorsement FAQ says advertisers are responsible for what endorsers say for them. A customer quote on a picture counts."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Ask yourself. What would a shopper believe about this product after one look at this picture? Is each belief in my facts?",
+      "Common mistake. Fixing the colour and missing the extra handle."
+     ],
+     "src": [
+      "Ask yourself. What would a shopper believe about this product after one look at this picture? Is each belief in my facts?",
+      "Common mistake. Fixing the colour and missing the extra handle."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "Each visual was compared with the product facts",
+      "Mismatched features are listed",
+      "Things a picture suggests but you cannot claim are listed",
+      "Colours and style were compared with the brand guide"
+     ],
+     "src": [
+      "Each visual was compared with the product facts",
+      "Mismatched features are listed",
+      "Things a picture suggests but you cannot claim are listed",
+      "Colours and style were compared with the brand guide"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: your moodboard or descriptions and your mismatch list.",
+     "src": [
+      "Keep in your work kit: your moodboard or descriptions and your mismatch list."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "What do you compare each picture with first?",
+   "o": [
+    "The approved product facts.",
+    "Other brands' pictures",
+    "Your own taste"
+   ],
+   "ok": 0,
+   "why": "The approved product facts."
+  },
+  {
+   "q": "What can steam above a bottle suggest?",
+   "o": [
+    "That the bottle is clean",
+    "That hot drinks work, which is not tested.",
+    "That it is new"
+   ],
+   "ok": 1,
+   "why": "That hot drinks work, which is not tested."
+  },
+  {
+   "q": "What if your app cannot make images?",
+   "o": [
+    "Skip the check",
+    "Use a competitor's picture",
+    "Ask for written descriptions and run the same checks."
+   ],
+   "ok": 2,
+   "why": "Ask for written descriptions and run the same checks."
+  },
+  {
+   "q": "Why make a moodboard first?",
+   "o": [
+    "Four small ideas are cheaper to change than final pictures.",
+    "It is required by law",
+    "The AI likes it"
+   ],
+   "ok": 0,
+   "why": "Four small ideas are cheaper to change than final pictures."
+  }
+ ],
+ "sk": {
+  "tpl": "stairs",
+  "N": [
+   [
+    "Brief",
+    "yel",
+    "Say what to avoid too"
+   ],
+   [
+    "Moodboard",
+    "blue",
+    "Four ideas, then one"
+   ],
+   [
+    "Product",
+    "org",
+    "Match the real product"
+   ],
+   [
+    "Brand fit",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Say what to avoid too",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Four ideas, then one",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Match the real product",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2,
+     3
+    ],
+    "pk": [
+     2,
+     3
+    ],
+    "tag": [
+     3,
+     "Match the brand",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

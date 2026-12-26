@@ -1,0 +1,413 @@
+{
+ "t": "Which Algorithm When",
+ "sub": "Choose with a reason",
+ "min": 10,
+ "learn": [
+  "Baseline",
+  "Trade-offs",
+  "Foundation models"
+ ],
+ "ml": [
+  "Data size",
+  "Need",
+  "Choice"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "q",
+   "Question",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "d",
+   "Baseline",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "m",
+   "Start",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "fire",
+   "New",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "a",
+   "Fair",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "star",
+   "Used",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "No single winner",
+   "p": "No algorithm is best for every problem.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Ask before choosing",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "No algorithm is best for every problem.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Data",
+      "l": [
+       "size and type"
+      ],
+      "a": "First question",
+      "c": "yel"
+     },
+     {
+      "h": "Needs",
+      "l": [
+       "speed, reasons"
+      ],
+      "a": "Second question",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "No single winner",
+     "p": "No algorithm is best for every problem. Data size, the kind of data, speed and the need to explain all matter."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "Start with a baseline",
+   "p": "Begin with a very simple model such as linear or logistic regression.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Simple first",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Begin with a very simple model such as linear or logistic regression.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Simple baseline",
+     "Stronger model",
+     "Compare",
+     "Choose"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Start with a baseline",
+     "p": "Begin with a very simple model such as linear or logistic regression. A complex model has to beat it to be worth its cost."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "Good starting points",
+   "p": "For table data try boosting or a random forest, for text counts try Naive Bayes or a linear model, and for images and audio use neural networks.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Match the data type",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "For table data try boosting or a random forest, for text counts try Naive Bayes or a linear model, and for images and audio use neural networks.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Tables",
+      "l": [
+       "boosting, forest"
+      ],
+      "a": "Strong",
+      "c": "yel"
+     },
+     {
+      "h": "Text counts",
+      "l": [
+       "Naive Bayes, linear"
+      ],
+      "a": "Fast",
+      "c": "blue"
+     },
+     {
+      "h": "Images, audio",
+      "l": [
+       "neural networks"
+      ],
+      "a": "Pretrained",
+      "c": "org"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Good starting points",
+     "p": "For table data try boosting or a random forest, for text counts try Naive Bayes or a linear model, and for images and audio use neural networks."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "Tabular foundation models",
+   "p": "Models such as TabPFN are pretrained on many tables and can do well on small datasets with little tuning.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "Pretrained for tables",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Models such as TabPFN are pretrained on many tables and can do well on small datasets with little tuning.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Strength",
+      "l": [
+       "small tables"
+      ],
+      "a": "Little tuning",
+      "c": "yel"
+     },
+     {
+      "h": "Check",
+      "l": [
+       "limits, licence"
+      ],
+      "a": "Before use",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Tabular foundation models",
+     "p": "Models such as TabPFN are pretrained on many tables and can do well on small datasets with little tuning. Check their current size limits, licence and speed before relying on them, because some newer model weights are for non-commercial use only."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Compare fairly",
+   "p": "Use the same splits and the same measure for every candidate.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "Same test for all",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Use the same splits and the same measure for every candidate.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Same splits",
+     "Same measure",
+     "Compare",
+     "Prefer simple"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Compare fairly",
+     "p": "Use the same splits and the same measure for every candidate. If two are close, prefer the one that is easier to run and explain."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "This decision opens almost every applied project.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Start of a project",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "This decision opens almost every applied project.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Must explain",
+      "l": [
+       "credit"
+      ],
+      "a": "Linear or small tree",
+      "c": "yel"
+     },
+     {
+      "h": "Accuracy first",
+      "l": [
+       "demand"
+      ],
+      "a": "Boosting",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "This decision opens almost every applied project."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "What should you build first?",
+   "o": [
+    "A simple baseline",
+    "Nothing to compare",
+    "An ensemble of ten",
+    "The largest model"
+   ],
+   "ok": 0,
+   "why": "It sets the bar."
+  },
+  {
+   "q": "For photos, a common starting point is",
+   "o": [
+    "Naive Bayes",
+    "a pretrained neural network",
+    "k-means",
+    "a single rule"
+   ],
+   "ok": 1,
+   "why": "Images suit neural networks."
+  },
+  {
+   "q": "Two models score the same. Prefer",
+   "o": [
+    "the slower",
+    "the more complex",
+    "the simpler one",
+    "neither ever"
+   ],
+   "ok": 2,
+   "why": "It is cheaper to run and explain."
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+SAMPLE DATA (made up). First month results, Loop Bottle Mini launch.
+
+Channel | Impressions | Clicks | Conversions | Spend (euros)
+Email | 20000 | 600 | 30 | 200
+Instagram ads | 150000 | 1500 | 45 | 900
+Search ads | 40000 | 1200 | 72 | 960
+
+Notes
+- Instagram conversion data is missing for the last two days of the month.
+- Email impressions means emails delivered. The list has 20,000 subscribers and the launch email went to all of them.
+- Target cost per result: under 15 euros.
+- Up to a quarter of the total budget can move to another channel.

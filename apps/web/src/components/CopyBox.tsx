@@ -1,7 +1,14 @@
 import { useState } from "react";
 import Icon from "./Icon";
 
-export default function CopyBox({ text }: { text: string }) {
+// `prose` is for sentences (a prompt to copy), which should wrap between words; addresses and commands may break anywhere.
+export default function CopyBox({
+  text,
+  prose = false,
+}: {
+  text: string;
+  prose?: boolean;
+}) {
   const [copied, setCopied] = useState(false);
   async function copy() {
     try {
@@ -13,7 +20,7 @@ export default function CopyBox({ text }: { text: string }) {
     }
   }
   return (
-    <div className="copybox">
+    <div className={prose ? "copybox prose" : "copybox"}>
       <pre>{text}</pre>
       <button className="small-btn" onClick={copy}>
         <Icon name={copied ? "check" : "copy"} />

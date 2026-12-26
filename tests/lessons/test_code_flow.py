@@ -8,6 +8,7 @@
 #   - No lesson tells the AI not to wait for the learner, or to fetch the next step at once.
 #   - Every lesson has the standard lock note (check_answer, check_run).
 #   - Every lesson's step 1 ends with ONE understanding question note, which names check_answer.
+import json
 import os
 import re
 import unittest
@@ -15,10 +16,17 @@ import unittest
 ROOT = os.path.join(os.path.dirname(__file__), "..", "..", "courses")
 
 
+def _category(cdir):
+    with open(os.path.join(cdir, "course.json"), encoding="utf8") as f:
+        return json.load(f).get("category", "developer")
+
+
 def lessons():
     for course in sorted(os.listdir(ROOT)):
         cdir = os.path.join(ROOT, course)
         if not os.path.isdir(cdir):
+            continue
+        if _category(cdir) != "developer":  # professional courses have no code
             continue
         for folder in sorted(f for f in os.listdir(cdir) if f.startswith("lesson-")):
             n = int(folder.split("-")[1])
@@ -83,7 +91,10 @@ class CodeFlow(unittest.TestCase):
                 last.startswith("Teacher note: Ask this one question and wait"),
                 f"{where}: step 1 must end with the understanding question note",
             )
-            self.assertIn("check_answer", last, f"{where}: the question note must name check_answer")
+            self.assertTrue(
+                "unlock_code" in last or "check_answer" in last,
+                f"{where}: the question note must name unlock_code (or the older check_answer)",
+            )
             self.assertEqual(step1.rstrip().splitlines()[-1], last, f"{where}: nothing may follow the question note")
             self.assertEqual(
                 sum(1 for x in notes if x.startswith("Teacher note: Ask this one question and wait")),

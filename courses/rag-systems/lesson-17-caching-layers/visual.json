@@ -1,0 +1,491 @@
+{
+  "t": "Caching layers",
+  "sub": "The same question, again, should not cost the same work.",
+  "min": 6,
+  "learn": [
+    "Where a RAG app can cache",
+    "What goes into a key",
+    "Why TTL matters"
+  ],
+  "ml": [
+    "Cache",
+    "Work",
+    "Risk"
+  ],
+  "N": {
+    "0": [
+      75,
+      160,
+      "q",
+      "Question",
+      "blue"
+    ],
+    "1": [
+      265,
+      160,
+      "g",
+      "Cache",
+      "yel"
+    ],
+    "2": [
+      455,
+      70,
+      "a",
+      "Answer",
+      "pur"
+    ],
+    "3": [
+      455,
+      250,
+      "m",
+      "Full work",
+      "org"
+    ]
+  },
+  "E": {
+    "a": [
+      "0",
+      "1"
+    ],
+    "b": [
+      "1",
+      "3"
+    ],
+    "c": [
+      "3",
+      "2"
+    ],
+    "d": [
+      "1",
+      "2"
+    ]
+  },
+  "S": [
+    {
+      "t": "Again and again",
+      "p": "The same question comes every morning.",
+      "on": [
+        "0"
+      ],
+      "ed": [],
+      "pk": [
+        "0",
+        "0"
+      ],
+      "bub": [
+        "0",
+        "What is your return policy?",
+        "bad"
+      ],
+      "m": [
+        "—",
+        "—",
+        "—"
+      ],
+      "src": "What is your return policy?",
+      "d": "A support team sees the same question every morning. Each time the app embeds it, searches and asks the model: same work, same cost, same wait.",
+      "dsrc": [
+        "Each time the app embeds it, searches, and asks the model.",
+        "Same work, same cost, same wait."
+      ],
+      "deep": [
+        {
+          "h": "The same work, every morning",
+          "p": "The work, the cost and the wait are the same every time.",
+          "src": [
+            "A support team sees the same question every morning",
+            "Each time the app embeds it, searches, and asks the model. Same work, same cost, same wait."
+          ]
+        },
+        {
+          "h": "Six places to cache",
+          "li": [
+            "The chunk embeddings, which is the index itself",
+            "The question embedding",
+            "The retrieval result",
+            "The rerank result",
+            "The finished prompt",
+            "The final answer"
+          ],
+          "src": [
+            "A RAG app can remember results in several places",
+            "the chunk embeddings, which is the index itself",
+            "the question embedding",
+            "the retrieval result",
+            "the rerank result",
+            "the finished prompt",
+            "the final answer"
+          ]
+        },
+        {
+          "h": "The provider has its own cache",
+          "p": "The provider also has its own prompt caching. That is different from the caches built here, and a later lesson covers it.",
+          "src": [
+            "The provider also has its own prompt caching. That is different"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Check the cache",
+      "p": "The key holds everything that changes the result.",
+      "on": [
+        "0",
+        "1"
+      ],
+      "ed": [
+        "a"
+      ],
+      "pk": [
+        "0",
+        "1"
+      ],
+      "bub": [
+        "1",
+        "Key: question, k, mode, model",
+        ""
+      ],
+      "m": [
+        "Checked",
+        "—",
+        "—"
+      ],
+      "src": "key is the cleaned question, k, mode and model",
+      "d": "Before doing the work, the app looks in the cache. The key is the cleaned question, k, mode and model, because everything that changes the result must be in the key.",
+      "dsrc": [
+        "key is the cleaned question, k, mode and model",
+        "Everything that changes the result must be in the key."
+      ],
+      "deep": [
+        {
+          "h": "Three things every entry needs",
+          "li": [
+            "A key.",
+            "A time to live (TTL), which is how long it may be used.",
+            "A way it can go stale."
+          ],
+          "src": [
+            "Every cache entry needs three things",
+            "a time to live (TTL, how long it may be used)",
+            "a way it can go stale"
+          ]
+        },
+        {
+          "h": "The key rule",
+          "p": "If the model or the number of chunks is not in the key, you may serve an answer made with different settings.",
+          "src": [
+            "Everything that changes the result must be in the key.",
+            "If the model or the number of chunks is not in the key, you may serve an answer made with different settings."
+          ]
+        },
+        {
+          "h": "What goes into a key",
+          "li": [
+            "A question embedding: the model, the kind of text and the text.",
+            "An exact answer: also the number of chunks, the mode and the model."
+          ],
+          "src": [
+            "For a question embedding that is the model, the kind of text and the text",
+            "For an exact answer it is also the number of chunks, the mode and the model"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "A miss",
+      "p": "Without a cache, every step runs again.",
+      "on": [
+        "1",
+        "3"
+      ],
+      "ed": [
+        "b"
+      ],
+      "pk": [
+        "1",
+        "3"
+      ],
+      "bub": [
+        "3",
+        "Embed, search, ask the model",
+        "bad"
+      ],
+      "m": [
+        "Miss",
+        "Full",
+        "—"
+      ],
+      "src": "Each time the app embeds it, searches, and asks the model",
+      "d": "On a miss, every step runs again: embed, search and ask the model. Nothing is saved yet.",
+      "dsrc": [
+        "Each time the app embeds it, searches, and asks the model.",
+        "Same work, same cost, same wait."
+      ],
+      "deep": [
+        {
+          "h": "What a miss costs",
+          "p": "Without a cache, every step runs again. The app embeds the question, searches, and asks the model. It is the same work, the same cost and the same wait.",
+          "src": [
+            "Each time the app embeds it, searches, and asks the model. Same work, same cost, same wait."
+          ]
+        },
+        {
+          "h": "Change one letter",
+          "p": "Change one letter in the question. The cache misses, because the key is different.",
+          "src": [
+            "First, change one letter in the question. The cache misses, because the key is different."
+          ]
+        },
+        {
+          "h": "Where caches pay off",
+          "p": "They pay off when many people ask the same things, such as an FAQ or a support desk. For questions that are always new, they save little.",
+          "src": [
+            "They pay off when many people ask the same things, such as an FAQ or a support desk",
+            "For questions that are always new, they save little."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Save the answer",
+      "p": "This entry lives for 1 day.",
+      "on": [
+        "3",
+        "2"
+      ],
+      "ed": [
+        "c"
+      ],
+      "pk": [
+        "3",
+        "2"
+      ],
+      "bub": [
+        "2",
+        "Saved for 1 day",
+        ""
+      ],
+      "m": [
+        "Saved",
+        "Full",
+        "—"
+      ],
+      "src": "TTL 1 day",
+      "d": "The answer is saved as an exact-answer entry with a TTL of 1 day, meaning how long it may be used. Embeddings live longer, with a TTL of 30 days.",
+      "dsrc": [
+        "Exact answers: key is the cleaned question, k, mode and model, TTL 1 day.",
+        "Embeddings: key is model, kind and text, TTL 30 days."
+      ],
+      "deep": [
+        {
+          "h": "Two layers built now",
+          "li": [
+            "Embeddings: the key is model, kind and text. The TTL is 30 days.",
+            "Exact answers: the key is the cleaned question, k, mode and model. The TTL is 1 day."
+          ],
+          "src": [
+            "We build two layers now",
+            "Embeddings: key is model, kind and text, TTL 30 days.",
+            "Exact answers: key is the cleaned question, k, mode and model, TTL 1 day."
+          ]
+        },
+        {
+          "h": "Where it is saved",
+          "p": "The cache lives in a SQLite file, var/cache.db.",
+          "src": [
+            "The cache lives in a SQLite file, `var/cache.db`."
+          ]
+        },
+        {
+          "h": "An exact cache, and why it gets its own place",
+          "p": "The simplest cache stores the final answer under a key made from the question, and returns it when the same question comes back. It makes repeated questions instant and free. Caches have their own rules, such as how long to keep an answer and when to clear it, and they will grow, so keep them in a module of their own.",
+          "code": "import hashlib, time\n\n_cache = {}\nTTL = 3600                                       # keep answers for one hour\n\ndef key(question):\n    return hashlib.sha256(question.strip().lower().encode()).hexdigest()\n\ndef cached_answer(question):\n    hit = _cache.get(key(question))\n    if hit and time.time() - hit[\"time\"] < TTL:\n        return hit[\"answer\"]\n\ndef store_answer(question, answer):\n    _cache[key(question)] = {\"answer\": answer, \"time\": time.time()}"
+        }
+      ]
+    },
+    {
+      "t": "Next time: a hit",
+      "p": "The final answer saves the most.",
+      "on": [
+        "1",
+        "2"
+      ],
+      "ed": [
+        "d"
+      ],
+      "pk": [
+        "1",
+        "2"
+      ],
+      "bub": [
+        "2",
+        "Cache hit: no work",
+        "good"
+      ],
+      "m": [
+        "Hit",
+        "None",
+        "—"
+      ],
+      "src": "The final answer saves the most",
+      "d": "The next time the same question arrives, the app finds the entry and answers at once. The final answer saves the most work.",
+      "dsrc": [
+        "The final answer saves the most",
+        "The second time should print `cached: exact` and be much faster."
+      ],
+      "deep": [
+        {
+          "h": "Run it a second time",
+          "p": "Run the same command again. The second time should print cached: exact and be much faster.",
+          "src": [
+            "Run the same command again. The second time should print `cached: exact` and be much faster."
+          ]
+        },
+        {
+          "h": "The biggest saving",
+          "p": "The final answer saves the most work. It is also the most risky cache.",
+          "src": [
+            "The final answer saves the most, and it is also the most risky"
+          ]
+        },
+        {
+          "h": "Time to live",
+          "p": "Every entry expires after its time to live.",
+          "li": [
+            "A short time gives fresher results but more misses.",
+            "A long time saves more."
+          ],
+          "src": [
+            "Every entry expires after its time to live.",
+            "A short time gives fresher results but more misses.",
+            "A long time saves more"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "The risk",
+      "p": "An old answer can be wrong.",
+      "on": [
+        "2"
+      ],
+      "ed": [],
+      "pk": [
+        "2",
+        "2"
+      ],
+      "bub": [
+        "2",
+        "Old answer can be wrong",
+        "bad"
+      ],
+      "m": [
+        "Hit",
+        "None",
+        "Stale"
+      ],
+      "src": "an old answer can be wrong",
+      "d": "But the final answer is also the most risky: an old answer can be wrong, for example if a document changes.",
+      "dsrc": [
+        "an old answer can be wrong",
+        "if a document changes today, what does the cache still say tomorrow?"
+      ],
+      "deep": [
+        {
+          "h": "An old answer can be wrong",
+          "p": "A long time saves more, but an old answer can be wrong if documents change. A later lesson deals with this.",
+          "src": [
+            "A long time saves more, but an old answer can be wrong if documents change"
+          ]
+        },
+        {
+          "h": "Think about it",
+          "p": "If a document changes today, what does the cache still say tomorrow? Write the answer down.",
+          "src": [
+            "if a document changes today, what does the cache still say tomorrow? Write the answer down."
+          ]
+        },
+        {
+          "h": "Delete the cache file",
+          "p": "Delete var/cache.db and run again.",
+          "src": [
+            "Second, delete `var/cache.db` and run again."
+          ]
+        },
+        {
+          "h": "The limit of an exact cache",
+          "p": "An exact cache only helps when the words are the same. Return window? and How long do I have to send something back? mean the same thing, but they have different keys, so the second one misses. To catch these, a cache has to compare meaning instead of characters, which is the same trick that search uses."
+        }
+      ]
+    }
+  ],
+  "Q": [
+    {
+      "q": "What must be in a cache key?",
+      "o": [
+        "Everything that changes the result",
+        "Only the question",
+        "The date"
+      ],
+      "ok": 0,
+      "why": "Right. Missing settings can serve a wrong answer."
+    },
+    {
+      "q": "What is the risk of caching final answers?",
+      "o": [
+        "They cost more",
+        "An old answer can be wrong",
+        "They are slower"
+      ],
+      "ok": 1,
+      "why": "Right. It saves the most and is the most risky."
+    },
+    {
+      "q": "You change one letter in the question. What happens?",
+      "o": [
+        "The cache hits",
+        "The cache misses, because the key is different",
+        "The cache is deleted"
+      ],
+      "ok": 1,
+      "why": "Right. The key is different, so the cache misses."
+    },
+    {
+      "q": "Which cache saves the most, and is also the most risky?",
+      "o": [
+        "The final answer",
+        "The question embedding",
+        "The chunk embeddings"
+      ],
+      "ok": 0,
+      "why": "Right. The final answer saves the most, and an old answer can be wrong."
+    }
+  ],
+  "terms": [
+    {
+      "w": "Cache",
+      "d": "A place where the app remembers a result so it does not pay for the same work twice.",
+      "src": "Stop paying twice for the same work by caching embeddings and exact answers."
+    },
+    {
+      "w": "Key",
+      "d": "Everything that changes the result must be in the key.",
+      "src": "Everything that changes the result must be in the key."
+    },
+    {
+      "w": "TTL",
+      "d": "Time to live: how long a cache entry may be used.",
+      "src": "a time to live (TTL, how long it may be used)"
+    },
+    {
+      "w": "Stale",
+      "d": "Out of date: a cache entry can go stale, for example when a document changes.",
+      "src": "a way it can go stale"
+    },
+    {
+      "w": "Exact cache",
+      "d": "It misses when you change one letter in the question, because the key is different.",
+      "src": "The cache misses, because the key is different."
+    }
+  ]
+}

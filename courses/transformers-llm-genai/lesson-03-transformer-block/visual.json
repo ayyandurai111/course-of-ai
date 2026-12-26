@@ -1,0 +1,517 @@
+{
+ "t": "Transformer Block",
+ "sub": "The repeating unit",
+ "min": 12,
+ "learn": [
+  "Attention",
+  "Feed-forward",
+  "Residual and norm"
+ ],
+ "ml": [
+  "Input",
+  "Attention",
+  "Output"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "d",
+   "Stack",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "m",
+   "Two parts",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "a",
+   "Shortcut",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "o",
+   "Norm",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "star",
+   "Used",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "a",
+   "Calculate",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "One repeated unit",
+   "p": "A Transformer is a stack of similar blocks.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Same size in and out",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A Transformer is a stack of similar blocks.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Tokens in",
+     "Block 1",
+     "Block 2",
+     "Tokens out"
+    ]
+   },
+   "deep": [
+    {
+     "h": "One repeated unit",
+     "p": "A Transformer is a stack of similar blocks. Each block takes one vector per token and returns vectors of the same size."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "Two sublayers",
+   "p": "The first sublayer is self-attention, which mixes information between tokens.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Mix, then process",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "The first sublayer is self-attention, which mixes information between tokens.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Attention",
+      "l": [
+       "Between tokens"
+      ],
+      "a": "Communicate",
+      "c": "yel"
+     },
+     {
+      "h": "Feed-forward",
+      "l": [
+       "Each token alone"
+      ],
+      "a": "Process",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Two sublayers",
+     "p": "The first sublayer is self-attention, which mixes information between tokens. The second is a feed-forward network, which works on each token separately."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "Residual connections",
+   "p": "Each sublayer adds its result to its input.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "x + F(x) twice",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Each sublayer adds its result to its input.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "(1, 2)",
+     "+ (0.5, −1)",
+     "+ (0.5, 1)",
+     "(2, 2)"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Residual connections",
+     "p": "Each sublayer adds its result to its input. With input (1, 2) and attention output (0.5, −1) the sum is (1.5, 1), and adding the feed-forward output (0.5, 1) gives (2, 2)."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "Normalization and position",
+   "p": "Layer normalization keeps values in a steady range, and many current models apply it before each sublayer.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "Order must be added",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Layer normalization keeps values in a steady range, and many current models apply it before each sublayer.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Layer norm",
+      "l": [
+       "Steady range"
+      ],
+      "a": "Before sublayer",
+      "c": "yel"
+     },
+     {
+      "h": "Position",
+      "l": [
+       "Word order"
+      ],
+      "a": "Added information",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Normalization and position",
+     "p": "Layer normalization keeps values in a steady range, and many current models apply it before each sublayer. Attention alone ignores order, so position information is added."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "Encoder models, decoder models and vision transformers are all built from such blocks.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "BERT, GPT, ViT",
+    ""
+   ],
+   "m": [
+    "(1, 2)",
+    "(1.5, 1)",
+    "(2, 2)"
+   ],
+   "src": "Encoder models, decoder models and vision transformers are all built from such blocks.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Encoder",
+      "l": [
+       "BERT"
+      ],
+      "a": "Reads both ways",
+      "c": "yel"
+     },
+     {
+      "h": "Decoder",
+      "l": [
+       "GPT style"
+      ],
+      "a": "Reads the past",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "Encoder models, decoder models and vision transformers are all built from such blocks."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Two additions",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "(1, 2)",
+    "(1.5, 1)",
+    "(2, 2)"
+   ],
+   "src": "After attention: (1 + 0.5, 2 − 1) = (1.5, 1)",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "One token",
+      "cols": [
+       "step",
+       "vector"
+      ],
+      "rows": [
+       [
+        "input",
+        "(1, 2)"
+       ],
+       [
+        "after attention",
+        "(1.5, 1)"
+       ],
+       [
+        "after feed-forward",
+        "(2, 2)"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Two additions",
+     "li": [
+      "After attention: (1 + 0.5, 2 − 1) = (1.5, 1)",
+      "After feed-forward: (1.5 + 0.5, 1 + 1) = (2, 2)",
+      "The shape stays 2 numbers for this token"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The formula",
+   "p": "Each sublayer only has to learn what to add to its input.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "One line, same steps",
+    ""
+   ],
+   "m": [
+    "(1, 2)",
+    "(1.5, 1)",
+    "(2, 2)"
+   ],
+   "src": "y = x + F(x).",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "y",
+      "rhs": "x + F(x)"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "y = sublayer result. (1.5, 1) after attention.",
+      "x = sublayer input. (1, 2).",
+      "F(x) = sublayer output. (0.5, −1) from attention.",
+      "+ = residual addition. Added part by part."
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Each sublayer only has to learn what to add to its input."
+    }
+   ]
+  },
+  {
+   "t": "Formula explanation",
+   "p": "One line for each symbol, with the lesson numbers.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Open each symbol",
+    ""
+   ],
+   "m": [
+    "(1, 2)",
+    "(1.5, 1)",
+    "(2, 2)"
+   ],
+   "src": "y = sublayer result.",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "y",
+      "n": "sublayer result",
+      "d": "What comes out after a sublayer and its residual addition. After attention, y = (1.5, 1)"
+     },
+     {
+      "s": "x",
+      "n": "sublayer input",
+      "d": "The token's vector entering the sublayer. Here x = (1, 2)"
+     },
+     {
+      "s": "F(x)",
+      "n": "sublayer output",
+      "r": "F of x",
+      "d": "What attention (or the feed-forward network) computes from x. Here F(x) = (0.5, −1) from attention"
+     },
+     {
+      "s": "+",
+      "n": "residual addition",
+      "d": "Adds the input back, number by number: (1 + 0.5, 2 − 1) = (1.5, 1). The sublayer only has to learn the change"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "y = sublayer result. What comes out after a sublayer and its residual addition. After attention, y = (1.5, 1)",
+      "x = sublayer input. The token's vector entering the sublayer. Here x = (1, 2)",
+      "F(x) = sublayer output (read as: F of x). What attention (or the feed-forward network) computes from x. Here F(x) = (0.5, −1) from attention",
+      "+ = residual addition. Adds the input back, number by number: (1 + 0.5, 2 − 1) = (1.5, 1). The sublayer only has to learn the change"
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Each sublayer only has to learn what to add to its input."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Which sublayer passes information between tokens?",
+   "o": [
+    "Layer norm",
+    "Softmax",
+    "Feed-forward",
+    "Self-attention"
+   ],
+   "ok": 3,
+   "why": "Attention mixes tokens."
+  },
+  {
+   "q": "Input (1, 1) and sublayer output (2, −1) give",
+   "o": [
+    "(3, 0)",
+    "(1, 2)",
+    "(−1, 2)",
+    "(2, −1)"
+   ],
+   "ok": 0,
+   "why": "Add them."
+  },
+  {
+   "q": "Why add position information?",
+   "o": [
+    "To save space",
+    "Attention alone ignores order",
+    "To remove tokens",
+    "To train faster"
+   ],
+   "ok": 1,
+   "why": "Order matters in language."
+  }
+ ]
+}

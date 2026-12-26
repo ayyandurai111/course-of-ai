@@ -1,0 +1,562 @@
+{
+ "t": "Object Detection and Segmentation",
+ "sub": "Where the object is",
+ "min": 12,
+ "learn": [
+  "Boxes",
+  "Masks",
+  "IoU"
+ ],
+ "ml": [
+  "Overlap",
+  "Union",
+  "IoU"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "d",
+   "Tasks",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "a",
+   "IoU",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "cross",
+   "NMS",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "m",
+   "Models",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "star",
+   "Used",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "a",
+   "Calculate",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "Three tasks",
+   "p": "Classification says what is in an image.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "What, where, exact shape",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Classification says what is in an image.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Classify",
+      "l": [
+       "One label"
+      ],
+      "a": "What",
+      "c": "yel"
+     },
+     {
+      "h": "Detect",
+      "l": [
+       "Boxes and labels"
+      ],
+      "a": "Where",
+      "c": "blue"
+     },
+     {
+      "h": "Segment",
+      "l": [
+       "Label per pixel"
+      ],
+      "a": "Exact shape",
+      "c": "org"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Three tasks",
+     "p": "Classification says what is in an image. Detection also draws a box around each object, and segmentation labels each pixel."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "Comparing boxes",
+   "p": "Intersection over union, IoU, is the overlap area divided by the total covered area.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Overlap ÷ union",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Intersection over union, IoU, is the overlap area divided by the total covered area.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Overlap area",
+     "Union area",
+     "Divide"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Comparing boxes",
+     "p": "Intersection over union, IoU, is the overlap area divided by the total covered area. It is 1 for identical boxes and 0 for boxes that do not touch."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "Removing duplicates",
+   "p": "Detectors often propose several boxes for one object.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Keep the best box",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Detectors often propose several boxes for one object.",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "One object",
+      "cols": [
+       "box",
+       "score",
+       "keep"
+      ],
+      "rows": [
+       [
+        "A",
+        "0.9",
+        "yes"
+       ],
+       [
+        "B",
+        "0.6",
+        "no"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Removing duplicates",
+     "p": "Detectors often propose several boxes for one object. Non-maximum suppression keeps the box with the highest confidence and drops others that overlap it too much."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "Common models",
+   "p": "YOLO is a well known family of fast detectors, Mask R-CNN gives a mask for each object and U-Net is widely used for segmentation.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "YOLO, Mask R-CNN, U-Net",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "YOLO is a well known family of fast detectors, Mask R-CNN gives a mask for each object and U-Net is widely used for segmentation.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "YOLO",
+      "l": [
+       "One pass"
+      ],
+      "a": "Fast detection",
+      "c": "yel"
+     },
+     {
+      "h": "Mask R-CNN",
+      "l": [
+       "Box and mask"
+      ],
+      "a": "Per object",
+      "c": "blue"
+     },
+     {
+      "h": "U-Net",
+      "l": [
+       "Pixel labels"
+      ],
+      "a": "Medical images",
+      "c": "org"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Common models",
+     "p": "YOLO is a well known family of fast detectors, Mask R-CNN gives a mask for each object and U-Net is widely used for segmentation."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "Detection and segmentation are used in inspection, traffic cameras and medical scans.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "Inspection and scans",
+    ""
+   ],
+   "m": [
+    "8",
+    "24",
+    "0.33"
+   ],
+   "src": "Detection and segmentation are used in inspection, traffic cameras and medical scans.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Factory",
+      "l": [
+       "Find defects"
+      ],
+      "a": "Detection",
+      "c": "yel"
+     },
+     {
+      "h": "Scan",
+      "l": [
+       "Outline tissue"
+      ],
+      "a": "Segmentation",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "Detection and segmentation are used in inspection, traffic cameras and medical scans."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Two boxes",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "8",
+    "24",
+    "0.33"
+   ],
+   "src": "Box A goes from (0, 0) to (4, 4), box B from (2, 0) to (6, 4)",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Areas",
+      "cols": [
+       "part",
+       "value"
+      ],
+      "rows": [
+       [
+        "A",
+        16
+       ],
+       [
+        "B",
+        16
+       ],
+       [
+        "overlap",
+        8
+       ],
+       [
+        "union",
+        24
+       ]
+      ],
+      "foot": "IoU = 0.33"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Two boxes",
+     "li": [
+      "Box A goes from (0, 0) to (4, 4), box B from (2, 0) to (6, 4)",
+      "Areas: 4 × 4 = 16 each",
+      "Overlap: width 4 − 2 = 2, height 4, area 8",
+      "Union: 16 + 16 − 8 = 24",
+      "IoU = 8 ÷ 24 = 0.33"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The formula",
+   "p": "Divide the shared area by the area covered by both boxes together.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "One line, same steps",
+    ""
+   ],
+   "m": [
+    "8",
+    "24",
+    "0.33"
+   ],
+   "src": "IoU = I ÷ (A + B − I).",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "IoU",
+      "rhs": "I ÷ (A + B − I)"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "IoU = intersection over union. 0.33.",
+      "I = intersection area. 8.",
+      "A = area of first box. 16.",
+      "B = area of second box. 16.",
+      "− = remove double count. 16 + 16 − 8 = 24."
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Divide the shared area by the area covered by both boxes together."
+    }
+   ]
+  },
+  {
+   "t": "Formula explanation",
+   "p": "One line for each symbol, with the lesson numbers.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Open each symbol",
+    ""
+   ],
+   "m": [
+    "8",
+    "24",
+    "0.33"
+   ],
+   "src": "IoU = intersection over union (read as: I O U).",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "IoU",
+      "n": "intersection over union",
+      "r": "I O U",
+      "d": "How well two boxes overlap, from 0 (no overlap) to 1 (the same box). Here IoU = 0.33"
+     },
+     {
+      "s": "I",
+      "n": "intersection area",
+      "d": "The area the two boxes share. Here I = 8"
+     },
+     {
+      "s": "A",
+      "n": "area of the first box",
+      "d": "The first box runs from (0, 0) to (4, 4), so A = 4 × 4 = 16"
+     },
+     {
+      "s": "B",
+      "n": "area of the second box",
+      "d": "The second box runs from (2, 0) to (6, 4), so B = 4 × 4 = 16"
+     },
+     {
+      "s": "A + B − I",
+      "n": "union area",
+      "d": "The area covered by either box. The shared part is counted twice in A + B, so we remove it once: 16 + 16 − 8 = 24"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "IoU = intersection over union (read as: I O U). How well two boxes overlap, from 0 (no overlap) to 1 (the same box). Here IoU = 0.33",
+      "I = intersection area. The area the two boxes share. Here I = 8",
+      "A = area of the first box. The first box runs from (0, 0) to (4, 4), so A = 4 × 4 = 16",
+      "B = area of the second box. The second box runs from (2, 0) to (6, 4), so B = 4 × 4 = 16",
+      "A + B − I = union area. The area covered by either box. The shared part is counted twice in A + B, so we remove it once: 16 + 16 − 8 = 24"
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Divide the shared area by the area covered by both boxes together."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Overlap 5 and union 20. IoU?",
+   "o": [
+    "0.5",
+    "4",
+    "0.25",
+    "15"
+   ],
+   "ok": 2,
+   "why": "5 ÷ 20 = 0.25."
+  },
+  {
+   "q": "Which task labels every pixel?",
+   "o": [
+    "Detection",
+    "Regression",
+    "Classification",
+    "Segmentation"
+   ],
+   "ok": 3,
+   "why": "Pixels get labels."
+  },
+  {
+   "q": "IoU of boxes that do not touch?",
+   "o": [
+    "0",
+    "0.5",
+    "−1",
+    "1"
+   ],
+   "ok": 0,
+   "why": "There is no overlap."
+  }
+ ]
+}

@@ -1,0 +1,2 @@
+SAMPLE DATA (made up)
+SAMPLE SCREEN: This app will read your calendar and create events.

@@ -1,0 +1,642 @@
+{
+ "t": "Loss: MSE, Cross-entropy, Softmax",
+ "sub": "Turning scores into an error",
+ "min": 12,
+ "learn": [
+  "Softmax",
+  "Cross-entropy",
+  "MSE"
+ ],
+ "ml": [
+  "Scores",
+  "Probability",
+  "Loss"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "q",
+   "Task",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "d",
+   "Scores",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "a",
+   "Softmax",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "o",
+   "Loss",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "star",
+   "Used",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "a",
+   "Calculate",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "A loss matches the task",
+   "p": "The loss is one number that says how wrong the network is.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Pick the loss by task",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "The loss is one number that says how wrong the network is.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Number",
+      "l": [
+       "price, demand"
+      ],
+      "a": "MSE",
+      "c": "yel"
+     },
+     {
+      "h": "Class",
+      "l": [
+       "type of email"
+      ],
+      "a": "Cross-entropy",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "A loss matches the task",
+     "p": "The loss is one number that says how wrong the network is. For predicting a number, such as a price, mean squared error is common. For choosing a class, cross-entropy is common."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "Scores are not probabilities",
+   "p": "The last layer gives raw scores, also called logits.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Raw scores 2, 1, 0",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "The last layer gives raw scores, also called logits.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "billing",
+      "v": [
+       {
+        "n": "score",
+        "v": 2,
+        "c": "good"
+       }
+      ]
+     },
+     {
+      "l": "support",
+      "v": [
+       {
+        "n": "score",
+        "v": 1,
+        "c": "pred"
+       }
+      ]
+     },
+     {
+      "l": "sales",
+      "v": [
+       {
+        "n": "score",
+        "v": 0,
+        "c": "act"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Scores are not probabilities",
+     "p": "The last layer gives raw scores, also called logits. An email sorter gives scores 2, 1 and 0 for billing, support and sales."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "Softmax",
+   "p": "Softmax turns scores into positive shares that add to 1.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Shares add to 1",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Softmax turns scores into positive shares that add to 1.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "billing",
+      "v": [
+       {
+        "n": "probability",
+        "v": 0.665,
+        "c": "good"
+       }
+      ]
+     },
+     {
+      "l": "support",
+      "v": [
+       {
+        "n": "probability",
+        "v": 0.245,
+        "c": "pred"
+       }
+      ]
+     },
+     {
+      "l": "sales",
+      "v": [
+       {
+        "n": "probability",
+        "v": 0.09,
+        "c": "act"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Softmax",
+     "p": "Softmax turns scores into positive shares that add to 1. It raises e to each score and divides by the total."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "Cross-entropy",
+   "p": "Cross-entropy looks only at the probability given to the correct class and takes minus its logarithm.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "0.41 or 2.41",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Cross-entropy looks only at the probability given to the correct class and takes minus its logarithm.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "billing is correct",
+      "v": [
+       {
+        "n": "loss",
+        "v": 0.41,
+        "c": "good"
+       }
+      ]
+     },
+     {
+      "l": "sales is correct",
+      "v": [
+       {
+        "n": "loss",
+        "v": 2.41,
+        "c": "bad"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Cross-entropy",
+     "p": "Cross-entropy looks only at the probability given to the correct class and takes minus its logarithm. A confident correct answer costs little, and a confident wrong answer costs a lot."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "Cross-entropy trains classifiers and also language models, which choose the next token.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "Classifiers, LLMs",
+    ""
+   ],
+   "m": [
+    "2, 1, 0",
+    "0.665",
+    "0.41"
+   ],
+   "src": "Cross-entropy trains classifiers and also language models, which choose the next token.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Scores",
+     "Softmax",
+     "Probability",
+     "Loss"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "Cross-entropy trains classifiers and also language models, which choose the next token."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Softmax",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "2, 1, 0",
+    "0.665",
+    "0.41"
+   ],
+   "src": "e^2 = 7.389, e^1 = 2.718, e^0 = 1",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Softmax",
+      "cols": [
+       "class",
+       "score",
+       "e^score",
+       "p"
+      ],
+      "rows": [
+       [
+        "billing",
+        2,
+        "7.389",
+        "0.665"
+       ],
+       [
+        "support",
+        1,
+        "2.718",
+        "0.245"
+       ],
+       [
+        "sales",
+        0,
+        "1",
+        "0.090"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Softmax",
+     "li": [
+      "e^2 = 7.389, e^1 = 2.718, e^0 = 1",
+      "Total = 7.389 + 2.718 + 1 = 11.107",
+      "7.389 ÷ 11.107 = 0.665",
+      "2.718 ÷ 11.107 = 0.245",
+      "1 ÷ 11.107 = 0.090"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Cross-entropy",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "2, 1, 0",
+    "0.665",
+    "0.41"
+   ],
+   "src": "If billing is correct: −ln(0.665) = 0.41",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Loss",
+      "cols": [
+       "correct",
+       "p",
+       "loss"
+      ],
+      "rows": [
+       [
+        "billing",
+        "0.665",
+        "0.41"
+       ],
+       [
+        "sales",
+        "0.090",
+        "2.41"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Cross-entropy",
+     "li": [
+      "If billing is correct: −ln(0.665) = 0.41",
+      "If sales is correct: −ln(0.090) = 2.41",
+      "The wrong confident case costs about six times more"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The formula",
+   "p": "Turn the scores into probabilities, then take minus the log of the correct one.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "One line, same steps",
+    ""
+   ],
+   "m": [
+    "2, 1, 0",
+    "0.665",
+    "0.41"
+   ],
+   "src": "L = −ln(pᵢ), where pᵢ = e^zᵢ ÷ Σ e^zⱼ.",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "L",
+      "rhs": "−ln(pᵢ), where pᵢ = e^zᵢ ÷ Σ e^zⱼ"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "L = loss. 0.41 when billing is correct.",
+      "ln = natural logarithm. ln(0.665) = −0.408.",
+      "pᵢ = probability of class i. 0.665 for billing.",
+      "e = Euler number. About 2.718.",
+      "zᵢ = score of class i. 2 for billing.",
+      "Σ = summation. 7.389 + 2.718 + 1 = 11.107."
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Turn the scores into probabilities, then take minus the log of the correct one."
+    }
+   ]
+  },
+  {
+   "t": "Formula explanation",
+   "p": "One line for each symbol, with the lesson numbers.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Open each symbol",
+    ""
+   ],
+   "m": [
+    "2, 1, 0",
+    "0.665",
+    "0.41"
+   ],
+   "src": "L = loss. How wrong the prediction is. If billing is the correct class, L = 0.41",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "L",
+      "n": "loss",
+      "d": "How wrong the prediction is. If billing is the correct class, L = 0.41"
+     },
+     {
+      "s": "ln",
+      "n": "natural logarithm",
+      "r": "L N",
+      "d": "The power to which e must be raised to get the number. For probabilities below 1 it is negative, so −ln gives a positive loss. ln(0.665) = −0.408"
+     },
+     {
+      "s": "pᵢ",
+      "n": "probability of class i",
+      "r": "p-i",
+      "d": "The model's probability for class i after softmax. For billing, p = 0.665"
+     },
+     {
+      "s": "e",
+      "n": "Euler's number",
+      "d": "A constant, about 2.718. e^z turns any score, even a negative one, into a positive number"
+     },
+     {
+      "s": "zᵢ",
+      "n": "score of class i",
+      "r": "z-i",
+      "d": "The raw output for class i before softmax. For billing z = 2, for support z = 1 and for sales z = 0"
+     },
+     {
+      "s": "Σ",
+      "n": "summation",
+      "r": "sigma",
+      "d": "Add up e^z over all the classes: 7.389 + 2.718 + 1 = 11.107. Dividing by it makes the probabilities add to 1"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "L = loss. How wrong the prediction is. If billing is the correct class, L = 0.41",
+      "ln = natural logarithm (read as: L N). The power to which e must be raised to get the number. For probabilities below 1 it is negative, so −ln gives a positive loss. ln(0.665) = −0.408",
+      "pᵢ = probability of class i (read as: p-i). The model's probability for class i after softmax. For billing, p = 0.665",
+      "e = Euler's number. A constant, about 2.718. e^z turns any score, even a negative one, into a positive number",
+      "zᵢ = score of class i (read as: z-i). The raw output for class i before softmax. For billing z = 2, for support z = 1 and for sales z = 0",
+      "Σ = summation (read as: sigma). Add up e^z over all the classes: 7.389 + 2.718 + 1 = 11.107. Dividing by it makes the probabilities add to 1"
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Turn the scores into probabilities, then take minus the log of the correct one."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Softmax outputs always add to",
+   "o": [
+    "0",
+    "1",
+    "the score total",
+    "100"
+   ],
+   "ok": 1,
+   "why": "They are shares."
+  },
+  {
+   "q": "The correct class has probability 1. Loss?",
+   "o": [
+    "0.5",
+    "1",
+    "0",
+    "infinite"
+   ],
+   "ok": 2,
+   "why": "−ln(1) = 0."
+  },
+  {
+   "q": "Which loss suits price prediction?",
+   "o": [
+    "Accuracy",
+    "Softmax",
+    "Cross-entropy",
+    "MSE"
+   ],
+   "ok": 3,
+   "why": "It is a number."
+  }
+ ]
+}

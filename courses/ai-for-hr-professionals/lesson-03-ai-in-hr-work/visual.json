@@ -1,0 +1,445 @@
+{
+ "t": "AI in HR Work: Getting Started",
+ "sub": "Claude can prepare what a decision needs, and decisions about people stay with you.",
+ "min": 5,
+ "learn": [
+  "Connector: Tool access",
+  "Project: Files and instructions",
+  "Skill: Saved steps"
+ ],
+ "ml": [
+  "Connector",
+  "Project",
+  "Skill"
+ ],
+ "N": {
+  "b0": [
+   80,
+   160,
+   "o",
+   "Connector",
+   "yel"
+  ],
+  "b1": [
+   270,
+   160,
+   "g",
+   "Project",
+   "blue"
+  ],
+  "b2": [
+   480,
+   70,
+   "star",
+   "Skill",
+   "org"
+  ],
+  "b3": [
+   480,
+   250,
+   "heart",
+   "Your part",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b1",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Connector",
+   "p": "A connector gives Claude access to a tool your team already uses, such as Google Drive.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Access to your team's tool",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Open",
+    "Open"
+   ],
+   "src": "A connector gives Claude access to a tool your team already uses, such as Google Drive.",
+   "d": "A connector gives Claude access to a tool your team already uses, such as Google Drive.",
+   "dsrc": [
+    "A connector gives Claude access to a tool your team already uses, such as Google Drive."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "A request taken from the HR guide: Draft the first-week plan for our new Senior Data Engineer, who starts in London on Monday 21 September. The guide names three things to set up once.",
+     "src": [
+      "A request taken from the HR guide: Draft the first-week plan for our new Senior Data Engineer, who starts in London on Monday 21 September. The guide names three things to set up once."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "Cite sources. Ask Claude to cite its sources, so you can trace each point.",
+      "State assumptions. Ask it to state its assumptions, so you can see where context may be missing."
+     ],
+     "src": [
+      "Cite sources. Ask Claude to cite its sources, so you can trace each point.",
+      "State assumptions. Ask it to state its assumptions, so you can see where context may be missing."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "A prompt has four parts. Role (who the AI acts as), Task (what to produce), Context (facts it needs), Format (how the answer should look). Missing context is a common reason for weak answers.",
+      "Worked example (made up). Weak: \"Write a leave policy.\" Strong: \"You are an HR manager at a 60-person company. Draft a one-page casual leave policy. Staff are in two cities. Use short headings and plain words. List what you assumed.\"",
+      "Prepare, do not decide. Ask AI to prepare a decision: options, pros and cons, missing information. You then decide."
+     ],
+     "src": [
+      "A prompt has four parts. Role (who the AI acts as), Task (what to produce), Context (facts it needs), Format (how the answer should look). Missing context is a common reason for weak answers.",
+      "Worked example (made up). Weak: \"Write a leave policy.\" Strong: \"You are an HR manager at a 60-person company. Draft a one-page casual leave policy. Staff are in two cities. Use short headings and plain words. List what you assumed.\"",
+      "Prepare, do not decide. Ask AI to prepare a decision: options, pros and cons, missing information. You then decide."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Project",
+   "p": "A project keeps the files and instructions you reuse in one place, and each chat you start there uses them.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Files and instructions in one place",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Open"
+   ],
+   "src": "A project keeps the files and instructions you reuse in one place, and each chat you start there uses them.",
+   "d": "A project keeps the files and instructions you reuse in one place, and each chat you start there uses them.",
+   "dsrc": [
+    "A project keeps the files and instructions you reuse in one place, and each chat you start there uses them."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Reuse it. The next hire needs the same plan with different details, so save the request as a skill.",
+      "Connector examples. The Claude Academy HR tutorial lists Google Drive or Microsoft 365 for policy files, plus Gusto and BambooHR for people data. Claude uses your own permissions, so you do not upload each file."
+     ],
+     "src": [
+      "Reuse it. The next hire needs the same plan with different details, so save the request as a skill.",
+      "Connector examples. The Claude Academy HR tutorial lists Google Drive or Microsoft 365 for policy files, plus Gusto and BambooHR for people data. Claude uses your own permissions, so you do not upload each file."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Iterate, do not restart. Say what to change: \"shorter\", \"warmer\", \"remove the second paragraph\". Follow-ups usually beat a new chat.",
+      "Read before you use. AI can sound sure and be wrong. Check names, numbers, dates and claims against your own source every time.",
+      "Common mistake. Accepting the first answer."
+     ],
+     "src": [
+      "Iterate, do not restart. Say what to change: \"shorter\", \"warmer\", \"remove the second paragraph\". Follow-ups usually beat a new chat.",
+      "Read before you use. AI can sound sure and be wrong. Check names, numbers, dates and claims against your own source every time.",
+      "Common mistake. Accepting the first answer."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Skill",
+   "p": "A skill is a saved set of instructions for one task, such as your onboarding checklist.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Saved steps for one task",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "A skill is a saved set of instructions for one task, such as your onboarding checklist.",
+   "d": "A skill is a saved set of instructions for one task, such as your onboarding checklist.",
+   "dsrc": [
+    "A skill is a saved set of instructions for one task, such as your onboarding checklist."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Project instructions. The tutorial suggests telling Claude to answer only from project documents, cite the section it used, name the employee group and location, flag gaps, and not recommend decisions about individuals.",
+      "Sharing a project. On Team and Enterprise plans you can share the project with People partners. Others can open its files but not your chats, so keep pay, health and performance details about individuals out of the files."
+     ],
+     "src": [
+      "Project instructions. The tutorial suggests telling Claude to answer only from project documents, cite the section it used, name the employee group and location, flag gaps, and not recommend decisions about individuals.",
+      "Sharing a project. On Team and Enterprise plans you can share the project with People partners. Others can open its files but not your chats, so keep pay, health and performance details about individuals out of the files."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Method: your task list in four steps. 1) Write every HR task you did last month. 2) Mark each as draft, summarise, check or decision. 3) Order the first three by how easy they are to judge. 4) For each, write what AI prepares and what you decide.",
+      "Worked example (made up). Task: first-week plan for a new analyst. AI prepares: a day-by-day draft from our template, with a list of assumptions. You decide: the manager, the start date and any exceptions."
+     ],
+     "src": [
+      "Method: your task list in four steps. 1) Write every HR task you did last month. 2) Mark each as draft, summarise, check or decision. 3) Order the first three by how easy they are to judge. 4) For each, write what AI prepares and what you decide.",
+      "Worked example (made up). Task: first-week plan for a new analyst. AI prepares: a day-by-day draft from our template, with a list of assumptions. You decide: the manager, the start date and any exceptions."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: List the HR tasks AI could help with, and put them in the order you would try them. For each task, write what AI would prepare and what stays your decision.",
+     "src": [
+      "Your turn: List the HR tasks AI could help with, and put them in the order you would try them. For each task, write what AI would prepare and what stays your decision."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: Claude can prepare what a decision needs, and decisions about people stay with you.",
+     "src": [
+      "Hint if stuck: Claude can prepare what a decision needs, and decisions about people stay with you."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Your part",
+   "p": "Decisions about people stay with you.",
+   "on": [
+    "b1",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Decisions about people",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "Decisions about people stay with you.",
+   "d": "Decisions about people stay with you.",
+   "dsrc": [
+    "Decisions about people stay with you."
+   ],
+   "pk": [
+    "b1",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Admins decide. On Team and Enterprise plans admins control which connectors and plugins members can add, and can turn off skills or sharing. The first task needs only project files, so you can start while you wait.",
+      "Review in order. The tutorial checks a plan in this order: cited files match on dates, names and systems; the right location's leave addendum was used; compare with an earlier hire's plan; ask the manager about each \"to confirm\" item."
+     ],
+     "src": [
+      "Admins decide. On Team and Enterprise plans admins control which connectors and plugins members can add, and can turn off skills or sharing. The first task needs only project files, so you can start while you wait.",
+      "Review in order. The tutorial checks a plan in this order: cited files match on dates, names and systems; the right location's leave addendum was used; compare with an earlier hire's plan; ask the manager about each \"to confirm\" item."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Common mistake. Starting with a task you have never done. You cannot judge the result, so you cannot tell a good draft from a confident wrong one.",
+      "Self-check. Ask yourself: \"Which line in this plan came from my files, and which did the AI add?\" If you cannot tell, ask it to cite."
+     ],
+     "src": [
+      "Common mistake. Starting with a task you have never done. You cannot judge the result, so you cannot tell a good draft from a confident wrong one.",
+      "Self-check. Ask yourself: \"Which line in this plan came from my files, and which did the AI add?\" If you cannot tell, ask it to cite."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "Every task on the list is a task you really do",
+      "For each task, you wrote what AI would prepare",
+      "Decisions about people stay with you."
+     ],
+     "src": [
+      "Every task on the list is a task you really do",
+      "For each task, you wrote what AI would prepare",
+      "Decisions about people stay with you."
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: your list of HR tasks.",
+     "src": [
+      "Keep in your work kit: your list of HR tasks."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Which one keeps the files and instructions you reuse in one place?",
+   "o": [
+    "A connector.",
+    "A project.",
+    "A skill."
+   ],
+   "ok": 1,
+   "why": "A project keeps the files and instructions you reuse in one place, and each chat you start there uses them."
+  },
+  {
+   "q": "Who keeps decisions about people?",
+   "o": [
+    "The AI alone",
+    "The connector",
+    "You do"
+   ],
+   "ok": 2,
+   "why": "Decisions about people stay with you."
+  },
+  {
+   "q": "Which part of a prompt gives the AI the facts it needs?",
+   "o": [
+    "Context",
+    "Format",
+    "Role"
+   ],
+   "ok": 0,
+   "why": "Missing context is a common reason for weak answers."
+  }
+ ],
+ "sk": {
+  "tpl": "pyramid",
+  "N": [
+   [
+    "Connector",
+    "yel",
+    ""
+   ],
+   [
+    "Project",
+    "blue",
+    ""
+   ],
+   [
+    "Skill",
+    "org",
+    "Saved steps for one task"
+   ],
+   [
+    "Your part",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Access to your team's tool",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Files and instructions in one place",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Saved steps for one task",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     3
+    ],
+    "pk": [
+     1,
+     3
+    ],
+    "tag": [
+     3,
+     "Decisions about people",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

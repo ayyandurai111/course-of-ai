@@ -1,0 +1,555 @@
+{
+  "t": "When NOT to use RAG",
+  "sub": "RAG is powerful, but it is extra work. Pick the simplest tool that works.",
+  "min": 7,
+  "ml": [
+    "Setup",
+    "Cost",
+    "Best for"
+  ],
+  "N": {
+    "q": [
+      80,
+      158,
+      "q",
+      "Question",
+      "blue"
+    ],
+    "p": [
+      330,
+      50,
+      "p",
+      "Paste it in",
+      "yel"
+    ],
+    "o": [
+      330,
+      158,
+      "g",
+      "Database",
+      "org"
+    ],
+    "g": [
+      330,
+      266,
+      "r",
+      "RAG",
+      "pur"
+    ],
+    "a": [
+      525,
+      158,
+      "a",
+      "Answer",
+      "acc2"
+    ]
+  },
+  "E": {
+    "qp": [
+      "q",
+      "p"
+    ],
+    "qo": [
+      "q",
+      "o"
+    ],
+    "qg": [
+      "q",
+      "g"
+    ],
+    "pa": [
+      "p",
+      "a"
+    ],
+    "oa": [
+      "o",
+      "a"
+    ],
+    "ga": [
+      "g",
+      "a"
+    ]
+  },
+  "S": [
+    {
+      "t": "Not every question needs RAG",
+      "p": "RAG means building a pipeline: load, split, embed, store, search. That is real work. First ask: is there something simpler?",
+      "on": [
+        "q"
+      ],
+      "ed": [],
+      "bub": [
+        "q",
+        "Which tool fits?"
+      ],
+      "m": [
+        "—",
+        "—",
+        "—"
+      ],
+      "src": "The documents are tiny",
+      "d": "Before you build RAG, ask whether something simpler will do. There are clear cases where RAG is the wrong tool.",
+      "dsrc": [
+        "When not to use RAG"
+      ],
+      "deep": [
+        {
+          "h": "The first example",
+          "p": "A team builds a helper for their shop. A customer asks how many days to return a tent. The model answers 30 days. The real rule says 60 days.",
+          "src": [
+            "A team builds a helper for their shop.",
+            "The real rule says 60 days."
+          ]
+        },
+        {
+          "h": "Why it guessed",
+          "p": "The model was not lying. It only knows what it read during training, it never read this shop's rules, and so it guessed.",
+          "src": [
+            "The model was not lying. It only knows what it read during training, it never read this shop's rules, and so it guessed."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "A small document? Paste it in",
+      "p": "A tiny document fits inside the model’s context. Put it straight in the prompt. No pipeline needed.",
+      "on": [
+        "q",
+        "p"
+      ],
+      "ed": [
+        "qp"
+      ],
+      "pk": [
+        "q",
+        "p"
+      ],
+      "bub": [
+        "p",
+        "“Summarise this short memo”",
+        "good"
+      ],
+      "m": [
+        "None",
+        "Very low",
+        "Small docs"
+      ],
+      "src": "Just paste them all into the prompt",
+      "d": "If the documents are tiny, just paste them all into the prompt. That is what the first example does.",
+      "dsrc": [
+        "The documents are tiny. Just paste them all into the prompt. That is what the first example does."
+      ],
+      "deep": [
+        {
+          "h": "The experiment: ask twice",
+          "p": "The test is simple. Ask the same question twice. The first time, send only the question. The second time, paste the whole document in front of it.",
+          "code": "question = \"How many days do I have to return an item?\"\n\nanswer_1 = ask(question)                                   # no document\nanswer_2 = ask(f\"Document:\\n{policy_text}\\n\\nQuestion: {question}\")   # whole document",
+          "li": [
+            "First: no document. The model does not know your policy. It will either say so, or invent a likely answer.",
+            "Second: the whole document pasted in. The model can read the real text and quote it."
+          ]
+        },
+        {
+          "h": "What to watch",
+          "p": "Compare the two answers carefully. Is the first answer sure of itself even though the model never saw your policy? That confident guess is the real danger of using a model alone. Is the second answer correct, and does it match the document word for word?",
+          "after": "If the document fits in the prompt, this is often all you need. It is simpler than any RAG system, has fewer parts that can break, and cannot miss a relevant page, because the model sees everything."
+        }
+      ]
+    },
+    {
+      "t": "Summary from the prompt",
+      "p": "Summary from the prompt reaches the user.",
+      "on": [
+        "p",
+        "a"
+      ],
+      "ed": [
+        "pa"
+      ],
+      "pk": [
+        "p",
+        "a"
+      ],
+      "bub": [
+        "a",
+        "Summary from the prompt",
+        "good"
+      ],
+      "m": [
+        "None",
+        "Very low",
+        "Small docs"
+      ],
+      "src": "Just paste them all into the prompt",
+      "d": "If the question needs the whole document, such as a summary, retrieved pieces miss the rest. Use the full text in the prompt instead.",
+      "dsrc": [
+        "Retrieved pieces miss the rest."
+      ],
+      "deep": [
+        {
+          "h": "Pasting is the answer for small files",
+          "p": "Pasting works for one small file. You need no search and no pipeline.",
+          "src": [
+            "Pasting works for one small file."
+          ]
+        },
+        {
+          "h": "Try it",
+          "p": "Ask a question the document does not answer, for example about kayaks. See what the model does with the document in front of it.",
+          "src": [
+            "Ask a question the document does not answer"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Changes every second? Ask a database",
+      "p": "Stock prices change every second. Indexed documents go stale. A database gives the fresh number.",
+      "on": [
+        "q",
+        "o"
+      ],
+      "ed": [
+        "qo"
+      ],
+      "pk": [
+        "q",
+        "o"
+      ],
+      "bub": [
+        "o",
+        "“Stock price right now?”",
+        "good"
+      ],
+      "m": [
+        "Small",
+        "Low",
+        "Live data"
+      ],
+      "src": "The data changes every second",
+      "d": "If the data changes every second, like stock prices, ask a database instead.",
+      "dsrc": [
+        "The data changes every second, like stock prices. Ask a database instead."
+      ],
+      "deep": [
+        {
+          "h": "The data changes every second",
+          "p": "Think of stock prices. Do not put such data in a document pile. Ask a database instead.",
+          "src": [
+            "The data changes every second, like stock prices. Ask a database instead."
+          ]
+        },
+        {
+          "h": "What goes wrong with indexed documents",
+          "p": "Indexed documents go stale. A database gives the fresh number.",
+          "src": [
+            "The data changes every second"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Fresh value",
+      "p": "Fresh value reaches the user.",
+      "on": [
+        "o",
+        "a"
+      ],
+      "ed": [
+        "oa"
+      ],
+      "pk": [
+        "o",
+        "a"
+      ],
+      "bub": [
+        "a",
+        "Fresh value",
+        "good"
+      ],
+      "m": [
+        "Small",
+        "Low",
+        "Live data"
+      ],
+      "src": "The data changes every second",
+      "d": "For data like that, the right tool is a database, not a pile of searched documents.",
+      "dsrc": [
+        "The data changes every second, like stock prices. Ask a database instead."
+      ],
+      "deep": [
+        {
+          "h": "Ask the database, not the pile",
+          "p": "For data that changes all the time, a database gives the fresh number.",
+          "src": [
+            "Ask a database instead."
+          ]
+        },
+        {
+          "h": "Same rule, other cases",
+          "p": "Not every question needs RAG. A tiny document can be pasted. A fast-changing number comes from a database.",
+          "src": [
+            "The documents are tiny.",
+            "The data changes every second"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Big, private, changing docs? RAG",
+      "p": "A big pile of policy PDFs will never fit in a prompt, and the model has never seen them. Search them, then answer from the best pages.",
+      "on": [
+        "q",
+        "g"
+      ],
+      "ed": [
+        "qg"
+      ],
+      "pk": [
+        "q",
+        "g"
+      ],
+      "bub": [
+        "g",
+        "“What does our policy say about X?”",
+        "good"
+      ],
+      "m": [
+        "Build it",
+        "Medium",
+        "Big private docs"
+      ],
+      "src": "Retrieve**: find the right pieces",
+      "d": "RAG has three steps. Retrieve finds the right pieces of your documents. Augment puts those pieces into the prompt. Generate lets the model write the answer from them.",
+      "dsrc": [
+        "RAG has three steps. Retrieve: find the right pieces of your documents. Augment: put those pieces into the prompt. Generate: the model writes the answer from them."
+      ],
+      "deep": [
+        {
+          "h": "Retrieve, Augment, Generate",
+          "p": "RAG has three steps.",
+          "li": [
+            "Augment: put those pieces into the prompt.",
+            "Generate: the model writes the answer from them."
+          ],
+          "src": [
+            "RAG has three steps.",
+            "find the right pieces of your documents.",
+            "put those pieces into the prompt.",
+            "the model writes the answer from them."
+          ]
+        },
+        {
+          "h": "The one-line idea",
+          "p": "RAG gives the model the right pages at question time.",
+          "src": [
+            "RAG gives the model the right pages at question time."
+          ]
+        },
+        {
+          "h": "The open-book exam",
+          "p": "The model is the student.",
+          "li": [
+            "Retrieve is finding the right page in the book.",
+            "Augment is putting that page on the desk next to the question.",
+            "Generate is writing the answer while looking at the page."
+          ],
+          "src": [
+            "The model is the student.",
+            "Retrieve** is finding the right page in the book.",
+            "Augment** is putting that page on the desk next to the question.",
+            "Generate** is writing the answer while looking at the page."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Answer from the pages",
+      "p": "Answer from the pages reaches the user.",
+      "on": [
+        "g",
+        "a"
+      ],
+      "ed": [
+        "ga"
+      ],
+      "pk": [
+        "g",
+        "a"
+      ],
+      "bub": [
+        "a",
+        "Answer from the pages",
+        "good"
+      ],
+      "m": [
+        "Build it",
+        "Medium",
+        "Big private docs"
+      ],
+      "src": "Retrieve**: find the right pieces",
+      "d": "RAG gives the model the right pages at question time. Think of an open-book exam: the model is the student, and it writes the answer while looking at the page.",
+      "dsrc": [
+        "RAG gives the model the right pages at question time.",
+        "Think of an open-book exam. The model is the student."
+      ],
+      "deep": [
+        {
+          "h": "Retrieval needs the right pages",
+          "p": "A student who cannot find the right page still writes a poor answer. This is the main weak point of RAG: the answer is only as good as the pages that were found.",
+          "src": [
+            "A student who cannot find the right page still writes a poor answer.",
+            "the answer is only as good as the pages that were found."
+          ]
+        },
+        {
+          "h": "Try the hard case",
+          "p": "Now ask a long question that needs facts from two different documents, for example a return policy and a shipping policy. If you paste in only one file, the question cannot be answered, and if you paste in everything, the prompt grows with every file you add.",
+          "after": "With a thousand documents, pasting is impossible: they do not fit, the cost of every call grows, and the model reads worse in a very long prompt. That is the problem that retrieval solves: find only the few pieces that matter for this question, and paste in just those."
+        }
+      ]
+    },
+    {
+      "t": "The rule of thumb",
+      "p": "Small → paste it. Changing every second → ask a database. Big and private → RAG. Choose the simplest one that answers correctly. Want a new skill or style? That is fine-tuning, not RAG.",
+      "on": [
+        "p",
+        "o",
+        "g",
+        "a"
+      ],
+      "ed": [
+        "pa",
+        "oa",
+        "ga"
+      ],
+      "bub": [
+        "a",
+        "Simplest tool that works"
+      ],
+      "m": [
+        "Pick small",
+        "Pick cheap",
+        "Pick right"
+      ],
+      "src": "The documents are tiny",
+      "d": "RAG does not teach the model a new skill, and it does not make the model always right, because the model can still misread a page. The answer is only as good as the pages that were found.",
+      "dsrc": [
+        "RAG does not teach the model a new skill. It does not make the model always right, because the model can still misread a page.",
+        "the answer is only as good as the pages that were found"
+      ],
+      "deep": [
+        {
+          "h": "When not to use RAG",
+          "li": [
+            "The documents are tiny. Paste them all into the prompt.",
+            "The question needs the whole document, like summarise this. Retrieved pieces miss the rest.",
+            "You want the model to learn a skill or a style. That is fine-tuning (more training), not RAG.",
+            "The data changes every second. Ask a database instead."
+          ],
+          "src": [
+            "The documents are tiny.",
+            "Retrieved pieces miss the rest.",
+            "That is fine-tuning (more training), not RAG.",
+            "Ask a database instead."
+          ]
+        },
+        {
+          "h": "What RAG does not do",
+          "li": [
+            "It does not remove the need to check."
+          ],
+          "src": [
+            "RAG does not teach the model a new skill.",
+            "because the model can still misread a page.",
+            "it does not remove the need to check"
+          ]
+        },
+        {
+          "h": "Code that is imported, and commands that are run",
+          "p": "Keep two kinds of files apart from the start. Library files hold functions that other files import: loading, chunking, searching. Command files are small programs that you run: ingest the documents, ask a question, run the tests. A command file should contain almost no logic. It reads arguments and calls the library.",
+          "after": "The payoff comes later. When you want a web page, a scheduled job and a test to all use the same search, they import the same library function, and you fix a bug in one place."
+        }
+      ]
+    }
+  ],
+  "learn": [
+    "What RAG costs you to build",
+    "Three tools: paste, database, RAG",
+    "How to pick the simplest one"
+  ],
+  "Q": [
+    {
+      "q": "“Summarise this short memo.”",
+      "o": [
+        "Paste it in",
+        "Database",
+        "Build RAG"
+      ],
+      "ok": 0,
+      "why": "Right. It fits in the prompt. No pipeline needed."
+    },
+    {
+      "q": "“What is this stock price right now?”",
+      "o": [
+        "Paste it in",
+        "Database",
+        "Build RAG"
+      ],
+      "ok": 1,
+      "why": "Right. Data that changes every second belongs in a database."
+    },
+    {
+      "q": "“Answer from our big pile of policy PDFs.”",
+      "o": [
+        "Paste it in",
+        "Database",
+        "Build RAG"
+      ],
+      "ok": 2,
+      "why": "Right. Too big for a prompt and private to you."
+    },
+    {
+      "q": "You want the model to learn a writing style. What fits?",
+      "o": [
+        "Build RAG",
+        "Fine-tuning",
+        "Paste it in"
+      ],
+      "ok": 1,
+      "why": "Right. Learning a style is fine-tuning, not RAG."
+    },
+    {
+      "q": "What is the main weak point of RAG?",
+      "o": [
+        "It teaches a new skill",
+        "It always costs nothing",
+        "The answer is only as good as the pages that were found"
+      ],
+      "ok": 2,
+      "why": "Right. A student who cannot find the right page still writes a poor answer."
+    }
+  ],
+  "terms": [
+    {
+      "w": "Retrieve",
+      "d": "Find the right pieces of your documents.",
+      "src": "Retrieve: find the right pieces of your documents."
+    },
+    {
+      "w": "Augment",
+      "d": "Put those pieces into the prompt.",
+      "src": "Augment: put those pieces into the prompt."
+    },
+    {
+      "w": "Generate",
+      "d": "The model writes the answer from the pieces.",
+      "src": "Generate: the model writes the answer from them."
+    },
+    {
+      "w": "Fine-tuning",
+      "d": "More training, to teach a model a skill or a style. It is not RAG.",
+      "src": "That is fine-tuning (more training), not RAG."
+    }
+  ]
+}

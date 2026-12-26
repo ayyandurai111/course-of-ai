@@ -1,0 +1,709 @@
+{
+ "t": "Backpropagation (Autograd)",
+ "sub": "Finding how each weight affects the loss",
+ "min": 15,
+ "learn": [
+  "Derivative",
+  "Chain rule",
+  "Autograd"
+ ],
+ "ml": [
+  "Gradient w2",
+  "Gradient w1",
+  "Loss"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "d",
+   "Network",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "q",
+   "Slope",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "r",
+   "Chain",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "a",
+   "Backward",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "m",
+   "Autograd",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "star",
+   "Used",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "The question",
+   "p": "To improve a network we must know how the loss changes when each weight changes.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Forward: loss = 16",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "To improve a network we must know how the loss changes when each weight changes.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "x = 1",
+     "h = 2",
+     "ŷ = 6",
+     "loss = 16"
+    ]
+   },
+   "deep": [
+    {
+     "h": "The question",
+     "p": "To improve a network we must know how the loss changes when each weight changes. Our tiny network has input x = 1, a hidden value h = w₁ × x and an output ŷ = w₂ × h. With w₁ = 2, w₂ = 3 and actual value y = 10, the loss is (ŷ − y)²."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "A derivative",
+   "p": "A derivative says how much the output changes for a very small change of the input.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "The slope gives direction",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A derivative says how much the output changes for a very small change of the input.",
+   "viz": {
+    "k": "scatter",
+    "xl": "prediction ŷ",
+    "yl": "loss",
+    "x": [
+     4,
+     12
+    ],
+    "y": [
+     0,
+     40
+    ],
+    "pts": [
+     [
+      6,
+      16
+     ]
+    ],
+    "lines": [
+     {
+      "p": [
+       [
+        4.0,
+        36.0
+       ],
+       [
+        4.5,
+        30.25
+       ],
+       [
+        5.0,
+        25.0
+       ],
+       [
+        5.5,
+        20.25
+       ],
+       [
+        6.0,
+        16.0
+       ],
+       [
+        6.5,
+        12.25
+       ],
+       [
+        7.0,
+        9.0
+       ],
+       [
+        7.5,
+        6.25
+       ],
+       [
+        8.0,
+        4.0
+       ],
+       [
+        8.5,
+        2.25
+       ],
+       [
+        9.0,
+        1.0
+       ],
+       [
+        9.5,
+        0.25
+       ],
+       [
+        10.0,
+        0.0
+       ],
+       [
+        10.5,
+        0.25
+       ],
+       [
+        11.0,
+        1.0
+       ],
+       [
+        11.5,
+        2.25
+       ],
+       [
+        12.0,
+        4.0
+       ]
+      ],
+      "c": "pred"
+     }
+    ],
+    "note": "At 6 the slope is −8"
+   },
+   "deep": [
+    {
+     "h": "A derivative",
+     "p": "A derivative says how much the output changes for a very small change of the input. If the derivative of the loss with respect to a weight is negative, increasing the weight lowers the loss."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "The chain rule",
+   "p": "When one quantity affects another through steps, we multiply the slopes of the steps.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Multiply along the path",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "When one quantity affects another through steps, we multiply the slopes of the steps.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "loss depends on ŷ",
+     "ŷ depends on h",
+     "h depends on w₁",
+     "multiply slopes"
+    ]
+   },
+   "deep": [
+    {
+     "h": "The chain rule",
+     "p": "When one quantity affects another through steps, we multiply the slopes of the steps. This is the chain rule."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "Backward pass",
+   "p": "Backpropagation starts at the loss and moves backwards, reusing the slopes already computed.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "From loss to weights",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Backpropagation starts at the loss and moves backwards, reusing the slopes already computed.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "loss",
+     "ŷ: −8",
+     "w₂: −16",
+     "h: −24",
+     "w₁: −24"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Backward pass",
+     "p": "Backpropagation starts at the loss and moves backwards, reusing the slopes already computed. That reuse makes training large networks affordable."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Autograd",
+   "p": "Autograd records every operation in the forward pass and applies the chain rule for us when we call backward.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "PyTorch does the chain",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Autograd records every operation in the forward pass and applies the chain rule for us when we call backward.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Record",
+     "backward()",
+     "Read gradients",
+     "Clear"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Autograd",
+     "p": "Autograd records every operation in the forward pass and applies the chain rule for us when we call backward. PyTorch adds new gradients to old ones, so we clear them each step."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "Backpropagation computes the gradients in almost all neural network training.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Nearly all training",
+    ""
+   ],
+   "m": [
+    "−16",
+    "−24",
+    "16 to 8.54"
+   ],
+   "src": "Backpropagation computes the gradients in almost all neural network training.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Computes",
+      "l": [
+       "Gradients"
+      ],
+      "a": "Backpropagation",
+      "c": "yel"
+     },
+     {
+      "h": "Uses them",
+      "l": [
+       "Updates"
+      ],
+      "a": "Optimizer",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "Backpropagation computes the gradients in almost all neural network training."
+    }
+   ]
+  },
+  {
+   "t": "Forward and backward",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "−16",
+    "−24",
+    "16 to 8.54"
+   ],
+   "src": "Forward: h = 2 × 1 = 2, ŷ = 3 × 2 = 6, loss = (6 − 10)² = 16",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Slopes",
+      "cols": [
+       "step",
+       "value"
+      ],
+      "rows": [
+       [
+        "dL/dŷ",
+        -8
+       ],
+       [
+        "dL/dw₂",
+        -16
+       ],
+       [
+        "dL/dh",
+        -24
+       ],
+       [
+        "dL/dw₁",
+        -24
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Forward and backward",
+     "li": [
+      "Forward: h = 2 × 1 = 2, ŷ = 3 × 2 = 6, loss = (6 − 10)² = 16",
+      "∂L/∂ŷ = 2 × (6 − 10) = −8",
+      "∂ŷ/∂w₂ = h = 2, so ∂L/∂w₂ = −8 × 2 = −16",
+      "∂ŷ/∂h = w₂ = 3, so ∂L/∂h = −8 × 3 = −24",
+      "∂h/∂w₁ = x = 1, so ∂L/∂w₁ = −24 × 1 = −24"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Update and check",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "−16",
+    "−24",
+    "16 to 8.54"
+   ],
+   "src": "Learning rate is 0.01",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "After one step",
+      "cols": [
+       "value",
+       "before",
+       "after"
+      ],
+      "rows": [
+       [
+        "w₁",
+        "2",
+        "2.24"
+       ],
+       [
+        "w₂",
+        "3",
+        "3.16"
+       ],
+       [
+        "ŷ",
+        "6",
+        "7.08"
+       ],
+       [
+        "loss",
+        "16",
+        "8.54"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Update and check",
+     "li": [
+      "Learning rate is 0.01",
+      "w₂ = 3 − 0.01 × (−16) = 3.16",
+      "w₁ = 2 − 0.01 × (−24) = 2.24",
+      "New h = 2.24, new ŷ = 3.16 × 2.24 = 7.08",
+      "New loss = (7.08 − 10)² = 8.54 using unrounded ŷ, down from 16"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The formula",
+   "p": "Multiply the slope of every step on the path from the loss to the weight.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "One line, same steps",
+    ""
+   ],
+   "m": [
+    "−16",
+    "−24",
+    "16 to 8.54"
+   ],
+   "src": "∂L/∂w₁ = (∂L/∂ŷ) × (∂ŷ/∂h) × (∂h/∂w₁).",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "∂L/∂w₁",
+      "rhs": "(∂L/∂ŷ) × (∂ŷ/∂h) × (∂h/∂w₁)"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "∂ = partial derivative. Slope with the other values held fixed.",
+      "L = loss. 16 at the start.",
+      "ŷ = predicted value. 6.",
+      "h = hidden value. 2.",
+      "w₁ = first weight. Value 2, gradient −24.",
+      "× = multiply. −8 × 3 × 1 = −24."
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Multiply the slope of every step on the path from the loss to the weight."
+    }
+   ]
+  },
+  {
+   "t": "Formula explanation",
+   "p": "One line for each symbol, with the lesson numbers.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Open each symbol",
+    ""
+   ],
+   "m": [
+    "−16",
+    "−24",
+    "16 to 8.54"
+   ],
+   "src": "∂L/∂w₁ = gradient of the loss with respect to w₁ (read as: partial L by partial w-one).",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "∂L/∂w₁",
+      "n": "gradient of the loss with respect to w₁",
+      "r": "partial L by partial w-one",
+      "d": "How much the loss changes if w₁ changes a little. Here −24: increasing w₁ lowers the loss"
+     },
+     {
+      "s": "∂",
+      "n": "partial derivative",
+      "r": "partial",
+      "d": "A slope that changes one value and holds the others fixed. ∂L/∂ŷ = −8 means the loss falls by 8 for each unit ŷ rises"
+     },
+     {
+      "s": "L",
+      "n": "loss",
+      "d": "How wrong the prediction is. At the start L = (6 − 10)² = 16"
+     },
+     {
+      "s": "ŷ",
+      "n": "predicted value",
+      "r": "y-hat",
+      "d": "The network's output. Here ŷ = 6, while the target is 10"
+     },
+     {
+      "s": "h",
+      "n": "hidden value",
+      "d": "The value in the middle of the network. Here h = w₁ × x = 2"
+     },
+     {
+      "s": "w₁",
+      "n": "first weight",
+      "r": "w-one",
+      "d": "The weight we want the gradient of. Its value is 2 and its gradient is −24"
+     },
+     {
+      "s": "×",
+      "n": "multiply",
+      "d": "The chain rule multiplies the slopes along the path from the loss back to the weight: −8 × 3 × 1 = −24"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "∂L/∂w₁ = gradient of the loss with respect to w₁ (read as: partial L by partial w-one). How much the loss changes if w₁ changes a little. Here −24: increasing w₁ lowers the loss",
+      "∂ = partial derivative (read as: partial). A slope that changes one value and holds the others fixed. ∂L/∂ŷ = −8 means the loss falls by 8 for each unit ŷ rises",
+      "L = loss. How wrong the prediction is. At the start L = (6 − 10)² = 16",
+      "ŷ = predicted value (read as: y-hat). The network's output. Here ŷ = 6, while the target is 10",
+      "h = hidden value. The value in the middle of the network. Here h = w₁ × x = 2",
+      "w₁ = first weight (read as: w-one). The weight we want the gradient of. Its value is 2 and its gradient is −24",
+      "× = multiply. The chain rule multiplies the slopes along the path from the loss back to the weight: −8 × 3 × 1 = −24"
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Multiply the slope of every step on the path from the loss to the weight."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Which rule does backpropagation use?",
+   "o": [
+    "Sorting",
+    "Bayes rule",
+    "Chain rule",
+    "Majority vote"
+   ],
+   "ok": 2,
+   "why": "Slopes are multiplied."
+  },
+  {
+   "q": "A gradient is −16. To lower the loss, the weight should",
+   "o": [
+    "become 0",
+    "stay",
+    "fall",
+    "rise"
+   ],
+   "ok": 3,
+   "why": "Subtracting a negative raises it."
+  },
+  {
+   "q": "Why clear gradients each step?",
+   "o": [
+    "PyTorch adds them up",
+    "To reset weights",
+    "To change the loss",
+    "To save the file"
+   ],
+   "ok": 0,
+   "why": "Old values would be added."
+  }
+ ]
+}

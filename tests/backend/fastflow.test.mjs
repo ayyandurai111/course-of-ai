@@ -47,7 +47,8 @@ const ids = new Map(); // token -> user id
 let autoAsk = true;
 const markAsked = (token) => {
   for (const r of S.db.tables.lesson_state)
-    if (r.user_id === ids.get(token) && r.phase === "explain" && !r.asked_at) r.asked_at = r.phase_at ?? new Date().toISOString();
+    if (r.user_id === ids.get(token) && r.phase === "explain" && !r.asked_at)
+      r.asked_at = r.phase_at ?? new Date().toISOString();
 };
 async function signup(
   label = "user",
@@ -62,15 +63,18 @@ async function signup(
   return { email, token, id: user.id };
 }
 async function enroll(u, course) {
-  const r = await fetch(base + "/api/account", {
-    method: "POST",
-    headers: {
-      authorization: `Bearer ${u.token}`,
-      "content-type": "application/json",
-    },
-    body: JSON.stringify({ action: "enroll", course }),
+  await enrollDb(u, course);
+}
+async function enrollDb(u, course) {
+  // The free "enroll" door is gone (access comes from a plan). A plain row stands in for any way of getting access.
+  const r = await S.db.from("enrollments").upsert({
+    user_id: u.id,
+    course_id: course,
+    status: "active",
+    source: "free",
   });
-  assert.equal(r.status, 200);
+  assert.equal(r.error, null);
+  return { status: 200 };
 }
 async function tool(key, name, args = {}) {
   const r = await fetch(base + "/mcp", {
@@ -90,8 +94,17 @@ async function tool(key, name, args = {}) {
   assert.equal(r.status, 200);
   const body = await r.json();
   assert.ok(!body.error, JSON.stringify(body.error));
-  const out = { text: body.result.content[0].text, isError: !!body.result.isError };
-  if (autoAsk && name === "open_lesson" && !out.isError && /Part 1 of 2/.test(out.text)) markAsked(key);
+  const out = {
+    text: body.result.content[0].text,
+    isError: !!body.result.isError,
+  };
+  if (
+    autoAsk &&
+    name === "open_lesson" &&
+    !out.isError &&
+    /Part 1 of 2/.test(out.text)
+  )
+    markAsked(key);
   return out;
 }
 const GOAL = "I want to build a coding agent that fixes failing tests.";
@@ -216,10 +229,7 @@ describe("paging.ts (pure)", () => {
       P.partNote(1, 3, "more_code"),
       /Part 1 of 3.*NOT everything.*part: 2/s,
     );
-    assert.match(
-      P.partNote(3, 3, "more_code"),
-      /Part 3 of 3, the last part/,
-    );
+    assert.match(P.partNote(3, 3, "more_code"), /Part 3 of 3, the last part/);
   });
 });
 
@@ -554,9 +564,7 @@ describe("the fast flow (2 calls per lesson), locks ON", () => {
       }),
     );
     await tool(u.token, "open_lesson", { course: COURSE, step: 2 });
-    accepted(
-      await tool(u.token, "get_code", { course: COURSE, lesson: 2 }),
-    );
+    accepted(await tool(u.token, "get_code", { course: COURSE, lesson: 2 }));
     accepted(
       await tool(u.token, "check_run", {
         course: COURSE,
@@ -592,7 +600,11 @@ describe("the fast flow (2 calls per lesson), locks ON", () => {
 
 describe("the size of every reply, for every lesson of every course", () => {
   test("no reply of the fast flow is longer than the limit (so no AI app cuts it)", async () => {
-    const lessons = readCourses(join(root, "courses")).flatMap(
+    // Developer courses only: the professional category has its own server (professional.test.mjs).
+    const developer = readCourses(join(root, "courses")).filter(
+      ({ course }) => course.category === "developer",
+    );
+    const lessons = developer.flatMap(
       ({ course, lessons }) =>
         lessons.map((l) => ({ course: course.id, number: l.number })),
     );

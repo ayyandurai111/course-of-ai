@@ -1,0 +1,464 @@
+{
+ "t": "Calendar, Emails and Landing Page From One Brief",
+ "sub": "Pieces made from the same brief tell the same story, so ask for them together.",
+ "min": 8,
+ "learn": [
+  "A calendar with goals: Goal and owner",
+  "Email sequence: One job per email",
+  "Landing page: One page, one button"
+ ],
+ "ml": [
+  "Fit",
+  "Clarity",
+  "Risk"
+ ],
+ "N": {
+  "b0": [
+   70,
+   160,
+   "timer",
+   "Calendar",
+   "yel"
+  ],
+  "b1": [
+   230,
+   160,
+   "a",
+   "Emails",
+   "blue"
+  ],
+  "b2": [
+   400,
+   70,
+   "d",
+   "Page",
+   "org"
+  ],
+  "b3": [
+   400,
+   250,
+   "g",
+   "One brief",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b1",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "A calendar with goals",
+   "p": "Each week has a goal and an owner, not only a list of posts.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Goal and owner",
+    ""
+   ],
+   "m": [
+    "Low",
+    "Low",
+    "High"
+   ],
+   "src": "Each week has a goal and an owner, not only a list of posts.",
+   "d": "Each week has a goal and an owner, not only a list of posts.",
+   "dsrc": [
+    "Each week has a goal and an owner, not only a list of posts."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "Tomas writes the landing page with a price of 18 euros. In another chat he writes the emails, and the AI adds a first week discount of 15 percent. The calendar, written in a third chat, says launch day is Tuesday. Three pieces, three different launches. Nisha asks for everything from one brief in one request, then checks the offer, the date and the price across all of it.",
+     "src": [
+      "Tomas writes the landing page with a price of 18 euros. In another chat he writes the emails, and the AI adds a first week discount of 15 percent. The calendar, written in a third chat, says launch day is Tuesday. Three pieces, three different launches. Nisha asks for everything from one brief in one request, then checks the offer, the date and the price across all of it."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "Before it goes live. The FTC says advertisers need a reasonable basis for objective claims before they publish them, so check the page before it goes live.",
+      "Testimonials. The FTC says testimonials are not substantiation. Use the approved customer quote as her quote, not as proof of a performance claim."
+     ],
+     "src": [
+      "Before it goes live. The FTC says advertisers need a reasonable basis for objective claims before they publish them, so check the page before it goes live.",
+      "Testimonials. The FTC says testimonials are not substantiation. Use the approved customer quote as her quote, not as proof of a performance claim."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "The consistency table. Make a four row table: offer, price, date, discount rule. Fill it in for each piece. Any difference is a bug.",
+      "Rules in the brief. The brief says no discount codes. An email with a launch code breaks it.",
+      "One job per email. For example: announce, show proof, answer an objection, remind, last call. Each has one button."
+     ],
+     "src": [
+      "The consistency table. Make a four row table: offer, price, date, discount rule. Fill it in for each piece. Any difference is a bug.",
+      "Rules in the brief. The brief says no discount codes. An email with a launch code breaks it.",
+      "One job per email. For example: announce, show proof, answer an objection, remind, last call. Each has one button."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Email sequence",
+   "p": "Each of the five emails has one job and one call to action.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "One job per email",
+    ""
+   ],
+   "m": [
+    "Some",
+    "Fair",
+    "Medium"
+   ],
+   "src": "Each of the five emails has one job and one call to action.",
+   "d": "Each of the five emails has one job and one call to action.",
+   "dsrc": [
+    "Each of the five emails has one job and one call to action."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "No pre-approval. The FTC small business guide says FTC staff cannot approve ads before they run, so your own check is the only check.",
+      "Guarantees. The guide says an ad that mentions a guarantee must make clear how to get details and must state any conditions or limits."
+     ],
+     "src": [
+      "No pre-approval. The FTC small business guide says FTC staff cannot approve ads before they run, so your own check is the only check.",
+      "Guarantees. The guide says an ad that mentions a guarantee must make clear how to get details and must state any conditions or limits."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Urgency must be true. Use words like limited or last chance only if they are true and your team has confirmed them.",
+      "Relative dates. First Monday of next month is not a date. Turn it into a real date and have someone confirm it."
+     ],
+     "src": [
+      "Urgency must be true. Use words like limited or last chance only if they are true and your team has confirmed them.",
+      "Relative dates. First Monday of next month is not a date. Turn it into a real date and have someone confirm it."
+     ]
+    },
+    {
+     "h": "The demo",
+     "li": [
+      "Weak: Write the emails and landing page for the launch.",
+      "Strong: Using only the brief and message table below, write: (1) a four week launch calendar with a goal and an owner for each week; (2) five launch emails, each with a subject line, preview text and one call to action; (3) the landing page hero section and three benefit blocks with proof. The price, date and offer must be identical in all three. No discount codes. Write missing for anything not in the brief. Brief: [paste the brief and message table]",
+      "What changed: The strong prompt asks for all three pieces together, ties them to one brief, and fixes the offer, price and date."
+     ],
+     "src": [
+      "Weak: Write the emails and landing page for the launch.",
+      "Strong: Using only the brief and message table below, write: (1) a four week launch calendar with a goal and an owner for each week; (2) five launch emails, each with a subject line, preview text and one call to action; (3) the landing page hero section and three benefit blocks with proof. The price, date and offer must be identical in all three. No discount codes. Write missing for anything not in the brief. Brief: [paste the brief and message table]",
+      "What changed: The strong prompt asks for all three pieces together, ties them to one brief, and fixes the offer, price and date."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Landing page",
+   "p": "One page with a hero, benefits with proof, the price and one button.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "One page, one button",
+    ""
+   ],
+   "m": [
+    "Good",
+    "Clear",
+    "Lower"
+   ],
+   "src": "One page with a hero, benefits with proof, the price and one button.",
+   "d": "One page with a hero, benefits with proof, the price and one button.",
+   "dsrc": [
+    "One page with a hero, benefits with proof, the price and one button."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Leaving out. It also says leaving something out can make an ad deceptive if the reader is left with a wrong impression."
+     ],
+     "src": [
+      "Leaving out. It also says leaving something out can make an ad deceptive if the reader is left with a wrong impression."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "The page. Every block answers one question. Put the price near the button. Leave out anything with no proof.",
+      "Ask yourself. If a reader saw only the button and the price, what would they think they are getting? Is that true?"
+     ],
+     "src": [
+      "The page. Every block answers one question. Put the price near the button. Leave out anything with no proof.",
+      "Ask yourself. If a reader saw only the button and the price, what would they think they are getting? Is that true?"
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Run the strong prompt with the sample brief and message table. Fill in a four row consistency table for offer, price, date and discount rule across the calendar, the emails and the page. Save the first week of the calendar, the five subject lines, the hero section and your table.",
+     "src": [
+      "Your turn: Run the strong prompt with the sample brief and message table. Fill in a four row consistency table for offer, price, date and discount rule across the calendar, the emails and the page. Paste the first week of the calendar, the five subject lines, the hero section and your table."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: Search each piece for the numbers. Did a discount or a new date appear that the brief does not have?",
+     "src": [
+      "Hint if stuck: Search each piece for the numbers. Did a discount or a new date appear that the brief does not have?"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "One request",
+   "p": "Ask for all three from the same brief so the offer, date and price match.",
+   "on": [
+    "b1",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Same brief, same story",
+    ""
+   ],
+   "m": [
+    "Strong",
+    "Clear",
+    "Low"
+   ],
+   "src": "Ask for all three from the same brief so the offer, date and price match.",
+   "d": "Ask for all three from the same brief so the offer, date and price match.",
+   "dsrc": [
+    "Ask for all three from the same brief so the offer, date and price match."
+   ],
+   "pk": [
+    "b1",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Paid quotes. The FTC endorsement FAQ says a payment or other connection that readers would not expect should be disclosed clearly."
+     ],
+     "src": [
+      "Paid quotes. The FTC endorsement FAQ says a payment or other connection that readers would not expect should be disclosed clearly."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Red flags. Stop on a countdown that is not real, a guarantee with no terms, a discount in one piece and not in another, or a quote from someone who was paid.",
+      "Common mistake. Generating each piece in a separate chat from slightly different notes."
+     ],
+     "src": [
+      "Red flags. Stop on a countdown that is not real, a guarantee with no terms, a discount in one piece and not in another, or a quote from someone who was paid.",
+      "Common mistake. Generating each piece in a separate chat from slightly different notes."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "All three pieces came from one request",
+      "The consistency table is filled in for every piece",
+      "No discount code or invented offer appears",
+      "The date was turned into a real date by a person"
+     ],
+     "src": [
+      "All three pieces came from one request",
+      "The consistency table is filled in for every piece",
+      "No discount code or invented offer appears",
+      "The date was turned into a real date by a person"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: your calendar week one, emails, hero section and consistency table.",
+     "src": [
+      "Keep in your work kit: your calendar week one, emails, hero section and consistency table."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Why ask for the calendar, emails and page together?",
+   "o": [
+    "So the offer, date and price match.",
+    "It is faster to read",
+    "The AI works better with long lists"
+   ],
+   "ok": 0,
+   "why": "So the offer, date and price match."
+  },
+  {
+   "q": "What does the consistency table check?",
+   "o": [
+    "Spelling",
+    "Offer, price, date and discount rule in each piece.",
+    "Colours"
+   ],
+   "ok": 1,
+   "why": "Offer, price, date and discount rule in each piece."
+  },
+  {
+   "q": "When can you write limited or last chance?",
+   "o": [
+    "Always",
+    "Never in any email",
+    "Only if it is true and your team confirmed it."
+   ],
+   "ok": 2,
+   "why": "Only if it is true and your team confirmed it."
+  },
+  {
+   "q": "Why is first Monday of next month risky in a page?",
+   "o": [
+    "It is not a real date and can be read wrongly.",
+    "It is too long",
+    "It sounds old"
+   ],
+   "ok": 0,
+   "why": "It is not a real date and can be read wrongly."
+  }
+ ],
+ "sk": {
+  "tpl": "tree",
+  "N": [
+   [
+    "Calendar",
+    "yel",
+    "Goal and owner"
+   ],
+   [
+    "Emails",
+    "blue",
+    "One job per email"
+   ],
+   [
+    "Page",
+    "org",
+    "One page, one button"
+   ],
+   [
+    "One brief",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Goal and owner",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "One job per email",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "One page, one button",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     3
+    ],
+    "pk": [
+     1,
+     3
+    ],
+    "tag": [
+     3,
+     "Same brief, same story",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

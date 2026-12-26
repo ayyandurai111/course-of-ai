@@ -1,0 +1,12 @@
+SAMPLE WORKBOOK TABLE (made up, amounts in rupees). Paste at A1: department, account, budget, actual
+Sales,Travel,120000,168000
+Sales,Software,80000,76000
+Sales,Marketing,200000,214000
+Ops,Travel,60000,52000
+Ops,Software,45000,49000
+Ops,Outsourcing,90000,151000
+HR,Recruitment,40000,0
+HR,Training,30000,27000
+Admin,Supplies,25000,31000
+Admin,Events,0,18000
+TOTAL (typed by hand),,,800000

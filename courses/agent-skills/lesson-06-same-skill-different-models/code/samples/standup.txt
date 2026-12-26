@@ -1,0 +1,11 @@
+Priya: Morning. First thing, the login bug. Marco, did you look at it?
+Marco: Yes. It is the cookie setting. I will push a fix today.
+Priya: Good. Then let us decide about the old report page. Do we remove it?
+Jun: I say remove it. Nobody uses it.
+Priya: Agreed, we remove it in this release.
+Marco: Should we also move to the new payment provider? We should probably look into it.
+Priya: Maybe later. Jun, can you send the pricing table to the design team by Friday?
+Jun: Sure, Friday.
+Priya: And someone needs to update the help page. Anyone?
+Marco: Not me this week.
+Priya: OK. One more question: who talks to the customer about the delay? Nobody answered that yet.

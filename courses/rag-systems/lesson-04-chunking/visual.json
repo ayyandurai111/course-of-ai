@@ -1,0 +1,338 @@
+{
+  "t": "Chunking",
+  "sub": "One chunk, one idea.",
+  "N": {
+    "0": [
+      90,
+      160,
+      "d",
+      "Document",
+      "blue"
+    ],
+    "1": [
+      270,
+      160,
+      "o",
+      "Cutter",
+      "yel"
+    ],
+    "2": [
+      470,
+      70,
+      "p",
+      "Chunks",
+      "org"
+    ],
+    "3": [
+      470,
+      250,
+      "r",
+      "Search",
+      "pur"
+    ]
+  },
+  "E": {
+    "12": [
+      "1",
+      "2"
+    ],
+    "23": [
+      "2",
+      "3"
+    ],
+    "01": [
+      "0",
+      "1"
+    ]
+  },
+  "S": [
+    {
+      "t": "One huge block",
+      "p": "Shoes, tents and shipping are all together. A search gets too much noise.",
+      "on": [
+        "0",
+        "0"
+      ],
+      "ed": [],
+      "pk": [
+        "0",
+        "0"
+      ],
+      "bub": [
+        "0",
+        "Whole policy",
+        "bad"
+      ],
+      "m": [
+        "1",
+        "Huge",
+        "High"
+      ],
+      "src": "indexes a long policy as one block",
+      "d": "A team indexes a long policy as one block. A question about shoes finds the block, but the block also holds tents, gift cards and shipping. The model gets too much noise.",
+      "dsrc": [
+        "A question about shoes finds the block, but the block also holds tents, gift cards and shipping. The model gets too much noise."
+      ],
+      "deep": [
+        {
+          "h": "What a chunk is",
+          "p": "So we cut documents into small pieces called chunks. One chunk should hold one idea.",
+          "src": [
+            "So we cut documents into small pieces called **chunks**.",
+            "One chunk should hold one idea."
+          ]
+        },
+        {
+          "h": "How we count",
+          "p": "We count characters, not tokens, to keep it simple. At the time of writing, about 4 characters is 1 token in English.",
+          "src": [
+            "We count characters, not tokens, to keep it simple."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Cut it",
+      "p": "Cut by size with overlap, or cut at headings.",
+      "on": [
+        "0",
+        "1"
+      ],
+      "ed": [
+        "01"
+      ],
+      "pk": [
+        "0",
+        "1"
+      ],
+      "bub": [
+        "1",
+        "500 chars, 100 overlap",
+        ""
+      ],
+      "m": [
+        "1",
+        "Cutting",
+        "High"
+      ],
+      "src": "Cut every 500 characters",
+      "d": "There are two ways to cut. Fixed size with overlap cuts every 500 characters. By heading cuts at the headings of a Markdown file.",
+      "dsrc": [
+        "Cut every 500 characters.",
+        "Cut at the headings of a Markdown file."
+      ],
+      "deep": [
+        {
+          "h": "Two ways to cut",
+          "li": [
+            "Fixed size with overlap: cut every 500 characters. Each piece repeats the last 100 characters of the one before.",
+            "By heading: cut at the headings of a Markdown file. A section stays together, and the heading is added to the chunk text."
+          ],
+          "src": [
+            "Cut every 500 characters. Each piece repeats the last 100 characters of the one before.",
+            "Cut at the headings of a Markdown file. A section stays together, and the heading is added to the chunk text."
+          ]
+        },
+        {
+          "h": "When each way works",
+          "p": "Fixed size works on any text. Heading cuts work only when your files have headings.",
+          "src": [
+            "Fixed size works on any text. Heading cuts work only when your files have headings."
+          ]
+        },
+        {
+          "h": "Cut and look",
+          "p": "The first cuts by size. The second cuts by heading. Compare: where does a fixed chunk start or end in the middle of a sentence?",
+          "src": [
+            "The first cuts by size. The second cuts by heading."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Small pieces",
+      "p": "Overlap stops a sentence from losing its meaning.",
+      "on": [
+        "1",
+        "2"
+      ],
+      "ed": [
+        "12"
+      ],
+      "pk": [
+        "1",
+        "2"
+      ],
+      "bub": [
+        "2",
+        "Returns | Shipping | Tents",
+        ""
+      ],
+      "m": [
+        "3",
+        "Small",
+        "Low"
+      ],
+      "src": "The overlap stops a sentence",
+      "d": "Each piece repeats the end of the one before. The overlap stops a sentence from being cut away from its meaning.",
+      "dsrc": [
+        "Each piece repeats the last 100 characters of the one before. The overlap stops a sentence from being cut away from its meaning."
+      ],
+      "deep": [
+        {
+          "h": "Why overlap helps",
+          "p": "Overlap repeats the end of one chunk at the start of the next. If an idea is cut at the border, it still appears whole in one of the two chunks.",
+          "src": [
+            "Overlap repeats the end of one chunk at the start of the next.",
+            "it still appears whole in one of the two chunks."
+          ]
+        },
+        {
+          "h": "Why headings help",
+          "p": "Cutting by heading keeps one topic together and adds the heading as context.",
+          "src": [
+            "Cutting by heading keeps one topic together and adds the heading as context."
+          ]
+        },
+        {
+          "h": "Try it: see what chunk settings do",
+          "p": "Change one setting at a time and look at the result. Here is a short text cut into pieces of 60 characters. With no overlap, sentences are cut in half:",
+          "code": "overlap 0\n  | Returns are accepted within 30 days. Items must be unused. R\n  | efunds go to the original payment method. Shipping fees are \n  | not refunded.\n\noverlap 20\n  | Returns are accepted within 30 days. Items must be unused. R\n  | ms must be unused. Refunds go to the original payment method\n  | ginal payment method. Shipping fees are not refunded.",
+          "after": "With overlap, each chunk repeats the end of the one before, so a sentence that was cut still appears whole in at least one chunk. The cost is a little more text to store and search. Real chunks are much bigger than 60 characters, usually a few hundred words, and the cut is best made at a paragraph or sentence border. A good habit: print ten random chunks and read them. If a chunk would not make sense to a person who sees only that chunk, it will not make sense to the model either."
+        }
+      ]
+    },
+    {
+      "t": "Sharper search",
+      "p": "A question now matches only the piece it needs.",
+      "on": [
+        "2",
+        "3"
+      ],
+      "ed": [
+        "23"
+      ],
+      "pk": [
+        "2",
+        "3"
+      ],
+      "bub": [
+        "3",
+        "Tents chunk found",
+        "good"
+      ],
+      "m": [
+        "3",
+        "Small",
+        "Low"
+      ],
+      "src": "One chunk should hold one idea",
+      "d": "One chunk should hold one idea: small enough to match, big enough to make sense. Then a question can match just the piece it needs.",
+      "dsrc": [
+        "One chunk, one idea: small enough to match, big enough to make sense.",
+        "One chunk should hold one idea."
+      ],
+      "deep": [
+        {
+          "h": "Too small",
+          "p": "If chunks are too small, one chunk has no meaning alone. Size 50: pieces are too small to mean anything.",
+          "src": [
+            "If chunks are too small, one chunk has no meaning alone",
+            "Size 50: pieces are too small to mean anything."
+          ]
+        },
+        {
+          "h": "Too big",
+          "p": "If chunks are too big, one chunk holds many ideas, so it matches many questions a little and none of them well. Size 5000: pieces are too big and hold many topics.",
+          "src": [
+            "so it matches many questions a little and none of them well.",
+            "Size 5000: pieces are too big and hold many topics."
+          ]
+        },
+        {
+          "h": "Choosing the size",
+          "p": "A good start for plain text is a few hundred characters with a small overlap. The best number depends on your documents, so we test it later.",
+          "src": [
+            "A good start for plain text is a few hundred characters with a small overlap.",
+            "The best number depends on your documents, so we test it later"
+          ]
+        }
+      ]
+    }
+  ],
+  "Q": [
+    {
+      "q": "What happens when chunks are too big?",
+      "o": [
+        "Many ideas mix and matches get weak",
+        "Search stops working",
+        "Sources are deleted"
+      ],
+      "ok": 0,
+      "why": "Yes. One chunk should hold one idea."
+    },
+    {
+      "q": "Why use overlap?",
+      "o": [
+        "So a sentence keeps its meaning",
+        "To save storage",
+        "To hide text"
+      ],
+      "ok": 0,
+      "why": "Right."
+    },
+    {
+      "q": "What does overlap protect?",
+      "o": [
+        "The file name",
+        "The page number",
+        "A sentence from being cut away from its meaning"
+      ],
+      "ok": 2,
+      "why": "Right. The overlap stops a sentence from being cut away from its meaning."
+    },
+    {
+      "q": "Which way of cutting needs headings in your files?",
+      "o": [
+        "Cutting by heading",
+        "Fixed size",
+        "Overlap"
+      ],
+      "ok": 0,
+      "why": "Right. Heading cuts work only when your files have headings."
+    }
+  ],
+  "min": 6,
+  "ml": [
+    "Pieces",
+    "Size",
+    "Noise"
+  ],
+  "learn": [
+    "Cut it",
+    "Small pieces",
+    "Sharper search"
+  ],
+  "terms": [
+    {
+      "w": "Chunk",
+      "d": "A small piece of a document. One chunk should hold one idea.",
+      "src": "So we cut documents into small pieces called chunks."
+    },
+    {
+      "w": "Fixed size with overlap",
+      "d": "Cut every so many characters, and repeat the end of each piece at the start of the next.",
+      "src": "Cut every 500 characters."
+    },
+    {
+      "w": "Cut by heading",
+      "d": "Cut at the headings of a Markdown file, so a section stays together.",
+      "src": "A section stays together, and the heading is added to the chunk text."
+    },
+    {
+      "w": "Overlap",
+      "d": "Repeats the end of one chunk at the start of the next, so a cut idea still appears whole in one chunk.",
+      "src": "If an idea is cut at the border, it still appears whole in one of the two chunks."
+    }
+  ]
+}

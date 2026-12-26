@@ -1,0 +1,462 @@
+{
+ "t": "A Launch Calendar Your Team Can Open",
+ "sub": "You can turn a launch plan into a shared design, but you review it privately and share it only when it is right.",
+ "min": 8,
+ "learn": [
+  "Describe it: Keep every owner and day",
+  "Private first: Review alone first",
+  "Comment to change: Comments drive changes"
+ ],
+ "ml": [
+  "Fit",
+  "Control",
+  "Risk"
+ ],
+ "N": {
+  "b0": [
+   70,
+   160,
+   "p",
+   "Describe",
+   "yel"
+  ],
+  "b1": [
+   230,
+   160,
+   "r",
+   "Private",
+   "blue"
+  ],
+  "b2": [
+   400,
+   70,
+   "g",
+   "Comment",
+   "org"
+  ],
+  "b3": [
+   400,
+   250,
+   "lock",
+   "Share",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b1",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Describe it",
+   "p": "Give the task list with owners and days, and ask for one calendar page that keeps every owner and day exactly.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Keep every owner and day",
+    ""
+   ],
+   "m": [
+    "Low",
+    "Low",
+    "High"
+   ],
+   "src": "Give the task list with owners and days, and ask for one calendar page that keeps every owner and day exactly.",
+   "d": "Give the task list with owners and days, and ask for one calendar page that keeps every owner and day exactly.",
+   "dsrc": [
+    "Give the task list with owners and days, and ask for one calendar page that keeps every owner and day exactly."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "Nisha's launch plan lives in three places, and the dates do not match. She asks the AI to lay the task list out as one calendar page. It looks tidy, but the AI moved Tomas's landing page copy from day 9 to day 8 to make the week look even. Nobody asked for that. Nisha checks the page against her own list before she shares it with anyone.",
+     "src": [
+      "Nisha's launch plan lives in three places, and the dates do not match. She asks the AI to lay the task list out as one calendar page. It looks tidy, but the AI moved Tomas's landing page copy from day 9 to day 8 to make the week look even. Nobody asked for that. Nisha checks the page against her own list before she shares it with anyone."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "Private until shared. The Claude Academy marketing guide says other people cannot open a design until you share it. You click Share, add people and give them edit access.",
+      "Comments. To ask Claude for a change, you click Comment, click the part of the design, and write what you want. Keep Send to Claude checked. If Claude does not respond, paste the comment into the chat."
+     ],
+     "src": [
+      "Private until shared. The Claude Academy marketing guide says other people cannot open a design until you share it. You click Share, add people and give them edit access.",
+      "Comments. To ask Claude for a change, you click Comment, click the part of the design, and write what you want. Keep Send to Claude checked. If Claude does not respond, paste the comment into the chat."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "A diff beats reading. Compare the AI calendar with your list line by line: task, owner, day. Tidy-ups often change dates.",
+      "Days are not dates. Day 9 is not a date. Add real dates yourself once the launch date is confirmed.",
+      "Check the order. Final approval must come after every piece is ready. In the sample, the private page check is day 23, final approval is day 25 and the launch posts are scheduled on day 27."
+     ],
+     "src": [
+      "A diff beats reading. Compare the AI calendar with your list line by line: task, owner, day. Tidy-ups often change dates.",
+      "Days are not dates. Day 9 is not a date. Add real dates yourself once the launch date is confirmed.",
+      "Check the order. Final approval must come after every piece is ready. In the sample, the private page check is day 23, final approval is day 25 and the launch posts are scheduled on day 27."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Private first",
+   "p": "A design stays private until you share it, so review it alone first.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Review alone first",
+    ""
+   ],
+   "m": [
+    "Some",
+    "Fair",
+    "Medium"
+   ],
+   "src": "A design stays private until you share it, so review it alone first.",
+   "d": "A design stays private until you share it, so review it alone first.",
+   "dsrc": [
+    "A design stays private until you share it, so review it alone first."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Admin settings. The guide says an admin can turn off features such as sharing on Team and Enterprise plans. If something is missing, ask your admin first."
+     ],
+     "src": [
+      "Admin settings. The guide says an admin can turn off features such as sharing on Team and Enterprise plans. If something is missing, ask your admin first."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Does the date make sense. If launch is day 28, a first results report on day 30 covers only two days. That is a very early read, so ask whether it should move.",
+      "Count per owner. Count the tasks each person has. One person with three tasks at key moments is a risk."
+     ],
+     "src": [
+      "Does the date make sense. If launch is day 28, a first results report on day 30 covers only two days. That is a very early read, so ask whether it should move.",
+      "Count per owner. Count the tasks each person has. One person with three tasks at key moments is a risk."
+     ]
+    },
+    {
+     "h": "The demo",
+     "li": [
+      "Weak: Make our launch calendar.",
+      "Strong: Lay out the task list below as a one page launch calendar design, grouped by week. Keep every task, owner and day exactly as written. Do not add tasks or change any day. List anything you changed. Tasks: [paste the task list]",
+      "What changed: The strong prompt says what to keep exactly, forbids changes, and asks Claude to report what it changed."
+     ],
+     "src": [
+      "Weak: Make our launch calendar.",
+      "Strong: Lay out the task list below as a one page launch calendar design, grouped by week. Keep every task, owner and day exactly as written. Do not add tasks or change any day. List anything you changed. Tasks: [paste the task list]",
+      "What changed: The strong prompt says what to keep exactly, forbids changes, and asks Claude to report what it changed."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Comment to change",
+   "p": "Teammates comment on a spot in the design and send the comment to Claude to make the change.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Comments drive changes",
+    ""
+   ],
+   "m": [
+    "Good",
+    "Good",
+    "Lower"
+   ],
+   "src": "Teammates comment on a spot in the design and send the comment to Claude to make the change.",
+   "d": "Teammates comment on a spot in the design and send the comment to Claude to make the change.",
+   "dsrc": [
+    "Teammates comment on a spot in the design and send the comment to Claude to make the change."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Who to add. The Claude Academy example shares the design with the brand lead and the growth lead for comments."
+     ],
+     "src": [
+      "Who to add. The Claude Academy example shares the design with the brand lead and the growth lead for comments."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "One change per comment. A comment with one request is easier for Claude and for your team to follow.",
+      "Worked example (made up). Your list says landing page copy, Tomas, day 9. The AI page says day 8. One line differs out of 24 lines, so you fix the one and ask why it was moved."
+     ],
+     "src": [
+      "One change per comment. A comment with one request is easier for Claude and for your team to follow.",
+      "Worked example (made up). Your list says landing page copy, Tomas, day 9. The AI page says day 8. One line differs out of 24 lines, so you fix the one and ask why it was moved."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Run the strong prompt in Claude Design if you have it. Review the private design and list every owner, day or task that does not match the sample list. If you cannot make a design, ask for a table with the same columns and check it the same way. Then write one sentence on whether the day 30 results report makes sense. Do not share anything.",
+     "src": [
+      "Your turn: Run the strong prompt in Claude Design if you have it. Review the private design and list every owner, day or task that does not match the sample list. If you cannot make a design, ask for a table with the same columns and check it the same way. Then write one sentence on whether the day 30 results report makes sense. Do not share anything."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: Check the day for each task first. Compare the number on the page with the number in the list.",
+     "src": [
+      "Hint if stuck: Check the day for each task first. Compare the number on the page with the number in the list."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Who sees it",
+   "p": "Share with named people, choose whether they can edit, and keep embargoed material out.",
+   "on": [
+    "b1",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Named people only",
+    ""
+   ],
+   "m": [
+    "Strong",
+    "Strong",
+    "Low"
+   ],
+   "src": "Share with named people, choose whether they can edit, and keep embargoed material out.",
+   "d": "Share with named people, choose whether they can edit, and keep embargoed material out.",
+   "dsrc": [
+    "Share with named people, choose whether they can edit, and keep embargoed material out."
+   ],
+   "pk": [
+    "b1",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Edit or comment. The guide says teammates can edit a design directly or leave a comment asking Claude to change it."
+     ],
+     "src": [
+      "Edit or comment. The guide says teammates can edit a design directly or leave a comment asking Claude to change it."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Ask yourself. If I shared this right now, would anyone act on a wrong date before I noticed?",
+      "Common mistake. Sharing a calendar to see what people think before checking it yourself."
+     ],
+     "src": [
+      "Ask yourself. If I shared this right now, would anyone act on a wrong date before I noticed?",
+      "Common mistake. Sharing a calendar to see what people think before checking it yourself."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "Every task, owner and day was compared with the list",
+      "Mismatches are listed",
+      "The day 30 report was questioned",
+      "Nothing was shared"
+     ],
+     "src": [
+      "Every task, owner and day was compared with the list",
+      "Mismatches are listed",
+      "The day 30 report was questioned",
+      "Nothing was shared"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: your checked calendar and your list of differences.",
+     "src": [
+      "Keep in your work kit: your checked calendar and your list of differences."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Who can open a design before you share it?",
+   "o": [
+    "Only you.",
+    "Your whole company",
+    "Anyone with the link"
+   ],
+   "ok": 0,
+   "why": "Only you."
+  },
+  {
+   "q": "What do you do if Claude does not respond to a comment?",
+   "o": [
+    "Delete the comment",
+    "Paste the comment into the chat.",
+    "Wait a week"
+   ],
+   "ok": 1,
+   "why": "Paste the comment into the chat."
+  },
+  {
+   "q": "Why is day 9 not enough on a calendar?",
+   "o": [
+    "It is too short",
+    "The AI cannot read it",
+    "It is not a real date. Add dates once the launch date is confirmed."
+   ],
+   "ok": 2,
+   "why": "It is not a real date. Add dates once the launch date is confirmed."
+  },
+  {
+   "q": "What should stay out of a design you share?",
+   "o": [
+    "Anything embargoed.",
+    "The task names",
+    "The owners"
+   ],
+   "ok": 0,
+   "why": "Anything embargoed."
+  }
+ ],
+ "sk": {
+  "tpl": "road",
+  "N": [
+   [
+    "Describe",
+    "yel",
+    "Keep every owner and day"
+   ],
+   [
+    "Private",
+    "blue",
+    "Review alone first"
+   ],
+   [
+    "Comment",
+    "org",
+    "Comments drive changes"
+   ],
+   [
+    "Share",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Keep every owner and day",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Review alone first",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Comments drive changes",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     3
+    ],
+    "pk": [
+     1,
+     3
+    ],
+    "tag": [
+     3,
+     "Named people only",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

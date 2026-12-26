@@ -1,0 +1,447 @@
+{
+ "t": "Employee Data: What Not to Share",
+ "sub": "Obtain consent before sharing someone else’s voice or data.",
+ "min": 5,
+ "learn": [
+  "Rules: Workplace policies",
+  "Human check: Important work",
+  "Consent: Someone else's data"
+ ],
+ "ml": [
+  "Rules",
+  "Human check",
+  "Consent"
+ ],
+ "N": {
+  "b0": [
+   80,
+   80,
+   "lock",
+   "Rules",
+   "yel"
+  ],
+  "b1": [
+   230,
+   220,
+   "m",
+   "Human check",
+   "blue"
+  ],
+  "b2": [
+   380,
+   80,
+   "heart",
+   "Consent",
+   "org"
+  ],
+  "b3": [
+   520,
+   220,
+   "star",
+   "Experts",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Rules",
+   "p": "Respect workplace policies and OpenAI policies.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Workplace policies first",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Open",
+    "Open"
+   ],
+   "src": "Respect workplace policies and OpenAI policies.",
+   "d": "Respect workplace policies and OpenAI policies.",
+   "dsrc": [
+    "Respect workplace policies and OpenAI policies."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "These practices come from a guide on responsible and safe use of AI. Employee files hold other people's data, so they matter in HR work.",
+     "src": [
+      "These practices come from a guide on responsible and safe use of AI. Employee files hold other people's data, so they matter in HR work."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "Minimum data. The ICO asks you to check that the AI tool collects only the minimum amount of personal information required to achieve its purpose",
+      "Shared duty. The ICO says: Both recruiters and AI providers have a responsibility for data protection compliance.",
+      "Check first. On a DPIA, the ICO says it should be carried out prior to using an AI tool, ideally at the procurement stage."
+     ],
+     "src": [
+      "Minimum data. The ICO asks you to check that the AI tool collects only the minimum amount of personal information required to achieve its purpose",
+      "Shared duty. The ICO says: Both recruiters and AI providers have a responsibility for data protection compliance.",
+      "Check first. On a DPIA, the ICO says it should be carried out prior to using an AI tool, ideally at the procurement stage."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Sort data into three levels. Safe: invented or public information. Careful: internal but not personal, such as a draft policy. Never share: names with salaries, health details, disciplinary cases, ID numbers, bank details, performance ratings tied to a person.",
+      "Replace, do not paste. Swap real details for placeholders: \"Employee A\", \"Manager B\", \"Salary band X\". Add the real details back only in your own document.",
+      "Why it matters. Employee data is personal data. Many countries regulate it, for example the EU GDPR and India's Digital Personal Data Protection Act, 2023. Ask your legal or IT team what rules and company AI tools apply to you, and check the current status yourself."
+     ],
+     "src": [
+      "Sort data into three levels. Safe: invented or public information. Careful: internal but not personal, such as a draft policy. Never share: names with salaries, health details, disciplinary cases, ID numbers, bank details, performance ratings tied to a person.",
+      "Replace, do not paste. Swap real details for placeholders: \"Employee A\", \"Manager B\", \"Salary band X\". Add the real details back only in your own document.",
+      "Why it matters. Employee data is personal data. Many countries regulate it, for example the EU GDPR and India's Digital Personal Data Protection Act, 2023. Ask your legal or IT team what rules and company AI tools apply to you, and check the current status yourself."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Human check",
+   "p": "Keep a human in the loop for important work.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "A person checks important work",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Open"
+   ],
+   "src": "Keep a human in the loop for important work.",
+   "d": "Keep a human in the loop for important work.",
+   "dsrc": [
+    "Keep a human in the loop for important work."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Six questions. The ICO lists six questions to ask before you buy an AI recruitment tool: DPIA, lawful basis, roles and contracts, bias and accuracy, transparency, and minimisation.",
+      "Sensitive data. The ICO says special category data, such as racial or health information, needs a separate legal condition in addition to the lawful basis."
+     ],
+     "src": [
+      "Six questions. The ICO lists six questions to ask before you buy an AI recruitment tool: DPIA, lawful basis, roles and contracts, bias and accuracy, transparency, and minimisation.",
+      "Sensitive data. The ICO says special category data, such as racial or health information, needs a separate legal condition in addition to the lawful basis."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Check your tool settings. Find out whether your plan uses chats for training, how long chats are stored, and whether your company approves the tool. Use only approved tools for real work.",
+      "Worked example (made up). Before: \"Ravi in Chennai, salary 9 lakh, warned twice for lateness.\" After: \"Employee A, mid-level, two lateness warnings. Draft a neutral improvement-plan outline.\"",
+      "Common mistake. Forgetting that screenshots and attachments also carry personal data."
+     ],
+     "src": [
+      "Check your tool settings. Find out whether your plan uses chats for training, how long chats are stored, and whether your company approves the tool. Use only approved tools for real work.",
+      "Worked example (made up). Before: \"Ravi in Chennai, salary 9 lakh, warned twice for lateness.\" After: \"Employee A, mid-level, two lateness warnings. Draft a neutral improvement-plan outline.\"",
+      "Common mistake. Forgetting that screenshots and attachments also carry personal data."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Consent",
+   "p": "Obtain consent before sharing someone else’s voice or data.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Consent before sharing data",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "Obtain consent before sharing someone else’s voice or data.",
+   "d": "Obtain consent before sharing someone else’s voice or data.",
+   "dsrc": [
+    "Obtain consent before sharing someone else’s voice or data."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Controller and processor. The ICO says the roles should be recorded in a contract. If the provider is a processor, give it detailed written instructions and set ways to check compliance.",
+      "Excess data. The ICO audits found some tools collected more data than needed and kept it indefinitely to build candidate databases. Ask how long the tool keeps data."
+     ],
+     "src": [
+      "Controller and processor. The ICO says the roles should be recorded in a contract. If the provider is a processor, give it detailed written instructions and set ways to check compliance.",
+      "Excess data. The ICO audits found some tools collected more data than needed and kept it indefinitely to build candidate databases. Ask how long the tool keeps data."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Method: the three-question gate. Before you paste anything, ask: 1) Could this identify a person? 2) Is this tool approved at my company? 3) Do I need the real detail for this task? If 1 is yes and 2 or 3 is no, stop.",
+      "Worked example (made up). Before: \"Meera in Pune, medical leave for two months, manager says she is slow.\" After: \"Employee C, long leave, manager concern about pace. Draft a neutral return-to-work checklist.\" Health detail and name removed."
+     ],
+     "src": [
+      "Method: the three-question gate. Before you paste anything, ask: 1) Could this identify a person? 2) Is this tool approved at my company? 3) Do I need the real detail for this task? If 1 is yes and 2 or 3 is no, stop.",
+      "Worked example (made up). Before: \"Meera in Pune, medical leave for two months, manager says she is slow.\" After: \"Employee C, long leave, manager concern about pace. Draft a neutral return-to-work checklist.\" Health detail and name removed."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Open the made-up employee file in the sample. Remove the name, the salary and the ID. Save the cleaned file.",
+     "src": [
+      "Your turn: Open the made-up employee file in the sample. Remove the name, the salary and the ID. Paste the cleaned file here."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: Keep a human in the loop for important work.",
+     "src": [
+      "Hint if stuck: Keep a human in the loop for important work."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Experts",
+   "p": "Seek expert review for legal, medical, or financial advice.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Expert review for advice",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "Seek expert review for legal, medical, or financial advice.",
+   "d": "Seek expert review for legal, medical, or financial advice.",
+   "dsrc": [
+    "Seek expert review for legal, medical, or financial advice."
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "India's DPDP Act. India's official PIB backgrounder says consent must be clear and informed, can be withdrawn at any time, and the notice must state the purpose for which data is used. This is about India only.",
+      "Check settings and chats. OpenAI's guide says that features such as record mode may capture personal information. Get all participants' agreement before recording and follow your organization's policies."
+     ],
+     "src": [
+      "India's DPDP Act. India's official PIB backgrounder says consent must be clear and informed, can be withdrawn at any time, and the notice must state the purpose for which data is used. This is about India only.",
+      "Check settings and chats. OpenAI's guide says that features such as record mode may capture personal information. Get all participants' agreement before recording and follow your organization's policies."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Red flags. A spreadsheet with names and pay. A screenshot of an HR system. A recorded call with a worker. A tool nobody has approved. Stop on any of these.",
+      "Self-check. Ask yourself: \"Would I be comfortable if this employee read my prompt?\" If not, change it."
+     ],
+     "src": [
+      "Red flags. A spreadsheet with names and pay. A screenshot of an HR system. A recorded call with a worker. A tool nobody has approved. Stop on any of these.",
+      "Self-check. Ask yourself: \"Would I be comfortable if this employee read my prompt?\" If not, change it."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "The name is removed",
+      "The salary is removed",
+      "The ID is removed"
+     ],
+     "src": [
+      "The name is removed",
+      "The salary is removed",
+      "The ID is removed"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: your cleaned employee file.",
+     "src": [
+      "Keep in your work kit: your cleaned employee file."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Before you share someone else's data, what does the guide say to obtain?",
+   "o": [
+    "A discount.",
+    "Consent.",
+    "A new password."
+   ],
+   "ok": 1,
+   "why": "Obtain consent before sharing someone else’s voice or data."
+  },
+  {
+   "q": "What does the guide say to seek for legal advice?",
+   "o": [
+    "Expert review",
+    "A longer prompt",
+    "A faster tool"
+   ],
+   "ok": 0,
+   "why": "Seek expert review for legal, medical, or financial advice."
+  },
+  {
+   "q": "What is the safest way to practise with a real case?",
+   "o": [
+    "Replace real details with placeholders like Employee A",
+    "Paste it and delete the chat",
+    "Share only the salary"
+   ],
+   "ok": 0,
+   "why": "Replace real details; add them back only in your own document."
+  }
+ ],
+ "sk": {
+  "tpl": "gate",
+  "N": [
+   [
+    "Rules",
+    "yel",
+    "Workplace policies first"
+   ],
+   [
+    "Human check",
+    "blue",
+    ""
+   ],
+   [
+    "Consent",
+    "org",
+    ""
+   ],
+   [
+    "Experts",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Workplace policies first",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "A person checks important work",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Consent before sharing data",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2,
+     3
+    ],
+    "pk": [
+     2,
+     3
+    ],
+    "tag": [
+     3,
+     "Expert review for advice",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

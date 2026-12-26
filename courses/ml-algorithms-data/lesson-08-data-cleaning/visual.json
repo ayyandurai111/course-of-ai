@@ -1,0 +1,634 @@
+{
+ "t": "Data Cleaning (Missing Values, Outliers)",
+ "sub": "Fix the data before the model",
+ "min": 12,
+ "learn": [
+  "Missing values",
+  "Median",
+  "IQR rule"
+ ],
+ "ml": [
+  "Mean",
+  "Median",
+  "Fence"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "d",
+   "Data",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "q",
+   "Missing",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "a",
+   "Fill",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "cross",
+   "Outlier",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "m",
+   "Decide",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "star",
+   "Used",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "Real data is messy",
+   "p": "A customer table has ages 25, 30, 35, 40, 200 and one blank.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "A gap and a strange value",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A customer table has ages 25, 30, 35, 40, 200 and one blank.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "a",
+      "v": [
+       {
+        "n": "age",
+        "v": 25,
+        "c": "act"
+       }
+      ]
+     },
+     {
+      "l": "b",
+      "v": [
+       {
+        "n": "age",
+        "v": 30,
+        "c": "act"
+       }
+      ]
+     },
+     {
+      "l": "c",
+      "v": [
+       {
+        "n": "age",
+        "v": 35,
+        "c": "act"
+       }
+      ]
+     },
+     {
+      "l": "d",
+      "v": [
+       {
+        "n": "age",
+        "v": 40,
+        "c": "act"
+       }
+      ]
+     },
+     {
+      "l": "e",
+      "v": [
+       {
+        "n": "age",
+        "v": 200,
+        "c": "bad"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Real data is messy",
+     "p": "A customer table has ages 25, 30, 35, 40, 200 and one blank. We must decide what the blank and the 200 mean."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "Why values are missing",
+   "p": "A value may be missing by chance or for a reason, such as people refusing to say.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Ask why it is blank",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A value may be missing by chance or for a reason, such as people refusing to say.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "By chance",
+      "l": [
+       "lost entry"
+      ],
+      "a": "Fill it",
+      "c": "yel"
+     },
+     {
+      "h": "For a reason",
+      "l": [
+       "refused"
+      ],
+      "a": "Keep a flag",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Why values are missing",
+     "p": "A value may be missing by chance or for a reason, such as people refusing to say. When the reason may matter, add a column that records it was missing."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "Mean or median",
+   "p": "The mean of the known ages is 66 and the median is 35.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Median resists outliers",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "The mean of the known ages is 66 and the median is 35.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "mean",
+      "v": [
+       {
+        "n": "age",
+        "v": 66,
+        "c": "bad"
+       }
+      ]
+     },
+     {
+      "l": "median",
+      "v": [
+       {
+        "n": "age",
+        "v": 35,
+        "c": "good"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Mean or median",
+     "p": "The mean of the known ages is 66 and the median is 35. The median is not pulled by the 200, so it is a safer fill here."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "Outliers",
+   "p": "An outlier is a value far from the rest.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "200 is above 55",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "An outlier is a value far from the rest.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "upper fence",
+      "v": [
+       {
+        "n": "age",
+        "v": 55,
+        "c": "act"
+       }
+      ]
+     },
+     {
+      "l": "value",
+      "v": [
+       {
+        "n": "age",
+        "v": 200,
+        "c": "bad"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Outliers",
+     "p": "An outlier is a value far from the rest. A common rule flags values above the upper quartile by more than 1.5 times the middle spread, here above 55."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Decide, do not just delete",
+   "p": "An age of 200 is impossible, so fix it at the source or mark it missing.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "Error or real event?",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "An age of 200 is impossible, so fix it at the source or mark it missing.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Impossible",
+      "l": [
+       "age 200"
+      ],
+      "a": "Correct it",
+      "c": "yel"
+     },
+     {
+      "h": "Rare but real",
+      "l": [
+       "huge order"
+      ],
+      "a": "Keep it",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Decide, do not just delete",
+     "p": "An age of 200 is impossible, so fix it at the source or mark it missing. A large but real value, such as a big order, should usually stay."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "Cleaning is part of almost every data project.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Every data project",
+    ""
+   ],
+   "m": [
+    "66",
+    "35",
+    "55"
+   ],
+   "src": "Cleaning is part of almost every data project.",
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Profile",
+     "Fill or flag",
+     "Check outliers",
+     "Record rules"
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "Cleaning is part of almost every data project."
+    }
+   ]
+  },
+  {
+   "t": "Fill and flag",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "66",
+    "35",
+    "55"
+   ],
+   "src": "Mean = (25 + 30 + 35 + 40 + 200) ÷ 5 = 330 ÷ 5 = 66",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Values",
+      "cols": [
+       "age",
+       "flag"
+      ],
+      "rows": [
+       [
+        25,
+        "ok"
+       ],
+       [
+        30,
+        "ok"
+       ],
+       [
+        35,
+        "ok"
+       ],
+       [
+        40,
+        "ok"
+       ],
+       [
+        200,
+        "outlier"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Fill and flag",
+     "li": [
+      "Mean = (25 + 30 + 35 + 40 + 200) ÷ 5 = 330 ÷ 5 = 66",
+      "Median of 25, 30, 35, 40, 200 = 35",
+      "Spread = 40 − 30 = 10",
+      "Fence = 40 + 1.5 × 10 = 55",
+      "200 is above 55"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The formula",
+   "p": "Find the middle spread and go one and a half spreads above the upper quartile.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "One line, same steps",
+    ""
+   ],
+   "m": [
+    "66",
+    "35",
+    "55"
+   ],
+   "src": "upper fence = Q3 + 1.5 × (Q3 − Q1).",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "upper fence",
+      "rhs": "Q3 + 1.5 × (Q3 − Q1)"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "Q1 = lower quartile. 30.",
+      "Q3 = upper quartile. 40.",
+      "Q3 − Q1 = interquartile range. 10.",
+      "1.5 = usual multiplier. A convention, not a law."
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Find the middle spread and go one and a half spreads above the upper quartile."
+    }
+   ]
+  },
+  {
+   "t": "Formula explanation",
+   "p": "One line for each symbol, with the lesson numbers.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Open each symbol",
+    ""
+   ],
+   "m": [
+    "66",
+    "35",
+    "55"
+   ],
+   "src": "Q1 = lower quartile (read as: Q-one).",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "Q1",
+      "n": "lower quartile",
+      "r": "Q-one",
+      "d": "The value below which a quarter of the data lies. For 25, 30, 35, 40 and 200, Q1 = 30"
+     },
+     {
+      "s": "Q3",
+      "n": "upper quartile",
+      "r": "Q-three",
+      "d": "The value below which three quarters of the data lies. Here Q3 = 40"
+     },
+     {
+      "s": "Q3 − Q1",
+      "n": "interquartile range (IQR)",
+      "d": "The spread of the middle half of the data, which one extreme value cannot stretch. 40 − 30 = 10"
+     },
+     {
+      "s": "1.5",
+      "n": "fence multiplier",
+      "d": "How many IQRs above Q3 a value may sit before we call it an outlier. A convention, not a law"
+     },
+     {
+      "s": "upper fence",
+      "n": "outlier boundary",
+      "d": "Values above it are flagged. 40 + 1.5 × 10 = 55, so the value 200 is an outlier"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "Q1 = lower quartile (read as: Q-one). The value below which a quarter of the data lies. For 25, 30, 35, 40 and 200, Q1 = 30",
+      "Q3 = upper quartile (read as: Q-three). The value below which three quarters of the data lies. Here Q3 = 40",
+      "Q3 − Q1 = interquartile range (IQR). The spread of the middle half of the data, which one extreme value cannot stretch. 40 − 30 = 10",
+      "1.5 = fence multiplier. How many IQRs above Q3 a value may sit before we call it an outlier. A convention, not a law",
+      "upper fence = outlier boundary. Values above it are flagged. 40 + 1.5 × 10 = 55, so the value 200 is an outlier"
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Find the middle spread and go one and a half spreads above the upper quartile."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Median of 2, 9, 3?",
+   "o": [
+    "3",
+    "2",
+    "4.67",
+    "9"
+   ],
+   "ok": 0,
+   "why": "Sorted: 2, 3, 9."
+  },
+  {
+   "q": "Fill values should be computed from",
+   "o": [
+    "the test set",
+    "the training set",
+    "all data including test",
+    "random numbers"
+   ],
+   "ok": 1,
+   "why": "This avoids leakage."
+  },
+  {
+   "q": "A real but very large sale should",
+   "o": [
+    "become the label",
+    "always be deleted",
+    "usually be kept",
+    "be set to 0"
+   ],
+   "ok": 2,
+   "why": "It is true information."
+  }
+ ]
+}

@@ -1,0 +1,358 @@
+{
+  "t": "MCP",
+  "sub": "Use tools other programs offer.",
+  "min": 6,
+  "ml": [
+    "Step",
+    "At",
+    "Status"
+  ],
+  "N": {
+    "a": [
+      80,
+      80,
+      "m",
+      "Agent",
+      "blue"
+    ],
+    "b": [
+      300,
+      80,
+      "o",
+      "Adapter",
+      "pur"
+    ],
+    "c": [
+      520,
+      80,
+      "d",
+      "MCP server",
+      "org"
+    ],
+    "d": [
+      300,
+      250,
+      "a",
+      "Tools",
+      "acc2"
+    ]
+  },
+  "E": {
+    "e1": [
+      "a",
+      "b"
+    ],
+    "e2": [
+      "b",
+      "c"
+    ],
+    "e3": [
+      "c",
+      "d"
+    ]
+  },
+  "S": [
+    {
+      "t": "Connect",
+      "p": "MCPAdapter connects your agent.",
+      "on": [
+        "a",
+        "b"
+      ],
+      "ed": [
+        "e1"
+      ],
+      "pk": [
+        "a",
+        "b"
+      ],
+      "bub": [
+        "b",
+        "async with",
+        ""
+      ],
+      "m": [
+        "Connect",
+        "Adapter",
+        "Running"
+      ],
+      "src": "the class is `MCPAdapter`",
+      "d": "MCP, the Model Context Protocol, is an open standard that describes how a program can offer tools to an AI application. A program that offers tools is an MCP server, and your agent is the MCP client. In LangChain the class that connects is MCPAdapter.",
+      "dsrc": [
+        "It is an open standard that describes how a program can offer tools to an AI application.",
+        "A program that offers tools is an MCP server. Your agent is the MCP client.",
+        "the class is MCPAdapter"
+      ],
+      "deep": [
+        {
+          "h": "Why MCP",
+          "p": "A calendar, database and team chat already have programs in other languages. Rewriting each as a tool is slow. MCP is an open standard for offering tools to AI applications.",
+          "src": [
+            "Rewriting each one as a LangChain tool would be slow"
+          ]
+        },
+        {
+          "h": "Server and client",
+          "p": "Any client can use any server.",
+          "src": [
+            "A program that offers tools is an **MCP server**"
+          ]
+        },
+        {
+          "h": "Two ways to connect to a server",
+          "p": "A client reaches an MCP server by one of two transports, and the choice changes how you run it.",
+          "li": [
+            "stdio: the client starts the server as a child process on your own computer and talks through its input and output. It is simple and private, because nothing is open to a network. Settings and keys arrive as environment variables.",
+            "Streamable HTTP: the server is a web service with a URL. This is the usual way for remote servers that many people use. Because anyone could reach the address, it needs real login.",
+            "A stdio server must never print normal text to its output, because that stream carries the protocol. Send logs to the error stream."
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Ask",
+      "p": "list_tools asks what the server offers.",
+      "on": [
+        "b",
+        "c"
+      ],
+      "ed": [
+        "e2"
+      ],
+      "pk": [
+        "b",
+        "c"
+      ],
+      "bub": [
+        "c",
+        "list_tools()",
+        ""
+      ],
+      "m": [
+        "Ask",
+        "MCP server",
+        "Running"
+      ],
+      "src": "asks the server what it offers",
+      "d": "list_tools asks the server what it offers. Any client can use any server, like any browser can open any website.",
+      "dsrc": [
+        "asks the server what it offers",
+        "Any client can use any server, like any browser can open any website."
+      ],
+      "deep": [
+        {
+          "h": "Open the connection",
+          "p": "MCPAdapter lives in langchain.mcp. It needs the MCP extra and is async, so use async with and await.",
+          "src": [
+            "so you use `async with`, `await`"
+          ]
+        },
+        {
+          "h": "The target decides",
+          "li": [
+            "A web URL uses Streamable HTTP",
+            "A Path starts the script as a child process",
+            "A FastMCP object connects in memory",
+            "A dictionary serves several servers"
+          ],
+          "src": [
+            "works out the transport from the target"
+          ]
+        },
+        {
+          "h": "Plain strings",
+          "p": "A string that is not a URL is rejected. It could come from a config file or a model and start a program.",
+          "src": [
+            "is **rejected on purpose**"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Use them",
+      "p": "They come back as LangChain tools.",
+      "on": [
+        "c",
+        "d"
+      ],
+      "ed": [
+        "e3"
+      ],
+      "pk": [
+        "c",
+        "d"
+      ],
+      "bub": [
+        "d",
+        "Ready",
+        ""
+      ],
+      "m": [
+        "Use them",
+        "Tools",
+        "Running"
+      ],
+      "src": "returns ordinary LangChain tools",
+      "d": "list_tools returns ordinary LangChain tools, so everything you learned still works on them: middleware, limits, approval.",
+      "dsrc": [
+        "returns ordinary LangChain tools, so everything you learned still works on them: middleware, limits, approval"
+      ],
+      "deep": [
+        {
+          "h": "Write a server",
+          "p": "Create FastMCP, decorate functions with mcp.tool and call mcp.run. The docstring is the description and type hints are the arguments.",
+          "src": [
+            "which uses stdio by default"
+          ]
+        },
+        {
+          "h": "Do not trust blindly",
+          "p": "Names, descriptions and results come from the server and your model reads them.",
+          "li": [
+            "Connect only to servers you trust",
+            "Give them only what they need",
+            "Put risky tools behind approval"
+          ],
+          "src": [
+            "Connect only to servers you trust"
+          ]
+        },
+        {
+          "h": "Add a tool",
+          "p": "Add a fourth tool to the notes server, run again and see it appear with no client change.",
+          "src": [
+            "see it appear with no change to the client"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Beta",
+      "p": "The API may still change.",
+      "on": [
+        "c"
+      ],
+      "ed": [],
+      "pk": [
+        "c",
+        "c"
+      ],
+      "bub": [
+        "c",
+        "Take care",
+        "bad"
+      ],
+      "m": [
+        "Beta",
+        "MCP server",
+        "Watch out"
+      ],
+      "src": "the API may change",
+      "d": "The adapter is beta. Importing it prints a warning once, and the API may change. It is also async, so you use async with, await, and ainvoke.",
+      "dsrc": [
+        "It is beta. Importing it prints a warning once, and the API may change.",
+        "It is async, so you use"
+      ],
+      "deep": [
+        {
+          "h": "The older package",
+          "p": "Older tutorials use langchain-mcp-adapters with MultiServerMCPClient. The LangChain docs have a guide for moving from it.",
+          "src": [
+            "The LangChain docs have a guide for moving from it"
+          ]
+        },
+        {
+          "h": "The pieces of a small MCP setup",
+          "p": "A tiny MCP example has three parts. A small notebook written in plain Python that knows nothing about MCP. A server file that exposes some of its functions as tools. And a client side that loads those tools into an agent, so the agent uses them like any other tool. The server uses FastMCP: a decorator turns a function into a tool, with the docstring as the description and the type hints as the arguments.",
+          "code": "# notes_server.py\nfrom fastmcp import FastMCP\nmcp = FastMCP(\"notes\")\n\n@mcp.tool\ndef add_note(text: str) -> str:\n    \"\"\"Save one short note.\"\"\"\n    NOTES.append(text)\n    return \"Saved.\"\n\nif __name__ == \"__main__\":\n    mcp.run()                      # stdio by default\n\n# agent side (async)\nfrom pathlib import Path\nfrom langchain.mcp import MCPAdapter\n\nasync with MCPAdapter(Path(\"notes_server.py\")) as adapter:\n    tools = await adapter.list_tools()        # ordinary LangChain tools\n    agent = create_agent(model, tools=tools)\n    result = await agent.ainvoke({\"messages\": [(\"user\", \"Save a note: buy milk\")]})",
+          "li": [
+            "A Path to a script starts it as a child process (stdio). A URL string connects to a remote server. A plain string that is not a URL is rejected on purpose, so a name from a config file or from a model can never start a program by accident.",
+            "The notes of this small server live in the memory of the server process, so they are gone when the script ends.",
+            "Keep the real logic in the plain notebook module, and make the server a thin layer on top. Then you can test the logic with no protocol at all."
+          ]
+        },
+        {
+          "h": "Errors as text",
+          "p": "Ask for a missing note. The notebook answers in text and the agent reads it. Think why that beats an error.",
+          "src": [
+            "The notebook answers in text, and the agent reads that text"
+          ]
+        }
+      ]
+    }
+  ],
+  "learn": [
+    "Connect",
+    "Ask",
+    "Use them"
+  ],
+  "Q": [
+    {
+      "q": "How does stdio run a server?",
+      "o": [
+        "As a web page",
+        "Inside the model",
+        "As a child process on your computer"
+      ],
+      "ok": 2,
+      "why": "Right. As a child process on your computer."
+    },
+    {
+      "q": "How is a remote server usually reached?",
+      "o": [
+        "Through a docstring",
+        "Through a URL",
+        "Through a thread id"
+      ],
+      "ok": 1,
+      "why": "Right. Through a URL."
+    },
+    {
+      "q": "What does an MCP server do?",
+      "o": [
+        "Trains models",
+        "Stores chat history",
+        "Offers tools to an AI application"
+      ],
+      "ok": 2,
+      "why": "Right. A program that offers tools is an MCP server."
+    },
+    {
+      "q": "Why is a plain script-name string rejected on purpose?",
+      "o": [
+        "It could start a program",
+        "Strings are too short",
+        "Scripts are slow"
+      ],
+      "ok": 0,
+      "why": "Right. A string naming a script could otherwise start a program, so you must pass a Path."
+    }
+  ],
+  "terms": [
+    {
+      "w": "MCP",
+      "d": "The Model Context Protocol: an open standard for how a program offers tools to an AI application.",
+      "src": "It is an open standard that describes how a program can offer tools to an AI application."
+    },
+    {
+      "w": "MCP server",
+      "d": "A program that offers tools.",
+      "src": "A program that offers tools is an MCP server."
+    },
+    {
+      "w": "MCP client",
+      "d": "Your agent, which uses the tools a server offers.",
+      "src": "Your agent is the MCP client."
+    },
+    {
+      "w": "stdio",
+      "d": "The client starts the server as a child process on your computer. Simple and private.",
+      "src": "the client starts the server as a child process on your computer"
+    },
+    {
+      "w": "Streamable HTTP",
+      "d": "The server runs somewhere and has a URL. The usual way for remote servers.",
+      "src": "the server runs somewhere and has a URL"
+    }
+  ]
+}

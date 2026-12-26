@@ -1,0 +1,614 @@
+{
+ "t": "k-Nearest Neighbors",
+ "sub": "Ask the closest examples",
+ "min": 12,
+ "learn": [
+  "Distance",
+  "k",
+  "Vote"
+ ],
+ "ml": [
+  "k",
+  "Nearest",
+  "Class"
+ ],
+ "N": {
+  "b0": [
+   100,
+   90,
+   "d",
+   "Data",
+   "yel"
+  ],
+  "b1": [
+   300,
+   90,
+   "m",
+   "Distance",
+   "blue"
+  ],
+  "b2": [
+   500,
+   90,
+   "a",
+   "Vote",
+   "org"
+  ],
+  "b3": [
+   500,
+   230,
+   "cross",
+   "Care",
+   "org"
+  ],
+  "b4": [
+   300,
+   230,
+   "star",
+   "Used",
+   "acc2"
+  ],
+  "b5": [
+   100,
+   230,
+   "a",
+   "Calculate",
+   "yel"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ],
+  "e3": [
+   "b3",
+   "b4"
+  ],
+  "e4": [
+   "b4",
+   "b5"
+  ]
+ },
+ "S": [
+  {
+   "t": "Learn from similar cases",
+   "p": "k-Nearest Neighbors, kNN, predicts from the most similar known examples.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Five known, one new",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "k-Nearest Neighbors, kNN, predicts from the most similar known examples.",
+   "viz": {
+    "k": "scatter",
+    "xl": "Usage score",
+    "yl": "Team score",
+    "x": [
+     0,
+     6
+    ],
+    "y": [
+     0,
+     5
+    ],
+    "pts": [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      0.5
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      5,
+      4
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      3,
+      3
+     ]
+    ],
+    "note": "New customer at (3, 3)"
+   },
+   "deep": [
+    {
+     "h": "Learn from similar cases",
+     "p": "k-Nearest Neighbors, kNN, predicts from the most similar known examples. Basic customers are at (1, 1), (2, 0.5) and (2, 3), premium customers are at (4, 4) and (5, 4), and a new one is at (3, 3)."
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "Measure distance",
+   "p": "Similar means close, and closeness is measured by distance.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "1, 1.41, 2.24",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Similar means close, and closeness is measured by distance.",
+   "viz": {
+    "k": "bars",
+    "rows": [
+     {
+      "l": "(2, 3) basic",
+      "v": [
+       {
+        "n": "distance",
+        "v": 1,
+        "c": "act"
+       }
+      ]
+     },
+     {
+      "l": "(4, 4) premium",
+      "v": [
+       {
+        "n": "distance",
+        "v": 1.41,
+        "c": "good"
+       }
+      ]
+     },
+     {
+      "l": "(5, 4) premium",
+      "v": [
+       {
+        "n": "distance",
+        "v": 2.24,
+        "c": "good"
+       }
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Measure distance",
+     "p": "Similar means close, and closeness is measured by distance. The nearest point (2, 3) is 1 away, then (4, 4) at 1.41 and (5, 4) at 2.24."
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "Vote with k neighbours",
+   "p": "The number k says how many neighbours vote.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "The answer depends on k",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "The number k says how many neighbours vote.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "k = 1",
+      "l": [
+       "basic"
+      ],
+      "a": "Follows one point",
+      "c": "yel"
+     },
+     {
+      "h": "k = 3",
+      "l": [
+       "premium"
+      ],
+      "a": "Two of three",
+      "c": "blue"
+     },
+     {
+      "h": "k = 5",
+      "l": [
+       "basic"
+      ],
+      "a": "Three of five",
+      "c": "org"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Vote with k neighbours",
+     "p": "The number k says how many neighbours vote. With k = 1 the answer is basic, with k = 3 it is premium and with k = 5 it is basic."
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  },
+  {
+   "t": "Scale and cost",
+   "p": "A feature with large numbers dominates the distance, so features are scaled first.",
+   "on": [
+    "b3",
+    "b4"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "bub": [
+    "b4",
+    "Scale the features",
+    ""
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "A feature with large numbers dominates the distance, so features are scaled first.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Scale",
+      "l": [
+       "Same range"
+      ],
+      "a": "Fair distance",
+      "c": "yel"
+     },
+     {
+      "h": "Cost",
+      "l": [
+       "Compare with all"
+      ],
+      "a": "Slow when large",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Scale and cost",
+     "p": "A feature with large numbers dominates the distance, so features are scaled first. kNN stores all the data and compares at prediction time, which gets slow for large sets."
+    }
+   ],
+   "pk": [
+    "b3",
+    "b4"
+   ]
+  },
+  {
+   "t": "Where it is used",
+   "p": "kNN is used as a simple baseline and for finding similar items.",
+   "on": [
+    "b4",
+    "b5"
+   ],
+   "ed": [
+    "e4"
+   ],
+   "bub": [
+    "b5",
+    "Baseline and search",
+    ""
+   ],
+   "m": [
+    "3",
+    "1",
+    "premium"
+   ],
+   "src": "kNN is used as a simple baseline and for finding similar items.",
+   "viz": {
+    "k": "cards",
+    "items": [
+     {
+      "h": "Baseline",
+      "l": [
+       "Small data"
+      ],
+      "a": "Quick to try",
+      "c": "yel"
+     },
+     {
+      "h": "Similar items",
+      "l": [
+       "Nearest vectors"
+      ],
+      "a": "Search",
+      "c": "blue"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Where it is used",
+     "p": "kNN is used as a simple baseline and for finding similar items."
+    }
+   ],
+   "pk": [
+    "b4",
+    "b5"
+   ]
+  },
+  {
+   "t": "All five distances",
+   "p": "Every operation on the lesson data is written out.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Work it out row by row",
+    ""
+   ],
+   "m": [
+    "3",
+    "1",
+    "premium"
+   ],
+   "src": "To (1, 1): √(4 + 4) = 2.83",
+   "viz": {
+    "k": "table",
+    "tables": [
+     {
+      "title": "Sorted",
+      "cols": [
+       "point",
+       "distance",
+       "class"
+      ],
+      "rows": [
+       [
+        "(2, 3)",
+        "1",
+        "basic"
+       ],
+       [
+        "(4, 4)",
+        "1.41",
+        "premium"
+       ],
+       [
+        "(5, 4)",
+        "2.24",
+        "premium"
+       ],
+       [
+        "(2, 0.5)",
+        "2.69",
+        "basic"
+       ],
+       [
+        "(1, 1)",
+        "2.83",
+        "basic"
+       ]
+      ]
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "All five distances",
+     "li": [
+      "To (1, 1): √(4 + 4) = 2.83",
+      "To (2, 0.5): √(1 + 6.25) = 2.69",
+      "To (2, 3): √(1 + 0) = 1",
+      "To (4, 4): √(1 + 1) = 1.41",
+      "To (5, 4): √(4 + 1) = 2.24"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The formula",
+   "p": "Subtract feature by feature, square, add and take the square root.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "One line, same steps",
+    ""
+   ],
+   "m": [
+    "3",
+    "1",
+    "premium"
+   ],
+   "src": "d = √((a₁ − b₁)² + (a₂ − b₂)²).",
+   "viz": {
+    "k": "formula",
+    "rows": [
+     {
+      "lhs": "d",
+      "rhs": "√((a₁ − b₁)² + (a₂ − b₂)²)"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "d = distance. 1 to the nearest point.",
+      "a₁ = first feature of the new point. 3.",
+      "b₁ = first feature of a neighbour. 2.",
+      "√ = square root. √2 = 1.41.",
+      "² = square. (3 − 2)² = 1."
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Subtract feature by feature, square, add and take the square root."
+    }
+   ]
+  },
+  {
+   "t": "Formula explanation",
+   "p": "One line for each symbol, with the lesson numbers.",
+   "on": [
+    "b5"
+   ],
+   "ed": [],
+   "bub": [
+    "b5",
+    "Open each symbol",
+    ""
+   ],
+   "m": [
+    "3",
+    "1",
+    "premium"
+   ],
+   "src": "d = distance (read as: dee).",
+   "viz": {
+    "k": "symbols",
+    "items": [
+     {
+      "s": "d",
+      "n": "distance",
+      "r": "dee",
+      "d": "How far apart two points are. A small d means the points are alike. From the new point (3, 3) to the point (2, 3), d = 1"
+     },
+     {
+      "s": "a₁, a₂",
+      "n": "features of the new point",
+      "r": "a-one, a-two",
+      "d": "The measurements of the point we want to classify. For the new point (3, 3): a₁ = 3 and a₂ = 3"
+     },
+     {
+      "s": "b₁, b₂",
+      "n": "features of a neighbour",
+      "r": "b-one, b-two",
+      "d": "The same measurements for a point we already know. For the neighbour (2, 3): b₁ = 2 and b₂ = 3"
+     },
+     {
+      "s": "a₁ − b₁",
+      "n": "difference of one feature",
+      "d": "How far the two points are apart on that one feature. 3 − 2 = 1"
+     },
+     {
+      "s": "²",
+      "n": "square",
+      "d": "Multiply a number by itself, so that a negative difference counts like a positive one. (3 − 2)² = 1 × 1 = 1"
+     },
+     {
+      "s": "√",
+      "n": "square root",
+      "r": "root",
+      "d": "The number that gives the original when multiplied by itself. It undoes the squaring and returns to the original units. √2 = 1.41 because 1.41 × 1.41 is about 2"
+     }
+    ]
+   },
+   "deep": [
+    {
+     "h": "Every symbol",
+     "li": [
+      "d = distance (read as: dee). How far apart two points are. A small d means the points are alike. From the new point (3, 3) to the point (2, 3), d = 1",
+      "a₁, a₂ = features of the new point (read as: a-one, a-two). The measurements of the point we want to classify. For the new point (3, 3): a₁ = 3 and a₂ = 3",
+      "b₁, b₂ = features of a neighbour (read as: b-one, b-two). The same measurements for a point we already know. For the neighbour (2, 3): b₁ = 2 and b₂ = 3",
+      "a₁ − b₁ = difference of one feature. How far the two points are apart on that one feature. 3 − 2 = 1",
+      "² = square. Multiply a number by itself, so that a negative difference counts like a positive one. (3 − 2)² = 1 × 1 = 1",
+      "√ = square root (read as: root). The number that gives the original when multiplied by itself. It undoes the squaring and returns to the original units. √2 = 1.41 because 1.41 × 1.41 is about 2"
+     ]
+    },
+    {
+     "h": "How to read the whole formula",
+     "p": "Subtract feature by feature, square, add and take the square root."
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "With k = 3, neighbours are cat, dog, dog. Prediction?",
+   "o": [
+    "cat",
+    "dog",
+    "both",
+    "none"
+   ],
+   "ok": 1,
+   "why": "Two of three are dog."
+  },
+  {
+   "q": "Distance from (0, 0) to (3, 4)?",
+   "o": [
+    "1",
+    "7",
+    "5",
+    "12"
+   ],
+   "ok": 2,
+   "why": "√(9 + 16) = 5."
+  },
+  {
+   "q": "How is k usually chosen?",
+   "o": [
+    "Always 1",
+    "Always the data size",
+    "By guessing once",
+    "By comparing validation results"
+   ],
+   "ok": 3,
+   "why": "Try several values on validation data."
+  }
+ ]
+}

@@ -1,6 +1,7 @@
 {
   "title": "RAG Systems",
   "description": "Build a question-answering app over your own documents, one small lesson at a time: loading, chunking, embeddings, hybrid search, reranking, evaluation, caching, security, access control and tracing. It runs on a basic laptop with NVIDIA's free hosted models. We build it together, step by step. Your teacher builds each part and explains why it is there.",
+  "category": "developer",
   "published": false,
   "sort": 2,
   "topics": [

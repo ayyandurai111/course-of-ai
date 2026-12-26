@@ -1,0 +1,356 @@
+{
+ "t": "Deep agents",
+ "sub": "Planning, files and subagents for bigger jobs.",
+ "min": 6,
+ "ml": [
+  "Step",
+  "At",
+  "Status"
+ ],
+ "N": {
+  "a": [
+   80,
+   80,
+   "q",
+   "Big job",
+   "blue"
+  ],
+  "b": [
+   300,
+   80,
+   "d",
+   "Plan",
+   "pur"
+  ],
+  "c": [
+   520,
+   80,
+   "m",
+   "Subagent",
+   "org"
+  ],
+  "d": [
+   300,
+   250,
+   "o",
+   "Files",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e1": [
+   "a",
+   "b"
+  ],
+  "e2": [
+   "b",
+   "c"
+  ],
+  "e3": [
+   "c",
+   "d"
+  ]
+ },
+ "S": [
+  {
+   "t": "Plan",
+   "p": "A to-do tool tracks the plan.",
+   "on": [
+    "a",
+    "b"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "pk": [
+    "a",
+    "b"
+   ],
+   "bub": [
+    "b",
+    "To-do list",
+    ""
+   ],
+   "m": [
+    "Plan",
+    "Plan",
+    "Running"
+   ],
+   "src": "the agent writes a plan and ticks it off",
+   "d": "Meena asks for a report that compares return rules and lists shipping options. That is a job: several lookups, a plan, a written result. Deep Agents includes planning, with a to-do tool so the agent writes a plan and ticks it off.",
+   "dsrc": [
+    "this is a job: several lookups, a plan, a written result",
+    "A to-do tool, so the agent writes a plan and ticks it off."
+   ],
+   "deep": [
+    {
+     "h": "Where a plain agent struggles",
+     "p": "It can lose track, forget a part or fill its context with raw search results.",
+     "src": [
+      "A normal agent can lose track, forget a part"
+     ]
+    },
+    {
+     "h": "The package",
+     "p": "Install deepagents. It needs Python 3.11 or newer. create_deep_agent gives an agent with planning, files and subagents built in.",
+     "src": [
+      "It needs Python 3.11 or newer"
+     ]
+    },
+    {
+     "h": "Parameters",
+     "li": [
+      "model and your own tools",
+      "system_prompt is added to the defaults",
+      "middleware and subagents",
+      "backend, skills, memory, permissions and interrupt_on"
+     ],
+     "src": [
+      "to** the default instructions, so write with them"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Hand off",
+   "p": "A subagent works in its own context.",
+   "on": [
+    "b",
+    "c"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "pk": [
+    "b",
+    "c"
+   ],
+   "bub": [
+    "c",
+    "task",
+    ""
+   ],
+   "m": [
+    "Hand off",
+    "Subagent",
+    "Running"
+   ],
+   "src": "The subagent works in its own context",
+   "d": "A built-in task tool hands a piece of work to a subagent. The subagent works in its own context and returns a result, which keeps the main agent's context clean. There is always a general-purpose subagent, and you can add your own.",
+   "dsrc": [
+    "The subagent works in its own context and returns a result, which keeps the main agent's context clean.",
+    "There is always a general-purpose subagent, and you can add your own."
+   ],
+   "deep": [
+    {
+     "h": "The task tool",
+     "p": "It hands work to a subagent. The result comes back and the main context stays clean. A general-purpose one is always there.",
+     "src": [
+      "which keeps the main agent"
+     ]
+    },
+    {
+     "h": "Describe a subagent",
+     "li": [
+      "name and description, which the main agent uses to choose",
+      "system_prompt and tools",
+      "Optional model and middleware"
+     ],
+     "src": [
+      "A subagent is a dictionary"
+     ]
+    },
+    {
+     "h": "Your researcher",
+     "p": "researcher_spec is a dictionary. Only the researcher has the document-search tool.",
+     "src": [
+      "The researcher is the only one with the document-search tool"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Save notes",
+   "p": "Results can go to files.",
+   "on": [
+    "c",
+    "d"
+   ],
+   "ed": [
+    "e3"
+   ],
+   "pk": [
+    "c",
+    "d"
+   ],
+   "bub": [
+    "d",
+    "Notes saved",
+    ""
+   ],
+   "m": [
+    "Save notes",
+    "Files",
+    "Running"
+   ],
+   "src": "save notes and results without filling its cont",
+   "d": "By default the files live in a virtual file system inside the agent's state. The agent can save notes and results without filling its context, and your real files are not touched.",
+   "dsrc": [
+    "By default these files live in a virtual file system inside the agent's state, so it can save notes and results without filling its context, and your real files are not touched."
+   ],
+   "deep": [
+    {
+     "h": "A virtual file system",
+     "p": "Files live in the agent state by default, so your real files are untouched.",
+     "src": [
+      "your real files are not touched"
+     ]
+    },
+    {
+     "h": "Other backends",
+     "p": "A real folder, a store, or a CompositeBackend that sends some paths to permanent storage.",
+     "src": [
+      "sends some paths"
+     ]
+    },
+    {
+     "h": "Long context help",
+     "p": "Current versions summarize long chats and save large outputs to files. Check the docs for your version.",
+     "src": [
+      "saving large outputs to files"
+     ]
+    },
+    {
+     "h": "Honest cautions",
+     "p": "The package is before version 1.0. Pin your version. Keep real file access narrow and use permissions and interrupt_on.",
+     "src": [
+      "Pin the version you tested",
+      "so keep real file access narrow"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Commands",
+   "p": "They need a sandbox backend.",
+   "on": [
+    "c"
+   ],
+   "ed": [],
+   "pk": [
+    "c",
+    "c"
+   ],
+   "bub": [
+    "c",
+    "Sandbox only",
+    "bad"
+   ],
+   "m": [
+    "Commands",
+    "Subagent",
+    "Watch out"
+   ],
+   "src": "A command-execution tool exists only when the backend is a **sandbox**",
+   "d": "A command-execution tool exists only when the backend is a sandbox that supports it. The default backend cannot run commands, which is the safe choice.",
+   "dsrc": [
+    "A command-execution tool exists only when the backend is a sandbox that supports it. The default backend cannot run commands, which is the safe choice."
+   ],
+   "deep": [
+    {
+     "h": "When to use it",
+     "p": "Good for research, reports and big code changes. Not for quick questions, which cost many more calls.",
+     "src": [
+      "Do not use it for a quick question"
+     ]
+    },
+    {
+     "h": "Break it",
+     "li": [
+      "Find the plan, hand-off and file write in the steps",
+      "Give it a tiny job and judge the extra calls",
+      "Remove the researcher sentence and check the sources"
+     ],
+     "src": [
+      "Is that worth the extra calls",
+      "does the report keep its source file names"
+     ]
+    }
+   ]
+  }
+ ],
+ "learn": [
+  "Plan",
+  "Hand off",
+  "Save notes"
+ ],
+ "Q": [
+  {
+   "q": "Why use a subagent?",
+   "o": [
+    "To skip planning",
+    "To remove tools",
+    "To keep the main context clean"
+   ],
+   "ok": 2,
+   "why": "Right. To keep the main context clean."
+  },
+  {
+   "q": "Which package gives create_deep_agent?",
+   "o": [
+    "pydantic",
+    "langsmith",
+    "deepagents"
+   ],
+   "ok": 2,
+   "why": "Right. deepagents."
+  },
+  {
+   "q": "What can the default backend do with commands?",
+   "o": [
+    "Run any command",
+    "Run commands after approval",
+    "Nothing: it cannot run commands"
+   ],
+   "ok": 2,
+   "why": "Right. A command tool exists only when the backend is a sandbox that supports it."
+  },
+  {
+   "q": "When is a deep agent a poor fit?",
+   "o": [
+    "For research",
+    "For a quick question",
+    "For large code changes"
+   ],
+   "ok": 1,
+   "why": "Right. It makes many more model calls and costs more, so a simple create_agent is better for simple work."
+  }
+ ],
+ "terms": [
+  {
+   "w": "Deep agent",
+   "d": "An agent built for long jobs with many steps, plans and saved results.",
+   "src": "A deep agent is built for this kind of long job."
+  },
+  {
+   "w": "create_deep_agent",
+   "d": "Gives you a LangChain agent with planning, a file system and subagents already included.",
+   "src": "gives you a LangChain agent with several things already included"
+  },
+  {
+   "w": "Virtual file system",
+   "d": "Files that live inside the agent's state by default, so your real files are not touched.",
+   "src": "these files live in a virtual file system inside the agent's state"
+  },
+  {
+   "w": "Backend",
+   "d": "Where the files live: the default in-memory state, a real folder, a store, or a composite.",
+   "src": "Where the files live: the default in-memory state, a real folder"
+  },
+  {
+   "w": "Sandbox",
+   "d": "A backend that supports command execution. The default backend cannot run commands.",
+   "src": "The default backend cannot run commands, which is the safe choice."
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+SAMPLE DATA (made up)
+- Reply to vendor mails
+- Prepare attendance summary
+- Draft team notice
+- Book meeting room

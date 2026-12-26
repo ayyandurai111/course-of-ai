@@ -1,0 +1,441 @@
+{
+ "t": "An HR Onboarding Portal Without Code",
+ "sub": "With Sites, you can turn your work or ideas into an interactive site or web app",
+ "min": 5,
+ "learn": [
+  "Uses: Dashboards and trackers",
+  "Test: Inside ChatGPT",
+  "Updates: As information changes"
+ ],
+ "ml": [
+  "Uses",
+  "Test",
+  "Updates"
+ ],
+ "N": {
+  "b0": [
+   80,
+   160,
+   "o",
+   "Uses",
+   "yel"
+  ],
+  "b1": [
+   270,
+   160,
+   "a",
+   "Test",
+   "blue"
+  ],
+  "b2": [
+   480,
+   70,
+   "g",
+   "Updates",
+   "org"
+  ],
+  "b3": [
+   480,
+   250,
+   "lock",
+   "Sharing",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b1",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Uses",
+   "p": "Sites are useful when you want to create things like live dashboards, project trackers, launch calendars",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Dashboards, trackers, calendars",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Open",
+    "Open"
+   ],
+   "src": "Sites are useful when you want to create things like live dashboards, project trackers, launch calendars",
+   "d": "Sites are useful when you want to create things like live dashboards, project trackers, launch calendars",
+   "dsrc": [
+    "Sites are useful when you want to create things like live dashboards, project trackers, launch calendars"
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "We're also introducing Sites in ChatGPT in public beta.",
+     "src": [
+      "We're also introducing Sites in ChatGPT in public beta."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "More uses. The page's list of uses continues: prototypes, internal portals, and interactive reports.",
+      "What Sites is. OpenAI's Sites page says you describe a website, web app or game in ChatGPT and publish it. It can also be shared with an audience or with someone you invite to edit."
+     ],
+     "src": [
+      "More uses. The page's list of uses continues: prototypes, internal portals, and interactive reports.",
+      "What Sites is. OpenAI's Sites page says you describe a website, web app or game in ChatGPT and publish it. It can also be shared with an audience or with someone you invite to edit."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "What a no-code site is. You describe what you want in plain words and the tool builds a small web page for you. You do not write code, but you must still test it.",
+      "Plan before you build. List the pages (welcome, checklist, people to meet, policies), who will see them, and what each page must do.",
+      "Do not put secrets inside. Keep personal records, salaries and IDs out. Use general information and links."
+     ],
+     "src": [
+      "What a no-code site is. You describe what you want in plain words and the tool builds a small web page for you. You do not write code, but you must still test it.",
+      "Plan before you build. List the pages (welcome, checklist, people to meet, policies), who will see them, and what each page must do.",
+      "Do not put secrets inside. Keep personal records, salaries and IDs out. Use general information and links."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Test",
+   "p": "You can test the Sites you build right inside ChatGPT and bring fresh web context into your project, too.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Test inside ChatGPT",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Open"
+   ],
+   "src": "You can test the Sites you build right inside ChatGPT and bring fresh web context into your project, too.",
+   "d": "You can test the Sites you build right inside ChatGPT and bring fresh web context into your project, too.",
+   "dsrc": [
+    "You can test the Sites you build right inside ChatGPT and bring fresh web context into your project, too."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Example types. The page lists resource hubs, dashboards, trackers, request forms, calculators and guided processes as typical sites. An onboarding hub fits the first.",
+      "Prohibited content. The page lists Protected Health Information among prohibited uses. Never put health details of employees on a site."
+     ],
+     "src": [
+      "Example types. The page lists resource hubs, dashboards, trackers, request forms, calculators and guided processes as typical sites. An onboarding hub fits the first.",
+      "Prohibited content. The page lists Protected Health Information among prohibited uses. Never put health details of employees on a site."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Test like a new hire. Open it on a phone, click every link, read it slowly, and ask a colleague to try it.",
+      "Own the content. Decide who updates it and how often. An outdated portal is worse than none.",
+      "Worked example (made up). Page \"Your first week\": a checklist with Day 1 to Day 5 and a contact card for IT and HR."
+     ],
+     "src": [
+      "Test like a new hire. Open it on a phone, click every link, read it slowly, and ask a colleague to try it.",
+      "Own the content. Decide who updates it and how often. An outdated portal is worse than none.",
+      "Worked example (made up). Page \"Your first week\": a checklist with Day 1 to Day 5 and a contact card for IT and HR."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Updates",
+   "p": "ChatGPT can also update them as the underlying information changes.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Updates as information changes",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "ChatGPT can also update them as the underlying information changes.",
+   "d": "ChatGPT can also update them as the underlying information changes.",
+   "dsrc": [
+    "ChatGPT can also update them as the underlying information changes."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Managing a site. The page says you can review analytics and inspect saved versions of a site. Use versions to go back if an edit breaks it."
+     ],
+     "src": [
+      "Managing a site. The page says you can review analytics and inspect saved versions of a site. Use versions to go back if an edit breaks it."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "HR example prompt. The 8am automation above is a general example. For onboarding try: \"Build a one-page site for a new Support Coordinator's first week: a Day 1 to Day 5 checklist, who to meet, and links to policies. Use made-up details only.\"",
+      "Common mistake. Publishing once and never updating policy links."
+     ],
+     "src": [
+      "HR example prompt. The 8am automation above is a general example. For onboarding try: \"Build a one-page site for a new Support Coordinator's first week: a Day 1 to Day 5 checklist, who to meet, and links to policies. Use made-up details only.\"",
+      "Common mistake. Publishing once and never updating policy links."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Use the onboarding guide from the last lesson, with made-up details only. Ask ChatGPT to build it as a site. Paste what ChatGPT says it built, or describe what you see. If Sites is not on your plan, write which parts of your guide you would put on the site and who would see it.",
+     "src": [
+      "Your turn: Use the onboarding guide from the last lesson, with made-up details only. Ask ChatGPT to build it as a site. Paste what ChatGPT says it built, or describe what you see. If Sites is not on your plan, write which parts of your guide you would put on the site and who would see it."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: You can test the Sites you build right inside ChatGPT and bring fresh web context into your project, too.",
+     "src": [
+      "Hint if stuck: You can test the Sites you build right inside ChatGPT and bring fresh web context into your project, too."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Sharing",
+   "p": "A Site can be shared with your team or publicly through a URL.",
+   "on": [
+    "b1",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Team or public URL",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "A Site can be shared with your team or publicly through a URL.",
+   "d": "A Site can be shared with your team or publicly through a URL.",
+   "dsrc": [
+    "A Site can be shared with your team or publicly through a URL."
+   ],
+   "pk": [
+    "b1",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Cost and availability. The page points to a separate Usage and cost page and the Help Center for plan availability. Check them for your plan before you promise a portal."
+     ],
+     "src": [
+      "Cost and availability. The page points to a separate Usage and cost page and the Help Center for plan availability. Check them for your plan before you promise a portal."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Method: page plan in three columns. For each page write: who sees it, what it must do, who updates it. Build only after all three columns are filled.",
+      "Self-check. Ask yourself: \"If the link were forwarded outside the company, what would be exposed?\" If anything, remove it."
+     ],
+     "src": [
+      "Method: page plan in three columns. For each page write: who sees it, what it must do, who updates it. Build only after all three columns are filled.",
+      "Self-check. Ask yourself: \"If the link were forwarded outside the company, what would be exposed?\" If anything, remove it."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "The site is made from your guide",
+      "Only made-up details are on it",
+      "You know who can open it"
+     ],
+     "src": [
+      "The site is made from your guide",
+      "Only made-up details are on it",
+      "You know who can open it"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: your onboarding site, or your plan for it.",
+     "src": [
+      "Keep in your work kit: your onboarding site, or your plan for it."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "What stage does the page give Sites?",
+   "o": [
+    "Public beta.",
+    "A finished product.",
+    "Not yet announced."
+   ],
+   "ok": 0,
+   "why": "We're also introducing Sites in ChatGPT in public beta."
+  },
+  {
+   "q": "What can ChatGPT do as the underlying information changes?",
+   "o": [
+    "Update the Site",
+    "Delete the Site",
+    "Nothing"
+   ],
+   "ok": 0,
+   "why": "ChatGPT can also update them as the underlying information changes."
+  },
+  {
+   "q": "What should you do before sharing an onboarding site?",
+   "o": [
+    "Test it like a new hire, on a phone, clicking every link",
+    "Put salaries on it",
+    "Publish and never update"
+   ],
+   "ok": 0,
+   "why": "Test, keep secrets out, and assign an owner for updates."
+  }
+ ],
+ "sk": {
+  "tpl": "stairs",
+  "N": [
+   [
+    "Uses",
+    "yel",
+    ""
+   ],
+   [
+    "Test",
+    "blue",
+    "Test inside ChatGPT"
+   ],
+   [
+    "Updates",
+    "org",
+    ""
+   ],
+   [
+    "Sharing",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Dashboards, trackers, calendars",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Test inside ChatGPT",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Updates as information changes",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     3
+    ],
+    "pk": [
+     1,
+     3
+    ],
+    "tag": [
+     3,
+     "Team or public URL",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

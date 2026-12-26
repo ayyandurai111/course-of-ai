@@ -1,0 +1,439 @@
+{
+ "t": "Make Output You Can Share",
+ "sub": "Check who can open a shared link.",
+ "min": 5,
+ "learn": [
+  "Chat: Lots of text",
+  "Document: One clean page",
+  "Review: Check it"
+ ],
+ "ml": [
+  "Context",
+  "Clarity",
+  "Risk"
+ ],
+ "N": {
+  "b0": [
+   80,
+   70,
+   "q",
+   "Chat",
+   "yel"
+  ],
+  "b1": [
+   80,
+   250,
+   "d",
+   "Document",
+   "blue"
+  ],
+  "b2": [
+   300,
+   160,
+   "r",
+   "Review",
+   "org"
+  ],
+  "b3": [
+   510,
+   160,
+   "o",
+   "Share",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b2"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Chat",
+   "p": "A chat reply is hard to share as it is.",
+   "on": [
+    "b0",
+    "b2"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b2",
+    "Lots of text",
+    ""
+   ],
+   "m": [
+    "Low",
+    "Low",
+    "High"
+   ],
+   "src": "A chat reply is hard to share as it is.",
+   "d": "A chat reply is hard to share as it is.",
+   "dsrc": [
+    "A chat reply is hard to share as it is."
+   ],
+   "pk": [
+    "b0",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "Rekha gets a good plan in chat, then spends an hour copying it into something her team can read.",
+     "src": [
+      "Rekha gets a good plan in chat, then spends an hour copying it into something her team can read."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "Artifacts. Claude Academy describes artifacts as outputs such as documents, decks, designs, dashboards and prototypes. They open in a window beside the chat.",
+      "When one appears. Claude makes one when the output stands alone and you will want to edit, reuse or share it. You can also ask for it."
+     ],
+     "src": [
+      "Artifacts. Claude Academy describes artifacts as outputs such as documents, decks, designs, dashboards and prototypes. They open in a window beside the chat.",
+      "When one appears. Claude makes one when the output stands alone and you will want to edit, reuse or share it. You can also ask for it."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Method. Make the plan in chat first. When it is right, ask for the document or table you will send.",
+      "Worked example (made up). Rekha asks for the launch plan as a one page table with Owner and Date. She reads every row, fixes two dates, then shares it with her team with view access only."
+     ],
+     "src": [
+      "Method. Make the plan in chat first. When it is right, ask for the document or table you will send.",
+      "Worked example (made up). Rekha asks for the launch plan as a one page table with Owner and Date. She reads every row, fixes two dates, then shares it with her team with view access only."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Document",
+   "p": "Ask for a separate document, table or small tool.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "One clean page",
+    ""
+   ],
+   "m": [
+    "Some",
+    "Fair",
+    "Medium"
+   ],
+   "src": "Ask for a separate document, table or small tool.",
+   "d": "Ask for a separate document, table or small tool.",
+   "dsrc": [
+    "Ask for a separate document, table or small tool."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Ask for the thing. The lesson advises asking for the deliverable itself, being specific about features, and describing who will use it.",
+      "Edit. You can type changes yourself, comment on one part, or ask Claude in the chat. Direct editing and sharing happen on desktop or web."
+     ],
+     "src": [
+      "Ask for the thing. The lesson advises asking for the deliverable itself, being specific about features, and describing who will use it.",
+      "Edit. You can type changes yourself, comment on one part, or ask Claude in the chat. Direct editing and sharing happen on desktop or web."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Common mistake. Sharing a link before reading the whole document.",
+      "Ask yourself. Who can open this link, and should they see everything in it?"
+     ],
+     "src": [
+      "Common mistake. Sharing a link before reading the whole document.",
+      "Ask yourself. Who can open this link, and should they see everything in it?"
+     ]
+    },
+    {
+     "h": "The demo",
+     "li": [
+      "Weak: Give me the plan.",
+      "Strong: Make a one-page onboarding checklist as a separate document with Day, Task and Owner columns, using only the notes below."
+     ],
+     "src": [
+      "Weak: Give me the plan.",
+      "Strong: Make a one-page onboarding checklist as a separate document with Day, Task and Owner columns, using only the notes below."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Review",
+   "p": "Read it fully before you share it.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Check it",
+    ""
+   ],
+   "m": [
+    "Good",
+    "Clear",
+    "Lower"
+   ],
+   "src": "Read it fully before you share it.",
+   "d": "Read it fully before you share it.",
+   "dsrc": [
+    "Read it fully before you share it."
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Private by default. Artifacts are private until shared. Sharing can be with people by name or email at view, comment or edit level.",
+      "Link settings. On Team and Enterprise, links stay inside the organization by default. Sharing outside needs an owner to turn it on."
+     ],
+     "src": [
+      "Private by default. Artifacts are private until shared. Sharing can be with people by name or email at view, comment or edit level.",
+      "Link settings. On Team and Enterprise, links stay inside the organization by default. Sharing outside needs an owner to turn it on."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Red flags. Private figures or names inside something you are about to share outside your organization.",
+      "Variation: slides. Ask for a doc first, review it, then ask for a short deck from it."
+     ],
+     "src": [
+      "Red flags. Private figures or names inside something you are about to share outside your organization.",
+      "Variation: slides. Ask for a doc first, review it, then ask for a short deck from it."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Create one document from the sample notes in your app. Review it, then paste the content and say who you would share it with.",
+     "src": [
+      "Your turn: Create one document from the sample notes in your app. Review it, then paste the content and say who you would share it with."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: Ask for headings or columns by name.",
+     "src": [
+      "Hint if stuck: Ask for headings or columns by name."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Share",
+   "p": "Check who can open a shared link.",
+   "on": [
+    "b3"
+   ],
+   "ed": [],
+   "bub": [
+    "b3",
+    "Send with care",
+    ""
+   ],
+   "m": [
+    "Strong",
+    "Clear",
+    "Low"
+   ],
+   "src": "Check who can open a shared link.",
+   "d": "Check who can open a shared link.",
+   "dsrc": [
+    "Check who can open a shared link."
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Export. Decks can export to PowerPoint or PDF, and docs to Google Docs or Word."
+     ],
+     "src": [
+      "Export. Decks can export to PowerPoint or PDF, and docs to Google Docs or Word."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Mini-exercise. Turn one chat plan into a table and share it only with yourself first. Check how it looks.",
+      "Checklist. Read in full, facts checked, access level chosen, who can open it confirmed."
+     ],
+     "src": [
+      "Mini-exercise. Turn one chat plan into a table and share it only with yourself first. Check how it looks.",
+      "Checklist. Read in full, facts checked, access level chosen, who can open it confirmed."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "The content matches the notes",
+      "It fits one page",
+      "Sharing access was considered"
+     ],
+     "src": [
+      "The content matches the notes",
+      "It fits one page",
+      "Sharing access was considered"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: one shareable document.",
+     "src": [
+      "Keep in your work kit: one shareable document."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "What should you check before sharing a link?",
+   "o": [
+    "The colour of the button",
+    "Who can open it and what it contains",
+    "How long you chatted"
+   ],
+   "ok": 1,
+   "why": "A link can reach more people than you expect."
+  },
+  {
+   "q": "What do you do before sharing a document?",
+   "o": [
+    "Share first, read later",
+    "Delete the headings",
+    "Read it fully"
+   ],
+   "ok": 2,
+   "why": "Read it fully."
+  }
+ ],
+ "sk": {
+  "tpl": "funnel",
+  "N": [
+   [
+    "Chat",
+    "yel",
+    "Lots of text"
+   ],
+   [
+    "Document",
+    "blue",
+    "One clean page"
+   ],
+   [
+    "Review",
+    "org",
+    "Check it"
+   ],
+   [
+    "Share",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    2
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0,
+     2
+    ],
+    "pk": [
+     0,
+     2
+    ],
+    "tag": [
+     2,
+     "Lots of text",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "One clean page",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2,
+     3
+    ],
+    "pk": [
+     2,
+     3
+    ],
+    "tag": [
+     3,
+     "Check it",
+     ""
+    ]
+   },
+   {
+    "on": [
+     3
+    ],
+    "pk": null,
+    "tag": [
+     3,
+     "Send with care",
+     ""
+    ]
+   }
+  ]
+ }
+}

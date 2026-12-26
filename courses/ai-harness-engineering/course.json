@@ -1,6 +1,7 @@
 {
   "title": "AI Harness Engineering",
   "description": "Tell your AI teacher what agent you want to build, and build it together, lesson by lesson: the loop, tools, MCP, context, prompts, memory, helper agents, safety, testing, skills, hooks, self-checking, streaming and production. Your teacher builds each part and explains why it is there.",
+  "category": "developer",
   "published": true,
   "sort": 1,
   "topics": [

@@ -1,0 +1,442 @@
+{
+ "t": "Confidential Financial Data: Mask Before You Paste",
+ "sub": "Mask names and IDs but keep the amounts and rows, so the checks still work.",
+ "min": 5,
+ "learn": [
+  "Policy: Company rules first",
+  "Mask: Stand-ins, same amounts",
+  "Sharing: Who can see it"
+ ],
+ "ml": [
+  "Evidence",
+  "Checks",
+  "Risk"
+ ],
+ "N": {
+  "b0": [
+   70,
+   160,
+   "lock",
+   "Policy",
+   "yel"
+  ],
+  "b1": [
+   220,
+   160,
+   "r",
+   "Mask",
+   "blue"
+  ],
+  "b2": [
+   370,
+   160,
+   "g",
+   "Sharing",
+   "org"
+  ],
+  "b3": [
+   520,
+   160,
+   "cross",
+   "Files",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Policy",
+   "p": "If you use ChatGPT at work, your company's rules come first.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Company rules first",
+    ""
+   ],
+   "m": [
+    "Low",
+    "Low",
+    "High"
+   ],
+   "src": "If you use ChatGPT at work, your company's rules come first.",
+   "d": "OpenAI says to check your organization's AI policies before you use it for work.",
+   "dsrc": [
+    "OpenAI says to check your organization's AI policies before you use it for work."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "Karthik pastes a full vendor payment batch into a chat to check one total. The batch has bank account numbers, a tax ID and a staff name. He only needed the four amounts and the row count.",
+     "src": [
+      "Karthik pastes a full vendor payment batch into a chat to check one total. The batch has bank account numbers, a tax ID and a staff name. He only needed the four amounts and the row count."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "No list of banned data. OpenAI's page does not list what to keep out of prompts. So your own company policy and your own masking rules are the guide.",
+      "Recording features. OpenAI says recording features may capture personal information and are available only if a workspace admin enables them. Get every participant's agreement first and follow your organization's policy."
+     ],
+     "src": [
+      "No list of banned data. OpenAI's page does not list what to keep out of prompts. So your own company policy and your own masking rules are the guide.",
+      "Recording features. OpenAI says recording features may capture personal information and are available only if a workspace admin enables them. Get every participant's agreement first and follow your organization's policy."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Method. Before you paste, ask four questions: what do I need checked, which columns are needed, which columns hold identities, and who will see the chat. Remove or replace the identity columns.",
+      "Worked example (made up). Karthik's batch has 40 rows and a total of 612,400. He replaces vendor names with Vendor A to Vendor Z and then Vendor AA onwards, and deletes the bank column. The total is still 612,400 and the rows are still 40.",
+      "Common mistake. Masking the name column but leaving a phone number in a free-text note. Search every text column before you share."
+     ],
+     "src": [
+      "Method. Before you paste, ask four questions: what do I need checked, which columns are needed, which columns hold identities, and who will see the chat. Remove or replace the identity columns.",
+      "Worked example (made up). Karthik's batch has 40 rows and a total of 612,400. He replaces vendor names with Vendor A to Vendor Z and then Vendor AA onwards, and deletes the bank column. The total is still 612,400 and the rows are still 40.",
+      "Common mistake. Masking the name column but leaving a phone number in a free-text note. Search every text column before you share."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Mask",
+   "p": "Replace names, account numbers and IDs with stand-ins such as Vendor A, but keep every amount and every row.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Stand-ins, same amounts",
+    ""
+   ],
+   "m": [
+    "Some",
+    "Fair",
+    "Medium"
+   ],
+   "src": "Replace names, account numbers and IDs with stand-ins such as Vendor A, but keep every amount and every row.",
+   "d": "Then the total and the row count still tie, so the AI's checks still work.",
+   "dsrc": [
+    "Then the total and the row count still tie, so the AI's checks still work."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Not a licensed professional. OpenAI says ChatGPT is not a licensed professional. Do not rely on it alone for legal or financial decisions. Check with a qualified expert or your policy first.",
+      "Verify in three steps. OpenAI says to double-check critical facts against trusted sources. If you used search or deep research, open the links and check the citations. Have a person review important work."
+     ],
+     "src": [
+      "Not a licensed professional. OpenAI says ChatGPT is not a licensed professional. Do not rely on it alone for legal or financial decisions. Check with a qualified expert or your policy first.",
+      "Verify in three steps. OpenAI says to double-check critical facts against trusted sources. If you used search or deep research, open the links and check the citations. Have a person review important work."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Ask yourself. If this chat were opened by my manager tomorrow, would I be comfortable? If not, mask more.",
+      "Red flags. Stop if the file came from outside and you do not know its source. Stop if the policy does not say whether the tool is allowed."
+     ],
+     "src": [
+      "Ask yourself. If this chat were opened by my manager tomorrow, would I be comfortable? If not, mask more.",
+      "Red flags. Stop if the file came from outside and you do not know its source. Stop if the policy does not say whether the tool is allowed."
+     ]
+    },
+    {
+     "h": "The demo",
+     "li": [
+      "Weak: Check this batch: [full batch with bank account numbers]",
+      "Strong: Here is a masked payment batch: Vendor A to Vendor D, with the real amounts. Check that the four amounts add up to the total shown, and list anything that looks odd. Tell me what extra detail you would need, so I can decide whether it is safe to share."
+     ],
+     "src": [
+      "Weak: Check this batch: [full batch with bank account numbers]",
+      "Strong: Here is a masked payment batch: Vendor A to Vendor D, with the real amounts. Check that the four amounts add up to the total shown, and list anything that looks odd. Tell me what extra detail you would need, so I can decide whether it is safe to share."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Sharing",
+   "p": "Files in a shared project are open to everyone who has access.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Who can see it",
+    ""
+   ],
+   "m": [
+    "Good",
+    "Clear",
+    "Lower"
+   ],
+   "src": "Files in a shared project are open to everyone who has access.",
+   "d": "Anthropic also says scheduled tasks run when no one is watching, and its safety guidance says not to schedule tasks that access sensitive files.",
+   "dsrc": [
+    "Anthropic also says scheduled tasks run when no one is watching, and its safety guidance says not to schedule tasks that access sensitive files."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Keep a record. If your employer expects you to disclose AI use, OpenAI says to keep conversation links or logs. Then others can see how the AI helped.",
+      "Excel retention. Anthropic's Claude for Excel page says it does not inherit custom data retention settings your organization may have set. Its activity is not in Enterprise audit logs."
+     ],
+     "src": [
+      "Keep a record. If your employer expects you to disclose AI use, OpenAI says to keep conversation links or logs. Then others can see how the AI helped.",
+      "Excel retention. Anthropic's Claude for Excel page says it does not inherit custom data retention settings your organization may have set. Its activity is not in Enterprise audit logs."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Keep a key. Keep a small mapping table of stand-ins and real names, outside the chat. Use it only when you turn the answer back into real work.",
+      "Variation: payroll check. For a payroll check, replace each employee with Staff 01, Staff 02 and so on. Keep the pay amounts and the row count."
+     ],
+     "src": [
+      "Keep a key. Keep a small mapping table of stand-ins and real names, outside the chat. Use it only when you turn the answer back into real work.",
+      "Variation: payroll check. For a payroll check, replace each employee with Staff 01, Staff 02 and so on. Keep the pay amounts and the row count."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Take the sample batch and mask it: names, bank accounts, tax IDs, phone numbers and the staff name. Keep every amount and all four rows. Then, in a new chat with no earlier messages, ask an AI to check the total of your masked batch. Save the masked batch and the AI's answer.",
+     "src": [
+      "Your turn: Take the sample batch and mask it: names, bank accounts, tax IDs, phone numbers and the staff name. Keep every amount and all four rows. Then, in a new chat without this course connected, ask an AI to check the total of your masked batch. Paste the masked batch and the AI's answer."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: Read the note column slowly. Details hide there.",
+     "src": [
+      "Hint if stuck: Read the note column slowly. Details hide there."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Files",
+   "p": "A spreadsheet from outside can hide instructions for the AI.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Trust the source",
+    ""
+   ],
+   "m": [
+    "Strong",
+    "Clear",
+    "Low"
+   ],
+   "src": "A spreadsheet from outside can hide instructions for the AI.",
+   "d": "The Claude for Excel guide says to use it only with trusted spreadsheets, because files from external sources can try to make the add-in extract data or change records.",
+   "dsrc": [
+    "The Claude for Excel guide says to use it only with trusted spreadsheets, because files from external sources can try to make the add-in extract data or change records."
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Live sharing beta. Anthropic says live dashboard sharing lets viewers see results through your connection, even without their own ledger access. They can see everything a query returns, including data not shown on the page."
+     ],
+     "src": [
+      "Live sharing beta. Anthropic says live dashboard sharing lets viewers see results through your connection, even without their own ledger access. They can see everything a query returns, including data not shown on the page."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Mini-exercise. Take five made-up payment rows with a name, an account number and a note. Mask them so the total still ties. Write what you removed.",
+      "Checklist. Policy read, identity columns masked, notes searched, total and rows still tie, audience decided, no scheduled run on sensitive files."
+     ],
+     "src": [
+      "Mini-exercise. Take five made-up payment rows with a name, an account number and a note. Mask them so the total still ties. Write what you removed.",
+      "Checklist. Policy read, identity columns masked, notes searched, total and rows still tie, audience decided, no scheduled run on sensitive files."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "No name, account number, ID or phone number is left",
+      "The row count and the total match the original",
+      "The total check was done on the masked copy"
+     ],
+     "src": [
+      "No name, account number, ID or phone number is left",
+      "The row count and the total match the original",
+      "The total check was done on the masked copy"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: your masking checklist.",
+     "src": [
+      "Keep in your work kit: your masking checklist."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "What is the safest way to get a payment batch total checked?",
+   "o": [
+    "Share a masked copy with the same rows and amounts",
+    "Paste the whole batch with bank details",
+    "Send a photo of the bank statement"
+   ],
+   "ok": 0,
+   "why": "The check needs the amounts and the rows, not the identities."
+  },
+  {
+   "q": "Where can private details hide after you mask the columns?",
+   "o": [
+    "In the column headings",
+    "In free-text note columns",
+    "Nowhere"
+   ],
+   "ok": 1,
+   "why": "Notes often hold a name or a phone number."
+  }
+ ],
+ "sk": {
+  "tpl": "gate",
+  "N": [
+   [
+    "Policy",
+    "yel",
+    "Company rules first"
+   ],
+   [
+    "Mask",
+    "blue",
+    "Stand-ins, same amounts"
+   ],
+   [
+    "Sharing",
+    "org",
+    "Who can see it"
+   ],
+   [
+    "Files",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Company rules first",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Stand-ins, same amounts",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Who can see it",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2,
+     3
+    ],
+    "pk": [
+     2,
+     3
+    ],
+    "tag": [
+     3,
+     "Trust the source",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

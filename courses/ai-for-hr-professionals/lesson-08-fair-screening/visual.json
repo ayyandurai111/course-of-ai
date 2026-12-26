@@ -1,0 +1,447 @@
+{
+ "t": "Fair Screening: People Decide",
+ "sub": "Watch for bias and perspective.",
+ "min": 5,
+ "learn": [
+  "Bias: Watch for it",
+  "Human check: Important work",
+  "Your decision: People decisions"
+ ],
+ "ml": [
+  "Bias",
+  "Human check",
+  "Decision"
+ ],
+ "N": {
+  "b0": [
+   70,
+   160,
+   "broken",
+   "Bias",
+   "yel"
+  ],
+  "b1": [
+   220,
+   160,
+   "heart",
+   "Human check",
+   "blue"
+  ],
+  "b2": [
+   370,
+   160,
+   "lock",
+   "Decision",
+   "org"
+  ],
+  "b3": [
+   520,
+   160,
+   "r",
+   "Judge it",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Bias",
+   "p": "Watch for bias and perspective. Models may not be free from bias, so review outputs carefully and assess conclusions critically.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Watch for bias and perspective",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Open",
+    "Open"
+   ],
+   "src": "Watch for bias and perspective. Models may not be free from bias, so review outputs carefully and assess conclusions critically.",
+   "d": "Watch for bias and perspective. Models may not be free from bias, so review outputs carefully and assess conclusions critically.",
+   "dsrc": [
+    "Watch for bias and perspective. Models may not be free from bias, so review outputs carefully and assess conclusions critically."
+   ],
+   "deep": [
+    {
+     "h": "The story",
+     "p": "In this lesson you check the screening rubric you made in the last lesson.",
+     "src": [
+      "In this lesson you check the screening rubric you made in the last lesson."
+     ]
+    },
+    {
+     "h": "More detail",
+     "li": [
+      "Provider bias. The ICO says: You should seek clear assurances from the AI provider that they have mitigated bias",
+      "Candidates. The ICO says: Candidates must be informed how they can challenge any automated decisions made by the tool.",
+      "Responsibility. Practice Creation, Transparency, and Deployment Diligence to take responsibility for AI-assisted work"
+     ],
+     "src": [
+      "Provider bias. The ICO says: You should seek clear assurances from the AI provider that they have mitigated bias",
+      "Candidates. The ICO says: Candidates must be informed how they can challenge any automated decisions made by the tool.",
+      "Responsibility. Practice Creation, Transparency, and Deployment Diligence to take responsibility for AI-assisted work"
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Where bias comes from. AI learns from human writing and past decisions, so it can repeat old patterns. Bias also enters through your own wording and your own review.",
+      "Words to look for. Age hints (\"young\", \"digital native\", \"energetic\"), gender-coded words (\"aggressive\", \"nurturing\"), and unnecessary demands such as a specific college, accent, marital or family status, or perfect attendance history.",
+      "Two simple tests. Swap test: replace the candidate's name or gender in your head; would the score change? Evidence test: can you point to a line in the CV or interview that supports each score?"
+     ],
+     "src": [
+      "Where bias comes from. AI learns from human writing and past decisions, so it can repeat old patterns. Bias also enters through your own wording and your own review.",
+      "Words to look for. Age hints (\"young\", \"digital native\", \"energetic\"), gender-coded words (\"aggressive\", \"nurturing\"), and unnecessary demands such as a specific college, accent, marital or family status, or perfect attendance history.",
+      "Two simple tests. Swap test: replace the candidate's name or gender in your head; would the score change? Evidence test: can you point to a line in the CV or interview that supports each score?"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Human check",
+   "p": "Keep a human in the loop for important work.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "A person stays in the loop",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Open"
+   ],
+   "src": "Keep a human in the loop for important work.",
+   "d": "Keep a human in the loop for important work.",
+   "dsrc": [
+    "Keep a human in the loop for important work."
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Six checks. The ICO says to ask six things of an AI recruitment tool: DPIA, lawful basis, roles and contracts, bias and accuracy, transparency, and minimisation. Use them as a screening checklist.",
+      "Monitor outputs. The ICO says recruiters should monitor outputs for fairness and accuracy problems, raise them with the provider, and ask for documentation."
+     ],
+     "src": [
+      "Six checks. The ICO says to ask six things of an AI recruitment tool: DPIA, lawful basis, roles and contracts, bias and accuracy, transparency, and minimisation. Use them as a screening checklist.",
+      "Monitor outputs. The ICO says recruiters should monitor outputs for fairness and accuracy problems, raise them with the provider, and ask for documentation."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Transparency. Tell candidates when AI is used in the process and how they can ask for a human review. Check your local rules on automated decisions.",
+      "Never auto-reject. Use AI to organise evidence. A person reads and decides on every rejection.",
+      "Common mistake. Asking AI to rank people from CVs and trusting the ranking."
+     ],
+     "src": [
+      "Transparency. Tell candidates when AI is used in the process and how they can ask for a human review. Check your local rules on automated decisions.",
+      "Never auto-reject. Use AI to organise evidence. A person reads and decides on every rejection.",
+      "Common mistake. Asking AI to rank people from CVs and trusting the ranking."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Decision",
+   "p": "Claude can prepare what a decision needs, and decisions about people stay with you.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Decisions about people stay with you",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "Claude can prepare what a decision needs, and decisions about people stay with you.",
+   "d": "Claude can prepare what a decision needs, and decisions about people stay with you.",
+   "dsrc": [
+    "Claude can prepare what a decision needs, and decisions about people stay with you."
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "EU AI Act. The European Commission's page lists AI tools for employment and worker management, such as CV-sorting software, as high risk. This applies to the EU.",
+      "EU high-risk duties. The page lists human oversight, logging, risk assessment and training data that reduces discrimination. It gives 2 December 2027 as the date for the employment use cases, after the AI Omnibus changes. Check the current date."
+     ],
+     "src": [
+      "EU AI Act. The European Commission's page lists AI tools for employment and worker management, such as CV-sorting software, as high risk. This applies to the EU.",
+      "EU high-risk duties. The page lists human oversight, logging, risk assessment and training data that reduces discrimination. It gives 2 December 2027 as the date for the employment use cases, after the AI Omnibus changes. Check the current date."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Method: a fair screening round in four steps. 1) Fix the rubric before you see any CV. 2) Remove names and photos for the first read. 3) Score each criterion with evidence from the CV. 4) A person reviews every rejection.",
+      "Worked example (made up). Two candidates (made up) score 3 and 3 on \"reporting\". Reason given for one: \"a good school\". That is not in the rubric. Remove it and rescore from evidence only."
+     ],
+     "src": [
+      "Method: a fair screening round in four steps. 1) Fix the rubric before you see any CV. 2) Remove names and photos for the first read. 3) Score each criterion with evidence from the CV. 4) A person reviews every rejection.",
+      "Worked example (made up). Two candidates (made up) score 3 and 3 on \"reporting\". Reason given for one: \"a good school\". That is not in the rubric. Remove it and rescore from evidence only."
+     ]
+    },
+    {
+     "h": "Your turn",
+     "p": "Your turn: Read your screening rubric from the last lesson. Find any words that treat people unfairly and remove them. Write what you changed. The decision is yours, not the AI's. You may ask the AI to point out words you missed; judge each one yourself.",
+     "src": [
+      "Your turn: Read your screening rubric from the last lesson. Find any words that treat people unfairly and remove them. Write what you changed. The decision is yours, not the AI's. You may ask the AI to point out words you missed; judge each one yourself."
+     ]
+    },
+    {
+     "h": "If you get stuck",
+     "p": "Hint if stuck: Keep a human in the loop for important work.",
+     "src": [
+      "Hint if stuck: Keep a human in the loop for important work."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Judge it",
+   "p": "Evaluate AI outputs, processes, and behavior critically and refine results through the Description-Discernment loop",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Evaluate output critically",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "Evaluate AI outputs, processes, and behavior critically and refine results through the Description-Discernment loop",
+   "d": "Evaluate AI outputs, processes, and behavior critically and refine results through the Description-Discernment loop",
+   "dsrc": [
+    "Evaluate AI outputs, processes, and behavior critically and refine results through the Description-Discernment loop"
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "New York City rule. The city's DCWP page says Local Law 144 bars using an automated employment decision tool without a bias audit in the previous year, public audit information and notices. This is New York City only.",
+      "Notice timing. The DCWP page says notice must be given 10 business days before the tool is used, per its slide revision of June 2023. Check the page for any change."
+     ],
+     "src": [
+      "New York City rule. The city's DCWP page says Local Law 144 bars using an automated employment decision tool without a bias audit in the previous year, public audit information and notices. This is New York City only.",
+      "Notice timing. The DCWP page says notice must be given 10 business days before the tool is used, per its slide revision of June 2023. Check the page for any change."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Red flags. Scores with no evidence line. A tool that filters on age, gender or similar traits. No way for a candidate to ask for a human review.",
+      "Mini-exercise. Take your rubric and underline every word that is not about the work. Replace each with a work-related one."
+     ],
+     "src": [
+      "Red flags. Scores with no evidence line. A tool that filters on age, gender or similar traits. No way for a candidate to ask for a human review.",
+      "Mini-exercise. Take your rubric and underline every word that is not about the work. Replace each with a work-related one."
+     ]
+    },
+    {
+     "h": "Checklist",
+     "li": [
+      "Words that treat people unfairly were found and removed",
+      "You wrote what you changed",
+      "The decision stayed with you"
+     ],
+     "src": [
+      "Words that treat people unfairly were found and removed",
+      "You wrote what you changed",
+      "The decision stayed with you"
+     ]
+    },
+    {
+     "h": "Keep",
+     "p": "Keep in your work kit: your checked rubric.",
+     "src": [
+      "Keep in your work kit: your checked rubric."
+     ]
+    }
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Who makes decisions about people?",
+   "o": [
+    "The AI alone.",
+    "The rubric.",
+    "You do."
+   ],
+   "ok": 2,
+   "why": "Decisions about people stay with you."
+  },
+  {
+   "q": "What should you do once Claude gives you a result?",
+   "o": [
+    "Share it at once",
+    "Read and evaluate it before you use or share it",
+    "Delete the chat"
+   ],
+   "ok": 1,
+   "why": "Once Claude gives you a result, read and evaluate it before you use or share it."
+  },
+  {
+   "q": "Which is a simple test for bias in a score?",
+   "o": [
+    "The swap test: would the score change if the name or gender changed?",
+    "Ask the AI to rank everyone",
+    "Use only the first CV"
+   ],
+   "ok": 0,
+   "why": "Also check there is evidence for each score; a person decides every rejection."
+  }
+ ],
+ "sk": {
+  "tpl": "versus",
+  "N": [
+   [
+    "Bias",
+    "yel",
+    ""
+   ],
+   [
+    "Human check",
+    "blue",
+    ""
+   ],
+   [
+    "Decision",
+    "org",
+    ""
+   ],
+   [
+    "Judge it",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Watch for bias and perspective",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "A person stays in the loop",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Decisions about people stay with you",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2,
+     3
+    ],
+    "pk": [
+     2,
+     3
+    ],
+    "tag": [
+     3,
+     "Evaluate output critically",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}
