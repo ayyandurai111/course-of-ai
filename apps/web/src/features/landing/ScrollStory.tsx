@@ -13,8 +13,7 @@ import { useEffect, useLayoutEffect, useRef } from "react";
 import type { CSSProperties } from "react";
 import { StorySkeleton } from "../../components/Skeleton";
 import AuthForm from "../auth/AuthForm";
-import CourseThumb from "../../components/CourseThumb";
-import type { PublicCourse } from "../../lib/api";
+import CategoryScene from "./CategoryScene";
 import {
   COMPARE,
   ERAS,
@@ -29,9 +28,6 @@ import type { StoryEngine } from "./storyEngine";
 import TeamScenes from "./TeamScenes";
 import { ANCHORS, HOLD_ANCHORS, anchorProgress } from "./storyTimeline";
 import type { AnchorName, HoldAnchorName } from "./storyTimeline";
-
-// How many real courses fit on the "Pick your path" scene.
-const MAX_STAGE_COURSES = 4;
 
 // "starts fading in at a (and is fully in 0.12 later), fades out between c and d"
 const win = (a: number, c: number, d: number) =>
@@ -51,13 +47,7 @@ const ANCHOR_NAMES = Object.keys({ ...ANCHORS, ...HOLD_ANCHORS }) as (
   AnchorName | HoldAnchorName
 )[];
 
-export default function ScrollStory({
-  courses,
-  error,
-}: {
-  courses: PublicCourse[] | null;
-  error: string | null;
-}) {
+export default function ScrollStory() {
   const root = useRef<HTMLDivElement>(null);
   const engine = useRef<StoryEngine | null>(null);
 
@@ -92,19 +82,12 @@ export default function ScrollStory({
     };
   }, []);
 
-  // The course cards arrive after the first paint: tell the engine so it animates them too.
-  useEffect(() => {
-    engine.current?.collect();
-  }, [courses, error]);
-
   const goTo =
     (name: AnchorName | HoldAnchorName) => (ev: React.MouseEvent) => {
       if (!engine.current) return; // the link's own #anchor still works
       ev.preventDefault();
       engine.current.goTo(name);
     };
-
-  const shown = (courses ?? []).slice(0, MAX_STAGE_COURSES);
 
   return (
     <div className="story" ref={root}>
@@ -152,15 +135,6 @@ export default function ScrollStory({
             aria-label="Books stack up beside Arun at his table until he looks discouraged"
           />
 
-          <img
-            className="st-act st-a-teach"
-            data-pre=""
-            data-act=""
-            data-fx="teach"
-            data-w="4.2,4.32,7.58,7.7"
-            src="/story/teacher-wave.webp"
-            alt="The AI teacher waving hello"
-          />
           <img
             className="st-act st-a-focus"
             data-pre=""
@@ -279,86 +253,8 @@ export default function ScrollStory({
             <p>A certificate does not run.</p>
           </div>
 
-          {/* 04 — The teacher arrives */}
-          <div className="st-it st-top" data-w="4.2,4.32,6.68,6.8">
-            <span className="st-eb">04 — The teacher arrives</span>
-            <h2 className="st-sm">
-              <span className="st-l">
-                <span>Learn by building,</span>
-              </span>
-              <span className="st-l">
-                <span className="st-grad">with a teacher.</span>
-              </span>
-            </h2>
-          </div>
-          <figure
-            className="st-tr"
-            aria-label="Example of a first message to your AI teacher"
-          >
-            <p className="st-ln" data-w="4.5,4.62,6.68,6.8">
-              <span className="st-wt">You</span>
-              <span>“Start my course.”</span>
-            </p>
-            <p className="st-ln st-teacher" data-w="4.9,5.02,6.68,6.8">
-              <span className="st-wt">Teacher</span>
-              <span>What agent do you want to build?</span>
-            </p>
-            <p className="st-ln" data-w="5.3,5.42,6.68,6.8">
-              <span className="st-wt">You</span>
-              <span>“A research agent that reads papers.”</span>
-            </p>
-          </figure>
-          <div className="st-stat st-bl" data-ix="" data-w="5.7,5.82,6.68,6.8">
-            <b>2σ</b>
-            <span>
-              better results for students taught one to one than in a class
-              (Bloom, 1984,{" "}
-              <a
-                href="https://en.wikipedia.org/wiki/Bloom%27s_2_sigma_problem"
-                target="_blank"
-                rel="noreferrer"
-              >
-                the “2 sigma problem”
-              </a>
-              ). A private tutor for everyone was never affordable. Until now.
-            </span>
-          </div>
-
-          {/* 05 — Choose a path: the real, published courses */}
-          <div className="st-it st-top" data-ix="" data-w="6.8,6.92,7.58,7.7">
-            <span className="st-eb">05 — Choose a path</span>
-            <h2>
-              <span className="st-l">
-                <span>Pick your path.</span>
-              </span>
-              <span className="st-l">
-                <span className="st-grad">Start today.</span>
-              </span>
-            </h2>
-            <p>Lessons 1 and 2 of every course are free.</p>
-            {/* The cards sit right under the words, so there is never a gap between them, at any screen size. */}
-            <div className="st-cds" data-n={shown.length || undefined}>
-              {shown.map((c) => (
-                <a
-                  key={c.id}
-                  className="st-cc"
-                  href={`/learn/${c.id}`}
-                  aria-label={`${c.title}, lessons 1 and 2 free`}
-                >
-                  <CourseThumb courseId={c.id} title={c.title} />
-                  <div>{c.title}</div>
-                </a>
-              ))}
-              {courses && courses.length === 0 && !error && (
-                <p className="st-note">New courses are coming soon.</p>
-              )}
-              {error && (
-                <p className="st-note" role="alert">
-                  {error}
-                </p>
-              )}
-            </div>
-          </div>
+          {/* 05 — Our courses, by category */}
+          <CategoryScene />
 
           {/* 06, 07 — Visual lessons and group study (see TeamScenes.tsx) */}
           <TeamScenes />

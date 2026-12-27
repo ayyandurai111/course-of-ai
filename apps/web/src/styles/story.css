@@ -14,7 +14,7 @@
   --teal: #0b9479;
   --org: #ff6a2b;
   --hair: rgba(13, 27, 26, 0.09);
-  --U: 19.725;
+  --U: 27.175;
   --hc: 11, 148, 121;
   --sh:
     0 1px 2px rgba(8, 60, 52, 0.06), 0 14px 30px -14px rgba(8, 60, 52, 0.18),
@@ -1918,7 +1918,209 @@ html.story-dark .topbar .menu-btn {
       linear-gradient(transparent, #000 18%, #000 90%, transparent);
   }
 }
-/* the floating sticker steps aside, so this part stays clean */
-.st-lab.st-hide {
-  visibility: hidden;
+
+/* ---- 05: the three course categories (see CategoryScene.tsx) ---- */
+.st-cat {
+  --arun: 58svh; /* phone */
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: max(17svh, 124px) 6vw 1svh;
+  text-align: center;
+}
+@media (min-width: 600px) {
+  .st-cat {
+    --arun: 62svh; /* tablet */
+  }
+}
+@media (min-width: 1024px) {
+  .st-cat {
+    --arun: 66svh; /* desktop */
+  }
+}
+/* Your custom background animation goes in this layer. */
+.st-cat-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.st-cat h2,
+.st-cat p,
+.st-cat canvas {
+  position: relative;
+}
+.story .st-cat h2 {
+  font-size: clamp(2rem, min(7.6vw, 8svh), 5.2rem);
+}
+.story .st-cat p {
+  max-width: 44ch;
+  min-height: 3.2em;
+  margin-top: 10px;
+}
+/* The frames are 2:3 cut-outs of Arun; this box is also his shadow. */
+.st-cat canvas {
+  flex: 0 1 var(--arun);
+  min-height: 0;
+  aspect-ratio: 2 / 3;
+  max-width: 100%;
+  margin-top: auto;
+  background: radial-gradient(
+    ellipse 26% 1.8% at 50% 95%,
+    rgba(13, 27, 26, 0.16),
+    transparent 100%
+  );
+}
+
+.st-cat-bg canvas,
+.st-cat-bg > div {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  flex: none;
+  margin: 0;
+  background: none;
+}
+.st-cat-bg figure {
+  position: absolute;
+  margin: 0;
+  opacity: 0;
+  transform: translate(-50%, 16px);
+  transition:
+    opacity 0.45s,
+    transform 0.45s;
+}
+.st-cat-bg figure.on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.st-cat-bg figure span {
+  display: grid;
+  place-items: center;
+  width: clamp(46px, 4.6vw, 62px);
+  aspect-ratio: 1;
+  margin: auto;
+  border-radius: 24%;
+  background: #fff;
+  box-shadow: 0 14px 34px -14px rgba(26, 27, 46, 0.22);
+}
+.st-cat-bg figure svg {
+  width: 46%;
+  height: 46%;
+}
+.st-cat-bg figcaption {
+  margin-top: 8px;
+  color: #5b6078;
+  font-size: clamp(0.68rem, 1.1vw, 0.86rem);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Every scene: words centred at the top, as in the problem section; the tag stays top left. */
+.story .st-it,
+.story .st-it.st-top,
+.story .tm .st-it {
+  left: 50%;
+  top: max(13svh, 112px);
+  width: min(860px, 88vw);
+  text-align: center;
+  transform: translate(-50%, calc((1 - var(--o, 0)) * 20px));
+}
+.story .st-it h1,
+.story .st-it h2 {
+  font-size: clamp(2rem, min(4.6vw, 7.5svh), 3.8rem);
+  line-height: 1.08;
+}
+.story .st-it p {
+  max-width: 34rem;
+  margin-inline: auto;
+}
+
+/* Wide screens: the pictures sit under the centred words instead of beside them. */
+.story .st-it .st-acts {
+  justify-content: center;
+}
+@media (min-width: 600px) and (orientation: landscape) {
+  .story .st-pan {
+    left: 50%;
+    right: auto;
+    top: max(44svh, 300px);
+    bottom: auto;
+    width: min(1040px, 90vw);
+    translate: -50% 0;
+    transform: none;
+  }
+  .story .st-pan.st-g6,
+  .story .st-pan:has(.st-good) {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+  }
+  .story .st-pan .st-gc:not(.st-rw) {
+    padding: 10px 14px;
+  }
+  .story .st-pan .st-gc.st-rw {
+    padding-block: 9px;
+  }
+  .story .tm-scene {
+    left: 50%;
+    right: auto;
+    bottom: 0;
+    width: min(900px, 90vw);
+    translate: -50% 0;
+  }
+  .story .st-a-focus {
+    left: 50%;
+    right: auto;
+    width: min(560px, 44vw, 80svh);
+    translate: -50% 0;
+  }
+  .story .st-hv {
+    left: 50%;
+    right: auto;
+    bottom: 0;
+    height: 50svh;
+    translate: -50% 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .story .st-cel {
+    left: 50%;
+    right: auto;
+    translate: -50% 0;
+  }
+  .story .st-cel img {
+    width: auto;
+    height: 40svh;
+  }
+}
+@media (min-width: 600px) and (orientation: landscape) {
+  /* hero: clear the button and fade the photo's edges into the page */
+  .story .st-hv {
+    height: 46svh;
+    -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent);
+    mask-image: radial-gradient(closest-side, #000 55%, transparent);
+    -webkit-mask-size: 100% 118%;
+    mask-size: 100% 118%;
+    -webkit-mask-position: center bottom;
+    mask-position: center bottom;
+  }
+}
+@media (orientation: portrait) {
+  .story .st-it,
+  .story .st-it.st-top,
+  .story .tm .st-it {
+    top: max(16svh, 126px); /* clear of the tag */
+  }
+}
+@media (max-width: 599px) {
+  .story .st-pan:has(.st-good) .st-gc {
+    padding-block: 5px;
+  }
+  .story .st-pan:has(.st-good) ul {
+    font-size: 0.7rem;
+    line-height: 1.25;
+  }
 }

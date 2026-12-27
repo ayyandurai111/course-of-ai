@@ -11,6 +11,7 @@ import {
   LABELS,
   UN,
   anchorProgress,
+  pickAt,
   blend,
   holdAt,
   smooth,
@@ -19,6 +20,7 @@ import {
   windowAt,
 } from "./storyTimeline";
 import type { AnchorName, HoldAnchorName } from "./storyTimeline";
+import { createCategoryScene } from "./categorySceneEngine";
 import { createTeamScenes } from "./teamSceneEngine";
 
 export const HERO_FRAMES = 94; // /story/hero/00.webp .. 93.webp : Arun walks to his desk and sits down
@@ -47,11 +49,6 @@ type Item = {
 // Per-picture motion on top of the fade. t = story time, o = current opacity.
 const FX: Record<string, (t: number, o: number) => string> = {
   hv: (t) => `scale(${1 + 0.03 * t})`,
-  teach: (t) => {
-    const s = smooth((t - 6.8) / 0.5);
-    const i = 1 - smooth((t - 4.1) / 0.6);
-    return `translateX(${i * 42 + s * 6}vw) scale(${1 - 0.2 * s})`;
-  },
   focus: (t, o) =>
     `translateY(${(1 - o) * 40}px) scale(${1 + Math.min(0.05, 0.012 * (t - 10.7))})`,
   cel: (_t, o) => `translateY(${(1 - o) * 70}px)`,
@@ -119,6 +116,8 @@ export function createStoryEngine(
   };
   reduced.addEventListener?.("change", onMotion);
   const team = createTeamScenes(q("[data-st=team]")!, () => still);
+
+  const picks = createCategoryScene(q("[data-st=cat]")!, () => still);
 
   // ---- elements that follow the timeline
   let items: Item[] = [];
@@ -284,8 +283,6 @@ export function createStoryEngine(
       label.replaceChild(fresh, old);
     }
 
-    label.classList.toggle("st-hide", t > 0.95 && t < 4.2);
-
     rail.style.transform = `scaleY(${Math.min(1, cur / UN)})`;
   }
 
@@ -294,6 +291,8 @@ export function createStoryEngine(
     render(storyTimeAt(cur));
     const p = holdAt(cur);
     team.render(p);
+    if (storyTimeAt(cur) > 3) picks.load();
+    picks.render(pickAt(cur));
   }
 
   // ---- scroll -> clock, with a little inertia

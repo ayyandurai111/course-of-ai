@@ -165,7 +165,7 @@ const PAGES = [
         throw new Error("test-account button is shown on the login page");
     },
   },
-  { name: "landing", path: "/", session: null, expect: ".st-cc" },
+  { name: "landing", path: "/", session: null, expect: ".st-cat" },
   { name: "privacy", path: "/privacy", session: null, expect: ".doc-head h1" },
   { name: "refund", path: "/refund", session: null, expect: ".doc-head h1" },
   { name: "terms", path: "/terms", session: learner, expect: ".doc-head h1" },

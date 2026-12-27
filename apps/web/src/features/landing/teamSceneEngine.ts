@@ -1,8 +1,8 @@
 // Draws scenes 06 and 07 for a clock p that runs 0..1 (see HOLD in storyTimeline.ts). Like storyEngine.ts it
 // writes straight to the DOM, so scrolling never causes a React render.
-//   0.02-0.30  the lesson diagram draws itself      0.38-0.50  it shrinks and Arun arrives under it
+//   0.02-0.30  the lesson diagram draws itself      0.38-0.50  it fades and Arun arrives
 //   0.52-0.70  four friends join                    0.68-0.75  the call controls rise
-//   0.76-0.94  Arun leads, everyone follows         0.93       "See team plans"
+//   0.76-0.94  Arun leads, everyone follows
 import { smooth } from "./storyTimeline";
 
 const STEPS = [
@@ -37,21 +37,18 @@ export function createTeamScenes(root: HTMLElement, still: () => boolean) {
   const scene = one("scene");
   const lesson = one("lesson");
   const arun = one("arun");
-  const links = Array.from(one<SVGSVGElement>("links").querySelectorAll("g"));
   const edges = all<SVGPathElement>("edge");
   const nodes = all<SVGGElement>("node");
   const dot = one<SVGCircleElement>("dot");
   const tiles = all("tile");
   const videos = [arun, ...tiles].map((t) => t.querySelector("video")!);
-  const [cap, quiz, toast, dock, cta] = [
+  const [cap, quiz, toast, dock] = [
     "cap",
     "quiz",
     "toast",
     "dock",
-    "cta",
   ].map((n) => one(n));
 
-  const foot = root.querySelector<HTMLElement>(".tm-foot")!;
   // Same rule as story.css uses for phones and upright screens.
   const narrow = window.matchMedia(
     "(max-width: 720px), (orientation: portrait)",
@@ -116,8 +113,7 @@ export function createTeamScenes(root: HTMLElement, still: () => boolean) {
       h1.offsetTop + h1.offsetHeight,
       h2.offsetTop + h2.offsetHeight,
     );
-    scene.style.top = stacked ? `${below + 10}px` : "";
-    foot.style.top = stacked ? "" : `${below + 24}px`;
+    scene.style.top = `${below + 10}px`;
 
     const W = scene.clientWidth;
     const H = scene.clientHeight;
@@ -140,22 +136,16 @@ export function createTeamScenes(root: HTMLElement, still: () => boolean) {
     );
     show(quiz, seg(p, 0.31, 0.35));
 
-    // 2. the lesson shrinks and waits above Arun
-    const m = seg(p, 0.38, 0.5);
-    const lw = lesson.offsetWidth;
+    // 2. the lesson fades away, and only the video call follows
     const lh = lesson.offsetHeight || 1;
-    const ah = H * 0.84;
-    const aw = Math.min(ah * ARUN_RATIO, W * (small ? 0.54 : 0.6));
+    const s0 = Math.min(1, (H - 10) / lh);
+    lesson.style.left = `${(W - lesson.offsetWidth) / 2}px`;
+    lesson.style.top = `${(H - lh * s0) / 2}px`;
+    lesson.style.transform = `scale(${s0})`;
+    show(lesson, 1 - seg(p, 0.36, 0.43));
+    const aw = Math.min(H * 0.92 * ARUN_RATIO, W * (small ? 0.54 : 0.6));
     const arunH = aw / ARUN_RATIO;
     const aTop = H - arunH;
-    const s0 = Math.min(1, (H - 10) / lh);
-    const s1 = Math.max(
-      0.16,
-      Math.min(0.4, (aTop - 8) / lh, (H * 0.2) / lh),
-    );
-    lesson.style.left = `${(W - lw) / 2}px`;
-    lesson.style.top = `${mix((H - lh * s0) / 2, 0, m)}px`;
-    lesson.style.transform = `scale(${mix(s0, s1, m)})`;
     const lead = seg(p, 0.76, 0.94);
     const step = Math.min(3, Math.floor(lead * 3.99));
     text(cap, STEPS[lead > 0 ? step : Math.min(3, Math.round(d))]);
@@ -200,34 +190,12 @@ export function createTeamScenes(root: HTMLElement, still: () => boolean) {
       el.style.transform = `rotate(${dir * (1 - j) * 14}deg)`;
       show(el, j);
 
-      // the leader's place travels from the lesson to every screen
-      const [path, ball] = links[n].children;
-      links[n].style.display = lead > 0 ? "" : "none";
-      if (lead > 0) {
-        const x = pos[n][0] + tw / 2;
-        const y = pos[n][1];
-        const sx = W / 2 + (dir * lw * s1) / 2;
-        const sy = (lh * s1) / 2;
-        const cx = (sx + x) / 2;
-        const cy = Math.min(sy, y) - 24;
-        const t = (lead * 3) % 1;
-        const u = 1 - t;
-        path.setAttribute("d", `M${sx} ${sy} Q ${cx} ${cy} ${x} ${y}`);
-        ball.setAttribute(
-          "cx",
-          String(u * u * sx + 2 * u * t * cx + t * t * x),
-        );
-        ball.setAttribute(
-          "cy",
-          String(u * u * sy + 2 * u * t * cy + t * t * y),
-        );
-      }
     });
     const names = ["Priya", "Karthik", "Divya", "Imran"];
     text(
       toast,
       lead > 0
-        ? `Step ${step + 1} · everyone moved together`
+        ? "Arun leads · everyone follows"
         : `${names[newest]} joined · ${joined + 1} in the room`,
     );
     show(toast, seg(p, 0.55, 0.58) * (1 - seg(p, 0.94, 0.96)));
@@ -235,7 +203,6 @@ export function createTeamScenes(root: HTMLElement, still: () => boolean) {
     dock.style.transform = `translate(-50%, ${(1 - dk) * 90}px)`;
     show(dock, dk);
     dock.classList.toggle("tm-leading", lead > 0);
-    show(cta, seg(p, 0.82, 0.86));
   }
 
   return {

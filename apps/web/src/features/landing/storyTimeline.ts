@@ -13,19 +13,26 @@ export const STORY_END = 22;
 export const WO = [
   0, 1.0, 2.1, 4.2, 6.8, 7.7, 10.7, 12.7, 14.3, 16.0, 17.45, 18.9, 20.3, 22,
 ];
+// 4.2 -> 6.8 held the teacher scene, now removed: it gets almost no scroll, so the reader never sees a gap.
 export const WN = [
-  0, 1.0, 1.88, 3.455, 5.015, 5.735, 7.985, 9.285, 10.325, 11.625, 12.725,
-  13.825, 15.125, 16.225,
+  0, 1.0, 1.88, 3.455, 3.465, 4.185, 6.435, 7.735, 8.775, 10.075, 11.175,
+  12.275, 13.575, 14.675,
 ];
 /**
  * A pause in the story clock. While the reader scrolls through it, story time stays at `at` (the empty moment
  * between "Pick your path" and the road) and scenes 06 and 07 play on their own 0..1 clock, so none of the
  * data-w windows had to move. `length` is in screens of scrolling; keep --U in story.css equal to UN.
  */
-export const HOLD = { at: 7.7, n: 5.735, length: 3.5 };
+// n counts the 9 screens of PICK that come before it.
+export const HOLD = { at: 7.7, n: 13.185, length: 3.5 };
+
+/** A second pause, earlier: the three course categories play while story time waits at the courses scene. */
+export const PICK = { at: 7.2, n: 3.785, length: 9 };
+export const pickAt = (n: number) =>
+  Math.max(0, Math.min(1, (n - PICK.n) / PICK.length));
 
 /** Total scroll time. The pinned track is UN screens tall. */
-export const UN = WN[WN.length - 1] + HOLD.length;
+export const UN = WN[WN.length - 1] + HOLD.length + PICK.length;
 
 /** Scroll time -> how far through the pause (0 before it, 1 after it). */
 export const holdAt = (n: number) =>
@@ -56,7 +63,9 @@ export function windowAt(t: number, w: readonly number[]): number {
 /** Scroll time -> story time. */
 export function storyTimeAt(scroll: number): number {
   if (scroll > HOLD.n && scroll < HOLD.n + HOLD.length) return HOLD.at;
-  const n = scroll >= HOLD.n + HOLD.length ? scroll - HOLD.length : scroll;
+  if (scroll > PICK.n && scroll < PICK.n + PICK.length) return PICK.at;
+  let n = scroll >= HOLD.n + HOLD.length ? scroll - HOLD.length : scroll;
+  if (scroll >= PICK.n + PICK.length) n -= PICK.length;
   if (n <= 0) return 0;
   for (let i = 1; i < WN.length; i++) {
     if (n <= WN[i])
@@ -76,7 +85,8 @@ export function progressAtStoryTime(t: number): number {
       return (
         (WN[i - 1] +
           ((c - WO[i - 1]) / (WO[i] - WO[i - 1])) * (WN[i] - WN[i - 1]) +
-          (c > HOLD.at ? HOLD.length : 0)) /
+          (c > HOLD.at ? HOLD.length : 0) +
+          (c > PICK.at ? PICK.length : 0)) /
         UN
       );
   }
@@ -143,8 +153,7 @@ export const DARK_FROM = Infinity;
 export const LABELS: [number, string, 0 | 1][] = [
   [0, "Lessons 1 and 2 are free", 0],
   [1.1, "The problem", 1],
-  [4.25, "Your teacher", 0],
-  [6.7, "Our course", 0],
+  [6.7, "Our courses", 0],
   [7.7, "Always current", 1],
   [10.8, "How it works", 0],
   [12.7, "Day by day", 1],

@@ -63,18 +63,10 @@ export default function TeamScenes() {
             <span className="st-grad">Everyone follows.</span>
           </span>
         </h2>
-        <p>A live video call beside the lesson, for team plans.</p>
+        <p>A live video call for team plans.</p>
       </div>
 
       <div className="tm-scene" data-tm="scene">
-        <svg className="tm-links" data-tm="links" aria-hidden="true">
-          {FRIENDS.map((f) => (
-            <g key={f}>
-              <path />
-              <circle r="6" />
-            </g>
-          ))}
-        </svg>
         <figure className="tm-arun" data-tm="arun">
           <video
             src="/story/study/arun.mp4"
@@ -151,11 +143,6 @@ export default function TeamScenes() {
         </div>
       </div>
 
-      <div className="tm-foot">
-        <a className="st-btn" data-tm="cta" href="/pricing">
-          See team plans
-        </a>
-      </div>
     </div>
   );
 }

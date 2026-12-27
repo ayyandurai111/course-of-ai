@@ -110,20 +110,10 @@ try {
   // ------------------------------------------------------------------ landing
   section("Landing page");
   await page.goto(origin + "/");
-  await page.waitForSelector(".st-cc");
+  await page.waitForSelector(".st-cat", { state: "attached" });
   check(
-    "the story shows 2 published courses, not the draft",
-    (await page.locator(".st-cc").count()) === 2 &&
-      !(await page.content()).includes("Secret Draft"),
-  );
-  check(
-    "course title is shown and links to its lessons",
-    (await page.locator(".st-cds").innerText()).includes(
-      "AI Harness Engineering",
-    ) &&
-      (
-        (await page.locator(".st-cc").first().getAttribute("href")) ?? ""
-      ).startsWith("/learn/"),
+    "the courses scene shows the first category",
+    (await page.locator(".st-cat h2").textContent()) === "AI Engineer.",
   );
   check(
     "header links have a scene to land on",
@@ -586,7 +576,7 @@ try {
   await page.keyboard.press("Escape");
   await shot("05-dashboard-mobile");
   await signOut();
-  await page.waitForSelector(".st-cc");
+  await page.waitForSelector(".st-cat", { state: "attached" });
   check(
     "landing page has no sideways scrolling on a phone",
     await page.evaluate(
