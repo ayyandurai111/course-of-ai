@@ -87,7 +87,7 @@ A) Showing the model the training data  B) Using the trained model on a new case
 **Answer: B.** Training builds the model; prediction uses it on new cases.
 
 ## Step 4: Code (Google Colab)
-Optional: open colab.research.google.com, start a new notebook, paste this into one cell and press run. Or skip it and go to the next lesson.
+Practice: open colab.research.google.com, start a new notebook, paste this into one cell and press run.
 
 ```python
 import numpy as np

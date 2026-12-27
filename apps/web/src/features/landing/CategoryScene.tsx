@@ -1,4 +1,4 @@
-// 05 — the course categories. categorySceneEngine.ts fills in the words and draws the frames.
+// 05 — the course categories. categoryEngine.ts fills in the words and draws the frames.
 export default function CategoryScene() {
   return (
     <div

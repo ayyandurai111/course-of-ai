@@ -30,3 +30,8 @@ Notes:
 - Lesson 8 Delegation skill names (Problem, Platform, Task) come from the course page list only.
 
 - Lesson 01 (Welcome): describes this course and how its lessons run, using only the course files. It uses no outside page, so it has no source row.
+
+## Update, 27 December 2026
+- Lesson 19 Docs, Slides and Sheets: https://academy.claude.com/tutorials/intro-to-artifacts
+- Lesson 19 (Deep Research) is now lesson 20. Older rows use the old numbers.
+- OpenAI help pages can block automatic reading; recheck them in a browser.

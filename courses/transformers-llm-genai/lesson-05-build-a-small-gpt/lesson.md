@@ -50,7 +50,7 @@ A) 68  B) 800  C) 132  D) 3200
 **Answer: D.** 100 × 32.
 
 ## Step 4: Code (Google Colab)
-Optional: open colab.research.google.com, create a new notebook, paste this into one cell and press run. You may also skip it and go to the next lesson.
+Practice: open colab.research.google.com, create a new notebook, paste this into one cell and press run.
 
 ```python
 import math

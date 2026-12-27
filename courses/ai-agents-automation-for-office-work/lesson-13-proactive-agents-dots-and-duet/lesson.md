@@ -17,7 +17,7 @@ Vikram has used chat for a year. Now two products say they can work without bein
 
 **More detail**
 
-- **Duet status.** Anthropic's December 10 2026 changelog says Duet left research preview and is available on Pro, Max, Ultra and Team plans. The Help Center says it is not yet available where the paid plan is billed in the EEA, the UK or Switzerland. On Team plans it turns on December 17 2026 unless an owner keeps it off.
+- **Duet status.** Anthropic's December 10 2026 changelog says Duet left research preview and is available on Pro, Max, Ultra and Team plans. The Help Center says it is not yet available where the paid plan is billed in the EEA, the UK or Switzerland. Team plans turned it on from December 17 2026 unless an owner kept it off.
 - **Duet limits.** It uses your normal plan limits. Proactive background work counts toward the weekly limit. It does not make phone calls or text other people.
 - **Dots controls.** OpenAI says dots start with built-in rules for when to act and when to ask, and Custom Rules let you allow an action, require approval or block it. Some tasks, such as changing a password, always stay with you.
 - **Dots view.** OpenAI says you can follow progress, including background work, in Activity View and redirect the dot. It also says dots can make mistakes, so review consequential work.

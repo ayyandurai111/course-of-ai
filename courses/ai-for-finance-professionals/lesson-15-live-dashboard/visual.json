@@ -232,9 +232,9 @@
     },
     {
      "h": "Your turn",
-     "p": "Your turn: In a new chat with no earlier messages, run the strong prompt on the sample table. Check three things: the variance numbers against your own arithmetic, that every row shows owner, source and refresh date, and that it is private. If you cannot make a Site, ask for a one-page table instead, or use a dashboard in Claude. Save a description of the result and your three checks.",
+     "p": "Your turn: In a new chat with no earlier messages, run the strong prompt on the sample table. Check three things: the variance numbers against your own arithmetic, that every row shows owner, source and refresh date, and that it is private. If you cannot make a Site, ask for a one-page table instead, or use Claude Data if your paid plan and a data connector allow it. Save a description of the result and your three checks.",
      "src": [
-      "Your turn: In a new chat without this course connected, run the strong prompt on the sample table. Check three things: the variance numbers against your own arithmetic, that every row shows owner, source and refresh date, and that it is private. If you cannot make a Site, ask for a one-page table instead, or use a dashboard in Claude. Paste a description of the result and your three checks."
+      "Your turn: In a new chat without this course connected, run the strong prompt on the sample table. Check three things: the variance numbers against your own arithmetic, that every row shows owner, source and refresh date, and that it is private. If you cannot make a Site, ask for a one-page table instead, or use Claude Data if your paid plan and a data connector allow it. Paste a description of the result and your three checks."
      ]
     },
     {
@@ -279,10 +279,10 @@
     {
      "h": "More detail",
      "li": [
-      "Claude dashboards. Anthropic says a dashboard fits when the team checks numbers throughout the close. Name the ledger as the source, not the export. Live sharing is a beta where viewers see results through your connection, so check each chart's query first."
+      "Claude dashboards. Anthropic says a dashboard fits when the team checks numbers throughout the close. Claude now calls Dashboards Claude Data, and it needs a paid plan and a data connector. Name the ledger as the source, not the export. Live sharing is a beta where viewers see results through your connection, so check each chart's query first."
      ],
      "src": [
-      "Claude dashboards. Anthropic says a dashboard fits when the team checks numbers throughout the close. Name the ledger as the source, not the export. Live sharing is a beta where viewers see results through your connection, so check each chart's query first."
+      "Claude dashboards. Anthropic says a dashboard fits when the team checks numbers throughout the close. Claude now calls Dashboards Claude Data, and it needs a paid plan and a data connector. Name the ledger as the source, not the export. Live sharing is a beta where viewers see results through your connection, so check each chart's query first."
      ]
     },
     {

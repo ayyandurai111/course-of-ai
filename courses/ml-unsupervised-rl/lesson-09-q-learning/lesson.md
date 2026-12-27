@@ -58,7 +58,7 @@ A) To lower alpha  B) To end early  C) To save memory  D) To explore
 **Answer: D.** Untried actions may be better.
 
 ## Step 4: Code (Google Colab)
-Optional: open colab.research.google.com, create a new notebook, paste this into one cell and press run. You may also skip it and go to the next lesson.
+Practice: open colab.research.google.com, create a new notebook, paste this into one cell and press run.
 
 ```python
 Q, alpha, gamma = 2.0, 0.5, 0.9              # old value, learning rate, discount

@@ -102,7 +102,7 @@ A) To make the data smaller  B) To let the model bend  C) To remove the intercep
 **Answer: B.** x² lets a linear model fit a curve.
 
 ## Step 4: Code (Google Colab)
-Optional: open colab.research.google.com, start a new notebook, paste this into one cell and press run. Or skip it and go to the next lesson.
+Practice: open colab.research.google.com, start a new notebook, paste this into one cell and press run.
 
 ```python
 import numpy as np

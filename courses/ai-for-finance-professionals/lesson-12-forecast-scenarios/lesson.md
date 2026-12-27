@@ -18,7 +18,7 @@ Karthik's director asks what happens if volume drops 10%. He changes the model i
 **More detail**
 
 - **Inputs.** Anthropic's example folder holds a driver model, a headcount plan and last quarter's assumptions memo. For monthly re-forecasts, make a project from the folder so the model and memory stay attached.
-- **The prompt in five parts.** It asks Cowork to pull in the latest actuals, extend the model through the next four quarters, run base, upside and downside cases, list each assumption changed and by how much, and write a one-page plain-English memo.
+- **The prompt in five parts.** It asks Claude to pull in the latest actuals, extend the model through the next four quarters, run base, upside and downside cases, list each assumption changed and by how much, and write a one-page plain-English memo.
 - **Write-back.** Anthropic says new periods and scenario tabs are written as working formulas beside the originals in the folder.
 - **Outputs.** The page lists an extended model with four new quarters, three scenario tabs with live formulas, an assumptions list and a one-page leadership memo.
 - **Ask for doubts.** Anthropic says adding a line like 'flag anything you are not confident about' shows where to focus your review.

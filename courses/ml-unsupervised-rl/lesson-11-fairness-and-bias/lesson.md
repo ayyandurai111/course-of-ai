@@ -56,7 +56,7 @@ A) Yes  B) No, proxies remain  C) Only with more data  D) Only for small models
 **Answer: B.** Other columns can carry the same signal.
 
 ## Step 4: Code (Google Colab)
-Optional: open colab.research.google.com, create a new notebook, paste this into one cell and press run. You may also skip it and go to the next lesson.
+Practice: open colab.research.google.com, create a new notebook, paste this into one cell and press run.
 
 ```python
 approved = {"A": 60, "B": 30}                # people approved in each group

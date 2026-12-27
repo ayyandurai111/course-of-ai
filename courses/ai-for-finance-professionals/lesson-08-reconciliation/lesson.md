@@ -17,7 +17,7 @@ Divya's bank statement shows 487095 on 30 November. Her ledger shows 464600. She
 
 **More detail**
 
-- **What you need.** Anthropic's example uses the Claude Desktop app with a Cowork session. Give it a folder with Work in a folder, or add single files with the plus button. The page estimates about 15 minutes.
+- **What you need.** Anthropic's example uses the Claude Desktop app. It calls the task a Cowork session, but Cowork is now part of Claude chat. Give it a folder with Work in a folder, or add single files with the plus button. The page estimates about 15 minutes.
 - **Where files go.** Anthropic says the app reads local files only while it is open, and the files are processed on Anthropic's servers.
 - **The method is not stated.** The page does not give date windows, amount tolerances or duplicate rules. If you need them, ask Claude to explain its matching logic.
 - **Example counts do not add up.** In the page's sample, 128 matched plus 13 needing a category is 141, but it reports 147 transactions. It also reports 6 discrepancies and 13 journal entries. Treat it as an illustration and tie your own counts.

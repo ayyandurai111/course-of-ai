@@ -1,0 +1,374 @@
+{
+ "t": "Replace a Custom GPT: Plugins and Skills",
+ "sub": "Rebuild one repeated job as a ChatGPT plugin, skill or project and test it before you share it.",
+ "min": 6,
+ "learn": [
+  "What changed",
+  "Plugin",
+  "Build"
+ ],
+ "ml": [
+  "Idea",
+  "Practice",
+  "Check"
+ ],
+ "N": {
+  "b0": [
+   70,
+   160,
+   "q",
+   "What changed",
+   "blue"
+  ],
+  "b1": [
+   220,
+   160,
+   "r",
+   "Plugin",
+   "yel"
+  ],
+  "b2": [
+   370,
+   160,
+   "lock",
+   "Build",
+   "org"
+  ],
+  "b3": [
+   520,
+   160,
+   "a",
+   "Test",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "What changed",
+   "p": "What changed. Custom GPTs were retired on December 11, 2026 for most accounts. Some workspaces have until February 28, 2027.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "What changed",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Open",
+    "Open"
+   ],
+   "src": "What changed. Custom GPTs were retired on December 11, 2026 for most accounts. Some workspaces have until February 28, 2027.",
+   "d": "What changed. Custom GPTs were retired on December 11, 2026 for most accounts. Some workspaces have until February 28, 2027.",
+   "dsrc": [
+    "What changed. Custom GPTs were retired on December 11, 2026 for most accounts. Some workspaces have until February 28, 2027."
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Where to find them. Open Plugins in the ChatGPT sidebar. The directory is on all plans, but what you can install depends on plan, role and region."
+     ],
+     "src": [
+      "Where to find them. Open Plugins in the ChatGPT sidebar. The directory is on all plans, but what you can install depends on plan, role and region."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Pick the home. Fixed way of doing a job: skill or plugin. Ongoing work with files: project. One-time job: a normal chat."
+     ],
+     "src": [
+      "Pick the home. Fixed way of doing a job: skill or plugin. Ongoing work with files: project. One-time job: a normal chat."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Plugin",
+   "p": "Plugin. A plugin can hold skills (saved instructions), connected apps, or both.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Plugin",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Open"
+   ],
+   "src": "Plugin. A plugin can hold skills (saved instructions), connected apps, or both.",
+   "d": "Plugin. A plugin can hold skills (saved instructions), connected apps, or both.",
+   "dsrc": [
+    "Plugin. A plugin can hold skills (saved instructions), connected apps, or both."
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Skills access. The Help Center says personal Skills are on Business, Enterprise, Healthcare and Edu plans, so check your own account."
+     ],
+     "src": [
+      "Skills access. The Help Center says personal Skills are on Business, Enterprise, Healthcare and Edu plans, so check your own account."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Write the skill. When to use it, the steps, the output shape, two good examples, and what never to do."
+     ],
+     "src": [
+      "Write the skill. When to use it, the steps, the output shape, two good examples, and what never to do."
+     ]
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "Build",
+   "p": "Build. Plugin Creator helps you make one: describe the job in a chat that starts with @plugin-creator.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Build",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "Build. Plugin Creator helps you make one: describe the job in a chat that starts with @plugin-creator.",
+   "d": "Build. Plugin Creator helps you make one: describe the job in a chat that starts with @plugin-creator.",
+   "dsrc": [
+    "Build. Plugin Creator helps you make one: describe the job in a chat that starts with @plugin-creator."
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Sharing. New workspace plugins start private. Business and Enterprise users can share them inside the workspace."
+     ],
+     "src": [
+      "Sharing. New workspace plugins start private. Business and Enterprise users can share them inside the workspace."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Three-case test. An easy case, a messy case and a case with missing facts. It should ask or mark the gap, not invent."
+     ],
+     "src": [
+      "Three-case test. An easy case, a messy case and a case with missing facts. It should ask or mark the gap, not invent."
+     ]
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "Test",
+   "p": "Test. Try it on real past examples and check any action it takes before you share it.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Test",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "Test. Try it on real past examples and check any action it takes before you share it.",
+   "d": "Test. Try it on real past examples and check any action it takes before you share it.",
+   "dsrc": [
+    "Test. Try it on real past examples and check any action it takes before you share it."
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Apps keep their rules. A plugin cannot open anything that your connected account is not allowed to open."
+     ],
+     "src": [
+      "Apps keep their rules. A plugin cannot open anything that your connected account is not allowed to open."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Keep a copy. Save your instructions as your own document, so a product change does not take them away."
+     ],
+     "src": [
+      "Keep a copy. Save your instructions as your own document, so a product change does not take them away."
+     ]
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "What can a ChatGPT plugin contain?",
+   "o": [
+    "Skills, connected apps, or both",
+    "Only pictures",
+    "Only your password"
+   ],
+   "ok": 0,
+   "why": "A plugin packages instructions and apps for a job."
+  },
+  {
+   "q": "What do you do when a fact is missing?",
+   "o": [
+    "Ask or mark it, never invent",
+    "Trust the first answer",
+    "Skip the review"
+   ],
+   "ok": 0,
+   "why": "Ask or mark it, never invent."
+  }
+ ],
+ "sk": {
+  "tpl": "versus",
+  "N": [
+   [
+    "What changed",
+    "blue",
+    ""
+   ],
+   [
+    "Plugin",
+    "yel",
+    ""
+   ],
+   [
+    "Build",
+    "org",
+    ""
+   ],
+   [
+    "Test",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "What changed",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Plugin",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Build",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2,
+     3
+    ],
+    "pk": [
+     2,
+     3
+    ],
+    "tag": [
+     3,
+     "Test",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

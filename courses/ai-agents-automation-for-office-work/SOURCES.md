@@ -33,3 +33,9 @@ Pages below were opened and read on 19 December 2026 (the Help Center safety gui
 - Do not advertise this as an official Anthropic or OpenAI course. Say it is built from official documentation.
 
 - Lesson 01 (Welcome): describes this course and how its lessons run, using only the course files. It uses no outside page, so it has no source row.
+
+## Update, 27 December 2026
+- Lesson 16 ChatGPT Work: https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex, https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt
+- Lesson 17 Plugins replace custom GPTs: https://help.openai.com/en/articles/20001256-plugins-in-chatgpt, https://help.openai.com/en/articles/8554407-gpts-in-chatgpt
+- Lesson 16 (When It Goes Wrong) is now lesson 18. Older rows use the old numbers.
+- OpenAI help pages can block automatic reading; recheck them in a browser.

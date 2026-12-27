@@ -90,10 +90,12 @@
     {
      "h": "More detail",
      "li": [
+      "Where it lives. Claude Design is now built into Claude. The separate claude.ai/design site closed on December 14, 2026.",
       "Artboards. The Claude Academy marketing guide says a design opens beside the chat as artboards on one canvas.",
       "The three part ask. Its sample message does three things: names each artboard, says which wording is approved, and asks Claude to list its own wording and leave empty any space the files cannot fill."
      ],
      "src": [
+      "Where it lives. Claude Design is now built into Claude. The separate claude.ai/design site closed on December 14, 2026.",
       "Artboards. The Claude Academy marketing guide says a design opens beside the chat as artboards on one canvas.",
       "The three part ask. Its sample message does three things: names each artboard, says which wording is approved, and asks Claude to list its own wording and leave empty any space the files cannot fill."
      ]
@@ -234,9 +236,9 @@
     },
     {
      "h": "Your turn",
-     "p": "Your turn: Run the strong prompt in Claude Design if you have it. If you do not, ask for a written layout instead: the headline, the sub line, the picture, the call to action and the colours. Check every word against the sample files and list any wording that is not approved. Save the design description or layout and your list.",
+     "p": "Your turn: Start a design in a Claude chat or from the Artifacts page (called Your library on some plans) and run the strong prompt there. If you do not, ask for a written layout instead: the headline, the sub line, the picture, the call to action and the colours. Check every word against the sample files and list any wording that is not approved. Save the design description or layout and your list.",
      "src": [
-      "Your turn: Run the strong prompt in Claude Design if you have it. If you do not, ask for a written layout instead: the headline, the sub line, the picture, the call to action and the colours. Check every word against the sample files and list any wording that is not approved. Paste the design description or layout and your list."
+      "Your turn: Start a design in a Claude chat or from the Artifacts page (called Your library on some plans) and run the strong prompt there. If you do not, ask for a written layout instead: the headline, the sub line, the picture, the call to action and the colours. Check every word against the sample files and list any wording that is not approved. Paste the design description or layout and your list."
      ]
     },
     {

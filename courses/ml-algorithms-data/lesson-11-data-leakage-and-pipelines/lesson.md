@@ -52,7 +52,7 @@ A) random rows  B) a later period  C) the first rows  D) the training rows
 **Answer: B.** It matches real use.
 
 ## Step 4: Code (Google Colab)
-Optional: open colab.research.google.com, create a new notebook, paste this into one cell and press run. You may also skip it and go to the next lesson.
+Practice: open colab.research.google.com, create a new notebook, paste this into one cell and press run.
 
 ```python
 import numpy as np

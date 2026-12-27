@@ -40,7 +40,7 @@ A) 5 percent  B) 0 percent  C) 100 percent  D) 40 percent
 **Answer: D.** Only the blur errors can go away.
 
 ## Step 4: Code (Google Colab)
-Optional: open colab.research.google.com, create a new notebook, paste this into one cell and press run. You may also skip it and go to the next lesson.
+Practice: open colab.research.google.com, create a new notebook, paste this into one cell and press run.
 
 ```python
 def diagnose(train, val, target=5):

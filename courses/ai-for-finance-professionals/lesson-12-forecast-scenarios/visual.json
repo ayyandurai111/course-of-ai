@@ -91,11 +91,11 @@
      "h": "More detail",
      "li": [
       "Inputs. Anthropic's example folder holds a driver model, a headcount plan and last quarter's assumptions memo. For monthly re-forecasts, make a project from the folder so the model and memory stay attached.",
-      "The prompt in five parts. It asks Cowork to pull in the latest actuals, extend the model through the next four quarters, run base, upside and downside cases, list each assumption changed and by how much, and write a one-page plain-English memo."
+      "The prompt in five parts. It asks Claude to pull in the latest actuals, extend the model through the next four quarters, run base, upside and downside cases, list each assumption changed and by how much, and write a one-page plain-English memo."
      ],
      "src": [
       "Inputs. Anthropic's example folder holds a driver model, a headcount plan and last quarter's assumptions memo. For monthly re-forecasts, make a project from the folder so the model and memory stay attached.",
-      "The prompt in five parts. It asks Cowork to pull in the latest actuals, extend the model through the next four quarters, run base, upside and downside cases, list each assumption changed and by how much, and write a one-page plain-English memo."
+      "The prompt in five parts. It asks Claude to pull in the latest actuals, extend the model through the next four quarters, run base, upside and downside cases, list each assumption changed and by how much, and write a one-page plain-English memo."
      ]
     },
     {

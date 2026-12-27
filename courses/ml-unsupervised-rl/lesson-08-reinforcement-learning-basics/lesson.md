@@ -55,7 +55,7 @@ A) explore only  B) care more about late rewards  C) care more about near reward
 **Answer: C.** Later rewards shrink faster.
 
 ## Step 4: Code (Google Colab)
-Optional: open colab.research.google.com, create a new notebook, paste this into one cell and press run. You may also skip it and go to the next lesson.
+Practice: open colab.research.google.com, create a new notebook, paste this into one cell and press run.
 
 ```python
 def discounted_return(rewards, gamma):

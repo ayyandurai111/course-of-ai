@@ -58,7 +58,7 @@ A) A feature’s added amount depends on what came before  B) To remove the base
 **Answer: A.** This gives a fair split.
 
 ## Step 4: Code (Google Colab)
-Optional: open colab.research.google.com, create a new notebook, paste this into one cell and press run. You may also skip it and go to the next lesson.
+Practice: open colab.research.google.com, create a new notebook, paste this into one cell and press run.
 
 ```python
 from itertools import permutations

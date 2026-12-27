@@ -14,9 +14,10 @@ export const WO = [
   0, 1.0, 2.1, 4.2, 6.8, 7.7, 10.7, 12.7, 14.3, 16.0, 17.45, 18.9, 20.3, 22,
 ];
 // 4.2 -> 6.8 held the teacher scene, now removed: it gets almost no scroll, so the reader never sees a gap.
+// 12.7 -> 18.9 held four more removed scenes (day by day, our way, compare, who it is for).
 export const WN = [
-  0, 1.0, 1.88, 3.455, 3.465, 4.185, 6.435, 7.735, 8.775, 10.075, 11.175,
-  12.275, 13.575, 14.675,
+  0, 1.0, 1.88, 3.455, 3.465, 4.185, 6.435, 7.735, 7.738, 7.741, 7.744,
+  7.747, 9.047, 10.147,
 ];
 /**
  * A pause in the story clock. While the reader scrolls through it, story time stays at `at` (the empty moment
@@ -156,10 +157,6 @@ export const LABELS: [number, string, 0 | 1][] = [
   [6.7, "Our courses", 0],
   [7.7, "Always current", 1],
   [10.8, "How it works", 0],
-  [12.7, "Day by day", 1],
-  [14.3, "Our way", 0],
-  [16.0, "Compare", 1],
-  [17.45, "Who it is for", 0],
   [18.9, "Questions", 1],
   [20.3, "Your turn", 0],
 ];

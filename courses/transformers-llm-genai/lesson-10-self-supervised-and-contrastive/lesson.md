@@ -52,7 +52,7 @@ A) all inputs get nearly the same vector  B) loss is large  C) data is lost  D) 
 **Answer: A.** The vectors carry no information.
 
 ## Step 4: Code (Google Colab)
-Optional: open colab.research.google.com, create a new notebook, paste this into one cell and press run. You may also skip it and go to the next lesson.
+Practice: open colab.research.google.com, create a new notebook, paste this into one cell and press run.
 
 ```python
 import torch

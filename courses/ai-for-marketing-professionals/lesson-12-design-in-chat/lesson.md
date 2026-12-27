@@ -17,6 +17,7 @@ Aisha asks for a launch poster in Claude Design. It looks great. The headline re
 
 **More detail**
 
+- **Where it lives.** Claude Design is now built into Claude. The separate claude.ai/design site closed on December 14, 2026.
 - **Artboards.** The Claude Academy marketing guide says a design opens beside the chat as artboards on one canvas.
 - **The three part ask.** Its sample message does three things: names each artboard, says which wording is approved, and asks Claude to list its own wording and leave empty any space the files cannot fill.
 - **Check in order.** The guide says to compare each quote, number and line with its file word for word, then read Claude's list of its own words and get them approved or replaced.
@@ -54,7 +55,7 @@ Teacher note: Show the weak prompt, then the strong one, and say what changed. T
 
 **A rule for every result:** Read and evaluate every result before you use or share it. Check the design before you export it.
 
-**Your turn:** Run the strong prompt in Claude Design if you have it. If you do not, ask for a written layout instead: the headline, the sub line, the picture, the call to action and the colours. Check every word against the sample files and list any wording that is not approved. Paste the design description or layout and your list.
+**Your turn:** Start a design in a Claude chat or from the Artifacts page (called Your library on some plans) and run the strong prompt there. If you do not, ask for a written layout instead: the headline, the sub line, the picture, the call to action and the colours. Check every word against the sample files and list any wording that is not approved. Paste the design description or layout and your list.
 
 **Hint if stuck:** Find Claude's own list of wording. Is every item on it approved, or does it need replacing?
 

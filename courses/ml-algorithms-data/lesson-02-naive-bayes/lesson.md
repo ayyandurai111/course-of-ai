@@ -58,7 +58,7 @@ A) A zero wiping out the product  B) Overlong emails  C) Extra classes  D) Large
 **Answer: A.** Unseen words get a small chance.
 
 ## Step 4: Code (Google Colab)
-Optional: open colab.research.google.com, create a new notebook, paste this into one cell and press run. You may also skip it and go to the next lesson.
+Practice: open colab.research.google.com, create a new notebook, paste this into one cell and press run.
 
 ```python
 # Counts from the lesson: 4 spam emails and 6 normal emails

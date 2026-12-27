@@ -55,7 +55,7 @@ A) better accuracy  B) lower cost  C) higher cost and more context used  D) no c
 **Answer: C.** Models process each token.
 
 ## Step 4: Code (Google Colab)
-Optional: open colab.research.google.com, create a new notebook, paste this into one cell and press run. You may also skip it and go to the next lesson.
+Practice: open colab.research.google.com, create a new notebook, paste this into one cell and press run.
 
 ```python
 words = {("l", "o", "w"): 5, ("l", "o", "w", "e", "r"): 2}     # each word with its count

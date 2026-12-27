@@ -23,7 +23,7 @@ Every close, Ramesh emails a deck. By the time the CFO opens it, a late posting 
 - **No finished template.** OpenAI says a Site does not come as a finished template. Start from the close report the team already runs, then add views and commentary.
 - **Check the audience.** Before approving wider sharing, confirm who the Site's audience is.
 - **Admin controls.** OpenAI says admins can manage plugin and tool access and restrict sensitive actions. It also names a Compliance API that gives visibility into Work conversations.
-- **Claude dashboards.** Anthropic says a dashboard fits when the team checks numbers throughout the close. Name the ledger as the source, not the export. Live sharing is a beta where viewers see results through your connection, so check each chart's query first.
+- **Claude dashboards.** Anthropic says a dashboard fits when the team checks numbers throughout the close. Claude now calls Dashboards Claude Data, and it needs a paid plan and a data connector. Name the ledger as the source, not the export. Live sharing is a beta where viewers see results through your connection, so check each chart's query first.
 
 **Deep dive**
 
@@ -49,7 +49,7 @@ Teacher note: Show the weak then the strong prompt and say what changed. Then gi
 
 **Strong:** `Build a private monthly-close review for November from the table below. For each metric show actual, plan and variance in amount and percent. Add the owner, the source and when it was last refreshed. Add an editable commentary box for each owner. Mark sections that still need review. Keep working scenarios separate from the official forecast. Keep it private. Do not publish or change any source.`
 
-**Your turn:** In a new chat without this course connected, run the strong prompt on the sample table. Check three things: the variance numbers against your own arithmetic, that every row shows owner, source and refresh date, and that it is private. If you cannot make a Site, ask for a one-page table instead, or use a dashboard in Claude. Paste a description of the result and your three checks.
+**Your turn:** In a new chat without this course connected, run the strong prompt on the sample table. Check three things: the variance numbers against your own arithmetic, that every row shows owner, source and refresh date, and that it is private. If you cannot make a Site, ask for a one-page table instead, or use Claude Data if your paid plan and a data connector allow it. Paste a description of the result and your three checks.
 
 **Hint if stuck:** Do not publish anything. Private is the right setting for practice.
 

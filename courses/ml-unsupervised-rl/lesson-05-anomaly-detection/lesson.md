@@ -55,7 +55,7 @@ A) It removes rows  B) It adds labels  C) It is faster  D) The anomaly would pul
 **Answer: D.** Outliers inflate the spread and hide themselves.
 
 ## Step 4: Code (Google Colab)
-Optional: open colab.research.google.com, create a new notebook, paste this into one cell and press run. You may also skip it and go to the next lesson.
+Practice: open colab.research.google.com, create a new notebook, paste this into one cell and press run.
 
 ```python
 import numpy as np

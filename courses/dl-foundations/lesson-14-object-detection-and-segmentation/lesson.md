@@ -51,7 +51,7 @@ A) 0  B) 0.5  C) −1  D) 1
 **Answer: A.** There is no overlap.
 
 ## Step 4: Code (Google Colab)
-Optional: open colab.research.google.com, create a new notebook, paste this into one cell and press run. You may also skip it and go to the next lesson.
+Practice: open colab.research.google.com, create a new notebook, paste this into one cell and press run.
 
 ```python
 def area(r):

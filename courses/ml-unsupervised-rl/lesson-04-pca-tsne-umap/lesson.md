@@ -60,7 +60,7 @@ A) To pick k  B) To add rows  C) So a large unit does not dominate  D) To remove
 **Answer: C.** PCA follows variance, which depends on units.
 
 ## Step 4: Code (Google Colab)
-Optional: open colab.research.google.com, create a new notebook, paste this into one cell and press run. You may also skip it and go to the next lesson.
+Practice: open colab.research.google.com, create a new notebook, paste this into one cell and press run.
 
 ```python
 import numpy as np

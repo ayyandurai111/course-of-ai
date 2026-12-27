@@ -122,7 +122,7 @@ A) The model overfits  B) The model becomes too simple  C) Nothing changes  D) T
 **Answer: B.** A huge penalty flattens the model, which underfits.
 
 ## Step 4: Code (Google Colab)
-Optional: open colab.research.google.com, start a new notebook, paste this into one cell and press run. Or skip it and go to the next lesson.
+Practice: open colab.research.google.com, start a new notebook, paste this into one cell and press run.
 
 ```python
 import numpy as np

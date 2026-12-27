@@ -1,0 +1,374 @@
+{
+ "t": "ChatGPT Work: Hand Over a Whole Task",
+ "sub": "Brief ChatGPT Work on one real task, check the result, then decide if it should repeat.",
+ "min": 6,
+ "learn": [
+  "Whole task",
+  "Brief",
+  "Watch and approve"
+ ],
+ "ml": [
+  "Idea",
+  "Practice",
+  "Check"
+ ],
+ "N": {
+  "b0": [
+   70,
+   160,
+   "q",
+   "Whole task",
+   "blue"
+  ],
+  "b1": [
+   220,
+   160,
+   "r",
+   "Brief",
+   "yel"
+  ],
+  "b2": [
+   370,
+   160,
+   "lock",
+   "Watch and approve",
+   "org"
+  ],
+  "b3": [
+   520,
+   160,
+   "a",
+   "Repeat",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Whole task",
+   "p": "Whole task. Work is for jobs with several steps that end in a result, such as a report or a sheet. A quick question stays in a normal chat.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Whole task",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Open",
+    "Open"
+   ],
+   "src": "Whole task. Work is for jobs with several steps that end in a result, such as a report or a sheet. A quick question stays in a normal chat.",
+   "d": "Whole task. Work is for jobs with several steps that end in a result, such as a report or a sheet. A quick question stays in a normal chat.",
+   "dsrc": [
+    "Whole task. Work is for jobs with several steps that end in a result, such as a report or a sheet. A quick question stays in a normal chat."
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Plans. OpenAI says the Work tools are on eligible paid plans, on web, mobile and desktop. Your plan and workspace settings decide which tools you see."
+     ],
+     "src": [
+      "Plans. OpenAI says the Work tools are on eligible paid plans, on web, mobile and desktop. Your plan and workspace settings decide which tools you see."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Five-line brief. Goal, Sources, Result, Reader, Stop rule. Example of a stop rule: ask me if two files show different numbers."
+     ],
+     "src": [
+      "Five-line brief. Goal, Sources, Result, Reader, Stop rule. Example of a stop rule: ask me if two files show different numbers."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Brief",
+   "p": "Brief. Say the goal, the sources, the shape of the result, the reader, and what it must not do.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Brief",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Open"
+   ],
+   "src": "Brief. Say the goal, the sources, the shape of the result, the reader, and what it must not do.",
+   "d": "Brief. Say the goal, the sources, the shape of the result, the reader, and what it must not do.",
+   "dsrc": [
+    "Brief. Say the goal, the sources, the shape of the result, the reader, and what it must not do."
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Scheduled tasks. A task can run once, repeat, or monitor for changes. You see and manage them under Scheduled."
+     ],
+     "src": [
+      "Scheduled tasks. A task can run once, repeat, or monitor for changes. You see and manage them under Scheduled."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Ask for a plan first. Add: show your plan and wait. Fixing a plan takes one minute; fixing a wrong report takes twenty."
+     ],
+     "src": [
+      "Ask for a plan first. Add: show your plan and wait. Fixing a plan takes one minute; fixing a wrong report takes twenty."
+     ]
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "Watch and approve",
+   "p": "Watch and approve. You can review progress, answer its questions and approve actions while it works.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Watch and approve",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "Watch and approve. You can review progress, answer its questions and approve actions while it works.",
+   "d": "Watch and approve. You can review progress, answer its questions and approve actions while it works.",
+   "dsrc": [
+    "Watch and approve. You can review progress, answer its questions and approve actions while it works."
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Event triggers. Tasks that start from Gmail, Slack or GitHub activity run in Work and need an eligible paid account."
+     ],
+     "src": [
+      "Event triggers. Tasks that start from Gmail, Slack or GitHub activity run in Work and need an eligible paid account."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Check like a manager. Pick three numbers or claims and trace each to its source. One failure means check them all."
+     ],
+     "src": [
+      "Check like a manager. Pick three numbers or claims and trace each to its source. One failure means check them all."
+     ]
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "Repeat",
+   "p": "Repeat. A task that worked well by hand can become a scheduled task.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Repeat",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "Repeat. A task that worked well by hand can become a scheduled task.",
+   "d": "Repeat. A task that worked well by hand can become a scheduled task.",
+   "dsrc": [
+    "Repeat. A task that worked well by hand can become a scheduled task."
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Projects. A project keeps related chats, files and instructions together. Shared projects can limit some tools."
+     ],
+     "src": [
+      "Projects. A project keeps related chats, files and instructions together. Shared projects can limit some tools."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Schedule last. Run it by hand two times before you schedule it. A schedule repeats mistakes too."
+     ],
+     "src": [
+      "Schedule last. Run it by hand two times before you schedule it. A schedule repeats mistakes too."
+     ]
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Which job suits Work best?",
+   "o": [
+    "Turning five update files into one checked summary",
+    "Asking what a word means",
+    "Choosing a phone wallpaper"
+   ],
+   "ok": 0,
+   "why": "It has several steps and ends in a result you can check."
+  },
+  {
+   "q": "What do you do before scheduling a task?",
+   "o": [
+    "Run it by hand and check the result",
+    "Trust the first answer",
+    "Skip the review"
+   ],
+   "ok": 0,
+   "why": "Run it by hand and check the result."
+  }
+ ],
+ "sk": {
+  "tpl": "versus",
+  "N": [
+   [
+    "Whole task",
+    "blue",
+    ""
+   ],
+   [
+    "Brief",
+    "yel",
+    ""
+   ],
+   [
+    "Watch and approve",
+    "org",
+    ""
+   ],
+   [
+    "Repeat",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Whole task",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Brief",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Watch and approve",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2,
+     3
+    ],
+    "pk": [
+     2,
+     3
+    ],
+    "tag": [
+     3,
+     "Repeat",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}

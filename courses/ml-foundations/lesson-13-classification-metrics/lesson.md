@@ -120,7 +120,7 @@ A) Precision  B) Recall  C) Neither  D) Mean squared error
 **Answer: B.** Recall measures how many real cases are caught.
 
 ## Step 4: Code (Google Colab)
-Optional: open colab.research.google.com, start a new notebook, paste this into one cell and press run. Or skip it and go to the next lesson.
+Practice: open colab.research.google.com, start a new notebook, paste this into one cell and press run.
 
 ```python
 import numpy as np

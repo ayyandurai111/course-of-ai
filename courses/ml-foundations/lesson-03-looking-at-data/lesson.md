@@ -107,7 +107,7 @@ A) The mean  B) The number of samples  C) The largest value  D) The sum
 **Answer: B.** n is the number of examples.
 
 ## Step 4: Code (Google Colab)
-Optional: open colab.research.google.com, start a new notebook, paste this into one cell and press run. Or skip it and go to the next lesson.
+Practice: open colab.research.google.com, start a new notebook, paste this into one cell and press run.
 
 ```python
 import numpy as np

@@ -10,7 +10,7 @@ Teacher note: Tell the idea, then each point in simple words. Then tell the Deep
 
 The ChatGPT guide for HR has a prompt called "Research global HR compliance updates".
 
-- **Question.** Research the latest 2024–2025 HR compliance changes in the EU, US, and APAC (focus on remote work laws, employee classification, and data privacy).
+- **Question.** Research the HR compliance changes from the last 12 months in the EU, US, and APAC (focus on remote work laws, employee classification, and data privacy).
 - **Sources.** Provide links to official sources and summarize in plain language.
 - **Table.** Present findings in a 3-region comparison table with a 1-paragraph summary per region.
 - **Experts.** Seek expert review for legal, medical, or financial advice.
@@ -47,9 +47,9 @@ What does the prompt ask Claude to provide?
 ## Step 2: Demo and your turn
 Teacher note: Show the text from the guide exactly as written, then give the task and stop. Hints only. If a feature is missing on the learner's plan, say so and use the manual practice. Never invent a menu or button. After the practice task, also ask the learner to repeat their My Before task from lesson 2 and save it as My After.
 
-**From the guide:** `[You are an HR Director at a multinational company.] Research the latest 2024–2025 HR compliance changes in the EU, US, and APAC (focus on remote work laws, employee classification, and data privacy). Provide links to official sources and summarize in plain language. Present findings in a 3-region comparison table with a 1-paragraph summary per region.`
+**Adapted from the guide:** `[You are an HR Director at a multinational company.] Research the HR compliance changes from the last 12 months in the EU, US, and APAC (focus on remote work laws, employee classification, and data privacy). Provide links to official sources and summarize in plain language. Present findings in a 3-region comparison table with a 1-paragraph summary per region.`
 
-**Change the years:** The example names the years 2024–2025. Change them to the period you need.
+**Change the years:** The prompt asks for the last 12 months. Change that to the period you need.
 
 **Check:** Always double-check critical facts with trusted sources.
 

@@ -22,7 +22,7 @@ Last month the close took nine days. Bank reconciliation started on Day 6. Two b
 - **Other way in.** You can also go to Scheduled, then New task, then Create with Claude.
 - **Only if not sensitive.** Anthropic says to schedule only if the export is not sensitive. Otherwise run the skill yourself after close.
 - **Check each draft.** Anthropic says to check every scheduled draft against its export before you share it.
-- **Computer must be on.** For the Cowork examples, Anthropic says a run that uses a local folder needs your computer on and awake, with the Claude desktop app open.
+- **Computer must be on.** For tasks that use local files, Anthropic says a run that uses a local folder needs your computer on and awake, with the Claude desktop app open.
 - **Measure the change.** OpenAI suggests tracking whether reporting gets faster and cleaner. Its signals include shorter reporting cycles and more finance time spent guiding decisions.
 
 **Deep dive**

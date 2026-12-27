@@ -49,7 +49,7 @@ Teacher note: Show the text from the guide exactly as written, then give the tas
 
 **The page's own example prompt:** `Create an automation that monitors for new account activity and updates this site every day at 8am`
 
-**Plans:** The page gives no plan or pricing details for Sites. It only says Sites is in public beta.
+**Plans:** Sites is in public beta, and OpenAI's release notes say it is not on the Free or Go plans.
 
 **Your turn:** Use the onboarding guide from the last lesson, with made-up details only. Ask ChatGPT to build it as a site. Paste what ChatGPT says it built, or describe what you see. If Sites is not on your plan, write which parts of your guide you would put on the site and who would see it.
 

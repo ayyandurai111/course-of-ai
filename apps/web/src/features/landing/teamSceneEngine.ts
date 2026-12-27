@@ -113,7 +113,7 @@ export function createTeamScenes(root: HTMLElement, still: () => boolean) {
       h1.offsetTop + h1.offsetHeight,
       h2.offsetTop + h2.offsetHeight,
     );
-    scene.style.top = `${below + 10}px`;
+    scene.style.top = stacked ? `${below + 10}px` : "";
 
     const W = scene.clientWidth;
     const H = scene.clientHeight;

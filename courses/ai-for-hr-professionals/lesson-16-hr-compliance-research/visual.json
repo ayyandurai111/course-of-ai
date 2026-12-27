@@ -59,7 +59,7 @@
  "S": [
   {
    "t": "Question",
-   "p": "Research the latest 2024–2025 HR compliance changes in the EU, US, and APAC (focus on remote work laws, employee classification, and data privacy).",
+   "p": "Research the HR compliance changes from the last 12 months in the EU, US, and APAC (focus on remote work laws, employee classification, and data privacy).",
    "on": [
     "b0"
    ],
@@ -74,10 +74,10 @@
     "Open",
     "Open"
    ],
-   "src": "Research the latest 2024–2025 HR compliance changes in the EU, US, and APAC (focus on remote work laws, employee classification, and data privacy).",
-   "d": "Research the latest 2024–2025 HR compliance changes in the EU, US, and APAC (focus on remote work laws, employee classification, and data privacy).",
+   "src": "Research the HR compliance changes from the last 12 months in the EU, US, and APAC (focus on remote work laws, employee classification, and data privacy).",
+   "d": "Research the HR compliance changes from the last 12 months in the EU, US, and APAC (focus on remote work laws, employee classification, and data privacy).",
    "dsrc": [
-    "Research the latest 2024–2025 HR compliance changes in the EU, US, and APAC (focus on remote work laws, employee classification, and data privacy)."
+    "Research the HR compliance changes from the last 12 months in the EU, US, and APAC (focus on remote work laws, employee classification, and data privacy)."
    ],
    "deep": [
     {

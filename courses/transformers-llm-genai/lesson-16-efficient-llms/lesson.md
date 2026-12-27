@@ -52,7 +52,7 @@ A) half the pairs  B) 2 times the pairs  C) 4 times the pairs  D) the same pairs
 **Answer: C.** It grows with the square.
 
 ## Step 4: Code (Google Colab)
-Optional: open colab.research.google.com, create a new notebook, paste this into one cell and press run. You may also skip it and go to the next lesson.
+Practice: open colab.research.google.com, create a new notebook, paste this into one cell and press run.
 
 ```python
 import torch

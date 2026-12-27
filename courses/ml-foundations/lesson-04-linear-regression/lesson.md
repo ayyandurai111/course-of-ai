@@ -116,7 +116,7 @@ A) The line becomes curved  B) The line may not hold there  C) The slope becomes
 **Answer: B.** Outside the data range the pattern is unknown (extrapolation).
 
 ## Step 4: Code (Google Colab)
-Optional: open colab.research.google.com, start a new notebook, paste this into one cell and press run. Or skip it and go to the next lesson.
+Practice: open colab.research.google.com, start a new notebook, paste this into one cell and press run.
 
 ```python
 import numpy as np

@@ -55,7 +55,7 @@ A) None  B) ReLU  C) Sigmoid  D) Tanh
 **Answer: C.** Sigmoid gives 0 to 1.
 
 ## Step 4: Code (Google Colab)
-Optional: open colab.research.google.com, create a new notebook, paste this into one cell and press run. You may also skip it and go to the next lesson.
+Practice: open colab.research.google.com, create a new notebook, paste this into one cell and press run.
 
 ```python
 import torch

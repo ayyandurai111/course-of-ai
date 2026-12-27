@@ -55,7 +55,7 @@ A) reduce noise in the update  B) remove the policy  C) stop learning  D) add ac
 **Answer: A.** It centres the returns.
 
 ## Step 4: Code (Google Colab)
-Optional: open colab.research.google.com, create a new notebook, paste this into one cell and press run. You may also skip it and go to the next lesson.
+Practice: open colab.research.google.com, create a new notebook, paste this into one cell and press run.
 
 ```python
 import torch

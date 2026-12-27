@@ -60,7 +60,7 @@ A) 1.28  B) 2  C) 1.6  D) 0.8
 **Answer: C.** 0.8 × 2 = 1.6.
 
 ## Step 4: Code (Google Colab)
-Optional: open colab.research.google.com, create a new notebook, paste this into one cell and press run. You may also skip it and go to the next lesson.
+Practice: open colab.research.google.com, create a new notebook, paste this into one cell and press run.
 
 ```python
 import torch

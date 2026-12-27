@@ -212,11 +212,11 @@
      "h": "More detail",
      "li": [
       "Check each draft. Anthropic says to check every scheduled draft against its export before you share it.",
-      "Computer must be on. For the Cowork examples, Anthropic says a run that uses a local folder needs your computer on and awake, with the Claude desktop app open."
+      "Computer must be on. For tasks that use local files, Anthropic says a run that uses a local folder needs your computer on and awake, with the Claude desktop app open."
      ],
      "src": [
       "Check each draft. Anthropic says to check every scheduled draft against its export before you share it.",
-      "Computer must be on. For the Cowork examples, Anthropic says a run that uses a local folder needs your computer on and awake, with the Claude desktop app open."
+      "Computer must be on. For tasks that use local files, Anthropic says a run that uses a local folder needs your computer on and awake, with the Claude desktop app open."
      ]
     },
     {

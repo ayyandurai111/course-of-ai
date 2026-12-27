@@ -51,7 +51,7 @@ Teacher note: Show the weak prompt, then the strong one, and say what changed. T
 
 **A rule for every result:** Read and evaluate every result before you use or share it. Compare the calendar with your own list.
 
-**Your turn:** Run the strong prompt in Claude Design if you have it. Review the private design and list every owner, day or task that does not match the sample list. If you cannot make a design, ask for a table with the same columns and check it the same way. Then write one sentence on whether the day 30 results report makes sense. Do not share anything.
+**Your turn:** Start a design in a Claude chat or from the Artifacts page (called Your library on some plans) and run the strong prompt there. Review the private design and list every owner, day or task that does not match the sample list. If you cannot make a design, ask for a table with the same columns and check it the same way. Then write one sentence on whether the day 30 results report makes sense. Do not share anything.
 
 **Hint if stuck:** Check the day for each task first. Compare the number on the page with the number in the list.
 

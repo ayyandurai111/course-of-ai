@@ -99,7 +99,7 @@ A) After every small change  B) Once, at the end  C) Instead of training  D) Nev
 **Answer: B.** Using it again and again leaks information into the model.
 
 ## Step 4: Code (Google Colab)
-Optional: open colab.research.google.com, start a new notebook, paste this into one cell and press run. Or skip it and go to the next lesson.
+Practice: open colab.research.google.com, start a new notebook, paste this into one cell and press run.
 
 ```python
 import numpy as np

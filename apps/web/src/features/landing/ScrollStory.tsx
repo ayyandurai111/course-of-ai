@@ -140,7 +140,7 @@ export default function ScrollStory() {
             data-pre=""
             data-act=""
             data-fx="focus"
-            data-w="10.85,10.97,14.18,14.3"
+            data-w="10.85,10.97,12.68,12.8"
             src="/story/arun-focus.webp"
             alt="Arun learning on his laptop"
           />
@@ -379,20 +379,6 @@ export default function ScrollStory() {
             </li>
           </ol>
 
-          {/* 10 — Thirty days later */}
-          <div className="st-it" data-w="12.8,12.92,14.18,14.3">
-            <span className="st-eb">10 — Thirty days later</span>
-            <h2 className="st-sm">
-              <span className="st-l">
-                <span>One small step,</span>
-              </span>
-              <span className="st-l">
-                <span className="st-grad">every single day.</span>
-              </span>
-            </h2>
-            <p>Lesson by lesson, a working agent takes shape.</p>
-          </div>
-
           {/* 15 — Your turn: the real Google sign-in. It is the last scene in time but sits before 11–14 in the page, as in the demo. */}
           <div className="st-it" data-ix="" data-w="20.3,20.42,23.6,24.6">
             <span className="st-eb">15 — Your turn</span>
@@ -411,101 +397,6 @@ export default function ScrollStory() {
             <div className="st-su">
               <AuthForm inline />
             </div>
-          </div>
-
-          {/* 11 — What you get */}
-          <div className="st-it st-top st-hp" data-w="14.3,14.42,15.88,16">
-            <span className="st-eb">11 — What you get</span>
-            <h2 className="st-sm">
-              <span className="st-l">
-                <span>A personal AI teacher</span>
-              </span>
-              <span className="st-l">
-                <span className="st-grad">and a project that is yours.</span>
-              </span>
-            </h2>
-            <p>
-              You do not follow someone else’s script. You tell the teacher what
-              you want to build, and every lesson adds one real piece of it.
-            </p>
-          </div>
-          <div className="st-pan st-g6">
-            {FEATURES.map((f, i) => (
-              <div
-                className="st-gc"
-                key={f.title}
-                data-w={win(i === 0 ? 14.3 : 14.5 + i * 0.1, 15.88, 16)}
-              >
-                <b>{f.title}</b>
-                <span>{f.text}</span>
-              </div>
-            ))}
-          </div>
-
-          {/* 12 — Compare */}
-          <div className="st-it st-top" data-w="16,16.12,17.33,17.45">
-            <span className="st-eb">12 — Compare</span>
-            <h2 className="st-sm">
-              <span className="st-l">
-                <span>Books and videos,</span>
-              </span>
-              <span className="st-l">
-                <span className="st-grad">or a teacher that is yours.</span>
-              </span>
-            </h2>
-          </div>
-          <div className="st-pan">
-            <div className="st-gc st-rw st-hd" data-w="16,16.12,17.33,17.45">
-              <span />
-              <span>Books and videos</span>
-              <span className="st-u">Course of AI</span>
-            </div>
-            {COMPARE.map(([what, old, ours], i) => (
-              <div
-                className="st-gc st-rw"
-                key={what}
-                data-w={win(i === 0 ? 16 : 16.2 + i * 0.1, 17.33, 17.45)}
-              >
-                <span className="st-k">{what}</span>
-                <span className="st-o">{old}</span>
-                <span className="st-u">{ours}</span>
-              </div>
-            ))}
-          </div>
-
-          {/* 13 — Is this for you? */}
-          <div className="st-it st-top" data-w="17.45,17.57,18.78,18.9">
-            <span className="st-eb">13 — Is this for you?</span>
-            <h2 className="st-sm">
-              <span className="st-l">
-                <span>Is this</span>
-              </span>
-              <span className="st-l">
-                <span className="st-grad">for you?</span>
-              </span>
-            </h2>
-          </div>
-          <div className="st-pan">
-            {(
-              [
-                ["A good fit if", GOOD_FIT, 17.45, true],
-                ["Not ideal if", NOT_IDEAL, 17.7, false],
-                ["You will need", YOU_NEED, 17.8, false],
-              ] as [string, string[], number, boolean][]
-            ).map(([title, list, at, good]) => (
-              <div
-                className={`st-gc${good ? " st-good" : ""}`}
-                key={title}
-                data-w={win(at, 18.78, 18.9)}
-              >
-                <b>{title}</b>
-                <ul>
-                  {list.map((t) => (
-                    <li key={t}>{t}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
           </div>
 
           {/* 14 — Questions */}

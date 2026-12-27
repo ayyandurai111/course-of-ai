@@ -54,7 +54,7 @@ A) become the label  B) always be deleted  C) usually be kept  D) be set to 0
 **Answer: C.** It is true information.
 
 ## Step 4: Code (Google Colab)
-Optional: open colab.research.google.com, create a new notebook, paste this into one cell and press run. You may also skip it and go to the next lesson.
+Practice: open colab.research.google.com, create a new notebook, paste this into one cell and press run.
 
 ```python
 import numpy as np

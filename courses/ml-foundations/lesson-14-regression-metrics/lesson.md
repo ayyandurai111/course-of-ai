@@ -130,7 +130,7 @@ A) It is perfect  B) It is worse than predicting the average  C) It explains 40 
 **Answer: B.** A negative R² means the model is worse than the plain average.
 
 ## Step 4: Code (Google Colab)
-Optional: open colab.research.google.com, start a new notebook, paste this into one cell and press run. Or skip it and go to the next lesson.
+Practice: open colab.research.google.com, start a new notebook, paste this into one cell and press run.
 
 ```python
 import numpy as np

@@ -119,7 +119,7 @@ A) No  B) Yes  C) Unsure  D) Error
 **Answer: B.** 0.8 is above 0.5, so it predicts yes.
 
 ## Step 4: Code (Google Colab)
-Optional: open colab.research.google.com, start a new notebook, paste this into one cell and press run. Or skip it and go to the next lesson.
+Practice: open colab.research.google.com, start a new notebook, paste this into one cell and press run.
 
 ```python
 import math

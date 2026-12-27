@@ -20,7 +20,7 @@ import {
   windowAt,
 } from "./storyTimeline";
 import type { AnchorName, HoldAnchorName } from "./storyTimeline";
-import { createCategoryScene } from "./categorySceneEngine";
+import { createCategoryScene } from "./categoryEngine";
 import { createTeamScenes } from "./teamSceneEngine";
 
 export const HERO_FRAMES = 94; // /story/hero/00.webp .. 93.webp : Arun walks to his desk and sits down

@@ -1,0 +1,374 @@
+{
+ "t": "Finished Files in Claude: Docs, Slides and Sheets",
+ "sub": "Choose the right file type, get a first version from Claude, edit it in place and export it.",
+ "min": 6,
+ "learn": [
+  "Choose the type",
+  "Ask for the file",
+  "Edit in place"
+ ],
+ "ml": [
+  "Idea",
+  "Practice",
+  "Check"
+ ],
+ "N": {
+  "b0": [
+   70,
+   160,
+   "q",
+   "Choose the type",
+   "blue"
+  ],
+  "b1": [
+   220,
+   160,
+   "r",
+   "Ask for the file",
+   "yel"
+  ],
+  "b2": [
+   370,
+   160,
+   "lock",
+   "Edit in place",
+   "org"
+  ],
+  "b3": [
+   520,
+   160,
+   "a",
+   "Export and share",
+   "acc2"
+  ]
+ },
+ "E": {
+  "e0": [
+   "b0",
+   "b1"
+  ],
+  "e1": [
+   "b1",
+   "b2"
+  ],
+  "e2": [
+   "b2",
+   "b3"
+  ]
+ },
+ "S": [
+  {
+   "t": "Choose the type",
+   "p": "Choose the type. Words people read: Docs. A talk: Slides. Numbers that change: Sheets.",
+   "on": [
+    "b0"
+   ],
+   "ed": [],
+   "bub": [
+    "b0",
+    "Choose the type",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Open",
+    "Open"
+   ],
+   "src": "Choose the type. Words people read: Docs. A talk: Slides. Numbers that change: Sheets.",
+   "d": "Choose the type. Words people read: Docs. A talk: Slides. Numbers that change: Sheets.",
+   "dsrc": [
+    "Choose the type. Words people read: Docs. A talk: Slides. Numbers that change: Sheets."
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Plans. Claude Academy says every plan, including Free, can make Docs, Slides, Design, Sheets and Whiteboards."
+     ],
+     "src": [
+      "Plans. Claude Academy says every plan, including Free, can make Docs, Slides, Design, Sheets and Whiteboards."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "One file, one reader. Say who reads it and what they must decide. This cuts length more than asking for \"short\"."
+     ],
+     "src": [
+      "One file, one reader. Say who reads it and what they must decide. This cuts length more than asking for \"short\"."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Ask for the file",
+   "p": "Ask for the file. Name the type, the reader, the parts and the source facts.",
+   "on": [
+    "b0",
+    "b1"
+   ],
+   "ed": [
+    "e0"
+   ],
+   "bub": [
+    "b1",
+    "Ask for the file",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Open"
+   ],
+   "src": "Ask for the file. Name the type, the reader, the parts and the source facts.",
+   "d": "Ask for the file. Name the type, the reader, the parts and the source facts.",
+   "dsrc": [
+    "Ask for the file. Name the type, the reader, the parts and the source facts."
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Exports. Docs go to Word or Google Docs, Slides to PowerPoint or Google Slides, Sheets to Excel or CSV."
+     ],
+     "src": [
+      "Exports. Docs go to Word or Google Docs, Slides to PowerPoint or Google Slides, Sheets to Excel or CSV."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Ask for gaps. Tell Claude to leave a blank marked MISSING instead of filling a number."
+     ],
+     "src": [
+      "Ask for gaps. Tell Claude to leave a blank marked MISSING instead of filling a number."
+     ]
+    }
+   ],
+   "pk": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "t": "Edit in place",
+   "p": "Edit in place. Change the file yourself, or ask Claude to change only one part.",
+   "on": [
+    "b1",
+    "b2"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "bub": [
+    "b2",
+    "Edit in place",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "Edit in place. Change the file yourself, or ask Claude to change only one part.",
+   "d": "Edit in place. Change the file yourself, or ask Claude to change only one part.",
+   "dsrc": [
+    "Edit in place. Change the file yourself, or ask Claude to change only one part."
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Where the choice is. Open Share or the title menu of the file and choose Export."
+     ],
+     "src": [
+      "Where the choice is. Open Share or the title menu of the file and choose Export."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Check formulas. In a sheet, change one input and see that the total moves. A typed total will not move."
+     ],
+     "src": [
+      "Check formulas. In a sheet, change one input and see that the total moves. A typed total will not move."
+     ]
+    }
+   ],
+   "pk": [
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "t": "Export and share",
+   "p": "Export and share. New artifacts are private until you share them. Export when the reader needs a normal file.",
+   "on": [
+    "b2",
+    "b3"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "bub": [
+    "b3",
+    "Export and share",
+    ""
+   ],
+   "m": [
+    "Set",
+    "Set",
+    "Set"
+   ],
+   "src": "Export and share. New artifacts are private until you share them. Export when the reader needs a normal file.",
+   "d": "Export and share. New artifacts are private until you share them. Export when the reader needs a normal file.",
+   "dsrc": [
+    "Export and share. New artifacts are private until you share them. Export when the reader needs a normal file."
+   ],
+   "deep": [
+    {
+     "h": "More detail",
+     "li": [
+      "Sharing. Who you can share with depends on your plan and, at work, on your organization settings."
+     ],
+     "src": [
+      "Sharing. Who you can share with depends on your plan and, at work, on your organization settings."
+     ]
+    },
+    {
+     "h": "Deep dive",
+     "li": [
+      "Edit small. Ask for one section or one column to change, so the parts you already checked stay the same."
+     ],
+     "src": [
+      "Edit small. Ask for one section or one column to change, so the parts you already checked stay the same."
+     ]
+    }
+   ],
+   "pk": [
+    "b2",
+    "b3"
+   ]
+  }
+ ],
+ "Q": [
+  {
+   "q": "Your monthly costs will change often. Which type fits?",
+   "o": [
+    "A sheet",
+    "A slide",
+    "A long chat answer"
+   ],
+   "ok": 0,
+   "why": "A sheet recalculates when numbers change."
+  },
+  {
+   "q": "How do you test a formula?",
+   "o": [
+    "Change an input and watch the total",
+    "Trust the first answer",
+    "Skip the review"
+   ],
+   "ok": 0,
+   "why": "Change an input and watch the total."
+  }
+ ],
+ "sk": {
+  "tpl": "versus",
+  "N": [
+   [
+    "Choose the type",
+    "blue",
+    ""
+   ],
+   [
+    "Ask for the file",
+    "yel",
+    ""
+   ],
+   [
+    "Edit in place",
+    "org",
+    ""
+   ],
+   [
+    "Export and share",
+    "acc2",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "S": [
+   {
+    "on": [
+     0
+    ],
+    "pk": null,
+    "tag": [
+     0,
+     "Choose the type",
+     ""
+    ]
+   },
+   {
+    "on": [
+     0,
+     1
+    ],
+    "pk": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     "Ask for the file",
+     ""
+    ]
+   },
+   {
+    "on": [
+     1,
+     2
+    ],
+    "pk": [
+     1,
+     2
+    ],
+    "tag": [
+     2,
+     "Edit in place",
+     ""
+    ]
+   },
+   {
+    "on": [
+     2,
+     3
+    ],
+    "pk": [
+     2,
+     3
+    ],
+    "tag": [
+     3,
+     "Export and share",
+     ""
+    ]
+   }
+  ],
+  "auto": true
+ }
+}
