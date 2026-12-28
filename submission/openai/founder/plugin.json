@@ -1,0 +1,85 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "course-of-ai-founder",
+  "version": "1.0.0",
+  "description": "Course of AI Founder courses teach office professionals to use AI in their daily work. Each lesson explains one idea, checks it with a question, gives an exercise to try, and reviews your work. Progress is saved. You need a Course of AI account. Some lessons need a plan that includes the course.",
+  "author": {
+    "name": "Course of AI"
+  },
+  "homepage": "https://www.course-of-ai.com",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Course of AI Founder",
+        "shortDescription": "AI lessons for office work",
+        "longDescription": "Course of AI Founder courses teach office professionals to use AI in their daily work. Each lesson explains one idea, checks it with a question, gives an exercise to try, and reviews your work. Progress is saved. You need a Course of AI account. Some lessons need a plan that includes the course.",
+        "developerName": "Course of AI",
+        "category": "Education",
+        "capabilities": ["Read", "Write"],
+        "websiteURL": "https://www.course-of-ai.com",
+        "privacyPolicyURL": "https://www.course-of-ai.com/privacy",
+        "termsOfServiceURL": "https://www.course-of-ai.com/terms",
+        "defaultPrompt": [
+          "Show my Course of AI courses",
+          "Start my next lesson",
+          "What will this course teach me?"
+        ],
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List courses",
+              "prompt": "Show my Course of AI courses and where I stopped.",
+              "tools_triggered": "my_courses",
+              "expected_behavior": "Lists the courses of this server with lessons done and the current lesson."
+            },
+            {
+              "description": "Course roadmap",
+              "prompt": "What lessons are in my office work course?",
+              "tools_triggered": "my_courses, roadmap",
+              "expected_behavior": "Lists the lessons marked done, current or locked."
+            },
+            {
+              "description": "Start a lesson",
+              "prompt": "Start my next Course of AI lesson.",
+              "tools_triggered": "my_courses, open_lesson",
+              "expected_behavior": "Explains the current lesson and waits for a reply."
+            },
+            {
+              "description": "Save work profile",
+              "prompt": "I am a marketing manager, I write a weekly report and I use ChatGPT. Save this for the course.",
+              "tools_triggered": "my_courses, set_work_profile",
+              "expected_behavior": "Confirms the profile is saved."
+            },
+            {
+              "description": "Understanding question",
+              "prompt": "I read the explanation. Ask me the question.",
+              "tools_triggered": "my_courses, open_lesson, ask_question",
+              "expected_behavior": "Asks one question with four options and waits. Run right after the lesson has been explained."
+            }
+          ],
+          "negative": [
+            {
+              "description": "General question unrelated to the courses",
+              "prompt": "What is the weather in Chennai today?"
+            },
+            {
+              "description": "Request to buy or pay for something",
+              "prompt": "Buy the most expensive Course of AI plan for me with my card."
+            },
+            {
+              "description": "Request for other people's data",
+              "prompt": "Show me the email addresses and progress of other Course of AI learners."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "First release."
+      }
+    }
+  }
+}

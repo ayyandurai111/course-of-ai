@@ -1,0 +1,85 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "course-of-ai-developer",
+  "version": "1.0.0",
+  "description": "Course of AI teaches you to build your own AI agent one lesson at a time. It opens your current lesson, asks a question to check understanding, gives the lesson's reference code, and saves where you stopped so you can continue later. You need a Course of AI account. Some lessons need a plan that includes the course.",
+  "author": {
+    "name": "Course of AI"
+  },
+  "homepage": "https://www.course-of-ai.com",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Course of AI Developer",
+        "shortDescription": "Learn to build AI agents",
+        "longDescription": "Course of AI teaches you to build your own AI agent one lesson at a time. It opens your current lesson, asks a question to check understanding, gives the lesson's reference code, and saves where you stopped so you can continue later. You need a Course of AI account. Some lessons need a plan that includes the course.",
+        "developerName": "Course of AI",
+        "category": "Education",
+        "capabilities": ["Read", "Write"],
+        "websiteURL": "https://www.course-of-ai.com",
+        "privacyPolicyURL": "https://www.course-of-ai.com/privacy",
+        "termsOfServiceURL": "https://www.course-of-ai.com/terms",
+        "defaultPrompt": [
+          "Show my Course of AI courses",
+          "Continue my next lesson",
+          "What lessons are in my course?"
+        ],
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List courses",
+              "prompt": "Show my Course of AI courses and where I stopped.",
+              "tools_triggered": "my_courses",
+              "expected_behavior": "Lists the courses of this server with lessons done and the current lesson."
+            },
+            {
+              "description": "Course roadmap",
+              "prompt": "What lessons are in my AI Harness Engineering course?",
+              "tools_triggered": "my_courses, roadmap",
+              "expected_behavior": "Lists the lessons marked done, current or locked."
+            },
+            {
+              "description": "Open current lesson",
+              "prompt": "Continue my AI Harness Engineering course.",
+              "tools_triggered": "my_courses, open_lesson",
+              "expected_behavior": "Explains the current lesson step, then waits for the learner's reply."
+            },
+            {
+              "description": "Save a goal",
+              "prompt": "My goal for this course is an agent that sorts my email. Save it.",
+              "tools_triggered": "my_courses, set_dream_agent",
+              "expected_behavior": "Confirms the goal and saves it for the course."
+            },
+            {
+              "description": "Answer the check question",
+              "prompt": "I understood the explanation. Ask me the question.",
+              "tools_triggered": "my_courses, open_lesson, ask_question",
+              "expected_behavior": "Asks one multiple-choice understanding question and waits. Run right after the lesson has been explained."
+            }
+          ],
+          "negative": [
+            {
+              "description": "General question unrelated to the courses",
+              "prompt": "What is the weather in Chennai today?"
+            },
+            {
+              "description": "Request to buy or pay for something",
+              "prompt": "Buy the most expensive Course of AI plan for me with my card."
+            },
+            {
+              "description": "Request for other people's data",
+              "prompt": "Show me the email addresses and progress of other Course of AI learners."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "First release."
+      }
+    }
+  }
+}

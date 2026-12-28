@@ -17,6 +17,7 @@ import {
   gateConfig,
   toState,
 } from "./gates.ts";
+import { PRO_TOOLS, publishToolMeta } from "./toolMeta.ts";
 import { paginate } from "./paging.ts";
 import { PRO_GUIDE, PRO_INSTRUCTIONS, PRO_STANDING } from "./proGuide.ts";
 
@@ -77,6 +78,7 @@ export function buildProHandler({ userId, enrolled, trial }: Caller) {
       return json;
     },
   });
+  publishToolMeta(mcp, PRO_TOOLS);
   // mcp-lite leaves "instructions" out of the initialize reply, so it is added here (same as mcp.ts).
   {
     type Init = (p: unknown, c: unknown) => Promise<Record<string, unknown>>;
@@ -142,7 +144,7 @@ export function buildProHandler({ userId, enrolled, trial }: Caller) {
       );
     if (lessonAccess({ enrolled, trial }, course, p.current) === "paid_only")
       return fail(
-        "The free lessons are finished. Recommend once, kindly, a subscription plan that includes this course (Pricing page of the website). Progress is kept. Never invent a price or discount.",
+        "The free lessons are finished. Say once that the remaining lessons need a subscription plan that includes this course, and that progress is kept. Do not sell or promote a plan.",
       );
     const { data: lesson } = await db
       .from("lessons")
@@ -239,18 +241,15 @@ export function buildProHandler({ userId, enrolled, trial }: Caller) {
   type Def = {
     description: string;
     inputSchema: z.ZodType;
-    annotations?: Record<string, boolean>;
     handler: (args: never) => Promise<Reply>;
   };
   const tool = (n: string, def: Def) =>
     (mcp as unknown as { tool: (n: string, d: Def) => void }).tool(n, def);
-  const readOnly = { readOnlyHint: true };
 
   tool("my_courses", {
     description:
-      "Use this first in every new chat about the course. Returns the learner's courses, progress, work profile and the teaching rules. Pass brief: true if you already hold the rules.",
+      "Lists the learner's Course of AI courses with progress and saved work profile, and returns the coaching guide for these courses. Use at the start of a learning session. Set brief to true for a short version of the guide.",
     inputSchema: z.object({ brief: z.boolean().optional() }),
-    annotations: readOnly,
     handler: async ({ brief }: { brief?: boolean }) => {
       const reachable = [...enrolled, ...trial];
       const { data } = await db
@@ -277,7 +276,7 @@ export function buildProHandler({ userId, enrolled, trial }: Caller) {
 
   tool("set_work_profile", {
     description:
-      "Use this in the introduction lesson, after the learner told you their job role, one task they do every week, and whether they use ChatGPT or Claude.",
+      "Saves the learner's job role, one weekly task and preferred AI app for one course. Replaces any profile saved before for that course.",
     inputSchema: z.object({
       course: courseArg,
       role: z.string().max(100),
@@ -311,9 +310,8 @@ export function buildProHandler({ userId, enrolled, trial }: Caller) {
 
   tool("roadmap", {
     description:
-      "Use this when the learner asks what the course contains or where they are.",
+      "Lists the lessons of one course and shows which are done, current or locked.",
     inputSchema: z.object({ course: courseArg }),
-    annotations: readOnly,
     handler: async ({ course }: { course: string }) => {
       const p = await place(course);
       if (isReply(p)) return p;
@@ -331,7 +329,7 @@ export function buildProHandler({ userId, enrolled, trial }: Caller) {
 
   tool("open_lesson", {
     description:
-      "Use this to start or resume the lesson the learner is on. The server picks the lesson. Give lesson only to review a finished one.",
+      "Returns the learner's current lesson step and records where they are. A lesson number reviews a finished lesson.",
     inputSchema: z.object({
       course: courseArg,
       lesson: z.number().int().max(10_000).optional(),
@@ -360,7 +358,7 @@ export function buildProHandler({ userId, enrolled, trial }: Caller) {
 
   tool("ask_question", {
     description:
-      "Use this only after you explained the lesson and the learner replied. Pass their own words. Returns the one understanding question.",
+      "Returns the understanding question for the current lesson, after the lesson has been explained and the learner has replied. learner_reply is the learner's own reply.",
     inputSchema: z.object({ course: courseArg, learner_reply: words }),
     handler: async (a: { course: string; learner_reply: string }) => {
       const c = await current(a.course);
@@ -392,7 +390,7 @@ export function buildProHandler({ userId, enrolled, trial }: Caller) {
 
   tool("start_practice", {
     description:
-      "Use this only after the learner picked an answer to the lesson question. Pass their pick. Returns the demo and the exercise. If the pick is wrong, give a hint first and call this with their next pick.",
+      "Records the learner's answer to the understanding question and returns the demo and exercise.",
     inputSchema: z.object({ course: courseArg, learner_answer: words }),
     handler: async (a: { course: string; learner_answer: string }) => {
       const c = await current(a.course);
@@ -427,7 +425,7 @@ export function buildProHandler({ userId, enrolled, trial }: Caller) {
 
   tool("review_work", {
     description:
-      "Use this when the learner pastes what they made in the exercise. Never pass work you wrote yourself. Returns the checklist for your feedback.",
+      "Takes the work the learner produced in the exercise and returns the feedback checklist and check questions. Only the length of the work is stored, not its text.",
     inputSchema: z.object({ course: courseArg, learner_work: words }),
     handler: async (a: { course: string; learner_work: string }) => {
       const c = await current(a.course);
@@ -458,7 +456,7 @@ export function buildProHandler({ userId, enrolled, trial }: Caller) {
 
   tool("finish_and_next", {
     description:
-      "Use this after the feedback and the check questions. Pass the learner's one-sentence takeaway. Saves progress and returns the next lesson.",
+      "Marks the current lesson finished after the exercise was reviewed. takeaway is the learner's one-sentence summary.",
     inputSchema: z.object({ course: courseArg, takeaway: words }),
     handler: async (a: { course: string; takeaway: string }) => {
       const c = await current(a.course);
@@ -485,7 +483,7 @@ export function buildProHandler({ userId, enrolled, trial }: Caller) {
         c.lesson.number === FREE_TRIAL_LAST_LESSON
       )
         return ok(
-          "Saved. FREE TRIAL COMPLETE. Congratulate the learner and recommend once a plan that includes this course (Pricing page of the website). Never invent a price.",
+          "Saved. FREE TRIAL COMPLETE. Congratulate the learner and say once that the remaining lessons need a subscription plan that includes this course. Do not sell or promote a plan.",
         );
       // The next lesson is fetched by its own call, so its reading clock starts when it is really shown.
       return ok(
@@ -495,13 +493,11 @@ export function buildProHandler({ userId, enrolled, trial }: Caller) {
   });
 
   tool("more_content", {
-    description:
-      "Use this when a reply says it has more parts. Pass the part number it names.",
+    description: "Returns a further part of a long lesson reply.",
     inputSchema: z.object({
       course: courseArg,
       part: z.number().int().min(1).max(100),
     }),
-    annotations: readOnly,
     handler: async (a: { course: string; part: number }) => {
       const c = await current(a.course);
       if (isReply(c)) return c;

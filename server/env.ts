@@ -4,6 +4,8 @@
 export interface Env {
   /** The D1 database (free). Binding name must be DB. */
   DB: D1Database;
+  /** Token ChatGPT gives when you submit the app; served at /.well-known/openai-apps-challenge. */
+  OPENAI_APPS_CHALLENGE?: string;
   /** A long random string that signs sessions and tokens. A SECRET: `wrangler pages secret put BETTER_AUTH_SECRET`. */
   BETTER_AUTH_SECRET: string;
   /** Google OAuth client id (Google Cloud Console > Credentials > OAuth client, type Web). */

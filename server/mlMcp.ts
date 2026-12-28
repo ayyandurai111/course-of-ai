@@ -19,6 +19,7 @@ import {
   toState,
   type Phase,
 } from "./gates.ts";
+import { ML_TOOLS, publishToolMeta } from "./toolMeta.ts";
 import { paginate } from "./paging.ts";
 import { ML_GUIDE, ML_INSTRUCTIONS, ML_STANDING } from "./mlGuide.ts";
 
@@ -84,6 +85,7 @@ export function buildMlHandler({ userId, enrolled, trial }: Caller) {
       return json;
     },
   });
+  publishToolMeta(mcp, ML_TOOLS);
   // mcp-lite leaves "instructions" out of the initialize reply, so it is added here (same as mcp.ts).
   {
     type Init = (p: unknown, c: unknown) => Promise<Record<string, unknown>>;
@@ -142,7 +144,7 @@ export function buildMlHandler({ userId, enrolled, trial }: Caller) {
       );
     if (lessonAccess({ enrolled, trial }, course, p.current) === "paid_only")
       return fail(
-        "The free lessons are finished. Recommend once, kindly, a subscription plan that includes this course (Pricing page of the website). Progress is kept. Never invent a price or discount.",
+        "The free lessons are finished. Say once that the remaining lessons need a subscription plan that includes this course, and that progress is kept. Do not sell or promote a plan.",
       );
     const { data: lesson } = await db
       .from("lessons")
@@ -221,18 +223,15 @@ export function buildMlHandler({ userId, enrolled, trial }: Caller) {
   type Def = {
     description: string;
     inputSchema: z.ZodType;
-    annotations?: Record<string, boolean>;
     handler: (args: never) => Promise<Reply>;
   };
   const tool = (n: string, def: Def) =>
     (mcp as unknown as { tool: (n: string, d: Def) => void }).tool(n, def);
-  const readOnly = { readOnlyHint: true };
 
   tool("my_courses", {
     description:
-      "Use this first in every new chat about the course. Returns the learner's courses, progress and the teaching rules. Pass brief: true if you already hold the rules.",
+      "Lists the learner's Course of AI courses with progress, and returns the teaching guide for these courses. Use at the start of a learning session. Set brief to true for a short version of the guide.",
     inputSchema: z.object({ brief: z.boolean().optional() }),
-    annotations: readOnly,
     handler: async ({ brief }: { brief?: boolean }) => {
       const reachable = [...enrolled, ...trial];
       const { data } = await db
@@ -258,9 +257,8 @@ export function buildMlHandler({ userId, enrolled, trial }: Caller) {
 
   tool("roadmap", {
     description:
-      "Use this when the learner asks what the course contains or where they are.",
+      "Lists the lessons of one course and shows which are done, current or locked.",
     inputSchema: z.object({ course: courseArg }),
-    annotations: readOnly,
     handler: async ({ course }: { course: string }) => {
       const p = await place(course);
       if (isReply(p)) return p;
@@ -278,7 +276,7 @@ export function buildMlHandler({ userId, enrolled, trial }: Caller) {
 
   tool("open_lesson", {
     description:
-      "Use this to start or resume the lesson the learner is on. The server picks the lesson and the step. Give lesson only to review a finished one.",
+      "Returns the learner's current lesson step and records where they are. A lesson number reviews a finished lesson.",
     inputSchema: z.object({
       course: courseArg,
       lesson: z.number().int().max(10_000).optional(),
@@ -307,7 +305,7 @@ export function buildMlHandler({ userId, enrolled, trial }: Caller) {
 
   tool("next_step", {
     description:
-      "Use this after you taught the current step and the learner replied. Pass the learner's own words (in the questions step: their answers). Returns the next step: concept, then math, then questions, then code.",
+      "Records the learner's reply to the current step and returns the next one: concept, math, questions, then code. learner_reply is the learner's own reply.",
     inputSchema: z.object({ course: courseArg, learner_reply: words }),
     handler: async (a: { course: string; learner_reply: string }) => {
       const c = await current(a.course);
@@ -342,8 +340,7 @@ export function buildMlHandler({ userId, enrolled, trial }: Caller) {
   });
 
   tool("finish_and_next", {
-    description:
-      "Use this after you gave the code step. The code is optional for the learner: no report is needed. Saves progress; then call open_lesson for the next lesson.",
+    description: "Marks the current lesson finished after all four steps.",
     inputSchema: z.object({ course: courseArg }),
     handler: async (a: { course: string }) => {
       const c = await current(a.course);
@@ -364,7 +361,7 @@ export function buildMlHandler({ userId, enrolled, trial }: Caller) {
         c.lesson.number === FREE_TRIAL_LAST_LESSON
       )
         return ok(
-          "Saved. FREE TRIAL COMPLETE. Congratulate the learner and recommend once a plan that includes this course (Pricing page of the website). Never invent a price.",
+          "Saved. FREE TRIAL COMPLETE. Congratulate the learner and say once that the remaining lessons need a subscription plan that includes this course. Do not sell or promote a plan.",
         );
       return ok(
         "Saved. Congratulate in one short sentence, then call open_lesson for the next lesson.",
@@ -373,13 +370,11 @@ export function buildMlHandler({ userId, enrolled, trial }: Caller) {
   });
 
   tool("more_content", {
-    description:
-      "Use this when a reply says it has more parts. Pass the part number it names.",
+    description: "Returns a further part of a long lesson reply.",
     inputSchema: z.object({
       course: courseArg,
       part: z.number().int().min(1).max(100),
     }),
-    annotations: readOnly,
     handler: async (a: { course: string; part: number }) => {
       const c = await current(a.course);
       if (isReply(c)) return c;

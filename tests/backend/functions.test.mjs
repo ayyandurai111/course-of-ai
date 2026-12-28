@@ -2196,7 +2196,7 @@ describe("free trial", () => {
         ...extra,
       });
       assert.equal(r.isError, true, name);
-      assert.match(r.text, /not part of the free trial.*subscrib/s, name);
+      assert.match(r.text, /not part of the free trial.*subscription plan/s, name);
       assert.ok(!r.text.includes("=== FILE"), name);
     }
     assert.equal(
@@ -2208,7 +2208,7 @@ describe("free trial", () => {
     const listed = (
       await tool(u.token, "roadmap", { course: COURSE })
     ).text.split("\n");
-    assert.match(listed[2], /not in the free trial: subscribe to unlock/);
+    assert.match(listed[2], /not in the free trial: needs a plan/);
     assert.ok(!/not in the free trial/.test(listed[0] + listed[1]));
   });
 
@@ -2231,7 +2231,7 @@ describe("free trial", () => {
       course: COURSE,
       lesson: 2,
     });
-    assert.match(last.text, /FREE TRIAL COMPLETE.*subscrib/s);
+    assert.match(last.text, /FREE TRIAL COMPLETE.*subscription plan/s);
     c = (await account(u.token, "status")).body.courses.find(
       (x) => x.id === COURSE,
     );

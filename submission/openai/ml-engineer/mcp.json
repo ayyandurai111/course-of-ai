@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "course-of-ai-ml-engineer": {
+      "type": "streamable-http",
+      "url": "https://www.course-of-ai.com/ml-dl-engineer/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://www.course-of-ai.com/api/auth/oauth2/authorize",
+            "tokenUrl": "https://www.course-of-ai.com/api/auth/oauth2/token",
+            "client": {
+              "mode": "dcr",
+              "registrationUrl": "https://www.course-of-ai.com/api/auth/oauth2/register"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -28,8 +28,14 @@ const PRIVACY: Section[] = [
         <p>We keep only what we need to run the courses:</p>
         <ul>
           <li>
-            Your email address, from the Google account you use to sign in.
+            Your email address, name and profile picture, from the Google
+            account you use to sign in.
           </li>
+          <li>
+            Sign-in records: your IP address and browser or app type, used to
+            keep you signed in and to stop abuse.
+          </li>
+          <li>Which AI apps you allowed to connect to your account.</li>
           <li>
             The date you created your account and the date you last signed in.
           </li>
@@ -38,6 +44,15 @@ const PRIVACY: Section[] = [
             stopped.
           </li>
           <li>The goal you tell your AI teacher you want to build.</li>
+          <li>
+            In the founder courses, your job role, one weekly task and the AI
+            app you use.
+          </li>
+          <li>
+            Your answers to lesson questions and your short report of what
+            happened when you ran the code, which your AI app sends to us. For
+            exercises we record only the length of your work, not its text.
+          </li>
         </ul>
         <p>
           We do not ask for your password. Google handles the sign in, and we
@@ -50,9 +65,11 @@ const PRIVACY: Section[] = [
     title: "What we do not see",
     body: (
       <p>
-        You talk to your AI app (for example Claude Code or Cursor), not to us.
-        Your chats with that app go to the company that makes it, under its own
-        privacy rules. {SITE_NAME} does not read them. The lesson code you write
+        You talk to your AI app (for example Claude or ChatGPT), not to us. Your
+        chats with that app go to the company that makes it, under its own
+        privacy rules. {SITE_NAME} receives only what the app sends to our
+        lesson tools (listed above), not your whole conversation. Do not put
+        passwords, keys or private work data into your answers. The lesson code
         runs on your own computer.
       </p>
     ),
@@ -81,6 +98,11 @@ const PRIVACY: Section[] = [
             Cloudflare, to host the website and keep your course progress.
           </li>
           <li>Razorpay, to take payments for paid courses.</li>
+          <li>
+            The AI app you connect (for example Claude or ChatGPT), which
+            receives your courses, progress and saved goal or work profile when
+            you ask it to teach you.
+          </li>
         </ul>
         <p>
           We do not sell your data. We do not show ads. We do not share it for
@@ -169,11 +191,11 @@ const TERMS: Section[] = [
     title: "What you get",
     body: (
       <p>
-        You get access to the courses you join, taught by the AI app you
-        connect. Courses are free today. We may add paid courses later. If we
-        do, the price is shown before you join, and a course you already joined
-        for free stays free. Paid courses are not refundable, as explained in
-        the <a href="/refund">Refund Policy</a>.
+        You get access to your courses, taught by the AI app you connect. The
+        first two lessons of every published course are free. The other lessons
+        need a subscription plan that includes the course. The price is shown
+        before you pay. Payments are not refundable, as explained in the{" "}
+        <a href="/refund">Refund Policy</a>.
       </p>
     ),
   },

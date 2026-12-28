@@ -10,6 +10,13 @@ export class McpServer {
         capabilities: { tools: {} },
         serverInfo: { name: opts.name, version: opts.version },
       }),
+      "tools/list": async () => ({
+        tools: [...this.tools].map(([name, t]) => ({
+          name,
+          description: t.description,
+          inputSchema: this.opts.schemaAdapter(t.inputSchema),
+        })),
+      }),
     };
   }
   tool(name, def) {
@@ -35,15 +42,11 @@ export class StreamableHttpTransport {
       const msg = await req.json();
       if (msg.method === "initialize")
         return reply(msg.id, await server.methods.initialize(msg.params, {}));
-      if (msg.method === "tools/list") {
-        return reply(msg.id, {
-          tools: [...server.tools].map(([name, t]) => ({
-            name,
-            description: t.description,
-            inputSchema: server.opts.schemaAdapter(t.inputSchema),
-          })),
-        });
-      }
+      if (msg.method === "tools/list")
+        return reply(
+          msg.id,
+          await server.methods["tools/list"](msg.params, {}),
+        );
       if (msg.method === "tools/call") {
         const t = server.tools.get(msg.params.name);
         if (!t)

@@ -34,6 +34,7 @@ import {
 import { unifiedDiff } from "./diff.ts";
 import { buildMlHandler } from "./mlMcp.ts";
 import { buildProHandler } from "./proMcp.ts";
+import { DEVELOPER_TOOLS, publishToolMeta } from "./toolMeta.ts";
 import { compareFiles, describeCheck } from "./projectCheck.ts";
 import { MAX_JOINED_CHARS, paginate, partNote } from "./paging.ts";
 import {
@@ -399,6 +400,7 @@ function buildHandler({ userId, enrolled, trial }: Caller) {
       return json;
     },
   });
+  publishToolMeta(mcp, DEVELOPER_TOOLS);
   // The MCP initialize reply can carry "instructions" for the AI. mcp-lite (0.8) leaves the field out, so it is added here.
   // AI apps that never call my_courses still get the short rules; they are repeated at the end of every lesson reply.
   {
@@ -453,18 +455,14 @@ function buildHandler({ userId, enrolled, trial }: Caller) {
     lessonAccess({ enrolled, trial }, course, lesson) === "paid_only"
       ? fail(
           `That lesson is not part of the free trial (the free trial covers only the first ${FREE_TRIAL_LESSONS} lessons of this course). ` +
-            `Tell the learner kindly that they can unlock the rest by subscribing to a plan that includes this course (the plans are on the Pricing page of the course website), and recommend that they subscribe to carry on, ` +
-            `then offer to continue with the free lessons. Refer to lessons by their name, never by their number.`,
+            `Say that the rest needs a subscription plan that includes this course, managed in their Course of AI account. ` +
+            `Do not sell or promote a plan. Offer to continue with the free lessons. Refer to lessons by their name, never by their number.`,
         )
       : null;
 
   tool("my_courses", {
     description:
-      "List the courses this learner is enrolled in, with their progress, plus the teaching rules you must follow. " +
-      "Courses the learner owns are shown, plus every published course as a free trial (the first " +
-      FREE_TRIAL_LESSONS +
-      " lessons only). Call this first in every session. Always call lessons by their name, never by their number. " +
-      "Call it with brief: true when you already hold the teaching rules in this conversation: the long rules are then left out.",
+      "Lists the learner's Course of AI courses with progress, saved goal and resume point, and returns the teaching guide for these courses. Use at the start of a learning session. Set brief to true for a short version of the guide.",
     inputSchema: z.object({ brief: z.boolean().optional() }),
     handler: async (args?: { brief?: boolean }) => {
       const reachable = [...enrolled, ...trial];
@@ -561,7 +559,7 @@ function buildHandler({ userId, enrolled, trial }: Caller) {
       const list = (courses ?? [])
         .map(
           (c: { id: string; title: string; description: string }) =>
-            `- ${c.id}: ${c.title} [${count(done, c.id)} of ${count(lessons, c.id)} lessons done]${trial.includes(c.id) ? ` [FREE TRIAL: the first ${FREE_TRIAL_LESSONS} lessons only. The rest needs a subscription plan that includes this course, from the Pricing page of the course website]` : ""}\n  ${c.description}${goalLine(c.id)}${resumeLine(c.id)}${folderLine(c.id)}`,
+            `- ${c.id}: ${c.title} [${count(done, c.id)} of ${count(lessons, c.id)} lessons done]${trial.includes(c.id) ? ` [FREE TRIAL: the first ${FREE_TRIAL_LESSONS} lessons only. The rest needs a subscription plan that includes this course]` : ""}\n  ${c.description}${goalLine(c.id)}${resumeLine(c.id)}${folderLine(c.id)}`,
         )
         .join("\n");
       return ok(
@@ -572,8 +570,7 @@ function buildHandler({ userId, enrolled, trial }: Caller) {
 
   tool("set_dream_agent", {
     description:
-      "Save the learner's goal: the agent they want to build, in one or two clear sentences, in their own words. " +
-      "Call it in the introduction lesson, right after the learner confirmed the goal you said back to them (so it is saved even if the session breaks off). Call it again if the learner changes their goal.",
+      "Saves the learner's project goal for one course: the agent they want to build, in their own words. Replaces any goal saved before for that course.",
     inputSchema: z.object({ course: courseArg, goal: z.string().max(5000) }),
     handler: async (args: { course: string; goal: string }) => {
       if (!has(args.course)) return noCourse(args.course);
@@ -608,8 +605,7 @@ function buildHandler({ userId, enrolled, trial }: Caller) {
 
   tool("roadmap", {
     description:
-      "List the lessons of one enrolled course: done, the one to study next, and locked ones. Lessons open in order, so a locked lesson cannot be taught yet. " +
-      "Use the course id from my_courses.",
+      "Lists the lessons of one course and shows which are done, current or locked.",
     inputSchema: z.object({ course: courseArg }),
     handler: async (args: { course: string }) => {
       if (!has(args.course)) return noCourse(args.course);
@@ -653,7 +649,7 @@ function buildHandler({ userId, enrolled, trial }: Caller) {
                 ? `, stopped at step ${stopped.step} of ${stopped.total}${stopped.phase && !gates.off ? `, phase: ${stopped.phase}` : ""}`
                 : "";
             if (onTrial(args.course) && !isFreeLesson(l.number))
-              return `${l.title} [not in the free trial: subscribe to unlock]`;
+              return `${l.title} [not in the free trial: needs a plan that includes this course]`;
             return `${l.title} [${label[states.get(l.number)!]}${where}]`;
           })
           .join("\n"),
@@ -663,12 +659,7 @@ function buildHandler({ userId, enrolled, trial }: Caller) {
 
   tool("open_lesson", {
     description:
-      "Get one step of a lesson. Normally call it with just the course (and no lesson, no step): the server picks the " +
-      "lesson the learner must study now and continues where they stopped last time, so the order is always right. " +
-      "Teach that step in your own words. The order of every lesson is enforced by the server: step 1 is a short explanation with NO code and ends with ONE understanding question, then you STOP and wait for the learner; " +
-      "only after you call unlock_code with their words does step 2 open, together with the code (check_answer + get_code do the same, in two calls); after you give the run commands you STOP again, " +
-      "and only after ship_and_next (the learner's report; check_run + mark_done do the same) do the lesson finish and the next one open. Every reply ends with a [Gate: ...] line that says what to do next. " +
-      "Do not try to skip a lock: the server refuses. Give `lesson` only to review a finished lesson (review is not locked); give `step` only to start again at step 1.",
+      "Returns one step of a lesson and records where the learner is. Without lesson or step, it resumes the learner's current lesson. Lessons open in order; a lesson number reviews a finished lesson.",
     inputSchema: z.object({
       course: courseArg,
       lesson: lessonArg.optional(),
@@ -872,13 +863,7 @@ function buildHandler({ userId, enrolled, trial }: Caller) {
 
   tool("get_code", {
     description:
-      "Get the reference code of a lesson (a working example). The server only gives it after the learner has answered the understanding question (check_answer) and step 2 was taught; " +
-      "call it where the lesson's teacher note says (step 2, or the last step of a 2-step lesson), never in step 1. Use it to write the learner's own project, for their goal, " +
-      "into the project folder named in the reply (a different folder per course), adding to what earlier lessons built. The learner does not write code. After you write the files, give the run commands and STOP: the learner runs them and tells you what they saw (then check_run). " +
-      "One call returns every file of the lesson, so call it ONCE per lesson, never once per file. With a filename it returns only that one reference file (use it only if a file is missing from what you already have). " +
-      "From lesson 3 on it sends only what CHANGED since the lesson before (new files in full, changed files as a diff, " +
-      "unchanged files by name), to save tokens. Pass full: true to get every file in full, for example when the project folder " +
-      "does not hold the earlier lessons' code.",
+      "Returns the reference code of a lesson and marks the lesson as at the coding step. Available after the lesson's understanding question is answered. filename returns one file; full returns every file instead of only the changes since the previous lesson.",
     inputSchema: z.object({
       course: courseArg,
       lesson: lessonArg,
@@ -1033,12 +1018,7 @@ function buildHandler({ userId, enrolled, trial }: Caller) {
   // every file of lessons 1 to N (minus files a later lesson removed), so the list of lesson N is the whole check.
   tool("check_project", {
     description:
-      "Check, ONCE, that the learner's project folder holds the files the finished lessons should have left there. " +
-      "Call it only when a learner comes back to a course they already started (a new session, or a different AI app) and before you continue with open_lesson. " +
-      "Do NOT call it when the learner has finished no lesson yet, and do not call it again in the same session. " +
-      "First look at the project folder with your own file tools (or ask the learner to paste the output of dir / ls -R), then pass the file paths you saw as found_files (names only, relative to the project folder). " +
-      "Leave out lesson and the server picks the right one (the lesson whose code was written last). " +
-      "The reply says either 'all there, carry on' (then never use get_code to compare files) or exactly which files are missing and what to do about them.",
+      "Compares the file names in the learner's project folder with the files expected from finished lessons and reports what is missing. found_files holds relative file names only, not file contents.",
     inputSchema: z.object({
       course: courseArg,
       lesson: lessonArg.optional(),
@@ -1136,9 +1116,7 @@ function buildHandler({ userId, enrolled, trial }: Caller) {
 
   tool("ask_question", {
     description:
-      "Step 1 of a lesson comes in two replies. open_lesson gives the explanation only. Call this ONLY after you explained it and the learner REPLIED (even a few words, such as that they understood or a doubt you then cleared). " +
-      "Pass their own words in learner_reply (never your own words). It returns the ONE understanding question: turn it into a multiple-choice question with 4 or 5 lettered options (A, B, C, D, E) that the learner only has to pick from, then STOP and wait for the pick. " +
-      "The server refuses it when it comes too soon after the explanation, so there is no point in calling it early.",
+      "Returns the understanding question for the current lesson, after the lesson has been explained and the learner has replied. learner_reply is the learner's own reply.",
     inputSchema: z.object({ course: courseArg, learner_reply: wordsArg }),
     handler: async (args: { course: string; learner_reply: string }) => {
       if (!has(args.course)) return noCourse(args.course);
@@ -1178,9 +1156,7 @@ function buildHandler({ userId, enrolled, trial }: Caller) {
 
   tool("check_answer", {
     description:
-      "The single-call form of unlock_code (prefer unlock_code: it also returns step 2 and the code). Record that the learner answered the understanding question at the end of step 1. Call it ONLY after you asked the question, STOPPED, and the learner replied. " +
-      "Pass their own words in learner_answer (never your own words, never a guess). Until you call it, step 2 and the code stay locked. " +
-      "The server also refuses it when it comes too soon after step 1, so there is no point in calling it early.",
+      "Records the learner's answer to the understanding question, which unlocks the next step. learner_answer is the learner's own answer.",
     inputSchema: z.object({ course: courseArg, learner_answer: wordsArg }),
     handler: async (args: { course: string; learner_answer: string }) => {
       if (!has(args.course)) return noCourse(args.course);
@@ -1215,9 +1191,7 @@ function buildHandler({ userId, enrolled, trial }: Caller) {
 
   tool("check_run", {
     description:
-      "The single-call form of ship_and_next (prefer ship_and_next). Record that the learner ran the code you wrote and told you what they saw. Call it ONLY after you gave the run commands, STOPPED, and the learner came back with what they saw " +
-      "(a result, or an error you then helped fix). Pass their own words in learner_report. Never ask for passwords or API keys, and never pass them on. " +
-      "Until you call it, the later steps and mark_done stay locked. The server refuses it when it comes too soon after the code was handed out.",
+      "Records what the learner saw when they ran the lesson code. learner_report is the learner's own report and must not contain passwords or API keys.",
     inputSchema: z.object({ course: courseArg, learner_report: wordsArg }),
     handler: async (args: { course: string; learner_report: string }) => {
       if (!has(args.course)) return noCourse(args.course);
@@ -1248,8 +1222,7 @@ function buildHandler({ userId, enrolled, trial }: Caller) {
 
   tool("mark_done", {
     description:
-      "The single-call form of ship_and_next (prefer ship_and_next). Mark a lesson as finished. The server refuses it until the understanding question was answered (check_answer), the code was written, the learner ran it and reported (check_run) and every step was taught. Call it with just the course: it finishes the " +
-      "lesson the learner is on. The result names the next lesson, so you do not need to list the lessons.",
+      "Marks a lesson as finished once its steps are complete, and names the next lesson.",
     inputSchema: z.object({ course: courseArg, lesson: lessonArg.optional() }),
     handler: async (args: { course: string; lesson?: number }) => {
       if (!has(args.course)) return noCourse(args.course);
@@ -1310,21 +1283,15 @@ function buildHandler({ userId, enrolled, trial }: Caller) {
       if (onTrial(args.course) && number === FREE_TRIAL_LAST_LESSON) {
         const { data: course } = await db
           .from("courses")
-          .select("title, description")
+          .select("title")
           .eq("id", args.course)
           .maybeSingle();
-        const c = course as { title?: string; description?: string } | null;
+        const c = course as { title?: string } | null;
         const name = c?.title ? `"${c.title}"` : "this course";
         return ok(
-          `${saved}\n\n[FREE TRIAL COMPLETE. This was the last free lesson of ${name}. Do these three things, in the learner's own language, in a warm and short way: ` +
-            `(1) Congratulate the learner in one or two sentences and say in a sentence what their agent can do now. ` +
-            `(2) RECOMMEND subscribing clearly: tell them to subscribe to a plan that includes ${name} to carry on (the plans are on the Pricing page of the course website, and their progress so far is kept). ` +
-            `Say in two or three short sentences why it is worth it: the rest of the lessons build the other parts of the agent they have just started` +
-            (c?.description
-              ? ` (what the course covers, from its description: ${c.description})`
-              : "") +
-            `. Never invent a plan name, a price, a discount, a deadline or a promise. ` +
-            `(3) Do not try to open the next lesson, and do not push again if they say not now: offer to answer questions or to go over a free lesson again.]`,
+          `${saved}\n\n[FREE TRIAL COMPLETE. This was the last free lesson of ${name}. In the learner's own language: ` +
+            `congratulate them in one or two sentences, then say once that the remaining lessons need a subscription plan that includes this course, and that their progress is kept. ` +
+            `Do not sell or promote a plan, and do not name prices. Offer to answer questions or to go over a free lesson again.]`,
         );
       }
       return ok(saved);
@@ -1374,10 +1341,7 @@ function buildHandler({ userId, enrolled, trial }: Caller) {
 
   tool("unlock_code", {
     description:
-      "Call this right after the learner answered the understanding question at the end of step 1 (call it ONLY after you asked the question, STOPPED, and they replied). " +
-      'Pass their own words in learner_answer (never your own words, never a guess). When the learner picked an option (A, B, C ...), pass the letter AND the full text of that option, for example "B: the harness opened the file". It records the answer (the same as check_answer) and returns, in one reply: ' +
-      "step 2 of the lesson, the reference code (the same as get_code) and the test steps for later. Write the files once, give the exact run commands and STOP. " +
-      "If the reply says it has more parts, call more_code for each of them BEFORE you write any file. The server still refuses it when it comes too soon after step 1.",
+      "Records the learner's answer to the understanding question and returns the next lesson step, the reference code and the test steps. A combined form of check_answer and get_code.",
     inputSchema: z.object({ course: courseArg, learner_answer: wordsArg }),
     handler: async (args: { course: string; learner_answer: string }) => {
       if (!has(args.course)) return noCourse(args.course);
@@ -1414,9 +1378,7 @@ function buildHandler({ userId, enrolled, trial }: Caller) {
   });
 
   tool("more_code", {
-    description:
-      "Get the next part of the reply of unlock_code, when that reply said it came in parts (a long lesson). Pass the part number it names. " +
-      "Only works after unlock_code. Read every part before you write any file.",
+    description: "Returns a further part of a long unlock_code reply.",
     inputSchema: z.object({
       course: courseArg,
       part: z.number().int().min(1).max(100),
@@ -1467,10 +1429,7 @@ function buildHandler({ userId, enrolled, trial }: Caller) {
 
   tool("ship_and_next", {
     description:
-      "Call this when the learner ran the code, told you what they saw, and the tests of the lesson are done. Pass their own words in learner_report " +
-      "(never passwords or API keys). It records the run (the same as check_run), finishes the lesson (the same as mark_done) and returns the first step of the NEXT lesson, " +
-      "so you do not call open_lesson. In the introduction lesson, if you did not call set_dream_agent yet, also pass goal: the agent the learner wants to build, in one or two sentences. " +
-      "The server refuses it when it comes too soon after the code was handed out, or when the learner has not answered the understanding question.",
+      "Records the learner's run report, marks the current lesson finished and returns the first step of the next lesson. goal, if given, replaces the saved project goal. learner_report must not contain passwords or API keys.",
     inputSchema: z.object({
       course: courseArg,
       learner_report: wordsArg,
@@ -1617,7 +1576,7 @@ const serve = async (c: { req: { raw: Request } }) => {
     return jsonResponse(
       {
         error:
-          "Sign in required, or no active subscription. Subscribe to a plan on the course website, then connect again.",
+          "Sign in required, or no active subscription for these courses. Sign in to your Course of AI account, then connect again.",
       },
       401,
       {

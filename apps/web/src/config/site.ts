@@ -7,7 +7,7 @@ export const MCP_NAME = "ai-courses";
 // The email is where learners write to ask about their data. Use one you really read.
 export const CONTACT_EMAIL = "contact@course-of-ai.com";
 // The date you last changed the legal text. Update it every time you edit a legal page.
-export const LEGAL_UPDATED = "2 November 2026";
+export const LEGAL_UPDATED = "27 December 2026";
 
 // Shown on the Contact page. Change these before you take money.
 export const BUSINESS_NAME = "Course of AI";
