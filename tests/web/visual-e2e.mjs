@@ -300,7 +300,10 @@ try {
       await t
         .locator(".visual .quiz .card")
         .nth(k)
-        .getByRole("button", { name: v.visual.Q[k].o[v.visual.Q[k].ok], exact: true })
+        .getByRole("button", {
+          name: v.visual.Q[k].o[v.visual.Q[k].ok],
+          exact: true,
+        })
         .click();
   };
   await solve(1);

@@ -6,7 +6,7 @@ Module: Content and creative
 Teacher note: Teach one step, then stop. The learner does the work. Add no facts beyond this lesson and its Deep dive; if the learner asks for more, say this lesson does not cover it.
 
 ## Step 1: The idea
-Teacher note: Tell the story, then each point in simple words with a small example from the learner's own job. Then tell the Deep dive points in simple words, one or two at a time. Add no new facts beyond them.
+Teacher note: Tell the story, then each point in simple words with a small example from the learner's own job. Keep this step under about 250 words. The More detail and Deep dive points are extra: share them only if the learner asks. Add no new facts beyond them.
 
 Aisha asks for a launch poster in Claude Design. It looks great. The headline reads "Hydration, reimagined". That is not an approved line. The brand lead catches it before anything is printed. Next time Aisha asks differently: she names the artboards, names the approved files, and asks Claude to list every word it wrote itself.
 
@@ -60,7 +60,7 @@ Teacher note: Show the weak prompt, then the strong one, and say what changed. T
 **Hint if stuck:** Find Claude's own list of wording. Is every item on it approved, or does it need replacing?
 
 ## Step 3: Check your work
-Teacher note: Give one real strength, one fix and one retry. Ask the check questions one at a time; the answer after each arrow is for you only.
+Teacher note: Give one real strength, one fix and one retry. Ask only ONE of the check questions; the answers after the arrows are for you only.
 
 **Checklist**
 

@@ -604,9 +604,8 @@ describe("the size of every reply, for every lesson of every course", () => {
     const developer = readCourses(join(root, "courses")).filter(
       ({ course }) => course.category === "developer",
     );
-    const lessons = developer.flatMap(
-      ({ course, lessons }) =>
-        lessons.map((l) => ({ course: course.id, number: l.number })),
+    const lessons = developer.flatMap(({ course, lessons }) =>
+      lessons.map((l) => ({ course: course.id, number: l.number })),
     );
     assert.ok(lessons.length >= 40);
     const calls = []; // per lesson: how many calls the fast flow needs

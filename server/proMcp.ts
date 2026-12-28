@@ -2,7 +2,7 @@
 // tables as the developer server in mcp.ts, but the learner does the work and the AI coaches: no code, no project folder.
 //
 // Lock phases are the ones of lesson_state: explain -> coded ("practice handed out") -> verified ("work reviewed").
-// Step 1 = idea and question, step 2 = demo and exercise, step 3 = review and check questions.
+// Step 1 = idea and question (in one reply), step 2 = demo and exercise, step 3 = review and check questions.
 import { McpServer, StreamableHttpTransport } from "mcp-lite";
 import { z } from "zod";
 import { db } from "./db.ts";
@@ -190,15 +190,15 @@ export function buildProHandler({ userId, enrolled, trial }: Caller) {
       return [
         title,
         lesson.header,
-        split(lesson.steps[0])[0],
-        "[Explain all of this, then STOP. No question yet. When they reply, call ask_question.]",
+        ...split(lesson.steps[0]),
+        "[Explain briefly, then ask the one question with 4 options A to D in the same reply, then STOP. When they pick, call start_practice with the letter AND the option text.]",
         PRO_STANDING,
       ].join("\n\n");
     if (phase === "verified")
       return [
         title,
         lesson.steps[2] ?? "",
-        "[Give feedback, ask the check questions one at a time, then call finish_and_next with their takeaway.]",
+        "[Give feedback, ask ONE check question and for a one-sentence takeaway in the same reply, then call finish_and_next with their takeaway.]",
         PRO_STANDING,
       ].join("\n\n");
     const files = Object.entries(lesson.files ?? {})
@@ -229,7 +229,8 @@ export function buildProHandler({ userId, enrolled, trial }: Caller) {
       const bad = await save(course, lesson.number, {
         phase: "explain",
         phase_at: new Date().toISOString(),
-        asked_at: null,
+        // The question goes out with the explanation, so the learner stops once, not twice.
+        asked_at: new Date().toISOString(),
         max_step: 1,
         last_step: 1,
       });

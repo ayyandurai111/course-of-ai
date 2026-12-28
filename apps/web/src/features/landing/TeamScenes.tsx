@@ -142,7 +142,6 @@ export default function TeamScenes() {
           ))}
         </div>
       </div>
-
     </div>
   );
 }

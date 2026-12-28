@@ -25,7 +25,6 @@ const otherRealCourses = () =>
         existsSync(join(root, "courses", d.name, "course.json")),
     )
     .map((d) => d.name);
-const RAG = "rag-systems"; // a real course in courses/, so it shows up as grantable
 const MARKER = "ZZ-LESSON-TEXT-MARKER";
 const GOAL = "I want to build a coding agent that fixes failing tests.";
 const ALL_ACTIONS = [

@@ -16,8 +16,8 @@ export const WO = [
 // 4.2 -> 6.8 held the teacher scene, now removed: it gets almost no scroll, so the reader never sees a gap.
 // 12.7 -> 18.9 held four more removed scenes (day by day, our way, compare, who it is for).
 export const WN = [
-  0, 1.0, 1.88, 3.455, 3.465, 4.185, 6.435, 7.735, 7.738, 7.741, 7.744,
-  7.747, 9.047, 10.147,
+  0, 1.0, 1.88, 3.455, 3.465, 4.185, 6.435, 7.735, 7.738, 7.741, 7.744, 7.747,
+  9.047, 10.147,
 ];
 /**
  * A pause in the story clock. While the reader scrolls through it, story time stays at `at` (the empty moment

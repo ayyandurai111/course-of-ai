@@ -68,7 +68,7 @@ const AFTER: Record<Phase, string> = {
   coded:
     "[Ask the questions ONE AT A TIME with their options. The right answers are private: never show them before the learner answers. A wrong pick: one small hint first. When all are answered, call next_step(course, learner_reply) with THEIR answers.]",
   verified:
-    "[Give the code snippet exactly as written in ONE code block, for Google Colab (colab.research.google.com, a new notebook, paste into one cell, press run). It is optional: they may run it or go on. Never make it a file, never ask for the output. Then call finish_and_next(course).]",
+    "[Give the code snippet exactly as written in ONE code block, for Google Colab (colab.research.google.com, a new notebook, paste into one cell, press run). Then offer ONE small experiment: they guess what happens if one number changes, edit it and run. All optional. Never make it a file, never require the output. STOP; after their reply (or 'next'), call finish_and_next(course).]",
 };
 
 export function buildMlHandler({ userId, enrolled, trial }: Caller) {

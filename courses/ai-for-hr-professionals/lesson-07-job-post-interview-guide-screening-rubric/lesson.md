@@ -6,7 +6,7 @@ Module: Hiring
 Teacher note: Teach one step, then stop. The learner does the work. Add no facts beyond this lesson and its Deep dive; if the learner asks for more, say this lesson does not cover it.
 
 ## Step 1: The idea
-Teacher note: Tell the idea, then each point in simple words. Then tell the Deep dive points in simple words, one or two at a time. Add no new facts beyond them.
+Teacher note: Tell the idea, then each point in simple words. Keep this step under about 250 words. The More detail and Deep dive points are extra: share them only if the learner asks. Add no new facts beyond them.
 
 From open role to first 90 days. An operations manager has an open seat for a development associate.
 
@@ -57,7 +57,7 @@ Teacher note: Show the text from the guide exactly as written, then give the tas
 **Hint if stuck:** Both prompts ask you to insert your own information. Use your role spec for that.
 
 ## Step 3: Check your work
-Teacher note: Give one real strength, one fix and one retry. Ask the check questions one at a time; the answer after each arrow is for you only.
+Teacher note: Give one real strength, one fix and one retry. Ask only ONE of the check questions; the answers after the arrows are for you only.
 
 **Checklist**
 

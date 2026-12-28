@@ -6,7 +6,7 @@ Module: Introduction
 Teacher note: Teach one step, then stop. The learner does the work. Add no facts beyond this lesson and its Deep dive; if the learner asks for more, say this lesson does not cover it.
 
 ## Step 1: The idea
-Teacher note: Tell the story, then each point in simple words with a small example from the learner's own job. Then tell the More detail and Deep dive points in simple words, one or two at a time. Add no new facts beyond them.
+Teacher note: Tell the story, then each point in simple words with a small example from the learner's own job. Keep this step under about 250 words. The More detail and Deep dive points are extra: share them only if the learner asks. Add no new facts beyond them.
 
 Nisha (made up) is an office administrator. Every week she builds a report from three files. She has heard that an AI agent can do the whole job, but she worries about what it might change or send by mistake. Before she opens the first practice, she wants to know what this course will ask of her.
 

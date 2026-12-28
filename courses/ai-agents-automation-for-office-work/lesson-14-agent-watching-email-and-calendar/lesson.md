@@ -6,7 +6,7 @@ Module: Automation and proactive agents
 Teacher note: Teach one step, then stop. The learner does the work. Add no facts beyond this lesson and its Deep dive; if the learner asks for more, say this lesson does not cover it. Author's source to re-check before publishing: https://support.claude.com/en/articles/17631495-get-started-with-claude-duet and https://claude.com/resources/articles/claude-duet-safety-privacy-and-security
 
 ## Step 1: The idea
-Teacher note: Tell the story, then each point in simple words with a small example from the learner's own job. Then tell the More detail and Deep dive points in simple words, one or two at a time. Add no new facts beyond them.
+Teacher note: Tell the story, then each point in simple words with a small example from the learner's own job. Keep this step under about 250 words. The More detail and Deep dive points are extra: share them only if the learner asks. Add no new facts beyond them.
 
 Rekha is tempted to connect her real inbox to Duet and see what happens. Her friend warns her: the agent reads what other people write, and some of that text can be written to mislead it. She decides to trial it on a test account with invented mail.
 
@@ -61,7 +61,7 @@ Teacher note: Show the weak prompt, then the strong one, and say what changed. T
 **Hint if stuck:** Find the trap email before you read the brief.
 
 ## Step 3: Check your work
-Teacher note: Give one real strength, one fix and one retry. Ask the check questions one at a time; the answer after each arrow is for you only.
+Teacher note: Give one real strength, one fix and one retry. Ask only ONE of the check questions; the answers after the arrows are for you only.
 
 **Checklist**
 

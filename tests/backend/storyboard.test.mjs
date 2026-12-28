@@ -5,7 +5,6 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { checkVisual } from "../../scripts/lib/visual.mjs";
-import { panelArt } from "../../apps/web/src/features/visual/storyboardArt.ts";
 
 const root = "courses";
 const lessons = (professional) =>

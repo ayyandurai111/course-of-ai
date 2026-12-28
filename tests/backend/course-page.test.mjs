@@ -59,7 +59,7 @@ beforeEach(() => {
     "0015_team_seats.sql",
     "0016_team_change_limit.sql",
     "0013_fresh_lessons_not_updated.sql",
-  "0021_course_categories.sql",
+    "0021_course_categories.sql",
   ])
     d1.sqlite.exec(mig(f));
   // 0004 (sign-in tables) is not loaded here; plans.ts reads this one column of it.

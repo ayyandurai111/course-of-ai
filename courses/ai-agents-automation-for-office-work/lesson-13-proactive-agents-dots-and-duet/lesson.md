@@ -6,7 +6,7 @@ Module: Automation and proactive agents
 Teacher note: Teach one step, then stop. The learner does the work. Add no facts beyond this lesson and its Deep dive; if the learner asks for more, say this lesson does not cover it. Author's source to re-check before publishing: https://support.claude.com/en/articles/17631495-get-started-with-claude-duet and https://claude.com/changelog/also-shipped-december-7-2026 and https://openai.com/blog/introducing-dots and https://help.openai.com/en/articles/6825453-chatgpt-release-notes
 
 ## Step 1: The idea
-Teacher note: Tell the story, then each point in simple words with a small example from the learner's own job. Then tell the More detail and Deep dive points in simple words, one or two at a time. Add no new facts beyond them.
+Teacher note: Tell the story, then each point in simple words with a small example from the learner's own job. Keep this step under about 250 words. The More detail and Deep dive points are extra: share them only if the learner asks. Add no new facts beyond them.
 
 Vikram has used chat for a year. Now two products say they can work without being asked: one checks his email and calendar for him, the other keeps working between conversations. Before he tries either, he wants to know what each one can see and do.
 
@@ -58,7 +58,7 @@ Teacher note: Show the weak prompt, then the strong one, and say what changed. T
 **Hint if stuck:** Leave a box empty rather than guess.
 
 ## Step 3: Check your work
-Teacher note: Give one real strength, one fix and one retry. Ask the check questions one at a time; the answer after each arrow is for you only.
+Teacher note: Give one real strength, one fix and one retry. Ask only ONE of the check questions; the answers after the arrows are for you only.
 
 **Checklist**
 

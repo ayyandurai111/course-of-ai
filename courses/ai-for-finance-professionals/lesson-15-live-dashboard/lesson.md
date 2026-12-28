@@ -6,7 +6,7 @@ Module: Management reporting
 Teacher note: Teach one step, then stop. The learner does the work. Add no facts beyond this lesson and its Deep dive; if the learner asks for more, say this lesson does not cover it. Author's source to re-check before publishing: https://cdn.openai.com/pdf/fb4f4acc-843a-412a-aa40-115e16f00a9c/openai-on-openai-how-our-finance-team-uses-chatgpt-work.pdf and https://openai.com/index/chatgpt-for-your-most-ambitious-work/
 
 ## Step 1: The idea
-Teacher note: Tell the story, then each point in simple words with a small example from the learner's own job. Then tell the More detail and Deep dive points in simple words, one or two at a time. Add no new facts beyond them.
+Teacher note: Tell the story, then each point in simple words with a small example from the learner's own job. Keep this step under about 250 words. The More detail and Deep dive points are extra: share them only if the learner asks. Add no new facts beyond them.
 
 Every close, Ramesh emails a deck. By the time the CFO opens it, a late posting has changed two numbers. Nobody knows which slide is current.
 
@@ -56,7 +56,7 @@ Teacher note: Show the weak then the strong prompt and say what changed. Then gi
 **Course finish:** Open your My Before note from lesson 2. Do the same task again now, using what you learned, with made-up data. Save it as "My After". Write the minutes, the number of edits you made and one difference you see.
 
 ## Step 3: Check your work
-Teacher note: Give one real strength, one fix and one retry. Ask the check questions one at a time; the answer after each arrow is for you only.
+Teacher note: Give one real strength, one fix and one retry. Ask only ONE of the check questions; the answers after the arrows are for you only.
 
 **Checklist**
 

@@ -42,12 +42,9 @@ export function createTeamScenes(root: HTMLElement, still: () => boolean) {
   const dot = one<SVGCircleElement>("dot");
   const tiles = all("tile");
   const videos = [arun, ...tiles].map((t) => t.querySelector("video")!);
-  const [cap, quiz, toast, dock] = [
-    "cap",
-    "quiz",
-    "toast",
-    "dock",
-  ].map((n) => one(n));
+  const [cap, quiz, toast, dock] = ["cap", "quiz", "toast", "dock"].map((n) =>
+    one(n),
+  );
 
   // Same rule as story.css uses for phones and upright screens.
   const narrow = window.matchMedia(
@@ -189,7 +186,6 @@ export function createTeamScenes(root: HTMLElement, still: () => boolean) {
       el.style.top = `${pos[n][1] + (1 - j) * 60}px`;
       el.style.transform = `rotate(${dir * (1 - j) * 14}deg)`;
       show(el, j);
-
     });
     const names = ["Priya", "Karthik", "Divya", "Imran"];
     text(

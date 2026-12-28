@@ -6,7 +6,7 @@ Module: Automation and proactive agents
 Teacher note: Teach one step, then stop. The learner does the work. Add no facts beyond this lesson and its Deep dive; if the learner asks for more, say this lesson does not cover it. Author's source to re-check before publishing: https://help.openai.com/en/articles/20001256-plugins-in-chatgpt and https://help.openai.com/en/articles/8554407-gpts-in-chatgpt
 
 ## Step 1: The idea
-Teacher note: Tell the story, then each point in simple words with a small example from the learner's own job. Then tell the More detail and Deep dive points in simple words, one or two at a time. Add no new facts beyond them.
+Teacher note: Tell the story, then each point in simple words with a small example from the learner's own job. Keep this step under about 250 words. The More detail and Deep dive points are extra: share them only if the learner asks. Add no new facts beyond them.
 
 Karthik had a custom GPT that wrote follow-up emails in his company style. In December 2026 it stopped working for most accounts. His instructions still matter. He writes them down again, picks the right home for them and tests them with three old emails.
 
@@ -48,7 +48,7 @@ Teacher note: Show the weak prompt, then the strong one, and say what changed. T
 **Hint if stuck:** If it invents a date, add one rule about missing dates and test again.
 
 ## Step 3: Check your work
-Teacher note: Give one real strength, one fix and one retry. Ask the check questions one at a time; the answer after each arrow is for you only.
+Teacher note: Give one real strength, one fix and one retry. Ask only ONE of the check questions; the answers after the arrows are for you only.
 
 **Checklist**
 

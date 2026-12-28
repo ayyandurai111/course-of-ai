@@ -14,15 +14,7 @@ import type { CSSProperties } from "react";
 import { StorySkeleton } from "../../components/Skeleton";
 import AuthForm from "../auth/AuthForm";
 import CategoryScene from "./CategoryScene";
-import {
-  COMPARE,
-  ERAS,
-  FAQ,
-  FEATURES,
-  GOOD_FIT,
-  NOT_IDEAL,
-  YOU_NEED,
-} from "./landingContent";
+import { ERAS, FAQ } from "./landingContent";
 import { createStoryEngine } from "./storyEngine";
 import type { StoryEngine } from "./storyEngine";
 import TeamScenes from "./TeamScenes";

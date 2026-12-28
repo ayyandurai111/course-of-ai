@@ -6,7 +6,7 @@ Module: Research and strategy
 Teacher note: Teach one step, then stop. The learner does the work. Add no facts beyond this lesson and its Deep dive; if the learner asks for more, say this lesson does not cover it.
 
 ## Step 1: The idea
-Teacher note: Tell the story, then each point in simple words with a small example from the learner's own job. Then tell the Deep dive points in simple words, one or two at a time. Add no new facts beyond them.
+Teacher note: Tell the story, then each point in simple words with a small example from the learner's own job. Keep this step under about 250 words. The More detail and Deep dive points are extra: share them only if the learner asks. Add no new facts beyond them.
 
 In one week Tomas writes that the bottle keeps drinks cold all day, Aisha writes that it fits every bag, and Kenji writes that it is eco-friendly. None of this is in the tested facts. Nisha builds one table: each benefit sits next to the proof for it, and below the table is a list of things the team cannot say yet. Now all three write from the same page.
 
@@ -57,7 +57,7 @@ Teacher note: Show the weak prompt, then the strong one, and say what changed. T
 **Hint if stuck:** Look at the side pocket fact. How many bags were tested, and what word does the table use?
 
 ## Step 3: Check your work
-Teacher note: Give one real strength, one fix and one retry. Ask the check questions one at a time; the answer after each arrow is for you only.
+Teacher note: Give one real strength, one fix and one retry. Ask only ONE of the check questions; the answers after the arrows are for you only.
 
 **Checklist**
 

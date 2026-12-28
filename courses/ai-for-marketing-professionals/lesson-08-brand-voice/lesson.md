@@ -6,7 +6,7 @@ Module: Content and creative
 Teacher note: Teach one step, then stop. The learner does the work. Add no facts beyond this lesson and its Deep dive; if the learner asks for more, say this lesson does not cover it.
 
 ## Step 1: The idea
-Teacher note: Tell the story, then each point in simple words with a small example from the learner's own job. Then tell the Deep dive points in simple words, one or two at a time. Add no new facts beyond them.
+Teacher note: Tell the story, then each point in simple words with a small example from the learner's own job. Keep this step under about 250 words. The More detail and Deep dive points are extra: share them only if the learner asks. Add no new facts beyond them.
 
 Tomas asks the AI for a launch announcement. It writes: "We are thrilled to announce the revolutionary Loop Bottle Mini!!!" Brightloop never sounds like that. Nisha gives the AI three past pieces that performed well and asks for a one-page voice guide. Then she runs the same flat draft through the guide, and the voice comes back.
 
@@ -56,7 +56,7 @@ Teacher note: Show the weak prompt, then the strong one, and say what changed. T
 **Hint if stuck:** Which rule in your guide has no example in the three pieces?
 
 ## Step 3: Check your work
-Teacher note: Give one real strength, one fix and one retry. Ask the check questions one at a time; the answer after each arrow is for you only.
+Teacher note: Give one real strength, one fix and one retry. Ask only ONE of the check questions; the answers after the arrows are for you only.
 
 **Checklist**
 

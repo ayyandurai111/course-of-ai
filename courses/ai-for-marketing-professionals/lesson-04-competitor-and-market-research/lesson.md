@@ -6,7 +6,7 @@ Module: Research and strategy
 Teacher note: Teach one step, then stop. The learner does the work. Add no facts beyond this lesson and its Deep dive; if the learner asks for more, say this lesson does not cover it.
 
 ## Step 1: The idea
-Teacher note: Tell the story, then each point in simple words with a small example from the learner's own job. Then tell the Deep dive points in simple words, one or two at a time. Add no new facts beyond them.
+Teacher note: Tell the story, then each point in simple words with a small example from the learner's own job. Keep this step under about 250 words. The More detail and Deep dive points are extra: share them only if the learner asks. Add no new facts beyond them.
 
 Aisha asks the AI for a table of three competitors. It comes back neat, with a message, a tone and a link for each. The first row says AquaTrail has the "lightest bottle on the market". Nisha opens the link. The page says "our lightest bottle yet", which compares the bottle with the company's own older one. The third link says page not found. The table looked finished, and two rows were not.
 
@@ -56,7 +56,7 @@ Teacher note: Show the weak prompt, then the strong one, and say what changed. T
 **Hint if stuck:** Read the exact words on the page. Does the row say more than the page says?
 
 ## Step 3: Check your work
-Teacher note: Give one real strength, one fix and one retry. Ask the check questions one at a time; the answer after each arrow is for you only.
+Teacher note: Give one real strength, one fix and one retry. Ask only ONE of the check questions; the answers after the arrows are for you only.
 
 **Checklist**
 

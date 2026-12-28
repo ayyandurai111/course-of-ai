@@ -2196,7 +2196,11 @@ describe("free trial", () => {
         ...extra,
       });
       assert.equal(r.isError, true, name);
-      assert.match(r.text, /not part of the free trial.*subscription plan/s, name);
+      assert.match(
+        r.text,
+        /not part of the free trial.*subscription plan/s,
+        name,
+      );
       assert.ok(!r.text.includes("=== FILE"), name);
     }
     assert.equal(

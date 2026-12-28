@@ -6,7 +6,7 @@ Module: Introduction
 Teacher note: Teach one step, then stop. The learner does the work. Add no facts beyond this lesson and its Deep dive; if the learner asks for more, say this lesson does not cover it.
 
 ## Step 1: The idea
-Teacher note: Tell the story, then each point in simple words with a small example from the learner's own job. Then tell the Deep dive points in simple words, one or two at a time. Add no new facts beyond them.
+Teacher note: Tell the story, then each point in simple words with a small example from the learner's own job. Keep this step under about 250 words. The More detail and Deep dive points are extra: share them only if the learner asks. Add no new facts beyond them.
 
 Nisha runs marketing at Brightloop, a small company that sells steel water bottles. Brightloop is made up, like every name and number in this course. A new bottle launches next month. On a busy morning she types one line into an AI chat: "Write a launch post for our new bottle." The post comes back in seconds. It is friendly and well written. It also says the bottle keeps drinks cold for 48 hours. Nobody at Brightloop ever said that. Tomas, the writer, is about to schedule the post when Nisha asks one question: where did that number come from?
 
@@ -58,7 +58,7 @@ Teacher note: Show the weak prompt, then the strong one, and say what changed. T
 **Hint if stuck:** No task in mind? Use the sample notes and ask for a launch post.
 
 ## Step 3: Check your work
-Teacher note: Give one real strength, one fix and one retry. Ask the check questions one at a time; the answer after each arrow is for you only.
+Teacher note: Give one real strength, one fix and one retry. Ask only ONE of the check questions; the answers after the arrows are for you only.
 
 **Checklist**
 

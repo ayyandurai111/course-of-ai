@@ -72,10 +72,9 @@ test("one whole lesson, with every lock", async () => {
   assert.match((await call("my_courses")).text, /NOT SET YET/);
   const opened = await call("open_lesson");
   assert.match(opened.text, /Welcome to Prompt and Context Engineering/);
-  assert.doesNotMatch(opened.text, /Options: A\./);
+  assert.match(opened.text, /Options: A\./); // the question comes with the explanation
   assert.ok((await call("start_practice", { learner_answer: "B: x" })).error);
-  assert.ok((await call("ask_question", { learner_reply: "ok" })).error);
-  wait();
+  // ask_question stays as a fallback and returns the same question.
   assert.match(
     (await call("ask_question", { learner_reply: "ok, clear" })).text,
     /Why does this course use made-up/,

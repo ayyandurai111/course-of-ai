@@ -6,7 +6,7 @@ Module: Automation and proactive agents
 Teacher note: Teach one step, then stop. The learner does the work. Add no facts beyond this lesson and its Deep dive; if the learner asks for more, say this lesson does not cover it. Author's source to re-check before publishing: https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork and https://support.claude.com/en/articles/13364135-use-claude-cowork-safely and https://academy.claude.com/courses/introduction-to-claude-cowork/scheduled-tasks
 
 ## Step 1: The idea
-Teacher note: Tell the story, then each point in simple words with a small example from the learner's own job. Then tell the More detail and Deep dive points in simple words, one or two at a time. Add no new facts beyond them.
+Teacher note: Tell the story, then each point in simple words with a small example from the learner's own job. Keep this step under about 250 words. The More detail and Deep dive points are extra: share them only if the learner asks. Add no new facts beyond them.
 
 Every Friday at five Yamini builds the same status report. She wants Claude to do it. But a task that runs while she is away cannot be watched in real time, so she must decide what it may do before it runs.
 
@@ -55,7 +55,7 @@ Teacher note: Show the weak prompt, then the strong one, and say what changed. T
 **Hint if stuck:** Say the day, the time and the output in one sentence.
 
 ## Step 3: Check your work
-Teacher note: Give one real strength, one fix and one retry. Ask the check questions one at a time; the answer after each arrow is for you only.
+Teacher note: Give one real strength, one fix and one retry. Ask only ONE of the check questions; the answers after the arrows are for you only.
 
 **Checklist**
 
