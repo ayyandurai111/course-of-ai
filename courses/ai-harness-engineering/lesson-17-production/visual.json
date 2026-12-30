@@ -65,7 +65,7 @@
   "S": [
     {
       "t": "It works on my laptop",
-      "p": "Built for one person at a keyboard, it meets a crowd.",
+      "p": "In the first week a long job crashes and loses its work, and more goes wrong once nobody is watching.",
       "on": [
         "q"
       ],
@@ -85,11 +85,10 @@
         "Unbounded"
       ],
       "src": "Her harness was built for one person at a keyboard, and now nobody is watching",
-      "d": "She puts her agent on a server so her team can use it. In the first week, two people start long jobs at once and the provider refuses some requests. One job crashes at step thirty and loses its work. A retry sends the same message to a customer twice. And the bill comes in at ten times what she planned.",
+      "d": "A developer puts her agent on a server for her team. One job crashes at step thirty and loses all its work. Her harness was built for one person at a keyboard, and now nobody is watching.",
       "dsrc": [
-        "Two people start long jobs at the same time, and the provider starts refusing some requests because there are too many.",
-        "One job crashes at step thirty and loses all its work. A retry sends the same message to a customer twice.",
-        "And the bill comes in at ten times what she planned."
+        "Her harness was built for one person at a keyboard, and now nobody is watching.",
+        "one job crashes at step thirty and loses all its work"
       ],
       "deep": [
         {
@@ -98,10 +97,6 @@
             "A job crashes and loses all its work.",
             "A retry sends a customer the same message twice.",
             "The bill is ten times the plan."
-          ],
-          "src": [
-            "In the first week, four things happen",
-            "A retry sends the same message to a customer twice"
           ]
         },
         {
@@ -123,13 +118,6 @@
           "src": [
             "Show progress",
             "explain approvals in plain words, not raw JSON"
-          ]
-        },
-        {
-          "h": "Run it on a server",
-          "p": "The Dockerfile builds a small image and starts the worker. var/ is a volume so results and checkpoints survive restarts. The key is passed at run time.",
-          "src": [
-            "Your key is passed at run time and is never baked into the image"
           ]
         }
       ]
@@ -231,16 +219,12 @@
       "src": "after every step, save the messages list to a file",
       "d": "A long job will sometimes die. The answer is a checkpoint: after every step, save the messages list to a file. Write the new file in one move so a crash mid-write cannot leave half a file.",
       "dsrc": [
-        "The answer is a checkpoint: after every step, save the messages list to a file.",
-        "Write the new file in one move so a crash mid-write cannot leave half a file."
+        "The answer is a checkpoint: after every step, save the progress to a file."
       ],
       "deep": [
         {
           "h": "Why checkpoint",
-          "p": "If messages live only in memory, a crash loses every step and you pay for them again.",
-          "src": [
-            "If the messages list lives only in memory, all thirty steps are lost and you pay for them again"
-          ]
+          "p": "If messages live only in memory, a crash loses every step and you pay for them again."
         },
         {
           "h": "How a checkpoint is saved",
@@ -250,10 +234,7 @@
         },
         {
           "h": "Where to look",
-          "p": "While a job runs its checkpoint is in var/runs/, and it is removed when the job finishes. Results go to var/results/.",
-          "src": [
-            "its checkpoint lives in var/runs/ and is removed when the job finishes"
-          ]
+          "p": "While a job runs its checkpoint is in var/runs/, and it is removed when the job finishes. Results go to var/results/."
         }
       ]
     },
@@ -290,10 +271,7 @@
       "deep": [
         {
           "h": "Resume",
-          "p": "Start a task with several steps, press Ctrl+C, and start again. Does it continue or begin at step one?",
-          "src": [
-            "Does the job continue, or start from step one?"
-          ]
+          "p": "Start a task with several steps, press Ctrl+C, and start again. Does it continue or begin at step one?"
         },
         {
           "h": "At least once",
@@ -304,10 +282,7 @@
         },
         {
           "h": "A wrong model name",
-          "p": "A job with an unknown model should fail with a clear message and not retry forever.",
-          "src": [
-            "with a clear message, and not retry forever"
-          ]
+          "p": "A job with an unknown model should fail with a clear message and not retry forever."
         }
       ]
     },
@@ -356,17 +331,11 @@
         },
         {
           "h": "Watch and learn",
-          "p": "Watch cost, steps, errors and time for every run. Read a few traces each week and turn failures into tests.",
-          "src": [
-            "cost, steps, errors and time"
-          ]
+          "p": "Watch cost, steps, errors and time for every run. Read a few traces each week and turn failures into tests."
         },
         {
           "h": "Models change",
-          "p": "Providers retire models. Keep the name in configuration, note the retirement date, test each new model and roll out slowly with a way back.",
-          "src": [
-            "Treat the model like any dependency"
-          ]
+          "p": "Providers retire models. Keep the name in configuration, note the retirement date, test each new model and roll out slowly with a way back."
         }
       ]
     },
@@ -419,8 +388,7 @@
           "h": "Where this is going",
           "p": "Standards are moving to neutral homes. Models improve, so expect to delete code too. Deciding what the model sees and may do stays hard.",
           "src": [
-            "So expect to delete code, not only add it",
-            "no model release removes them"
+            "So expect to delete code, not only add it"
           ]
         },
         {
@@ -502,9 +470,9 @@
       "src": "Give every run a budget and stop it when it has read too many tokens."
     },
     {
-      "w": "Rolling alias",
-      "d": "A model name that moves to the newest version and can change your agent's behavior with no change in your code.",
-      "src": "a rolling alias (moves to the newest version and can change your agent's behavior with no change in your code)"
+      "w": "Safe to repeat",
+      "d": "The same call twice has the same effect as once.",
+      "src": "safe to repeat"
     }
   ]
 }

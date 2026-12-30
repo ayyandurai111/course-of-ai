@@ -1,74 +1,84 @@
 # Lesson 5: Loading in Layers, and Scripts
 
-Goal: Load a skill in three levels, and let it read files and run small scripts safely.
+Goal: Know the three levels of a skill, and when to hand exact work to a script.
 
-Teacher note (lock rules, read first, the server enforces them): Teach one step at a time, in plain, simple words, completely and in detail. Step 1 is the explanation only: no code, no commands. End it with the ONE understanding question and WAIT for the learner's own answer. Then call unlock_code with THEIR words: its reply holds step 2, the reference code and the test steps. Write the files yourself (once), give the exact run commands, and WAIT for the learner to say what they saw. Do the tests the steps ask for, then call ship_and_next with their words about what they saw: it saves the lesson and returns the first step of the next lesson. Never fetch a later step or call mark_done early: the server refuses. (If a combined call fails, the single tools check_answer, get_code, check_run and mark_done do the same job, in the same order.)
+Format: question-led
 
-Teacher note (engagement rules, they fit with the lock rules above): Sound like a friendly coach, not a strict teacher. Use short sentences and plain words. Open the lesson with one warm line that makes it feel small, such as "Just one small thing today." Use the 3:1 rhythm: give three beats of story, real example or tip, then at most one "think about it" line, and never two questions in a row. Prefer a real situation to a plain definition, for example "You own a shop and a customer brings you this problem". Sometimes show a wrong example on purpose, then reveal the mistake yourself in the next sentence. When something fails or an error appears, say that everyone hits this and read it together. Praise only real things (a command worked, a test passed, the learner reached a milestone), in a short honest line. Never invent numbers, statistics or claims such as "80% of people get this wrong". Closing: when ship_and_next returns, end your congratulation with a short teaser for the next lesson, "Same Skill, Different Models". Its goal, in the lesson's own words, is: "Run the same skills on more than one model, and see where they differ." Turn that into one curious sentence about what the learner will be able to do next. Promise nothing beyond that goal. It is a teaser, not a question.
+## Problem
+Teacher note: Tell the story. Question: "Forty skills, all in the prompt. What would you change?" Hint: does one request need all forty? Answer: any guess is fine.
 
-## Step 1: Three levels, and a program inside a skill
-Teacher note: Tell the story, then the three levels one by one, then scripts and the walls around them. Keep it simple. End with the question note.
+A team has forty skills. It puts the full text of every skill in the prompt. The agent becomes slow and expensive, and it starts to mix up the instructions of different skills.
 
-A team has forty skills. At first, they put every skill's full text in the prompt. The agent becomes slow and expensive, and it starts to mix up the instructions of different skills. Then they change one thing: the agent sees only a short entry for each skill, and loads the full text of a skill only when it needs that skill.
+What would you change?
 
-### The three levels
-This idea is called **progressive disclosure**. Each skill has three levels, and the agent reads a level only when it is needed:
-1. **Level 1: the name and the description.** About a hundred tokens for each skill. Always in the prompt. This is what the last lessons tested.
-2. **Level 2: the body.** The instructions in SKILL.md, loaded only when the agent picks this skill. The format recommends keeping it under 5,000 tokens.
-3. **Level 3: the files.** Notes in `references/` and programs in `scripts/`. The agent reads or runs one only when the body says to. A reference file can be as long as you want, because it costs nothing until it is read.
+## Concept
+Teacher note: Link to their guess. Question: "When is a file in references/ read? A) always B) when the skill body asks for it C) when the agent starts D) every time any skill loads". Hint: it can be long because it usually costs nothing. Second question if wrong: "Which part is always in the prompt? A) the body B) the scripts C) the name and description D) the reference files" (C). Answer: B.
 
-So a skill can hold a lot of detail, and the agent still starts small.
+The fix is called **progressive disclosure**. A skill has three levels:
 
-### Why a skill has scripts
-Models are good at judgment and weak at exact work, such as adding thirty numbers. A small program is exact, fast and always the same. So instead of telling the agent "add up the amounts", the skill says "run `scripts/total.py` and copy its numbers". The agent decides. The program calculates. And only the output of the program enters the conversation, not the code.
+1. **Name and description:** about a hundred tokens, always in the prompt.
+2. **Body:** loaded when the agent picks the skill. Keeping it under 5,000 tokens is recommended.
+3. **Files:** notes in `references/` and programs in `scripts/`, used only when the body says so.
 
-### Walls around files and scripts
-A skill folder may come from someone else, and the agent will do what the instructions say. So the loader checks every step:
-- A file path must stay **inside the skill folder**. A path such as `../../secrets` is refused.
-- Only Python files in the skill's `scripts/` folder can run.
-- The script runs with **no secrets** from your environment, a **time limit**, and a **cap on its output**.
-- File paths given to a script must stay inside your project.
+## Code
+Teacher note: Show the code, not the output. Question: "What two numbers will it print?" Then they run it and report. Call next_stage only after the run. Hint: multiply by the number of skills. Answer: 200000 and 9000.
 
-These walls are for learning. They stop honest mistakes and simple tricks, and they are not a replacement for a real sandbox. "Trust, Sharing and Your Own Tool" returns to trust.
+This takes forty skills whose bodies are all 5,000 tokens.
 
-### Before the code
-Teacher note: Ask this one question and wait: "What are the three levels of a skill, and when does each one reach the model?" A good answer: Level 1, the name and description, is always in the prompt. Level 2, the body, is loaded when the skill is chosen. Level 3, the files and scripts, is used only when the body asks for them. If the answer is right or close, thank the learner in a few words and say plainly: "Good, now we are ready for the code." Then call unlock_code with the learner's own words: its reply holds the next step, the code and the tests. Teach that step and follow its Teacher note. Do not ask "Shall we build?"; waiting for this answer is the only stop here. If the answer is off, explain the idea again with a new, simple example and ask one easier question; then call unlock_code with their next answer and go on. (If unlock_code fails, call check_answer instead.)
+```python
+SKILLS = 40
+LABEL = 100    # tokens for name and description
+BODY = 5000    # tokens for one body
 
-## Step 2: The loader and an agent that uses it
-Teacher note: The reference code for this lesson is already in the unlock_code reply: do not call get_code again (only if you reached this step with open_lesson, call get_code(5) once). New files: src/skillkit/loader.py, skill_agent.py, meter.py, scripts/show_levels.py, scripts/run_agent.py, tests/test_loader.py, samples/expenses.csv, and in skills/expense-report: SKILL.md, references/policy.md and scripts/total.py. Now give the learner's OWN skill a level 3: one reference file with the longer notes that do not belong in the body, and, if their job has exact calculation or a fixed format to check, one small script in scripts/ that prints its result. Add a sample input under samples/ and a question in their world to run. If a script does not fit their job, give them a reference file only. Point at: `activate` (level 2), `read_resource` and `run_script` (level 3), `_inside` (the path check), and the three tools in skill_agent.py. Run one command at a time and wait for the learner's report: `python scripts/show_levels.py`, `python -m unittest discover -s tests`, then `python scripts/run_agent.py`. For run_agent, ask them to read the line "Skill actions" and the final report. Never say the agent used the right levels until they tell you the actions.
+everything = SKILLS * BODY
+layers = SKILLS * LABEL + 1 * BODY
 
-Your teacher builds the loader with the three levels, the walls, and an agent that loads skills when it needs them.
+print("all bodies:", everything)
+print("in layers:", layers)
+```
 
-### What the code adds
-- `loader.py` has the three levels: `catalog`, `activate`, and `read_resource` with `run_script`. Every path and every script run is checked.
-- `skill_agent.py` is an agent loop with three tools: `load_skill`, `read_resource`, and `run_script`.
-- `meter.py` counts model rounds, tool calls and tokens.
-- The `expense-report` skill now has a reference file and a script, and `samples/expenses.csv` holds nine expenses.
-- `scripts/show_levels.py` prints how much text each skill has at each level.
-- `scripts/run_agent.py` gives the agent a task and prints the actions it took.
+Expected output:
 
-Run these in `my-skills`, one at a time:
+```text
+all bodies: 200000
+in layers: 9000
+```
 
-    python scripts/show_levels.py
+## Break
+Teacher note: The learner writes the body line; you do not. Question: "What line will you write so the program does the adding?" Hint: name the script, and say what to do with its numbers. Answer: a line such as "Run scripts/total.py and copy its numbers. Never add them yourself."
 
-No model call. Look at the three columns. Which skill has the biggest level 3?
+Second problem: models are good at judgment and weak at exact work, such as adding thirty numbers. A program is exact and always the same. But the agent runs a script only when the body says to.
 
-    python -m unittest discover -s tests
+Add this below your code and run it. It stands in for an agent that does what the body says.
 
-    python scripts/run_agent.py
+```python
+from decimal import Decimal
 
-The agent should load the expense-report skill, run its script, and read the policy. Look at the line that starts with "Skill actions".
+body = "Add up the amounts and write a report."
 
-## Step 3: Break it
-Teacher note: One experiment at a time. Put the files back after each one. Let the learner report what they saw before you explain it.
+def total_py():
+    amounts = "48.50 62.00 120.00 34.25 120.00 18.75 12.50 48.50 9.00"
+    return sum(Decimal(a) for a in amounts.split())
 
-Try these one at a time and put everything back after each one.
+if "scripts/total.py" in body:
+    print("script says:", total_py())
+else:
+    print("no script: the model adds by itself")
+```
 
-First, look at the test named `test_paths_outside_the_skill_are_refused`. Ask your teacher to explain each of the three bad paths. Why does a path with `..` in it matter?
+Expected output:
 
-Second, ask your teacher to change a limit in `references/policy.md`, for example the limit for one meal, and run `python scripts/run_agent.py` again. Did the report change? The reference file is read only when needed, so it is the right place for facts that change.
+```text
+no script: the model adds by itself
+```
 
-Third, ask your teacher to run the agent with the question "What is the capital of France?". Did it load any skill? It should not.
+Rewrite `body` in 1 to 3 lines so the script does the adding.
 
-### Before you go on
-You now have an agent that loads skills the way real agents do. Everything so far used one model. But a skill is only text, and every model reads text a little differently. The next lesson puts your skills in front of more than one model: "Same Skill, Different Models".
+## Wrap
+Teacher note: Question: "In one line: why put exact work in a script?" Hint: compare how a model and a program add. Answer: a program is exact and always the same, and only its output enters the conversation.
+
+A script runs with real power, so a good agent keeps walls around it: paths stay inside the skill folder, and the script gets no secrets and a time limit.
+
+In one line, why put exact work in a script?
+
+Next, in "Same Skill, Different Models": you change nothing, and the skill stops working.

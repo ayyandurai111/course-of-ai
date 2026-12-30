@@ -139,13 +139,6 @@
           "src": [
             "Fixed size works on any text. Heading cuts work only when your files have headings."
           ]
-        },
-        {
-          "h": "Cut and look",
-          "p": "The first cuts by size. The second cuts by heading. Compare: where does a fixed chunk start or end in the middle of a sentence?",
-          "src": [
-            "The first cuts by size. The second cuts by heading."
-          ]
         }
       ]
     },
@@ -233,22 +226,6 @@
         "One chunk should hold one idea."
       ],
       "deep": [
-        {
-          "h": "Too small",
-          "p": "If chunks are too small, one chunk has no meaning alone. Size 50: pieces are too small to mean anything.",
-          "src": [
-            "If chunks are too small, one chunk has no meaning alone",
-            "Size 50: pieces are too small to mean anything."
-          ]
-        },
-        {
-          "h": "Too big",
-          "p": "If chunks are too big, one chunk holds many ideas, so it matches many questions a little and none of them well. Size 5000: pieces are too big and hold many topics.",
-          "src": [
-            "so it matches many questions a little and none of them well.",
-            "Size 5000: pieces are too big and hold many topics."
-          ]
-        },
         {
           "h": "Choosing the size",
           "p": "A good start for plain text is a few hundred characters with a small overlap. The best number depends on your documents, so we test it later.",

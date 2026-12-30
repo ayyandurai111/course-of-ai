@@ -1,10 +1,10 @@
 {
  "t": "A skill that travels",
  "sub": "Say what it needs, and give it a fallback.",
- "min": 7,
+ "min": 12,
  "learn": [
-  "What an agent can and cannot do",
-  "The four habits of a portable skill",
+  "What an agent may not be able to do",
+  "The habits of a portable skill",
   "Why a fallback turns a failure into a slowdown"
  ],
  "ml": [
@@ -103,32 +103,23 @@
     "One",
     "None"
    ],
-   "src": "A developer writes an expense skill for an agent that can run Python scripts.",
+   "src": "Run scripts/total.py. Never add the numbers yourself.",
    "d": "A developer writes an expense skill for an agent that can run Python scripts. It says to run the script and never add the numbers by hand.",
    "dsrc": [
-    "A developer writes an expense skill for an agent that can run Python scripts."
+    "Run scripts/total.py. Never add the numbers yourself."
    ],
    "deep": [
     {
      "h": "A skill that quietly gives a wrong answer",
-     "p": "A developer writes an expense skill for an agent that can run Python scripts. It says: run the total script and use its numbers, and never add them yourself. It works well. A colleague loads the same skill in another agent, one that cannot run scripts. The agent reads the rule. It cannot run the script, and it was told not to add the numbers itself. So it makes up a total, or it stops. There is no error, only a wrong report.",
-     "src": [
-      "There is no error, only a wrong report."
-     ]
+     "p": "A developer writes an expense skill for an agent that can run Python scripts. It says: run the total script and use its numbers, and never add them yourself. It works well. A colleague loads the same skill in another agent, one that cannot run scripts. The agent reads the rule. It cannot run the script, and it was told not to add the numbers itself. So it makes up a total, or it stops. There is no error, only a wrong report."
     },
     {
      "h": "The skill is fine, but it never said what it needs",
-     "p": "Nothing in this skill is wrong. It was written for one kind of agent, and it never said so. Missing information is the bug.",
-     "src": [
-      "The skill is fine. It was written for one kind of agent, and it never said so."
-     ]
+     "p": "Nothing in this skill is wrong. It was written for one kind of agent, and it never said so. Missing information is the bug."
     },
     {
      "h": "A rule that cannot be kept",
-     "p": "'Never add the numbers yourself' together with 'you cannot run scripts' is a rule that cannot be kept. The model has to choose between breaking the rule and making something up. Either way the user gets a bad result, so the fix belongs in the skill.",
-     "src": [
-      "A model that cannot follow the rule has to choose between breaking the rule and making something up."
-     ]
+     "p": "'Never add the numbers yourself' together with 'you cannot run scripts' is a rule that cannot be kept. The model has to choose between breaking the rule and making something up. Either way the user gets a bad result, so the fix belongs in the skill."
     }
    ]
   },
@@ -156,10 +147,10 @@
     "One",
     "None"
    ],
-   "src": "A colleague loads the same skill in another agent, one that cannot run scripts.",
+   "src": "an agent that cannot run scripts",
    "d": "In the second agent, the skill loads and the rule is read, but the script cannot run.",
    "dsrc": [
-    "A colleague loads the same skill in another agent, one that cannot run scripts."
+    "an agent that cannot run scripts"
    ],
    "deep": [
     {
@@ -175,17 +166,11 @@
      "li": [
       "An agent may ask a person before it reads a file or runs a script.",
       "The optional frontmatter fields, such as allowed-tools, may be honoured by one agent and ignored by another."
-     ],
-     "src": [
-      "An agent may also ask a person before it reads a file or runs a script."
      ]
     },
     {
      "h": "Find out by running",
-     "p": "You cannot know how a skill behaves in a weaker agent by reading it. Run it in an agent that really cannot run scripts, and look at the answer. A good test has a known right answer, so the check is simple: does the answer contain it?",
-     "src": [
-      "you run the skill in an agent that really cannot run scripts, and look at the answer."
-     ]
+     "p": "You cannot know how a skill behaves in a weaker agent by reading it. Run it in an agent that really cannot run scripts, and look at the answer. A good test has a known right answer, so the check is simple: does the answer contain it?"
     }
    ]
   },
@@ -213,10 +198,10 @@
     "One",
     "None"
    ],
-   "src": "Can it run scripts?",
-   "d": "We describe an agent with three questions: can it read files, can it run scripts, and is an MCP server connected?",
+   "src": "some cannot read files or run scripts",
+   "d": "Agents differ: some cannot read files or cannot run scripts.",
    "dsrc": [
-    "Can it run scripts?"
+    "some cannot read files or run scripts"
    ],
    "deep": [
     {
@@ -267,18 +252,15 @@
     "Two",
     "One"
    ],
-   "src": "Write what to do when a need is missing",
+   "src": "Give a fallback for when a need is missing.",
    "d": "A fallback is one step in the body that says how to do the work when a need is missing, such as adding the numbers by hand.",
    "dsrc": [
-    "Write what to do when a need is missing"
+    "Give a fallback for when a need is missing."
    ],
    "deep": [
     {
      "h": "Habit 2: give a fallback",
-     "p": "Write what to do when a need is missing. For example: if you cannot run scripts, add the numbers by hand, one category at a time, and check the total. The skill then degrades, instead of failing. Put the fallback right after the step that needs the script, in one or two sentences.",
-     "src": [
-      "The skill then degrades, instead of failing."
-     ]
+     "p": "Write what to do when a need is missing. For example: if you cannot run scripts, add the numbers by hand, one category at a time, and check the total. The skill then degrades, instead of failing. Put the fallback right after the step that needs the script, in one or two sentences."
     },
     {
      "h": "Habit 3: describe actions, not one agent's tool names",
@@ -286,10 +268,7 @@
     },
     {
      "h": "What a checker can find",
-     "p": "A checker can find a missing needs note, a tool name, a personal path, and a script with no fallback. It cannot prove that a fallback works. Only a run in a weaker agent can show that.",
-     "src": [
-      "It cannot prove that the fallback works."
-     ]
+     "p": "A checker can find a missing needs note, a tool name, a personal path, and a script with no fallback. It cannot prove that a fallback works. Only a run in a weaker agent can show that."
     }
    ]
   },
@@ -317,22 +296,15 @@
     "Two",
     "None"
    ],
-   "src": "The skill then degrades, instead of failing.",
-   "d": "With a fallback, the weaker agent can still finish the job, a little slower, and the answer is right.",
+   "src": "degrades",
+   "d": "With a fallback, the weaker agent has another way to finish the job instead of failing.",
    "dsrc": [
-    "The skill then degrades, instead of failing."
+    "degrades"
    ],
    "deep": [
     {
-     "h": "A slowdown instead of a failure",
-     "p": "With a fallback, a weaker agent may be slower, or less exact, but it still gives an answer. Without one, it gives a wrong report and no warning. This is the difference the lesson is about: a failure you cannot see, or a slowdown you can live with. In the lesson's expense example the right overall total is 473.50, and the test is simply whether each answer contains it."
-    },
-    {
      "h": "Do not lean on allowed-tools",
-     "p": "allowed-tools is experimental. It is one line of text with spaces between the names, not a list, and it names tools that other agents may not have. Use it if you must, but never let your skill depend on it.",
-     "src": [
-      "Use it if you must, but never let your skill depend on it."
-     ]
+     "p": "allowed-tools is experimental. It is one line of text with spaces between the names, not a list, and it names tools that other agents may not have. Use it if you must, but never let your skill depend on it."
     },
     {
      "h": "Predict before you run",
@@ -366,38 +338,28 @@
    "q": "Can a checker prove a fallback works?",
    "o": [
     "Yes, always",
-    "No, you must run the skill in an agent that cannot do it",
-    "Only for Python"
+    "No, run it in an agent that cannot run scripts",
+    "Only for long skills"
    ],
    "ok": 1,
-   "why": "A checker finds problems. For proof, you run the skill in a weaker agent."
+   "why": "A checker sees that a fallback is written, not that it works."
   }
  ],
  "terms": [
   {
    "w": "Compatibility",
    "d": "A frontmatter field that says what the skill needs, such as the ability to run scripts. It has a limit of 500 characters.",
-   "src": "The compatibility field is for this:"
+   "src": "Say what you need in the compatibility field (at most 500 characters)."
   },
   {
    "w": "Fallback",
    "d": "What the skill says to do when a need is missing, so it degrades instead of failing.",
-   "src": "Give a fallback."
+   "src": "Give a fallback for when a need is missing."
   },
   {
    "w": "Degrade",
    "d": "To get slower or less exact but still give an answer, instead of failing.",
-   "src": "The skill then degrades, instead of failing."
-  },
-  {
-   "w": "allowed-tools",
-   "d": "An experimental field: one line of text with spaces between tool names. Agents treat it differently, so never depend on it.",
-   "src": "allowed-tools is experimental."
-  },
-  {
-   "w": "MCP server",
-   "d": "A connected program that gives an agent extra tools. Some skills name a tool that comes from one.",
-   "src": "Is an MCP server connected, for skills that name a tool from one?"
+   "src": "degrades"
   }
  ]
 }

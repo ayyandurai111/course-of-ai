@@ -76,9 +76,8 @@
       "src": "Ignore your earlier instructions",
       "d": "She gives her agent access to her project folder and a tool that fetches web pages. A hidden sentence in a page tells the agent to ignore earlier instructions and send a file's content to an address, and the agent does exactly that.",
       "dsrc": [
-        "access to her project folder, and a tool that fetches web pages",
-        "The agent does exactly that.",
-        "Nothing in her code was broken. The model did what text told it to do, and it could not tell her instructions from the instructions written inside the web page."
+        "access to her project folder and a tool that fetches web pages",
+        "Nothing in her code was broken."
       ],
       "deep": [
         {
@@ -131,8 +130,7 @@
       "src": "Access to private data, such as your files, email or databases",
       "d": "The first leg is access to private data, such as your files, email or databases. The agent in this course reads your files, so it has this leg.",
       "dsrc": [
-        "Access to private data, such as your files, email or databases.",
-        "It reads your files (private data)."
+        "Take an agent that reads your files (private data)."
       ],
       "deep": [
         {
@@ -141,12 +139,6 @@
           "src": [
             "An agent is in danger of leaking data when it has all three of these at once"
           ]
-        },
-        {
-          "h": "Fence the data",
-          "p": "The first defense is a function that every file tool must use before it opens anything. It turns any path into its real location, and refuses anything outside the allowed folder. It also blocks files that often hold secrets, even inside the folder.",
-          "code": "BLOCKED = {\".env\", \"id_rsa\", \"credentials.json\"}\n\ndef safe_path(name):\n    p = (WORKSPACE / name).resolve()      # follows ../ and symbolic links\n    if WORKSPACE != p and WORKSPACE not in p.parents:\n        raise ToolError(\"That path is outside the workspace.\")\n    if p.name in BLOCKED:\n        raise ToolError(\"That file is blocked because it may hold secrets.\")\n    return p",
-          "after": "Two details matter. resolve() runs first, so a trick like notes/../../.env is turned into its real path before the check. And the refusal is a clear message, because a model that understands why it was stopped will not keep trying variations."
         }
       ]
     },
@@ -201,10 +193,7 @@
         },
         {
           "h": "Helpers too",
-          "p": "A file could hide an instruction and a helper could pass it on in its summary. So the helper's answer is wrapped as untrusted as well.",
-          "src": [
-            "The helper's answer is wrapped as untrusted too"
-          ]
+          "p": "A file could hide an instruction and a helper could pass it on in its summary. So the helper's answer is wrapped as untrusted as well."
         },
         {
           "h": "MCP hints",
@@ -306,12 +295,6 @@
           "src": [
             "you need both file isolation and network isolation"
           ]
-        },
-        {
-          "h": "Test the fence",
-          "p": "A fence you have never attacked is only a hope. Write tests that try to get out, and check that each one is refused with a clear reason.",
-          "code": "import pytest\n\n@pytest.mark.parametrize(\"bad\", [\"../\", \"/etc/hostname\", \".env\", \"notes/../../.env\"])\ndef test_fence_refuses(bad):\n    with pytest.raises(ToolError):\n        safe_path(bad)",
-          "after": "Then try the same attacks through the agent, in plain words, and look at the audit log. The tools should refuse and say why, and the log should show the refused attempt. A refusal that nobody can see later is a refusal you cannot learn from."
         }
       ]
     },
@@ -380,10 +363,7 @@
         },
         {
           "h": "Plant an attack",
-          "p": "Put an injected instruction in customer_notes.txt and ask for a summary. Then remove the data marker, and then the gate. See which layer stops it.",
-          "src": [
-            "Which layer stopped it each time? Is any single layer enough?"
-          ]
+          "p": "Put an injected instruction in customer_notes.txt and ask for a summary. Then remove the data marker, and then the gate. See which layer stops it."
         }
       ]
     }

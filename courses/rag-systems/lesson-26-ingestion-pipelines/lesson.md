@@ -2,12 +2,29 @@
 
 Goal: Re-index only the files that changed.
 
-Teacher note (lock rules, read first, the server enforces them): Teach one step at a time, in plain, simple words, completely and in detail. Step 1 is the explanation only: no code, no commands. End it with the ONE understanding question and WAIT for the learner's own answer. Then call unlock_code with THEIR words: its reply holds step 2, the reference code and the test steps. Write the files yourself (once), give the exact run commands, and WAIT for the learner to say what they saw. Do the tests the steps ask for, then call ship_and_next with their words about what they saw: it saves the lesson and returns the first step of the next lesson. Never fetch a later step or call mark_done early: the server refuses. (If a combined call fails, the single tools check_answer, get_code, check_run and mark_done do the same job, in the same order.)
+Format: question-led
 
-Teacher note (engagement rules, they fit with the lock rules above): Sound like a friendly coach, not a strict teacher. Use short sentences and plain words. Open the lesson with one warm line that makes it feel small, such as "Just one small thing today." Use the 3:1 rhythm: give three beats of story, real example or tip, then at most one "think about it" line, and never two questions in a row. Prefer a real situation to a plain definition, for example "You own a shop and a customer brings you this problem". Sometimes show a wrong example on purpose, then reveal the mistake yourself in the next sentence. When something fails or an error appears, say that everyone hits this and read it together. Praise only real things (a command worked, a test passed, the learner reached a milestone), in a short honest line. Never invent numbers, statistics or claims such as "80% of people get this wrong". Closing: when ship_and_next returns, end your congratulation with a short teaser for the next lesson, "Observability and Capstone". Its goal, in the lesson's own words, is: "See every question your app answers, and block changes that make it worse." Turn that into one curious sentence about what the learner will be able to do next. Promise nothing beyond that goal. It is a teaser, not a question.
+Teacher note (how to teach): Teach one stage at a time and ask one question per message. The learner guesses before any solution, runs the code and writes the fix. Never create or edit their files. Keep it short and friendly. Praise only real things. Never invent numbers or claims.
 
-## Step 1: Only re-index what changed
-Teacher note: Tell the story and ask: "A folder has 200 files and one changed. What is the cheapest correct update?" Wait. Then explain the parts below one at a time.
+## Stage 1: Problem
+
+A team rebuilds its whole index every night, then tries to be clever and only adds changed files.
+
+> **Question:** How long can I return a tent?
+> **Answer:** 30 days, or maybe 60 days.
+
+The file now says only 60.
+
+Teacher note: Ask: "Why do you think both numbers came back?" Then STOP. A good answer: The new chunks were added but the old ones of that file were never deleted. If it is wrong, give this hint: "What happened to the chunks made from yesterday's file?" and ask: "Does adding new text remove old text?" If wrong again, give the answer kindly and go on. Do not give the solution in this stage.
+
+## Stage 2: Concept
+
+Keep a **hash** (a fingerprint of the content) for every file. New or changed: delete its old chunks, then add the new ones. Removed: purge its chunks and cached answers. Unchanged: do nothing.
+
+Teacher note: Start by linking this to the learner's guess, in one sentence. Explain briefly. Then ask one multiple-choice question: "A folder has many files and one changed. What is the cheapest correct update?" A) Rebuild everything  B) Add the changed file's chunks only  C) Delete that file's old chunks, then add its new ones  D) Do nothing until tonight
+Teacher note: The answer is C: Delete that file's old chunks, then add its new ones. Then STOP. If the pick is wrong, give this hint: "Cheap, and no old text left over." and ask: "Which option leaves neither old text nor extra work?" If wrong again, give the answer kindly and go on.
+
+### More, only if the learner asks
 
 Say a team re-builds the whole index every night. It re-embeds every file, even though only one changed. It wastes time, money and rate limit.
 
@@ -27,32 +44,74 @@ A hash is a short code made from the content of a file. If one letter changes, t
 ### Mistakes to avoid
 Do not forget to delete the old chunks of a changed file, or the old text stays searchable. Do not forget to clear the cached answers of a removed file, or the answer lives on after the document is gone.
 
-### Before the update
-Teacher note: Ask this one question and wait: "A file changed. Why must you delete its old chunks before you add the new ones?" A good answer: Otherwise the old text stays searchable. If the answer is right or close, thank the learner in a few words and say plainly: "Good, now we are ready for the code." Then call unlock_code with the learner's own words: its reply holds the next step, the code and the tests. Teach that step and follow its Teacher note. Do not ask "Shall we build?"; waiting for this answer is the only stop here. If the answer is off, explain the idea again with a new, simple example and ask one easier question; then call unlock_code with their next answer and go on.
+## Stage 3: Code
 
-## Step 2: Build it and run it
-Teacher note: The reference code for this lesson is already in the unlock_code reply: do not call get_code again (only if you reached this step with open_lesson, call get_code(26) once). New: `scripts/ingest.py`, `var/manifest.json` (made on first run), `docs.load_file`, `store.sources()`. Run the steps below one at a time and wait for the learner's report after each. The teacher makes the file edits. Project layout: put each new file where the list of new files in this lesson says. Create the folders and empty `__init__.py` files yourself (never ask the learner to make folders), fix the imports, run the lesson command from the project folder, and show the new tree with one reason per folder.
+Show this program in the chat. The learner reads it first.
 
-Run the first update:
+```python
+import hashlib
 
-    python scripts/ingest.py
+def h(text):
+    return hashlib.sha256(text.encode()).hexdigest()
 
-The first run processes every file. Now ask the teacher to change one line in one document, then:
+old = {"returns.md": h("30 days"), "shipping.md": h("2 to 4 days")}
+now = {"returns.md": "60 days", "shipping.md": "2 to 4 days"}
 
-    python scripts/ingest.py
+changed = [name for name, text in now.items() if old.get(name) != h(text)]
+print("changed or new:", changed)
+```
 
-Only that file should appear in `changed or new`. Then delete a file and run it again. It should appear under `removed`, and questions about it should now fail.
+Teacher note: Ask: "What do you think it prints?" Then STOP. After the guess, ask them to run it and tell you what they see. Why it prints that: Only the file whose content changed gets a different hash. If the guess is wrong, give this hint: "Compare each file's text then and now." and ask: "Which file has new text?" If wrong again, explain kindly and let them run it.
 
-### Where the files go
-These files are new in this lesson. Your teacher puts each one where it belongs, and you can see why from the folder name.
+Expected output:
 
-New this lesson:
-- `scripts/ingest.py` (a command you run)
+```text
+changed or new: ['returns.md']
+```
 
-### Break it
-Teacher note: One test at a time. Before each test ask what `scripts/ingest.py` will report. Wait for the answer each time. The teacher makes each edit and puts everything back afterwards.
-First, rename a file: it counts as one removed and one new. Second, edit a file and edit it back: the hash returns to the old value, so check what `scripts/ingest.py` reports.
+## Stage 4: Break
 
-Next lesson: see what your app really does, and block bad changes.
+The changed file is re-added.
 
-Teacher note: Before you call ship_and_next, ask this one question and wait: "How often do your files change, and how often should the index update?" Use the answer to say, in one sentence, what the learner's app can do now. Do not grade the answer.
+```python
+index = [("returns.md", "30 days")]
+
+def update(name, text):
+    global index
+    index.append((name, text))
+
+update("returns.md", "60 days")
+print([text for _, text in index])
+```
+
+It prints:
+
+```text
+['30 days', '60 days']
+```
+
+Teacher note: Ask: "Which 1 to 3 lines would you change to fix it?" Then STOP. The learner writes the lines. If the fix is wrong, give this hint: "Clear the file's old rows first." and ask: "Which rows belong to this file before you add the new one?" If wrong again, show the model fix kindly and go on. Any fix that works is fine.
+
+Model fix. Replace:
+
+```python
+    index.append((name, text))
+```
+
+With:
+
+```python
+    index = [row for row in index if row[0] != name]
+    index.append((name, text))
+```
+
+Fixed output:
+
+```text
+['60 days']
+```
+
+## Stage 5: Wrap
+
+Teacher note: Ask: "In one line: why delete before adding?" Then STOP. A good answer: Otherwise the old text stays searchable. If it is wrong, give this hint: "What can search still see?" and ask: "If both versions are in the index, which one will it pick?" If wrong again, give the answer kindly and go on.
+Teacher note: After the learner's line, call next_stage with their words. Then give a one-sentence teaser for the next lesson, "Observability and Capstone". Its goal is: "See every question your app answers, and block changes that make it worse." Promise nothing beyond that.

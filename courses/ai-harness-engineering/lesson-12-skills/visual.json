@@ -76,33 +76,24 @@
       "src": "Every single call now carries all forty pages",
       "d": "After two months her system prompt is forty pages long. Every single call now carries all forty pages, even for a simple question. The agent is slower and costs more, and it sometimes uses the wrong rules because everything is mixed together.",
       "dsrc": [
-        "After two months her system prompt is forty pages long.",
-        "Every single call now carries all forty pages",
-        "The agent is slower and costs more."
+        "After two months the prompt is forty pages long.",
+        "Every single call now carries all forty pages."
       ],
       "deep": [
         {
           "h": "How the prompt grew",
-          "p": "She adds reports, code review, release notes, emails and spreadsheets one at a time. After two months the prompt is forty pages long.",
-          "src": [
-            "After two months her system prompt is forty pages long"
-          ]
+          "p": "She adds reports, code review, release notes, emails and spreadsheets one at a time. After two months the prompt is forty pages long."
         },
         {
           "h": "What goes wrong",
           "p": "Every call carries all of it. The agent is slower, costs more, and may use release-note rules while reviewing code.",
           "src": [
-            "The agent is slower and costs more",
-            "because everything is mixed together"
+            "The agent is slower and costs more"
           ]
         },
         {
           "h": "The fix",
-          "p": "Put each job in its own folder with a one-line label. The agent always sees the labels and opens a folder only when the job matches.",
-          "src": [
-            "She fixes it by putting each job in its own folder, with a one-line label",
-            "It opens a folder only when the job matches"
-          ]
+          "p": "Put each job in its own folder with a one-line label. The agent always sees the labels and opens a folder only when the job matches."
         }
       ]
     },
@@ -217,11 +208,7 @@
         },
         {
           "h": "Trusted on purpose",
-          "p": "Skill text is instructions that the person installed, so it is not wrapped as untrusted data. The cost is that a bad skill can steer the agent.",
-          "src": [
-            "A skill is different: it is instructions, and the person installed it on purpose",
-            "a bad skill can steer the agent the way a bad system prompt can"
-          ]
+          "p": "Skill text is instructions that the person installed, so it is not wrapped as untrusted data. The cost is that a bad skill can steer the agent."
         }
       ]
     },
@@ -265,22 +252,7 @@
         },
         {
           "h": "Keep the main file short",
-          "p": "Add many lines to a skill body and watch the token count. Move detail into other files.",
-          "src": [
-            "keep the main file short and move detail into other files"
-          ]
-        },
-        {
-          "h": "Run it",
-          "li": [
-            "The first request should load report-writing and its format file.",
-            "The second should load find-todos.",
-            "The third should load no skill."
-          ],
-          "ordered": true,
-          "src": [
-            "The third should load no skill at all, because none matches"
-          ]
+          "p": "Add many lines to a skill body and watch the token count. Move detail into other files."
         }
       ]
     },
@@ -317,7 +289,6 @@
           "h": "The most important line",
           "p": "A good one can also say what it is not for.",
           "src": [
-            "it is the most important line you will write",
             "The good one even says what it is not for"
           ]
         },
@@ -337,10 +308,6 @@
             "A vague description never triggers.",
             "Two similar descriptions make the choice a coin flip.",
             "A bad name gets the skill skipped, with an error message."
-          ],
-          "src": [
-            "they never trigger, because the description does not say when",
-            "Overlapping descriptions make the choice a coin flip"
           ]
         }
       ]
@@ -389,10 +356,7 @@
         },
         {
           "h": "Not a new part",
-          "p": "Skills manage two parts you already have: context and tools.",
-          "src": [
-            "It is a way to manage two parts you already have"
-          ]
+          "p": "Skills manage two parts you already have: context and tools."
         },
         {
           "h": "Do you need it yet?",
@@ -403,10 +367,7 @@
         },
         {
           "h": "What comes next",
-          "p": "Skills in Practice covers writing skills that trigger well, testing them and stopping bad ones.",
-          "src": [
-            "how do you test it, and how do you stop a bad one from doing harm?"
-          ]
+          "p": "Skills in Practice covers writing skills that trigger well, testing them and stopping bad ones."
         }
       ]
     }
@@ -462,7 +423,7 @@
     {
       "w": "Skill",
       "d": "A folder with a file called SKILL.md: a short header with a name and a description, then the instructions.",
-      "src": "A skill is a folder with a file called SKILL.md."
+      "src": "A skill is a folder with a file called SKILL.md"
     },
     {
       "w": "Progressive disclosure",
@@ -472,7 +433,7 @@
     {
       "w": "Description",
       "d": "What the skill does and when to use it. The agent reads only this to decide whether to load the skill.",
-      "src": "it is the most important line you will write"
+      "src": "The description is the most important line you will write"
     },
     {
       "w": "Name",

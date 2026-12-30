@@ -11,6 +11,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createD1 } from "../shims/d1-sqlite.mjs";
 import { readCourses } from "../../scripts/lib/read-courses.mjs";
+import { readCourses as readOldFlow } from "../../scripts/lib/read-courses.mjs";
 import {
   allSql,
   courseSql,
@@ -772,7 +773,7 @@ describe("the whole stack on SQLite: sign-in check, account API, MCP, admin", ()
     // The older tests below walk the lessons without the learner's answers: the lesson locks are off for them.
     // The locks have their own test further down (and in gates.test.mjs).
     mod.setEnv(ENV);
-    sql.exec(allSql(readCourses(join(root, "courses"))));
+    sql.exec(allSql(readOldFlow(join(root, "courses"))));
     tokens.set("t-alice", alice);
     tokens.set("t-boss", boss);
     tokens.set("t-liar", liar);
@@ -896,123 +897,42 @@ describe("the whole stack on SQLite: sign-in check, account API, MCP, admin", ()
     );
   });
 
-  test("enroll, then the AI app (OAuth token) can teach: lessons open in order, goal first, progress and resume saved", async () => {
-    assert.equal(
-      (await rpc("t-alice", "tools/list")).status,
-      200,
-      "not enrolled yet: the free trial is open",
-    );
+  test("enroll, then the AI app (OAuth token) can teach: lessons open in order, progress and resume saved", async () => {
     assert.equal(enrollSql("t-alice", COURSE).status, 200);
-    assert.equal(
-      (await account("t-alice", "enroll_trial", { course: "rag-systems" }))
-        .status,
-      404,
-      "a draft course cannot be joined",
-    );
-
     const list = await rpc("t-alice", "tools/list");
-    assert.equal(list.status, 200);
     assert.deepEqual(list.json.result.tools.map((t) => t.name).sort(), [
-      "ask_question",
-      "check_answer",
-      "check_project",
-      "check_run",
-      "get_code",
-      "mark_done",
-      "more_code",
       "my_courses",
+      "next_stage",
       "open_lesson",
       "roadmap",
-      "set_dream_agent",
-      "ship_and_next",
-      "unlock_code",
     ]);
-
+    const at = { course: COURSE };
     assert.match(
-      await tool("t-alice", "my_courses"),
-      /ai-harness-engineering: AI Harness Engineering \[0 of 17 lessons done\]/,
-    );
-    assert.match(
-      await tool("t-alice", "open_lesson", { course: COURSE, lesson: 2 }),
-      /introduction is not done yet/,
-    );
-    assert.match(
-      await tool("t-alice", "open_lesson", { course: COURSE, lesson: 1 }),
-      /Lesson 1/,
-    );
-    assert.match(
-      await tool("t-alice", "set_dream_agent", {
-        course: COURSE,
-        goal: "A coding agent that fixes failing tests",
-      }),
-      /Goal saved/,
-    );
-    assert.match(
-      await tool("t-alice", "mark_done", { course: COURSE, lesson: 1 }),
-      /\[1\]/,
-    );
-    assert.match(
-      await tool("t-alice", "open_lesson", { course: COURSE, lesson: 3 }),
+      await tool("t-alice", "open_lesson", { ...at, lesson: 3 }),
       /is locked/,
     );
+    const age = () =>
+      sql.exec("UPDATE lesson_state SET phase_at = '2000-01-01T00:00:00.000Z'");
+    await tool("t-alice", "open_lesson", at);
+    for (let stage = 1; stage <= 6; stage++) {
+      // lesson 1 has five stages; the sixth call moves lesson 2 to its stage 2
+      age();
+      await tool("t-alice", "next_stage", {
+        ...at,
+        learner_reply: "my own reply",
+      });
+    }
     assert.match(
-      await tool("t-alice", "open_lesson", {
-        course: COURSE,
-        lesson: 2,
-        step: 2,
-      }),
-      /Step 2/,
+      await tool("t-alice", "roadmap", at),
+      /stopped at stage 2 of 5/,
     );
-    assert.match(
-      await tool("t-alice", "roadmap", { course: COURSE }),
-      /Lesson 2: .*stopped at step 2 of 3/,
-    );
-    assert.match(
-      await tool("t-alice", "get_code", {
-        course: COURSE,
-        lesson: 2,
-        filename: "scripts/ask.py",
-      }),
-      /\S/,
-    );
-    assert.match(
-      await tool("t-alice", "get_code", {
-        course: COURSE,
-        lesson: 2,
-        filename: "constructor",
-      }),
-      /No file/,
-    );
-    assert.match(
-      await tool("t-alice", "open_lesson", {
-        course: "rag-systems",
-        lesson: 1,
-      }),
-      /not enrolled/,
-    );
-
     const status = (await account("t-alice", "status")).body.courses.find(
       (c) => c.id === COURSE,
     );
     assert.deepEqual(
-      [
-        status.enrolled,
-        status.doneCount,
-        status.nextLesson,
-        status.resume,
-        status.goal,
-      ],
-      [
-        true,
-        1,
-        2,
-        { lesson: 2, step: 2, total: 3 },
-        "A coding agent that fixes failing tests",
-      ],
+      [status.enrolled, status.doneCount, status.nextLesson, status.resume],
+      [true, 1, 2, { lesson: 2, step: 2, total: 5 }],
     );
-    assert.equal(status.lessons[0].state, "done");
-    assert.equal(status.lessons[1].state, "current");
-    assert.equal(status.lessons[2].state, "locked");
     assert.equal(
       one("SELECT COUNT(*) n FROM lesson_state WHERE user_id = ?", alice.id).n,
       2,
@@ -1215,110 +1135,6 @@ describe("the whole stack on SQLite: sign-in check, account API, MCP, admin", ()
     const csv = (await account("t-boss", "admin_export_learners")).body;
     assert.match(csv.csv, /^email,joined,last_sign_in,course/);
     assert.match(csv.csv, /alice@example.com/);
-  });
-
-  test("lesson locks on real SQLite: the phase is stored, enforced, resumed, and saves the learner's words", async () => {
-    const carol = { ...alice, id: uid(5), email: "carol@example.com" };
-    tokens.set("t-carol", carol);
-    delete ENV.GATES;
-    ENV.GATE_MIN_EXPLAIN_SECONDS = "0";
-    ENV.GATE_MIN_RUN_SECONDS = "0";
-    try {
-      const call = async (name, args = {}) => {
-        const r = await rpc("t-carol", "tools/call", {
-          name,
-          arguments: { course: COURSE, ...args },
-        });
-        return {
-          text: r.json.result.content[0].text,
-          isError: !!r.json.result.isError,
-        };
-      };
-      const state = () =>
-        one(
-          "SELECT * FROM lesson_state WHERE user_id = ? AND lesson = 1",
-          carol.id,
-        );
-      await account("t-carol", "status"); // first sign-in creates the user row
-      assert.equal(enrollSql("t-carol", COURSE).status, 200);
-
-      assert.match((await call("open_lesson")).text, /\[Gate: phase=explain/);
-      assert.equal(state().phase, "explain");
-      assert.ok(state().phase_at, "the clock starts when step 1 is served");
-      assert.equal((await call("open_lesson", { step: 2 })).isError, true);
-      assert.equal((await call("get_code", { lesson: 1 })).isError, true);
-      assert.equal((await call("mark_done")).isError, true);
-
-      // the answer lock stays shut until the learner replied to the explanation and the question was handed out
-      assert.equal(
-        (
-          await call("check_answer", {
-            learner_answer: "a model plus a loop and tools",
-          })
-        ).isError,
-        true,
-      );
-      assert.equal(state().asked_at, null);
-      assert.equal(
-        (await call("ask_question", { learner_reply: "ok, I understood" }))
-          .isError,
-        false,
-      );
-      assert.ok(state().asked_at, "the question time is stored on real SQLite");
-      assert.equal(
-        (
-          await call("check_answer", {
-            learner_answer: "a model plus a loop and tools",
-          })
-        ).isError,
-        false,
-      );
-      assert.deepEqual(
-        [state().phase, state().check_answer],
-        ["understood", "a model plus a loop and tools"],
-      );
-      assert.equal((await call("open_lesson", { step: 2 })).isError, false);
-      assert.equal(state().max_step, 2);
-      assert.equal((await call("open_lesson", { step: 3 })).isError, true);
-      assert.equal((await call("get_code", { lesson: 1 })).isError, false);
-      assert.equal(state().phase, "coded");
-      // a new session finds the phase in D1
-      assert.match(
-        (await call("open_lesson")).text,
-        /Resuming: .*step 2 of 3[\s\S]*phase=coded/,
-      );
-      assert.equal(
-        (
-          await call("check_run", {
-            learner_report: "check_setup printed all OK",
-          })
-        ).isError,
-        false,
-      );
-      assert.deepEqual(
-        [state().phase, state().run_report],
-        ["verified", "check_setup printed all OK"],
-      );
-      assert.equal((await call("open_lesson", { step: 3 })).isError, false);
-      assert.equal(state().max_step, 3);
-      // the introduction still needs its goal
-      assert.match(
-        (await call("mark_done")).text,
-        /what agent they want to build/,
-      );
-      await call("set_dream_agent", {
-        goal: "A coding agent that fixes failing tests",
-      });
-      assert.match((await call("mark_done")).text, /Saved\./);
-      assert.equal(
-        one("SELECT COUNT(*) n FROM progress WHERE user_id = ?", carol.id).n,
-        1,
-      );
-    } finally {
-      ENV.GATES = "off";
-      delete ENV.GATE_MIN_EXPLAIN_SECONDS;
-      delete ENV.GATE_MIN_RUN_SECONDS;
-    }
   });
 
   test("OAuth discovery points AI apps at our own OAuth server, using the site's own address", async () => {

@@ -82,10 +82,7 @@
       "deep": [
         {
           "h": "A chat that sounds smart",
-          "p": "You may have used an AI chat that sounded very smart, but could not do your real task. That is the problem this course starts with.",
-          "src": [
-            "Have you ever used an AI chat that sounded very smart, but could not actually do your task?"
-          ]
+          "p": "You may have used an AI chat that sounded very smart, but could not do your real task. That is the problem this course starts with."
         },
         {
           "h": "The Downloads example",
@@ -127,10 +124,7 @@
       "deep": [
         {
           "h": "Too much, too fast",
-          "p": "It is fast and very sure of itself.",
-          "src": [
-            "It is fast and very sure of itself. And it deletes a folder of tax papers, because nobody told it to stop and ask first."
-          ]
+          "p": "It is fast and very sure of itself."
         },
         {
           "h": "Two problems, one model",
@@ -220,10 +214,10 @@
         "Agent"
       ],
       "src": "The harness lets it act, remember, and stay safe",
-      "d": "Everything built around the model to make that work is called the harness. The model thinks. The harness lets it act, remember, and stay safe. In this course, we build the harness.",
+      "d": "Everything built around the model to make that work is called the harness. The model thinks. The harness lets it act, remember, and stay safe. In this course, we study the harness.",
       "dsrc": [
         "Everything built around the model to make that work is called the harness.",
-        "The model thinks. The harness lets it act, remember, and stay safe. In this course, we build the harness."
+        "The model thinks. The harness lets it act, remember, and stay safe. In this course, we study the harness."
       ],
       "deep": [
         {
@@ -237,7 +231,7 @@
           "h": "Who does what",
           "p": "The model thinks.",
           "src": [
-            "The model thinks. The harness lets it act, remember, and stay safe. In this course, we build the harness."
+            "The model thinks. The harness lets it act, remember, and stay safe. In this course, we study the harness."
           ]
         }
       ]
@@ -278,36 +272,6 @@
           "p": "The agent acts, looks at the result, and acts again. It keeps going until the job is done.",
           "src": [
             "It does this in a loop until the job is done"
-          ]
-        },
-        {
-          "h": "What you will build",
-          "p": "At the end you have your own agent, for the job you care about. It can run for other people without you watching. It grows in six stages.",
-          "li": [
-            "The core: the model, the loop and good tools",
-            "Connect to other programs with MCP",
-            "Control what it knows: context, prompts and memory",
-            "Work as a team with helper agents",
-            "Make it safe and tested",
-            "Make it smarter and ready: skills, hooks, self-checking, streaming and production"
-          ],
-          "ordered": true,
-          "src": [
-            "At the end you have your own agent, for the job YOU care about, that can run for other people without you watching.",
-            "the model, the loop and good tools",
-            "Connect to other programs",
-            "context, prompts and memory",
-            "helper agents",
-            "safety and evaluation",
-            "skills, hooks, self-checking, streaming and production"
-          ]
-        },
-        {
-          "h": "How each lesson works",
-          "p": "Every lesson adds one ability to your agent. Your job is to be curious, guess before you run things, and say what you want next. When you finish a lesson, your progress is saved and the next one opens.",
-          "src": [
-            "Every lesson adds one ability to your agent.",
-            "Your job is to be curious, guess before you run things, and say what you want next."
           ]
         }
       ]
@@ -357,27 +321,6 @@
             "A basic agent can be built in an afternoon.",
             "The rare skill is building an agent that is reliable, safe and tested."
           ]
-        },
-        {
-          "h": "Who this course is for",
-          "p": "This course is for developers, and for anyone who has a job they wish an AI agent could do for them.",
-          "li": [
-            "We build your agent together, step by step.",
-            "I build each part and explain why it is there. You run it and tell me what you see.",
-            "You need Python, a basic laptop, a free key from NVIDIA, and some curiosity.",
-            "It is not for training a model from scratch."
-          ],
-          "src": [
-            "This course is for developers, and for anyone who has a job they wish an AI agent could do for them.",
-            "We build your agent together, step by step.",
-            "It is not for training or fine-tuning a model from scratch."
-          ]
-        },
-        {
-          "h": "Before you build anything: the key and the question",
-          "p": "Two small things decide how well your first agent goes. The first is the key. Most model services give you an API key, and it works like a password: whoever holds it can spend your allowance. So a key never goes into your code or a public repository. It lives in a file named .env that stays on your own computer, and your program reads it when it starts.",
-          "code": "# .env  (never share this file, never commit it)\nAPI_KEY=your-secret-key-here\n\n# in your program\nimport os\nkey = os.environ[\"API_KEY\"]   # the code holds no secret",
-          "after": "The second thing is the question: what agent do you want to build? A clear answer such as \"an agent that reads my invoices and lists the ones that are late\" is worth more than any setting. It tells you which tools it needs, what it may touch, and how you will know it works. It also helps to check your setup with a small script that only looks at your computer and calls nothing. It costs nothing and finds missing keys and wrong versions before they confuse you."
         }
       ]
     }
@@ -444,16 +387,6 @@
       "w": "Harness",
       "d": "Everything built around the model so it can act, remember and stay safe. This course builds it.",
       "src": "The harness lets it act, remember, and stay safe."
-    },
-    {
-      "w": "API key",
-      "d": "A free key from NVIDIA. It is a secret password, so it lives in a .env file that git leaves out and never goes into code.",
-      "src": "so it never leaves your computer by mistake, and it never goes into code"
-    },
-    {
-      "w": "Virtual environment",
-      "d": "A private place for this project's packages, switched on before you install anything.",
-      "src": "a private place for this project's packages (a virtual environment)"
     }
   ]
 }

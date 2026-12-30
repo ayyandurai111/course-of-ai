@@ -29,7 +29,7 @@ export default function Login() {
         <AuthForm />
         <ul className="login-points">
           <li>Updates are included.</li>
-          <li>Lesson code runs on your own computer.</li>
+          <li>Learn with your AI app or with visual lessons.</li>
           <li>Join once. Keep learning as AI evolves.</li>
         </ul>
       </div>

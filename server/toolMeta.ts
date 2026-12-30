@@ -25,18 +25,9 @@ const overwrite = (title: string) => meta(title, false, true);
 
 export const DEVELOPER_TOOLS: Record<string, ToolMeta> = {
   my_courses: read("My courses"),
-  set_dream_agent: overwrite("Save project goal"),
   roadmap: read("Course roadmap"),
   open_lesson: write("Open lesson"),
-  get_code: write("Get lesson code"),
-  check_project: read("Check project files"),
-  ask_question: write("Get understanding question"),
-  check_answer: write("Record answer"),
-  check_run: write("Record run result"),
-  mark_done: write("Mark lesson done"),
-  unlock_code: write("Unlock lesson code"),
-  more_code: read("Next part of lesson code"),
-  ship_and_next: overwrite("Finish lesson and continue"),
+  next_stage: write("Next lesson stage"),
 };
 
 export const PRO_TOOLS: Record<string, ToolMeta> = {

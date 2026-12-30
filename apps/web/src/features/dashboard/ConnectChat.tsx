@@ -11,14 +11,18 @@ type App = "chatgpt" | "claude";
 
 // Connecting from an ordinary chat app, for the categories that have no code. Menu names are the apps' own and
 // they change now and then, so check them when an app updates.
-export default function ConnectChat({ category }: { category: ChatCategory }) {
-  const [app, setApp] = useState<App>("chatgpt");
+export default function ConnectChat({
+  category,
+}: {
+  category: ChatCategory | "developer";
+}) {
+  const [app, setApp] = useState<App>("claude");
   const url = mcpUrlFor(category);
   return (
     <>
       <p>
-        No code and nothing to install. Add this address to ChatGPT or Claude,
-        sign in with this same account and click <strong>Allow</strong>.
+        Recommended: Claude or ChatGPT. Add this address, sign in with this same
+        account and click <strong>Allow</strong>.
       </p>
       <CopyBox text={url} />
       <div className="tabs app-tabs" role="tablist" aria-label="Your AI app">
@@ -58,7 +62,8 @@ export default function ConnectChat({ category }: { category: ChatCategory }) {
             </li>
           </ol>
           <p className="muted small">
-            ChatGPT needs a paid plan to add your own connection.
+            ChatGPT needs a paid plan to add your own connection, and some plans
+            cannot save progress. If yours does not, use Claude.
           </p>
         </>
       ) : (

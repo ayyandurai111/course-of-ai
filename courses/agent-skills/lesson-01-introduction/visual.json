@@ -1,11 +1,11 @@
 {
  "t": "A skill in one picture",
  "sub": "A folder that teaches an agent your way of doing a job.",
- "min": 5,
+ "min": 12,
  "learn": [
   "What a skill is, in plain words",
-  "Why the agent starts small and loads detail later",
-  "What a skill is not"
+  "What the agent reads at the start",
+  "Why instructions stay out of the description"
  ],
  "ml": [
   "Skills seen",
@@ -92,11 +92,10 @@
     "None",
     "None"
    ],
-   "src": "They ask an AI agent to summarise each meeting.",
+   "src": "A team asks an AI agent to summarise its weekly meeting.",
    "d": "A team writes meeting notes every week. They ask an AI agent to summarise each meeting.",
    "dsrc": [
-    "A team writes meeting notes every week.",
-    "They ask an AI agent to summarise each meeting."
+    "A team asks an AI agent to summarise its weekly meeting."
    ],
    "deep": [
     {
@@ -112,17 +111,11 @@
       "You will forget a rule on a busy day.",
       "Two teammates will type two different versions of the same rule.",
       "A long page of rules, pasted into every request, uses up the agent's working space before the real job even starts."
-     ],
-     "src": [
-      "a page for every job would fill the agent's memory, so the team puts each page in its own small folder, and the agent opens a folder only when the job calls for it."
      ]
     },
     {
      "h": "What the invented owner teaches",
-     "p": "When an agent does not know a rule, it guesses. A single line such as 'Never name an owner unless the notes name one' removes the guess. This is why good instructions do not only say what to do. They also name the mistakes to avoid.",
-     "src": [
-      "the steps to follow, the format they like, and the mistakes to avoid."
-     ]
+     "p": "When an agent does not know a rule, it guesses. A single line such as 'Never name an owner unless the notes name one' removes the guess. This is why good instructions do not only say what to do. They also name the mistakes to avoid."
     }
    ]
   },
@@ -170,17 +163,7 @@
     },
     {
      "h": "Why starting small matters",
-     "p": "An agent can only keep so much in view at one time. Every word that is loaded takes some of that room and some of the agent's attention. If ten skills each loaded a long page at the start, the agent would read ten long pages before it even looked at your question. Short labels let you keep many skills ready at almost no cost.",
-     "src": [
-      "so you can have many skills without a huge prompt."
-     ]
-    },
-    {
-     "h": "The idea in one line",
-     "p": "A skill has two sizes: a very small label that is always visible, and a full set of instructions that is read only when needed. Everything else in this course builds on that split.",
-     "src": [
-      "The long instructions are not read until the job arrives."
-     ]
+     "p": "An agent can only keep so much in view at one time. Every word that is loaded takes some of that room and some of the agent's attention. If ten skills each loaded a long page at the start, the agent would read ten long pages before it even looked at your question. Short labels let you keep many skills ready at almost no cost."
     }
    ]
   },
@@ -208,10 +191,10 @@
     "One",
     "None"
    ],
-   "src": "When a request matches one, the agent loads the full instructions and follows them.",
+   "src": "the agent loads the full instructions and follows them",
    "d": "When a request matches one skill, the agent loads its full instructions and follows them.",
    "dsrc": [
-    "When a request matches one, the agent loads the full instructions and follows them."
+    "the agent loads the full instructions and follows them"
    ],
    "deep": [
     {
@@ -229,15 +212,8 @@
      ]
     },
     {
-     "h": "What happens when nothing matches",
-     "p": "Then the agent simply answers in its normal way. A skill that does not match costs almost nothing, because only its small label was ever read. This is also why the description matters so much. It is the only thing the agent uses to decide. The next lessons come back to this again and again."
-    },
-    {
      "h": "A skill can hold more than text",
-     "p": "Next to the main file, a skill can hold extra files and small programs. The agent uses them only when the instructions say so. A long style guide, a template, or a program that adds up numbers can all live in the same folder.",
-     "src": [
-      "A skill can also hold extra files and small programs for the agent to use."
-     ]
+     "p": "Next to the main file, a skill can hold extra files and small programs. The agent uses them only when the instructions say so. A long style guide, a template, or a program that adds up numbers can all live in the same folder."
     }
    ]
   },
@@ -265,10 +241,10 @@
     "One",
     "Done"
    ],
-   "src": "A skill is a note for a new coworker, written so a machine can find it and follow it.",
+   "src": "the steps, the format and the mistakes to avoid",
    "d": "A skill is a note for a new coworker, written so a machine can find it and follow it.",
    "dsrc": [
-    "A skill is a note for a new coworker, written so a machine can find it and follow it."
+    "the steps, the format and the mistakes to avoid"
    ],
    "deep": [
     {
@@ -279,9 +255,6 @@
       "The steps, in order.",
       "The format you like.",
       "The mistakes to avoid."
-     ],
-     "src": [
-      "the steps to follow, the format they like, and the mistakes to avoid."
      ]
     },
     {
@@ -290,17 +263,11 @@
       "A tool does something in the world, such as sending an email. It is an action.",
       "A skill is knowledge and a way of working. Its main job is to teach.",
       "A skill can use tools, and it can include small scripts. It is still not a tool."
-     ],
-     "src": [
-      "A tool is an action. A skill is knowledge and a way of working."
      ]
     },
     {
      "h": "When not to make a skill",
-     "p": "If you will use the instructions only once, just type them. A skill takes effort to write, name and keep. It pays back only when the same job comes back again and again.",
-     "src": [
-      "Skills are for jobs that come back."
-     ]
+     "p": "If you will use the instructions only once, just type them. A skill takes effort to write, name and keep. It pays back only when the same job comes back again and again."
     }
    ]
   },
@@ -325,10 +292,10 @@
     "One",
     "Done"
    ],
-   "src": "Now the agent does the job the same way every time.",
+   "src": "The team writes one page",
    "d": "The team writes one page of steps, a format and mistakes to avoid. Now the agent does the job the same way every time.",
    "dsrc": [
-    "Now the agent does the job the same way every time."
+    "The team writes one page"
    ],
    "deep": [
     {
@@ -338,45 +305,11 @@
       "It loads detail only when it needs it.",
       "You write it once and use it many times.",
       "The format is simple text, so it is easy to read, share and fix."
-     ],
-     "src": [
-      "The agent loads detail only when it needs it."
      ]
     },
     {
      "h": "A file you can share, fix and keep",
-     "p": "Because a skill is plain text in a folder, you can read it, improve it after a mistake, and give a copy to a teammate. One fix helps every later run. Your way of working stops living in one person's head.",
-     "src": [
-      "Your way of working becomes a file you can share, fix and keep."
-     ]
-    },
-    {
-     "h": "A skill can travel, with care",
-     "p": "At the time of writing, several agent tools read skills in the same shared format, so one skill can work in more than one place. The travel is not perfect. Some agents can do less than others, so a later lesson shows where a skill travels well and where it does not.",
-     "src": [
-      "several agent tools read skills in this shared format, so a skill can travel."
-     ]
-    },
-    {
-     "h": "Who this course is for, and what you do",
-     "p": "It is for anyone who wants an AI agent to do a job their way, and for developers who build agents. You do not train any model. You write instructions, and you test them.",
-     "src": [
-      "You do not train any model."
-     ]
-    },
-    {
-     "h": "What you will build, in eight small steps",
-     "li": [
-      "What a skill is, and the job you want to teach.",
-      "The anatomy of a skill: the file, its rules, and a checker.",
-      "Descriptions that trigger: how the agent decides to use a skill, and how to test it.",
-      "Writing the instructions: steps, a format, and the mistakes to warn about.",
-      "Loading in layers: three levels of loading, and how a skill can run a program.",
-      "One skill on different models: see where they differ.",
-      "Portability: make a skill work in agents that can do less.",
-      "Trust and sharing: check a skill you did not write, share yours, and finish a small toolkit."
-     ],
-     "after": "At the end you have your own skill, tested, checked and ready to share, and a small toolkit that does the checking."
+     "p": "Because a skill is plain text in a folder, you can read it, improve it after a mistake, and give a copy to a teammate. One fix helps every later run. Your way of working stops living in one person's head."
     }
    ]
   }
@@ -393,24 +326,24 @@
    "why": "The agent sees the name and description of every skill at the start."
   },
   {
-   "q": "Which is a good use for a skill?",
+   "q": "Where do the long instructions belong?",
    "o": [
-    "A job that comes back again and again",
-    "A request you will make once",
-    "A secret key"
+    "In the body",
+    "In the description",
+    "In the name"
    ],
    "ok": 0,
-   "why": "Skills are for jobs that come back. A one-off request can just be typed."
+   "why": "The name and description are read for every request, so they stay small."
   },
   {
-   "q": "What is a skill mainly for?",
+   "q": "When does the agent load the full instructions?",
    "o": [
-    "Doing actions in the world",
-    "Teaching knowledge and a way of working",
-    "Storing passwords"
+    "When a request matches the skill",
+    "At every start",
+    "Never"
    ],
-   "ok": 1,
-   "why": "A tool is an action. A skill is knowledge and a way of working."
+   "ok": 0,
+   "why": "The body waits until a request matches."
   }
  ],
  "terms": [
@@ -430,14 +363,9 @@
    "src": "The agent sees the name and description of every skill at the start."
   },
   {
-   "w": "Tool",
-   "d": "An action in the world, such as sending an email. A skill is not a tool: a skill teaches a way of working.",
-   "src": "A tool is an action."
-  },
-  {
    "w": "Agent",
    "d": "An AI that does a job for you, and that can load a skill when a request matches it.",
-   "src": "When a request matches one, the agent loads the full instructions and follows them."
+   "src": "A team asks an AI agent to summarise its weekly meeting."
   }
  ]
 }

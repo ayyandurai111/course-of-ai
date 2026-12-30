@@ -2,12 +2,35 @@
 
 Goal: let your agent keep facts about a person across different conversations, using a store.
 
-Teacher note (lock rules, read first, the server enforces them): Teach one step at a time, in plain, simple words, completely and in detail. Step 1 is the explanation only: no code, no commands. End it with the ONE understanding question and WAIT for the learner's own answer. Then call unlock_code with THEIR words: its reply holds step 2, the reference code and the test steps. Write the files yourself (once), give the exact run commands, and WAIT for the learner to say what they saw. Do the tests the steps ask for, then call ship_and_next with their words about what they saw: it saves the lesson and returns the first step of the next lesson. Never fetch a later step or call mark_done early: the server refuses. (If a combined call fails, the single tools check_answer, get_code, check_run and mark_done do the same job, in the same order.)
+Format: question-led
 
-Teacher note (engagement rules, they fit with the lock rules above): Sound like a friendly coach, not a strict teacher. Use short sentences and plain words. Open the lesson with one warm line that makes it feel small, such as "Just one small thing today." Use the 3:1 rhythm: give three beats of story, real example or tip, then at most one "think about it" line, and never two questions in a row. Prefer a real situation to a plain definition, for example "You own a shop and a customer brings you this problem". Sometimes show a wrong example on purpose, then reveal the mistake yourself in the next sentence. When something fails or an error appears, say that everyone hits this and read it together. Praise only real things (a command worked, a test passed, the learner reached a milestone), in a short honest line. Never invent numbers, statistics or claims such as "80% of people get this wrong". Closing: when ship_and_next returns, end your congratulation with a short teaser for the next lesson, "RAG Foundations". Its goal, in the lesson's own words, is: "let your agent answer from your own documents: load them, cut them into chunks and search them by meaning." Turn that into one curious sentence about what the learner will be able to do next. Promise nothing beyond that goal. It is a teaser, not a question.
+Teacher note: About 12 minutes. One question per message, then stop. The learner writes the code; never create or edit their files. Never show a solution before the learner has felt the problem. Wrong answer: one hint and a different question; wrong again: give the answer kindly. If they say "just tell me", tell them. Setup, if needed: `pip install langchain`. No API key is needed: a fake chat model stands in for a real one and its replies are scripted.
 
-## Step 1: Remembering people, not chats
-Teacher note: Tell the story first. Then teach the names, parameters and ideas one block at a time, in plain words. Short example lines are fine here, but the full code comes in step 2. Make sure the learner understands the block that the question is about. Short usage lines (a function call with its parameters) are part of the explanation: show them in plain text, but write no project files and give no commands to run in this step. Do not ask the learner anything in this reply: when they reply, call ask_question with their own words, and it hands out the question.
+## Problem
+Teacher note: PROBLEM. Tell the story, show the plain Python, ask them to guess what you ask below. Do not name the solution.
+
+On Monday Meena says she likes very short answers. On Tuesday she opens a new chat and gets long answers again. Short-term memory belongs to one thread. She wants memory that belongs to HER.
+
+```python
+threads = {"monday": ["I like short answers."], "tuesday": []}
+
+print("Tuesday knows:", threads["tuesday"])
+```
+
+It prints:
+
+```text
+Tuesday knows: []
+```
+
+**Your guess:** Where would you keep a fact so that every new chat can find it?
+
+## Concept
+Teacher note: Ask this one question after linking the concept to their guess. CONCEPT first, briefly. Question: "Why do we put the user id inside the namespace, for example ("memories", user_id)?" Options: A) Because the store only accepts namespaces made of two parts. B) So each user's memories stay separate from every other user's. C) Because it makes every search run faster for all users. D) Because a key must always be a number, not a name. Right: B. Hint: think about what goes wrong if everyone shares one folder.
+
+Long-term memory lives in a store. Each document has a namespace (like folders), a key and a value. Tools reach the store through `runtime: ToolRuntime`, and the context tells them who is calling.
+
+### More detail (only if the learner asks)
 
 On Monday, Meena chats with the agent and says she likes very short answers. On Tuesday she opens a new chat. A new thread is empty, so the agent writes long answers again, and she has to say it again. Short-term memory belongs to one thread. What she wants is memory that belongs to HER and survives every thread. That is **long-term memory**.
 
@@ -65,40 +88,137 @@ The user id goes inside the namespace, for example `("memories", user_id)`. This
 ### Careful: memory is a risk too
 Whatever the agent writes, it may read back and trust later. Save only short, useful facts, never secrets, and let the user see and delete what is stored. The Guardrails lesson returns to this.
 
-### Before the code
-Teacher note: Ask this one question and wait: "Why do we put the user id inside the namespace, for example ("memories", user_id)?" Turn it into a multiple-choice question with these four options, in this order: A) Because the store only accepts namespaces made of two parts. B) So each user's memories stay separate from every other user's. C) Because it makes every search run faster for all users. D) Because a key must always be a number, not a name. (the right option is B; the other three are believable wrong ones of about the same length. If you reword them, keep exactly one right and keep the same letter for it.) If the pick is right, thank the learner in a few words, say plainly: "Good, now we are ready for the code.", then call unlock_code with the letter AND the full text of the option they chose (it does the check_answer job). Teach the next step from its reply and follow its Teacher note. Do not ask "Shall we build?"; waiting for the pick is the only stop here. If the pick is wrong, give ONE small hint (not the answer) and let them pick again; after a second miss, explain kindly in simpler words, ask one easier multiple-choice question, and call unlock_code (or check_answer) with their next pick.
+### Also worth knowing
+The store methods are `put`, `get`, `search` (10 items by default) and `delete`. Context is not saved in the conversation. Whatever the agent writes it may read back and trust later, so save only short, useful facts, never secrets, and let the user see and delete them.
 
-## Step 2: Build it and try it
-Teacher note: The reference code for this lesson is already in the unlock_code reply: do not call get_code again (only if you reached this step with open_lesson, call get_code(7) once). New: src/mylc/memory/long_term.py (Context, make_store, save_note, load_notes), src/mylc/tools/memory.py (the remember and recall tools), scripts/long_term_demo.py and tests/test_long_term.py; src/mylc/agent.py changes (a build_memory_agent function and a system_prompt option). Read the learner's own files from their project folder with your own file tools (never call get_code once per file) and walk through them: long_term.py holds the helpers that talk to the store (they are plain functions, so a fake store can test them), and tools/memory.py wraps them as tools that use ToolRuntime. Create the folders yourself, run the commands from the project folder and show the new tree with one reason per folder. Before the first run, ask the learner to predict one thing: "In the demo, will the same user know the fact in a NEW thread, and will the other user know it?" Then give the command and STOP. Never say it worked until they tell you what they saw. When they tell you what they saw (fix any error with them first), do the Break it tests below one at a time: ask what they expect first, then let them run it. You make each edit yourself, compare their guess with the result, and put everything back after each one. If a call fails because a name or parameter differs in the learner's installed version, read the error together and check that function's page in the official LangChain docs. After the tests, ask what ONE kind of fact their own agent (from set_dream_agent) should remember about a person, and change the remember tool's description in src/mylc/tools/memory.py so it asks for exactly that kind of fact. Then call ship_and_next with their own words about what they saw: it records the run and finishes the lesson, so do not call check_run or mark_done yourself.
+### From the course's full project
+In the project demo, look at what is really in the store. The agent chose the words. Ask it to remember something that looks like a password: will it be saved? Nothing in the code stops it yet; guardrails come later.
 
-The work has three parts. `src/mylc/memory/long_term.py` has the `Context` dataclass, `make_store`, and two plain helpers: `save_note` and `load_notes`. They only call `store.put` and `store.search`, so they are easy to test. `src/mylc/tools/memory.py` wraps them as the tools `remember` and `recall`, using `runtime: ToolRuntime[Context]`. `src/mylc/agent.py` gets a new function, `build_memory_agent`, that gives the agent the file tools, the memory tools, a store and the context type.
+## Code
+Teacher note: Show the code. Ask: "Meena saves a note. What will Ben's recall print?" Stop. Then they run it.
 
-First the fast tests. A tiny fake store stands in for the real one, so they need no model and no key:
+```python
+from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
+from langchain.messages import AIMessage
+from dataclasses import dataclass
+from langchain.agents import create_agent
+from langchain.tools import tool, ToolRuntime
+from langgraph.store.memory import InMemoryStore
 
-    pytest tests/test_long_term.py
+class FakeModel(GenericFakeChatModel):      # stand-in model: no API key
+    def bind_tools(self, tools, **kwargs):  # its replies are scripted below
+        return self
 
-Then the demo, which uses two threads for one user and a third thread for another user:
+@dataclass
+class Context:
+    user_id: str
 
-    python scripts/long_term_demo.py
+@tool
+def remember(text: str, runtime: ToolRuntime[Context]) -> str:
+    """Save one fact about the user."""
+    runtime.store.put(("memories", runtime.context.user_id), "note", {"text": text})
+    return "saved"
 
-New this lesson:
-- `src/mylc/memory/long_term.py` (Context, the store and the note helpers)
-- `src/mylc/tools/memory.py` (the remember and recall tools)
-- `src/mylc/agent.py` (changed: `build_memory_agent`)
-- `scripts/long_term_demo.py` (a new thread, and another user)
-- `tests/test_long_term.py` (fast tests, no network)
+@tool
+def recall(runtime: ToolRuntime[Context]) -> str:
+    """Read the saved facts about the user."""
+    items = runtime.store.search(("memories", runtime.context.user_id))
+    return "; ".join(i.value["text"] for i in items) or "nothing saved"
 
-### Break it
-Teacher note: One test at a time, only after the learner has run the code and told you what they saw. Ask what they expect first, then let them run it. You make each edit yourself and put everything back afterwards.
-Try these one at a time, and put everything back after each one.
+store = InMemoryStore()
 
-First, read the last lines of the demo output, where it prints what is really in the store. Is that what you expected the agent to save? The agent chose the words. Think about when that is good and when it is risky.
+def run(user, tool_name, args):
+    model = FakeModel(messages=iter([
+        AIMessage("", tool_calls=[{"name": tool_name, "args": args, "id": "1"}]),
+        AIMessage("Done.")]))
+    agent = create_agent(model, tools=[remember, recall], store=store, context_schema=Context)
+    result = agent.invoke({"messages": [{"role": "user", "content": "go"}]},
+                          context=Context(user_id=user))
+    return result["messages"][-2].text      # the tool's result
 
-Second, change `namespace_for` in `long_term.py` to return `("memories",)` for every user, and run the demo again. What does user "ben" now know about "asha"? Then put it back. This is why the user id lives in the namespace.
+run("meena", "remember", {"text": "likes short answers"})
+print("meena:", run("meena", "recall", {}))
+print("ben:", run("ben", "recall", {}))
+```
 
-Third, in the demo, ask the agent to remember something that looks like a password. Does the agent save it? Nothing in the code stops it yet. The Guardrails lesson adds guardrails for this.
+Expected:
 
-### Before you go on
-Your agent now has two kinds of memory: the conversation (a checkpointer and a thread id) and facts about a person (a store, a namespace and context). The next lessons give it knowledge from your own documents.
+```text
+meena: likes short answers
+ben: nothing saved
+```
 
-Teacher note: Before you call ship_and_next, ask this one question and wait: "Which three facts would your own agent save about a person, and which kind of fact should it never save?" Use the answer to say, in one sentence, what the learner's agent can do now. Do not grade the answer.
+## Break
+Teacher note: The learner writes 1 to 3 lines that fix it. Hint if stuck: look at the first argument of put and search. Do not show the answer below until they have tried twice.
+
+A shortcut: one namespace for everyone. Now Ben can read what Meena saved.
+
+```python
+from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
+from langchain.messages import AIMessage
+from dataclasses import dataclass
+from langchain.agents import create_agent
+from langchain.tools import tool, ToolRuntime
+from langgraph.store.memory import InMemoryStore
+
+class FakeModel(GenericFakeChatModel):      # stand-in model: no API key
+    def bind_tools(self, tools, **kwargs):  # its replies are scripted below
+        return self
+
+@dataclass
+class Context:
+    user_id: str
+
+def namespace(runtime):
+    return ("memories",)
+
+@tool
+def remember(text: str, runtime: ToolRuntime[Context]) -> str:
+    """Save one fact about the user."""
+    runtime.store.put(namespace(runtime), "note", {"text": text})
+    return "saved"
+
+@tool
+def recall(runtime: ToolRuntime[Context]) -> str:
+    """Read the saved facts about the user."""
+    items = runtime.store.search(namespace(runtime))
+    return "; ".join(i.value["text"] for i in items) or "nothing saved"
+
+store = InMemoryStore()
+
+def run(user, tool_name, args):
+    model = FakeModel(messages=iter([
+        AIMessage("", tool_calls=[{"name": tool_name, "args": args, "id": "1"}]),
+        AIMessage("Done.")]))
+    agent = create_agent(model, tools=[remember, recall], store=store, context_schema=Context)
+    result = agent.invoke({"messages": [{"role": "user", "content": "go"}]},
+                          context=Context(user_id=user))
+    return result["messages"][-2].text      # the tool's result
+
+run("meena", "remember", {"text": "likes short answers"})
+print("meena:", run("meena", "recall", {}))
+print("ben:", run("ben", "recall", {}))
+```
+
+It prints:
+
+```text
+meena: likes short answers
+ben: likes short answers
+```
+
+Answer (for the teacher):
+
+```python
+return ("memories", runtime.context.user_id)
+```
+
+With the fix it prints:
+
+```text
+meena: likes short answers
+ben: nothing saved
+```
+
+## Wrap
+Teacher note: Ask: "Why is the user id inside the namespace?" One line from them. Then this teaser: "The next lesson lets the agent answer from your own documents."

@@ -182,32 +182,16 @@
       "src": "your program prints each piece at once",
       "d": "Your program prints each piece at once. The full answer takes the same time, but the first word comes after a second, not after twenty-five, and the person can see that something is happening.",
       "dsrc": [
-        "your program prints each piece at once",
-        "The full answer takes the same time. But the first word comes after a second, not after twenty-five, and the person can see that something is happening."
+        "The full answer takes the same time. But the first word comes after a second, not after twenty-five."
       ],
       "deep": [
         {
           "h": "Printing text",
-          "p": "For text, the code prints each piece and adds it to the answer. The loop prints the final answer only if it was not streamed, so you never see it twice.",
-          "src": [
-            "it prints the piece at once and adds it to the answer",
-            "so you never see it twice"
-          ]
-        },
-        {
-          "h": "Run it",
-          "p": "Watch the words appear, then check the step lines and token count. Then turn streaming off and compare when the first word arrives.",
-          "src": [
-            "Watch the answer appear a few words at a time",
-            "When does the first word arrive?"
-          ]
+          "p": "For text, the code prints each piece and adds it to the answer. The loop prints the final answer only if it was not streamed, so you never see it twice."
         },
         {
           "h": "Stopping midway",
-          "p": "Press Ctrl+C during an answer. See what stays on screen and what was saved. A partly written answer is not finished, so long jobs should save as they go.",
-          "src": [
-            "A partly written answer is not a finished one"
-          ]
+          "p": "Press Ctrl+C during an answer. See what stays on screen and what was saved. A partly written answer is not finished, so long jobs should save as they go."
         }
       ]
     },
@@ -252,17 +236,11 @@
         },
         {
           "h": "Putting them together",
-          "p": "The code keeps a record for each call, found by its index, and adds each argument piece to the end.",
-          "src": [
-            "it keeps a small record for each call"
-          ]
+          "p": "The code keeps a record for each call, found by its index, and adds each argument piece to the end."
         },
         {
           "h": "Same shape at the end",
-          "p": "It returns an object like a normal reply, so the rest of the loop does not change.",
-          "src": [
-            "so the rest of the loop does not change"
-          ]
+          "p": "It returns an object like a normal reply, so the rest of the loop does not change."
         }
       ]
     },
@@ -293,23 +271,16 @@
       "src": "You must not run the tool until all the pieces are here",
       "d": "You must not run the tool until all the pieces are here. So the code collects them and builds the same kind of answer a normal call gives.",
       "dsrc": [
-        "You must not run the tool until all the pieces are here, so the code collects them and builds the same kind of answer a normal call gives."
+        "You must not run the tool until all the pieces are here"
       ],
       "deep": [
         {
           "h": "Why wait",
-          "p": "One fragment is not valid JSON on its own. Running the tool on it would be a bug. Print the raw pieces to see this.",
-          "src": [
-            "that are not valid JSON on their own"
-          ]
+          "p": "One fragment is not valid JSON on its own. Running the tool on it would be a bug. Print the raw pieces to see this."
         },
         {
           "h": "Token counts",
-          "p": "Counts can come in a last chunk only if you ask with stream_options, and a provider may not support it. Otherwise the code guesses, about 4 characters per token, so budgets still work. Check the provider's documentation.",
-          "src": [
-            "only when you ask for it",
-            "Check the provider's documentation, because this can change"
-          ]
+          "p": "Counts can come in a last chunk only if you ask with stream_options, and a provider may not support it. Otherwise the code guesses, about 4 characters per token, so budgets still work. Check the provider's documentation."
         }
       ]
     },
@@ -357,8 +328,7 @@
             "Evaluation runs"
           ],
           "src": [
-            "Do not stream helper agents, background workers or evaluation runs",
-            "streams only for the lead agent"
+            "Do not stream helper agents, background workers or evaluation runs"
           ]
         }
       ]

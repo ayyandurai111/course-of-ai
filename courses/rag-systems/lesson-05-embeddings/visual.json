@@ -250,13 +250,6 @@
           ]
         },
         {
-          "h": "Measure it",
-          "p": "You see the vector length and the sentences from highest to lowest score. Is the top one what you guessed?",
-          "src": [
-            "You see the vector length and the sentences from highest to lowest score."
-          ]
-        },
-        {
           "h": "What embeddings are not",
           "li": [
             "They do not understand like a person.",
@@ -269,18 +262,6 @@
             "so they can miss exact things such as codes, names and numbers",
             "because the topic is the same",
             "scores from one model cannot be compared with scores from another model."
-          ]
-        },
-        {
-          "h": "Break it",
-          "li": [
-            "Ask the question in another language.",
-            "Use a question with one rare word.",
-            "Swap passage and query and compare the scores."
-          ],
-          "src": [
-            "Ask the question in another language.",
-            "Use a question with one rare word."
           ]
         }
       ]

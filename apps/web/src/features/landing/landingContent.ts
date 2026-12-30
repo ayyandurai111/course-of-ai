@@ -7,16 +7,16 @@ export const FEATURES = [
     text: "It learns your goal and level, explains in plain words, goes at your speed, and answers every question at any hour. Ask in your own language too.",
   },
   {
-    title: "Your project, step by step",
-    text: "Choose the agent you want to build. Each lesson adds one working piece, so you finish with your own project.",
+    title: "You think first",
+    text: "Each lesson starts with a real problem. You guess first, then see the solution and try it yourself.",
   },
   {
-    title: "Real code on your computer",
-    text: "You run it, break it, fix it. The teacher writes the code and explains every part, so you learn what happens and why.",
+    title: "Practice in every lesson",
+    text: "AI engineers run short code and fix it. Founders practise real work tasks. ML learners work the maths.",
   },
   {
     title: "Lives inside the AI app you use",
-    text: "Connect Claude, Cursor or any app that supports MCP in one click. No keys to copy, nothing new to learn.",
+    text: "Claude and ChatGPT are recommended, and other apps that support MCP also work. No keys to copy.",
   },
   {
     title: "Remembers where you stopped",
@@ -31,9 +31,9 @@ export const FEATURES = [
 export const COMPARE: [string, string, string][] = [
   ["Pace", "Fixed for everyone", "Set by you"],
   ["Questions", "Wait for a forum reply", "Answered right away"],
-  ["Practice", "Watch or read", "Run real code"],
+  ["Practice", "Watch or read", "Guess, try and fix"],
   ["Stays current", "Out of date within months", "Updated as AI changes"],
-  ["You finish with", "Notes and a certificate", "Your own working project"],
+  ["You finish with", "Notes and a certificate", "Practice you did yourself"],
 ];
 
 // The stages AI has moved through so far. Shown for the whole course, never lesson by lesson.
@@ -53,22 +53,30 @@ export const ERAS = [
 ];
 
 export const GOOD_FIT = [
-  "You learn best by building something of your own.",
+  "You learn best by trying things yourself.",
   "You want a teacher that goes at your pace, in your language.",
   "You want to keep up as AI changes.",
 ];
 export const NOT_IDEAL = [
-  "You only want to watch videos or read.",
+  "You want an AI to do the work for you.",
   "You want a fixed syllabus that never changes.",
-  "You cannot connect an AI app that supports MCP.",
+  "You want a certificate at the end.",
 ];
 export const YOU_NEED = [
   "A free account here.",
-  "An AI app that supports MCP, such as Claude or Cursor.",
-  "Python 3 on your computer (the first lesson checks this for you).",
+  "Claude or ChatGPT (recommended) for AI teaching. Visual lessons need no AI app.",
+  "For AI Engineer code: Python 3 on your computer.",
 ];
 
 export const FAQ: [string, string][] = [
+  [
+    "Do I need an AI app?",
+    "Only for AI teaching. You can also learn with the visual lessons on this website, alone or in group study.",
+  ],
+  [
+    "Can I share my plan?",
+    "A plan with more than one seat can be shared: the buyer adds people by email, and they can study together. The price page shows the seats of each plan.",
+  ],
   [
     "Do I pay again when a course changes?",
     "No. Updates to a course in your plan are included for as long as your plan lasts. One subscription plan opens many courses.",

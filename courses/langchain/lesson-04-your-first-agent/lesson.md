@@ -2,12 +2,44 @@
 
 Goal: build an agent with create_agent and watch it run the loop you did by hand.
 
-Teacher note (lock rules, read first, the server enforces them): Teach one step at a time, in plain, simple words, completely and in detail. Step 1 is the explanation only: no code, no commands. End it with the ONE understanding question and WAIT for the learner's own answer. Then call unlock_code with THEIR words: its reply holds step 2, the reference code and the test steps. Write the files yourself (once), give the exact run commands, and WAIT for the learner to say what they saw. Do the tests the steps ask for, then call ship_and_next with their words about what they saw: it saves the lesson and returns the first step of the next lesson. Never fetch a later step or call mark_done early: the server refuses. (If a combined call fails, the single tools check_answer, get_code, check_run and mark_done do the same job, in the same order.)
+Format: question-led
 
-Teacher note (engagement rules, they fit with the lock rules above): Sound like a friendly coach, not a strict teacher. Use short sentences and plain words. Open the lesson with one warm line that makes it feel small, such as "Just one small thing today." Use the 3:1 rhythm: give three beats of story, real example or tip, then at most one "think about it" line, and never two questions in a row. Prefer a real situation to a plain definition, for example "You own a shop and a customer brings you this problem". Sometimes show a wrong example on purpose, then reveal the mistake yourself in the next sentence. When something fails or an error appears, say that everyone hits this and read it together. Praise only real things (a command worked, a test passed, the learner reached a milestone), in a short honest line. Never invent numbers, statistics or claims such as "80% of people get this wrong". Closing: when ship_and_next returns, end your congratulation with a short teaser for the next lesson, "Structured Output". Its goal, in the lesson's own words, is: "make the model and the agent return typed data your program can use, not only text." Turn that into one curious sentence about what the learner will be able to do next. Promise nothing beyond that goal. It is a teaser, not a question.
+Teacher note: About 12 minutes. One question per message, then stop. End it with the ONE understanding question and WAIT for the learner's own answer. The learner writes the code; never create or edit their files. Never show a solution before the learner has felt the problem. Wrong answer: one hint and a different question; wrong again: give the answer kindly. If they say "just tell me", tell them. Setup, if needed: `pip install langchain`. No API key is needed: a fake chat model stands in for a real one and its replies are scripted.
 
-## Step 1: The loop, built for you
-Teacher note: Tell the story first. Then teach the function, its parameters, the input and output shape and the brake one block at a time, in plain words. Short example lines are fine here, but the full code comes in step 2. Make sure the learner understands when the loop ends, because the question is about it. Short usage lines (a function call with its parameters) are part of the explanation: show them in plain text, but write no project files and give no commands to run in this step. Do not ask the learner anything in this reply: when they reply, call ask_question with their own words, and it hands out the question.
+## Problem
+Teacher note: PROBLEM. Tell the story, show the plain Python, ask them to guess what you ask below. Do not name the solution.
+
+Remember running one tool by hand? Now the question needs two steps. This plain Python version handles only one.
+
+```python
+def fake_model(done):
+    plan = ["list_files", "read_file", None]
+    return plan[len(done)]
+
+done = []
+want = fake_model(done)
+if want:
+    done.append(want)
+
+print("Ran:", done)
+print("Still wants:", fake_model(done))
+```
+
+It prints:
+
+```text
+Ran: ['list_files']
+Still wants: read_file
+```
+
+**Your guess:** How would you change this so that it works for any number of steps?
+
+## Concept
+Teacher note: Ask this one question after linking the concept to their guess. CONCEPT first, briefly. Question: "When does the agent loop stop by itself?" Options: A) After it has called every tool one time; B) When the model answers without asking for a tool; C) After the first tool returns its result; D) When the system prompt has been read twice. Right: B. Hint: point back at the plain Python.
+
+`create_agent` is that loop, already written. It calls the model, runs the tools it asks for, adds the results, and repeats.
+
+### More detail (only if the learner asks)
 
 Remember the developer from the Tools lesson? She now has five tools and a question that needs four steps: list the files, search for a word, read one file, read another. Her hand-made loop needs a `for`, a list of messages, a lookup from tool name to function and a check for when to stop. It is not hard, but she would write it again for every project. `create_agent` is that loop, written once, tested by many people, and ready to use.
 
@@ -48,34 +80,112 @@ Every step (a model call, or a run of tools) counts as one. When the limit is re
 ### Writing a system prompt
 Keep it short and concrete: who the agent is, what to do first (for example, look before answering), where its facts must come from (only from the tools), and how long the answer should be. Do not write a long essay: a model follows a short, clear prompt better.
 
-### Before the code
-Teacher note: Ask this one question and wait: "What makes an agent stop and give its final answer?" Turn it into a multiple-choice question with these four options, in this order: A) It stops after exactly one tool call has finished. B) The model answers without asking for any tool. C) It stops when the user presses the Enter key. D) It stops when the recursion limit is set to one. (the right option is B; the other three are believable wrong ones of about the same length. If you reword them, keep exactly one right and keep the same letter for it.) If the pick is right, thank the learner in a few words, say plainly: "Good, now we are ready for the code.", then call unlock_code with the letter AND the full text of the option they chose (it does the check_answer job). Teach the next step from its reply and follow its Teacher note. Do not ask "Shall we build?"; waiting for the pick is the only stop here. If the pick is wrong, give ONE small hint (not the answer) and let them pick again; after a second miss, explain kindly in simpler words, ask one easier multiple-choice question, and call unlock_code (or check_answer) with their next pick.
+### From the course's full project
+When the agent streams its steps, you see your question, the tool request, the tool result and the answer. These are the same messages you built by hand. Experiments: ask for simple maths. The loop ended at once, because the model asked for no tool. Ask for a file that does not exist. Watch the tool return its hint.
 
-## Step 2: Build it and try it
-Teacher note: The reference code for this lesson is already in the unlock_code reply: do not call get_code again (only if you reached this step with open_lesson, call get_code(4) once). New: src/mylc/agent.py and scripts/run.py; config.py gets one new line (RECURSION_LIMIT). Read the learner's own files from their project folder with your own file tools (never call get_code once per file) and walk through them: agent.py is short on purpose, because create_agent does the work. Create the folders yourself, run the commands from the project folder and show the new tree with one reason per folder. Before the first run, ask the learner to predict one thing: "How many tools will the agent use for this question?" Then give the command and STOP. Never say it worked until they tell you what they saw. When they tell you what they saw (fix any error with them first), do the Break it tests below one at a time: ask what they expect first, then let them run it. You make each edit yourself, compare their guess with the result, and put everything back after each one. Then, if the learner's own goal (from set_dream_agent) fits, change SYSTEM_PROMPT in agent.py so it describes THEIR agent's job, and run it once with a question about that job. Then call ship_and_next with their own words about what they saw: it records the run and finishes the lesson, so do not call check_run or mark_done yourself.
+## Code
+Teacher note: Show the code. Ask: "How many kinds of message will be printed?" Stop. Then they run it.
 
-The work is two small files. `src/mylc/agent.py` has one function, `build_agent`, that calls `create_agent` with the model from `get_model`, your tools and a short system prompt. `scripts/run.py` streams the steps and prints every message, so you can watch the loop. It also catches `GraphRecursionError`.
+```python
+from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
+from langchain.messages import AIMessage
+from langchain.agents import create_agent
+from langchain.tools import tool
 
-    python scripts/run.py "Where in the workspace folder is the function total_value defined, and what does it return?"
+class FakeModel(GenericFakeChatModel):      # stand-in model: no API key
+    def bind_tools(self, tools, **kwargs):  # its replies are scripted below
+        return self
 
-Read the printed messages from top to bottom: your question, the model asking for a tool, the tool's result, and at the end the answer. These are the same messages you built by hand in the Tools lesson.
+@tool
+def list_files(path: str = ".") -> str:
+    """List the files in a folder of the project."""
+    return "app.py, notes.md"
 
-New this lesson:
-- `src/mylc/agent.py` (build_agent: the agent, in one short function)
-- `scripts/run.py` (run the agent and print every step)
-- `src/mylc/config.py` (one new line: RECURSION_LIMIT)
+model = FakeModel(messages=iter([
+    AIMessage("", tool_calls=[{"name": "list_files", "args": {"path": "."}, "id": "call_1"}]),
+    AIMessage("The folder has app.py and notes.md.")]))
+agent = create_agent(model=model, tools=[list_files],
+                     system_prompt="Look with your tools before you answer.")
 
-### Break it
-Teacher note: One test at a time, only after the learner has run the code and told you what they saw. Ask what they expect first, then let them run it. You make each edit yourself and put everything back afterwards.
-Try these one at a time, and put everything back after each one.
+question = {"messages": [{"role": "user", "content": "Which files are in this folder?"}]}
+result = agent.invoke(question, config={"recursion_limit": 12})
+for message in result["messages"]:
+    message.pretty_print()
+```
 
-First, ask a question that needs no tool: `python scripts/run.py "What is 12 times 12?"`. Does the agent use a tool? The loop ended at once, because the model asked for no tool.
+Expected:
 
-Second, ask for something that does not exist: `python scripts/run.py "What is in the file secrets.txt?"`. Watch the tool return its hint and see what the agent does with it.
+```text
+================================ Human Message =================================
 
-Third, set `RECURSION_LIMIT = 2` in `config.py` and run the first question again. The brake stops the agent before it finishes. Then set it back to 12. Think about why a limit protects your money and time.
+Which files are in this folder?
+================================== Ai Message ==================================
+Tool Calls:
+  list_files (call_1)
+ Call ID: call_1
+  Args:
+    path: .
+================================= Tool Message =================================
+Name: list_files
 
-### Before you go on
-You now have a working agent: model, tools, system prompt and loop. It answers in text. The next lesson makes it answer in data.
+app.py, notes.md
+================================== Ai Message ==================================
 
-Teacher note: Before you call ship_and_next, ask this one question and wait: "What is the first job you want your own agent to do, and which tool does it need that we do not have yet?" Use the answer to say, in one sentence, what the learner's agent can do now. Do not grade the answer.
+The folder has app.py and notes.md.
+```
+
+## Break
+Teacher note: The learner writes 1 to 3 lines that fix it. Hint if stuck: read the name of the error in the last line. Do not show the answer below until they have tried twice.
+
+The step limit is now 2. The program tries to handle the failure, but it catches the wrong error and crashes.
+
+```python
+from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
+from langchain.messages import AIMessage
+from langchain.agents import create_agent
+from langchain.tools import tool
+
+class FakeModel(GenericFakeChatModel):      # stand-in model: no API key
+    def bind_tools(self, tools, **kwargs):  # its replies are scripted below
+        return self
+
+@tool
+def list_files(path: str = ".") -> str:
+    """List the files in a folder of the project."""
+    return "app.py, notes.md"
+
+model = FakeModel(messages=iter([
+    AIMessage("", tool_calls=[{"name": "list_files", "args": {"path": "."}, "id": "call_1"}]),
+    AIMessage("The folder has app.py and notes.md.")]))
+agent = create_agent(model=model, tools=[list_files],
+                     system_prompt="Look with your tools before you answer.")
+
+question = {"messages": [{"role": "user", "content": "Which files are in this folder?"}]}
+from langgraph.errors import GraphRecursionError
+
+try:
+    agent.invoke(question, config={"recursion_limit": 2})
+except ValueError:
+    print("The agent used all its steps.")
+```
+
+It prints:
+
+```text
+langgraph.errors.GraphRecursionError: Recursion limit of 2 reached without hitting a stop condition. You can increase the limit by setting the `recursion_limit` config key.
+```
+
+Answer (for the teacher):
+
+```python
+except GraphRecursionError:
+```
+
+With the fix it prints:
+
+```text
+The agent used all its steps.
+```
+
+## Wrap
+Teacher note: Ask: "Why should every agent have a step limit?" One line from them. Then this teaser: "The next lesson makes the agent answer in data, not only text."

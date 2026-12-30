@@ -113,14 +113,6 @@
           "src": [
             "Big chunks give the model enough to read, but they match less precisely because they hold many ideas."
           ]
-        },
-        {
-          "h": "Use both",
-          "p": "Cut each section into small child chunks. Each child also stores its parent: the whole section. Here the children are only 120 characters. That is small on purpose, so you can see the effect.",
-          "src": [
-            "Cut each section into small child chunks, and search those.",
-            "That is small on purpose, so you can see the effect."
-          ]
         }
       ]
     },
@@ -304,13 +296,6 @@
           "p": "The model gets the whole section to read.",
           "src": [
             "When a child matches, the prompt shows the parent."
-          ]
-        },
-        {
-          "h": "Compare",
-          "p": "Delete var/rag.db, then build with the parent option. Does the answer have more detail than before?",
-          "src": [
-            "Does the answer have more detail than before?"
           ]
         },
         {

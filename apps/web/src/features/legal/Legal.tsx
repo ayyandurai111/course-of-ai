@@ -43,7 +43,10 @@ const PRIVACY: Section[] = [
             Which courses you joined, which lessons you finished, and where you
             stopped.
           </li>
-          <li>The goal you tell your AI teacher you want to build.</li>
+          <li>
+            Your answers to lesson questions, and the work profile or goal you
+            give your AI teacher.
+          </li>
           <li>
             In the founder courses, your job role, one weekly task and the AI
             app you use.

@@ -1,9 +1,0 @@
-[
-  {"question": "How many days do I have to return a tent?", "expected_tools": ["search_docs"], "mode": "superset", "must_include": ["60"]},
-  {"question": "How much does express shipping cost?", "expected_tools": ["search_docs"], "mode": "superset", "must_include": ["14.99"]},
-  {"question": "Is standard shipping free for a $90 order?", "expected_tools": ["search_docs"], "mode": "superset", "any_of": ["free", "yes"]},
-  {"question": "How long is the warranty on sleeping bags?", "expected_tools": ["search_docs"], "mode": "superset", "must_include": ["5"]},
-  {"question": "Can I ship an express order to a PO box?", "expected_tools": ["search_docs"], "mode": "superset", "any_of": ["cannot", "can't", "not", "no"]},
-  {"question": "What is 12 times 12?", "expected_tools": [], "mode": "strict", "must_include": ["144"]},
-  {"question": "Do you sell kayaks?", "expected_tools": ["search_docs"], "mode": "superset", "any_of": ["not found", "could not find", "couldn't find", "not mention", "no information", "don't", "do not"]}
-]

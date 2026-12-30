@@ -1,6 +1,6 @@
 {
   "title": "AI Harness Engineering",
-  "description": "Tell your AI teacher what agent you want to build, and build it together, lesson by lesson: the loop, tools, MCP, context, prompts, memory, helper agents, safety, testing, skills, hooks, self-checking, streaming and production. Your teacher builds each part and explains why it is there.",
+  "description": "Learn how AI agents work by doing the thinking yourself. Each short lesson starts with a problem: you guess, pick the idea, run a small Python sample with no API key, fix what breaks in 1 to 3 lines and say why. The loop, tools, MCP, context, prompts, memory, helper agents, safety, testing, skills, hooks, self-checking, streaming and production.",
   "category": "developer",
   "published": true,
   "sort": 1,

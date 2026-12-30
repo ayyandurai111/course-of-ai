@@ -306,13 +306,6 @@
           "p": "A stale cache is invisible until it hurts, so test the fix. The standard method is to make the cache key include a fingerprint of the index. When the documents change and you rebuild, the fingerprint changes, and every old entry stops matching.",
           "code": "import hashlib\n\ndef index_version(chunks):\n    h = hashlib.sha256()\n    for c in chunks:\n        h.update(c[\"text\"].encode())\n    return h.hexdigest()[:12]\n\ncache_key = index_version(chunks) + \":\" + hashlib.sha256(question.encode()).hexdigest()",
           "after": "The test: ask a question, edit one document, rebuild the index, and ask again. You should get a fresh answer, not the cached one. Old entries become dead weight, so delete them by age or by version."
-        },
-        {
-          "h": "A known gap",
-          "p": "Old chunks of an edited file stay in the index until a later lesson, Ingestion Pipelines, fixes that.",
-          "src": [
-            "old chunks of an edited file stay in the index until the lesson"
-          ]
         }
       ]
     },
@@ -456,11 +449,6 @@
       "w": "Prefix",
       "d": "The start of the prompt. It must be identical for the provider cache to help.",
       "src": "It needs an identical start"
-    },
-    {
-      "w": "cached_tokens",
-      "d": "A number in the usage output. If it is missing or zero, the model or endpoint does not report it.",
-      "src": "If it is missing or zero, this model or endpoint does not report it."
     }
   ]
 }

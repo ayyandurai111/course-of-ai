@@ -2,13 +2,33 @@
 
 Goal: Know what RAG is, why it matters and who this course is for. Then get your computer ready and tell your teacher what documents you want your app to answer questions about.
 
-Teacher note (lock rules, read first, the server enforces them): Teach one step at a time, in plain, simple words, completely and in detail. Step 1 is the explanation only: no code, no commands. End it with the ONE understanding question and WAIT for the learner's own answer. Then call unlock_code with THEIR words: its reply holds step 2, the reference code and the test steps. Write the files yourself (once), give the exact run commands, and WAIT for the learner to say what they saw. Do the tests the steps ask for, then call ship_and_next with their words about what they saw: it saves the lesson and returns the first step of the next lesson. Never fetch a later step or call mark_done early: the server refuses. (If a combined call fails, the single tools check_answer, get_code, check_run and mark_done do the same job, in the same order.)
+Format: question-led
 
-Teacher note (engagement rules, they fit with the lock rules above): Sound like a friendly coach, not a strict teacher. Use short sentences and plain words. Open the lesson with one warm line that makes it feel small, such as "Just one small thing today." Use the 3:1 rhythm: give three beats of story, real example or tip, then at most one "think about it" line, and never two questions in a row. Prefer a real situation to a plain definition, for example "You own a shop and a customer brings you this problem". Sometimes show a wrong example on purpose, then reveal the mistake yourself in the next sentence. When something fails or an error appears, say that everyone hits this and read it together. Praise only real things (a command worked, a test passed, the learner reached a milestone), in a short honest line. Never invent numbers, statistics or claims such as "80% of people get this wrong". Closing: when ship_and_next returns, end your congratulation with a short teaser for the next lesson, "What Is RAG, and When Not to Use It". Its goal, in the lesson's own words, is: "See a model guess without your document, answer correctly with it, and know when RAG is the wrong tool." Turn that into one curious sentence about what the learner will be able to do next. Promise nothing beyond that goal. It is a teaser, not a question.
+Teacher note (how to teach): Teach one stage at a time and ask one question per message. The learner guesses before any solution, runs the code and writes the fix. Never create or edit their files. Keep it short and friendly. Praise only real things. Never invent numbers or claims.
 
-## Step 1: What RAG is, why it matters, and what you will build
+## Stage 1: Problem
+
+A shop's assistant gets a question from a customer. It has never seen the shop's rules.
+
+> **Question:** How many days do I have to return a tent to your shop?
+> **Answer:** You have 30 days.
+
+The real rule is 60 days, and the assistant sounded completely sure.
+
+Teacher note: Ask: "Why do you think the assistant gave a wrong answer so confidently?" Then STOP. A good answer: It never read this shop's rules, and a model is built to give an answer, so it guessed. If it is wrong, give this hint: "Think about where the model's knowledge comes from, and when." and ask: "Was your shop's rule page part of the text the model learned from?" If wrong again, give the answer kindly and go on. Do not give the solution in this stage.
+
+## Stage 2: Concept
+
+The model was not lying. It only knows the text it read before it was made. RAG (Retrieval-Augmented Generation) does not ask it to remember your documents: the app finds the right page and puts it next to the question.
+
+    Question → Find the right page → Give it to the model → Answer from that page
+
+Teacher note: Start by linking this to the learner's guess, in one sentence. Explain briefly. Then ask one multiple-choice question: "What does RAG change?" A) The model itself, by training it again  B) The text that goes into the model  C) The customer's question, by shortening it  D) The answer, by editing it afterwards
+Teacher note: The answer is B: The text that goes into the model. Then STOP. If the pick is wrong, give this hint: "The model is the same before and after." and ask: "If the model stays the same, what is left that the app can change?" If wrong again, give the answer kindly and go on.
+
+### More, only if the learner asks
+
 Teach the parts in the order below, in plain, simple words, completely and in detail, with no code.
-Teacher note: Speak in short, warm sentences. Say the hook question as a "think about it" line, then tell the story in your own words at once. Do not mention code, keys or setup yet. After "What RAG is", say the four-step line clearly once. Do not ask the learner to say it back. Then go on slowly, one part at a time: why it matters (two or three real uses, then the honest part, no salaries or numbers), who the course is for (in your own words), and the six stages in one line each (do not list all 26 lessons). Do not ask the learner any question until the one understanding question at the end of this step.
 
 **Has an AI ever answered you with full confidence, and the answer was wrong?**
 
@@ -31,12 +51,12 @@ Now the honest part. A basic RAG demo can be built in an afternoon. Many demos f
 ### Who this course is for
 This course is for developers, and for anyone with a pile of documents they wish they could ask questions to.
 
-- We build the app together, step by step. Your teacher builds each part and explains why it is there. You run it and see it work.
-- You need Python 3, a basic laptop, a free key from NVIDIA, and some curiosity.
+- You learn each part by solving its problem: you guess, run a short program, and fix it yourself.
+- You need Python 3, a basic laptop and some curiosity. A free key from NVIDIA is needed only if you also build the full app with real models.
 - It is not for training or fine-tuning a model from scratch.
 
 ### What you will build
-By the end you have an app that answers questions from your own documents, shows where each answer came from, and keeps working when things go wrong. It grows in six stages:
+By the end you know how to build an app that answers questions from your own documents, shows where each answer came from, and keeps working when things go wrong. The course grows in six parts:
 
 1. **Read your documents** (the lessons from Loading Documents to Vector Store)
 2. **Find the right pieces and answer with proof** (the lessons from Retrieve and Answer to Reranking)
@@ -45,60 +65,87 @@ By the end you have an app that answers questions from your own documents, shows
 5. **Make it fast and cheap** (the lessons from Caching Layers to Rate Limits, Cost and Speed)
 6. **Handle hard cases and make it safe** (the lessons from Agentic RAG to Observability and Capstone)
 
-Each lesson is about 10 to 15 minutes and adds one ability.
+Each lesson is about 12 minutes and adds one ability.
 
-### Before we set up
-Teacher note: Ask this one question and wait: "Think of one question about your own documents that an AI chat cannot answer today. Why can it not answer it?" A good answer: It never read those documents. The answer sits in files only the learner has. If the answer is right or close, thank the learner in a few words and say plainly: "Good, now let us get your computer ready." Then call unlock_code with the learner's own words: its reply holds the next step, the code and the tests. Teach that step and follow its Teacher note. Do not ask "Shall we build?"; waiting for this answer is the only stop here. If the answer is off, explain the idea again with a new, simple example and ask one easier question; then call unlock_code with their next answer and go on.
-
-## Step 2: Get your computer ready
-After you give the commands, STOP and wait for the learner to say what they saw.
-Teacher note: Explain how the lessons work and what the learner needs. Use the reference code from the unlock_code reply (only if you reached this step with open_lesson, call get_code(1) once) and build the project layout shown in "Your project folder" in a folder called my-rag (files, folders, `.env.example`, `.gitignore`, `pyproject.toml`). Create everything yourself and explain each folder in one simple sentence. Give the learner this exact address to get the key: https://build.nvidia.com (not a search engine or any other site). Never ask the learner to paste the key in chat. Tell them to run the commands and that the word `ready` means it works. If they come back with an error, read it together. When they say what they saw, call check_run with their own words, and only then fetch Step 3.
-
-### How the lessons work
-Each lesson is short, about 10 to 15 minutes, and adds one ability. Your teacher builds your project in a folder called `my-rag` and explains each part. You run one command and tell your teacher what you see.
-
-### What you need
-- Python 3 on your computer. Nothing heavy runs on it. The models run on NVIDIA's servers.
-- A free key from https://build.nvidia.com (sign in with a free account and choose Get API Key). It starts with `nvapi-`. Never paste it in chat. Keep it in a file named `.env` in your project (copy `.env.example` and paste the key), or set it as an environment variable named `NVIDIA_API_KEY`. The `.env` file is in `.gitignore`, so it never leaves your computer by mistake.
-- The course uses two models. The language model is Mistral Large 4 (`mistralai/mistral-large-4-1t-a52b`, page: https://build.nvidia.com/mistralai/mistral-large-4-1t-a52b). It also reads pictures. The embedding model is Nemotron 3.5 Embed 1B (`nvidia/nemotron-3.5-embed-1b`, page with Python example: https://build.nvidia.com/nvidia/nemotron-3_5-embed-1b?snippet_tab=Python). Both names are set in `src/rag/config.py`.
+### The full app with real models (only if the learner asks)
+- A free key comes from https://build.nvidia.com (sign in with a free account and choose Get API Key). It starts with `nvapi-`. Never paste it in chat.
+- The course uses Mistral Large 4 (`mistralai/mistral-large-4-1t-a52b`, page: https://build.nvidia.com/mistralai/mistral-large-4-1t-a52b) as the language model. It also reads pictures. The embedding model is Nemotron 3.5 Embed 1B (`nvidia/nemotron-3.5-embed-1b`).
 - Free hosted models are for testing. At the time of writing, about 40 requests per minute was reported. Check https://build.nvidia.com, because limits can change.
 
-Run these commands in `my-rag` (your teacher helps with the activate line for your system):
+## Stage 3: Code
 
-    python -m venv .venv
-    source .venv/bin/activate
-    pip install -r requirements.txt
-    pip install -e .
-    python scripts/check_key.py
+Show this program in the chat. The learner reads it first.
 
-On Windows, the activate line is `.venv\Scripts\activate`. The `pip install -e .` line makes your `rag` package importable from anywhere in the project, so every file can say `from rag import config`.
+```python
+pages = {
+    "returns": "Tents can be returned within 60 days.",
+    "shipping": "Orders arrive in 2 to 4 days.",
+}
 
-The word `ready` means your key and the model work. If you see an error, tell your teacher and read it together.
+def model(prompt):
+    return "60 days" if "60 days" in prompt else "30 days (a guess)"
 
-### Your project folder
-Before the first line of code, your teacher sets up the folder. It starts small and grows only when a lesson needs it:
+question = "How long can I return a tent?"
+page = pages["returns"]
+print("without page:", model(question))
+print("with page:   ", model(page + " " + question))
+```
 
-    my-rag/
-      src/rag/            code that other files import (config.py, llm.py)
-      scripts/            commands you run (check_key.py)
-      .env                your key, never shared
-      .env.example        a copy without the secret
-      .gitignore          tells git what to leave out
-      pyproject.toml      lets Python find `rag` everywhere
-      requirements.txt    the packages to install
+Teacher note: Ask: "What do you think it prints?" Then STOP. After the guess, ask them to run it and tell you what they see. Why it prints that: The first call sees only the question, so the toy model guesses. The second also sees the page. If the guess is wrong, give this hint: "Look at what text each call sends to the model." and ask: "Does the first call contain the words '60 days' anywhere?" If wrong again, explain kindly and let them run it.
 
-Why bother now? A key typed into code ends up on the internet sooner or later. And if the project is a proper package from day one, you never fix a pile of broken imports later. New folders appear in the next lessons, each at the moment it is needed.
+Expected output:
 
-## Step 3: What should your app answer about?
-Wait for the learner's answer to the goal question. Say the goal back in one sentence and ask if it is right. Only after the learner confirms, call set_dream_agent, and later ship_and_next.
-Teacher note: Ask the one open question below, with no menu of ideas. Wait. If the answer is vague, ask one follow-up. Also ask what kind of files they have (PDF, Markdown, web pages, text). Say the goal back in one sentence, ask if it is right, then call set_dream_agent(course, goal). After it is saved, call ship_and_next(course, learner_report) to finish this lesson.
+```text
+without page: 30 days (a guess)
+with page:    60 days
+```
 
-Here is the one question for this lesson:
+## Stage 4: Break
 
-**What do you want your RAG app to answer questions about?**
+This app finds the right page, and still answers wrong.
 
-Think of your own documents: notes, manuals, policies, a website, a folder of PDFs. Also tell your teacher what kind of files they are, and roughly how many.
+```python
+pages = {"returns": "Tents can be returned within 60 days."}
 
-The lessons use a fake shop, "Northwind Outfitters", as a small example. Your teacher will use your documents instead, so what you build is yours.
+def model(prompt):
+    return "60 days" if "60 days" in prompt else "30 days (a guess)"
 
-Your teacher will say your goal back in one sentence. Check that it is right.
+question = "How long can I return a tent?"
+page = pages["returns"]
+prompt = question
+print("found page:", page)
+print("answer:", model(prompt))
+```
+
+It prints:
+
+```text
+found page: Tents can be returned within 60 days.
+answer: 30 days (a guess)
+```
+
+Teacher note: Ask: "Which 1 to 3 lines would you change to fix it?" Then STOP. The learner writes the lines. If the fix is wrong, give this hint: "The page was found. Check what was actually sent." and ask: "Which variable does the model receive, and what is inside it?" If wrong again, show the model fix kindly and go on. Any fix that works is fine.
+
+Model fix. Replace:
+
+```python
+prompt = question
+```
+
+With:
+
+```python
+prompt = page + " " + question
+```
+
+Fixed output:
+
+```text
+found page: Tents can be returned within 60 days.
+answer: 60 days
+```
+
+## Stage 5: Wrap
+
+Teacher note: Ask: "In one line: why did the answer become right?" Then STOP. A good answer: Because the right page was put into the text the model reads. If it is wrong, give this hint: "Think about what the model could see the second time." and ask: "What was in the prompt that was not there before?" If wrong again, give the answer kindly and go on.
+Teacher note: After the learner's line, call next_stage with their words. Then give a one-sentence teaser for the next lesson, "What Is RAG, and When Not to Use It". Its goal is: "See a model guess without your document, answer correctly with it, and know when RAG is the wrong tool." Promise nothing beyond that.

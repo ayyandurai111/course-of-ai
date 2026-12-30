@@ -78,7 +78,9 @@ export default function Pricing({ signedIn = false }: { signedIn?: boolean }) {
                 <span className="muted"> / {periodName(p.durationMonths)}</span>
               </p>
               {p.seats > 1 && (
-                <p className="muted small">For {p.seats} accounts</p>
+                <p className="muted small">
+                  One price, up to {p.seats} people, with group study
+                </p>
               )}
               {p.features.length > 0 && (
                 <ul className="tick-list">

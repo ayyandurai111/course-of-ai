@@ -1,7 +1,7 @@
 {
  "t": "Find tools and trim results",
  "sub": "Look tools up when needed, and cut what comes back.",
- "min": 7,
+ "min": 12,
  "learn": [
   "How search_tools and describe_tool keep the prompt small",
   "The trade: lookup costs one extra step",
@@ -89,32 +89,23 @@
     "One",
     "None"
    ],
-   "src": "the prompt holds only the list of tool names and two helper functions",
+   "src": "the prompt can hold just the tool names",
    "d": "Instead of the full manual, the prompt holds only the list of tool names and two helper functions.",
    "dsrc": [
-    "the prompt holds only the list of tool names and two helper functions"
+    "the prompt can hold just the tool names"
    ],
    "deep": [
     {
      "h": "Fifty tools, two used",
-     "p": "A team's agent has fifty tools for billing, orders, stock, shipping and reviews. Every time a user says hello, the prompt already holds fifty descriptions. The user asks about one order. The agent uses two tools. The other forty-eight descriptions were paid for, again and again, for nothing.",
-     "src": [
-      "The other forty-eight descriptions were paid for, again and again, for nothing."
-     ]
+     "p": "A team's agent has fifty tools for billing, orders, stock, shipping and reviews. Every time a user says hello, the prompt already holds fifty descriptions. The user asks about one order. The agent uses two tools. The other forty-eight descriptions were paid for, again and again, for nothing."
     },
     {
      "h": "Two problems, one idea",
-     "p": "At the same time, one tool returns a list of three thousand rows, and the code prints it, because printing is easy. Two problems: too many descriptions, and too many results. The same idea fixes both: the model should see only what it needs.",
-     "src": [
-      "the model should see only what it needs."
-     ]
+     "p": "At the same time, one tool returns a list of three thousand rows, and the code prints it, because printing is easy. Two problems: too many descriptions, and too many results. The same idea fixes both: the model should see only what it needs."
     },
     {
      "h": "The lean prompt",
-     "p": "Instead of the full manual, the prompt holds only the list of tool names and two helper functions. The names are short, so fifty names cost far less than fifty full descriptions.",
-     "src": [
-      "Instead of the full manual, the prompt holds only the list of tool names and two helper functions:"
-     ]
+     "p": "Instead of the full manual, the prompt holds only the list of tool names and two helper functions. The names are short, so fifty names cost far less than fifty full descriptions."
     }
    ]
   },
@@ -142,20 +133,17 @@
     "Extra",
     "None"
    ],
-   "src": "returns a short list of tools whose name or description has that word",
+   "src": "search_tools",
    "d": "search_tools returns a short list of tools whose name or description has the word, each with a one-line summary.",
    "dsrc": [
-    "returns a short list of tools whose name or description has that word"
+    "search_tools"
    ],
    "deep": [
     {
      "h": "search_tools",
      "p": "search_tools returns a short list of tools whose name or description has the word you give it, each with a one-line summary.",
      "code": "search_tools('stock')\n-> get_stock(product_id): stock level of one product\n   list_low_stock(limit): products below a stock level",
-     "after": "The output above is a sketch. Real output depends on your tools.",
-     "src": [
-      "returns a short list of tools whose name or description has that word, each with a one-line summary."
-     ]
+     "after": "The output above is a sketch. Real output depends on your tools."
     },
     {
      "h": "How many results to show",
@@ -191,18 +179,15 @@
     "Extra",
     "None"
    ],
-   "src": "returns the full manual entry of one tool",
+   "src": "describe_tool",
    "d": "describe_tool returns the full manual entry of one tool.",
    "dsrc": [
-    "returns the full manual entry of one tool"
+    "describe_tool"
    ],
    "deep": [
     {
      "h": "describe_tool",
-     "p": "describe_tool returns the full manual entry of one tool: the signature and the docstring. The model asks for it only after search has pointed to the tool that looks right.",
-     "src": [
-      "returns the full manual entry of one tool."
-     ]
+     "p": "describe_tool returns the full manual entry of one tool: the signature and the docstring. The model asks for it only after search has pointed to the tool that looks right."
     },
     {
      "h": "The lookup order",
@@ -216,10 +201,7 @@
     },
     {
      "h": "The same idea elsewhere",
-     "p": "The same idea is used by some Code Mode servers at the time of writing: a small fixed set of tools that search for an API and run code, so the prompt stays the same size however big the API is.",
-     "src": [
-      "a small fixed set of tools that search for an API and run code, so the prompt stays the same size however big the API is."
-     ]
+     "p": "The same idea is used by some Code Mode servers at the time of writing: a small fixed set of tools that search for an API and run code, so the prompt stays the same size however big the API is."
     }
    ]
   },
@@ -247,29 +229,19 @@
     "Extra",
     "None"
    ],
-   "src": "The model first asks the code to look things up, prints the answer, and then calls the tool it found.",
+   "src": "The program looks up what it needs.",
    "d": "The model first asks the code to look things up. Then it calls the tool it found.",
    "dsrc": [
-    "The model first asks the code to look things up, prints the answer, and then calls the tool it found."
+    "The program looks up what it needs."
    ],
    "deep": [
     {
      "h": "Look up first, then call",
-     "p": "The model first asks the code to look things up, prints the answer, and then calls the tool it found. When you watch the code the model writes in this mode, the first thing it does should be a lookup.",
-     "src": [
-      "The model first asks the code to look things up, prints the answer, and then calls the tool it found."
-     ]
+     "p": "The model first asks the code to look things up, prints the answer, and then calls the tool it found. When you watch the code the model writes in this mode, the first thing it does should be a lookup."
     },
     {
      "h": "The trade",
-     "p": "Nothing is free. The model now needs at least one extra step to look a tool up. With six tools, that is a waste. With fifty, it saves a lot. Lookup pays when the list of tools is long.",
-     "src": [
-      "Lookup pays when the list of tools is long."
-     ]
-    },
-    {
-     "h": "Decide with numbers",
-     "p": "Measure how big the prompt is before any work starts, in four setups: no tools, all the tools in normal calling, Code Mode with the full manual, and Code Mode with lookup. The numbers come from the model service. With only fourteen tools the difference may be small, and that is the honest part: lookup is for long lists."
+     "p": "Nothing is free. The model now needs at least one extra step to look a tool up. With six tools, that is a waste. With fifty, it saves a lot. Lookup pays when the list of tools is long."
     }
    ]
   },
@@ -297,10 +269,10 @@
     "Extra",
     "Cut"
    ],
-   "src": "the sandbox cuts any output longer than 4,000 characters",
-   "d": "When the model forgets to trim, the sandbox cuts long output and says how many characters were cut.",
+   "src": "A good sandbox also cuts very long output",
+   "d": "A good sandbox also cuts very long output, in case the program forgets to trim.",
    "dsrc": [
-    "the sandbox cuts any output longer than 4,000 characters and says how many characters were cut"
+    "A good sandbox also cuts very long output"
    ],
    "deep": [
     {
@@ -310,25 +282,11 @@
       "Print counts, totals and the first few items, not the whole list.",
       "Filter first, then print.",
       "When you must show many items, show a few and say how many there are."
-     ],
-     "src": [
-      "print counts, totals and the first few items, not the whole list;"
-     ]
-    },
-    {
-     "h": "How big outputs are cut: one hard stop",
-     "p": "Rules can be forgotten. So the sandbox cuts any output longer than 4,000 characters and says how many characters were cut. A mistake then costs a short, clear message, not a flood.",
-     "src": [
-      "the sandbox cuts any output longer than 4,000 characters and says how many characters were cut."
      ]
     },
     {
      "h": "What happens when output is cut",
      "p": "The model reads the message, sees that its output was cut, and can write a narrower program and run again. The message is part of the design: it tells the model what happened, so the next try is better."
-    },
-    {
-     "h": "The cost of an untrimmed result",
-     "p": "Take away the rule that says never print whole lists, run the first task, and compare tokens sent. The difference is the cost of a result that was not trimmed. This is a good test to run on your own agent."
     }
    ]
   }
@@ -369,27 +327,27 @@
   {
    "w": "search_tools",
    "d": "Returns a short list of tools whose name or description has the word you gave, each with a one-line summary.",
-   "src": "returns a short list of tools whose name or description has that word, each with a one-line summary."
+   "src": "search_tools"
   },
   {
    "w": "describe_tool",
    "d": "Returns the full manual entry of one tool, after search has found it.",
-   "src": "returns the full manual entry of one tool."
+   "src": "describe_tool"
   },
   {
    "w": "Lookup",
    "d": "The model asks the code to find a tool before calling it. It costs one extra step, so it pays only when the list of tools is long.",
-   "src": "Lookup pays when the list of tools is long."
+   "src": "It pays when the list of tools is long."
   },
   {
    "w": "Trim",
-   "d": "Print counts, totals and the first few items, not the whole list. Filter first, then print.",
-   "src": "print counts, totals and the first few items, not the whole list;"
+   "d": "Give counts and a few examples, not the whole list.",
+   "src": "so report gives the count and the first 3 rows"
   },
   {
    "w": "Output cap",
-   "d": "The sandbox cuts any output longer than 4,000 characters and says how many were cut.",
-   "src": "the sandbox cuts any output longer than 4,000 characters and says how many characters were cut."
+   "d": "The sandbox cuts very long output before the model reads it.",
+   "src": "A good sandbox also cuts very long output"
   }
  ]
 }

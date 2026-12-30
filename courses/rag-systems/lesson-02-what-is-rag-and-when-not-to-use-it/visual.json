@@ -184,22 +184,6 @@
       "d": "If the question needs the whole document, such as a summary, retrieved pieces miss the rest. Use the full text in the prompt instead.",
       "dsrc": [
         "Retrieved pieces miss the rest."
-      ],
-      "deep": [
-        {
-          "h": "Pasting is the answer for small files",
-          "p": "Pasting works for one small file. You need no search and no pipeline.",
-          "src": [
-            "Pasting works for one small file."
-          ]
-        },
-        {
-          "h": "Try it",
-          "p": "Ask a question the document does not answer, for example about kayaks. See what the model does with the document in front of it.",
-          "src": [
-            "Ask a question the document does not answer"
-          ]
-        }
       ]
     },
     {

@@ -87,25 +87,19 @@
       "src": "A few days later users say the agent gives worse answers",
       "d": "She adds a short-answers line to the system prompt. A few days later users say the agent gives worse answers, and she has no tests to rerun and no record to read. The line had made the agent skip reading files, so it answered from guesses.",
       "dsrc": [
-        "A few days later users say the agent gives worse answers.",
-        "She has no tests to rerun and no record to read, so she can only guess.",
-        "had made the agent skip reading files, so it answered from guesses"
+        "She has no tests to rerun and no record to read."
       ],
       "deep": [
         {
           "h": "The story",
           "p": "A developer adds Keep answers short to the system prompt. Users say answers got worse. She cannot say when or why.",
           "src": [
-            "She adds",
             "so it answered from guesses"
           ]
         },
         {
           "h": "The fix is tests",
-          "p": "She writes ten small test tasks and runs them after every change. The next break shows up in minutes.",
-          "src": [
-            "She writes ten small test tasks and runs them after every change"
-          ]
+          "p": "She writes ten small test tasks and runs them after every change. The next break shows up in minutes."
         },
         {
           "h": "Three parts",
@@ -113,9 +107,6 @@
             "Evaluation: tests.",
             "Observability: a record of what happened.",
             "Debugging: a method for finding the cause."
-          ],
-          "src": [
-            "Three parts: tests (evaluation), a record of what happened (observability), and a method for finding the cause (debugging)"
           ]
         }
       ]
@@ -316,10 +307,7 @@
         },
         {
           "h": "Too strict is a problem",
-          "p": "A check that looks for one exact phrase fails a correct answer worded differently. Read transcripts and do not trust a score blindly.",
-          "src": [
-            "Brittle graders create false alarms"
-          ]
+          "p": "A check that looks for one exact phrase fails a correct answer worded differently. Read transcripts and do not trust a score blindly."
         }
       ]
     },
@@ -438,18 +426,8 @@
           ]
         },
         {
-          "h": "Try it yourself",
-          "p": "Set TRIALS to one and run twice. Compare the tables. Then set it to five and see how much more you learn.",
-          "src": [
-            "Do the same tasks pass both times?"
-          ]
-        },
-        {
           "h": "What comes next",
-          "p": "Next is Skills: small folders of instructions loaded only when a task matches. Your tests will help check them.",
-          "src": [
-            "small folders of instructions that the agent loads only when a task matches"
-          ]
+          "p": "Next is Skills: small folders of instructions loaded only when a task matches. Your tests will help check them."
         }
       ]
     }

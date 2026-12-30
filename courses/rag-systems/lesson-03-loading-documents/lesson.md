@@ -2,12 +2,29 @@
 
 Goal: Read text, Markdown, web pages and PDFs into clean text, where every piece remembers its file and page.
 
-Teacher note (lock rules, read first, the server enforces them): Teach one step at a time, in plain, simple words, completely and in detail. Step 1 is the explanation only: no code, no commands. End it with the ONE understanding question and WAIT for the learner's own answer. Then call unlock_code with THEIR words: its reply holds step 2, the reference code and the test steps. Write the files yourself (once), give the exact run commands, and WAIT for the learner to say what they saw. Do the tests the steps ask for, then call ship_and_next with their words about what they saw: it saves the lesson and returns the first step of the next lesson. Never fetch a later step or call mark_done early: the server refuses. (If a combined call fails, the single tools check_answer, get_code, check_run and mark_done do the same job, in the same order.)
+Format: question-led
 
-Teacher note (engagement rules, they fit with the lock rules above): Sound like a friendly coach, not a strict teacher. Use short sentences and plain words. Open the lesson with one warm line that makes it feel small, such as "Just one small thing today." Use the 3:1 rhythm: give three beats of story, real example or tip, then at most one "think about it" line, and never two questions in a row. Prefer a real situation to a plain definition, for example "You own a shop and a customer brings you this problem". Sometimes show a wrong example on purpose, then reveal the mistake yourself in the next sentence. When something fails or an error appears, say that everyone hits this and read it together. Praise only real things (a command worked, a test passed, the learner reached a milestone), in a short honest line. Never invent numbers, statistics or claims such as "80% of people get this wrong". Closing: when ship_and_next returns, end your congratulation with a short teaser for the next lesson, "Chunking". Its goal, in the lesson's own words, is: "Cut documents into small searchable chunks in two ways, and see how size changes the result." Turn that into one curious sentence about what the learner will be able to do next. Promise nothing beyond that goal. It is a teaser, not a question.
+Teacher note (how to teach): Teach one stage at a time and ask one question per message. The learner guesses before any solution, runs the code and writes the fix. Never create or edit their files. Keep it short and friendly. Praise only real things. Never invent numbers or claims.
 
-## Step 1: Garbage in, garbage out
-Teacher note: Tell the story, then ask what the learner thinks happened. Wait. Then explain the points. If the learner has their own documents, say that you will use them next.
+## Stage 1: Problem
+
+A team loads its website page into a search app.
+
+> **Question:** Can I return a tent?
+> **Answer:** Home | Products | Contact | Copyright 2020
+
+That is not an answer at all.
+
+Teacher note: Ask: "Why do you think the app answered with this?" Then STOP. A good answer: The menu and footer were loaded as text, so the app searched them. If it is wrong, give this hint: "Where on a web page do those words usually sit?" and ask: "Is that text part of the article, or part of the page around it?" If wrong again, give the answer kindly and go on. Do not give the solution in this stage.
+
+## Stage 2: Concept
+
+The model can only be as good as the text it is given. Loading must keep the visible content and drop scripts, styles, menus and footers. Every piece also keeps its `source` file and `page`, so an answer can say where it came from.
+
+Teacher note: Start by linking this to the learner's guess, in one sentence. Explain briefly. Then ask one multiple-choice question: "What should a web page loader keep?" A) Everything in the file  B) The visible content without menus and footers  C) Only the title  D) The scripts, because they build the page
+Teacher note: The answer is B: The visible content without menus and footers. Then STOP. If the pick is wrong, give this hint: "Think about what a reader came to the page for." and ask: "Which part of a page answers a customer's question?" If wrong again, give the answer kindly and go on.
+
+### More, only if the learner asks
 
 A team loads their website page into a search app. Later a customer question returns "Home | Products | Contact | Copyright 2020". The app searched the menu and the footer, because nobody removed them. The model can only be as good as the text it is given.
 
@@ -30,30 +47,82 @@ The result is a list of small records. Each one holds the text, the file name an
 ### Where it goes wrong
 Scanned PDFs have no text, only pictures, so they come out empty. Tables turn into messy lines. Strange characters can appear. Always look at the loaded text before you go on. A bad start cannot be fixed later in the pipeline.
 
-### Before the loader
-Teacher note: Ask this one question and wait: "A scanned PDF is a picture of text. What will your loader find on that page, and why does it matter?" A good answer: No text, so the page is empty and skipped. Nothing from that page can ever be found. If the answer is right or close, thank the learner in a few words and say plainly: "Good, now we are ready to load your documents." Then call unlock_code with the learner's own words: its reply holds the next step, the code and the tests. Teach that step and follow its Teacher note. Do not ask "Shall we build?"; waiting for this answer is the only stop here. If the answer is off, explain the idea again with a new, simple example and ask one easier question; then call unlock_code with their next answer and go on.
+## Stage 3: Code
 
-## Step 2: Load and look
-Teacher note: The reference code for this lesson is already in the unlock_code reply: do not call get_code again (only if you reached this step with open_lesson, call get_code(3) once). New files: src/rag/ingestion/docs.py, scripts/show_docs.py, data/faq.html. Copy them into my-rag and add the learner's documents to data/. Install the new dependency first (pypdf is in requirements.txt). Ask what the learner expects to see, wait, then give the command. Project layout: put each new file where the list of new files in this lesson says. Create the folders and empty `__init__.py` files yourself (never ask the learner to make folders), fix the imports, run the lesson command from the project folder, and show the new tree with one reason per folder.
+Show this program in the chat. The learner reads it first.
 
-    pip install -r requirements.txt
-    python scripts/show_docs.py data
+```python
+from html.parser import HTMLParser
 
-You see one line per document or page: the file name, page, number of characters and the first words. Tell your teacher if any file is missing or any text looks strange.
+page = "<nav>Home | Products</nav><p>Tents: 60 day returns.</p><footer>Copyright 2020</footer>"
+SKIP = {"script", "style", "nav", "footer"}
 
-### A home for reading files
-Reading documents is the start of a new job, so it gets a new folder: `src/rag/ingestion/`. Everything that brings files in will live there, reading now and cutting in the next lesson. Python treats a folder as a package when it holds a file named `__init__.py`, so your teacher adds an empty one. Your documents sit in `data/`, outside the code, so you can swap them without touching a line of code.
+class Reader(HTMLParser):
+    skipping, text = 0, []
+    def handle_starttag(self, tag, attrs):
+        self.skipping += tag in SKIP
+    def handle_endtag(self, tag):
+        self.skipping -= tag in SKIP
+    def handle_data(self, data):
+        if not self.skipping:
+            self.text.append(data)
 
-New this lesson:
-- `scripts/show_docs.py` (a command you run)
-- `src/rag/ingestion/docs.py` (reads and cuts documents)
+reader = Reader()
+reader.feed(page)
+print({"source": "faq.html", "page": 1, "text": " ".join(reader.text)})
+```
 
-### Break it
-Teacher note: One test at a time. Before the PDF ask what each page will look like. Before the page with a table ask whether the table will come out clean. Wait for the answer each time. The teacher makes each edit and puts everything back afterwards.
-- Add a PDF to `data` and run again. Each page is a line with its page number.
-- Add an empty file. It is skipped.
-- Look at a page with a table. Tables often come out as messy text. Note it, because you may need to fix it later.
+Teacher note: Ask: "What do you think it prints?" Then STOP. After the guess, ask them to run it and tell you what they see. Why it prints that: Text inside nav and footer is skipped, so only the paragraph stays, with its source and page. If the guess is wrong, give this hint: "Check which tags are in SKIP." and ask: "Which of the three pieces of text is not inside a skipped tag?" If wrong again, explain kindly and let them run it.
 
-Next: a whole page is too big to search well. We will cut documents into chunks.
+Expected output:
 
-Teacher note: Before you call ship_and_next, ask this one question and wait: "Which of your own documents will be the hardest to load cleanly, and why?" Use the answer to say, in one sentence, what the learner's app can do now. Do not grade the answer.
+```text
+{'source': 'faq.html', 'page': 1, 'text': 'Tents: 60 day returns.'}
+```
+
+## Stage 4: Break
+
+Now a PDF arrives. Page 2 is a scan: a picture of text.
+
+```python
+pages = ["Returns are free.", "   ", "Shipping takes 2 to 4 days."]
+
+records = []
+for number, text in enumerate(pages, start=1):
+    records.append({"page": number, "text": text})
+
+print("records:", len(records))
+```
+
+It prints:
+
+```text
+records: 3
+```
+
+Teacher note: Ask: "Which 1 to 3 lines would you change to fix it?" Then STOP. The learner writes the lines. If the fix is wrong, give this hint: "An empty page has nothing to search." and ask: "What should the loop do when the text is only spaces?" If wrong again, show the model fix kindly and go on. Any fix that works is fine.
+
+Model fix. Replace:
+
+```python
+    records.append({"page": number, "text": text})
+```
+
+With:
+
+```python
+    if not text.strip():
+        continue
+    records.append({"page": number, "text": text})
+```
+
+Fixed output:
+
+```text
+records: 2
+```
+
+## Stage 5: Wrap
+
+Teacher note: Ask: "In one line: why can nothing on a scanned page be found?" Then STOP. A good answer: It is a picture, so there is no text to load. If it is wrong, give this hint: "Think about what the loader reads." and ask: "Are there any letters in a photo, from the program's point of view?" If wrong again, give the answer kindly and go on.
+Teacher note: After the learner's line, call next_stage with their words. Then give a one-sentence teaser for the next lesson, "Chunking". Its goal is: "Cut documents into small searchable chunks in two ways, and see how size changes the result." Promise nothing beyond that.

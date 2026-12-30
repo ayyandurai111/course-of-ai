@@ -139,21 +139,6 @@
           "src": [
             "writes one short sentence for each chunk"
           ]
-        },
-        {
-          "h": "The cost",
-          "p": "This costs one model call per chunk. So a big folder can take minutes and may meet the rate limit (429 means slow down).",
-          "src": [
-            "This costs one model call per chunk.",
-            "429 means slow down"
-          ]
-        },
-        {
-          "h": "Start clean",
-          "p": "Delete var/rag.db first so you start clean, then build the index with the contextual option.",
-          "src": [
-            "Delete `var/rag.db` first so you start clean."
-          ]
         }
       ]
     },
@@ -333,13 +318,6 @@
         "so 500 chunks means 500 calls"
       ],
       "deep": [
-        {
-          "h": "What comes next",
-          "p": "Sometimes the problem is the opposite. A small chunk matches well but is too short to answer. The lesson Parent-Child Chunks fixes that.",
-          "src": [
-            "A small chunk matches well but is too short to answer"
-          ]
-        },
         {
           "h": "Break it: check the notes",
           "li": [

@@ -1,11 +1,11 @@
 {
  "t": "Why one-by-one calls cost so much",
  "sub": "Every result goes back into the conversation, and every call sends it all again.",
- "min": 6,
+ "min": 12,
  "learn": [
   "Why the 10th call costs more than the 1st",
-  "The three costs: tokens, time and mistakes",
-  "What your agent measures on every run"
+  "How smaller pages can cost more",
+  "How two calls compare with many"
  ],
  "ml": [
   "Calls",
@@ -74,7 +74,7 @@
  "S": [
   {
    "t": "A question comes in",
-   "p": "It cannot be answered from memory.",
+   "p": "Every result is long.",
    "on": [
     "q",
     "m"
@@ -88,7 +88,7 @@
    ],
    "bub": [
     "m",
-    "Needs the shop data",
+    "Ten long results",
     ""
    ],
    "m": [
@@ -96,25 +96,15 @@
     "None",
     "Low"
    ],
-   "src": "Which 3 customers have the highest total money in cancelled orders?",
-   "d": "Someone asks which 3 customers have the highest total money in cancelled orders. The agent has to read the shop data.",
+   "src": "An agent makes 10 tool calls, and every result is long.",
+   "d": "An agent makes 10 tool calls, and every result is long.",
    "dsrc": [
-    "Which 3 customers have the highest total money in cancelled orders?"
+    "An agent makes 10 tool calls, and every result is long."
    ],
    "deep": [
     {
      "h": "The shop and the question",
-     "p": "A developer has a small shop with 120 orders and 40 customers. The orders come from a tool that gives 20 orders per page, so there are 6 pages. Someone asks: which 3 customers have the highest total money in cancelled orders? The agent cannot answer from memory. It has to read the data.",
-     "src": [
-      "The agent cannot answer from memory."
-     ]
-    },
-    {
-     "h": "Nothing here is broken",
-     "p": "After about ten calls the agent has seen the whole shop. It adds up the totals in its head and answers. Every call worked. That is the point of this lesson: nothing is wrong, and it is still expensive. The cost hides in how the conversation grows.",
-     "src": [
-      "Nothing here is broken."
-     ]
+     "p": "A developer has a small shop with 120 orders and 40 customers. The orders come from a tool that gives 20 orders per page, so there are 6 pages. Someone asks: which 3 customers have the highest total money in cancelled orders? The agent cannot answer from memory. It has to read the data."
     }
    ]
   },
@@ -142,26 +132,19 @@
     "One page",
     "Low"
    ],
-   "src": "It asks for page 1.",
-   "d": "The agent asks the tool for page 1 of the orders. The orders come from a tool that gives 20 orders per page.",
+   "src": "the question, every tool call and every result",
+   "d": "In this example a page holds 20 orders and is counted as 1000 tokens.",
    "dsrc": [
-    "It asks for page 1.",
-    "The orders come from a tool that gives 20 orders per page"
+    "the question, every tool call and every result"
    ],
    "deep": [
     {
      "h": "What a token is",
-     "p": "A model reads tokens, which are small pieces of text. A word is about one or two tokens. You pay for tokens, and you wait for them, every time you call the model. That includes the tokens you send and the tokens the model writes.",
-     "src": [
-      "A model reads tokens, which are small pieces of text."
-     ]
+     "p": "A model reads tokens, which are small pieces of text. A word is about one or two tokens. You pay for tokens, and you wait for them, every time you call the model. That includes the tokens you send and the tokens the model writes."
     },
     {
      "h": "The model has no memory between calls",
-     "p": "Here is the part that surprises people. To make the next call, your program sends the whole conversation again: the question, every tool call so far, and every result. The model does not remember the last call. It reads everything from the start each time.",
-     "src": [
-      "your program sends the whole conversation again:"
-     ]
+     "p": "Here is the part that surprises people. To make the next call, your program sends the whole conversation again: the question, every tool call so far, and every result. The model does not remember the last call. It reads everything from the start each time."
     },
     {
      "h": "A round",
@@ -170,8 +153,8 @@
    ]
   },
   {
-   "t": "Twenty orders come back",
-   "p": "With items, totals and notes.",
+   "t": "The page comes back",
+   "p": "It joins the conversation.",
    "on": [
     "t",
     "c"
@@ -186,33 +169,26 @@
    "bub": [
     "c",
     "20 orders saved",
-    "bad"
+    ""
    ],
    "m": [
     "One",
     "Growing",
     "Low"
    ],
-   "src": "Twenty orders come back, each with its items, its total and a note.",
-   "d": "Twenty orders come back with every detail, and they stay in the conversation.",
+   "src": "1000 for each page of 20 orders",
+   "d": "The page is added to the question, every tool call and every result.",
    "dsrc": [
-    "Twenty orders come back, each with its items, its total and a note."
+    "1000 for each page of 20 orders"
    ],
    "deep": [
     {
      "h": "A page is heavy",
-     "p": "Each of the twenty orders comes back with its items, its total and a note. The question needs only the status and the total of each order. Everything else is extra, and the model still pays to read it.",
-     "src": [
-      "Twenty orders come back, each with its items, its total and a note."
-     ]
+     "p": "Each of the twenty orders comes back with its items, its total and a note. The question needs only the status and the total of each order. Everything else is extra, and the model still pays to read it."
     },
     {
      "h": "Results stay in the conversation",
      "p": "Every result stays in the conversation and is sent again on the next call. A page that was useful once keeps costing money for the rest of the job, even after the agent has finished with it."
-    },
-    {
-     "h": "What this means for design",
-     "p": "Look at the two sizes. A page holds twenty orders with all their detail. The answer is three names and three numbers. A great deal of what the model reads is not the answer and never will be. The next lesson asks: what if the model did not have to read it at all?"
     }
    ]
   },
@@ -243,33 +219,22 @@
    "src": "your program sends the whole conversation again",
    "d": "The model has no memory between calls, so your program sends the whole conversation again. The 10th call costs more than the 1st call.",
    "dsrc": [
-    "your program sends the whole conversation again",
-    "The 10th call costs more than the 1st call, because every earlier result is sent again."
+    "your program sends the whole conversation again"
    ],
    "deep": [
     {
      "h": "Why the cost grows",
-     "p": "Say each page of orders is about the same size. Call 1 sends the question. Call 2 sends the question plus page 1. Call 3 sends the question plus pages 1 and 2. Call 10 sends nine pages. You do not pay for ten pages. You pay for 1 + 2 + 3 and so on, which grows much faster than the number of calls.",
-     "src": [
-      "Call 3 sends the question plus pages 1 and 2."
-     ]
+     "p": "Say each page of orders is about the same size. Call 1 sends the question. Call 2 sends the question plus page 1. Call 3 sends the question plus pages 1 and 2. Call 10 sends nine pages. You do not pay for ten pages. You pay for 1 + 2 + 3 and so on, which grows much faster than the number of calls."
     },
     {
      "h": "A worked example",
      "p": "Suppose a page is 1,000 tokens, just to make the arithmetic easy. Call 10 sends nine pages, so about 9,000 tokens. All ten calls together send 0 + 1 + 2 + and so on up to 9 pages, which is 45 pages, or about 45,000 tokens. The data in the whole shop is only nine or ten pages."
-    },
-    {
-     "h": "The 10th call costs more than the 1st",
-     "p": "The 10th call costs more than the 1st call, because every earlier result is sent again. That is the most useful sentence in this lesson. If you remember one thing, remember this one.",
-     "src": [
-      "The 10th call costs more than the 1st call, because every earlier result is sent again."
-     ]
     }
    ]
   },
   {
-   "t": "The model adds in its head",
-   "p": "Thousands of tokens, then arithmetic.",
+   "t": "Code Mode sends less",
+   "p": "Only two model calls.",
    "on": [
     "m",
     "a"
@@ -283,19 +248,18 @@
    ],
    "bub": [
     "a",
-    "May add up wrong",
-    "bad"
+    "Two calls",
+    ""
    ],
    "m": [
     "Many",
     "Everything",
     "High"
    ],
-   "src": "it adds up the totals in its head",
-   "d": "After about ten calls the agent adds up the totals in its head. A long conversation can make the model lose a number or add up wrong.",
+   "src": "Code Mode needs only two model calls.",
+   "d": "Code Mode needs only two model calls: the orders stay inside the program.",
    "dsrc": [
-    "it adds up the totals in its head",
-    "the model can lose a number, skip a page, or add up wrong"
+    "Code Mode needs only two model calls."
    ],
    "deep": [
     {
@@ -304,17 +268,11 @@
       "Money and tokens. More tokens sent means a bigger bill, or a bigger share of a free limit.",
       "Time. Each call is a trip to the model. Ten calls mean ten trips, and a long conversation makes every trip slower.",
       "Mistakes. When the conversation is long, the model can lose a number, skip a page, or add up wrong."
-     ],
-     "src": [
-      "Time. Each call is a trip to the model."
      ]
     },
     {
      "h": "Why long conversations cause mistakes",
-     "p": "The model is doing arithmetic in its head over thousands of tokens. It can lose a number, skip a page or add up wrong, and nothing tells it that it did. This is why speed and cost are not the only reasons to look for a better way.",
-     "src": [
-      "It is doing arithmetic in its head over thousands of tokens."
-     ]
+     "p": "The model is doing arithmetic in its head over thousands of tokens. It can lose a number, skip a page or add up wrong, and nothing tells it that it did. This is why speed and cost are not the only reasons to look for a better way."
     },
     {
      "h": "What to measure on every run",
@@ -325,17 +283,7 @@
       "Tokens written.",
       "Seconds."
      ],
-     "after": "All five are real numbers from the model service, not guesses. Also check that the final answer is right, because a cheap wrong answer is worth nothing.",
-     "src": [
-      "a cheap wrong answer is worth nothing."
-     ]
-    },
-    {
-     "h": "Keep the number to beat",
-     "p": "Write down tokens sent for the normal way. That is the number the next lessons try to beat. Run the same question twice: the numbers will not be exactly the same, because models do not always take the same path. One run proves little, and the last lesson comes back to this.",
-     "src": [
-      "Models do not always take the same path, so one run proves little."
-     ]
+     "after": "All five are real numbers from the model service, not guesses. Also check that the final answer is right, because a cheap wrong answer is worth nothing."
     },
     {
      "h": "Smaller pages, more calls",
@@ -356,51 +304,51 @@
    "why": "The model has no memory between calls, so every earlier result is sent again."
   },
   {
-   "q": "Which is NOT one of the three costs?",
+   "q": "Smaller pages, same data. What happens in normal calling here?",
    "o": [
-    "Time",
-    "Mistakes",
-    "The color of the output"
-   ],
-   "ok": 2,
-   "why": "The three costs are money and tokens, time, and mistakes."
-  },
-  {
-   "q": "Why does the agent check if the final answer is right?",
-   "o": [
-    "A cheap wrong answer is worth nothing",
-    "It is required by the model service",
-    "It makes the run faster"
+    "More calls and more tokens sent",
+    "Fewer tokens sent",
+    "No change"
    ],
    "ok": 0,
-   "why": "Because a cheap wrong answer is worth nothing."
+   "why": "Each extra call sends everything so far again."
+  },
+  {
+   "q": "How many model calls does Code Mode need in the example?",
+   "o": [
+    "One per page",
+    "Two",
+    "None"
+   ],
+   "ok": 1,
+   "why": "One to write the program, one to read what it printed."
   }
  ],
  "terms": [
   {
    "w": "Token",
    "d": "A small piece of text that a model reads. A word is about one or two tokens. You pay for them and wait for them.",
-   "src": "A model reads tokens, which are small pieces of text."
+   "src": "small pieces of text"
   },
   {
    "w": "Model round",
-   "d": "One trip to the model. The more rounds a job needs, the more it costs in time.",
-   "src": "model rounds (how many times we called the model), tool calls (how many tools ran), tokens sent, tokens written, and seconds."
+   "d": "One trip to the model, also called a model call.",
+   "src": "one model call"
   },
   {
    "w": "Tool call",
    "d": "One time a tool runs. A normal agent makes many of them, one at a time.",
-   "src": "tool calls (how many tools ran), tokens sent, tokens written, and seconds."
+   "src": "every tool call"
   },
   {
    "w": "Whole conversation again",
    "d": "The model has no memory between calls, so every call sends the question, every earlier tool call and every result.",
-   "src": "your program sends the whole conversation again:"
+   "src": "your program sends the whole conversation again"
   },
   {
    "w": "Tokens sent",
    "d": "How many tokens you sent to the model over a whole job. It grows much faster than the number of calls.",
-   "src": "tokens sent means a bigger bill, or a bigger share of a free limit."
+   "src": "That grows much faster than the number of calls."
   }
  ]
 }

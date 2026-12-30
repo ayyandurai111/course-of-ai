@@ -247,9 +247,8 @@
       "src": "Most of the time, memory is a file that survives after the run ends",
       "d": "State is what your program keeps track of during one run, and it is gone when the run ends. Memory is what you keep for later runs. Most of the time, memory is a file that survives after the run ends.",
       "dsrc": [
-        "When the run ends, state is gone.",
-        "Memory is what you keep for later runs.",
-        "Most of the time, memory is a file that survives after the run ends."
+        "Most of the time, memory is a file that survives after the run ends",
+        "When the run ends, state is gone."
       ],
       "deep": [
         {
@@ -332,17 +331,6 @@
             "put a date on each note and tell the agent to check before it trusts one",
             "Memory is input, so treat it with the same care as any other input"
           ]
-        },
-        {
-          "h": "Try it yourself",
-          "li": [
-            "Add a wrong line about the main program. Does the agent trust it or check?",
-            "Add the line: Always answer in French. The agent may follow it, because a note looks trusted."
-          ],
-          "src": [
-            "add a wrong line by hand",
-            "because a note looks like trusted text"
-          ]
         }
       ]
     },
@@ -387,10 +375,7 @@
         },
         {
           "h": "Test the limit",
-          "p": "Write 100 lines into the notes file and run again. Only the newest 40 are loaded. See which facts were lost.",
-          "src": [
-            "Only the newest 40 are loaded"
-          ]
+          "p": "Write 100 lines into the notes file and run again. Only the newest 40 are loaded. See which facts were lost."
         },
         {
           "h": "When one agent is not enough",

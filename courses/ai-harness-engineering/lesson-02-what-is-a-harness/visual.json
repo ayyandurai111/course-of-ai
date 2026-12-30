@@ -73,29 +73,11 @@
         "—",
         "—"
       ],
-      "src": "Same model. Same words in. Why is one useless and the other useful?",
+      "src": "The first says the bug is in",
       "d": "You ask two assistants with the same model to fix the failing tests. The first names a bug in a file that does not exist. The second lists your files, reads the error, changes one line, runs the tests, and tells you they pass.",
       "dsrc": [
-        "The first one says the bug is in utils.py, in a function called parse_date, and gives you a neat fix. But your project has no utils.py.",
-        "The second one lists your files, reads the error, changes one line, runs the tests, and tells you they pass."
-      ],
-      "deep": [
-        {
-          "h": "Two assistants, one task",
-          "p": "Two assistants use the same model. You ask both to fix the failing tests in your project.",
-          "src": [
-            "Two AI assistants use the same model."
-          ]
-        },
-        {
-          "h": "The first answer: confident and made up",
-          "p": "The first assistant says the bug is in utils.py, in a function called parse_date, and gives a neat fix. But the project has no utils.py. The model never saw your project, so it invented a believable one. This is the most important habit to learn about models: a smooth, confident answer is not a sign of knowledge.",
-          "li": [
-            "A model fills gaps with the most likely text. If it cannot see your files, it writes what files like yours usually look like.",
-            "You can spot this kind of answer: it names exact files, functions and line numbers that you never gave it.",
-            "The cure is not a better question. The cure is to give the model real material: the file list, the error text, the code. Getting that material to the model is the harness's job."
-          ]
-        }
+        "The first says the bug is in utils.py",
+        "The second lists your files, reads the error, changes one line, runs the tests"
       ]
     },
     {
@@ -126,22 +108,6 @@
       "d": "A language model reads text and writes text, and that is all it does. It has no memory between calls. It cannot see your files and it cannot run anything.",
       "dsrc": [
         "A language model reads text and writes text. That is all it does. It has no memory between calls. It cannot see your files. It cannot run anything."
-      ],
-      "deep": [
-        {
-          "h": "The experiment: the same question, with and without facts",
-          "p": "You can run this test yourself on any model. Ask the same question twice: how many Python files are in a folder? The first time, send only the question. The second time, put the real list of files in the prompt first.",
-          "code": "question = \"How many Python files are in the workspace folder?\"\n\nask(question)\n# -> a guess, or \"I cannot see your folder\"\n\nfiles = os.listdir(\"workspace\")      # ['helpers.py', 'inventory.py', 'main.py', ...]\nask(f\"Files in the folder:\\n{files}\\n\\n{question}\")\n# -> \"3\"",
-          "after": "Guess before you run it. The first answer will be a guess, or the model will say it cannot see your folder. The second should be right, and the only thing that changed is what the model could read. Results can differ a little from run to run, because models do not always answer the same way."
-        },
-        {
-          "h": "What you will see",
-          "p": "The first answer will be a guess, or the model will say it cannot see your folder. The second answer should be right. Results can differ a little from run to run.",
-          "src": [
-            "The first answer will be a guess, or the model will say it cannot see your folder.",
-            "Results can differ a little from run to run."
-          ]
-        }
       ]
     },
     {
@@ -188,14 +154,6 @@
           "p": "A good harness has exactly one place that talks to the model. Everything else calls that function. Many companies copy the way the openai package talks to a model, so the same small code works with many providers. You only change three settings: the web address, the key and the model name.",
           "code": "from openai import OpenAI\n\nclient = OpenAI(base_url=BASE_URL, api_key=API_KEY)\n\ndef ask_model(messages, tools=None):\n    return client.chat.completions.create(\n        model=MODEL, messages=messages, tools=tools,\n    )",
           "after": "Keeping this in one function pays off later. You can add retries, a log line and a cost counter in one place, and you can swap the model by changing a setting instead of editing the whole program."
-        },
-        {
-          "h": "The default model",
-          "p": "The default model can call tools, which the next lessons need. Model names change over time. If the default name does not work, pick a model that can call tools on build.nvidia.com and set the MODEL variable to its name.",
-          "src": [
-            "It can call tools, which the next lessons need.",
-            "Model names change over time."
-          ]
         }
       ]
     },
@@ -243,22 +201,6 @@
             "A test folder with known contents is the cheapest way to check an agent: you already know the answers.",
             "Put real files there only when you trust the agent's rules, because anything in that folder is something the agent can read."
           ]
-        },
-        {
-          "h": "Why the agent gets its own folder",
-          "p": "The agent should never work inside its own source code. An agent that can read and change its own code can break itself, and it can leak files that have nothing to do with its job. Real projects do it the same way: the agent gets one folder to work in, and a setting says which one.",
-          "code": "WORKSPACE = Path(os.environ.get(\"AGENT_WORKSPACE\", \"workspace\")).resolve()\n\ndef safe_path(name):\n    p = (WORKSPACE / name).resolve()\n    if WORKSPACE not in p.parents and p != WORKSPACE:\n        raise ValueError(\"That path is outside the workspace.\")\n    return p",
-          "after": "The check is worth a close look. resolve() turns a path like ../secrets.txt into its real location, so a trick path cannot slip out of the folder. You will meet this rule again in the lesson on safety."
-        },
-        {
-          "h": "The three pieces a first harness needs",
-          "p": "After this step there are three separate pieces, and each has one job.",
-          "li": [
-            "Model code: the one function that talks to the model, which other code imports.",
-            "A command you run: a small script that sets up the question and prints the answer.",
-            "A work folder: the sample files the agent is allowed to see.",
-            "Keeping the pieces apart makes every later change small. A new tool touches the tools. A new model touches the model code. Nothing else moves."
-          ]
         }
       ]
     },
@@ -284,10 +226,9 @@
         "—"
       ],
       "src": "A harness has six parts",
-      "d": "A harness has six parts, and you will build each one in this course. Testing is one of them: it tells you if the agent works, and why it fails when it does not.",
+      "d": "A harness has six parts, and this course looks at each one. Testing is one of them: it tells you if the agent works, and why it fails when it does not.",
       "dsrc": [
-        "A harness has six parts, and you will build each one in this course:",
-        "Testing tells you if the agent works, and why it fails when it does not."
+        "A harness has six parts."
       ],
       "deep": [
         {
@@ -301,7 +242,6 @@
           ],
           "ordered": true,
           "src": [
-            "A harness has six parts, and you will build each one in this course",
             "The agent loop keeps calling the model until the job is done.",
             "Tools are the actions the model may ask for.",
             "Context is what the model sees on each call. Someone must choose it.",
@@ -367,8 +307,7 @@
           "h": "What changed between the two calls",
           "p": "You ran the listing and pasted the result in. You were the harness.",
           "src": [
-            "The model did not become smarter between the two calls.",
-            "You ran the listing and pasted the result in. You were the harness."
+            "The model did not become smarter between the two calls."
           ]
         },
         {
@@ -379,11 +318,6 @@
             "Which actions may it take?",
             "When should it stop?",
             "What should it forget?"
-          ],
-          "src": [
-            "Every part of a harness does something you could do by hand",
-            "The hard part is not the code. The hard part is the choices.",
-            "What should the model see? Which actions may it take? When should it stop? What should it forget?"
           ]
         },
         {
@@ -410,7 +344,7 @@
   "learn": [
     "A model only reads and writes text",
     "The harness opens files and runs actions",
-    "Six parts you will build"
+    "The six parts of a harness"
   ],
   "Q": [
     {

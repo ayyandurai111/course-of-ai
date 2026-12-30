@@ -2,12 +2,29 @@
 
 Goal: See a model guess without your document, answer correctly with it, and know when RAG is the wrong tool.
 
-Teacher note (lock rules, read first, the server enforces them): Teach one step at a time, in plain, simple words, completely and in detail. Step 1 is the explanation only: no code, no commands. End it with the ONE understanding question and WAIT for the learner's own answer. Then call unlock_code with THEIR words: its reply holds step 2, the reference code and the test steps. Write the files yourself (once), give the exact run commands, and WAIT for the learner to say what they saw. Do the tests the steps ask for, then call ship_and_next with their words about what they saw: it saves the lesson and returns the first step of the next lesson. Never fetch a later step or call mark_done early: the server refuses. (If a combined call fails, the single tools check_answer, get_code, check_run and mark_done do the same job, in the same order.)
+Format: question-led
 
-Teacher note (engagement rules, they fit with the lock rules above): Sound like a friendly coach, not a strict teacher. Use short sentences and plain words. Open the lesson with one warm line that makes it feel small, such as "Just one small thing today." Use the 3:1 rhythm: give three beats of story, real example or tip, then at most one "think about it" line, and never two questions in a row. Prefer a real situation to a plain definition, for example "You own a shop and a customer brings you this problem". Sometimes show a wrong example on purpose, then reveal the mistake yourself in the next sentence. When something fails or an error appears, say that everyone hits this and read it together. Praise only real things (a command worked, a test passed, the learner reached a milestone), in a short honest line. Never invent numbers, statistics or claims such as "80% of people get this wrong". Closing: when ship_and_next returns, end your congratulation with a short teaser for the next lesson, "Loading Documents". Its goal, in the lesson's own words, is: "Read text, Markdown, web pages and PDFs into clean text, where every piece remembers its file and page." Turn that into one curious sentence about what the learner will be able to do next. Promise nothing beyond that goal. It is a teaser, not a question.
+Teacher note (how to teach): Teach one stage at a time and ask one question per message. The learner guesses before any solution, runs the code and writes the fix. Never create or edit their files. Keep it short and friendly. Praise only real things. Never invent numbers or claims.
 
-## Step 1: The confident guess
-Teacher note: Tell the story, then ask the learner: "What would you do to make the model answer correctly?" Wait. Then explain the three letters of RAG. Cover the four "not RAG" cases quickly, one line each.
+## Stage 1: Problem
+
+A team's helper has a RAG index of the shop handbook.
+
+> **Question:** Summarise the whole handbook for me.
+> **Answer:** The handbook says tents can be returned within 60 days.
+
+That is one rule, not a summary.
+
+Teacher note: Ask: "Why do you think the helper answered with only one rule?" Then STOP. A good answer: Retrieval gave the model only one matching piece, but a summary needs the whole document. If it is wrong, give this hint: "Think about how much of the handbook the model was shown." and ask: "If you read only one page of a book, can you summarise the book?" If wrong again, give the answer kindly and go on. Do not give the solution in this stage.
+
+## Stage 2: Concept
+
+RAG has three steps. **Retrieve** finds the right pieces, **Augment** puts them into the prompt, **Generate** writes the answer from them. It is an open-book exam: the answer is only as good as the pages on the desk. So RAG is the wrong tool when the question needs every page.
+
+Teacher note: Start by linking this to the learner's guess, in one sentence. Explain briefly. Then ask one multiple-choice question: "Which job is a poor fit for plain RAG?" A) Finding the return rule in many documents  B) Answering from one manual among hundreds  C) Summarising one whole long report  D) Finding which policy covers tents
+Teacher note: The answer is C: Summarising one whole long report. Then STOP. If the pick is wrong, give this hint: "Look for the job that needs more than a few pieces." and ask: "Which of these needs every page of a document?" If wrong again, give the answer kindly and go on.
+
+### More, only if the learner asks
 
 A team builds a helper for their shop. A customer asks: "How many days do I have to return a tent?" The model answers "30 days". The real rule says 60 days. The model was not lying. It only knows what it read during training, it never read this shop's rules, and so it guessed.
 
@@ -30,30 +47,81 @@ A student who cannot find the right page still writes a poor answer. This is the
 ### What RAG does not do
 RAG does not teach the model a new skill. It does not make the model always right, because the model can still misread a page. And it does not remove the need to check. Each lesson in this course makes one of these weak points stronger.
 
-### Before the test
-Teacher note: Ask this one question and wait: "In RAG, what do Retrieve, Augment and Generate each do? You can use the open-book exam picture." A good answer: Retrieve finds the right pages. Augment puts them in the prompt next to the question. Generate writes the answer from them. If the answer is right or close, thank the learner in a few words and say plainly: "Good, now we are ready for a small test." Then call unlock_code with the learner's own words: its reply holds the next step, the code and the tests. Teach that step and follow its Teacher note. Do not ask "Shall we build?"; waiting for this answer is the only stop here. If the answer is off, explain the idea again with a new, simple example and ask one easier question; then call unlock_code with their next answer and go on.
+## Stage 3: Code
 
-## Step 2: Guess, then read
-Teacher note: The reference code for this lesson is already in the unlock_code reply: do not call get_code again (only if you reached this step with open_lesson, call get_code(2) once). The new files are the folder data/ and scripts/ask_plain.py. Put them in my-rag (use the learner's own documents if they have them, and change the file name and question). Ask the learner what they expect the model to say without the document. Wait, then give the command. Do not say it worked until they report. Project layout: put each new file where the list of new files in this lesson says. Create the folders and empty `__init__.py` files yourself (never ask the learner to make folders), fix the imports, run the lesson command from the project folder, and show the new tree with one reason per folder.
+Show this program in the chat. The learner reads it first.
 
-The new file `scripts/ask_plain.py` asks the same question twice. First with no document. Then with the whole document pasted in.
+```python
+docs = ["Tents: return within 60 days.",
+        "Shoes: return within 30 days.",
+        "Gift cards: no returns."]
 
-    python scripts/ask_plain.py
+def retrieve(question):
+    words = question.lower().split()
+    return [d for d in docs if any(w in d.lower() for w in words)]
 
-Tell your teacher what you see in each part. Is the first answer sure of itself? Is the second one correct?
+question = "tents return"
+found = retrieve(question)
+prompt = " ".join(found) + " Question: " + question
+print("retrieved:", len(found))
+print(prompt)
+```
 
-### A first folder for commands
-This lesson adds your first command, `scripts/ask_plain.py`, and with it a new folder. Two kinds of Python files will live in your project from now on. Files in `src/rag/` are tools that other files import. Files in `scripts/` are things you run. If you can tell them apart at a glance, the project stays easy to read as it grows.
+Teacher note: Ask: "What do you think it prints?" Then STOP. After the guess, ask them to run it and tell you what they see. Why it prints that: All three lines contain the letters 'return' (the gift card line says 'returns'), so all three are retrieved, even the ones about other things. If the guess is wrong, give this hint: "A piece matches when any word of the question appears inside it." and ask: "Does the gift card line contain the letters 'return'?" If wrong again, explain kindly and let them run it.
 
-New this lesson:
-- `scripts/ask_plain.py` (a command you run)
+Expected output:
 
-### Break it
-Teacher note: One test at a time. Before the long question ask: "Can one pasted file answer a question that needs two documents?" Wait for the answer each time. The teacher makes each edit and puts everything back afterwards.
-Try these one at a time.
-- Ask a question the document does not answer, for example: `python scripts/ask_plain.py "Do you sell kayaks?"`. See what the model does with the document in front of it.
-- Ask a long question that needs two documents. Pasting only one file cannot answer it. That is the problem the next lessons solve.
+```text
+retrieved: 3
+Tents: return within 60 days. Shoes: return within 30 days. Gift cards: no returns. Question: tents return
+```
 
-Pasting works for one small file. Next we start to build real retrieval, beginning with how to read many files cleanly.
+## Stage 4: Break
 
-Teacher note: Before you call ship_and_next, ask this one question and wait: "What is one question about your own documents that a pasted file could not answer?" Use the answer to say, in one sentence, what the learner's app can do now. Do not grade the answer.
+Now someone asks for a summary.
+
+```python
+docs = ["Tents: return within 60 days.",
+        "Shoes: return within 30 days.",
+        "Gift cards: no returns."]
+
+def context_for(question):
+    words = question.lower().split()
+    found = [d for d in docs if any(w in d.lower() for w in words)]
+    return found
+
+print(len(context_for("summarise everything about gift cards and the rest")), "of", len(docs))
+```
+
+It prints:
+
+```text
+1 of 3
+```
+
+Teacher note: Ask: "Which 1 to 3 lines would you change to fix it?" Then STOP. The learner writes the lines. If the fix is wrong, give this hint: "A summary should not search at all." and ask: "For a question that starts with 'summarise', which pieces should be returned?" If wrong again, show the model fix kindly and go on. Any fix that works is fine.
+
+Model fix. Replace:
+
+```python
+    words = question.lower().split()
+```
+
+With:
+
+```python
+    if question.startswith("summarise"):
+        return docs
+    words = question.lower().split()
+```
+
+Fixed output:
+
+```text
+3 of 3
+```
+
+## Stage 5: Wrap
+
+Teacher note: Ask: "In one line: why must a summary skip retrieval here?" Then STOP. A good answer: A summary needs the whole document, and retrieval returns only some pieces. If it is wrong, give this hint: "Think about what gets left out." and ask: "What happens to the pieces that did not match?" If wrong again, give the answer kindly and go on.
+Teacher note: After the learner's line, call next_stage with their words. Then give a one-sentence teaser for the next lesson, "Loading Documents". Its goal is: "Read text, Markdown, web pages and PDFs into clean text, where every piece remembers its file and page." Promise nothing beyond that.

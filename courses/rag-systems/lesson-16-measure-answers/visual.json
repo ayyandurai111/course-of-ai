@@ -311,22 +311,6 @@
           "src": [
             "replies in JSON with faithful, correct and a short reason."
           ]
-        },
-        {
-          "h": "extract_json",
-          "p": "extract_json finds the JSON inside the judge's reply, even if the model adds extra words. If it finds nothing, the answer is counted as a failure.",
-          "src": [
-            "finds the JSON inside the judge's reply, even if the model adds extra words.",
-            "the answer is counted as a failure."
-          ]
-        },
-        {
-          "h": "The output",
-          "p": "Each line shows faithful, correct and a short reason. At the end you get two percentages. If you see HTTP 429, wait and try again.",
-          "src": [
-            "At the end you get two percentages.",
-            "If you see HTTP 429, wait and try again."
-          ]
         }
       ]
     },
@@ -364,19 +348,6 @@
           "src": [
             "A judge can be too kind, can like long answers, and can repeat a mistake of the first model.",
             "Judge the judge."
-          ]
-        },
-        {
-          "h": "Break it",
-          "li": [
-            "Change one reference answer to a wrong one. Correctness should drop, faithfulness should not.",
-            "Read every reason and find one you disagree with.",
-            "Check that the question with no answer was refused."
-          ],
-          "src": [
-            "Correctness should drop, faithfulness should not.",
-            "find one you disagree with.",
-            "Check that the question with no answer was refused"
           ]
         }
       ]
@@ -444,11 +415,6 @@
       "w": "Hallucination",
       "d": "A made-up fact. The faithful check looks for it.",
       "src": "This is the check for made-up facts (hallucination)."
-    },
-    {
-      "w": "extract_json",
-      "d": "Finds the JSON inside the judge's reply, even if the model adds extra words.",
-      "src": "extract_json finds the JSON inside the judge's reply, even if the model adds extra words."
     }
   ]
 }

@@ -84,39 +84,30 @@
         "Huge",
         "Wrong"
       ],
-      "src": "Each result is so long that the important facts are buried",
+      "src": "important facts were buried",
       "d": "A developer's tool returned forty fields, including internal codes and a long list of past events. The important facts were buried, and the description never said which field holds the delivery date, so the agent gave wrong delivery dates.",
       "dsrc": [
-        "the tool returns everything the database knows: forty fields, including internal codes and a long list of past events.",
-        "Each result is so long that the important facts are buried, and the tool description never says which field holds the delivery date."
+        "returns everything the database knows: forty fields, including internal codes and a long list of past events",
+        "Each result was so long that the important facts were buried"
       ],
       "deep": [
         {
           "h": "The agent that gave wrong dates",
           "p": "A developer builds an agent to answer questions about customer orders. Her tool returns everything the database knows: forty fields, including internal codes and a long list of past events. Her first tests look fine.",
           "src": [
-            "Say a developer builds an agent to answer questions about customer orders.",
-            "forty fields, including internal codes and a long list of past events",
-            "Her first tests look fine."
+            "forty fields, including internal codes and a long list of past events"
           ]
         },
         {
           "h": "Why the dates went wrong",
           "p": "Then real users ask about orders with many events, and the agent starts giving wrong delivery dates. The model is not broken. The result is so long that the important facts are buried, and the description never says which field holds the delivery date.",
           "src": [
-            "real users ask about orders with many events, and the agent starts giving wrong delivery dates",
-            "The model is not broken.",
-            "the tool description never says which field holds the delivery date"
+            "The model is not broken."
           ]
         },
         {
           "h": "The fix, and two jobs",
-          "p": "She fixes it in an afternoon. The tool now returns six fields with clear names, and the description explains each one. Writing a tool is two jobs. One is normal programming. The other is writing instructions for a very fast new teammate who will never ask you a question. Most developers forget the second job.",
-          "src": [
-            "the tool now returns six fields with clear names, and the description explains what each one means",
-            "Writing a tool is two jobs.",
-            "The second job is the one most developers forget."
-          ]
+          "p": "She fixes it in an afternoon. The tool now returns six fields with clear names, and the description explains each one. Writing a tool is two jobs. One is normal programming. The other is writing instructions for a very fast new teammate who will never ask you a question. Most developers forget the second job."
         }
       ]
     },
@@ -167,14 +158,6 @@
           ]
         },
         {
-          "h": "You know, the model does not",
-          "p": "You know the answers because you wrote the code. The model knows none of them, so it guesses. Guessing is where agents go wrong.",
-          "src": [
-            "You know the answers because you wrote the code.",
-            "The model knows none of them, so it guesses, and guessing is where agents go wrong."
-          ]
-        },
-        {
           "h": "A contract",
           "p": "Anthropic's engineering team says a tool is a contract between normal software, which always behaves the same way, and a model, which does not. So design tools for the model, not just as wrappers around your old functions, and test them with real tasks.",
           "src": [
@@ -216,18 +199,6 @@
       ],
       "deep": [
         {
-          "h": "Fewer, better tools",
-          "p": "It is tempting to turn every function into a tool. But each extra tool is one more thing the model must read and choose between. Say you build an agent that books meetings. You might start with four tools: list_users, list_events, create_event and check_free_time. To book one meeting, the model must call three or four of them in order and carry results between calls. One tool, schedule_event, takes the people and a time window and does the searching inside your code. That is easier for the model and cheaper. Ask what job the model is trying to do, and whether one tool can do the whole job.",
-          "src": [
-            "It is tempting to turn every function into a tool.",
-            "Each extra tool is one more thing the model must read and choose between.",
-            "list_users, list_events, create_event and check_free_time",
-            "the model must call three or four of them in order and carry results between calls",
-            "is easier for the model and cheaper",
-            "can one tool do the whole job?"
-          ]
-        },
-        {
           "h": "Say what, when, and when not",
           "p": "A good description says what the tool does, when to use it, and when not to. A weak description for a file tool is just Reads a file. A better one is longer, and every sentence helps. Input names matter too: path is better than p. If a value needs a certain format, show an example.",
           "li": [
@@ -244,12 +215,7 @@
         },
         {
           "h": "Break it: a vague description",
-          "p": "Change the read_file description to just Reads and run the same question. The model may still do fine, because the task is small and the names are clear. The trouble starts when you have many tools with similar names. One passing test does not make a vague description safe.",
-          "src": [
-            "The model may still do fine, because the task is small and the names are clear.",
-            "The trouble starts when you have many tools with similar names.",
-            "So do not decide that vague descriptions are safe because one test passed."
-          ]
+          "p": "Change the read_file description to just Reads and run the same question. The model may still do fine, because the task is small and the names are clear. The trouble starts when you have many tools with similar names. One passing test does not make a vague description safe."
         }
       ]
     },
@@ -309,11 +275,7 @@
         },
         {
           "h": "Break it: no cut-off note",
-          "p": "Remove the cut-off note from read_file. Ask the agent to read a long file and describe the end of it. See what it says, and whether it tells you the file was cut.",
-          "src": [
-            "remove the cut-off note from read_file",
-            "See what it says, and whether it tells you the file was cut."
-          ]
+          "p": "Remove the cut-off note from read_file. Ask the agent to read a long file and describe the end of it. See what it says, and whether it tells you the file was cut."
         }
       ]
     },
@@ -362,18 +324,8 @@
           ]
         },
         {
-          "h": "Your first test: tools are easy to test",
-          "p": "Tools are plain functions. They need no network and no model, so a test runs in a second and costs nothing. Test the habits that matter: the error lists the files that exist, the cut-off note appears for long files, and search results show a short path inside the folder.",
-          "code": "def test_missing_file_lists_real_files(tmp_path):\n    (tmp_path / \"a.txt\").write_text(\"hi\")\n    result = read_file(\"nope.txt\", root=tmp_path)\n    assert \"a.txt\" in result            # the hint names a real file\n\ndef test_long_file_is_cut_with_a_note(tmp_path):\n    (tmp_path / \"big.txt\").write_text(\"x\" * 50_000)\n    result = read_file(\"big.txt\", root=tmp_path)\n    assert len(result) < 25_000 and \"cut\" in result.lower()",
-          "after": "Run the tests with pytest. Writing tests for tools first is a good habit, because a wrong tool is cheap to fix when you find it here, and expensive when you find it inside a long agent run."
-        },
-        {
           "h": "Break it: a missing file",
-          "p": "Ask the agent to read a file that does not exist. Compare the next step with what happened in the agent loop lesson. A better error message should lead to a faster recovery.",
-          "src": [
-            "Third, ask it to read a file that does not exist.",
-            "A better error message should lead to a faster recovery."
-          ]
+          "p": "Ask the agent to read a file that does not exist. Compare the next step with what happened in the agent loop lesson. A better error message should lead to a faster recovery."
         }
       ]
     },
@@ -429,11 +381,6 @@
             "Your own source code and your .env file are not in the agent's reach, because they are not in that folder.",
             "A fence by path is the first layer, not the last. A symbolic link inside the folder can point outside it, so a careful tool resolves the real path before it opens anything. The lesson on safety returns to this."
           ]
-        },
-        {
-          "h": "Why tools soon need a home outside the agent",
-          "p": "So far every tool lives inside your own program. That works for one agent. Most teams soon have several agents, and they do not want to rewrite the same tools for each one, or fix the same bug three times. They want to write a tool once and let any agent use it.",
-          "after": "That idea has a name: the Model Context Protocol, or MCP. It is a standard way for an agent to ask a separate program for its tools, and it has its own lesson in this course."
         }
       ]
     }

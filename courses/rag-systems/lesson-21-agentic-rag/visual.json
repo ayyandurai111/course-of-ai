@@ -224,13 +224,6 @@
       ],
       "deep": [
         {
-          "h": "The agent calls retrieve directly",
-          "p": "The agent calls retrieve directly, so there are no caching worries when you run it.",
-          "src": [
-            "the agent calls `retrieve` directly"
-          ]
-        },
-        {
           "h": "An agent decides what to do next",
           "p": "A fixed RAG pipeline does the same steps for every question. An agent decides its next step itself. For a question with two parts, such as How long is the return window, and who pays for shipping on a return?, the agent can search for each part separately, read both results and then answer. Give it search as a tool and a clear stop rule.",
           "code": "@tool\ndef search_docs(query: str) -> str:\n    \"\"\"Search the documents. Ask for ONE fact per search.\"\"\"\n    return format_chunks(search(query, top_k=4))\n\nRULES = \"Break a question into parts. Search for each part. Answer only from results. Stop after at most 5 searches.\"\nagent = build_agent(tools=[search_docs], system_prompt=RULES, max_steps=8)",
@@ -328,13 +321,6 @@
             "If still nothing, say",
             "This is called failing closed."
           ]
-        },
-        {
-          "h": "Try a low limit",
-          "p": "Set MAX_STEPS = 1 and ask a hard question.",
-          "src": [
-            "First, set `MAX_STEPS = 1` and ask a hard question."
-          ]
         }
       ]
     },
@@ -375,24 +361,6 @@
           "src": [
             "from all the chunks together, or",
             "if the facts are not there"
-          ]
-        },
-        {
-          "h": "What the demo prints",
-          "p": "It prints the route, any rephrase steps, the answer, and how many chunks it used.",
-          "src": [
-            "It prints the route, any rephrase steps, the answer, and how many chunks it used."
-          ]
-        },
-        {
-          "h": "Try these",
-          "li": [
-            "Send a greeting such as hello. The route should be none.",
-            "Ask something your documents do not cover and watch the rephrase steps end in I don't know."
-          ],
-          "src": [
-            "The route should be none.",
-            "Third, ask something your documents do not cover and watch the rephrase steps end in"
           ]
         },
         {

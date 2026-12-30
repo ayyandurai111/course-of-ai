@@ -35,7 +35,7 @@ const QA: [string, React.ReactNode][] = [
   ],
   [
     "What do I need to start?",
-    "A free Google account, an AI app you can connect (Claude Code, GitHub Copilot, OpenAI Codex, Cursor or Google Antigravity), and a computer to run the lesson code.",
+    "A free Google account. For AI teaching, an AI app you can connect: Claude or ChatGPT are recommended, and other apps with MCP also work. AI Engineer lessons also need Python 3 to run code. Visual lessons need only your browser.",
   ],
   [
     "Do you charge for the AI app?",

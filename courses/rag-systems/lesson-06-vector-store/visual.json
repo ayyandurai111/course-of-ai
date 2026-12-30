@@ -135,22 +135,6 @@
           "src": [
             "embed the question"
           ]
-        },
-        {
-          "h": "Index and search",
-          "p": "The first command prints how many chunks were stored. The second shows the top 3 with their scores and sources.",
-          "src": [
-            "The first prints how many chunks were stored.",
-            "The second shows the top 3 with their scores and sources."
-          ]
-        },
-        {
-          "h": "Run it twice",
-          "p": "Run the build command twice. The total stays the same, because chunks are saved with INSERT OR REPLACE by id. No duplicates.",
-          "src": [
-            "The total stays the same",
-            "No duplicates."
-          ]
         }
       ]
     },

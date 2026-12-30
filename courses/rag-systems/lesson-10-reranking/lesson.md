@@ -2,12 +2,29 @@
 
 Goal: Fetch 20 candidates, then let a second model pick the best 4.
 
-Teacher note (lock rules, read first, the server enforces them): Teach one step at a time, in plain, simple words, completely and in detail. Step 1 is the explanation only: no code, no commands. End it with the ONE understanding question and WAIT for the learner's own answer. Then call unlock_code with THEIR words: its reply holds step 2, the reference code and the test steps. Write the files yourself (once), give the exact run commands, and WAIT for the learner to say what they saw. Do the tests the steps ask for, then call ship_and_next with their words about what they saw: it saves the lesson and returns the first step of the next lesson. Never fetch a later step or call mark_done early: the server refuses. (If a combined call fails, the single tools check_answer, get_code, check_run and mark_done do the same job, in the same order.)
+Format: question-led
 
-Teacher note (engagement rules, they fit with the lock rules above): Sound like a friendly coach, not a strict teacher. Use short sentences and plain words. Open the lesson with one warm line that makes it feel small, such as "Just one small thing today." Use the 3:1 rhythm: give three beats of story, real example or tip, then at most one "think about it" line, and never two questions in a row. Prefer a real situation to a plain definition, for example "You own a shop and a customer brings you this problem". Sometimes show a wrong example on purpose, then reveal the mistake yourself in the next sentence. When something fails or an error appears, say that everyone hits this and read it together. Praise only real things (a command worked, a test passed, the learner reached a milestone), in a short honest line. Never invent numbers, statistics or claims such as "80% of people get this wrong". Closing: when ship_and_next returns, end your congratulation with a short teaser for the next lesson, "Contextual Chunks". Its goal, in the lesson's own words, is: "Add a one-sentence note to every chunk before it is indexed, so each chunk is clear on its own." Turn that into one curious sentence about what the learner will be able to do next. Promise nothing beyond that goal. It is a teaser, not a question.
+Teacher note (how to teach): Teach one stage at a time and ask one question per message. The learner guesses before any solution, runs the code and writes the fix. Never create or edit their files. Keep it short and friendly. Praise only real things. Never invent numbers or claims.
 
-## Step 1: Fast and rough, then slow and sharp
-Teacher note: Tell the idea as a short story. Ask the learner why not use the sharper method on every chunk, then wait.
+## Stage 1: Problem
+
+An app searches 500 chunks with fast, rough scores.
+
+> **Question:** Can I return a tent after using it?
+> **Answer:** Tents come in three colours.
+
+The right chunk exists, but it was ranked 5th and only 4 are sent.
+
+Teacher note: Ask: "Why do you think the right chunk was ranked too low?" Then STOP. A good answer: Embeddings compare the question and chunk separately, which is fast but rough. If it is wrong, give this hint: "The vectors were made before anyone asked this question." and ask: "Did the chunk's numbers know about the question when they were made?" If wrong again, give the answer kindly and go on. Do not give the solution in this stage.
+
+## Stage 2: Concept
+
+Go wide first, then narrow. Fetch 20 candidates with fast search, then let a **reranker** read the question and each candidate together and keep the best 4. It is sharper but slower, so it only sees the candidates.
+
+Teacher note: Start by linking this to the learner's guess, in one sentence. Explain briefly. Then ask one multiple-choice question: "Why not rerank every chunk?" A) It gives worse answers  B) It must run again for every pair, so it is too slow  C) It cannot read text  D) It only works on 4 chunks
+Teacher note: The answer is B: It must run again for every pair, so it is too slow. Then STOP. If the pick is wrong, give this hint: "Think about how many runs one question would need." and ask: "For 500 chunks, how many question and chunk pairs are there?" If wrong again, give the answer kindly and go on.
+
+### More, only if the learner asks
 
 A developer reads a pile of 500 CVs. First she scans each one for 10 seconds and makes a pile of 20. Then she reads those 20 carefully and picks 4. Nobody reads all 500 carefully.
 
@@ -27,31 +44,84 @@ An embedding turns each chunk into numbers once, ahead of time, without seeing a
 ### The cost
 It is one extra call to a server for every question, and a little more waiting. If the call fails, the code keeps the old order.
 
-### Before the reranker
-Teacher note: Ask this one question and wait: "If the reranker's server is down, what should your app do?" A good answer: Print a short note and keep the old order. A broken ranker must not break the answers. If the answer is right or close, thank the learner in a few words and say plainly: "Good, now we are ready for the code." Then call unlock_code with the learner's own words: its reply holds the next step, the code and the tests. Teach that step and follow its Teacher note. Do not ask "Shall we build?"; waiting for this answer is the only stop here. If the answer is off, explain the idea again with a new, simple example and ask one easier question; then call unlock_code with their next answer and go on.
+## Stage 3: Code
 
-## Step 2: Add the reranker
-Teacher note: The reference code for this lesson is already in the unlock_code reply: do not call get_code again (only if you reached this step with open_lesson, call get_code(10) once). New: src/rag/retrieval/rerank.py. Changed: src/rag/pipeline.py (retrieve 20, rerank to k). Update `my-rag`. Ask the learner to guess if the answer will change, then give the command and wait. Project layout: put each new file where the list of new files in this lesson says. Create the folders and empty `__init__.py` files yourself (never ask the learner to make folders), fix the imports, run the lesson command from the project folder, and show the new tree with one reason per folder.
+Show this program in the chat. The learner reads it first.
 
-Your teacher adds `src/rag/retrieval/rerank.py` and updates `src/rag/pipeline.py`. The model name and address are in `src/rag/config.py`. The reranker is Nemotron 3.5 Rerank 8B (`nvidia/nemotron-3.5-rerank-8b`). Its page, with Python example code: https://build.nvidia.com/nvidia/nemotron-3_5-rerank-8b?snippet_tab=Python. At the time of writing they are free to try, but names and limits can change. Run:
+```python
+chunks = ["tent colours", "used tent returns", "tent sizes", "shipping"]
 
-    python scripts/ask.py "your question about your documents"
+def rough(chunk):
+    return "tent" in chunk
 
-Compare the Sources with the lesson "Hybrid Search". Is the best chunk now first?
+def careful(chunk):
+    return ("tent" in chunk) + ("returns" in chunk)
 
-### Where the files go
-These files are new in this lesson. Your teacher puts each one where it belongs, and you can see why from the folder name.
+candidates = [c for c in chunks if rough(c)][:3]
+best = sorted(candidates, key=careful, reverse=True)[:1]
+print("candidates:", candidates)
+print("best:", best)
+```
 
-New this lesson:
-- `src/rag/retrieval/rerank.py` (finds the right chunks)
+Teacher note: Ask: "What do you think it prints?" Then STOP. After the guess, ask them to run it and tell you what they see. Why it prints that: The rough pass keeps the three tent chunks. The careful pass puts the one about returns first. If the guess is wrong, give this hint: "The careful score counts two words." and ask: "Which candidate contains both 'tent' and 'returns'?" If wrong again, explain kindly and let them run it.
 
-### Break it
-Teacher note: One test at a time. Put everything back after each one. Before breaking the reranker ask: "Will the app still answer?" Wait for the answer each time.
+Expected output:
 
-First, set `RERANK_URL` to a wrong address and ask again. You should see the fallback note and still get an answer. Second, ask your teacher to change `top_n` and see how the Sources change.
+```text
+candidates: ['tent colours', 'used tent returns', 'tent sizes']
+best: ['used tent returns']
+```
 
-Do not keep a reranker just because it sounds good. It adds a call and some delay. The lesson "Measure Retrieval" measures if it helps on your questions.
+## Stage 4: Break
 
-Next: even a good chunk can be unclear alone. The lesson "Contextual Chunks" fixes that.
+The reranker's server is down, and the whole app fails with it.
 
-Teacher note: Before you call ship_and_next, ask this one question and wait: "On your documents, would you keep a reranker? What would you measure to decide?" Use the answer to say, in one sentence, what the learner's app can do now. Do not grade the answer.
+```python
+def rerank(candidates):
+    raise ConnectionError("reranker is down")
+
+def search(candidates):
+    try:
+        ordered = rerank(candidates)
+    except ConnectionError:
+        print("app crashed")
+        ordered = []
+    return ordered
+
+print(search(["used tent returns", "tent colours"]))
+```
+
+It prints:
+
+```text
+app crashed
+[]
+```
+
+Teacher note: Ask: "Which 1 to 3 lines would you change to fix it?" Then STOP. The learner writes the lines. If the fix is wrong, give this hint: "You already have a list in a usable order." and ask: "Which variable still holds the results from before reranking?" If wrong again, show the model fix kindly and go on. Any fix that works is fine.
+
+Model fix. Replace:
+
+```python
+        print("app crashed")
+        ordered = []
+```
+
+With:
+
+```python
+        print("reranker failed, keeping the old order")
+        ordered = candidates
+```
+
+Fixed output:
+
+```text
+reranker failed, keeping the old order
+['used tent returns', 'tent colours']
+```
+
+## Stage 5: Wrap
+
+Teacher note: Ask: "In one line: why keep the old order when the reranker fails?" Then STOP. A good answer: A rough order still gives an answer; a broken extra step must not break the app. If it is wrong, give this hint: "Which is worse for the customer?" and ask: "Is a rough answer better than no answer here?" If wrong again, give the answer kindly and go on.
+Teacher note: After the learner's line, call next_stage with their words. Then give a one-sentence teaser for the next lesson, "Contextual Chunks". Its goal is: "Add a one-sentence note to every chunk before it is indexed, so each chunk is clear on its own." Promise nothing beyond that.

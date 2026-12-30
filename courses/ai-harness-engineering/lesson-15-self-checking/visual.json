@@ -87,8 +87,7 @@
       "src": "It guessed, and it sounded sure",
       "d": "An agent answers that the retry limit is set in settings.py, on a certain line. The answer is short and calm, but there is no settings.py. The agent never opened that file. It guessed, and it sounded sure.",
       "dsrc": [
-        "It names a file and a line.",
-        "The agent never opened that file. It guessed, and it sounded sure."
+        "It names a file and a line, but the agent never opened that file."
       ],
       "deep": [
         {
@@ -98,10 +97,7 @@
         },
         {
           "h": "Why asking again fails",
-          "p": "A model that wrote an answer is a poor judge of it. Asked if it is sure, it usually says yes.",
-          "src": [
-            "it will usually say yes"
-          ]
+          "p": "A model that wrote an answer is a poor judge of it. Asked if it is sure, it usually says yes."
         }
       ]
     },
@@ -129,11 +125,10 @@
         "Checking",
         "—"
       ],
-      "src": "A good check looks at something outside the model's own feeling",
+      "src": "A good check looks at something outside the model",
       "d": "A model that wrote an answer is a poor judge of that answer. A good check looks at something outside the model's own feeling.",
       "dsrc": [
-        "A model that wrote an answer is a poor judge of that answer.",
-        "A good check looks at something outside the model's own feeling."
+        "A good check looks at something outside the model."
       ],
       "deep": [
         {
@@ -202,18 +197,8 @@
           ]
         },
         {
-          "h": "Make it guess",
-          "p": "Ask about a login file in the shop-inventory demo. Look for check failed. The honest answer is that no such file exists.",
-          "src": [
-            "so there is no login file at all"
-          ]
-        },
-        {
           "h": "Trace",
-          "p": "Each failed check is also written to the trace.",
-          "src": [
-            "Each failed check is also written to the trace"
-          ]
+          "p": "Each failed check is also written to the trace."
         }
       ]
     },
@@ -259,10 +244,6 @@
           "li": [
             "Set it to zero: nothing is sent back. Compare the answers.",
             "Set it to five and ask something unanswerable. Count model calls, since more fixes cost tokens."
-          ],
-          "src": [
-            "The check no longer sends anything back",
-            "More fixes cost more tokens"
           ]
         }
       ]
@@ -333,27 +314,19 @@
         "Limited",
         "—"
       ],
-      "src": "This check finds invented file names. It cannot find a wrong claim about a real file",
-      "d": "This check finds invented file names. It cannot find a wrong claim about a real file. To catch that, you need a stronger check, such as a second model call or a rule written for your goal.",
+      "src": "this one finds invented file names, not a wrong claim about a real file",
+      "d": "A check is only as good as what it checks. This one finds invented file names. It cannot find a wrong claim about a real file.",
       "dsrc": [
-        "This check finds invented file names. It cannot find a wrong claim about a real file.",
-        "you need a stronger check: a second model call, or a rule written for your goal"
+        "this one finds invented file names, not a wrong claim about a real file"
       ],
       "deep": [
         {
           "h": "The blind spot",
-          "p": "Ask about a real file the agent cannot see, and it may describe it wrongly. This check will not notice.",
-          "src": [
-            "It does not. This check finds invented file names"
-          ]
+          "p": "Ask about a real file the agent cannot see, and it may describe it wrongly. This check will not notice."
         },
         {
           "h": "A stronger check",
-          "p": "Always say what your check catches and misses.",
-          "src": [
-            "a second model call, or a rule written for your goal",
-            "Say clearly what yours catches and what it misses"
-          ]
+          "p": "Always say what your check catches and misses."
         },
         {
           "h": "What comes next",

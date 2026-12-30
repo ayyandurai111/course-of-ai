@@ -238,13 +238,6 @@
             "A person can open the file and check the answer.",
             "Without sources, a wrong answer looks the same as a right one."
           ]
-        },
-        {
-          "h": "Check it yourself",
-          "p": "Use one of your own questions. Read the answer, then open the source it names. Does the text really say that?",
-          "src": [
-            "Read the answer, then open the source it names."
-          ]
         }
       ]
     }
@@ -317,11 +310,6 @@
       "w": "Source list",
       "d": "What the app prints after the answer, so a person can open the file and check.",
       "src": "After the answer, the app prints the list of sources."
-    },
-    {
-      "w": "Pipeline",
-      "d": "The file that joins search, building the prompt, and asking the model.",
-      "src": "joins the pieces: search, build the prompt, ask the model"
     }
   ]
 }

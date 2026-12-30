@@ -2,12 +2,36 @@
 
 Goal: hand a big, multi-step job to a deep agent that plans, delegates and writes files.
 
-Teacher note (lock rules, read first, the server enforces them): Teach one step at a time, in plain, simple words, completely and in detail. Step 1 is the explanation only: no code, no commands. End it with the ONE understanding question and WAIT for the learner's own answer. Then call unlock_code with THEIR words: its reply holds step 2, the reference code and the test steps. Write the files yourself (once), give the exact run commands, and WAIT for the learner to say what they saw. Do the tests the steps ask for, then call ship_and_next with their words about what they saw: it saves the lesson and returns the first step of the next lesson. Never fetch a later step or call mark_done early: the server refuses. (If a combined call fails, the single tools check_answer, get_code, check_run and mark_done do the same job, in the same order.)
+Format: question-led
 
-Teacher note (engagement rules, they fit with the lock rules above): Sound like a friendly coach, not a strict teacher. Use short sentences and plain words. Open the lesson with one warm line that makes it feel small, such as "Just one small thing today." Use the 3:1 rhythm: give three beats of story, real example or tip, then at most one "think about it" line, and never two questions in a row. Prefer a real situation to a plain definition, for example "You own a shop and a customer brings you this problem". Sometimes show a wrong example on purpose, then reveal the mistake yourself in the next sentence. When something fails or an error appears, say that everyone hits this and read it together. Praise only real things (a command worked, a test passed, the learner reached a milestone), in a short honest line. Never invent numbers, statistics or claims such as "80% of people get this wrong". Closing: when ship_and_next returns, end your congratulation with a short teaser for the next lesson, "LangGraph". Its goal, in the lesson's own words, is: "draw the steps of a workflow yourself as a graph, with state, nodes, edges and a loop." Turn that into one curious sentence about what the learner will be able to do next. Promise nothing beyond that goal. It is a teaser, not a question.
+Teacher note: About 12 minutes. One question per message, then stop. The learner writes the code; never create or edit their files. Never show a solution before the learner has felt the problem. Wrong answer: one hint and a different question; wrong again: give the answer kindly. If they say "just tell me", tell them. Setup, if needed: `pip install deepagents`. No API key is needed: a fake chat model stands in for a real one and its replies are scripted.
 
-## Step 1: When one loop is not enough
-Teacher note: Tell the story first. Then teach the names, parameters and ideas one block at a time, in plain words. Short example lines are fine here, but the full code comes in step 2. Make sure the learner understands the block that the question is about. Short usage lines (a function call with its parameters) are part of the explanation: show them in plain text, but write no project files and give no commands to run in this step. Do not ask the learner anything in this reply: when they reply, call ask_question with their own words, and it hands out the question.
+## Problem
+Teacher note: PROBLEM. Tell the story, show the plain Python, ask them to guess what you ask below. Do not name the solution.
+
+Meena asks for a report: compare the return rules for three products and list all shipping options. That is a job, not a question. A normal agent can lose track, forget a part, or fill its context with raw search results.
+
+```python
+job = ["tent rules", "stove rules", "boot rules", "shipping options"]
+done = job[:2]                      # one long loop, no plan
+
+print("forgotten:", [j for j in job if j not in done])
+```
+
+It prints:
+
+```text
+forgotten: ['boot rules', 'shipping options']
+```
+
+**Your guess:** What would help an agent finish a long job?
+
+## Concept
+Teacher note: Ask this one question after linking the concept to their guess. CONCEPT first, briefly. Question: "Compared with a plain create_agent agent, what does create_deep_agent add by default?" Options: A) A graphical interface for chatting with the agent in a browser. B) Free access to larger models without any API key. C) A to-do planning tool, virtual file tools, and the ability to use subagents. D) A built-in database that indexes all of your documents. Right: C. Hint: think about what you use for a long job: a list, a notebook, helpers.
+
+Deep Agents is a separate package on top of LangChain. `create_deep_agent` adds a to-do planning tool, virtual file tools and subagents. The files live in the agent's state, not on your disk. Use it for long jobs, not quick questions.
+
+### More detail (only if the learner asks)
 
 Meena asks for a report: compare the return rules for three kinds of product and list all the shipping options. An agent from the Your First Agent lesson answers questions, but this is a **job**: several lookups, a plan, a written result. A normal agent can lose track, forget a part, or fill its context with raw search results. A **deep agent** is built for this kind of long job.
 
@@ -44,35 +68,92 @@ Use a deep agent for long jobs with many steps, plans, and results that should b
 ### Honest cautions
 The package is still before version 1.0, so its API changes faster than LangChain's. Pin the version you tested and read the release notes before you upgrade. The file system and the subagents add power and add risk, so keep real file access narrow, and use `permissions` and `interrupt_on` when the agent can change real files. Everything from the Human Approval to Fault Tolerance lessons (approval, guardrails, retries) applies here as well.
 
-### Before the code
-Teacher note: Ask this one question and wait: "Compared with a plain create_agent agent, what does create_deep_agent add by default?" Turn it into a multiple-choice question with these four options, in this order: A) A graphical interface for chatting with the agent in a browser. B) Free access to larger models without any API key. C) A to-do planning tool, virtual file tools, and the ability to use subagents. D) A built-in database that indexes all of your documents. (the right option is C; the other three are believable wrong ones of about the same length. If you reword them, keep exactly one right and keep the same letter for it.) If the pick is right, thank the learner in a few words, say plainly: "Good, now we are ready for the code.", then call unlock_code with the letter AND the full text of the option they chose (it does the check_answer job). Teach the next step from its reply and follow its Teacher note. Do not ask "Shall we build?"; waiting for the pick is the only stop here. If the pick is wrong, give ONE small hint (not the answer) and let them pick again; after a second miss, explain kindly in simpler words, ask one easier multiple-choice question, and call unlock_code (or check_answer) with their next pick.
+### Also worth knowing
+It needs Python 3.11 or newer (`pip install deepagents`) and is before version 1.0, so pin the version. `system_prompt` is added to the default instructions. A subagent is a dictionary with `name`, `description`, `system_prompt` and `tools`, and the built-in `task` tool calls it. `backend` chooses where files live, `permissions` and `interrupt_on` guard real files. Commands can run only with a sandbox backend.
 
-## Step 2: Build it and try it
-Teacher note: The reference code for this lesson is already in the unlock_code reply: do not call get_code again (only if you reached this step with open_lesson, call get_code(18) once). New: src/mylc/deep/deep_agent.py (build_deep_agent and researcher_spec), scripts/deep_demo.py and tests/test_deep.py; config.py gets DEEP_RECURSION_LIMIT and requirements.txt gets deepagents. Read the learner's own files from their project folder with your own file tools (never call get_code once per file) and walk through them: researcher_spec is a plain dictionary (so it can be tested), build_deep_agent passes the document-search tool only to the researcher subagent, and the demo prints each model step, each tool result, and at the end the files and to-do items in the final state. Create the folders yourself, run the commands from the project folder and show the new tree with one reason per folder. Before the first run, ask the learner to predict one thing: "Before it writes the report, what do you think the deep agent will do first?" Then give the command and STOP. Never say it worked until they tell you what they saw. When they tell you what they saw (fix any error with them first), do the Break it tests below one at a time: ask what they expect first, then let them run it. You make each edit yourself, compare their guess with the result, and put everything back after each one. If a call fails because a name or parameter differs in the learner's installed version, read the error together and check that function's page in the official LangChain docs. Tell the learner to run pip install -r requirements.txt again first, because deepagents is new and needs Python 3.11 or newer. A deep agent makes many calls, so the free API limits may slow it down: let the learner wait a minute and run again. The files it writes live in the virtual file system of the agent, not on the learner's disk. If a parameter or a name differs in the installed version, read the error together and check the Deep Agents pages of the official docs. If the model struggles with the long default instructions, say so honestly and let the learner try another model in MODEL. Then call ship_and_next with their own words about what they saw: it records the run and finishes the lesson, so do not call check_run or mark_done yourself.
+### From the course's full project
+In the project, the main agent hands lookups to a researcher subagent. The researcher is the only one with the document-search tool. Experiments: give it a very small job. Is that worth the extra calls? Remove the instruction to delegate: does the report keep its source file names?
 
-The new code is small. `src/mylc/deep/deep_agent.py` has `researcher_spec` (a subagent as a dictionary) and `build_deep_agent`, which calls `create_deep_agent` with your model, a system prompt and the researcher. The researcher is the only one with the document-search tool from the Agentic RAG lesson. `scripts/deep_demo.py` gives the agent a report job and prints what it does, step by step, from the state it streams.
+## Code
+Teacher note: Show the code. Ask: "Which tools will be called, and in what order?" Stop. Then they run it.
 
-    pip install -r requirements.txt
-    pytest tests/test_deep.py
-    python scripts/deep_demo.py
+```python
+from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
+from langchain.messages import AIMessage
+from deepagents import create_deep_agent
 
-New this lesson:
-- `src/mylc/deep/deep_agent.py` (the deep agent and its researcher)
-- `scripts/deep_demo.py` (a report job, with every step shown)
-- `tests/test_deep.py` (fast tests, no network)
-- `src/mylc/config.py` (a higher step limit) and `requirements.txt` (one new package)
+class FakeModel(GenericFakeChatModel):      # stand-in model: no API key
+    def bind_tools(self, tools, **kwargs):  # its replies are scripted below
+        return self
 
-### Break it
-Teacher note: One test at a time, only after the learner has run the code and told you what they saw. Ask what they expect first, then let them run it. You make each edit yourself and put everything back afterwards.
-Try these one at a time, and put everything back after each one.
+def call(name, args, id):
+    return AIMessage("", tool_calls=[{"name": name, "args": args, "id": id}])
 
-First, read the printed steps. Find the planning step, the delegation to the researcher, and the file write. Which of them would a plain agent not have done?
+model = FakeModel(messages=iter([
+    call("write_todos", {"todos": [{"content": "write report", "status": "in_progress"}]}, "1"),
+    call("write_file", {"file_path": "/report.md", "content": "Tents: 60 days."}, "2"),
+    AIMessage("The report is in /report.md.")]))
+agent = create_deep_agent(model=model)
+result = agent.invoke({"messages": [{"role": "user", "content": "Write the report."}]})
 
-Second, give it a small job: `python scripts/deep_demo.py "How much is express shipping?"`. Does it still make a plan and a file? Is that worth the extra calls?
+print([c["name"] for m in result["messages"] if m.type == "ai" for c in m.tool_calls])
+print(list(result["files"]))
+```
 
-Third, remove the sentence "Hand every document lookup to the researcher" from `DEEP_PROMPT`. Where does the agent look for facts now, and does the report keep its source file names?
+Expected:
 
-### Before you go on
-A deep agent decides its own steps. Sometimes you want the opposite: the steps are fixed, and you want to draw them. That is LangGraph, in the next lesson.
+```text
+['write_todos', 'write_file']
+['/report.md']
+```
 
-Teacher note: Before you call ship_and_next, ask this one question and wait: "What is one long job in your own agent's work that would suit a deep agent, and what real files would you NOT let it touch?" Use the answer to say, in one sentence, what the learner's agent can do now. Do not grade the answer.
+## Break
+Teacher note: The learner writes 1 to 3 lines that fix it. Hint if stuck: the files are part of the result. Do not show the answer below until they have tried twice.
+
+The agent says the report is written. Your program looks for it on disk and finds nothing.
+
+```python
+from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
+from langchain.messages import AIMessage
+from deepagents import create_deep_agent
+
+class FakeModel(GenericFakeChatModel):      # stand-in model: no API key
+    def bind_tools(self, tools, **kwargs):  # its replies are scripted below
+        return self
+
+def call(name, args, id):
+    return AIMessage("", tool_calls=[{"name": name, "args": args, "id": id}])
+
+model = FakeModel(messages=iter([
+    call("write_todos", {"todos": [{"content": "write report", "status": "in_progress"}]}, "1"),
+    call("write_file", {"file_path": "/report.md", "content": "Tents: 60 days."}, "2"),
+    AIMessage("The report is in /report.md.")]))
+agent = create_deep_agent(model=model)
+result = agent.invoke({"messages": [{"role": "user", "content": "Write the report."}]})
+
+try:
+    print(open("report.md").read())
+except FileNotFoundError:
+    print("no report.md on disk")
+```
+
+It prints:
+
+```text
+no report.md on disk
+```
+
+Answer (for the teacher):
+
+```python
+print(result["files"]["/report.md"]["content"])
+```
+
+With the fix it prints:
+
+```text
+Tents: 60 days.
+```
+
+## Wrap
+Teacher note: Ask: "Why is a virtual file system the safe default?" One line from them. Then this teaser: "The next lesson lets you draw the steps of a workflow yourself."

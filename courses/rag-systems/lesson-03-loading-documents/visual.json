@@ -207,14 +207,6 @@
             "Tables turn into messy lines.",
             "Strange characters can appear."
           ]
-        },
-        {
-          "h": "Try it",
-          "p": "Add an empty file. It is skipped. Look at a page with a table. Tables often come out as messy text. Note it, because you may need to fix it later.",
-          "src": [
-            "Add an empty file. It is skipped.",
-            "Tables often come out as messy text."
-          ]
         }
       ]
     },

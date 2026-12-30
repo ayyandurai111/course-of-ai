@@ -2,12 +2,37 @@
 
 Goal: pause the agent before a risky action, so a person can approve, edit or reject it.
 
-Teacher note (lock rules, read first, the server enforces them): Teach one step at a time, in plain, simple words, completely and in detail. Step 1 is the explanation only: no code, no commands. End it with the ONE understanding question and WAIT for the learner's own answer. Then call unlock_code with THEIR words: its reply holds step 2, the reference code and the test steps. Write the files yourself (once), give the exact run commands, and WAIT for the learner to say what they saw. Do the tests the steps ask for, then call ship_and_next with their words about what they saw: it saves the lesson and returns the first step of the next lesson. Never fetch a later step or call mark_done early: the server refuses. (If a combined call fails, the single tools check_answer, get_code, check_run and mark_done do the same job, in the same order.)
+Format: question-led
 
-Teacher note (engagement rules, they fit with the lock rules above): Sound like a friendly coach, not a strict teacher. Use short sentences and plain words. Open the lesson with one warm line that makes it feel small, such as "Just one small thing today." Use the 3:1 rhythm: give three beats of story, real example or tip, then at most one "think about it" line, and never two questions in a row. Prefer a real situation to a plain definition, for example "You own a shop and a customer brings you this problem". Sometimes show a wrong example on purpose, then reveal the mistake yourself in the next sentence. When something fails or an error appears, say that everyone hits this and read it together. Praise only real things (a command worked, a test passed, the learner reached a milestone), in a short honest line. Never invent numbers, statistics or claims such as "80% of people get this wrong". Closing: when ship_and_next returns, end your congratulation with a short teaser for the next lesson, "Guardrails". Its goal, in the lesson's own words, is: "protect the agent and its users with personal-data filters, call limits, and defenses against instructions hidden in documents." Turn that into one curious sentence about what the learner will be able to do next. Promise nothing beyond that goal. It is a teaser, not a question.
+Teacher note: About 12 minutes. One question per message, then stop. The learner writes the code; never create or edit their files. Never show a solution before the learner has felt the problem. Wrong answer: one hint and a different question; wrong again: give the answer kindly. If they say "just tell me", tell them. Setup, if needed: `pip install langchain`. No API key is needed: a fake chat model stands in for a real one and its replies are scripted.
 
-## Step 1: Some actions need a yes from a person
-Teacher note: Tell the story first. Then teach the names, parameters and ideas one block at a time, in plain words. Short example lines are fine here, but the full code comes in step 2. Make sure the learner understands the block that the question is about. Short usage lines (a function call with its parameters) are part of the explanation: show them in plain text, but write no project files and give no commands to run in this step. Do not ask the learner anything in this reply: when they reply, call ask_question with their own words, and it hands out the question.
+## Problem
+Teacher note: PROBLEM. Tell the story, show the plain Python, ask them to guess what you ask below. Do not name the solution.
+
+Meena tells the agent: "Clean up my workspace." The agent has a delete tool and picks the wrong file. A deleted file does not come back. Reading is harmless; deleting, sending an email or paying money is not.
+
+```python
+files = ["notes.md", "scratch.txt"]
+model_choice = "notes.md"       # the model picked the wrong one
+
+files.remove(model_choice)
+print(files)
+```
+
+It prints:
+
+```text
+['scratch.txt']
+```
+
+**Your guess:** How would you stop this without removing the tool?
+
+## Concept
+Teacher note: Ask this one question after linking the concept to their guess. CONCEPT first, briefly. Question: "After a person decides, what do you send to resume the paused agent?" Options: A) A Command with one decision per action, on the same thread. B) A new agent with the same tools and the same question. C) The original question again, but on a brand new thread. D) Nothing at all, because a paused agent resumes on its own. Right: A. Hint: the pause is saved on a thread, so you continue that thread.
+
+Human-in-the-loop: `HumanInTheLoopMiddleware` pauses the run before a risky tool. It needs a checkpointer and a thread id. You continue with `Command(resume=...)`, one decision per action: approve, edit or reject.
+
+### More detail (only if the learner asks)
 
 One day Meena tells the agent: "Clean up my workspace." The agent has a `delete_file` tool, and it picks the wrong file. A deleted file does not come back. Reading a file is harmless. Deleting, sending an email or paying money is not. For the risky tools you want the agent to **stop and ask a person** first. This is **human-in-the-loop**.
 
@@ -52,39 +77,118 @@ Newer LangChain versions can also return an object from `invoke` (the docs examp
 ### Designing it well
 Ask only for the risky tools, or people stop reading and click "approve" without thinking. Show the exact arguments. A reject message is useful, because the model reads it. And approval does not replace the other defenses: our file tools still have the workspace fence, so even an approved `../outside.txt` is refused.
 
-### Before the code
-Teacher note: Ask this one question and wait: "After a person decides, what do you send to resume the paused agent?" Turn it into a multiple-choice question with these four options, in this order: A) A Command with one decision per action, on the same thread. B) A new agent with the same tools and the same question. C) The original question again, but on a brand new thread. D) Nothing at all, because a paused agent resumes on its own. (the right option is A; the other three are believable wrong ones of about the same length. If you reword them, keep exactly one right and keep the same letter for it.) If the pick is right, thank the learner in a few words, say plainly: "Good, now we are ready for the code.", then call unlock_code with the letter AND the full text of the option they chose (it does the check_answer job). Teach the next step from its reply and follow its Teacher note. Do not ask "Shall we build?"; waiting for the pick is the only stop here. If the pick is wrong, give ONE small hint (not the answer) and let them pick again; after a second miss, explain kindly in simpler words, ask one easier multiple-choice question, and call unlock_code (or check_answer) with their next pick.
+### Also worth knowing
+In `interrupt_on`, `True` allows all decisions, `False` never pauses, and `allowed_decisions` lists the answers allowed. A reject message goes back to the model. Ask only for risky tools, or people stop reading. Approval does not replace other defences such as a fence around the folder. The LangChain docs recommend `interrupt_mode="per_call"` for new agents.
 
-## Step 2: Build it and try it
-Teacher note: The reference code for this lesson is already in the unlock_code reply: do not call get_code again (only if you reached this step with open_lesson, call get_code(13) once). New: src/mylc/tools/files.py and src/mylc/tools/__init__.py (changed: the new tools write_file and delete_file, listed in RISKY_TOOLS), src/mylc/middleware/approval.py, scripts/approve.py and tests/test_approval.py. Read the learner's own files from their project folder with your own file tools (never call get_code once per file) and walk through them: approval.py holds the HumanInTheLoopMiddleware setup, the three decision helpers, pending_actions (reads the interrupts) and run_with_decisions (the pause-ask-resume loop); approve.py is only the part that asks a person. Create the folders yourself, run the commands from the project folder and show the new tree with one reason per folder. Before the first run, ask the learner to predict one thing: "For the task 'create scratch.txt, then delete scratch.txt', how many times will the program pause?" Then give the command and STOP. Never say it worked until they tell you what they saw. When they tell you what they saw (fix any error with them first), do the Break it tests below one at a time: ask what they expect first, then let them run it. You make each edit yourself, compare their guess with the result, and put everything back after each one. If a call fails because a name or parameter differs in the learner's installed version, read the error together and check that function's page in the official LangChain docs. Tell the learner that the default task makes and deletes scratch.txt, so no sample file is at risk. Remind them that the checkpointer and the thread id are what make resuming possible. If invoke returns an unexpected object, read the error together and check the human-in-the-loop page of the official docs. Then call ship_and_next with their own words about what they saw: it records the run and finishes the lesson, so do not call check_run or mark_done yourself.
+### From the course's full project
+In the project, the risky tools `write_file` and `delete_file` are listed in `RISKY_TOOLS`, which keeps them apart from the safe `TOOLS`. Experiments: reject an action and read the answer: it had to change its plan. Approve a path outside the folder: the fence still refuses, so approval is one layer, not the only one.
 
-The new code has three parts. `src/mylc/tools/files.py` and `__init__.py` get two risky tools, `write_file` and `delete_file`. They use the same workspace fence as the read tools, and the list `RISKY_TOOLS` keeps them apart from the safe `TOOLS`. `src/mylc/middleware/approval.py` sets up `HumanInTheLoopMiddleware`, with the three decision helpers (`approve`, `edit`, `reject`) and the loop `run_with_decisions`, which runs the agent, asks for a decision for every waiting action, and resumes. `scripts/approve.py` asks YOU in the terminal.
+## Code
+Teacher note: Show the code. Ask: "What will be printed before and after the approval?" Stop. Then they run it.
 
-First the fast tests, which use a fake agent and need no model and no key:
+```python
+from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
+from langchain.messages import AIMessage
+from langchain.agents import create_agent
+from langchain.agents.middleware import HumanInTheLoopMiddleware
+from langchain.tools import tool
+from langgraph.checkpoint.memory import InMemorySaver
+from langgraph.types import Command
 
-    pytest tests/test_approval.py
+class FakeModel(GenericFakeChatModel):      # stand-in model: no API key
+    def bind_tools(self, tools, **kwargs):  # its replies are scripted below
+        return self
 
-Then run the agent and answer its questions. By default it creates `scratch.txt` and deletes it:
+files = ["notes.md", "scratch.txt"]
 
-    python scripts/approve.py
+@tool
+def delete_file(path: str) -> str:
+    """Delete one file."""
+    files.remove(path)
+    return f"deleted {path}"
 
-New this lesson:
-- `src/mylc/tools/files.py` and `__init__.py` (changed: `write_file`, `delete_file`, `RISKY_TOOLS`)
-- `src/mylc/middleware/approval.py` (the pause, the decisions and the resume loop)
-- `scripts/approve.py` (you decide)
-- `tests/test_approval.py` (fast tests, no network)
+model = FakeModel(messages=iter([
+    AIMessage("", tool_calls=[{"name": "delete_file", "args": {"path": "scratch.txt"}, "id": "1"}]),
+    AIMessage("Done.")]))
+agent = create_agent(model, tools=[delete_file], checkpointer=InMemorySaver(),
+                     middleware=[HumanInTheLoopMiddleware(interrupt_on={"delete_file": True})])
+config = {"configurable": {"thread_id": "1"}}
 
-### Break it
-Teacher note: One test at a time, only after the learner has run the code and told you what they saw. Ask what they expect first, then let them run it. You make each edit yourself and put everything back afterwards.
-Try these one at a time, and put everything back after each one.
+agent.invoke({"messages": [{"role": "user", "content": "Clean up."}]}, config)
+print("paused:", files)
+agent.invoke(Command(resume={"decisions": [{"type": "approve"}]}), config)
+print("after:", files)
+```
 
-First, run `python scripts/approve.py --auto reject`. Read the agent's final answer. The reject message went back to the model, and it had to change its plan.
+Expected:
 
-Second, run it again by hand and answer `edit` for the first action. Change the path to `scratch2.txt`. What does the agent do when the result is not what it asked for?
+```text
+paused: ['notes.md', 'scratch.txt']
+after: ['notes.md']
+```
 
-Third, run `python scripts/approve.py "Create a file called ../outside.txt that contains hi"` and answer `approve`. The fence still refuses it: approval is one layer, not the only one.
+## Break
+Teacher note: The learner writes 1 to 3 lines that fix it. Hint if stuck: count the waiting actions. Do not show the answer below until they have tried twice.
 
-### Before you go on
-Your agent can now be stopped before it does harm. The next lesson adds more protection: personal data, limits on cost, and instructions that hide inside documents.
+The model now asks to delete two files in one turn. The program sends only one decision.
 
-Teacher note: Before you call ship_and_next, ask this one question and wait: "Which of your own agent's tools should always need a person's approval, and which should never need it?" Use the answer to say, in one sentence, what the learner's agent can do now. Do not grade the answer.
+```python
+from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
+from langchain.messages import AIMessage
+from langchain.agents import create_agent
+from langchain.agents.middleware import HumanInTheLoopMiddleware
+from langchain.tools import tool
+from langgraph.checkpoint.memory import InMemorySaver
+from langgraph.types import Command
+
+class FakeModel(GenericFakeChatModel):      # stand-in model: no API key
+    def bind_tools(self, tools, **kwargs):  # its replies are scripted below
+        return self
+
+files = ["notes.md", "scratch.txt"]
+
+@tool
+def delete_file(path: str) -> str:
+    """Delete one file."""
+    files.remove(path)
+    return f"deleted {path}"
+
+model = FakeModel(messages=iter([
+    AIMessage("", tool_calls=[{"name": "delete_file", "args": {"path": "scratch.txt"}, "id": "1"},
+                              {"name": "delete_file", "args": {"path": "notes.md"}, "id": "2"}]),
+    AIMessage("Done.")]))
+agent = create_agent(model, tools=[delete_file], checkpointer=InMemorySaver(),
+                     middleware=[HumanInTheLoopMiddleware(interrupt_on={"delete_file": True})])
+config = {"configurable": {"thread_id": "1"}}
+
+agent.invoke({"messages": [{"role": "user", "content": "Clean up."}]}, config)
+actions = agent.get_state(config).interrupts[0].value["action_requests"]
+decisions = [{"type": "reject", "message": "no"}]
+try:
+    agent.invoke(Command(resume={"decisions": decisions}), config)
+except ValueError as error:
+    print(error)
+print(files)
+```
+
+It prints:
+
+```text
+Number of human decisions (1) does not match number of hanging tool calls (2).
+['notes.md', 'scratch.txt']
+```
+
+Answer (for the teacher):
+
+```python
+decisions = [{"type": "reject", "message": "no"} for _ in actions]
+```
+
+With the fix it prints:
+
+```text
+['notes.md', 'scratch.txt']
+```
+
+## Wrap
+Teacher note: Ask: "Why does resuming need the same thread?" One line from them. Then this teaser: "The next lesson adds filters for personal data and limits on cost."

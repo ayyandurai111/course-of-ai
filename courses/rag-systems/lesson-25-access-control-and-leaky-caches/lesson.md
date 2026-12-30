@@ -2,18 +2,35 @@
 
 Goal: Make sure each person only gets answers from documents they may read.
 
-Teacher note (lock rules, read first, the server enforces them): Teach one step at a time, in plain, simple words, completely and in detail. Step 1 is the explanation only: no code, no commands. End it with the ONE understanding question and WAIT for the learner's own answer. Then call unlock_code with THEIR words: its reply holds step 2, the reference code and the test steps. Write the files yourself (once), give the exact run commands, and WAIT for the learner to say what they saw. Do the tests the steps ask for, then call ship_and_next with their words about what they saw: it saves the lesson and returns the first step of the next lesson. Never fetch a later step or call mark_done early: the server refuses. (If a combined call fails, the single tools check_answer, get_code, check_run and mark_done do the same job, in the same order.)
+Format: question-led
 
-Teacher note (engagement rules, they fit with the lock rules above): Sound like a friendly coach, not a strict teacher. Use short sentences and plain words. Open the lesson with one warm line that makes it feel small, such as "Just one small thing today." Use the 3:1 rhythm: give three beats of story, real example or tip, then at most one "think about it" line, and never two questions in a row. Prefer a real situation to a plain definition, for example "You own a shop and a customer brings you this problem". Sometimes show a wrong example on purpose, then reveal the mistake yourself in the next sentence. When something fails or an error appears, say that everyone hits this and read it together. Praise only real things (a command worked, a test passed, the learner reached a milestone), in a short honest line. Never invent numbers, statistics or claims such as "80% of people get this wrong". Closing: when ship_and_next returns, end your congratulation with a short teaser for the next lesson, "Ingestion Pipelines". Its goal, in the lesson's own words, is: "Re-index only the files that changed." Turn that into one curious sentence about what the learner will be able to do next. Promise nothing beyond that goal. It is a teaser, not a question.
+Teacher note (how to teach): Teach one stage at a time and ask one question per message. The learner guesses before any solution, runs the code and writes the fix. Never create or edit their files. Keep it short and friendly. Praise only real things. Never invent numbers or claims.
 
-## Step 1: Permissions at retrieval
-Teacher note: Tell the story and ask: "Where should the check happen: before the model sees the text, or after it answers?" Wait. Then explain the parts below one at a time.
+## Stage 1: Problem
+
+A team adds a staff handbook to the index.
+
+> **Question:** Is there a staff discount? (asked by a customer)
+> **Answer:** Yes, staff get 30% off.
+
+Nobody planned to tell customers.
+
+Teacher note: Ask: "Why do you think the customer got the staff answer?" Then STOP. A good answer: The search looked at every chunk; nothing checked who was asking. If it is wrong, give this hint: "Which chunks could the search see?" and ask: "Where in the app is the customer's group checked?" If wrong again, give the answer kindly and go on. Do not give the solution in this stage.
+
+## Stage 2: Concept
+
+Check permission **at retrieval time**, before the model sees anything. Each chunk is saved with the groups that may read it, and only the asker's chunks are searched. The default is public only.
+
+Teacher note: Start by linking this to the learner's guess, in one sentence. Explain briefly. Then ask one multiple-choice question: "Where should the permission check happen?" A) Before the text reaches the model  B) After the answer is written  C) Only in the web page  D) When the file is named
+Teacher note: The answer is A: Before the text reaches the model. Then STOP. If the pick is wrong, give this hint: "Once a secret is in the prompt, it can come out." and ask: "Can a model reveal text it was never given?" If wrong again, give the answer kindly and go on.
+
+### More, only if the learner asks
 
 Say a team adds a staff handbook to the index. It says staff get 30% off. A customer asks, "Is there a staff discount?" and the app answers. Nobody planned that.
 
 The rule: **check permission at retrieval time, before the model sees anything.** Filtering the answer afterwards is too late, because the secret is already in the prompt.
 
-Here a file at the top of `data/` is "public". A file inside a folder belongs to that folder's group, so `staff/internal-hr.md` is for `staff`. Your teacher adapts this to your own folders. The default is public only.
+Here a file at the top of `data/` is "public". A file inside a folder belongs to that folder's group, so `staff/internal-hr.md` is for `staff`. The default is public only.
 
 ### How the check works
 Each chunk is saved with the groups that may read it. At question time, only the chunks of the asker's groups are searched. The model never sees the rest, so it cannot leak them.
@@ -27,25 +44,76 @@ Three leaks to know:
 
 When you are unsure, fail closed: give less, not more.
 
-### Before the groups
-Teacher note: Ask this one question and wait: "A staff answer was cached. What stops it from reaching a public user?" A good answer: The groups are part of every cache key. If the answer is right or close, thank the learner in a few words and say plainly: "Good, now we are ready for the code." Then call unlock_code with the learner's own words: its reply holds the next step, the code and the tests. Teach that step and follow its Teacher note. Do not ask "Shall we build?"; waiting for this answer is the only stop here. If the answer is off, explain the idea again with a new, simple example and ask one easier question; then call unlock_code with their next answer and go on.
+## Stage 3: Code
 
-## Step 2: Build the group filter
-Teacher note: The reference code for this lesson is already in the unlock_code reply: do not call get_code again (only if you reached this step with open_lesson, call get_code(25) once). New: `data/staff/internal-hr.md`, `allowed_groups` in `src/rag/ingestion/docs.py`, a `groups` filter in `store.load_all`, and `ask.py --groups`.
+Show this program in the chat. The learner reads it first.
 
-Run these three commands:
+```python
+chunks = [("Returns within 60 days.", "public"),
+          ("Staff get 30% off.", "staff")]
 
-    python scripts/build_index.py
-    python scripts/ask.py "staff discount"
-    python scripts/ask.py --groups staff,public "staff discount"
+def search(groups):
+    return [text for text, group in chunks if group in groups]
 
-Ask the learner what each command should say. The first should say it does not know. The second should answer with a source.
+print(search({"public"}))
+print(search({"public", "staff"}))
+```
 
-## Step 3: Break it: the leaking cache
-Teacher note: One test at a time. The teacher edits the code, the learner only runs. Put the fix back afterwards and confirm with the learner. Before the run ask: "Will the public user see the staff answer?" Wait for the answer each time.
+Teacher note: Ask: "What do you think it prints?" Then STOP. After the guess, ask them to run it and tell you what they see. Why it prints that: A customer sees only the public chunk; staff see both. If the guess is wrong, give this hint: "Each chunk is kept only if its group is in the asker's groups." and ask: "Is 'staff' inside the first set?" If wrong again, explain kindly and let them run it.
 
-Ask your teacher to remove `groups` from the cache key. Run the staff question with `--groups staff,public`, then the public one. Watch the leak. Then ask the teacher to put it back.
+Expected output:
 
-Next lesson: keep the index in step with a changing folder.
+```text
+['Returns within 60 days.']
+['Returns within 60 days.', 'Staff get 30% off.']
+```
 
-Teacher note: Before you call ship_and_next, ask this one question and wait: "Which of your documents should only some people read, and which group owns it?" Use the answer to say, in one sentence, what the learner's app can do now. Do not grade the answer.
+## Stage 4: Break
+
+A staff member asks first. Then a customer asks the same question.
+
+```python
+cache = {}
+
+def ask(question, groups):
+    key = question
+    if key not in cache:
+        cache[key] = "30% off" if "staff" in groups else "I don't know"
+    return cache[key]
+
+print(ask("staff discount?", {"public", "staff"}))
+print(ask("staff discount?", {"public"}))
+```
+
+It prints:
+
+```text
+30% off
+30% off
+```
+
+Teacher note: Ask: "Which 1 to 3 lines would you change to fix it?" Then STOP. The learner writes the lines. If the fix is wrong, give this hint: "The cache must know who the answer was made for." and ask: "What differs between the two calls?" If wrong again, show the model fix kindly and go on. Any fix that works is fine.
+
+Model fix. Replace:
+
+```python
+    key = question
+```
+
+With:
+
+```python
+    key = (question, tuple(sorted(groups)))
+```
+
+Fixed output:
+
+```text
+30% off
+I don't know
+```
+
+## Stage 5: Wrap
+
+Teacher note: Ask: "In one line: why put the groups in the cache key?" Then STOP. A good answer: So an answer made for one group is never served to another. If it is wrong, give this hint: "Who was the cached answer made for?" and ask: "Is it the same request if another person asks?" If wrong again, give the answer kindly and go on.
+Teacher note: After the learner's line, call next_stage with their words. Then give a one-sentence teaser for the next lesson, "Ingestion Pipelines". Its goal is: "Re-index only the files that changed." Promise nothing beyond that.

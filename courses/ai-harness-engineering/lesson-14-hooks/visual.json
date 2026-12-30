@@ -141,16 +141,12 @@
           "h": "Before a tool",
           "p": "The hook sees the tool name and arguments. It runs before the permission gate, and a block wins over everything else.",
           "src": [
-            "It sees the tool name and the arguments",
-            "a block wins over everything else"
+            "It sees the tool name and the arguments"
           ]
         },
         {
           "h": "The example",
-          "p": "no_urls_in_arguments blocks any call whose arguments contain a web address. Ask the agent to break the rule and look for the blocked line.",
-          "src": [
-            "blocks any tool call whose arguments contain a web address"
-          ]
+          "p": "no_urls_in_arguments blocks any call whose arguments contain a web address. Ask the agent to break the rule and look for the blocked line."
         }
       ]
     },
@@ -181,9 +177,7 @@
       "src": "A prompt asks. A hook decides",
       "d": "A prompt asks. A hook decides. A hook is a small function that your program calls at a fixed moment, and the model cannot skip it, argue with it, or forget it, because the model is not the one running it.",
       "dsrc": [
-        "A prompt asks.",
-        "A hook is a small function that your program calls at a fixed moment.",
-        "The model cannot skip it, argue with it, or forget it, because the model is not the one running it."
+        "A hook is a small function that your program calls at a fixed moment"
       ],
       "deep": [
         {
@@ -205,10 +199,7 @@
         },
         {
           "h": "Order matters",
-          "p": "With two blocking hooks, the first one that blocks wins, and the model sees its reason.",
-          "src": [
-            "The first one that blocks wins, so the order of hooks matters"
-          ]
+          "p": "With two blocking hooks, the first one that blocks wins, and the model sees its reason."
         }
       ]
     },
@@ -245,23 +236,17 @@
       "deep": [
         {
           "h": "Cleaning results",
-          "p": "hide_secrets removes anything that looks like a key from a tool result, before the model reads it.",
-          "src": [
-            "removes anything that looks like a key from a tool result"
-          ]
+          "p": "hide_secrets removes anything that looks like a key from a tool result, before the model reads it."
         },
         {
           "h": "Turn it off and see",
-          "p": "Comment out its after_tool line and read the fake-key file again. If the key appears in the answer, that is the leak the hook stopped.",
-          "src": [
-            "That is the leak the hook was stopping"
-          ]
+          "p": "Comment out its after_tool line and read the fake-key file again. If the key appears in the answer, that is the leak the hook stopped."
         }
       ]
     },
     {
-      "t": "The model never sees the key",
-      "p": "The secret is removed first.",
+      "t": "Clean what comes back",
+      "p": "An after-tool hook can clean the text before the model reads it.",
       "on": [
         "a",
         "r"
@@ -283,18 +268,12 @@
         "Ran",
         "Clean"
       ],
-      "src": "It never saw the key",
-      "d": "Because the hook cleans the result first, the model never sees the key. In the test, the agent should tell you the file holds a secret that was removed.",
+      "src": "removing anything that looks like a key",
+      "d": "After a tool runs, a hook sees the text it returned and can clean it, for example by removing anything that looks like a key.",
       "dsrc": [
-        "The agent should tell you the file holds a secret that was removed. It never saw the key."
+        "It can clean it before the model reads it, for example by removing anything that looks like a key."
       ],
       "deep": [
-        {
-          "h": "Test it with a fake key",
-          "p": "A hook that hides secrets needs a test that tries to leak one. Create a file in the work folder with a fake key in it, never a real one, and ask the agent to read the file. The hook runs after the tool and replaces anything that looks like a key before the model sees it.",
-          "code": "import re\nKEY = re.compile(r\"(sk|key)-[A-Za-z0-9]{16,}\")\n\ndef hide_secrets(result):\n    return KEY.sub(\"[secret removed]\", result)\n\n# secret-note.txt contains:  my key is sk-FAKE1234567890ABCDEF\n# the model receives:        my key is [secret removed]",
-          "after": "The agent should say that a secret was removed. A pattern like this catches common key shapes, not every secret, so it is one layer and not a full defense."
-        },
         {
           "h": "Clean up after the test",
           "p": "Delete the test file when you are done, even though the key was fake. A habit of leaving test secrets in a work folder is the same habit that, one day, leaves a real one there. A test should leave the folder as it found it."
@@ -343,10 +322,7 @@
         },
         {
           "h": "A broken hook",
-          "p": "Make a hook raise an error. For a safety rule, stopping the run is usually safer than skipping the hook.",
-          "src": [
-            "For a safety rule, stopping is usually the safe answer"
-          ]
+          "p": "Make a hook raise an error. For a safety rule, stopping the run is usually safer than skipping the hook."
         },
         {
           "h": "Keep hooks small",
@@ -410,7 +386,7 @@
     {
       "w": "Hook",
       "d": "A small function that your program calls at a fixed moment. The model cannot skip it, argue with it, or forget it.",
-      "src": "A hook is a small function that your program calls at a fixed moment."
+      "src": "A hook is a small function that your program calls at a fixed moment"
     },
     {
       "w": "Before a tool",

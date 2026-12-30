@@ -2,12 +2,29 @@
 
 Goal: Search with small chunks, but answer with the whole section they came from.
 
-Teacher note (lock rules, read first, the server enforces them): Teach one step at a time, in plain, simple words, completely and in detail. Step 1 is the explanation only: no code, no commands. End it with the ONE understanding question and WAIT for the learner's own answer. Then call unlock_code with THEIR words: its reply holds step 2, the reference code and the test steps. Write the files yourself (once), give the exact run commands, and WAIT for the learner to say what they saw. Do the tests the steps ask for, then call ship_and_next with their words about what they saw: it saves the lesson and returns the first step of the next lesson. Never fetch a later step or call mark_done early: the server refuses. (If a combined call fails, the single tools check_answer, get_code, check_run and mark_done do the same job, in the same order.)
+Format: question-led
 
-Teacher note (engagement rules, they fit with the lock rules above): Sound like a friendly coach, not a strict teacher. Use short sentences and plain words. Open the lesson with one warm line that makes it feel small, such as "Just one small thing today." Use the 3:1 rhythm: give three beats of story, real example or tip, then at most one "think about it" line, and never two questions in a row. Prefer a real situation to a plain definition, for example "You own a shop and a customer brings you this problem". Sometimes show a wrong example on purpose, then reveal the mistake yourself in the next sentence. When something fails or an error appears, say that everyone hits this and read it together. Praise only real things (a command worked, a test passed, the learner reached a milestone), in a short honest line. Never invent numbers, statistics or claims such as "80% of people get this wrong". Closing: when ship_and_next returns, end your congratulation with a short teaser for the next lesson, "Follow-up Questions". Its goal, in the lesson's own words, is: "Make a chat work, so a short follow-up like "And for shoes?" is understood." Turn that into one curious sentence about what the learner will be able to do next. Promise nothing beyond that goal. It is a teaser, not a question.
+Teacher note (how to teach): Teach one stage at a time and ask one question per message. The learner guesses before any solution, runs the code and writes the fix. Never create or edit their files. Keep it short and friendly. Praise only real things. Never invent numbers or claims.
 
-## Step 1: Search small, answer big
-Teacher note: Tell the story. Then ask: "Small chunks match well but are too short to answer from. Big chunks are good to read but match badly. How could we get both?" Wait. Then explain the parts below one at a time.
+## Stage 1: Problem
+
+An app uses very small chunks.
+
+> **Question:** Can I return a used tent?
+> **Answer:** Used tents: see conditions.
+
+The conditions are in the next sentence, which was not sent.
+
+Teacher note: Ask: "Why do you think the answer is cut short?" Then STOP. A good answer: The small chunk matched well but is too short to answer from. If it is wrong, give this hint: "Think about what was sent to the model." and ask: "Where is the rest of that section?" If wrong again, give the answer kindly and go on. Do not give the solution in this stage.
+
+## Stage 2: Concept
+
+Search small, answer big. Cut each section into small **child** chunks and search those. Each child keeps a link to its **parent**, the whole section, and the prompt shows the parent.
+
+Teacher note: Start by linking this to the learner's guess, in one sentence. Explain briefly. Then ask one multiple-choice question: "What is searched, and what is sent to the model?" A) Parents are searched, children are sent  B) Children are searched, their parents are sent  C) Both are searched and sent  D) Only parents, for both
+Teacher note: The answer is B: Children are searched, their parents are sent. Then STOP. If the pick is wrong, give this hint: "Small pieces match precisely." and ask: "Which of the two is better for matching a question?" If wrong again, give the answer kindly and go on.
+
+### More, only if the learner asks
 
 A developer has a problem with chunk size. Small chunks match a question very precisely. But a small chunk is too short for the model to answer well. Big chunks give the model enough to read, but they match less precisely because they hold many ideas.
 
@@ -24,24 +41,73 @@ Children should be small enough to hold one idea. Parents should be big enough t
 ### When to use it
 It works well for long documents where each section tells one story, such as policies and manuals. For short notes it adds little.
 
-### Before parent and child
-Teacher note: Ask this one question and wait: "Search runs over the small children, but the prompt shows the parents. What happens when two children share one parent?" A good answer: The parent is shown once. If the answer is right or close, thank the learner in a few words and say plainly: "Good, now we are ready for the code." Then call unlock_code with the learner's own words: its reply holds the next step, the code and the tests. Teach that step and follow its Teacher note. Do not ask "Shall we build?"; waiting for this answer is the only stop here. If the answer is off, explain the idea again with a new, simple example and ask one easier question; then call unlock_code with their next answer and go on.
+## Stage 3: Code
 
-## Step 2: Build it and compare
-Teacher note: The reference code for this lesson is already in the unlock_code reply: do not call get_code again (only if you reached this step with open_lesson, call get_code(12) once). New: `chunking.make_parent_child`, `build_index.py --parent`, `rag.shown_chunks`. Update `my-rag`. Ask which answer the learner expects to be better, then give the commands and wait.
+Show this program in the chat. The learner reads it first.
 
-Here the children are only 120 characters. That is small on purpose, so you can see the effect. Delete `var/rag.db`, then run:
+```python
+parents = {"tents": "Used tents: see conditions. Clean and dry, within 60 days."}
+children = [("Used tents: see conditions.", "tents"),
+            ("Clean and dry, within 60 days.", "tents")]
 
-    python scripts/build_index.py --parent
-    python scripts/ask.py "your question about your documents"
+for child, parent in children:
+    if "Used" in child:
+        print("matched:", child)
+        print("sent:   ", parents[parent])
+```
 
-Does the answer have more detail than before?
+Teacher note: Ask: "What do you think it prints?" Then STOP. After the guess, ask them to run it and tell you what they see. Why it prints that: Only the first child holds 'Used', but the whole parent section is sent. If the guess is wrong, give this hint: "Look at what the second print looks up." and ask: "Which text does parents[parent] give?" If wrong again, explain kindly and let them run it.
 
-### Break it
-Teacher note: One test at a time. Delete `var/rag.db` between builds. Before the build without `--parent` ask which answer will be better, and why. Wait for the answer each time.
+Expected output:
 
-Delete `var/rag.db`, build without `--parent`, ask the same question, and compare the answers. Then ask your teacher what happens if a section is very long (the parent can be too big for the prompt).
+```text
+matched: Used tents: see conditions.
+sent:    Used tents: see conditions. Clean and dry, within 60 days.
+```
 
-Next: so far every question stands alone. The lesson "Follow-up Questions" makes a chat work.
+## Stage 4: Break
 
-Teacher note: Before you call ship_and_next, ask this one question and wait: "Which of your documents has long sections that each tell one story, so parent and child chunks would fit?" Use the answer to say, in one sentence, what the learner's app can do now. Do not grade the answer.
+Now both children of one section match.
+
+```python
+parents = {"tents": "Used tents: clean and dry, within 60 days."}
+matches = ["tents", "tents"]
+
+context = []
+for parent in matches:
+    context.append(parents[parent])
+
+print("sections sent:", len(context))
+```
+
+It prints:
+
+```text
+sections sent: 2
+```
+
+Teacher note: Ask: "Which 1 to 3 lines would you change to fix it?" Then STOP. The learner writes the lines. If the fix is wrong, give this hint: "Check before you add." and ask: "How can the loop tell that this section is already in the list?" If wrong again, show the model fix kindly and go on. Any fix that works is fine.
+
+Model fix. Replace:
+
+```python
+    context.append(parents[parent])
+```
+
+With:
+
+```python
+    if parents[parent] not in context:
+        context.append(parents[parent])
+```
+
+Fixed output:
+
+```text
+sections sent: 1
+```
+
+## Stage 5: Wrap
+
+Teacher note: Ask: "In one line: why send a shared parent only once?" Then STOP. A good answer: A repeat adds cost and noise but no new information. If it is wrong, give this hint: "Think about what the second copy tells the model." and ask: "Does reading the same section again add a fact?" If wrong again, give the answer kindly and go on.
+Teacher note: After the learner's line, call next_stage with their words. Then give a one-sentence teaser for the next lesson, "Follow-up Questions". Its goal is: "Make a chat work, so a short follow-up like "And for shoes?" is understood." Promise nothing beyond that.

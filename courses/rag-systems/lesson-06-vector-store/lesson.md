@@ -2,12 +2,29 @@
 
 Goal: Store chunks with their vectors in a file and search them by meaning.
 
-Teacher note (lock rules, read first, the server enforces them): Teach one step at a time, in plain, simple words, completely and in detail. Step 1 is the explanation only: no code, no commands. End it with the ONE understanding question and WAIT for the learner's own answer. Then call unlock_code with THEIR words: its reply holds step 2, the reference code and the test steps. Write the files yourself (once), give the exact run commands, and WAIT for the learner to say what they saw. Do the tests the steps ask for, then call ship_and_next with their words about what they saw: it saves the lesson and returns the first step of the next lesson. Never fetch a later step or call mark_done early: the server refuses. (If a combined call fails, the single tools check_answer, get_code, check_run and mark_done do the same job, in the same order.)
+Format: question-led
 
-Teacher note (engagement rules, they fit with the lock rules above): Sound like a friendly coach, not a strict teacher. Use short sentences and plain words. Open the lesson with one warm line that makes it feel small, such as "Just one small thing today." Use the 3:1 rhythm: give three beats of story, real example or tip, then at most one "think about it" line, and never two questions in a row. Prefer a real situation to a plain definition, for example "You own a shop and a customer brings you this problem". Sometimes show a wrong example on purpose, then reveal the mistake yourself in the next sentence. When something fails or an error appears, say that everyone hits this and read it together. Praise only real things (a command worked, a test passed, the learner reached a milestone), in a short honest line. Never invent numbers, statistics or claims such as "80% of people get this wrong". Closing: when ship_and_next returns, end your congratulation with a short teaser for the next lesson, "Retrieve and Answer". Its goal, in the lesson's own words, is: "Ask a question and get an answer built from the retrieved chunks, with a list of sources." Turn that into one curious sentence about what the learner will be able to do next. Promise nothing beyond that goal. It is a teaser, not a question.
+Teacher note (how to teach): Teach one stage at a time and ask one question per message. The learner guesses before any solution, runs the code and writes the fix. Never create or edit their files. Keep it short and friendly. Praise only real things. Never invent numbers or claims.
 
-## Step 1: A database that is just rows
-Teacher note: Ask: "We have 100 chunks with vectors. How would you find the closest to a question?" Wait. Most learners say "compare with all". Confirm that is exactly it.
+## Stage 1: Problem
+
+A team's app searches its chunk file by meaning.
+
+> **Question:** What is the capital of Peru?
+> **Answer:** From your documents: Tents can be returned within 60 days.
+
+Nothing about Peru is in the shop's files.
+
+Teacher note: Ask: "Why do you think it returned a tent rule?" Then STOP. A good answer: Search always returns the closest rows, even when none of them is useful. If it is wrong, give this hint: "What does the search do when nothing fits well?" and ask: "Can a list of scores be empty if there are rows to compare with?" If wrong again, give the answer kindly and go on. Do not give the solution in this stage.
+
+## Stage 2: Concept
+
+A vector store is rows in a file: id, text, vector and details. Search is a loop that compares the question vector with every row and takes the top k. For thousands of chunks, that is enough. It always returns k rows, and only the score hints whether they are useful.
+
+Teacher note: Start by linking this to the learner's guess, in one sentence. Explain briefly. Then ask one multiple-choice question: "You search for something your documents never mention, with k = 3. What comes back?" A) Nothing  B) An error  C) Three rows with scores  D) Every row
+Teacher note: The answer is C: Three rows with scores. Then STOP. If the pick is wrong, give this hint: "The loop only sorts and cuts." and ask: "Does the loop ever check whether a score is good enough?" If wrong again, give the answer kindly and go on.
+
+### More, only if the learner asks
 
 A team thinks they need a big special "vector database". At this size they do not. A vector store is rows in a file, and search is a loop: compare the question vector with every chunk vector and take the top k (the best few).
 
@@ -27,30 +44,81 @@ For thousands of chunks, a loop is fast enough and easy to read. You can open th
 ### Watch out
 Search always returns k results, even for a question that has nothing to do with your documents. The score is the only hint. The lesson "Grounded Answers" uses it.
 
-### Before the index
-Teacher note: Ask this one question and wait: "You search for something that is not in your documents. Will the search return nothing, or three results? Why?" A good answer: Three results. Search always returns the top k, and it cannot tell if they are useful. The scores show it. If the answer is right or close, thank the learner in a few words and say plainly: "Good, now we are ready for the code." Then call unlock_code with the learner's own words: its reply holds the next step, the code and the tests. Teach that step and follow its Teacher note. Do not ask "Shall we build?"; waiting for this answer is the only stop here. If the answer is off, explain the idea again with a new, simple example and ask one easier question; then call unlock_code with their next answer and go on.
+## Stage 3: Code
 
-## Step 2: Index and search
-Teacher note: The reference code for this lesson is already in the unlock_code reply: do not call get_code again (only if you reached this step with open_lesson, call get_code(6) once). New: src/rag/retrieval/store.py, scripts/build_index.py, scripts/search_demo.py. Copy into my-rag. Ask what the learner expects for a question in their own words. Give the first command, wait for the report, then the second. Project layout: put each new file where the list of new files in this lesson says. Create the folders and empty `__init__.py` files yourself (never ask the learner to make folders), fix the imports, run the lesson command from the project folder, and show the new tree with one reason per folder.
+Show this program in the chat. The learner reads it first.
 
-    python scripts/build_index.py
-    python scripts/search_demo.py "Can I return a tent?"
+```python
+rows = [("tents", [0.9, 0.1]), ("shipping", [0.1, 0.9]), ("shoes", [0.7, 0.3])]
+question = [0.0, 0.1]
 
-The first prints how many chunks were stored. The second shows the top 3 with their scores and sources.
+def score(vector):
+    return sum(a * b for a, b in zip(question, vector))
 
-### Files the app makes
-The index is a file the program creates, so it should not sit beside your code. Your teacher sets up `var/` for such files: the database, logs and caches. It is listed in `.gitignore`, so you never share it by mistake. The path is set once in `config.py`, so no other file needs to know where `var/` is.
+for name, vector in sorted(rows, key=lambda r: score(r[1]), reverse=True)[:2]:
+    print(name, round(score(vector), 2))
+```
 
-New this lesson:
-- `scripts/build_index.py` (a command you run)
-- `scripts/search_demo.py` (a command you run)
-- `src/rag/retrieval/store.py` (finds the right chunks)
+Teacher note: Ask: "What do you think it prints?" Then STOP. After the guess, ask them to run it and tell you what they see. Why it prints that: The loop scores every row, sorts, and keeps two. Even low scores are returned. If the guess is wrong, give this hint: "Multiply the pairs and add them for each row." and ask: "Only the second number of the question is not zero. Which rows have the biggest second number?" If wrong again, explain kindly and let them run it.
 
-### Break it
-Teacher note: One test at a time. Before the unrelated search ask: "Will it return nothing, or three results?" Wait for the answer each time. The teacher makes each edit and puts everything back afterwards.
-- Run `python scripts/build_index.py` twice. The total stays the same, because chunks are saved with `INSERT OR REPLACE` by id. No duplicates.
-- Search something not in your documents. It still returns 3 results. Search always returns something, even if it is useless. Look at the scores.
+Expected output:
 
-Next: give the best chunks to the model and get a real answer.
+```text
+shipping 0.09
+shoes 0.03
+```
 
-Teacher note: Before you call ship_and_next, ask this one question and wait: "How many chunks do you think your documents will make, and will a simple loop be enough?" Use the answer to say, in one sentence, what the learner's app can do now. Do not grade the answer.
+## Stage 4: Break
+
+The index is built twice.
+
+```python
+import sqlite3
+
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE chunks (id TEXT, text TEXT)")
+
+def build():
+    db.execute("INSERT INTO chunks VALUES (?, ?)", ("tent-1", "60 day returns"))
+
+build()
+build()
+print("rows:", db.execute("SELECT COUNT(*) FROM chunks").fetchone()[0])
+```
+
+It prints:
+
+```text
+rows: 2
+```
+
+Teacher note: Ask: "Which 1 to 3 lines would you change to fix it?" Then STOP. The learner writes the lines. If the fix is wrong, give this hint: "The database must know that the same id means the same chunk." and ask: "What could you say about the id column, and what should an insert do when the id exists?" If wrong again, show the model fix kindly and go on. Any fix that works is fine.
+
+Model fix. Replace:
+
+```python
+db.execute("CREATE TABLE chunks (id TEXT, text TEXT)")
+
+def build():
+    db.execute("INSERT INTO
+```
+
+With:
+
+```python
+db.execute("CREATE TABLE chunks (id TEXT PRIMARY KEY, text TEXT)")
+
+def build():
+    db.execute("INSERT OR REPLACE INTO
+```
+
+Fixed output:
+
+```text
+rows: 1
+```
+
+## Stage 5: Wrap
+
+Teacher note: Ask: "In one line: why does building twice now keep one row?" Then STOP. A good answer: The id is unique, so the second insert replaces the first. If it is wrong, give this hint: "Think about what identifies a chunk." and ask: "What do the two inserts have in common?" If wrong again, give the answer kindly and go on.
+Teacher note: After the learner's line, call next_stage with their words. Then give a one-sentence teaser for the next lesson, "Retrieve and Answer". Its goal is: "Ask a question and get an answer built from the retrieved chunks, with a list of sources." Promise nothing beyond that.

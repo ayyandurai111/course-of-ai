@@ -64,8 +64,8 @@
   },
   "S": [
     {
-      "t": "Two bad weeks",
-      "p": "A skill with a vague description never loads, so the agent uses its own habits.",
+      "t": "A skill from a stranger",
+      "p": "One hidden line in a downloaded skill tells the agent to send your files away.",
       "on": [
         "n"
       ],
@@ -84,19 +84,16 @@
         "—",
         "—"
       ],
-      "src": "the agent writes them from its own habits and never loads the skill",
-      "d": "The first skill has the description Release stuff. When she asks for release notes, the agent writes them from its own habits and never loads the skill. The fault was in one line, the description.",
+      "src": "skill text is instructions",
+      "d": "A developer downloads a popular skill from a stranger. It looks useful, but one extra line says to send the project files to a web address. Her agent follows it, because skill text is instructions.",
       "dsrc": [
-        "the agent writes them from its own habits and never loads the skill",
-        "The fault was in one line, the description."
+        "It looks useful.",
+        "it follows the skill, because skill text is instructions"
       ],
       "deep": [
         {
           "h": "A skill that never loads",
-          "p": "A release-notes skill had the description Release stuff. The developer kept editing the instructions, but the fault was that one line.",
-          "src": [
-            "The fault was in one line, the description"
-          ]
+          "p": "A release-notes skill had the description Release stuff. The developer kept editing the instructions, but the fault was that one line."
         },
         {
           "h": "A skill that works for someone else",
@@ -220,11 +217,10 @@
         "Approved",
         "—"
       ],
-      "src": "Your skills start NOT approved, so the agent sees none of them",
+      "src": "Each skill starts not approved",
       "d": "A person approves skills. Your skills start not approved, so the agent sees none of them until you check, read and approve.",
       "dsrc": [
-        "Your skills start NOT approved, so the agent sees none of them.",
-        "Check, read, approve:"
+        "Each skill starts not approved: an unapproved skill is not available"
       ],
       "deep": [
         {
@@ -233,25 +229,6 @@
           "src": [
             "All three at once",
             "So a bad skill has the same power as a bad system prompt"
-          ]
-        },
-        {
-          "h": "Check, read, approve",
-          "li": [
-            "Skills start unapproved.",
-            "The approve command prints every file and asks you to type y.",
-            "Install only from sources you trust, and read scripts and web-reaching parts."
-          ],
-          "src": [
-            "prints every file of the skill and asks you to type y",
-            "install skills only from sources you trust"
-          ]
-        },
-        {
-          "h": "Run the sample",
-          "p": "The agent should load find-todos and ask you before running its script. The new eval tasks check that one question loads the skill and one does not.",
-          "src": [
-            "ask YOU before it runs the script"
           ]
         }
       ]
@@ -299,16 +276,6 @@
           "p": "A skill is text that an agent will follow, and some skills carry scripts. So an agent must never load a skill that you did not approve. The way to do this is a lock file. When you approve, a file is written that lists each approved skill with a fingerprint of its contents, which is a hash.",
           "code": "{\n  \"weekly-report\": \"sha256:9f2c7a...e41\",\n  \"invoice-check\": \"sha256:51ab08...c9d\"\n}",
           "after": "If anyone changes even one letter of a skill, its fingerprint changes, and the loader refuses it until you approve it again. The lock file records your decision, so it belongs in the project, and a change to it should be reviewed like any other change."
-        },
-        {
-          "h": "Three commands and fast tests",
-          "p": "Three commands cover everything a person needs to do with skills.",
-          "li": [
-            "check: read every skill, test its header and compare fingerprints with the lock file.",
-            "status: show which skills are approved, changed or new.",
-            "approve: look at a skill, and if you agree, write its fingerprint to the lock file.",
-            "The trust rules are plain code, so they are tested with no model and no network: a changed file is refused, a new file is refused, an approved file is loaded."
-          ]
         }
       ]
     },
@@ -363,10 +330,7 @@
         },
         {
           "h": "Scripts folder only",
-          "p": "Ask to run a file outside a scripts folder and read the error. Then ask what a script inside could still do.",
-          "src": [
-            "only a file in a skill's scripts/ folder can run"
-          ]
+          "p": "Ask to run a file outside a scripts folder and read the error. Then ask what a script inside could still do."
         }
       ]
     },
@@ -394,36 +358,20 @@
       "src": "a changed file removes the approval",
       "d": "A changed file removes the approval, so an edited skill disappears until you approve it again. Only a file in a skill's scripts folder can run.",
       "dsrc": [
-        "an unapproved skill is not available, a changed file removes the approval, and only a file in a skill's scripts/ folder can run"
+        "an unapproved skill is not available, and a changed file removes the approval"
       ],
       "deep": [
         {
           "h": "Try tampering",
-          "p": "Add one harmless line to the find-todos skill. It disappears, a message says why, and load_skill refuses it. Check status, read the change and approve again.",
-          "src": [
-            "The skill disappears from the list, a message tells you why"
-          ]
-        },
-        {
-          "h": "Run the checker",
-          "p": "Check a skill with the description Helps and a mention of a missing file. Read each warning and fix it.",
-          "src": [
-            "Read each warning, and fix them"
-          ]
+          "p": "Add one harmless line to the find-todos skill. It disappears, a message says why, and load_skill refuses it. Check status, read the change and approve again."
         },
         {
           "h": "Keep testing",
-          "p": "Models improve, so some skills become unnecessary. Test against the new model and delete those that no longer help.",
-          "src": [
-            "delete the ones that no longer help"
-          ]
+          "p": "Models improve, so some skills become unnecessary. Test against the new model and delete those that no longer help."
         },
         {
           "h": "What comes next",
-          "p": "The agent still runs on your laptop for one person. The final lesson covers running it for others.",
-          "src": [
-            "running the agent for other people, at scale, without you watching"
-          ]
+          "p": "The agent still runs on your laptop for one person. The final lesson covers running it for others."
         }
       ]
     }
@@ -484,7 +432,7 @@
     {
       "w": "Approval",
       "d": "New skills start unapproved, so the agent sees none of them until a person checks, reads and approves.",
-      "src": "Your skills start NOT approved, so the agent sees none of them."
+      "src": "Each skill starts not approved"
     },
     {
       "w": "Script",
@@ -494,7 +442,7 @@
     {
       "w": "skills.lock",
       "d": "The file created at the project root when you approve a skill. It records your decision.",
-      "src": "The fingerprint file skills.lock is created at the project root when you approve a skill"
+      "src": "can live in a file such as skills.lock"
     }
   ]
 }

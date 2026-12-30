@@ -137,13 +137,6 @@
           "src": [
             "A hash is a short code made from the content of a file. If one letter changes, the hash changes."
           ]
-        },
-        {
-          "h": "The first run",
-          "p": "The first run processes every file.",
-          "src": [
-            "The first run processes every file."
-          ]
         }
       ]
     },
@@ -273,20 +266,6 @@
           "p": "Do not forget to clear the cached answers of a removed file, or the answer lives on after the document is gone.",
           "src": [
             "Do not forget to clear the cached answers of a removed file, or the answer lives on after the document is gone."
-          ]
-        },
-        {
-          "h": "Try it",
-          "p": "Delete a file and run the update again. It should appear under removed, and questions about it should now fail.",
-          "src": [
-            "Then delete a file and run it again. It should appear under `removed`, and questions about it should now fail."
-          ]
-        },
-        {
-          "h": "Renaming a file",
-          "p": "If you rename a file, the pipeline counts it as one removed and one new.",
-          "src": [
-            "it counts as one removed and one new"
           ]
         }
       ]

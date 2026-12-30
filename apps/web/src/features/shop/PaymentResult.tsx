@@ -68,7 +68,8 @@ export function PaymentSuccess() {
           <ol className="steps-list">
             <li>Open your dashboard and connect your AI app (one time).</li>
             <li>Tell your AI app “Start my course.”</li>
-            <li>Build your agent, lesson by lesson.</li>
+            <li>Think, try and fix, lesson by lesson.</li>
+            <li>Or open the visual lessons and study with your team.</li>
           </ol>
           <p>
             <a className="primary buy-btn" href="/dashboard">

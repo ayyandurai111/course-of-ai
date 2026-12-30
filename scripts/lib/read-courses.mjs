@@ -34,6 +34,16 @@ function readLesson(courseId, courseDir, folder) {
   const text = readText(join(dir, "lesson.md"));
   const [header, ...steps] = text.split(/^(?=## )/m).map((p) => p.trim());
 
+  if (header.includes("Teacher note (flow: five stages)"))
+    checkFiveStages(steps, `courses/${courseId}/${folder}`);
+  else if (/^Format: question-led\s*$/m.test(header)) {
+    const names = steps.map((s) => s.match(/^## (?:Stage \d: )?(\w+)/)?.[1]);
+    if (names.join() !== STAGES.join())
+      throw new Error(
+        `courses/${courseId}/${folder}/lesson.md: needs the stages ${STAGES.join(", ")} (found ${names.join(", ")})`,
+      );
+  }
+
   const files = {};
   // A lesson may have no code/ folder (the ml-dl-engineer lessons keep their snippet in the lesson text).
   const codeDir = join(dir, "code");
@@ -58,6 +68,35 @@ function readLesson(courseId, courseDir, folder) {
     files,
     visual,
   };
+}
+
+// The question-led format (server/fiveStage.ts): five stages in this order, each with a teacher note, and short
+// enough to be served as one reply.
+const STAGES = ["Problem", "Concept", "Code", "Break", "Wrap"];
+export const MAX_STAGE_CHARS = 7000;
+function checkFiveStages(steps, where) {
+  const bad = (why) => {
+    throw new Error(`${where}/lesson.md: ${why}`);
+  };
+  const names = steps.map((s) =>
+    s
+      .split("\n")[0]
+      .replace(/^##\s*/, "")
+      .trim(),
+  );
+  if (names.join() !== STAGES.join())
+    bad(
+      `needs the headings "## ${STAGES.join('", "## ')}" (found ${names.join(", ")})`,
+    );
+  steps.forEach((s, i) => {
+    for (const note of ["question", "hint", "answer"])
+      if (!s.includes(`Teacher note (${note}):`))
+        bad(`${STAGES[i]} needs a "Teacher note (${note}):" line`);
+    if (s.length > MAX_STAGE_CHARS)
+      bad(
+        `${STAGES[i]} is ${s.length} characters, the limit is ${MAX_STAGE_CHARS}`,
+      );
+  });
 }
 
 // course.json values end up in the database (and in the SQL files), so they are checked first.

@@ -191,20 +191,6 @@
             "Then the app skips the model call.",
             "and it saves time and money."
           ]
-        },
-        {
-          "h": "Break it: too high",
-          "p": "Set MIN_SCORE very high and ask the real question. Everything is refused, because no score is that high.",
-          "src": [
-            "Everything is refused, because no score is that high."
-          ]
-        },
-        {
-          "h": "Break it: zero",
-          "p": "Set MIN_SCORE to zero and ask the nonsense again. Nothing is refused any more, and the prompt rules are your only defence.",
-          "src": [
-            "Nothing is refused any more, and the prompt rules are your only defence."
-          ]
         }
       ]
     },

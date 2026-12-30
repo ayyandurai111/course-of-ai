@@ -146,10 +146,10 @@ export default function Dashboard() {
             </div>
             <section className={`card ${locked}`}>
               <h2>Connect your AI app</h2>
-              {isChatCategory(category) ? (
-                <ConnectChat key={category} category={category} />
-              ) : (
-                <>
+              <ConnectChat key={category} category={category} />
+              {!isChatCategory(category) && (
+                <details>
+                  <summary>Use a coding app instead</summary>
                   <p>
                     One address covers all your AI Engineer courses. There is no
                     key to copy: your AI app opens a sign-in window, you log in
@@ -199,7 +199,7 @@ export default function Dashboard() {
                     origin={window.location.origin}
                     mcpUrl={MCP_URL}
                   />
-                </>
+                </details>
               )}
             </section>
           </div>

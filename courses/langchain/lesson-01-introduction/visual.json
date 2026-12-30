@@ -216,7 +216,7 @@
         },
         {
           "h": "What you need to start",
-          "p": "Three things: Python 3.11 or newer, a free API key for a model service, and a place to keep that key safely. This course uses the free models on build.nvidia.com, but every idea works the same with any provider that LangChain supports.",
+          "p": "The lesson samples need only Python 3.11 or newer, because a fake model stands in for a real one. To call a real model you also need an API key and a place to keep it safely. build.nvidia.com offers free models, and every idea works the same with any provider that LangChain supports.",
           "code": "# .env  (stays on your computer, never goes into code or git)\nNVIDIA_API_KEY=your-key-here\n\n# in Python\nfrom dotenv import load_dotenv\nfrom langchain_nvidia_ai_endpoints import ChatNVIDIA\n\nload_dotenv()                        # puts the key into the environment\nllm = ChatNVIDIA(model=\"your-model-name\")   # reads NVIDIA_API_KEY by itself",
           "li": [
             "Free services have a rate limit: only so many calls per minute. If you hit it, you get an error that says so. Wait a minute and run again. In a real program you add retries with a short pause, and LangChain chat models have a setting for the number of retries.",

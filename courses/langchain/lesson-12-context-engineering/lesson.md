@@ -2,12 +2,38 @@
 
 Goal: keep long conversations under control by clearing old tool results and summarizing old messages.
 
-Teacher note (lock rules, read first, the server enforces them): Teach one step at a time, in plain, simple words, completely and in detail. Step 1 is the explanation only: no code, no commands. End it with the ONE understanding question and WAIT for the learner's own answer. Then call unlock_code with THEIR words: its reply holds step 2, the reference code and the test steps. Write the files yourself (once), give the exact run commands, and WAIT for the learner to say what they saw. Do the tests the steps ask for, then call ship_and_next with their words about what they saw: it saves the lesson and returns the first step of the next lesson. Never fetch a later step or call mark_done early: the server refuses. (If a combined call fails, the single tools check_answer, get_code, check_run and mark_done do the same job, in the same order.)
+Format: question-led
 
-Teacher note (engagement rules, they fit with the lock rules above): Sound like a friendly coach, not a strict teacher. Use short sentences and plain words. Open the lesson with one warm line that makes it feel small, such as "Just one small thing today." Use the 3:1 rhythm: give three beats of story, real example or tip, then at most one "think about it" line, and never two questions in a row. Prefer a real situation to a plain definition, for example "You own a shop and a customer brings you this problem". Sometimes show a wrong example on purpose, then reveal the mistake yourself in the next sentence. When something fails or an error appears, say that everyone hits this and read it together. Praise only real things (a command worked, a test passed, the learner reached a milestone), in a short honest line. Never invent numbers, statistics or claims such as "80% of people get this wrong". Closing: when ship_and_next returns, end your congratulation with a short teaser for the next lesson, "Human Approval". Its goal, in the lesson's own words, is: "pause the agent before a risky action, so a person can approve, edit or reject it." Turn that into one curious sentence about what the learner will be able to do next. Promise nothing beyond that goal. It is a teaser, not a question.
+Teacher note: About 12 minutes. One question per message, then stop. The learner writes the code; never create or edit their files. Never show a solution before the learner has felt the problem. Wrong answer: one hint and a different question; wrong again: give the answer kindly. If they say "just tell me", tell them. Setup, if needed: `pip install langchain`. No API key is needed: a fake chat model stands in for a real one and its replies are scripted.
 
-## Step 1: What the model reads every time
-Teacher note: Tell the story first. Then teach the names, parameters and ideas one block at a time, in plain words. Short example lines are fine here, but the full code comes in step 2. Make sure the learner understands the block that the question is about. Short usage lines (a function call with its parameters) are part of the explanation: show them in plain text, but write no project files and give no commands to run in this step. Do not ask the learner anything in this reply: when they reply, call ask_question with their own words, and it hands out the question.
+## Problem
+Teacher note: PROBLEM. Tell the story, show the plain Python, ask them to guess what you ask below. Do not name the solution.
+
+Meena chats with the file agent for an hour. Every file it read is pasted into the conversation, and every new call sends ALL of it again. Calls get slow and costly, and in the end they do not fit in the model's context window.
+
+```python
+history = []
+for turn in range(1, 4):
+    history += ["question", "a very long file " * 100]
+    print("turn", turn, "sends", len(" ".join(history)), "characters")
+```
+
+It prints:
+
+```text
+turn 1 sends 1709 characters
+turn 2 sends 3419 characters
+turn 3 sends 5129 characters
+```
+
+**Your guess:** What would you remove or shrink first?
+
+## Concept
+Teacher note: Ask this one question after linking the concept to their guess. CONCEPT first, briefly. Question: "What does ClearToolUsesEdit do when the context gets bigger than its trigger?" Options: A) It deletes the whole conversation and starts a new thread. B) It swaps older tool results for a placeholder and keeps the newest ones. C) It asks a model to summarize every message in the thread. D) It removes the tools from the agent so it cannot call them. Right: B. Hint: tool results are the biggest part and can be read again.
+
+Context engineering means deciding what goes into each call. `ClearToolUsesEdit` swaps old tool results for a placeholder and keeps the newest. `SummarizationMiddleware` replaces old messages with a short summary.
+
+### More detail (only if the learner asks)
 
 Meena chats with the file agent for an hour. She asks it to read five files, and each file is pasted into the conversation as a tool result. On the next question, the agent sends ALL of it to the model again: the system prompt, every message, every long file. The calls get slower and more costly, and the model has more irrelevant text to be distracted by. In the end the conversation does not fit in the model's **context window**, the most text it can read at once.
 
@@ -44,34 +70,84 @@ The `trigger` and `keep` values are tuples with a kind and a number: `("tokens",
 ### Trade-offs
 A summary is lossy. It keeps the gist, not the exact words or numbers, and it costs one extra model call. Facts that must never be lost belong in long-term memory (the Long-Term Memory lesson), not in a summary. Clear first and summarize second: the list order matters, because clearing is cheap and may already be enough.
 
-### Before the code
-Teacher note: Ask this one question and wait: "What does ClearToolUsesEdit do when the context gets bigger than its trigger?" Turn it into a multiple-choice question with these four options, in this order: A) It deletes the whole conversation and starts a new thread. B) It swaps older tool results for a placeholder and keeps the newest ones. C) It asks a model to summarize every message in the thread. D) It removes the tools from the agent so it cannot call them. (the right option is B; the other three are believable wrong ones of about the same length. If you reword them, keep exactly one right and keep the same letter for it.) If the pick is right, thank the learner in a few words, say plainly: "Good, now we are ready for the code.", then call unlock_code with the letter AND the full text of the option they chose (it does the check_answer job). Teach the next step from its reply and follow its Teacher note. Do not ask "Shall we build?"; waiting for the pick is the only stop here. If the pick is wrong, give ONE small hint (not the answer) and let them pick again; after a second miss, explain kindly in simpler words, ask one easier multiple-choice question, and call unlock_code (or check_answer) with their next pick.
+### Also worth knowing
+Inside an agent you pass the edit as `ContextEditingMiddleware(edits=[...])`; `keep` is 3 by default and the placeholder is `[cleared]`. `trigger` and `keep` of summarization are pairs such as `("tokens", 4000)` or `("messages", 20)`; a dictionary means all conditions, a list means any. A summary is lossy and costs a model call, so facts that must never be lost belong in long-term memory.
 
-## Step 2: Build it and try it
-Teacher note: The reference code for this lesson is already in the unlock_code reply: do not call get_code again (only if you reached this step with open_lesson, call get_code(12) once). New: src/mylc/middleware/context.py (context_middleware and summarize_history), scripts/long_chat_demo.py and tests/test_context.py; config.py gets four numbers (SUMMARY_TRIGGER_MESSAGES, SUMMARY_KEEP_MESSAGES, CLEAR_TOOLS_TRIGGER_TOKENS, CLEAR_TOOLS_KEEP). Read the learner's own files from their project folder with your own file tools (never call get_code once per file) and walk through them: context.py builds the two middleware in the right order from the numbers in config.py, and the demo runs seven turns on one thread and prints what the saved history looks like after each turn. Create the folders yourself, run the commands from the project folder and show the new tree with one reason per folder. Before the first run, ask the learner to predict one thing: "At which turn will the saved history first get SHORTER?" Then give the command and STOP. Never say it worked until they tell you what they saw. When they tell you what they saw (fix any error with them first), do the Break it tests below one at a time: ask what they expect first, then let them run it. You make each edit yourself, compare their guess with the result, and put everything back after each one. If a call fails because a name or parameter differs in the learner's installed version, read the error together and check that function's page in the official LangChain docs. The numbers in config.py are small on purpose so the effects show quickly. If nothing is cleared, the tool results may be smaller than the trigger: let the learner lower CLEAR_TOOLS_TRIGGER_TOKENS and run again. Do not promise that the summary keeps every detail. Then call ship_and_next with their own words about what they saw: it records the run and finishes the lesson, so do not call check_run or mark_done yourself.
+### From the course's full project
+Experiments: lower the clearing trigger. How many tool results show as cleared after each turn? Keep only one message after summarizing. What does a very small `keep` cost?
 
-The new code is small. `src/mylc/middleware/context.py` builds the two middleware from numbers in `config.py` (the numbers are small on purpose, so you can see the effect). `summarize_history` makes one printable line about a message list. `scripts/long_chat_demo.py` runs seven turns on one thread, with a checkpointer so the agent remembers, and prints after each turn how the saved history looks. The last question asks about the very first thing in the chat, which tests what survived.
+## Code
+Teacher note: Show the code. Ask: "The saved history is printed after each turn. When will it first get shorter?" Stop. Then they run it.
 
-    pytest tests/test_context.py
-    python scripts/long_chat_demo.py
+```python
+from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
+from langchain.messages import AIMessage
+from langchain.agents import create_agent
+from langchain.agents.middleware import SummarizationMiddleware
+from langgraph.checkpoint.memory import InMemorySaver
 
-New this lesson:
-- `src/mylc/middleware/context.py` (clearing and summarizing)
-- `scripts/long_chat_demo.py` (seven turns and a look at the history)
-- `tests/test_context.py` (fast tests, no network)
-- `src/mylc/config.py` (four new numbers)
+class FakeModel(GenericFakeChatModel):      # stand-in model: no API key
+    def bind_tools(self, tools, **kwargs):  # its replies are scripted below
+        return self
 
-### Break it
-Teacher note: One test at a time, only after the learner has run the code and told you what they saw. Ask what they expect first, then let them run it. You make each edit yourself and put everything back afterwards.
-Try these one at a time, and put everything back after each one.
+model = FakeModel(messages=iter([AIMessage(f"answer {n}") for n in range(1, 5)]))
+summary = FakeModel(messages=iter([AIMessage("Meena asked about files.")] * 3))
 
-First, set `CLEAR_TOOLS_TRIGGER_TOKENS = 50` and run the demo. How many tool results show as cleared after each turn? Does the agent still answer the question about notes.md correctly?
+agent = create_agent(model, checkpointer=InMemorySaver(), middleware=[
+    SummarizationMiddleware(model=summary, trigger=("messages", 6), keep=("messages", 2))])
 
-Second, set `SUMMARY_TRIGGER_MESSAGES = 100`, so it never summarizes, and run it again. Compare the length of the history, and the answer to the last question, with the first run.
+config = {"configurable": {"thread_id": "1"}}
+for turn in range(1, 5):
+    result = agent.invoke({"messages": [{"role": "user", "content": f"question {turn}"}]}, config)
+    print("turn", turn, "history:", len(result["messages"]), "messages")
+```
 
-Third, set `SUMMARY_KEEP_MESSAGES = 1` and ask the last question again. What does a very small `keep` cost?
+Expected:
 
-### Before you go on
-Your agent can now run long conversations without drowning in its own history. The next lesson is about a different kind of control: stopping a risky action until a person says yes.
+```text
+turn 1 history: 2 messages
+turn 2 history: 4 messages
+turn 3 history: 6 messages
+turn 4 history: 4 messages
+```
 
-Teacher note: Before you call ship_and_next, ask this one question and wait: "In your own agent's job, which information must never be lost in a summary, and where would you keep it instead?" Use the answer to say, in one sentence, what the learner's agent can do now. Do not grade the answer.
+## Break
+Teacher note: The learner writes 1 to 3 lines that fix it. Hint if stuck: two settings of the edit decide when it starts and what it keeps. Do not show the answer below until they have tried twice.
+
+Now old tool results should be cleared. The edit is in place, but nothing is cleared: by default it waits for 100000 tokens.
+
+```python
+from langchain.agents.middleware import ClearToolUsesEdit
+from langchain.messages import AIMessage, ToolMessage
+from langchain_core.messages.utils import count_tokens_approximately
+
+messages = []
+for n in ("1", "2", "3"):
+    messages += [AIMessage("", tool_calls=[{"name": "read_file", "args": {}, "id": n}]),
+                 ToolMessage("a long file " * 50, tool_call_id=n)]
+
+edit = ClearToolUsesEdit()
+edit.apply(messages, count_tokens=count_tokens_approximately)
+print([m.content[:11] for m in messages if m.type == "tool"])
+```
+
+It prints:
+
+```text
+['a long file', 'a long file', 'a long file']
+```
+
+Answer (for the teacher):
+
+```python
+edit = ClearToolUsesEdit(trigger=100, keep=1)
+```
+
+With the fix it prints:
+
+```text
+['[cleared]', '[cleared]', 'a long file']
+```
+
+## Wrap
+Teacher note: Ask: "Why clear tool results before summarizing?" One line from them. Then this teaser: "The next lesson stops a risky action until a person says yes."

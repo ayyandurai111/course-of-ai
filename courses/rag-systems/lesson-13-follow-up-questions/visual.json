@@ -254,13 +254,6 @@
           "p": "A follow-up such as And for sale items? makes no sense to a search engine, because it has no words about returns. So, before searching, ask the model to rewrite the follow-up into a question that stands alone, using the chat history.",
           "code": "def rewrite(history, follow_up):\n    prompt = (\"Rewrite the last question so it can be understood without the chat.\\n\"\n              f\"Chat:\\n{history}\\n\\nLast question: {follow_up}\\n\"\n              \"Reply with the rewritten question only.\")\n    return ask_model(prompt)\n\n# history: Q: What is the return window?  A: 30 days.\nrewrite(history, \"And for sale items?\")\n# -> \"What is the return window for sale items?\"",
           "after": "A chat command keeps the history and calls this function before every search. Skip the rewrite when there is no history, because the first question is already complete."
-        },
-        {
-          "h": "Break it: no earlier turn",
-          "p": "Start a new chat and begin with a short follow-up. There is no earlier turn, so there is nothing to fix.",
-          "src": [
-            "There is no earlier turn, so there is nothing to fix."
-          ]
         }
       ]
     },
@@ -299,13 +292,6 @@
             "If the rewrite is wrong, fix the rewrite prompt, not the search.",
             "If the rewrite changes the meaning, tell the model to keep the question's meaning and add only missing context.",
             "Search with the rewritten question, but show the user their own words."
-          ]
-        },
-        {
-          "h": "Break it: change topic",
-          "p": "Change the topic in the middle.",
-          "src": [
-            "Does the rewrite mix the old topic into the new question?"
           ]
         }
       ]

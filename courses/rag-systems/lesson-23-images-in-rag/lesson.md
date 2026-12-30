@@ -2,12 +2,29 @@
 
 Goal: Make pictures searchable. A vision model writes words about the picture, and an embedding model that reads pictures turns the picture itself into numbers.
 
-Teacher note (lock rules, read first, the server enforces them): Teach one step at a time, in plain, simple words, completely and in detail. Step 1 is the explanation only: no code, no commands. End it with the ONE understanding question and WAIT for the learner's own answer. Then call unlock_code with THEIR words: its reply holds step 2, the reference code and the test steps. Write the files yourself (once), give the exact run commands, and WAIT for the learner to say what they saw. Do the tests the steps ask for, then call ship_and_next with their words about what they saw: it saves the lesson and returns the first step of the next lesson. Never fetch a later step or call mark_done early: the server refuses. (If a combined call fails, the single tools check_answer, get_code, check_run and mark_done do the same job, in the same order.)
+Format: question-led
 
-Teacher note (engagement rules, they fit with the lock rules above): Sound like a friendly coach, not a strict teacher. Use short sentences and plain words. Open the lesson with one warm line that makes it feel small, such as "Just one small thing today." Use the 3:1 rhythm: give three beats of story, real example or tip, then at most one "think about it" line, and never two questions in a row. Prefer a real situation to a plain definition, for example "You own a shop and a customer brings you this problem". Sometimes show a wrong example on purpose, then reveal the mistake yourself in the next sentence. When something fails or an error appears, say that everyone hits this and read it together. Praise only real things (a command worked, a test passed, the learner reached a milestone), in a short honest line. Never invent numbers, statistics or claims such as "80% of people get this wrong". Closing: when ship_and_next returns, end your congratulation with a short teaser for the next lesson, "Defending Against Poisoned Documents". Its goal, in the lesson's own words, is: "Stop a document from giving orders to your model." Turn that into one curious sentence about what the learner will be able to do next. Promise nothing beyond that goal. It is a teaser, not a question.
+Teacher note (how to teach): Teach one stage at a time and ask one question per message. The learner guesses before any solution, runs the code and writes the fix. Never create or edit their files. Keep it short and friendly. Praise only real things. Never invent numbers or claims.
 
-## Step 1: Describe images with a vision model
-Teacher note: Tell the story and ask: "Our search index only holds text. How could a picture get into it?" Wait. Then explain the parts below one at a time.
+## Stage 1: Problem
+
+A team keeps its delivery times as a chart picture.
+
+> **Question:** How long is delivery to Mexico?
+> **Answer:** I don't know.
+
+The answer is written in the chart.
+
+Teacher note: Ask: "Why do you think the app cannot find it?" Then STOP. A good answer: The index holds only text, so the picture was never searchable. If it is wrong, give this hint: "What kind of thing does the index store?" and ask: "Are the words inside a picture text to the program?" If wrong again, give the answer kindly and go on. Do not give the solution in this stage.
+
+## Stage 2: Concept
+
+A vision model describes the picture in words. We index that text and keep the picture's file name as the source. This course's embedding model can also read a picture, so the description and the picture are embedded together.
+
+Teacher note: Start by linking this to the learner's guess, in one sentence. Explain briefly. Then ask one multiple-choice question: "Why keep a written description even when the model can embed pictures?" A) The answer model reads text, and keyword search needs words  B) Pictures cannot be stored  C) It makes the file smaller  D) It removes the need for a source
+Teacher note: The answer is A: The answer model reads text, and keyword search needs words. Then STOP. If the pick is wrong, give this hint: "Think of who reads the chunk later." and ask: "Can keyword search match a word that was never written?" If wrong again, give the answer kindly and go on.
+
+### More, only if the learner asks
 
 Say a team keeps a chart of delivery times as a picture. A customer asks, "How long is delivery to Mexico?" The answer is in the picture, but the index holds only text, so the picture can never be found.
 
@@ -33,29 +50,78 @@ The picture embedding reads PNG and JPEG only. A `.webp` file is still described
 
 Descriptions can miss details or invent them. Check important ones by eye. A scanned PDF has pages with no text; those pages are pictures too. The same idea works if you first turn each page into an image (only mentioned here).
 
-### Before the pictures
-Teacher note: Ask this one question and wait: "After a vision model describes a picture, what do we keep, and why?" A good answer: The description text (the answer model and keyword search need words) and the picture's file name as the source. If the answer is right or close, thank the learner in a few words and say plainly: "Good, now we are ready for the code." Then call unlock_code with the learner's own words: its reply holds the next step, the code and the tests. Teach that step and follow its Teacher note. Do not ask "Shall we build?"; waiting for this answer is the only stop here. If the answer is off, explain the idea again with a new, simple example and ask one easier question; then call unlock_code with their next answer and go on.
+## Stage 3: Code
 
-## Step 2: Build it and describe a picture
-Teacher note: Call `get_code(23)`; new files are `src/rag/ingestion/images.py` and `scripts/describe_image.py`, and `src/rag/ingestion/docs.py` now reads `.png`, `.jpg`, `.jpeg` and `.webp`. The course language model, Mistral Large 4, can also read pictures, so `VISION_MODEL` uses it by default. If the learner wants another vision model from build.nvidia.com, they set `VISION_MODEL` as an environment variable. Ask for one picture from their own documents. Never claim success before they report what they see. Project layout: put each new file where the list of new files in this lesson says. Create the folders and empty `__init__.py` files yourself (never ask the learner to make folders), fix the imports, run the lesson command from the project folder, and show the new tree with one reason per folder.
+Show this program in the chat. The learner reads it first.
 
-Your teacher adds the new files and updates the loader. Run the command on one picture:
+```python
+def describe(name):
+    return "Chart: delivery to Mexico takes 5 days."
 
-    python scripts/describe_image.py photo.png
+index = []
+for name in ["delivery.png"]:
+    index.append({"text": describe(name), "source": name})
 
-Ask the learner to read the description and say what is missing or wrong. Then `python scripts/build_index.py` will index the pictures in the folder together with the other files.
+for row in index:
+    if "Mexico" in row["text"]:
+        print(row["source"], "|", row["text"])
+```
 
-### Where the files go
-These files are new in this lesson. Your teacher puts each one where it belongs, and you can see why from the folder name.
+Teacher note: Ask: "What do you think it prints?" Then STOP. After the guess, ask them to run it and tell you what they see. Why it prints that: The description is indexed with the picture's name, so a text search finds it and cites the picture. The describe function is a toy stand-in for a vision model. If the guess is wrong, give this hint: "What does the print show first?" and ask: "Which file name is stored as the source?" If wrong again, explain kindly and let them run it.
 
-New this lesson:
-- `scripts/describe_image.py` (a command you run)
-- `src/rag/ingestion/images.py` (reads and cuts documents)
+Expected output:
 
-### Break it
-Teacher note: One test at a time. Before each test ask what the learner expects the description to miss. Wait for the answer each time. The teacher makes each edit and puts everything back afterwards.
-Try these one at a time. First, describe a chart and check every number. Second, describe a picture with small text and see what is missed. Third, ask a question about the picture's content and read the source it cites.
+```text
+delivery.png | Chart: delivery to Mexico takes 5 days.
+```
 
-Next lesson: documents can attack your app.
+## Stage 4: Break
 
-Teacher note: Before you call ship_and_next, ask this one question and wait: "Which picture in your documents holds an answer that the text does not?" Use the answer to say, in one sentence, what the learner's app can do now. Do not grade the answer.
+The picture embedding reads PNG and JPEG only, and a .webp file crashes the build.
+
+```python
+def embed_picture(name):
+    if not name.endswith((".png", ".jpg", ".jpeg")):
+        raise ValueError("cannot read " + name)
+    return "text+picture"
+
+for name in ["chart.png", "map.webp"]:
+    try:
+        kind = embed_picture(name)
+        print(name, kind)
+    except ValueError as error:
+        print(error)
+```
+
+It prints:
+
+```text
+chart.png text+picture
+cannot read map.webp
+```
+
+Teacher note: Ask: "Which 1 to 3 lines would you change to fix it?" Then STOP. The learner writes the lines. If the fix is wrong, give this hint: "An unsupported picture still has its description." and ask: "What can still be indexed for a .webp file?" If wrong again, show the model fix kindly and go on. Any fix that works is fine.
+
+Model fix. Replace:
+
+```python
+        kind = embed_picture(name)
+```
+
+With:
+
+```python
+        kind = embed_picture(name) if name.endswith((".png", ".jpg", ".jpeg")) else "description only"
+```
+
+Fixed output:
+
+```text
+chart.png text+picture
+map.webp description only
+```
+
+## Stage 5: Wrap
+
+Teacher note: Ask: "In one line: why can a .webp still be found?" Then STOP. A good answer: Its written description is indexed even though the picture itself is not embedded. If it is wrong, give this hint: "What two things were indexed for the PNG?" and ask: "Which of them does not depend on the picture format?" If wrong again, give the answer kindly and go on.
+Teacher note: After the learner's line, call next_stage with their words. Then give a one-sentence teaser for the next lesson, "Defending Against Poisoned Documents". Its goal is: "Stop a document from giving orders to your model." Promise nothing beyond that.

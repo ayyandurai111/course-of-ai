@@ -49,15 +49,9 @@
               "expected_behavior": "Explains the current lesson step, then waits for the learner's reply."
             },
             {
-              "description": "Save a goal",
-              "prompt": "My goal for this course is an agent that sorts my email. Save it.",
-              "tools_triggered": "my_courses, set_dream_agent",
-              "expected_behavior": "Confirms the goal and saves it for the course."
-            },
-            {
               "description": "Answer the check question",
               "prompt": "I understood the explanation. Ask me the question.",
-              "tools_triggered": "my_courses, open_lesson, ask_question",
+              "tools_triggered": "my_courses, open_lesson, next_stage",
               "expected_behavior": "Asks one multiple-choice understanding question and waits. Run right after the lesson has been explained."
             }
           ],

@@ -2,17 +2,41 @@
 
 Goal: put everything together in one agent and prepare it for real users.
 
-Teacher note (lock rules, read first, the server enforces them): Teach one step at a time, in plain, simple words, completely and in detail. Step 1 is the explanation only: no code, no commands. End it with the ONE understanding question and WAIT for the learner's own answer. Then call unlock_code with THEIR words: its reply holds step 2, the reference code and the test steps. Write the files yourself (once), give the exact run commands, and WAIT for the learner to say what they saw. Do the tests the steps ask for, then call ship_and_next with their words about what they saw: it saves the lesson and returns the first step of the next lesson. Never fetch a later step or call mark_done early: the server refuses. (If a combined call fails, the single tools check_answer, get_code, check_run and mark_done do the same job, in the same order.)
+Format: question-led
 
-Teacher note (engagement rules, they fit with the lock rules above): Sound like a friendly coach, not a strict teacher. Use short sentences and plain words. Open the lesson with one warm line that makes it feel small, such as "Just one small thing today." Use the 3:1 rhythm: give three beats of story, real example or tip, then at most one "think about it" line, and never two questions in a row. Prefer a real situation to a plain definition, for example "You own a shop and a customer brings you this problem". Sometimes show a wrong example on purpose, then reveal the mistake yourself in the next sentence. When something fails or an error appears, say that everyone hits this and read it together. Praise only real things (a command worked, a test passed, the learner reached a milestone), in a short honest line. Never invent numbers, statistics or claims such as "80% of people get this wrong". Closing: this is the last lesson of the course. Before you call ship_and_next, say honestly in two or three sentences what the learner has built and learned across the course. Do not invent a next lesson.
+Teacher note: About 12 minutes. One question per message, then stop. The learner writes the code; never create or edit their files. Never show a solution before the learner has felt the problem. Wrong answer: one hint and a different question; wrong again: give the answer kindly. If they say "just tell me", tell them. Setup, if needed: `pip install langchain`. No API key is needed: a fake chat model stands in for a real one and its replies are scripted.
 
-## Step 1: From a demo to a service
-Teacher note: Tell the story first. Then teach the names, parameters and ideas one block at a time, in plain words. Short example lines are fine here, but the full code comes in step 2. Make sure the learner understands the block that the question is about. Short usage lines (a function call with its parameters) are part of the explanation: show them in plain text, but write no project files and give no commands to run in this step. Do not ask the learner anything in this reply: when they reply, call ask_question with their own words, and it hands out the question.
+## Problem
+Teacher note: PROBLEM. Tell the story, show the plain Python, ask them to guess what you ask below. Do not name the solution.
+
+A demo works once, on your computer, with you watching. A service works every day, for people you do not know, while you sleep. A key leaks, a bill explodes, a service is down, a user is tricked.
+
+```python
+calls = 0
+while calls < 1000:          # a model that keeps asking for the same tool
+    calls += 1
+print("model calls on the bill:", calls)
+```
+
+It prints:
+
+```text
+model calls on the bill: 1000
+```
+
+**Your guess:** Which of the protections you know would you add before real users arrive?
+
+## Concept
+Teacher note: Ask this one question after linking the concept to their guess. CONCEPT first, briefly. Question: "Why must you replace the in-memory checkpointer, store and vector store before real users arrive?" Options: A) They are slower than databases, but otherwise work the same. B) LangChain refuses to run them when the program is deployed. C) They can only hold the data of a single user. D) They live only in program memory, so a restart loses everything. Right: D. Hint: what is left after the program restarts?
+
+Production joins the parts: tools with a fence, memory, middleware for filters, budgets, errors, retries and approval, plus tests and traces. The in-memory checkpointer, store and vector store lose everything on restart, so use durable ones.
+
+### More detail (only if the learner asks)
 
 A demo works once, on your computer, with you watching. A **production** system works every day, for people you do not know, when you are asleep. The difference is not more features. It is everything that happens when things go wrong: a key leaks, a bill explodes, a service is down, a user is tricked, a library changes. You have built the parts, one lesson at a time. This lesson joins them and gives you a checklist.
 
 ### The capstone: every lesson in one agent
-`production.py` builds one agent that uses the course:
+The course's project file `production.py` builds one agent that uses the course:
 
 | Part | Lesson |
 | --- | --- |
@@ -61,36 +85,106 @@ The server also has simple routes such as a health check (`/ok`), `/info` and `/
 ### What this course left out on purpose
 The frontend (chat screens, generative UI), the hosted products of LangSmith (managed deep agents, no-code agent builders), and fine-tuning a model. They are real and useful, and they are built on the same ideas you now know.
 
-### Before the code
-Teacher note: Ask this one question and wait: "Why must you replace the in-memory checkpointer, store and vector store before real users arrive?" Turn it into a multiple-choice question with these four options, in this order: A) They are slower than databases, but otherwise work the same. B) LangChain refuses to run them when the program is deployed. C) They can only hold the data of a single user. D) They live only in program memory, so a restart loses everything. (the right option is D; the other three are believable wrong ones of about the same length. If you reword them, keep exactly one right and keep the same letter for it.) If the pick is right, thank the learner in a few words, say plainly: "Good, now we are ready for the code.", then call unlock_code with the letter AND the full text of the option they chose (it does the check_answer job). Teach the next step from its reply and follow its Teacher note. Do not ask "Shall we build?"; waiting for the pick is the only stop here. If the pick is wrong, give ONE small hint (not the answer) and let them pick again; after a second miss, explain kindly in simpler words, ask one easier multiple-choice question, and call unlock_code (or check_answer) with their next pick.
+### Also worth knowing
+Before real users: pin versions (Deep Agents is before 1.0), keep keys out of code and git, set `max_tokens` and limits, retry only what is safe, add a fallback and timeouts, filter personal data, run tests and evals, trace with tags, and have a way to switch the agent off and delete a user's data. To serve it, `langgraph dev` is for development, `langgraph up` runs in Docker and needs a license key for real production, `langgraph build` makes an image and `langgraph deploy` ships to LangSmith Deployments. Or put the agent in your own web service.
 
-## Step 2: Build it and finish
-Teacher note: The reference code for this lesson is already in the unlock_code reply: do not call get_code again (only if you reached this step with open_lesson, call get_code(23) once). New: src/mylc/production.py (the capstone agent), scripts/assistant.py (a chat in the terminal with approvals and memory), PRODUCTION_CHECKLIST.md and tests/test_production.py. Read the learner's own files from their project folder with your own file tools (never call get_code once per file) and walk through them: production.py has the prompt, the middleware list in the right order with a lesson number on every line, and build_production_agent that joins the search tool, the file tools, the memory tools and the risky tools. Create the folders yourself, run the commands from the project folder and show the new tree with one reason per folder. Before the first run, ask the learner to predict one thing: "Which lesson do you think is the hardest to see working in the assistant, and why?" Then give the command and STOP. Never say it worked until they tell you what they saw. When they tell you what they saw (fix any error with them first), do the Break it tests below one at a time: ask what they expect first, then let them run it. You make each edit yourself, compare their guess with the result, and put everything back after each one. If a call fails because a name or parameter differs in the learner's installed version, read the error together and check that function's page in the official LangChain docs. The index from the RAG Foundations lesson must exist: run python scripts/ingest.py if it does not. The assistant uses every safety layer, so it makes more model calls than the earlier agents and the free API limits may slow it down. Walk the learner through one conversation that touches several lessons: a policy question (search), 'remember that I like short answers' (long-term memory), 'create a file scratch.txt and then delete it' (approval), and a question about a secret or personal data (filters). Then go through PRODUCTION_CHECKLIST.md together for the learner's own agent (from set_dream_agent): tick only what is true, and write down the three most important gaps. Do not pretend that the agent is production-ready: say honestly what is still in memory only. Then call ship_and_next with their own words about what they saw: it records the run and finishes the lesson, so do not call check_run or mark_done yourself.
+### From the course's full project
+Experiments: go through the project's checklist. Tick only what is really true today. Restart the assistant and ask what it knows about you. The in-memory parts are gone. You started with one call to a model, and now you have a plan to ship an agent.
 
-There are only a few new files, because this lesson joins what you built. `src/mylc/production.py` is the capstone: one prompt, one list of tools and one list of middleware, with a lesson number next to every part. `scripts/assistant.py` is a terminal chat for it. It remembers you by name, searches the documents, asks before it writes or deletes a file, and stops at its limits. `PRODUCTION_CHECKLIST.md` is the list from step 1, ready to tick.
+## Code
+Teacher note: Show the code. Ask: "What will the model see, and what will be printed at the end?" Stop. Then they run it.
 
-    pytest tests/test_production.py
-    python scripts/assistant.py
+```python
+from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
+from langchain.messages import AIMessage
+from langchain.agents import create_agent
+from langchain.agents.middleware import (PIIMiddleware, ModelCallLimitMiddleware,
+                                         ToolRetryMiddleware, HumanInTheLoopMiddleware)
+from langgraph.checkpoint.memory import InMemorySaver
 
-Try one conversation that touches many lessons: ask a policy question, tell it something to remember, ask it to create and delete `scratch.txt` (and decide each approval), and then type a card number.
+class SpyModel(GenericFakeChatModel):      # stand-in model that shows what it was sent
+    def bind_tools(self, tools, **kwargs):
+        return self
 
-New this lesson:
-- `src/mylc/production.py` (every lesson in one agent)
-- `scripts/assistant.py` (the finished assistant)
-- `PRODUCTION_CHECKLIST.md` (what to check before real users)
-- `tests/test_production.py` (fast tests, no network)
+    def _generate(self, messages, *args, **kwargs):
+        print("model sees:", messages[-1].text)
+        return super()._generate(messages, *args, **kwargs)
 
-### Break it
-Teacher note: One test at a time, only after the learner has run the code and told you what they saw. Ask what they expect first, then let them run it. You make each edit yourself and put everything back afterwards.
-Try these one at a time, and put everything back after each one.
+model = SpyModel(messages=iter([AIMessage("I cannot take card numbers in chat.")]))
+agent = create_agent(model, checkpointer=InMemorySaver(), middleware=[
+    PIIMiddleware("credit_card", strategy="mask"),     # filters and limits first
+    ModelCallLimitMiddleware(run_limit=5),
+    ToolRetryMiddleware(max_retries=2, tools=[]),      # then retries
+    HumanInTheLoopMiddleware(interrupt_on={}),         # then approval
+])
+config = {"configurable": {"thread_id": "meena-1"}}
+message = {"role": "user", "content": "My card is 4111 1111 1111 1111."}
+result = agent.invoke({"messages": [message]}, config)
+print(result["messages"][-1].text)
+```
 
-First, go through `PRODUCTION_CHECKLIST.md` for your own agent. Tick only what is really true today. Which three lines are open, and which one would hurt most if it stayed open?
+Expected:
 
-Second, in `production_middleware`, move `make_hitl()` to the very top of the list and run the assistant. Does anything change? Explain the order rules from the Middleware lesson in your own words.
+```text
+model sees: My card is **** **** **** 1111.
+I cannot take card numbers in chat.
+```
 
-Third, stop the assistant and start it again, and ask what it knows about you. The in-memory parts are gone. Which single change from the checklist fixes that?
+## Break
+Teacher note: The learner writes 1 to 3 lines that fix it. Hint if stuck: one middleware counts model calls. Do not show the answer below until they have tried twice.
 
-### You did it
-You started with one call to a model. You now have an agent with tools, memory, your own documents, human approval, protection against misuse, retries, tests, traces and a plan to ship it. You know the names of the functions and what their parameters do, so you can read the official documentation, and you can tell an old tutorial from a current one.
+This model keeps asking for the same tool. Nothing limits the run, so the calls go on until the step limit.
 
-Teacher note: Before you call ship_and_next, ask this one question and wait: "What is the first real job you will give your agent, and which one item of the checklist will you fix first?" Use the answer to say, in one sentence, what the learner's agent can do now. Do not grade the answer.
+```python
+from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
+from langchain.messages import AIMessage
+from itertools import count
+from langchain.agents import create_agent
+from langchain.agents.middleware import ModelCallLimitMiddleware
+from langchain.tools import tool
+from langgraph.errors import GraphRecursionError
+
+class FakeModel(GenericFakeChatModel):      # stand-in model: no API key
+    def bind_tools(self, tools, **kwargs):  # its replies are scripted below
+        return self
+
+calls = 0
+
+@tool
+def check_stock() -> str:
+    """Check the stock."""
+    global calls
+    calls += 1
+    return "try again"
+
+model = FakeModel(messages=(
+    AIMessage("", tool_calls=[{"name": "check_stock", "args": {}, "id": str(n)}]) for n in count()))
+agent = create_agent(model, tools=[check_stock], middleware=[])
+try:
+    agent.invoke({"messages": [{"role": "user", "content": "Stock?"}]}, {"recursion_limit": 40})
+except GraphRecursionError:
+    print("crashed")
+print("tool calls:", calls)
+```
+
+It prints:
+
+```text
+crashed
+tool calls: 20
+```
+
+Answer (for the teacher):
+
+```python
+agent = create_agent(model, tools=[check_stock], middleware=[ModelCallLimitMiddleware(run_limit=3)])
+```
+
+With the fix it prints:
+
+```text
+tool calls: 3
+```
+
+## Wrap
+Teacher note: Ask: "Why must the in-memory parts be replaced before real users arrive?" One line from them. Then this teaser: "This was the last lesson: now pick the first real job for your agent."

@@ -230,13 +230,6 @@
           ]
         },
         {
-          "h": "Change one letter",
-          "p": "Change one letter in the question. The cache misses, because the key is different.",
-          "src": [
-            "First, change one letter in the question. The cache misses, because the key is different."
-          ]
-        },
-        {
           "h": "Where caches pay off",
           "p": "They pay off when many people ask the same things, such as an FAQ or a support desk. For questions that are always new, they save little.",
           "src": [
@@ -290,13 +283,6 @@
           ]
         },
         {
-          "h": "Where it is saved",
-          "p": "The cache lives in a SQLite file, var/cache.db.",
-          "src": [
-            "The cache lives in a SQLite file, `var/cache.db`."
-          ]
-        },
-        {
           "h": "An exact cache, and why it gets its own place",
           "p": "The simplest cache stores the final answer under a key made from the question, and returns it when the same question comes back. It makes repeated questions instant and free. Caches have their own rules, such as how long to keep an answer and when to clear it, and they will grow, so keep them in a module of their own.",
           "code": "import hashlib, time\n\n_cache = {}\nTTL = 3600                                       # keep answers for one hour\n\ndef key(question):\n    return hashlib.sha256(question.strip().lower().encode()).hexdigest()\n\ndef cached_answer(question):\n    hit = _cache.get(key(question))\n    if hit and time.time() - hit[\"time\"] < TTL:\n        return hit[\"answer\"]\n\ndef store_answer(question, answer):\n    _cache[key(question)] = {\"answer\": answer, \"time\": time.time()}"
@@ -330,17 +316,9 @@
       "src": "The final answer saves the most",
       "d": "The next time the same question arrives, the app finds the entry and answers at once. The final answer saves the most work.",
       "dsrc": [
-        "The final answer saves the most",
-        "The second time should print `cached: exact` and be much faster."
+        "The final answer saves the most, and it is also the most risky: an old answer can be wrong."
       ],
       "deep": [
-        {
-          "h": "Run it a second time",
-          "p": "Run the same command again. The second time should print cached: exact and be much faster.",
-          "src": [
-            "Run the same command again. The second time should print `cached: exact` and be much faster."
-          ]
-        },
         {
           "h": "The biggest saving",
           "p": "The final answer saves the most work. It is also the most risky cache.",
@@ -387,8 +365,7 @@
       "src": "an old answer can be wrong",
       "d": "But the final answer is also the most risky: an old answer can be wrong, for example if a document changes.",
       "dsrc": [
-        "an old answer can be wrong",
-        "if a document changes today, what does the cache still say tomorrow?"
+        "The final answer saves the most, and it is also the most risky: an old answer can be wrong."
       ],
       "deep": [
         {
@@ -396,20 +373,6 @@
           "p": "A long time saves more, but an old answer can be wrong if documents change. A later lesson deals with this.",
           "src": [
             "A long time saves more, but an old answer can be wrong if documents change"
-          ]
-        },
-        {
-          "h": "Think about it",
-          "p": "If a document changes today, what does the cache still say tomorrow? Write the answer down.",
-          "src": [
-            "if a document changes today, what does the cache still say tomorrow? Write the answer down."
-          ]
-        },
-        {
-          "h": "Delete the cache file",
-          "p": "Delete var/cache.db and run again.",
-          "src": [
-            "Second, delete `var/cache.db` and run again."
           ]
         },
         {
@@ -481,11 +444,6 @@
       "w": "Stale",
       "d": "Out of date: a cache entry can go stale, for example when a document changes.",
       "src": "a way it can go stale"
-    },
-    {
-      "w": "Exact cache",
-      "d": "It misses when you change one letter in the question, because the key is different.",
-      "src": "The cache misses, because the key is different."
     }
   ]
 }

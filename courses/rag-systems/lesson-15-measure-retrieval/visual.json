@@ -159,14 +159,6 @@
             "Include easy and hard questions.",
             "Twenty to fifty is a good start. Eight is only a demo."
           ]
-        },
-        {
-          "h": "Draft with a model, check by a person",
-          "p": "The make_eval_set script lets the model draft one question per chunk. It is only a draft. A person must read every question and fix or delete the bad ones.",
-          "src": [
-            "lets the model draft one question per chunk. It is only a draft.",
-            "A person must read every question and fix or delete the bad ones."
-          ]
         }
       ]
     },
@@ -207,13 +199,6 @@
           "src": [
             "asks: is the right file in the top k results?",
             "If 7 of 8 questions find it, hit@4 is 88%."
-          ]
-        },
-        {
-          "h": "A stricter test",
-          "p": "Run a stricter test, where only the top 2 results count. You can also run with k set to 1.",
-          "src": [
-            "where only the top 2 results count"
           ]
         },
         {
@@ -364,20 +349,6 @@
           ]
         },
         {
-          "h": "What the script does",
-          "p": "The eval_retrieval script reads evals/eval_set.json, runs retrieve for every question, and prints HIT or MISS with the rank, then both scores.",
-          "src": [
-            "runs `retrieve` for every question, and prints HIT or MISS with the rank, then both scores."
-          ]
-        },
-        {
-          "h": "A folder for questions",
-          "p": "Your test questions get their own folder, evals/. They are data about quality, not code, and you will edit them often.",
-          "src": [
-            "They are data about quality, not code, and you will edit them often."
-          ]
-        },
-        {
           "h": "The two numbers, and how to get an evaluation set",
           "p": "For each test question you know which chunk holds the answer. Two simple numbers describe retrieval. Hit rate at k: how often the right chunk is among the first k results. MRR, mean reciprocal rank: the average of one divided by the position of the right chunk, so rank 1 counts 1, rank 2 counts 0.5 and rank 4 counts 0.25.",
           "code": "def evaluate(eval_set, search, k=5):\n    hits, rr = 0, 0.0\n    for item in eval_set:                       # {\"question\": ..., \"chunk_id\": ...}\n        ids = search(item[\"question\"], k)\n        if item[\"chunk_id\"] in ids:\n            hits += 1\n            rr += 1 / (ids.index(item[\"chunk_id\"]) + 1)\n    n = len(eval_set)\n    return {\"hit_rate\": hits / n, \"mrr\": rr / n}",
@@ -448,11 +419,6 @@
       "w": "Buried",
       "d": "The right chunk is found but ranked low: hit is high and MRR is low.",
       "src": "the right chunk is found but buried"
-    },
-    {
-      "w": "Draft questions",
-      "d": "A model can draft test questions, but a person must read every one.",
-      "src": "A person must read every question and fix or delete the bad ones."
     }
   ]
 }

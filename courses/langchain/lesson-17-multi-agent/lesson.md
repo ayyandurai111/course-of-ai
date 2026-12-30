@@ -2,12 +2,35 @@
 
 Goal: split a job between specialist agents, with a supervisor that calls them like tools, or a router that picks one.
 
-Teacher note (lock rules, read first, the server enforces them): Teach one step at a time, in plain, simple words, completely and in detail. Step 1 is the explanation only: no code, no commands. End it with the ONE understanding question and WAIT for the learner's own answer. Then call unlock_code with THEIR words: its reply holds step 2, the reference code and the test steps. Write the files yourself (once), give the exact run commands, and WAIT for the learner to say what they saw. Do the tests the steps ask for, then call ship_and_next with their words about what they saw: it saves the lesson and returns the first step of the next lesson. Never fetch a later step or call mark_done early: the server refuses. (If a combined call fails, the single tools check_answer, get_code, check_run and mark_done do the same job, in the same order.)
+Format: question-led
 
-Teacher note (engagement rules, they fit with the lock rules above): Sound like a friendly coach, not a strict teacher. Use short sentences and plain words. Open the lesson with one warm line that makes it feel small, such as "Just one small thing today." Use the 3:1 rhythm: give three beats of story, real example or tip, then at most one "think about it" line, and never two questions in a row. Prefer a real situation to a plain definition, for example "You own a shop and a customer brings you this problem". Sometimes show a wrong example on purpose, then reveal the mistake yourself in the next sentence. When something fails or an error appears, say that everyone hits this and read it together. Praise only real things (a command worked, a test passed, the learner reached a milestone), in a short honest line. Never invent numbers, statistics or claims such as "80% of people get this wrong". Closing: when ship_and_next returns, end your congratulation with a short teaser for the next lesson, "Deep Agents". Its goal, in the lesson's own words, is: "hand a big, multi-step job to a deep agent that plans, delegates and writes files." Turn that into one curious sentence about what the learner will be able to do next. Promise nothing beyond that goal. It is a teaser, not a question.
+Teacher note: About 12 minutes. One question per message, then stop. The learner writes the code; never create or edit their files. Never show a solution before the learner has felt the problem. Wrong answer: one hint and a different question; wrong again: give the answer kindly. If they say "just tell me", tell them. Setup, if needed: `pip install langchain`. No API key is needed: a fake chat model stands in for a real one and its replies are scripted.
 
-## Step 1: One agent per job
-Teacher note: Tell the story first. Then teach the names, parameters and ideas one block at a time, in plain words. Short example lines are fine here, but the full code comes in step 2. Make sure the learner understands the block that the question is about. Short usage lines (a function call with its parameters) are part of the explanation: show them in plain text, but write no project files and give no commands to run in this step. Do not ask the learner anything in this reply: when they reply, call ask_question with their own words, and it hands out the question.
+## Problem
+Teacher note: PROBLEM. Tell the story, show the plain Python, ask them to guess what you ask below. Do not name the solution.
+
+Your agent has tools for files, documents, memory and notes. Each new tool makes the choice harder for the model, and one long prompt has to explain everything.
+
+```python
+tools = ["read_file", "search_docs", "remember", "add_note", "delete_file"]
+
+print("one prompt must explain", len(tools), "tools")
+```
+
+It prints:
+
+```text
+one prompt must explain 5 tools
+```
+
+**Your guess:** How would you split this up?
+
+## Concept
+Teacher note: Ask this one question after linking the concept to their guess. CONCEPT first, briefly. Question: "In the subagents pattern, what does the supervisor see of a subagent's work?" Options: A) Only the subagent's final message, so its result must be in that message. B) Every message and tool call that the subagent made. C) Nothing at all, because subagents run in secret. D) Only the subagent's system prompt and its tool list. Right: A. Hint: think about what the wrapper function returns.
+
+Give each job to a specialist agent with its own prompt and tools. With subagents, a supervisor calls each specialist as a tool and sees only its final message. With a router, one cheap step picks a specialist.
+
+### More detail (only if the learner asks)
 
 Our agent now has tools for files, for documents, for memory and for notes. Each new tool makes the choice harder for the model, and one long prompt has to explain everything. A different design gives each job to a **specialist agent** with its own short prompt and only its own tools. Then something has to decide who does what. The LangChain docs describe five patterns:
 
@@ -43,35 +66,93 @@ A router has no loop. One cheap step classifies the question, and then the chose
 ### Choosing
 Use **one agent** while the tools are few and the prompt is short. Use a **router** when questions fall into clear groups. Use a **supervisor** when one question may need several specialists. Use **handoffs** when the conversation passes through stages. Every extra agent adds model calls, cost and things that can break, so split only when it helps. Limits (the Guardrails lesson) and tracing (the Tracing lesson) matter more with several agents.
 
-### Before the code
-Teacher note: Ask this one question and wait: "In the subagents pattern, what does the supervisor see of a subagent's work?" Turn it into a multiple-choice question with these four options, in this order: A) Only the subagent's final message, so its result must be in that message. B) Every message and tool call that the subagent made. C) Nothing at all, because subagents run in secret. D) Only the subagent's system prompt and its tool list. (the right option is A; the other three are believable wrong ones of about the same length. If you reword them, keep exactly one right and keep the same letter for it.) If the pick is right, thank the learner in a few words, say plainly: "Good, now we are ready for the code.", then call unlock_code with the letter AND the full text of the option they chose (it does the check_answer job). Teach the next step from its reply and follow its Teacher note. Do not ask "Shall we build?"; waiting for the pick is the only stop here. If the pick is wrong, give ONE small hint (not the answer) and let them pick again; after a second miss, explain kindly in simpler words, ask one easier multiple-choice question, and call unlock_code (or check_answer) with their next pick.
+### Also worth knowing
+The LangChain docs describe subagents, handoffs, skills, routers and custom workflows. The subagent sees only the question you send, so it must be complete. Name and description steer the routing. A router can be `model.with_structured_output(Route)` with a `Literal` field. Every extra agent adds calls and cost, so split only when it helps.
 
-## Step 2: Build it and try it
-Teacher note: The reference code for this lesson is already in the unlock_code reply: do not call get_code again (only if you reached this step with open_lesson, call get_code(17) once). New: src/mylc/multi/subagents.py (final_text, make_subagent_tool, build_supervisor), src/mylc/multi/router.py (Route, pick, route_and_run), scripts/multi_demo.py and tests/test_multi.py. Read the learner's own files from their project folder with your own file tools (never call get_code once per file) and walk through them: make_subagent_tool wraps any agent as a tool using @tool(name, description=...), the supervisor is a normal agent whose tools are two wrappers, and router.py does the same job with one structured-output call and no loop. Create the folders yourself, run the commands from the project folder and show the new tree with one reason per folder. Before the first run, ask the learner to predict one thing: "For the question about Python files AND the tent return window, which specialists will the supervisor call?" Then give the command and STOP. Never say it worked until they tell you what they saw. When they tell you what they saw (fix any error with them first), do the Break it tests below one at a time: ask what they expect first, then let them run it. You make each edit yourself, compare their guess with the result, and put everything back after each one. If a call fails because a name or parameter differs in the learner's installed version, read the error together and check that function's page in the official LangChain docs. The index from the RAG Foundations lesson must exist: run python scripts/ingest.py if it does not. The supervisor makes several model calls, so the free API limits may slow it down: let the learner wait a minute and run again. At the end, ask which specialists THEIR agent (from set_dream_agent) would need, and write one more subagent tool for the most useful one. Then call ship_and_next with their own words about what they saw: it records the run and finishes the lesson, so do not call check_run or mark_done yourself.
+### From the course's full project
+Experiments: ask a two-part question and a one-part question. Does it call exactly the ones it needs? Then make one tool description vague. This is how much the description steers the routing.
 
-The new code is small, because it reuses the agents you already built. `src/mylc/multi/subagents.py` has `make_subagent_tool` (it wraps an agent as a tool), `final_text` (it reads the last message) and `build_supervisor` (a main agent whose tools are the files agent and the documents agent). `src/mylc/multi/router.py` has the router: a `Route` class and `route_and_run`. `scripts/multi_demo.py` runs either pattern.
+## Code
+Teacher note: Show the code. Ask: "What will the supervisor's tool result say?" Stop. Then they run it.
 
-    pytest tests/test_multi.py
-    python scripts/multi_demo.py "Which Python files are in the workspace, and what is the tent return window?"
-    python scripts/multi_demo.py --pattern router "How much is express shipping?"
+```python
+from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
+from langchain.messages import AIMessage
+from langchain.agents import create_agent
+from langchain.tools import tool
 
-New this lesson:
-- `src/mylc/multi/subagents.py` (specialists as tools, and the supervisor)
-- `src/mylc/multi/router.py` (a router that picks one specialist)
-- `scripts/multi_demo.py` (run either pattern)
-- `tests/test_multi.py` (fast tests, no network)
+class FakeModel(GenericFakeChatModel):      # stand-in model: no API key
+    def bind_tools(self, tools, **kwargs):  # its replies are scripted below
+        return self
 
-### Break it
-Teacher note: One test at a time, only after the learner has run the code and told you what they saw. Ask what they expect first, then let them run it. You make each edit yourself and put everything back afterwards.
-Try these one at a time, and put everything back after each one.
+docs_agent = create_agent(FakeModel(messages=iter([AIMessage("Returns: 60 days.")])))
 
-First, ask the supervisor a two-part question, then a one-part question. Look at "Specialists called". Does it call exactly the ones it needs?
+@tool("ask_docs_agent", description="Ask the documents specialist a full question.")
+def ask_docs(question: str) -> str:
+    result = docs_agent.invoke({"messages": [{"role": "user", "content": question}]})
+    return result["messages"][-1].text
 
-Second, run the same two-part question with `--pattern router`. A router picks one specialist. What happens to the second part?
+supervisor = create_agent(FakeModel(messages=iter([
+    AIMessage("", tool_calls=[{"name": "ask_docs_agent",
+                               "args": {"question": "What is the tent return window?"}, "id": "1"}]),
+    AIMessage("You have 60 days.")])), tools=[ask_docs])
+result = supervisor.invoke({"messages": [{"role": "user", "content": "Tent returns?"}]})
+print("supervisor sees:", result["messages"][-2].text)
+```
 
-Third, make a tool description worse: change the description of `ask_docs_agent` to just "Ask something". Run the supervisor again. This is how much the description steers the routing.
+Expected:
 
-### Before you go on
-You have seen two ways to split a job. Both leave the steps to the model, or to one classification. The next lesson gives a bigger job to a ready-made harness that plans and delegates for itself.
+```text
+supervisor sees: Returns: 60 days.
+```
 
-Teacher note: Before you call ship_and_next, ask this one question and wait: "Which specialists would your own agent need, and would you connect them with a supervisor or a router, and why?" Use the answer to say, in one sentence, what the learner's agent can do now. Do not grade the answer.
+## Break
+Teacher note: The learner writes 1 to 3 lines that fix it. Hint if stuck: which message in the list is the answer? Do not show the answer below until they have tried twice.
+
+The specialist does its work, but the supervisor gets the question back instead of the answer.
+
+```python
+from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
+from langchain.messages import AIMessage
+from langchain.agents import create_agent
+from langchain.tools import tool
+
+class FakeModel(GenericFakeChatModel):      # stand-in model: no API key
+    def bind_tools(self, tools, **kwargs):  # its replies are scripted below
+        return self
+
+docs_agent = create_agent(FakeModel(messages=iter([AIMessage("Returns: 60 days.")])))
+
+@tool("ask_docs_agent", description="Ask the documents specialist a full question.")
+def ask_docs(question: str) -> str:
+    result = docs_agent.invoke({"messages": [{"role": "user", "content": question}]})
+    return result["messages"][0].text
+
+supervisor = create_agent(FakeModel(messages=iter([
+    AIMessage("", tool_calls=[{"name": "ask_docs_agent",
+                               "args": {"question": "What is the tent return window?"}, "id": "1"}]),
+    AIMessage("You have 60 days.")])), tools=[ask_docs])
+result = supervisor.invoke({"messages": [{"role": "user", "content": "Tent returns?"}]})
+print("supervisor sees:", result["messages"][-2].text)
+```
+
+It prints:
+
+```text
+supervisor sees: What is the tent return window?
+```
+
+Answer (for the teacher):
+
+```python
+return result["messages"][-1].text
+```
+
+With the fix it prints:
+
+```text
+supervisor sees: Returns: 60 days.
+```
+
+## Wrap
+Teacher note: Ask: "Why must the specialist's result be in its final message?" One line from them. Then this teaser: "The next lesson hands a long job to an agent that plans for itself."

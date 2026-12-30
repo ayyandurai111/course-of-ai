@@ -366,43 +366,10 @@
       ],
       "deep": [
         {
-          "h": "What you will build",
-          "p": "By the end you have an app that answers questions from your own documents, shows where each answer came from, and keeps working when things go wrong. It grows in six stages.",
-          "li": [
-            "Read your documents",
-            "Find the right pieces and answer with proof",
-            "Make it better",
-            "Measure it",
-            "Make it fast and cheap",
-            "Handle hard cases and make it safe"
-          ],
-          "ordered": true,
-          "src": [
-            "By the end you have an app that answers questions from your own documents, shows where each answer came from, and keeps working when things go wrong.",
-            "It grows in six stages:",
-            "Handle hard cases and make it safe"
-          ]
-        },
-        {
           "h": "The whole pipeline in one picture",
           "p": "Every RAG system, small or large, is two paths that meet in the middle. The first path runs once, when your documents change. The second runs for every question.",
           "code": "Prepare (once)\n  documents -> load -> cut into chunks -> embed each chunk -> store\n\nAsk (every question)\n  question -> embed -> search the store -> take the best chunks\n           -> put question + chunks into the prompt -> model -> answer + sources",
           "after": "Each arrow is a place where quality is won or lost: a badly cut chunk cannot be found, a weak search brings the wrong chunks, and a vague prompt lets the model ignore them. This course builds every arrow by hand, one at a time, so that when an answer is wrong you know which arrow to look at."
-        },
-        {
-          "h": "Who it is for, and what you need",
-          "li": [
-            "Developers, and anyone with a pile of documents they wish they could ask questions to.",
-            "Python 3, a basic laptop, a free key from NVIDIA, and some curiosity.",
-            "Python 3 runs on your computer, but nothing heavy: the models run on NVIDIA's servers.",
-            "It is not for training or fine-tuning a model from scratch."
-          ],
-          "src": [
-            "This course is for developers, and for anyone with a pile of documents they wish they could ask questions to.",
-            "You need Python 3, a basic laptop, a free key from NVIDIA, and some curiosity.",
-            "Nothing heavy runs on it. The models run on NVIDIA's servers.",
-            "It is not for training or fine-tuning a model from scratch."
-          ]
         }
       ]
     }
@@ -464,11 +431,6 @@
       "w": "API key",
       "d": "A free key from NVIDIA. Never paste it in chat. Keep it in a file named .env.",
       "src": "Never paste it in chat."
-    },
-    {
-      "w": ".env file",
-      "d": "Holds your key. It is in .gitignore, so it never leaves your computer by mistake.",
-      "src": "so it never leaves your computer by mistake"
     },
     {
       "w": "Embedding model",

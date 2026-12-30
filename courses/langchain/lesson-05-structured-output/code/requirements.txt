@@ -1,2 +1,0 @@
-langchain>=1.4
-langchain-nvidia-ai-endpoints

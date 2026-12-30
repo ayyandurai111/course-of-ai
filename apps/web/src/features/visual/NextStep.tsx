@@ -10,11 +10,9 @@ import {
   X,
 } from "lucide-react";
 import BrandIcon from "../../components/BrandIcon";
-import { CHAT_APPS, CODING_APPS } from "../../components/aiLogos";
+import { CHAT_APPS } from "../../components/aiLogos";
 import { mcpUrlFor } from "../../lib/auth";
 import { isChatCategory, starterPrompt } from "../../lib/learnWith";
-import { connectText } from "../dashboard/connectSnippets";
-import type { Tab } from "../dashboard/connectSnippets";
 import { READY, readSetup } from "./setupProgress";
 import type { Setup } from "./setupProgress";
 
@@ -24,10 +22,10 @@ const BANNER = {
   developer: {
     name: "AI Engineer",
     Icon: Plug,
-    kicker: "Learn it by building it",
-    heading: "Now build this with your AI teacher",
-    line: "Write the code together and run it on your computer.",
-    flow: ["Connect", "Learn the lesson", "Run your code"],
+    kicker: "Think, try, fix",
+    heading: "Now try this with your AI teacher",
+    line: "Guess first, then run short code and fix it yourself.",
+    flow: ["Connect", "Send the prompt", "Fix the code"],
   },
   professional: {
     name: "Founder",
@@ -49,11 +47,6 @@ const BANNER = {
 
 // Where each app takes the address. Menu names are the apps' own and change now and then.
 const ADD: Record<string, { button: string; where: string }> = {
-  "claude-code": { button: "Copy command", where: "Run it in your terminal" },
-  copilot: { button: "Copy config", where: "Save as .vscode/mcp.json" },
-  codex: { button: "Copy config", where: "Add to ~/.codex/config.toml" },
-  cursor: { button: "Copy config", where: "Add to Cursor's mcp.json" },
-  antigravity: { button: "Copy config", where: "Add to your MCP config" },
   chatgpt: {
     button: "Copy address",
     where: "Developer mode, then Settings → Plugins → +  (paid plan)",
@@ -154,7 +147,7 @@ export default function NextStep({
   const kind = chat ?? "developer";
   const { name, Icon, kicker, heading, line, flow } = BANNER[kind];
   const dialog = useRef<HTMLDialogElement>(null);
-  const apps = chat ? CHAT_APPS : CODING_APPS;
+  const apps = CHAT_APPS;
   const key = `coa.setup.${kind}`;
   const [setup, setSetup] = useState<Setup>(() => {
     let raw: string | null = null;
@@ -178,17 +171,17 @@ export default function NextStep({
   }
 
   const { tool, done } = setup;
-  const app = apps.find((a) => a.id === tool) ?? apps[0];
+  const app = apps.find((a) => a.id === tool) ?? apps[1];
   // from the lesson's own category, so one category never gets another's address
   const url = mcpUrlFor(category || "developer");
-  const address = chat ? url : connectText(tool as Tab, url);
+  const address = url;
   const prompt = starterPrompt(kind, courseTitle);
   const open = OPEN[tool] && (
     <a className="ghost" href={OPEN[tool]} target="_blank" rel="noreferrer">
       Open {app.label} <ArrowUpRight size={14} aria-hidden />
     </a>
   );
-  const guide = `/dashboard${chat ? `?for=${chat}` : ""}#connect`;
+  const guide = `/dashboard?for=${kind}#connect`;
 
   const picker = (onPick?: () => void) => (
     <div role="group" aria-label="Choose your AI app" className="ns-apps">

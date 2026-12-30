@@ -270,14 +270,6 @@
           "src": [
             "It is one extra call to a server for every question, and a little more waiting."
           ]
-        },
-        {
-          "h": "Do not keep it just because it sounds good",
-          "p": "It adds a call and some delay. The lesson Measure Retrieval measures if it helps on your questions.",
-          "src": [
-            "Do not keep a reranker just because it sounds good.",
-            "It adds a call and some delay."
-          ]
         }
       ]
     },
@@ -308,23 +300,6 @@
         "The reranker is a call to NVIDIA's servers, and it can fail.",
         "If it does, the code prints a short note and keeps the old order.",
         "A broken ranker must not break your answers."
-      ],
-      "deep": [
-        {
-          "h": "Which reranker it is",
-          "p": "The reranker in this lesson is a Nemotron rerank model from NVIDIA. At the time of writing it is free to try, but names and limits can change.",
-          "src": [
-            "The reranker is Nemotron",
-            "At the time of writing they are free to try, but names and limits can change"
-          ]
-        },
-        {
-          "h": "Break it",
-          "p": "Set RERANK_URL to a wrong address and ask again. You should see the fallback note and still get an answer.",
-          "src": [
-            "You should see the fallback note and still get an answer."
-          ]
-        }
       ]
     }
   ],

@@ -2,12 +2,36 @@
 
 Goal: let your agent answer from your own documents: load them, cut them into chunks and search them by meaning.
 
-Teacher note (lock rules, read first, the server enforces them): Teach one step at a time, in plain, simple words, completely and in detail. Step 1 is the explanation only: no code, no commands. End it with the ONE understanding question and WAIT for the learner's own answer. Then call unlock_code with THEIR words: its reply holds step 2, the reference code and the test steps. Write the files yourself (once), give the exact run commands, and WAIT for the learner to say what they saw. Do the tests the steps ask for, then call ship_and_next with their words about what they saw: it saves the lesson and returns the first step of the next lesson. Never fetch a later step or call mark_done early: the server refuses. (If a combined call fails, the single tools check_answer, get_code, check_run and mark_done do the same job, in the same order.)
+Format: question-led
 
-Teacher note (engagement rules, they fit with the lock rules above): Sound like a friendly coach, not a strict teacher. Use short sentences and plain words. Open the lesson with one warm line that makes it feel small, such as "Just one small thing today." Use the 3:1 rhythm: give three beats of story, real example or tip, then at most one "think about it" line, and never two questions in a row. Prefer a real situation to a plain definition, for example "You own a shop and a customer brings you this problem". Sometimes show a wrong example on purpose, then reveal the mistake yourself in the next sentence. When something fails or an error appears, say that everyone hits this and read it together. Praise only real things (a command worked, a test passed, the learner reached a milestone), in a short honest line. Never invent numbers, statistics or claims such as "80% of people get this wrong". Closing: when ship_and_next returns, end your congratulation with a short teaser for the next lesson, "Better Retrieval". Its goal, in the lesson's own words, is: "make search better with metadata filters, keyword plus meaning search, varied results and a reranker." Turn that into one curious sentence about what the learner will be able to do next. Promise nothing beyond that goal. It is a teaser, not a question.
+Teacher note: About 12 minutes. One question per message, then stop. The learner writes the code; never create or edit their files. Never show a solution before the learner has felt the problem. Wrong answer: one hint and a different question; wrong again: give the answer kindly. If they say "just tell me", tell them. Setup, if needed: `pip install langchain langchain-text-splitters numpy`. No API key is needed: a fake chat model stands in for a real one and its replies are scripted.
 
-## Step 1: Giving the model your documents
-Teacher note: Tell the story first. Then teach the names, parameters and ideas one block at a time, in plain words. Short example lines are fine here, but the full code comes in step 2. Make sure the learner understands the block that the question is about. Short usage lines (a function call with its parameters) are part of the explanation: show them in plain text, but write no project files and give no commands to run in this step. Do not ask the learner anything in this reply: when they reply, call ask_question with their own words, and it hands out the question.
+## Problem
+Teacher note: PROBLEM. Tell the story, show the plain Python, ask them to guess what you ask below. Do not name the solution.
+
+A customer asks the shop's chatbot: "Can I return a tent after 50 days?" The model has never seen this shop's rules, so it invents a polite, wrong answer. Pasting every document into every prompt is slow and costly.
+
+```python
+docs = ["You can return a tent within 60 days.", "Express shipping costs $12."]
+question = "Can I send back my camping shelter?"
+
+print([d for d in docs if "shelter" in d])
+```
+
+It prints:
+
+```text
+[]
+```
+
+**Your guess:** How would you find the right passage when the words are different?
+
+## Concept
+Teacher note: Ask this one question after linking the concept to their guess. CONCEPT first, briefly. Question: "Why must the chunks and the question be embedded with the same embedding model?" Options: A) The API key is tied to one model and refuses all the others. B) The vector store can only remember a single model's name. C) Each model has its own space of meaning, so vectors cannot be compared across models. D) Two models would make the search slower, but still correct. Right: C. Hint: each model gives its own meaning to every number.
+
+RAG means your program first retrieves the few passages that matter, then puts only those in the prompt. An embedding model turns text into a list of numbers, so texts with similar meaning are close. You load, split, embed and store once, then search.
+
+### More detail (only if the learner asks)
 
 A customer asks the shop's chatbot: "Can I return a tent after 50 days?" The model has never seen this shop's rules, so it invents a polite, wrong answer. You could paste all the shop's documents into every prompt, but that is slow and costly, and it stops working when there are hundreds of pages. **RAG** (retrieval-augmented generation) fixes this. Before the model answers, your program **retrieves** the few passages that matter and puts only those in the prompt.
 
@@ -48,39 +72,91 @@ A **vector store** keeps the chunks with their vectors and finds the closest one
 ### One honest limit
 A search always returns the closest chunks, even when nothing close exists. A question about kayaks in a shop that sells tents still gets three chunks, only with lower scores. Deciding when the results are good enough is part of the next lessons.
 
-### Before the code
-Teacher note: Ask this one question and wait: "Why must the chunks and the question be embedded with the same embedding model?" Turn it into a multiple-choice question with these four options, in this order: A) The API key is tied to one model and refuses all the others. B) The vector store can only remember a single model's name. C) Each model has its own space of meaning, so vectors cannot be compared across models. D) Two models would make the search slower, but still correct. (the right option is C; the other three are believable wrong ones of about the same length. If you reword them, keep exactly one right and keep the same letter for it.) If the pick is right, thank the learner in a few words, say plainly: "Good, now we are ready for the code.", then call unlock_code with the letter AND the full text of the option they chose (it does the check_answer job). Teach the next step from its reply and follow its Teacher note. Do not ask "Shall we build?"; waiting for the pick is the only stop here. If the pick is wrong, give ONE small hint (not the answer) and let them pick again; after a second miss, explain kindly in simpler words, ask one easier multiple-choice question, and call unlock_code (or check_answer) with their next pick.
+### Also worth knowing
+Real meaning search needs a real embedding model, for example `NVIDIAEmbeddings`, which needs an NVIDIA key; the toy class here only knows a few words. A search always returns the closest chunks, even when nothing close exists. `dump(path)` and `load` save the index so you embed only once.
 
-## Step 2: Build it and try it
-Teacher note: The reference code for this lesson is already in the unlock_code reply: do not call get_code again (only if you reached this step with open_lesson, call get_code(8) once). New: the sample documents in data/docs/, src/mylc/rag/loaders.py, splitter.py and vectorstore.py, scripts/ingest.py and scripts/search.py, and tests/test_rag.py; config.py gets the RAG settings (EMBED_MODEL, RERANK_MODEL, DOCS_DIR, INDEX_PATH, CHUNK_SIZE, CHUNK_OVERLAP, TOP_K) and requirements.txt gets langchain-text-splitters. Read the learner's own files from their project folder with your own file tools (never call get_code once per file) and walk through them: the four small files follow the four steps: loaders.py (Document), splitter.py (chunks), vectorstore.py (embed and store), and the two scripts that use them. Create the folders yourself, run the commands from the project folder and show the new tree with one reason per folder. Before the first run, ask the learner to predict one thing: "Which file will the best chunk for 'How long do I have to send back a tent?' come from?" Then give the command and STOP. Never say it worked until they tell you what they saw. When they tell you what they saw (fix any error with them first), do the Break it tests below one at a time: ask what they expect first, then let them run it. You make each edit yourself, compare their guess with the result, and put everything back after each one. If a call fails because a name or parameter differs in the learner's installed version, read the error together and check that function's page in the official LangChain docs. Tell the learner to run pip install -r requirements.txt again first, because a new package was added. If the embedding model name is refused, read the error together: names change, and the learner can pick another embedding model from build.nvidia.com and set EMBED_MODEL in .env. At the end, ask what documents THEIR agent (from set_dream_agent) should know, help the learner add one or two as .md or .txt files in data/docs, and run python scripts/ingest.py again. Then call ship_and_next with their own words about what they saw: it records the run and finishes the lesson, so do not call check_run or mark_done yourself.
+### From the course's full project
+Experiments: search for a tent rule with words the document does not use. Does it still find the tent chunk? Then make the chunk size very small and look: are sentences cut in the middle?
 
-The documents are four short pages from a made-up shop, Northwind Outfitters: returns, shipping, warranty and a FAQ. The code follows the four steps. `loaders.py` makes `Document`s, `splitter.py` cuts them into chunks, and `vectorstore.py` embeds and stores them. `scripts/ingest.py` runs the whole chain once and saves the index to `data/index/store.json`. `scripts/search.py` asks the store a question.
+## Code
+Teacher note: Show the code. Ask: "Which text will the search print first?" Stop. Then they run it.
 
-Install the new package, run the fast tests, build the index, and search:
+```python
+from langchain_core.embeddings import Embeddings
+from langchain_core.vectorstores import InMemoryVectorStore
 
-    pip install -r requirements.txt
-    pytest tests/test_rag.py
-    python scripts/ingest.py
-    python scripts/search.py "How long do I have to send back a tent?"
+class ToyEmbeddings(Embeddings):   # stand-in for an embedding model: no API key
+    topics = [{"return", "send", "back"}, {"tent", "tents", "shelter"},
+              {"ship", "shipping", "express", "delivery"}]
 
-New this lesson:
-- `data/docs/` (four sample documents)
-- `src/mylc/rag/loaders.py`, `splitter.py` and `vectorstore.py` (load, split, embed and store)
-- `scripts/ingest.py` and `scripts/search.py` (build the index, and search it)
-- `tests/test_rag.py` (fast tests, no network)
-- `src/mylc/config.py` (the RAG settings) and `requirements.txt` (one new package)
+    def embed_query(self, text):
+        words = text.lower().replace("?", "").replace(".", "").split()
+        return [sum(w in topic for w in words) + 0.01 for topic in self.topics]
 
-### Break it
-Teacher note: One test at a time, only after the learner has run the code and told you what they saw. Ask what they expect first, then let them run it. You make each edit yourself and put everything back afterwards.
-Try these one at a time, and put everything back after each one.
+    def embed_documents(self, texts):
+        return [self.embed_query(t) for t in texts]
 
-First, search with a different wording that shares no words with the document: `python scripts/search.py "Can I give back my camping shelter?"`. Does it still find the tent chunk? This is what embeddings are for.
+store = InMemoryVectorStore(ToyEmbeddings())
+store.add_texts(["You can return a tent within 60 days.",
+                 "Express shipping costs $12."])
 
-Second, change `CHUNK_SIZE` to 80 in `config.py`, run `python scripts/ingest.py` again, and search for the tent question. Look at the chunks: are sentences cut in the middle? Then set it back to 300 and ingest again.
+for doc in store.similarity_search("Can I send back my camping shelter?", k=2):
+    print(doc.page_content)
+```
 
-Third, search for something the documents do not contain: `python scripts/search.py "Do you sell kayaks?"`. You still get three chunks. Compare the scores with the tent search. A search always answers, so a program needs a way to tell good results from poor ones.
+Expected:
 
-### Before you go on
-You can now turn a folder of documents into a searchable index. The next lesson makes the search better, because plain meaning search misses exact words and returns near-duplicates.
+```text
+You can return a tent within 60 days.
+Express shipping costs $12.
+```
 
-Teacher note: Before you call ship_and_next, ask this one question and wait: "What documents would your own agent need to know, and how would you want them cut: by paragraph, by section, or by page?" Use the answer to say, in one sentence, what the learner's agent can do now. Do not grade the answer.
+## Break
+Teacher note: The learner writes 1 to 3 lines that fix it. Hint if stuck: look at one number in the splitter. Do not show the answer below until they have tried twice.
+
+Documents are cut into chunks before they are stored. Here the chunks are too small: the best chunk about tents no longer says how many days.
+
+```python
+from langchain_core.embeddings import Embeddings
+from langchain_core.vectorstores import InMemoryVectorStore
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+
+class ToyEmbeddings(Embeddings):   # stand-in for an embedding model: no API key
+    topics = [{"return", "send", "back"}, {"tent", "tents", "shelter"},
+              {"ship", "shipping", "express", "delivery"}]
+
+    def embed_query(self, text):
+        words = text.lower().replace("?", "").replace(".", "").split()
+        return [sum(w in topic for w in words) + 0.01 for topic in self.topics]
+
+    def embed_documents(self, texts):
+        return [self.embed_query(t) for t in texts]
+
+page = "You can return a tent to the shop within 60 days of the day you bought it."
+splitter = RecursiveCharacterTextSplitter(chunk_size=30, chunk_overlap=0)
+
+store = InMemoryVectorStore(ToyEmbeddings())
+store.add_texts(splitter.split_text(page))
+print(store.similarity_search("return a tent", k=1)[0].page_content)
+```
+
+It prints:
+
+```text
+You can return a tent to the
+```
+
+Answer (for the teacher):
+
+```python
+splitter = RecursiveCharacterTextSplitter(chunk_size=200, chunk_overlap=0)
+```
+
+With the fix it prints:
+
+```text
+You can return a tent to the shop within 60 days of the day you bought it.
+```
+
+## Wrap
+Teacher note: Ask: "Why must the chunks and the question use the same embedding model?" One line from them. Then this teaser: "The next lesson makes the search better with filters, keywords and reranking."

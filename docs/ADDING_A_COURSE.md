@@ -2,7 +2,7 @@
 
 ## Faster: let Claude write it from a table of contents
 
-The skill in `.claude/skills/toc-to-course/` creates a whole course from a TOC. In Claude Code, say "create a course from this TOC: ...". It scaffolds the folders, writes every lesson, and runs `python .claude/skills/toc-to-course/scripts/validate_course.py courses/<course-id>`. Then run `npm run courses:check` and `npm run courses:push`.
+For the AI Engineer lesson format, use the skill in `.claude/skills/ai-engineer-lesson-redesign/`.
 
 ## Layout
 
@@ -57,23 +57,9 @@ icon column): add the next numbered file in `migrations/` and run `npm run db:mi
 
 `GET /api/courses` returns each course with its `category`. `GET /api/courses?categories=1` returns the categories that have at least one published course, in order (for filter tabs).
 
-## Lesson 1: the introduction
-
-Every course starts at lesson 1 (never 0), and lesson 1 is the introduction: a normal lesson, `lesson-01-introduction/`, with `lesson.md` and `code/` like every other lesson. `npm run courses:check` fails if the numbers do not run 1, 2, 3 ... with no gap.
-
-Lesson 1:
-
-- One of its steps must end with the one open question the learner answers (what they want to build) and tell the AI to call `set_dream_agent`. The goal is then used to write every later lesson's code.
-- Lesson 1 opens without a goal. Lessons 2 and up stay closed until the goal is saved **and** lesson 1 is finished (`mark_done` for lesson 1 is refused until a goal exists).
-- Lesson 1 counts in "x of N lessons done" like any other lesson.
-
-## How the code is used
-
-The learner does not write code. Files in `code/` are **reference code**: a working generic example. The AI uses them to write the learner's own agent, for their goal, into one growing folder (named per course in `PROJECT_FOLDERS` in `server/guide.ts`; a course that is not listed gets `my-agent`). Lessons have no exercise file: step 1 teaches in words only and ends with ONE understanding question note (`Teacher note: Ask this one question and wait: ...`), the code is fetched in step 2 (a 2-step lesson: that is the last step) after the learner answered, and `mark_done` is called only after the learner has run the code and reported. The server enforces this order (see `docs/LESSON_CODE_FLOW.md`), and every `lesson.md` starts with the standard lock note: copy it from an existing lesson. Put anything you want the learner to try inside the steps themselves (with a `Teacher note:`).
-
 ## `lesson.md`
 
-The first line is `# Lesson N: Title`. Each `## Step ...` heading starts a new step; the text before the first `##` is the lesson header. The AI teaches one step at a time. Folder names must match `lesson-<number>-<slug>`.
+The first line is `# Lesson N: Title`. Folder names must match `lesson-<number>-<slug>`, and numbers run 1, 2, 3 ... with no gap. Each `## ` heading starts a new step. AI Engineer lessons use the five stages described under "Question-led lessons". Professional and ML lessons follow their teaching guides (`server/proGuide.ts`, `server/mlGuide.ts`); some professional lessons also read text files from `code/`.
 
 ## Optional: a visual lesson (`visual.json`)
 
@@ -146,3 +132,11 @@ Cloudflare D1 accepts about 100 KB per SQL statement, and one lesson is one stat
 ## A course for the ML & DL Engineer category
 
 Set `"category": "ml-dl-engineer"` in `course.json`. Every lesson needs exactly four steps in `lesson.md` (concept, math, questions, code), with the Google Colab snippet as a fenced code block in step 4 and no `code/` folder. `visual.json` is optional; with a `viz` picture on every step the player draws it with `MlStage.tsx` (see `apps/web/src/features/visual/types.ts`). The MCP address for learners is `/ml-dl-engineer/mcp` (shown on the Account page).
+
+## Question-led lessons
+
+A `lesson.md` whose header has a line starting `Teacher note (flow: five stages)` must have exactly the headings
+`## Problem`, `## Concept`, `## Code`, `## Break`, `## Wrap`, each with `Teacher note (question):`, `(hint):` and
+`(answer):` lines and at most 7000 characters. Code has one ` ```python ` sample and its ` ```text `
+output. Break has the broken sample, its output, a ` ```fix ` block (`-` old lines, `+` 1 to 3 new lines) and
+the output after the fix. `npm run test:lessons` runs every sample. Copy a lesson of `ai-harness-engineering`.

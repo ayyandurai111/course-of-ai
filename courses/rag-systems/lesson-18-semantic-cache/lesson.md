@@ -2,12 +2,29 @@
 
 Goal: Reuse an answer when a new question means the same as an old one, and know when that is dangerous.
 
-Teacher note (lock rules, read first, the server enforces them): Teach one step at a time, in plain, simple words, completely and in detail. Step 1 is the explanation only: no code, no commands. End it with the ONE understanding question and WAIT for the learner's own answer. Then call unlock_code with THEIR words: its reply holds step 2, the reference code and the test steps. Write the files yourself (once), give the exact run commands, and WAIT for the learner to say what they saw. Do the tests the steps ask for, then call ship_and_next with their words about what they saw: it saves the lesson and returns the first step of the next lesson. Never fetch a later step or call mark_done early: the server refuses. (If a combined call fails, the single tools check_answer, get_code, check_run and mark_done do the same job, in the same order.)
+Format: question-led
 
-Teacher note (engagement rules, they fit with the lock rules above): Sound like a friendly coach, not a strict teacher. Use short sentences and plain words. Open the lesson with one warm line that makes it feel small, such as "Just one small thing today." Use the 3:1 rhythm: give three beats of story, real example or tip, then at most one "think about it" line, and never two questions in a row. Prefer a real situation to a plain definition, for example "You own a shop and a customer brings you this problem". Sometimes show a wrong example on purpose, then reveal the mistake yourself in the next sentence. When something fails or an error appears, say that everyone hits this and read it together. Praise only real things (a command worked, a test passed, the learner reached a milestone), in a short honest line. Never invent numbers, statistics or claims such as "80% of people get this wrong". Closing: when ship_and_next returns, end your congratulation with a short teaser for the next lesson, "Fresh Caches and Prompt Caching". Its goal, in the lesson's own words, is: "Make sure caches never serve answers from old documents, and understand the provider's prompt caching." Turn that into one curious sentence about what the learner will be able to do next. Promise nothing beyond that goal. It is a teaser, not a question.
+Teacher note (how to teach): Teach one stage at a time and ask one question per message. The learner guesses before any solution, runs the code and writes the fix. Never create or edit their files. Keep it short and friendly. Praise only real things. Never invent numbers or claims.
 
-## Step 1: Same meaning, different words
-Teacher note: Tell the story. Then ask: "Should 'within 14 days' and 'after 14 days' share one answer?" Wait.
+## Stage 1: Problem
+
+The app reuses answers for questions that look alike.
+
+> **Question:** Can I return shoes after 14 days?
+> **Answer:** Yes, returns within 14 days are accepted.
+
+That was the cached answer to: Can I return shoes within 14 days?
+
+Teacher note: Ask: "Why do you think the app reused an opposite answer?" Then STOP. A good answer: The two questions have almost the same embedding, and the threshold was loose. If it is wrong, give this hint: "Compare the two questions word by word." and ask: "How many words differ between them?" If wrong again, give the answer kindly and go on. Do not give the solution in this stage.
+
+## Stage 2: Concept
+
+A **semantic cache** embeds the new question, finds the closest old one, and reuses its answer only if the similarity is at least a **threshold**. A wrong cached answer is worse than a slow fresh one, so be strict: we start at 0.97.
+
+Teacher note: Start by linking this to the learner's guess, in one sentence. Explain briefly. Then ask one multiple-choice question: "What does a higher threshold do?" A) More reuse and more risk  B) Fewer reuses and safer answers  C) Nothing  D) It deletes the cache
+Teacher note: The answer is B: Fewer reuses and safer answers. Then STOP. If the pick is wrong, give this hint: "It is the bar a match must reach." and ask: "If the bar goes up, do more or fewer questions pass it?" If wrong again, give the answer kindly and go on.
+
+### More, only if the learner asks
 
 Two customers ask: "How many days do I have to return a tent?" and "What is the return period for a tent?" The words differ, so the exact cache misses. But the answer is the same.
 
@@ -29,27 +46,72 @@ A lower threshold means more reuse, but more risk of a wrong answer. A higher th
 ### Who may share a cache
 A cached answer must be shown only to people who may read the same documents. The lesson "Access Control and Leaky Caches" comes back to this.
 
-### Before the semantic cache
-Teacher note: Ask this one question and wait: "Would you use a loose threshold or a very strict one for whole answers, and why?" A good answer: Very strict. Two questions with opposite answers can look almost the same to an embedding, and a wrong cached answer is worse than a slow one. If the answer is right or close, thank the learner in a few words and say plainly: "Good, now we are ready for the code." Then call unlock_code with the learner's own words: its reply holds the next step, the code and the tests. Teach that step and follow its Teacher note. Do not ask "Shall we build?"; waiting for this answer is the only stop here. If the answer is off, explain the idea again with a new, simple example and ask one easier question; then call unlock_code with their next answer and go on.
+## Stage 3: Code
 
-## Step 2: See the scores
-Teacher note: The reference code for this lesson is already in the unlock_code reply: do not call get_code again (only if you reached this step with open_lesson, call get_code(18) once). New: `scripts/cache_demo.py`, `SEM_THRESHOLD` in `src/rag/config.py`, `semantic_get` and `semantic_put` in `src/rag/caching/cache.py`, and layer 2 in `src/rag/pipeline.py`. Ask the learner which pair will score highest, wait, then give the command. Project layout: put each new file where the list of new files in this lesson says. Create the folders and empty `__init__.py` files yourself (never ask the learner to make folders), fix the imports, run the lesson command from the project folder, and show the new tree with one reason per folder.
+Show this program in the chat. The learner reads it first.
 
-    python scripts/cache_demo.py
+```python
+THRESHOLD = 0.97
+# toy similarity scores to a cached question
+scores = {"return period for a tent": 0.99,
+          "shoes after 14 days (cached: within)": 0.93,
+          "where is my parcel": 0.21}
 
-It prints the similarity of three pairs and REUSE or "ask again" for each. Which pair surprised you?
+for question, score in scores.items():
+    print("REUSE    " if score >= THRESHOLD else "ask again", question)
+```
 
-### Where the files go
-These files are new in this lesson. Your teacher puts each one where it belongs, and you can see why from the folder name.
+Teacher note: Ask: "What do you think it prints?" Then STOP. After the guess, ask them to run it and tell you what they see. Why it prints that: Only the true paraphrase reaches 0.97. If the guess is wrong, give this hint: "Compare each score with the threshold." and ask: "Which scores are at least 0.97?" If wrong again, explain kindly and let them run it.
 
-New this lesson:
-- `scripts/cache_demo.py` (a command you run)
+Expected output:
 
-### Break it
-Teacher note: Use an environment variable for the threshold. One at a time.
+```text
+REUSE     return period for a tent
+ask again shoes after 14 days (cached: within)
+ask again where is my parcel
+```
 
-First, set `SEM_THRESHOLD=0.8`, run `scripts/cache_demo.py`, and look at the shoes pair. Second, set `0.999` and see which pairs are still reused. Third, run `python scripts/ask.py` with a question, then again with a reworded one, and read the `cached:` line. It shows the similarity and the old question.
+## Stage 4: Break
 
-Next lesson: all these caches go stale when a document changes. How do we stop that?
+Someone lowered the threshold to save money.
 
-Teacher note: Before you call ship_and_next, ask this one question and wait: "Which two questions in your documents look alike but have opposite answers?" Use the answer to say, in one sentence, what the learner's app can do now. Do not grade the answer.
+```python
+THRESHOLD = 0.85
+scores = {"same meaning": 0.98, "opposite meaning": 0.96}
+
+for name, score in scores.items():
+    print(name, "->", "REUSE" if score >= THRESHOLD else "ask again")
+```
+
+It prints:
+
+```text
+same meaning -> REUSE
+opposite meaning -> REUSE
+```
+
+Teacher note: Ask: "Which 1 to 3 lines would you change to fix it?" Then STOP. The learner writes the lines. If the fix is wrong, give this hint: "Choose a bar that lets the first pass and stops the second." and ask: "Which number lies between the two scores?" If wrong again, show the model fix kindly and go on. Any fix that works is fine.
+
+Model fix. Replace:
+
+```python
+THRESHOLD = 0.85
+```
+
+With:
+
+```python
+THRESHOLD = 0.97
+```
+
+Fixed output:
+
+```text
+same meaning -> REUSE
+opposite meaning -> ask again
+```
+
+## Stage 5: Wrap
+
+Teacher note: Ask: "In one line: why be strict with whole answers?" Then STOP. A good answer: Questions with opposite answers can score very close, and a wrong answer is worse than a slow one. If it is wrong, give this hint: "What does a false match cost?" and ask: "Which hurts more: waiting, or a wrong rule?" If wrong again, give the answer kindly and go on.
+Teacher note: After the learner's line, call next_stage with their words. Then give a one-sentence teaser for the next lesson, "Fresh Caches and Prompt Caching". Its goal is: "Make sure caches never serve answers from old documents, and understand the provider's prompt caching." Promise nothing beyond that.

@@ -92,8 +92,6 @@
           "h": "Not tired, just buried",
           "p": "The model did not get tired. Its context was full of old file contents, and the important things were buried. The part of your harness that decides what the model sees on each call is called context engineering.",
           "src": [
-            "The model did not get tired.",
-            "Its context was full of old file contents, and the important things were buried.",
             "The part of your harness that decides what the model sees on each call is called context engineering."
           ]
         }
@@ -126,17 +124,12 @@
       "src": "Tool results usually grow fastest",
       "d": "Your loop sends the whole conversation again at every step. So the window holds the system prompt, the descriptions of all the tools, your goal, every step the model took, and every tool result so far. Tool results usually grow fastest.",
       "dsrc": [
-        "So the window holds much more than your question: the system prompt, the descriptions of all the tools, your goal, every step the model took, and every tool result so far. Tool results usually grow fastest."
+        "So the window holds much more than your question: the system prompt, the descriptions of all the tools, your goal, every step the model took, and every tool result so far."
       ],
       "deep": [
         {
           "h": "The window and tokens",
-          "p": "The context window is the amount of text a model can read in one call. It is measured in tokens, which are small pieces of text, a bit shorter than a word on average. Everything the model reads in one call must fit.",
-          "src": [
-            "The context window is the amount of text a model can read in one call.",
-            "It is measured in tokens, which are small pieces of text, a bit shorter than a word on average.",
-            "Everything the model reads in one call must fit."
-          ]
+          "p": "The context window is the amount of text a model can read in one call. It is measured in tokens, which are small pieces of text, a bit shorter than a word on average. Everything the model reads in one call must fit."
         },
         {
           "h": "What is inside the window",
@@ -149,7 +142,6 @@
             "Every tool result so far"
           ],
           "src": [
-            "your loop sends the whole conversation again at every step",
             "So the window holds much more than your question",
             "the system prompt, the descriptions of all the tools, your goal, every step the model took, and every tool result so far",
             "Tool results usually grow fastest."
@@ -224,8 +216,7 @@
           "p": "Do not paste whole documents at the start. Keep short references such as file paths, and let the agent fetch what it needs with a tool. Your list_files and search_text tools already work this way.",
           "src": [
             "Do not paste whole documents at the start.",
-            "Keep short references such as file paths, and let the agent fetch what it needs with a tool.",
-            "Your list_files and search_text already work this way."
+            "Keep short references such as file paths, and let the agent fetch what it needs with a tool."
           ]
         }
       ]
@@ -257,7 +248,7 @@
       "src": "Once the model has used a file's content, replace it with a short note",
       "d": "Old tool results are usually the biggest part of the context, and often useful for only a step or two. Once the model has used a file's content, replace it with a short note.",
       "dsrc": [
-        "They are usually the biggest part, and often useful for only a step or two. Once the model has used a file's content, replace it with a short note."
+        "Tool results are usually the biggest part, and often useful for only a step or two."
       ],
       "deep": [
         {
@@ -280,15 +271,7 @@
         },
         {
           "h": "Break it: too much trimming",
-          "p": "Set TOKEN_LIMIT very low so trimming starts at once, and ask a task that needs earlier files. The agent has to call the tools again to get back what you removed. It may even go in circles. Next, set KEEP_RESULTS to zero. Now every result is removed straight after it arrives. Watch what happens to the agent's work. Why is keeping the newest results important?",
-          "src": [
-            "so trimming starts at once, and ask a task that needs earlier files",
-            "The agent has to call the tools again to get back what you removed.",
-            "It may even go in circles",
-            "Now every result is removed straight after it arrives.",
-            "Watch what happens to the agent's work.",
-            "Why is keeping the newest results important?"
-          ]
+          "p": "Set TOKEN_LIMIT very low so trimming starts at once, and ask a task that needs earlier files. The agent has to call the tools again to get back what you removed. It may even go in circles. Next, set KEEP_RESULTS to zero. Now every result is removed straight after it arrives. Watch what happens to the agent's work. Why is keeping the newest results important?"
         }
       ]
     },
@@ -368,24 +351,12 @@
       ],
       "deep": [
         {
-          "h": "Reuse the beginning",
-          "p": "If the start of the request is exactly the same as a recent one, the call can be cheaper and faster. Not every provider does this, and the ones that do work in different ways, so read the guide of the provider you use. Do not expect a saving from the free NVIDIA models without checking.",
-          "src": [
-            "Because your loop sends the same beginning at every step, some providers can reuse their earlier work on it.",
-            "This is called prompt caching.",
-            "If the start of the request is exactly the same as a recent one, the call can be cheaper and faster.",
-            "Not every provider does this, and the ones that do work in different ways, so read the guide of the provider you use.",
-            "Do not expect a saving from the free NVIDIA models without checking."
-          ]
-        },
-        {
           "h": "Two good habits",
           "p": "In our code the system prompt goes first, then the conversation. Two rules follow, and they are good habits with any provider.",
           "li": [
             "Be careful with anything that changes early, such as a timestamp in the system prompt. One early change can make everything after it miss the cache."
           ],
           "src": [
-            "In our code the system prompt goes first, then the conversation.",
             "Keep the start stable and add new things at the end.",
             "one early change can make everything after it miss the cache"
           ]
@@ -398,11 +369,6 @@
             "A cached prefix expires after a short time if it is not used, and prices and rules change, so check the current documentation of your provider.",
             "There is a real tension. Caching likes a past that never changes, while trimming changes the past on purpose. Every trim breaks the cached part after the point you changed. If you trim, do it in larger steps and less often, instead of a little on every call."
           ]
-        },
-        {
-          "h": "Break it: a bad system prompt, and what comes next",
-          "p": "Make the system prompt much worse, on purpose. Replace it with a long list of ten strict rules and run the same task. Then replace it with only the word Help. Compare the two runs. Which one changed the behavior most, and was it a good change?",
-          "after": "The system prompt is the one part of the context that you write by hand, and it is sent with every single call, so its effect is multiplied. Writing instructions that an agent follows well, call after call, is a skill of its own, and the lesson on prompt engineering for agents is about exactly that."
         }
       ]
     }
@@ -458,12 +424,12 @@
     {
       "w": "Context window",
       "d": "The amount of text a model can read in one call.",
-      "src": "The context window is the amount of text a model can read in one call."
+      "src": "The context window is the amount of text a model can read in one call"
     },
     {
       "w": "Token",
       "d": "A small piece of text, a bit shorter than a word on average. Windows are measured in tokens.",
-      "src": "It is measured in tokens, which are small pieces of text, a bit shorter than a word on average."
+      "src": "Tokens are small pieces of text"
     },
     {
       "w": "Context engineering",

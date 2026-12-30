@@ -1,7 +1,7 @@
 {
  "t": "Measure it, then choose",
  "sub": "Run both ways on your own tasks, and let the numbers decide.",
- "min": 7,
+ "min": 12,
  "learn": [
   "What to record for each task and each mode",
   "Why one run is not enough",
@@ -96,18 +96,15 @@
     "None",
     "None"
    ],
-   "src": "For each task, in each mode, record:",
-   "d": "For each task, in each mode, record if the answer is correct, the rounds and tool calls, the tokens, and the seconds.",
+   "src": "is the answer correct, model calls, tokens and seconds",
+   "d": "For each task, in each mode, record if the answer is correct, the model calls, the tokens and the seconds.",
    "dsrc": [
-    "For each task, in each mode, record:"
+    "is the answer correct, model calls, tokens and seconds"
    ],
    "deep": [
     {
      "h": "A team that never measured",
-     "p": "A team reads that Code Mode saves many tokens. They switch every agent to it. A month later they find that two small agents, with two tools each, got slower and harder to debug, and one task started to fail in a way nobody had seen before. The idea was good. The team never measured.",
-     "src": [
-      "The idea was good. The team never measured."
-     ]
+     "p": "A team reads that Code Mode saves many tokens. They switch every agent to it. A month later they find that two small agents, with two tools each, got slower and harder to debug, and one task started to fail in a way nobody had seen before. The idea was good. The team never measured."
     },
     {
      "h": "What to record for each task and each mode",
@@ -116,9 +113,6 @@
       "Model rounds and tool calls.",
       "Tokens sent and tokens written.",
       "Seconds."
-     ],
-     "src": [
-      "Correct? Compare with an answer worked out by plain code."
      ]
     },
     {
@@ -151,10 +145,10 @@
     "None",
     "None"
    ],
-   "src": "Code Mode fits best when a job needs loops, many steps that depend on each other, big results to filter, or a long list of tools.",
-   "d": "Code Mode fits best when a job needs loops, dependent steps, big results to filter, or a long list of tools.",
+   "src": "Code Mode fits loops, big results and long tool lists.",
+   "d": "Code Mode fits loops, big results and long tool lists.",
    "dsrc": [
-    "Code Mode fits best when a job needs loops, many steps that depend on each other, big results to filter, or a long list of tools."
+    "Code Mode fits loops, big results and long tool lists."
    ],
    "deep": [
     {
@@ -163,10 +157,7 @@
     },
     {
      "h": "Read the traces",
-     "p": "When a Code Mode run goes wrong, the answer is in the code the model wrote. So the agent saves every piece of code and what it printed, in a file for each run. Reading ten traces teaches you more than reading one average.",
-     "src": [
-      "Reading ten traces teaches you more than reading one average."
-     ]
+     "p": "When a Code Mode run goes wrong, the answer is in the code the model wrote. So the agent saves every piece of code and what it printed, in a file for each run. Reading ten traces teaches you more than reading one average."
     },
     {
      "h": "What to look for in a trace",
@@ -203,29 +194,15 @@
     "Some",
     "None"
    ],
-   "src": "Normal tool calls fit best when there are few tools",
-   "d": "Normal tool calls fit best when there are few tools and each question needs one or two calls.",
+   "src": "Normal calls fit a few tools and small results.",
+   "d": "Normal calls fit a few tools and small results.",
    "dsrc": [
-    "Normal tool calls fit best when there are few tools"
+    "Normal calls fit a few tools and small results."
    ],
    "deep": [
     {
      "h": "A table of every run",
      "p": "One line for each run, and a summary for each mode. Save it to a file, so that after you change something you can run the same tasks again and compare the two tables side by side."
-    },
-    {
-     "h": "Test the harness with a fake model",
-     "p": "A fake model gives scripted answers. The model is the one part you cannot control, so a good harness test replaces it. Such tests run without a key and without internet, so they are fast and the same every time. They test your loop, your sandbox and your gate, not the model.",
-     "src": [
-      "The model is the one part you cannot control, so a good harness test replaces it."
-     ]
-    },
-    {
-     "h": "Add a task from your own job",
-     "p": "Add a task of your own, with the right answer worked out by code, and run the benchmark again. Now the measurement is about your job, not about the shop in this course.",
-     "src": [
-      "Now the measurement is about your job, not ours."
-     ]
     }
    ]
   },
@@ -253,19 +230,15 @@
     "Many",
     "None"
    ],
-   "src": "A model does not take the same path every time.",
-   "d": "A model does not take the same path every time, so one run is a story, not a result.",
+   "src": "Run each more than once.",
+   "d": "A model does not take the same path every time, so run each task more than once.",
    "dsrc": [
-    "A model does not take the same path every time.",
-    "One run is a story, not a result."
+    "Run each more than once."
    ],
    "deep": [
     {
      "h": "Why one run is not enough: one run is a story, not a result",
-     "p": "A model does not take the same path every time. One run is a story, not a result. Run each task a few times, and look at the average and at the worst case.",
-     "src": [
-      "One run is a story, not a result."
-     ]
+     "p": "A model does not take the same path every time. One run is a story, not a result. Run each task a few times, and look at the average and at the worst case."
     },
     {
      "h": "Why the worst case matters",
@@ -301,10 +274,10 @@
     "Many",
     "Chosen"
    ],
-   "src": "Your measurements should replace it.",
-   "d": "The rule in the lesson is only a starting point. Your measurements should replace it.",
+   "src": "Measure each task in both modes",
+   "d": "Keep only the modes that were correct, then take the cheaper one.",
    "dsrc": [
-    "Your measurements should replace it."
+    "Measure each task in both modes"
    ],
    "deep": [
     {
@@ -313,31 +286,15 @@
       "Normal tool calls fit best when there are few tools, each question needs one or two calls, results are small, and you want the simplest thing that can work.",
       "Code Mode fits best when a job needs loops, many steps that depend on each other, big results to filter, or a long list of tools.",
       "A mix is common: a simple rule picks the mode. Few tools means direct calls, many tools means code. Your measurements should replace the rule."
-     ],
-     "src": [
-      "A mix is common: a simple rule picks the mode."
      ]
     },
     {
      "h": "What Code Mode costs you",
-     "p": "It adds a sandbox to keep safe, a gate for changes, and code you did not write, which you must be able to read when it fails. Those are real costs. Pay them when the savings are real.",
-     "src": [
-      "Those are real costs. Pay them when the savings are real."
-     ]
+     "p": "It adds a sandbox to keep safe, a gate for changes, and code you did not write, which you must be able to read when it fails. Those are real costs. Pay them when the savings are real."
     },
     {
      "h": "Other places to learn more",
-     "p": "Some model providers now offer a built-in version, where the model writes code that calls your tools inside a code-execution tool. Claude's API calls this programmatic tool calling. Cloudflare has a Code Mode package for its agents, which at the time of writing calls itself experimental. A research paper called CodeAct reported up to 20% higher success for code actions than for JSON tool calls, but results depend on the task and the model. Read the current documentation before you build on any of them, because the details change.",
-     "src": [
-      "Claude's API calls this programmatic tool calling."
-     ]
-    },
-    {
-     "h": "What to do next",
-     "p": "What to do next is not more code. It is to point your agent at your own tools, run the benchmark on your own questions, and let the numbers tell you where Code Mode helps. When you move to real tools, replace the learning sandbox with a container or a service built for untrusted code, give the agent the fewest write tools it needs, and keep the gate.",
-     "src": [
-      "let the numbers tell you where Code Mode helps."
-     ]
+     "p": "Some model providers now offer a built-in version, where the model writes code that calls your tools inside a code-execution tool. Claude's API calls this programmatic tool calling. Cloudflare has a Code Mode package for its agents, which at the time of writing calls itself experimental. A research paper called CodeAct reported up to 20% higher success for code actions than for JSON tool calls, but results depend on the task and the model. Read the current documentation before you build on any of them, because the details change."
     }
    ]
   }
@@ -354,14 +311,14 @@
    "why": "Compare with an answer worked out by plain code. This is the most important column."
   },
   {
-   "q": "Why run each task more than once?",
+   "q": "A mode is cheap but once gave a wrong answer. What do you do?",
    "o": [
-    "Models can take a different path each time",
-    "To use up the free limit",
-    "The first run is always wrong"
+    "Leave it out",
+    "Pick it anyway",
+    "Run it only once"
    ],
    "ok": 0,
-   "why": "One run is a story, not a result."
+   "why": "Only correct modes compete on cost."
   },
   {
    "q": "An agent has two tools and one call per question. Which mode?",
@@ -378,27 +335,12 @@
   {
    "w": "Correct?",
    "d": "The first column to check: compare the answer with one worked out by plain code. A cheap wrong answer is worth nothing.",
-   "src": "Correct? Compare with an answer worked out by plain code."
-  },
-  {
-   "w": "Trace",
-   "d": "The code the model wrote and what it printed, saved for each run. Reading traces shows why a run went wrong.",
-   "src": "So the agent saves every piece of code and what it printed, in a file for each run."
-  },
-  {
-   "w": "Fake model",
-   "d": "A model that gives scripted answers, so you can test the harness with no key and no internet.",
-   "src": "a fake model that gives scripted answers."
+   "src": "is the answer correct"
   },
   {
    "w": "A mix",
-   "d": "A simple rule picks the mode for each job. Few tools means direct calls, many tools means code, until your numbers say otherwise.",
-   "src": "A mix is common: a simple rule picks the mode."
-  },
-  {
-   "w": "Programmatic tool calling",
-   "d": "A built-in version from a model provider: the model writes code that calls your tools inside a code-execution tool.",
-   "src": "Claude's API calls this programmatic tool calling."
+   "d": "Different jobs can use different modes, chosen from your own measurements.",
+   "src": "Compare both modes on your own tasks and choose on purpose."
   }
  ]
 }

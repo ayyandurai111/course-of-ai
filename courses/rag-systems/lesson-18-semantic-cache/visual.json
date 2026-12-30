@@ -208,14 +208,6 @@
             "finds the closest old question",
             "compares it with the embeddings of old questions"
           ]
-        },
-        {
-          "h": "Look at the three pairs",
-          "p": "Run the demo. It prints the similarity of three pairs and says what to do for each. Ask yourself which pair surprised you.",
-          "src": [
-            "It prints the similarity of three pairs and REUSE or",
-            "Which pair surprised you?"
-          ]
         }
       ]
     },
@@ -267,13 +259,6 @@
             "A lower threshold means more reuse, but more risk of a wrong answer.",
             "A higher threshold is safer, but fewer questions hit."
           ]
-        },
-        {
-          "h": "Try a low threshold",
-          "p": "Set a low threshold, run the demo, and look at the shoes pair.",
-          "src": [
-            "First, set `SEM_THRESHOLD=0.8`, run `scripts/cache_demo.py`, and look at the shoes pair."
-          ]
         }
       ]
     },
@@ -312,13 +297,6 @@
           "p": "If the closest question is not close enough, the app does the normal work and saves the new question and answer.",
           "src": [
             "If not, it does the normal work and saves the new question and answer."
-          ]
-        },
-        {
-          "h": "Try a very high threshold",
-          "p": "Set a very high threshold and see which pairs are still reused.",
-          "src": [
-            "Second, set `0.999` and see which pairs are still reused."
           ]
         },
         {

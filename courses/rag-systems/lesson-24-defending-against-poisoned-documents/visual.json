@@ -245,13 +245,6 @@
           "p": "A chunk that gets flagged is not deleted and not indexed. It is set aside, and the event is written to a log that a person can review. A normal build prints a line that starts with QUARANTINED and writes to a quarantine log file.",
           "code": "QUARANTINED data/notes.md chunk 7: instruction phrase\n# var/quarantine.log\n2026-12-19T10:42:01  data/notes.md  chunk 7  instruction phrase",
           "after": "Someone must read the log. A quarantine nobody reads is only a hiding place."
-        },
-        {
-          "h": "Keep the attack away from your data",
-          "p": "The poisoned example moves to examples/attack_demo/, away from your real data/, so it can never be indexed by mistake.",
-          "src": [
-            "The poisoned example moves to `examples/attack_demo/`, away from your real `data/`, so it can never be indexed by mistake."
-          ]
         }
       ]
     },
@@ -408,13 +401,6 @@
           "p": "If a check fails, fail closed. That means the app refuses.",
           "src": [
             "If a check fails, fail closed: refuse."
-          ]
-        },
-        {
-          "h": "Read the log",
-          "p": "Read var/quarantine.log to see what was stopped.",
-          "src": [
-            "Third, read `var/quarantine.log`."
           ]
         },
         {

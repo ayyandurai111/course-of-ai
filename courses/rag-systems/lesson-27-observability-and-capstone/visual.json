@@ -155,13 +155,6 @@
           "src": [
             "the app writes one JSON line per question to `var/trace.log`"
           ]
-        },
-        {
-          "h": "Run some questions",
-          "p": "Ask four or five questions, then run the report.",
-          "src": [
-            "After 4 or 5 questions, run the report"
-          ]
         }
       ]
     },
@@ -247,13 +240,6 @@
         "Slow stages show where to optimise."
       ],
       "deep": [
-        {
-          "h": "Read the report together",
-          "p": "Read the report together. Which stage is slowest? Are there many I don't know lines?",
-          "src": [
-            "Which stage is slowest?"
-          ]
-        },
         {
           "h": "What the patterns mean",
           "p": "Many I don't know lines may mean documents are missing. Slow stages show where to optimise.",
@@ -368,13 +354,6 @@
           ],
           "src": [
             "Documents loaded. Chunks sensible. Hybrid search and rerank. Grounded answers with sources. Retrieval and answer evaluation. Caches with versions. Retries. Security scan. Permissions. Incremental ingest. Traces. The gate."
-          ]
-        },
-        {
-          "h": "Two rules carry the design",
-          "p": "Code you import and code you run live apart. Files the program makes live apart from files you write.",
-          "src": [
-            "code you import and code you run live apart, and files the program makes live apart from files you write"
           ]
         },
         {

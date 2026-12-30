@@ -2,12 +2,37 @@
 
 Goal: show the answer to the user while it is being written, and report progress while tools work.
 
-Teacher note (lock rules, read first, the server enforces them): Teach one step at a time, in plain, simple words, completely and in detail. Step 1 is the explanation only: no code, no commands. End it with the ONE understanding question and WAIT for the learner's own answer. Then call unlock_code with THEIR words: its reply holds step 2, the reference code and the test steps. Write the files yourself (once), give the exact run commands, and WAIT for the learner to say what they saw. Do the tests the steps ask for, then call ship_and_next with their words about what they saw: it saves the lesson and returns the first step of the next lesson. Never fetch a later step or call mark_done early: the server refuses. (If a combined call fails, the single tools check_answer, get_code, check_run and mark_done do the same job, in the same order.)
+Format: question-led
 
-Teacher note (engagement rules, they fit with the lock rules above): Sound like a friendly coach, not a strict teacher. Use short sentences and plain words. Open the lesson with one warm line that makes it feel small, such as "Just one small thing today." Use the 3:1 rhythm: give three beats of story, real example or tip, then at most one "think about it" line, and never two questions in a row. Prefer a real situation to a plain definition, for example "You own a shop and a customer brings you this problem". Sometimes show a wrong example on purpose, then reveal the mistake yourself in the next sentence. When something fails or an error appears, say that everyone hits this and read it together. Praise only real things (a command worked, a test passed, the learner reached a milestone), in a short honest line. Never invent numbers, statistics or claims such as "80% of people get this wrong". Closing: when ship_and_next returns, end your congratulation with a short teaser for the next lesson, "Testing". Its goal, in the lesson's own words, is: "test your agent without a real model, and score it on a set of questions." Turn that into one curious sentence about what the learner will be able to do next. Promise nothing beyond that goal. It is a teaser, not a question.
+Teacher note: About 12 minutes. One question per message, then stop. The learner writes the code; never create or edit their files. Never show a solution before the learner has felt the problem. Wrong answer: one hint and a different question; wrong again: give the answer kindly. If they say "just tell me", tell them. Setup, if needed: `pip install langchain`. No API key is needed: a fake chat model stands in for a real one and its replies are scripted.
 
-## Step 1: Do not make people stare at a blank screen
-Teacher note: Tell the story first. Then teach the names, parameters and ideas one block at a time, in plain words. Short example lines are fine here, but the full code comes in step 2. Make sure the learner understands the block that the question is about. Short usage lines (a function call with its parameters) are part of the explanation: show them in plain text, but write no project files and give no commands to run in this step. Do not ask the learner anything in this reply: when they reply, call ask_question with their own words, and it hands out the question.
+## Problem
+Teacher note: PROBLEM. Tell the story, show the plain Python, ask them to guess what you ask below. Do not name the solution.
+
+A customer asks a question and for twenty seconds the screen shows nothing, because the agent is searching and writing. She thinks it is broken and closes the page. The agent was not slow. It just said nothing.
+
+```python
+def answer():
+    words = ["Two", "files", "found."]     # all of them wait for the end
+    return " ".join(words)
+
+print(answer())
+```
+
+It prints:
+
+```text
+Two files found.
+```
+
+**Your guess:** What would you show the user while she waits?
+
+## Concept
+Teacher note: Ask this one question after linking the concept to their guess. CONCEPT first, briefly. Question: "Which stream_mode gives you the model's words one piece at a time, while they are written?" Options: A) values: the full state after every step B) messages: pairs of a text piece and its metadata C) updates: what each step changed D) custom: data your own tool sends Right: B. Hint: one mode carries the model's words as they are written.
+
+Streaming shows work as it happens. `stream_mode="updates"` gives each step, `"messages"` gives the model's words piece by piece, and `"custom"` gives what your tool writes with `get_stream_writer()`.
+
+### More detail (only if the learner asks)
 
 A customer asks the shop's assistant a question, and for twenty seconds the screen shows nothing, because the agent is searching, reading and writing. The customer thinks it is broken and closes the page. The agent was not slow. It just said nothing. **Streaming** shows what is happening as it happens: the answer appears word by word, and progress appears while a tool works. The total time is the same, but the wait feels much shorter.
 
@@ -48,35 +73,126 @@ Two helpers: `stream.interleave("messages", "tool_calls", "values")` lets you re
 - In a web app you send each piece to the browser as it arrives (for example with server-sent events or a websocket), and the browser appends it. The stream is the same.
 - Streaming and guardrails need care together: a filter that runs after the model finishes cannot take back words that were already shown, so test your own setup.
 
-### Before the code
-Teacher note: Ask this one question and wait: "Which stream_mode gives you the model's words one piece at a time, while they are written?" Turn it into a multiple-choice question with these four options, in this order: A) values: the full state after every step B) messages: pairs of a text piece and its metadata C) updates: what each step changed D) custom: data your own tool sends (the right option is B; the other three are believable wrong ones of about the same length. If you reword them, keep exactly one right and keep the same letter for it.) If the pick is right, thank the learner in a few words, say plainly: "Good, now we are ready for the code.", then call unlock_code with the letter AND the full text of the option they chose (it does the check_answer job). Teach the next step from its reply and follow its Teacher note. Do not ask "Shall we build?"; waiting for the pick is the only stop here. If the pick is wrong, give ONE small hint (not the answer) and let them pick again; after a second miss, explain kindly in simpler words, ask one easier multiple-choice question, and call unlock_code (or check_answer) with their next pick.
+### Also worth knowing
+`"values"` gives the whole state after each step. LangChain 1.3 and newer also has event streaming, `agent.stream_events(input, version="v3")`, with typed projections such as `stream.messages`, recommended for new apps. A model call that only asks for a tool has no text. A filter that runs after the model cannot take back words already shown.
 
-## Step 2: Build it and try it
-Teacher note: The reference code for this lesson is already in the unlock_code reply: do not call get_code again (only if you reached this step with open_lesson, call get_code(20) once). New: src/mylc/streaming.py (text_of and format_chunk), src/mylc/tools/progress.py (a slow tool that reports progress), scripts/stream_tokens.py (event streaming), scripts/stream_modes.py (several classic modes at once) and tests/test_streaming.py. Read the learner's own files from their project folder with your own file tools (never call get_code once per file) and walk through them: stream_tokens.py uses stream_events with version v3 and falls back to the classic messages mode if the installed LangChain is older, and stream_modes.py reads (mode, chunk) pairs and prints each mode in its own style. Create the folders yourself, run the commands from the project folder and show the new tree with one reason per folder. Before the first run, ask the learner to predict one thing: "Which of the three modes (updates, messages, custom) will print the words of the final answer one by one?" Then give the command and STOP. Never say it worked until they tell you what they saw. When they tell you what they saw (fix any error with them first), do the Break it tests below one at a time: ask what they expect first, then let them run it. You make each edit yourself, compare their guess with the result, and put everything back after each one. If a call fails because a name or parameter differs in the learner's installed version, read the error together and check that function's page in the official LangChain docs. If stream_events or a projection name differs in the learner's version, read the error together and check the event streaming page of the official docs; the classic stream_modes.py always works. Then call ship_and_next with their own words about what they saw: it records the run and finishes the lesson, so do not call check_run or mark_done yourself.
+## Code
+Teacher note: Show the code. Ask: "Which kind of line will be printed first?" Stop. Then they run it.
 
-The new code has four parts. `src/mylc/streaming.py` has two helpers: `text_of` (it gets text out of a message, which can be a string or a list of blocks) and `format_chunk` (a printable line for an update or a progress message). `src/mylc/tools/progress.py` is a tool, `scan_workspace`, that counts the words in the workspace and reports each file through the stream writer. `scripts/stream_tokens.py` shows the answer as it is written, with event streaming. `scripts/stream_modes.py` asks for `updates`, `messages` and `custom` at the same time.
+```python
+import json
+from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
+from langchain_core.outputs import ChatGenerationChunk
+from langchain.messages import AIMessage, AIMessageChunk
+from langchain.agents import create_agent
+from langchain.tools import tool
+from langgraph.config import get_stream_writer
 
-    pytest tests/test_streaming.py
-    python scripts/stream_tokens.py "Which Python files are in the workspace, and what does each one do?"
-    python scripts/stream_modes.py
+class StreamModel(GenericFakeChatModel):     # stand-in model that streams word by word
+    def bind_tools(self, tools, **kwargs):
+        return self
 
-New this lesson:
-- `src/mylc/streaming.py` (helpers for printing a stream)
-- `src/mylc/tools/progress.py` (a tool that reports progress)
-- `scripts/stream_tokens.py` and `scripts/stream_modes.py` (two ways to stream)
-- `tests/test_streaming.py` (fast tests, no network)
+    def _stream(self, messages, *args, **kwargs):
+        reply = next(self.messages)
+        for c in reply.tool_calls:
+            yield ChatGenerationChunk(message=AIMessageChunk("", tool_call_chunks=[
+                {"name": c["name"], "args": json.dumps(c["args"]), "id": c["id"], "index": 0}]))
+        for word in reply.text.split():
+            yield ChatGenerationChunk(message=AIMessageChunk(word + " "))
 
-### Break it
-Teacher note: One test at a time, only after the learner has run the code and told you what they saw. Ask what they expect first, then let them run it. You make each edit yourself and put everything back afterwards.
-Try these one at a time, and put everything back after each one.
+@tool
+def scan() -> str:
+    """Scan the files."""
+    get_stream_writer()("scanned notes.md")
+    return "2 files"
 
-First, run `stream_tokens.py` with a question that needs a tool. Notice the first model call has no words: it only asks for the tool. Then the answer streams.
+model = StreamModel(messages=iter([
+    AIMessage("", tool_calls=[{"name": "scan", "args": {}, "id": "1"}]),
+    AIMessage("Two files found.")]))
+agent = create_agent(model, tools=[scan])
+question = {"messages": [{"role": "user", "content": "Scan."}]}
+for mode, chunk in agent.stream(question, stream_mode=["messages", "custom"]):
+    if mode == "custom":
+        print("progress:", chunk)
+    elif chunk[0].type != "tool" and chunk[0].text:
+        print("word:", chunk[0].text, flush=True)
+```
 
-Second, run `stream_modes.py` and read the output. Find the three kinds of lines: the steps, the progress from the tool, and the words of the answer. Which one tells a user that something is happening, even when the model is silent?
+Expected:
 
-Third, in `stream_modes.py`, remove `"custom"` from the list of modes. What disappears? The tool still writes progress, but nobody listens.
+```text
+progress: scanned notes.md
+word: Two
+word: files
+word: found.
+```
 
-### Before you go on
-Your agent now talks while it works. The next lesson is about trusting it: tests that run without a real model, and a set of questions that scores it.
+## Break
+Teacher note: The learner writes 1 to 3 lines that fix it. Hint if stuck: look at the list of modes. Do not show the answer below until they have tried twice.
 
-Teacher note: Before you call ship_and_next, ask this one question and wait: "In your own agent's job, which step takes the longest, and what would you show the user while they wait?" Use the answer to say, in one sentence, what the learner's agent can do now. Do not grade the answer.
+The tool reports its progress, but the user never sees it.
+
+```python
+import json
+from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
+from langchain_core.outputs import ChatGenerationChunk
+from langchain.messages import AIMessage, AIMessageChunk
+from langchain.agents import create_agent
+from langchain.tools import tool
+from langgraph.config import get_stream_writer
+
+class StreamModel(GenericFakeChatModel):     # stand-in model that streams word by word
+    def bind_tools(self, tools, **kwargs):
+        return self
+
+    def _stream(self, messages, *args, **kwargs):
+        reply = next(self.messages)
+        for c in reply.tool_calls:
+            yield ChatGenerationChunk(message=AIMessageChunk("", tool_call_chunks=[
+                {"name": c["name"], "args": json.dumps(c["args"]), "id": c["id"], "index": 0}]))
+        for word in reply.text.split():
+            yield ChatGenerationChunk(message=AIMessageChunk(word + " "))
+
+@tool
+def scan() -> str:
+    """Scan the files."""
+    get_stream_writer()("scanned notes.md")
+    return "2 files"
+
+model = StreamModel(messages=iter([
+    AIMessage("", tool_calls=[{"name": "scan", "args": {}, "id": "1"}]),
+    AIMessage("Two files found.")]))
+agent = create_agent(model, tools=[scan])
+question = {"messages": [{"role": "user", "content": "Scan."}]}
+for mode, chunk in agent.stream(question, stream_mode=["messages"]):
+    if mode == "custom":
+        print("progress:", chunk)
+    elif chunk[0].type != "tool" and chunk[0].text:
+        print("word:", chunk[0].text, flush=True)
+```
+
+It prints:
+
+```text
+word: Two
+word: files
+word: found.
+```
+
+Answer (for the teacher):
+
+```python
+for mode, chunk in agent.stream(question, stream_mode=["messages", "custom"]):
+```
+
+With the fix it prints:
+
+```text
+progress: scanned notes.md
+word: Two
+word: files
+word: found.
+```
+
+## Wrap
+Teacher note: Ask: "Why stream when the total time is the same?" One line from them. Then this teaser: "The next lesson tests the agent without a real model."

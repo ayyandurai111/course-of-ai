@@ -2,12 +2,29 @@
 
 Goal: Make the app say "I don't know" when the documents do not hold the answer, instead of guessing.
 
-Teacher note (lock rules, read first, the server enforces them): Teach one step at a time, in plain, simple words, completely and in detail. Step 1 is the explanation only: no code, no commands. End it with the ONE understanding question and WAIT for the learner's own answer. Then call unlock_code with THEIR words: its reply holds step 2, the reference code and the test steps. Write the files yourself (once), give the exact run commands, and WAIT for the learner to say what they saw. Do the tests the steps ask for, then call ship_and_next with their words about what they saw: it saves the lesson and returns the first step of the next lesson. Never fetch a later step or call mark_done early: the server refuses. (If a combined call fails, the single tools check_answer, get_code, check_run and mark_done do the same job, in the same order.)
+Format: question-led
 
-Teacher note (engagement rules, they fit with the lock rules above): Sound like a friendly coach, not a strict teacher. Use short sentences and plain words. Open the lesson with one warm line that makes it feel small, such as "Just one small thing today." Use the 3:1 rhythm: give three beats of story, real example or tip, then at most one "think about it" line, and never two questions in a row. Prefer a real situation to a plain definition, for example "You own a shop and a customer brings you this problem". Sometimes show a wrong example on purpose, then reveal the mistake yourself in the next sentence. When something fails or an error appears, say that everyone hits this and read it together. Praise only real things (a command worked, a test passed, the learner reached a milestone), in a short honest line. Never invent numbers, statistics or claims such as "80% of people get this wrong". Closing: when ship_and_next returns, end your congratulation with a short teaser for the next lesson, "Hybrid Search". Its goal, in the lesson's own words, is: "Search by meaning and by exact keywords at the same time, and merge the two result lists." Turn that into one curious sentence about what the learner will be able to do next. Promise nothing beyond that goal. It is a teaser, not a question.
+Teacher note (how to teach): Teach one stage at a time and ask one question per message. The learner guesses before any solution, runs the code and writes the fix. Never create or edit their files. Keep it short and friendly. Praise only real things. Never invent numbers or claims.
 
-## Step 1: Rules that stop guessing
-Teacher note: Tell the story, then ask the learner: "If a customer asks something your documents never mention, what should the app do?" Wait for the answer before you go on.
+## Stage 1: Problem
+
+A support bot's search always returns its closest chunks.
+
+> **Question:** Do you sell kayaks?
+> **Answer:** Yes! We have a lovely range of kayaks.
+
+The shop sells no kayaks.
+
+Teacher note: Ask: "Why do you think the bot invented an answer?" Then STOP. A good answer: Search returned unrelated chunks, and the model wanted to be helpful, so it guessed. If it is wrong, give this hint: "What did the model receive, and what was it allowed to say?" and ask: "Was the model ever told it may say it does not know?" If wrong again, give the answer kindly and go on. Do not give the solution in this stage.
+
+## Stage 2: Concept
+
+Two defences. Prompt rules: use only the context, cite, and reply with one exact sentence when the answer is missing. A score threshold: if even the best chunk is below `MIN_SCORE`, skip the model call and answer "I don't know" at once.
+
+Teacher note: Start by linking this to the learner's guess, in one sentence. Explain briefly. Then ask one multiple-choice question: "Why is the score threshold useful even with good prompt rules?" A) It is plain code that always runs, and a model can break a rule  B) It makes the model smarter  C) It adds more chunks  D) It rewrites the question
+Teacher note: The answer is A: It is plain code that always runs, and a model can break a rule. Then STOP. If the pick is wrong, give this hint: "One defence asks, the other decides." and ask: "Can a model ignore an if statement in your program?" If wrong again, give the answer kindly and go on.
+
+### More, only if the learner asks
 
 A team launches a support bot. A customer asks about a product the shop does not sell. The search still returns four chunks, because search always returns something. The model sees them, wants to be helpful, and invents a friendly answer. It sounds right. It is wrong.
 
@@ -30,23 +47,74 @@ If it is too high, the app refuses good questions. If it is too low, nonsense ge
 ### Why two defences
 The model can break a prompt rule. The threshold is plain code, and it always works. Together they are stronger than either one alone.
 
-### Before "I do not know"
-Teacher note: Ask this one question and wait: "Name the two defences against guessing, and say what each one does." A good answer: The prompt rules (use only the context, cite, one fixed sentence when the answer is missing) and the score threshold that skips the model call when nothing is close. If the answer is right or close, thank the learner in a few words and say plainly: "Good, now we are ready for the code." Then call unlock_code with the learner's own words: its reply holds the next step, the code and the tests. Teach that step and follow its Teacher note. Do not ask "Shall we build?"; waiting for this answer is the only stop here. If the answer is off, explain the idea again with a new, simple example and ask one easier question; then call unlock_code with their next answer and go on.
+## Stage 3: Code
 
-## Step 2: Say I do not know
-Teacher note: The reference code for this lesson is already in the unlock_code reply: do not call get_code again (only if you reached this step with open_lesson, call get_code(8) once). The changes are in src/rag/pipeline.py (`SYSTEM`, `build_messages`, `IDK`, the `MIN_SCORE` check) and src/rag/config.py (`MIN_SCORE`). Update `my-rag`. Ask the learner what they expect for nonsense words, then give the command and wait for the result.
+Show this program in the chat. The learner reads it first.
 
-Your teacher updates `src/rag/pipeline.py` and `src/rag/config.py` in `my-rag`. Run a nonsense question first:
+```python
+MIN_SCORE = 0.5
 
-    python scripts/ask.py "zzzz qqqq"
+def answer(best_score):
+    if best_score < MIN_SCORE:
+        return "I don't know"
+    return "answer from the chunks [1]"
 
-Then run one real question about your own documents. You should see the exact refusal for the first, and a cited answer for the second.
+print(answer(0.82))
+print(answer(0.12))
+```
 
-### Break it
-Teacher note: One test at a time. Use the environment variable, no code edit. Before each change ask what will happen to the nonsense question. Wait for the answer each time.
+Teacher note: Ask: "What do you think it prints?" Then STOP. After the guess, ask them to run it and tell you what they see. Why it prints that: The first score passes the threshold, the second is below it, so no model call is made. If the guess is wrong, give this hint: "Compare each score with MIN_SCORE." and ask: "Which of the two scores is smaller than the limit?" If wrong again, explain kindly and let them run it.
 
-First, set `MIN_SCORE=0.9` and ask the real question. Everything is refused, because no score is that high. Second, set `MIN_SCORE=0` and ask the nonsense again. Nothing is refused any more, and the prompt rules are your only defence. The right number depends on your model and documents. The lesson "Measure Retrieval" shows how to measure it.
+Expected output:
 
-Next: some questions use exact words, like a code or a name, and search by meaning misses them. The lesson "Hybrid Search" adds keyword search.
+```text
+answer from the chunks [1]
+I don't know
+```
 
-Teacher note: Before you call ship_and_next, ask this one question and wait: "What should your app say when a customer asks something your documents never cover?" Use the answer to say, in one sentence, what the learner's app can do now. Do not grade the answer.
+## Stage 4: Break
+
+The program counts refusals, but it counts zero.
+
+```python
+REFUSAL = "I don't know"
+
+def answer(best_score):
+    if best_score < 0.5:
+        return "Sorry, no idea about that."
+    return "answer from the chunks [1]"
+
+replies = [answer(0.82), answer(0.12)]
+print("refusals:", replies.count(REFUSAL))
+```
+
+It prints:
+
+```text
+refusals: 0
+```
+
+Teacher note: Ask: "Which 1 to 3 lines would you change to fix it?" Then STOP. The learner writes the lines. If the fix is wrong, give this hint: "The counter looks for one exact sentence." and ask: "Which words does the count compare with, and which words are returned?" If wrong again, show the model fix kindly and go on. Any fix that works is fine.
+
+Model fix. Replace:
+
+```python
+return "Sorry, no idea about that."
+```
+
+With:
+
+```python
+return REFUSAL
+```
+
+Fixed output:
+
+```text
+refusals: 1
+```
+
+## Stage 5: Wrap
+
+Teacher note: Ask: "In one line: why must the refusal be one fixed sentence?" Then STOP. A good answer: So the program can check for it and tell a refusal from an answer. If it is wrong, give this hint: "Think about who has to recognise it." and ask: "How would code recognise a refusal worded differently each time?" If wrong again, give the answer kindly and go on.
+Teacher note: After the learner's line, call next_stage with their words. Then give a one-sentence teaser for the next lesson, "Hybrid Search". Its goal is: "Search by meaning and by exact keywords at the same time, and merge the two result lists." Promise nothing beyond that.

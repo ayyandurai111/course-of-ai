@@ -11,7 +11,7 @@ export type PageMeta = {
 };
 
 const DEFAULT_DESCRIPTION =
-  "Course of AI: an AI teacher walks you through every course, one small step at a time. Every lesson ends with working code on your own computer. The first two lessons of each course are free to try.";
+  "Course of AI: an AI teacher walks you through every course, one small step at a time. You think first, then try it yourself. Visual lessons and group study are included. The first two lessons of each course are free to try.";
 const DEFAULT_IMAGE = "/og-default.png";
 
 // Share image for one course: public/course-thumbnails/<course-id>-og.png (1200x630).

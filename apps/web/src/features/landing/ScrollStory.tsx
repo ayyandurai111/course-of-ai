@@ -331,8 +331,8 @@ export default function ScrollStory() {
               </span>
             </h2>
             <p>
-              Add your course address to Claude or another AI app that supports
-              MCP, sign in once, and click Allow. No keys to copy.
+              Add your course address to Claude or ChatGPT (other MCP apps work
+              too), sign in once, and click Allow. No keys to copy.
             </p>
           </div>
           <div className="st-it" data-w="12.1,12.22,12.68,12.8">
@@ -343,9 +343,9 @@ export default function ScrollStory() {
               </span>
             </h2>
             <p>
-              Say “Start my course.” Your AI teacher asks what agent you want to
-              build, then builds it with you, lesson by lesson. You build it
-              together.
+              Say “Start my course.” Your AI teacher shows a problem, asks what
+              you think, then lets you try the fix yourself. Or open the visual
+              lessons and learn without an AI app.
             </p>
           </div>
           <ol className="st-stp">
@@ -365,8 +365,7 @@ export default function ScrollStory() {
             <li data-w="12.1,12.22,12.68,12.8">
               <strong>Learn</strong>
               <span>
-                Say “Start my course.” Your AI teacher builds it with you,
-                lesson by lesson.
+                Say “Start my course.” You think, try and fix, lesson by lesson.
               </span>
             </li>
           </ol>

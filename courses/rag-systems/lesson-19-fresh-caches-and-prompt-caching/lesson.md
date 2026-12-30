@@ -2,12 +2,29 @@
 
 Goal: Make sure caches never serve answers from old documents, and understand the provider's prompt caching.
 
-Teacher note (lock rules, read first, the server enforces them): Teach one step at a time, in plain, simple words, completely and in detail. Step 1 is the explanation only: no code, no commands. End it with the ONE understanding question and WAIT for the learner's own answer. Then call unlock_code with THEIR words: its reply holds step 2, the reference code and the test steps. Write the files yourself (once), give the exact run commands, and WAIT for the learner to say what they saw. Do the tests the steps ask for, then call ship_and_next with their words about what they saw: it saves the lesson and returns the first step of the next lesson. Never fetch a later step or call mark_done early: the server refuses. (If a combined call fails, the single tools check_answer, get_code, check_run and mark_done do the same job, in the same order.)
+Format: question-led
 
-Teacher note (engagement rules, they fit with the lock rules above): Sound like a friendly coach, not a strict teacher. Use short sentences and plain words. Open the lesson with one warm line that makes it feel small, such as "Just one small thing today." Use the 3:1 rhythm: give three beats of story, real example or tip, then at most one "think about it" line, and never two questions in a row. Prefer a real situation to a plain definition, for example "You own a shop and a customer brings you this problem". Sometimes show a wrong example on purpose, then reveal the mistake yourself in the next sentence. When something fails or an error appears, say that everyone hits this and read it together. Praise only real things (a command worked, a test passed, the learner reached a milestone), in a short honest line. Never invent numbers, statistics or claims such as "80% of people get this wrong". Closing: when ship_and_next returns, end your congratulation with a short teaser for the next lesson, "Rate Limits, Cost and Speed". Its goal, in the lesson's own words, is: "Survive "slow down" errors, and find out where the time goes." Turn that into one curious sentence about what the learner will be able to do next. Promise nothing beyond that goal. It is a teaser, not a question.
+Teacher note (how to teach): Teach one stage at a time and ask one question per message. The learner guesses before any solution, runs the code and writes the fix. Never create or edit their files. Keep it short and friendly. Praise only real things. Never invent numbers or claims.
 
-## Step 1: The cache that remembers old facts
-Teacher note: Tell the story. Ask the learner how the app could know a document changed. Wait. Then explain the version and the provider prompt caching, one part at a time.
+## Stage 1: Problem
+
+A shop changes its return rule from 30 days to 60 and updates the documents.
+
+> **Question:** How long can I return a tent?
+> **Answer:** 30 days.
+
+The new document says 60 days.
+
+Teacher note: Ask: "Why do you think the app still says 30 days?" Then STOP. A good answer: A cache still holds the old answer, and nothing told it the documents changed. If it is wrong, give this hint: "The documents are new. Where else could the old words be stored?" and ask: "Does a cache read the documents when it returns an answer?" If wrong again, give the answer kindly and go on. Do not give the solution in this stage.
+
+## Stage 2: Concept
+
+Put a **version** in every key. A short fingerprint of the chunks changes when any chunk changes, so old entries simply stop matching. Nobody has to delete them by hand.
+
+Teacher note: Start by linking this to the learner's guess, in one sentence. Explain briefly. Then ask one multiple-choice question: "A document is edited. What happens to the old cache entry?" A) It is edited too  B) It stops matching because the version changed  C) It crashes the app  D) It is served until someone deletes it
+Teacher note: The answer is B: It stops matching because the version changed. Then STOP. If the pick is wrong, give this hint: "The version is part of the key." and ask: "If the key changes, can the old entry still be found?" If wrong again, give the answer kindly and go on.
+
+### More, only if the learner asks
 
 A team changes its return rule from 30 days to 60. The documents are updated. But the cache still holds yesterday's answer, "30 days", and keeps serving it. Nothing is broken. The cache simply does not know.
 
@@ -20,29 +37,76 @@ Some providers store the processed start of your prompt (the prefix) and charge 
 ### Watch out
 Without a version, nothing is broken and nothing warns you. The app just gives old answers. That is why the version goes into every key from the start.
 
-### Before the version
-Teacher note: Ask this one question and wait: "Why does a version in every cache key mean we never delete old entries by hand?" A good answer: When a chunk changes, the version changes, so old entries simply stop matching. If the answer is right or close, thank the learner in a few words and say plainly: "Good, now we are ready for the code." Then call unlock_code with the learner's own words: its reply holds the next step, the code and the tests. Teach that step and follow its Teacher note. Do not ask "Shall we build?"; waiting for this answer is the only stop here. If the answer is off, explain the idea again with a new, simple example and ask one easier question; then call unlock_code with their next answer and go on.
+## Stage 3: Code
 
-## Step 2: Build the version and try prompt caching
-Teacher note: The reference code for this lesson is already in the unlock_code reply: do not call get_code again (only if you reached this step with open_lesson, call get_code(19) once). New: `scripts/usage_demo.py`, `store.corpus_version`, `llm.last_usage`, and the version in `src/rag/pipeline.py` keys. Ask the learner what they expect to see on the second call, wait, then give the command. Project layout: put each new file where the list of new files in this lesson says. Create the folders and empty `__init__.py` files yourself (never ask the learner to make folders), fix the imports, run the lesson command from the project folder, and show the new tree with one reason per folder.
+Show this program in the chat. The learner reads it first.
 
-Run the demo that sends a long, identical system prompt twice:
+```python
+import hashlib
 
-    python scripts/usage_demo.py
+def version(chunks):
+    return hashlib.sha256("|".join(chunks).encode()).hexdigest()[:6]
 
-It prints the usage numbers. Look for `cached_tokens`. If it is missing or zero, this model or endpoint does not report it. That is a fine result.
+cache = {}
+old = ["return within 30 days"]
+new = ["return within 60 days"]
+cache[("tent?", version(old))] = "30 days"
 
-### Where the files go
-These files are new in this lesson. Your teacher puts each one where it belongs, and you can see why from the folder name.
+print(cache.get(("tent?", version(old))))
+print(cache.get(("tent?", version(new))))
+```
 
-New this lesson:
-- `scripts/usage_demo.py` (a command you run)
+Teacher note: Ask: "What do you think it prints?" Then STOP. After the guess, ask them to run it and tell you what they see. Why it prints that: The same chunks give the same version, so the first is found. The edited chunk gives a new version, so nothing is found. If the guess is wrong, give this hint: "What goes into the version?" and ask: "Do the two chunk lists give the same fingerprint?" If wrong again, explain kindly and let them run it.
 
-### Break it
-Teacher note: One at a time. Before each test ask what the learner expects to see. Wait for the answer each time.
+Expected output:
 
-First, ask a question, edit one document, delete `var/rag.db`, run `python scripts/build_index.py`, and ask again (old chunks of an edited file stay in the index until the lesson "Ingestion Pipelines" fixes that). You should get a fresh answer, not a cached one. Second, ask your teacher to add the current time at the start of the system prompt in `scripts/usage_demo.py`. Why would that defeat a prefix cache?
+```text
+30 days
+None
+```
 
-Next lesson: free tiers say "slow down". What then?
+## Stage 4: Break
 
-Teacher note: Before you call ship_and_next, ask this one question and wait: "How often do your documents change, and what would a stale answer cost you?" Use the answer to say, in one sentence, what the learner's app can do now. Do not grade the answer.
+The provider offers a discount when two prompts start the same way. This app never gets it.
+
+```python
+rules = "Use only the context. Cite sources. "
+
+def prompt(time, question):
+    return time + " " + rules + question
+
+a = prompt("09:00", "Return a tent?")
+b = prompt("10:30", "Ship to Canada?")
+print("starts the same:", a[:30] == b[:30])
+```
+
+It prints:
+
+```text
+starts the same: False
+```
+
+Teacher note: Ask: "Which 1 to 3 lines would you change to fix it?" Then STOP. The learner writes the lines. If the fix is wrong, give this hint: "Put what never changes at the front." and ask: "Which part is identical in every prompt?" If wrong again, show the model fix kindly and go on. Any fix that works is fine.
+
+Model fix. Replace:
+
+```python
+    return time + " " + rules + question
+```
+
+With:
+
+```python
+    return rules + time + " " + question
+```
+
+Fixed output:
+
+```text
+starts the same: True
+```
+
+## Stage 5: Wrap
+
+Teacher note: Ask: "In one line: why do stable parts go first?" Then STOP. A good answer: The provider's prompt cache needs an identical start. If it is wrong, give this hint: "Think about what the provider compares." and ask: "If the first characters differ, can the start be reused?" If wrong again, give the answer kindly and go on.
+Teacher note: After the learner's line, call next_stage with their words. Then give a one-sentence teaser for the next lesson, "Rate Limits, Cost and Speed". Its goal is: "Survive "slow down" errors, and find out where the time goes." Promise nothing beyond that.

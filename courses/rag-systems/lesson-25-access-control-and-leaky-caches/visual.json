@@ -181,13 +181,6 @@
       ],
       "deep": [
         {
-          "h": "Run the three commands",
-          "p": "Run three commands. Say what each one should print. The first should say it does not know. The second should answer with a source.",
-          "src": [
-            "The first should say it does not know. The second should answer with a source."
-          ]
-        },
-        {
           "h": "Stale permissions",
           "p": "Permissions go stale when a folder moves. Re-index after any move.",
           "src": [

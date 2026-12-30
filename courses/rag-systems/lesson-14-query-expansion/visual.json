@@ -242,13 +242,6 @@
           "src": [
             "A chunk that shows up in several lists rises to the top."
           ]
-        },
-        {
-          "h": "Break it: a clear question",
-          "p": "Use a clear, exact question with the multi option. You probably gain nothing and wait longer.",
-          "src": [
-            "You probably gain nothing and wait longer."
-          ]
         }
       ]
     },
@@ -345,14 +338,6 @@
           "p": "The pretend answer is used only for searching.",
           "src": [
             "The pretend answer is used only for searching. It is never a source."
-          ]
-        },
-        {
-          "h": "Measure, do not guess",
-          "p": "Both add model calls and waiting. If your questions are already clear, skip both. Keep what helps on your own questions. The lesson Measure Retrieval shows how to measure this, instead of guessing.",
-          "src": [
-            "If your questions are already clear, skip both.",
-            "instead of guessing"
           ]
         }
       ]

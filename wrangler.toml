@@ -11,6 +11,7 @@ pages_build_output_dir = "apps/web/dist"
 [[d1_databases]]
 binding = "DB"
 database_name = "course-of-ai"
+#database_id = "6dfe7a76-3f99-4b7b-93bb-7784ab073174"
 database_id = "6dfe7a76-3f99-4b7b-93bb-7784ab073174"
 migrations_dir = "migrations"
 

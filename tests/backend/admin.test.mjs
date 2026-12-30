@@ -438,10 +438,18 @@ describe("admin_overview", () => {
     const a = await learner({ label: "alice" });
     const b = await learner({ label: "bob" });
     const c = await learner({ label: "carol", goal: false });
-    for (const n of [2, 3])
-      await tool(a.token, "mark_done", { course: COURSE, lesson: n });
-    await tool(b.token, "mark_done", { course: COURSE, lesson: 2 });
-    await tool(b.token, "open_lesson", { course: COURSE, lesson: 3, step: 3 }); // bob is stuck on lesson 3
+    for (const [who, n] of [
+      [a, 2],
+      [a, 3],
+      [b, 2],
+    ])
+      S.db.tables.progress.push({
+        user_id: who.id,
+        course_id: COURSE,
+        lesson: n,
+        done_at: new Date().toISOString(),
+      });
+    await tool(b.token, "open_lesson", { course: COURSE, lesson: 3 }); // bob is stuck on lesson 3
     await tool(c.token, "my_courses"); // carol enrolled but never started
 
     const r = await call("admin_overview");

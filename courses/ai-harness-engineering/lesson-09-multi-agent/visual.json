@@ -99,8 +99,7 @@
           "h": "The single-agent problem",
           "p": "One agent reads file after file. Code it no longer needs stays in its context. The report comes out thin and vague. Big jobs need a plan, and sometimes more than one agent.",
           "src": [
-            "the report is thin and vague",
-            "Big jobs need a plan, and sometimes more than one agent"
+            "the report is thin and vague"
           ]
         },
         {
@@ -211,8 +210,7 @@
       "src": "Each helper reads its files and sends back five lines",
       "d": "A helper, also called a subagent, is not magic. It is the same loop, started with a fresh messages list. It works with its own tools and its own context, and each helper reads its files and sends back five lines.",
       "dsrc": [
-        "started with a fresh messages list",
-        "it works with its own tools and its own context, and it returns an answer",
+        "it works with its own context, and it returns an answer",
         "Each helper reads its files and sends back five lines."
       ],
       "deep": [
@@ -220,7 +218,6 @@
           "h": "What a helper is",
           "p": "A helper, or subagent, is the same agent loop started with a fresh messages list. It has its own tools and context and returns an answer.",
           "src": [
-            "It is the same loop you built in",
             "started with a fresh messages list"
           ]
         },
@@ -234,13 +231,6 @@
             "Keep the helper-running code next to the loop, and keep descriptions of each helper's role in a separate place, so you can change a role without touching the loop."
           ],
           "code": "def ask_helper(job: str) -> str:\n    \"\"\"Give one small reading job to a helper. It returns a short report.\"\"\"\n    return run_loop(goal=job, tools=READ_ONLY_TOOLS, max_steps=6)"
-        },
-        {
-          "h": "Try it yourself",
-          "p": "Shorten the ask_helper description to Ask a helper. Look at the task the lead sends. The helper cannot ask questions, so it works with what it has.",
-          "src": [
-            "It cannot ask the lead a question, so it does its best with what it has"
-          ]
         }
       ]
     },
@@ -271,7 +261,7 @@
       "src": "helpers that do not depend on each other can run at the same time",
       "d": "Helpers that do not depend on each other can run at the same time. That is the second thing helpers give you: parallel work.",
       "dsrc": [
-        "parallel work, because helpers that do not depend on each other can run at the same time"
+        "Helpers that do not depend on each other can run at the same time."
       ],
       "deep": [
         {
@@ -347,16 +337,12 @@
           "h": "Answer size matters",
           "p": "The answer goes into the lead's context, so say how long it should be. Remove the eight-line limit and a long answer brings the context problem back.",
           "src": [
-            "say how long the answer should be",
-            "coming back through a side door"
+            "say how long the answer should be"
           ]
         },
         {
           "h": "Step limit",
-          "p": "Set the helper step limit to one. It takes one action and stops. See what the lead receives and does next.",
-          "src": [
-            "The helper has time for one action and then stops"
-          ]
+          "p": "Set the helper step limit to one. It takes one action and stops. See what the lead receives and does next."
         }
       ]
     },
@@ -408,10 +394,7 @@
         },
         {
           "h": "Compare for yourself",
-          "p": "Run the same task again with the instruction not to use helpers. Compare total token counts.",
-          "src": [
-            "Compare the total token count at the end"
-          ]
+          "p": "Run the same task again with the instruction not to use helpers. Compare total token counts."
         },
         {
           "h": "More power asks for more care",
@@ -480,9 +463,9 @@
       "src": "a lead agent makes the plan and gives parts of it to helpers"
     },
     {
-      "w": "Workflow",
-      "d": "A path that your code decides in advance. An agent, by contrast, lets the model decide the path as it goes.",
-      "src": "a workflow is a path that your code decides in advance"
+      "w": "Agent",
+      "d": "A system where the model decides the path as it goes.",
+      "src": "An agent is a system where the model decides the path as it goes"
     },
     {
       "w": "Written plan",

@@ -259,13 +259,6 @@
           ]
         },
         {
-          "h": "Cost of BM25 here",
-          "p": "BM25 is rebuilt for every question. That is fine for a small collection.",
-          "src": [
-            "BM25 is rebuilt for every question. That is fine for a small collection."
-          ]
-        },
-        {
           "h": "Adding keyword search to the pipeline",
           "p": "The keyword side is a small module that scores every chunk against the question with BM25, a classic formula that rewards rare matching words. The pipeline then runs both searches and merges the two ranked lists by rank, as in the previous step.",
           "code": "from rank_bm25 import BM25Okapi\n\nbm25 = BM25Okapi([c[\"text\"].lower().split() for c in all_chunks])\n\ndef keyword_search(question, top_k=20):\n    scores = bm25.get_scores(question.lower().split())\n    best = sorted(range(len(all_chunks)), key=lambda i: -scores[i])[:top_k]\n    return [all_chunks[i][\"id\"] for i in best]\n\nmerged = rrf([vector_search_ids(question), keyword_search(question)])[:4]",
@@ -321,13 +314,6 @@
           "p": "Hybrid search, meaning plus keywords, is the usual default in production.",
           "src": [
             "is the usual default in production."
-          ]
-        },
-        {
-          "h": "Break it",
-          "p": "Ask for a made-up code word that appears in only one of your files. Then ask a question that shares no words with your documents. Only search by meaning can answer.",
-          "src": [
-            "Only search by meaning can answer"
           ]
         }
       ]

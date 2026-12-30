@@ -223,25 +223,6 @@
           "src": [
             "Descriptions can miss details or invent them. Check important ones by eye."
           ]
-        },
-        {
-          "h": "Describe one picture",
-          "p": "Run the command on one picture. Read the description and say what is missing or wrong.",
-          "src": [
-            "Run the command on one picture",
-            "read the description and say what is missing or wrong"
-          ]
-        },
-        {
-          "h": "Try these",
-          "li": [
-            "Describe a chart and check every number.",
-            "Describe a picture with small text and see what is missed."
-          ],
-          "src": [
-            "First, describe a chart and check every number.",
-            "Second, describe a picture with small text and see what is missed."
-          ]
         }
       ]
     },
@@ -386,13 +367,6 @@
         "the answer cites the picture's file name"
       ],
       "deep": [
-        {
-          "h": "Check the source",
-          "p": "Ask a question about the picture's content and read the source it cites.",
-          "src": [
-            "Third, ask a question about the picture's content and read the source it cites."
-          ]
-        },
         {
           "h": "A command to describe one image",
           "p": "Build a small command that takes one image path and prints its description. It is the fastest way to tune the prompt, because you can try a chart, a photo and a scanned page and see at once what each prompt loses.",

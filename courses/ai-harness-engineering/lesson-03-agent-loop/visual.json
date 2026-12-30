@@ -91,32 +91,24 @@
       "src": "The loop simply had no way to stop",
       "d": "An agent runs overnight with no step limit. It cannot find a file, so it tries again and again. Nothing in the code is broken: the loop simply has no way to stop.",
       "dsrc": [
-        "The agent cannot find a file, so it tries again.",
+        "It cannot find a file, so it tries again.",
         "The loop simply had no way to stop."
       ],
       "deep": [
         {
           "h": "The loop that never stopped",
-          "p": "A developer starts an agent in the evening and goes home. The loop has no step limit, so by morning it has called the model hundreds of times.",
-          "src": [
-            "The agent cannot find a file, so it tries again.",
-            "The loop has no step limit"
-          ]
+          "p": "A developer starts an agent in the evening and goes home. The loop has no step limit, so by morning it has called the model hundreds of times."
         },
         {
           "h": "Nothing was broken",
           "p": "Nothing in the code was broken. The loop simply had no way to stop. Her first change the next day was one line: a limit on the number of steps.",
           "src": [
-            "Nothing in the code was broken. The loop simply had no way to stop.",
             "Her first change the next day was one line"
           ]
         },
         {
           "h": "Easy idea, hard details",
-          "p": "The idea of the loop is easy. The details are where agents go wrong.",
-          "src": [
-            "The idea is easy. The details are where agents go wrong."
-          ]
+          "p": "The idea of the loop is easy. The details are where agents go wrong."
         }
       ]
     },
@@ -151,19 +143,10 @@
       ],
       "deep": [
         {
-          "h": "The list is the memory",
-          "p": "That list of messages is the only memory the agent has during a run. When you build an agent, you are really building and growing one list.",
-          "src": [
-            "That list of messages is the only memory the agent has during a run.",
-            "when you build an agent, you are really building and growing one list"
-          ]
-        },
-        {
           "h": "Watch it grow",
           "p": "Long runs get slow and expensive, because the list gets longer every step. To see it, print the length of the list inside the loop. The number grows at every step. You will learn to control this cost in Context Engineering.",
           "src": [
-            "It is also why long runs get slow and expensive",
-            "The number grows at every step, because the whole history is sent every time."
+            "It is also why long runs get slow and expensive"
           ]
         }
       ]
@@ -225,8 +208,7 @@
           "h": "Arguments are JSON text",
           "p": "The model sends the tool arguments as JSON text. The loop turns them into a dictionary with json.loads. If the text is broken, the try catches it, and the model gets the error and can try again.",
           "src": [
-            "the model sends the tool arguments as JSON text, so the loop turns them into a dictionary with json.loads",
-            "If the text is broken, the try catches it, and the model gets the error and can try again."
+            "the model sends the tool arguments as JSON text, so the loop turns them into a dictionary with json.loads"
           ]
         },
         {
@@ -292,13 +274,6 @@
             "the model can ask for several tools in one answer",
             "adds one tool message for each"
           ]
-        },
-        {
-          "h": "Test it: a missing file",
-          "p": "Ask the agent to read a file that does not exist. Watch what the model does after the error comes back. It recovers because you sent the error back instead of crashing.",
-          "src": [
-            "It recovers because you sent the error back instead of crashing."
-          ]
         }
       ]
     },
@@ -335,10 +310,7 @@
       "deep": [
         {
           "h": "The model stops each time",
-          "p": "The model never keeps going on its own. Each time it answers, it stops.",
-          "src": [
-            "Each time it answers, it stops. If your program wants a second step, the program must call the model again."
-          ]
+          "p": "The model never keeps going on its own. Each time it answers, it stops."
         },
         {
           "h": "Call, act, call again",

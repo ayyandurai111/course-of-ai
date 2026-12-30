@@ -1,11 +1,11 @@
 {
  "t": "What goes in the instructions",
  "sub": "Only what the model cannot guess.",
- "min": 6,
+ "min": 12,
  "learn": [
   "Steps, a format and gotchas",
   "What to leave out",
-  "How to measure what the skill changed"
+  "How to check that a skill helps"
  ],
  "ml": [
   "Parts",
@@ -92,18 +92,15 @@
     "Hidden",
     "Low"
    ],
-   "src": "Your steps. In what order do you work?",
+   "src": "your steps, in your order",
    "d": "The model cannot guess your order of work, so write the steps down: first read the whole text, then list decisions, then action items.",
    "dsrc": [
-    "Your steps. In what order do you work?"
+    "your steps, in your order"
    ],
    "deep": [
     {
      "h": "Why 'be accurate and clear' changes nothing",
-     "p": "A team gives its agent a meeting transcript. The first summary is fine, the next has a different shape, and in the third one the agent writes an owner for a task that nobody took. So the team writes a skill whose body says: be accurate, be clear, write high quality notes. The next summary looks the same as before. The model already tries to be accurate and clear. Words that only repeat what the model does anyway add length and no value.",
-     "src": [
-      "A skill only helps with things the model cannot guess."
-     ]
+     "p": "A team gives its agent a meeting transcript. The first summary is fine, the next has a different shape, and in the third one the agent writes an owner for a task that nobody took. So the team writes a skill whose body says: be accurate, be clear, write high quality notes. The next summary looks the same as before. The model already tries to be accurate and clear. Words that only repeat what the model does anyway add length and no value."
     },
     {
      "h": "What a step is",
@@ -113,10 +110,7 @@
       "Then list the decisions.",
       "Then list the action items."
      ],
-     "ordered": true,
-     "src": [
-      "First read the whole text."
-     ]
+     "ordered": true
     },
     {
      "h": "Write the order you really use",
@@ -148,27 +142,21 @@
     "Hidden",
     "Medium"
    ],
-   "src": "Your format. The exact shape of the answer. Show it, do not describe it.",
+   "src": "your format, shown and not described",
    "d": "Put the exact shape of the answer in the body as an example.",
    "dsrc": [
-    "Your format. The exact shape of the answer. Show it, do not describe it."
+    "your format, shown and not described"
    ],
    "deep": [
     {
      "h": "Show the format, do not describe it",
      "p": "A model copies a shape it can see much more closely than a shape you describe in words. So put the exact shape of the answer in the skill. An example of such a shape:",
      "code": "## Decisions\n- what was decided\n\n## Action items\n- owner: task (date, or 'no date')\n\n## Open questions\n- what is still unanswered",
-     "after": "Three sections, always in this order, always with these headings.",
-     "src": [
-      "The exact shape of the answer."
-     ]
+     "after": "Three sections, always in this order, always with these headings."
     },
     {
      "h": "Choose a shape you can check",
-     "p": "When the shape is fixed, a few lines of plain code can check it: does the answer have all three sections? Code cannot tell you if a summary is good. It can tell you if the shape is right, and that is already worth a lot, because a wrong shape breaks whatever reads the answer next.",
-     "src": [
-      "A plain checker cannot tell you if a summary is good, but it can tell you if the shape is right."
-     ]
+     "p": "When the shape is fixed, a few lines of plain code can check it: does the answer have all three sections? Code cannot tell you if a summary is good. It can tell you if the shape is right, and that is already worth a lot, because a wrong shape breaks whatever reads the answer next."
     },
     {
      "h": "Say what to write when something is missing",
@@ -200,18 +188,15 @@
     "Hidden",
     "High"
    ],
-   "src": "Your gotchas. The specific mistakes the model makes without being told.",
+   "src": "your gotchas, the mistakes the model makes without being told",
    "d": "Gotchas come from real failures, so they are often the most valuable part of a skill.",
    "dsrc": [
-    "Your gotchas. The specific mistakes the model makes without being told."
+    "your gotchas, the mistakes the model makes without being told"
    ],
    "deep": [
     {
      "h": "Gotchas come from real failures",
-     "p": "A gotcha is a specific mistake the model makes when nobody warns it. 'Never invent an owner.' This is often the most valuable part of a skill, because it is written from real failures, not from guesses about what might go wrong.",
-     "src": [
-      "This is often the most valuable part of a skill, because it comes from real failures."
-     ]
+     "p": "A gotcha is a specific mistake the model makes when nobody warns it. 'Never invent an owner.' This is often the most valuable part of a skill, because it is written from real failures, not from guesses about what might go wrong."
     },
     {
      "h": "Three gotchas for meeting notes",
@@ -258,10 +243,10 @@
     "Hidden",
     "High"
    ],
-   "src": "A skill only helps with things the model cannot guess.",
+   "src": "The body says: \"Be accurate. Be clear. Write high quality notes.\"",
    "d": "Words like be accurate and be clear change nothing, because the model already tries to do that.",
    "dsrc": [
-    "A skill only helps with things the model cannot guess."
+    "The body says: \"Be accurate. Be clear. Write high quality notes.\""
    ],
    "deep": [
     {
@@ -269,22 +254,8 @@
      "p": "With steps, a format and gotchas in the skill, the answer has the right shape and has no made-up owner. Each of the three parts you wrote shows in the result. If you cannot point to the part of the skill that caused a good line in the answer, that part of the skill may not be needed."
     },
     {
-     "h": "What to leave out",
-     "li": [
-      "Things the model already does, such as 'write clearly'.",
-      "Vague words such as 'as appropriate' or 'use your judgment'. Say what you mean.",
-      "Long background that is only sometimes needed. It belongs in a separate file, which the next lesson shows."
-     ],
-     "src": [
-      "Things the model already does, such as \"write clearly\"."
-     ]
-    },
-    {
      "h": "How long should it be?",
-     "p": "A short body works best. The format recommends fewer than 500 lines and under 5,000 tokens, because once a skill is loaded, every line costs the model some attention. A good rule: be specific where a mistake is costly, such as a number format, and leave freedom where many ways are fine.",
-     "src": [
-      "A short body works best."
-     ]
+     "p": "A short body works best. The format recommends fewer than 500 lines and under 5,000 tokens, because once a skill is loaded, every line costs the model some attention. A good rule: be specific where a mistake is costly, such as a number format, and leave freedom where many ways are fine."
     }
    ]
   },
@@ -301,26 +272,23 @@
    ],
    "bub": [
     "a",
-    "Count the sections",
-    "good"
+    "Compare both",
+    ""
    ],
    "m": [
     "Three",
     "Hidden",
     "Measured"
    ],
-   "src": "Do the same task twice, once without the skill and once with it, and compare.",
-   "d": "A simple check can tell you whether the shape of the answer is right, even if it cannot tell you whether the summary is good.",
+   "src": "do the same task with and without it and compare",
+   "d": "Do the same task with and without the skill and compare. A simple checker sees words and shape, not quality.",
    "dsrc": [
-    "Do the same task twice, once without the skill and once with it, and compare."
+    "do the same task with and without it and compare"
    ],
    "deep": [
     {
      "h": "A before and after",
-     "p": "How do you know the instructions help? Do the same task twice, once without the skill and once with it, and compare. Use the same input and the same model, so the skill is the only thing that changed.",
-     "src": [
-      "Do the same task twice, once without the skill and once with it, and compare."
-     ]
+     "p": "How do you know the instructions help? Do the same task twice, once without the skill and once with it, and compare. Use the same input and the same model, so the skill is the only thing that changed."
     },
     {
      "h": "A body linter gives hints",
@@ -349,14 +317,14 @@
    "why": "The model cannot guess your rule for a missing date. It already tries to write clearly."
   },
   {
-   "q": "What is often the most valuable part of a skill?",
+   "q": "What does a skill body need besides steps and a format?",
    "o": [
-    "The gotchas",
-    "The title",
-    "The license"
+    "A longer name",
+    "Gotchas",
+    "A licence"
    ],
-   "ok": 0,
-   "why": "Gotchas come from real failures."
+   "ok": 1,
+   "why": "Gotchas name the mistakes the model makes without being told."
   },
   {
    "q": "How do you check that instructions help?",
@@ -373,27 +341,27 @@
   {
    "w": "Steps",
    "d": "The order in which you do the job. The model cannot guess your order, so you write it.",
-   "src": "Your steps. In what order do you work?"
+   "src": "your steps, in your order"
   },
   {
    "w": "Format",
    "d": "The exact shape of the answer. Show it, do not describe it.",
-   "src": "Your format. The exact shape of the answer."
+   "src": "your format, shown and not described"
   },
   {
    "w": "Gotcha",
    "d": "A specific mistake the model makes without being told, such as inventing an owner. Often the most valuable part of a skill.",
-   "src": "Your gotchas. The specific mistakes the model makes without being told."
+   "src": "your gotchas, the mistakes the model makes without being told"
   },
   {
    "w": "Body linter",
-   "d": "A small program that gives hints about a body: too long, no steps, no gotchas, no format example, vague phrases.",
-   "src": "gives hints about a body:"
+   "d": "A small program that gives hints about a body, such as no steps, no format or no gotchas.",
+   "src": "A small checker gives hints about a body."
   },
   {
    "w": "Before and after",
    "d": "Do the same task once without the skill and once with it, then compare the two answers.",
-   "src": "Do the same task twice, once without the skill and once with it, and compare."
+   "src": "do the same task with and without it and compare"
   }
  ]
 }
