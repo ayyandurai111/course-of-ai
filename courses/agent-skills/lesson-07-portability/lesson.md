@@ -5,14 +5,14 @@ Goal: Make a skill work in agents that can do less, by saying what it needs and 
 Format: question-led
 
 ## Problem
-Teacher note: Tell the story. Question: "The agent cannot run scripts and was told never to add. What would you change in the skill?" Hint: give it a second way. Answer: any guess that gives another way is on the right track.
+Teacher note: Tell the story. Question: "The agent cannot run scripts and was told never to add. What would you change in the skill? A) repeat the order in capital letters B) give it a second way for when it cannot run scripts C) Not sure". Hint: do not hint or retry. Answer: any choice is fine; B is the idea we build.
 
 Your expense skill says: "Run scripts/total.py. Never add the numbers yourself." A colleague loads it in an agent that cannot run scripts. It cannot obey both rules. It makes up a total, or it stops.
 
 What would you change?
 
 ## Concept
-Teacher note: Link to their guess. Question: "Which makes the skill degrade instead of fail? A) a longer description B) allowed-tools C) a fallback step: if you cannot run scripts, add by hand D) a second copy of the script". Hint: what should the agent do instead? Second question if wrong: "Where do you say the skill needs Python? A) in the name B) in the compatibility field C) in the licence D) nowhere" (B). Answer: C.
+Teacher note: Link to their guess. Question: "Which makes the skill degrade instead of fail? A) a longer description B) a second copy of the script C) a fallback step: if you cannot run scripts, add by hand". Hint: what should the agent do instead? Second question if wrong: "Where do you say the skill needs Python? A) in the name B) in the compatibility field C) nowhere" (B). Answer: C.
 
 Agents differ: some cannot read files or run scripts. A portable skill has habits:
 
@@ -20,10 +20,46 @@ Agents differ: some cannot read files or run scripts. A portable skill has habit
 - **Give a fallback** for when a need is missing.
 - **Describe actions**, not one agent's tool names, and keep paths inside the skill folder.
 
+For example: "Run scripts/total.py. If you cannot run scripts, add the numbers by hand." The skill then **degrades**: it still works, less exactly.
+
+### Go deeper (only if the learner asks)
+**What can differ between agents**
+- Whether it can run scripts.
+- Whether it can read other files in the skill folder.
+- Network access and installed packages.
+- Tool names, such as the name of the file-reading tool.
+
+**Write for actions.** "Read the file" works in more places than the name of one product's tool.
+
+**Declare needs.** For example: `compatibility: Needs Python 3 and permission to run scripts`. The field informs people and agents; do not expect every agent to enforce it.
+
+**Write honest fallbacks.** Adding by hand is less exact, so say so: "If you cannot run scripts, add the amounts one at a time and tell the user the total was not checked by a program."
+
+**Some skills should stop instead.** When a wrong result is costly, such as a payment, the right fallback is to say the need is missing and not guess.
+
+**Test the weak case on purpose**, with no tools, as the sample does. The `fit` function only looks for fixed text, so also read the real answers.
+
 ## Code
-Teacher note: Show the code, not the output. Question: "What will the three lines say?" Then they run it and report. Call next_stage only after the run. Hint: does this body offer another way? Answer: ok, will fail, degrades.
+Teacher note: Show the code, not the output. Question: "Which of the two bodies gives the model a way to finish with no tools?" Then they run it and report. Call next_stage only after the run. Hint: read the two bodies. Answer: only kind, which says what to do when scripts cannot run.
+
+First a plain check of both bodies, then a real model in the position of an agent that cannot run scripts.
+
+Setup is the same as in "What Is a Harness?": `pip install openai` and your key in `NVIDIA_API_KEY`.
 
 ```python
+import json, os
+from openai import OpenAI
+
+client = OpenAI(base_url="https://integrate.api.nvidia.com/v1",
+                api_key=os.environ["NVIDIA_API_KEY"])
+MODEL = os.environ.get("NVIDIA_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b")
+
+def chat(messages, **extra):
+    reply = client.chat.completions.create(
+        model=MODEL, messages=messages, max_tokens=1000,
+        extra_body={"chat_template_kwargs": {"enable_thinking": False}}, **extra)
+    return reply.choices[0].message
+
 def fit(body, can_run_scripts):
     if "scripts/" not in body or can_run_scripts:
         return "ok"
@@ -36,47 +72,36 @@ kind = strict.replace("Never add the numbers yourself.",
 print(fit(strict, can_run_scripts=True))
 print(fit(strict, can_run_scripts=False))
 print(fit(kind, can_run_scripts=False))
+
+# an agent with no tools: it cannot run any script
+for label, body in [("strict", strict), ("kind", kind)]:
+    messages = [{"role": "system", "content": body + " You have no tools."},
+                {"role": "user", "content": "Total: 48.50, 62.00 and 9.00. Be brief."}]
+    print(label + ":", chat(messages, temperature=0).content)
 ```
 
-Expected output:
+How to read it:
+
+- `fit` says ok, degrades or will fail, from the body and what the agent can do.
+- `kind` is `strict` with one sentence replaced by a fallback.
+- The loop sends no `tools`, so the model cannot run anything.
+- Both calls ask the same thing; only the body differs.
+
+Expected output. This is one example run: a real model words things differently and may choose differently, so compare the shape, not the words.
 
 ```text
 ok
 will fail
 degrades
+strict: I cannot run scripts/total.py, and I may not add the numbers.
+kind: Added by hand (no scripts here): 119.50.
 ```
-
-## Break
-Teacher note: The learner edits the SKILL.md text; you do not. Question: "Which two lines will you write?" Hint: one belongs above the second --- line, one in the body. Answer: compatibility: Needs Python 3 to run scripts. and If you cannot run scripts, add the numbers by hand and check the total.
-
-This SKILL.md is silent about what it needs and has no second way. Add this below your code and run it:
-
-```python
-skill = """---
-name: expense-report
-description: Builds an expense report. Use for receipts.
----
-Run scripts/total.py and copy its numbers."""
-
-top, body = skill.split("---")[1:]
-print("says what it needs:", "compatibility:" in top)
-print("without scripts:", fit(body, can_run_scripts=False))
-```
-
-Expected output:
-
-```text
-says what it needs: False
-without scripts: will fail
-```
-
-Write 2 lines, one in the frontmatter and one in the body, until it prints `True` and `degrades`.
 
 ## Wrap
-Teacher note: Question: "In one line: why does a portable skill need a fallback?" Hint: what happened without one? Answer: without it, an agent that lacks an ability fails or makes something up.
+Teacher note: Question: "In your own words: why does a portable skill need a fallback?" Hint: what happened without one? Answer: without it, an agent that lacks an ability fails or makes something up.
 
 A checker can see that a fallback is written. It cannot prove that it works: for that, run the skill in an agent that really cannot run scripts.
 
-In one line, why does a skill need a fallback?
+In your own words, why does a skill need a fallback?
 
 Next, in "Trust and Sharing": what if the skill was written by someone you do not know?

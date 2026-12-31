@@ -80,6 +80,44 @@
  },
  "S": [
   {
+   "t": "What you will study",
+   "p": "This course has four parts, in this order.",
+   "on": [
+    "b0"
+   ],
+   "pk": [
+    "b0",
+    "b0"
+   ],
+   "ed": [],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "This course has four parts, in this order.",
+   "deep": [
+    {
+     "h": "The four parts",
+     "li": [
+      "Basics: what a model is, your first model and looking at data",
+      "Regression: linear regression, loss, gradient descent and many features",
+      "Trusting a model: train and test splits, overfitting, regularization and tuning",
+      "Classification and metrics: logistic regression and how to score a model"
+     ]
+    }
+   ],
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Basics",
+     "Regression",
+     "Trusting a model",
+     "Classification and metrics"
+    ]
+   }
+  },
+  {
    "t": "Rules versus learning",
    "p": "In normal programming you write the rules; in machine learning the computer finds them.",
    "m": [

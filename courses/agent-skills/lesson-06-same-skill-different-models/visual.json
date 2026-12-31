@@ -1,372 +1,320 @@
 {
- "t": "Same skill, different models",
- "sub": "A skill is only text, and every model reads it a little differently.",
- "min": 12,
- "learn": [
-  "Where models differ: choosing, following, using tools",
-  "How to compare fairly",
-  "What to do with a miss"
- ],
- "ml": [
-  "Models",
-  "Runs",
-  "Misses"
- ],
- "N": {
-  "t": [
-   70,
-   160,
-   "q",
-   "Same test",
-   "yel"
+  "t": "Same skill, different models",
+  "sub": "A skill is only text, and every model reads it a little differently.",
+  "min": 12,
+  "learn": [
+    "Where models differ: choosing, following, using tools",
+    "How to compare fairly",
+    "What to do with a miss"
   ],
-  "a": [
-   210,
-   70,
-   "m",
-   "Model A",
-   "blue"
+  "ml": [
+    "Models",
+    "Runs",
+    "Misses"
   ],
-  "b": [
-   210,
-   250,
-   "m",
-   "Model B",
-   "pur"
+  "N": {
+    "t": [
+      70,
+      160,
+      "q",
+      "Same test",
+      "yel"
+    ],
+    "a": [
+      210,
+      70,
+      "m",
+      "Model A",
+      "blue"
+    ],
+    "b": [
+      210,
+      250,
+      "m",
+      "Model B",
+      "pur"
+    ],
+    "s": [
+      350,
+      160,
+      "r",
+      "Score",
+      "org"
+    ],
+    "d": [
+      490,
+      160,
+      "trophy",
+      "Decide",
+      "acc2"
+    ]
+  },
+  "E": {
+    "e1": [
+      "t",
+      "a"
+    ],
+    "e2": [
+      "t",
+      "b"
+    ],
+    "e3": [
+      "a",
+      "s"
+    ],
+    "e4": [
+      "b",
+      "s"
+    ]
+  },
+  "S": [
+    {
+      "t": "One skill, one test",
+      "p": "The same requests for every model.",
+      "on": [
+        "t",
+        "a"
+      ],
+      "ed": [
+        "e1"
+      ],
+      "pk": [
+        "t",
+        "a"
+      ],
+      "bub": [
+        "a",
+        "Same requests",
+        ""
+      ],
+      "m": [
+        "One",
+        "One",
+        "None"
+      ],
+      "src": "the same requests and settings",
+      "d": "To compare models fairly, use the same requests and the same skills for every model.",
+      "dsrc": [
+        "the same requests and settings"
+      ],
+      "deep": [
+        {
+          "h": "Nobody changed the skill",
+          "p": "A developer writes a skill and tests it on one model. It works every time. A colleague uses the same skill with another model, and it never loads. A third person finds that the skill loads, but the model skips the script and adds the numbers by itself, and gets one wrong. The skill was the same in all three cases. The models were not."
+        },
+        {
+          "h": "A skill is only text",
+          "p": "A skill does nothing by itself. It works only if a model reads it and acts on it. Models read the same words a little differently, so the same text can lead to different behaviour."
+        },
+        {
+          "h": "Why you test before you share",
+          "p": "If you test on one model, you only know about that model. Everyone who uses a different model finds out the answer for you, and they will not tell you why it failed."
+        }
+      ]
+    },
+    {
+      "t": "The same test again",
+      "p": "Same settings too.",
+      "on": [
+        "t",
+        "b"
+      ],
+      "ed": [
+        "e2"
+      ],
+      "pk": [
+        "t",
+        "b"
+      ],
+      "bub": [
+        "b",
+        "Same settings",
+        "good"
+      ],
+      "m": [
+        "Two",
+        "Two",
+        "None"
+      ],
+      "src": "the same requests and settings",
+      "d": "A model can have its own special options. For a fair comparison, send the same simple request to each one.",
+      "dsrc": [
+        "the same requests and settings"
+      ],
+      "deep": [
+        {
+          "h": "Same requests, same skills",
+          "p": "For a fair comparison, give every model the same requests and the same skills. If anything else changes, you cannot tell whether the model or the change made the difference."
+        },
+        {
+          "h": "Same settings too",
+          "p": "A model can have special options, such as a thinking mode. For a fair comparison, send the same simple request to each one. Model names also change often, so pick current ones from the provider's list and do not trust an old article."
+        },
+        {
+          "h": "Run it more than once",
+          "p": "One run is a clue, not a proof. Run the comparison again with no change. If a yes turns into a NO, you have learned how much to trust a single run."
+        }
+      ]
+    },
+    {
+      "t": "Score with plain code",
+      "p": "Not with a model.",
+      "on": [
+        "a",
+        "s"
+      ],
+      "ed": [
+        "e3"
+      ],
+      "pk": [
+        "a",
+        "s"
+      ],
+      "bub": [
+        "s",
+        "Did it load the skill?",
+        "good"
+      ],
+      "m": [
+        "Two",
+        "Two",
+        "Some"
+      ],
+      "src": "score with plain code",
+      "d": "Did it load the right skill? Did it run the script? Is the right number in the answer? Plain code can check all three.",
+      "dsrc": [
+        "score with plain code"
+      ],
+      "deep": [
+        {
+          "h": "Why plain code does the scoring",
+          "p": "If a model scores the answers, the scorer can vary too, and you are measuring two things at once. Plain code is exact. It asks questions that have a yes or no answer.",
+          "li": [
+            "Did it load the right skill?",
+            "Did it run the script when it should?",
+            "Is the right number in the answer?"
+          ]
+        },
+        {
+          "h": "Two parts of a comparison",
+          "li": [
+            "Part 1, choosing: for each request, which skill does each model pick?",
+            "Part 2, doing: run the agent on a task, then check three things: the skill, the script and the answer."
+          ],
+          "after": "Use a small set of tasks that covers different cases: an expense report, a meeting summary, and a question that needs no skill."
+        },
+        {
+          "h": "Read the table",
+          "p": "For each model and each task you get three marks: skill, script, answer. Each is yes or NO. A NO is where to look. Read part 1 first to see who chooses well, then part 2 to see who follows well."
+        }
+      ]
+    },
+    {
+      "t": "Models differ",
+      "p": "Choosing, following, tools.",
+      "on": [
+        "b",
+        "s"
+      ],
+      "ed": [
+        "e4"
+      ],
+      "pk": [
+        "b",
+        "s"
+      ],
+      "bub": [
+        "s",
+        "Different choices",
+        ""
+      ],
+      "m": [
+        "Two",
+        "Two",
+        "Some"
+      ],
+      "src": "A skill is only text, and models differ in three places",
+      "d": "Models differ in choosing a skill, following its steps, and calling the tools correctly.",
+      "dsrc": [
+        "A skill is only text, and models differ in three places"
+      ],
+      "deep": [
+        {
+          "h": "Three places models differ",
+          "li": [
+            "Choosing: does the model pick your skill from the short description? Different models make different choices for the same request.",
+            "Following: after loading the skill, does it follow the steps, use the format and respect the gotchas?",
+            "Using tools: does it call the load, read and run tools correctly, with the right arguments? Some models are better at this than others."
+          ]
+        },
+        {
+          "h": "Agents differ too",
+          "p": "The same difference exists between agents. Every agent that reads skills handles the name, the description and the body, but they may not support the same optional fields, look in the same folders, or ask for the same approvals. So test the skills you care about in each agent and model you plan to support."
+        },
+        {
+          "h": "Reading a NO",
+          "p": "A NO has three possible causes. The description may not trigger (choosing). The body may not be followed (following). The model may use the tools badly (tools). Look at the full run for that task to see which one it is."
+        }
+      ]
+    }
   ],
-  "s": [
-   350,
-   160,
-   "r",
-   "Score",
-   "org"
+  "Q": [
+    {
+      "q": "Why can one skill work on one model and fail on another?",
+      "o": [
+        "A skill is only text, and models read it differently",
+        "Skills expire",
+        "The folder is different"
+      ],
+      "ok": 0,
+      "why": "Each model chooses, follows and uses tools a little differently."
+    },
+    {
+      "q": "How should a comparison be scored?",
+      "o": [
+        "By another model",
+        "By plain code",
+        "By feeling"
+      ],
+      "ok": 1,
+      "why": "Score with plain code, not with a model."
+    },
+    {
+      "q": "Is one run enough?",
+      "o": [
+        "Yes",
+        "No, one run is a clue, not a proof",
+        "Only for strong models"
+      ],
+      "ok": 1,
+      "why": "Run it more than once."
+    }
   ],
-  "d": [
-   490,
-   160,
-   "trophy",
-   "Decide",
-   "acc2"
+  "terms": [
+    {
+      "w": "Choosing",
+      "d": "Whether the model picks your skill from the short description. Different models choose differently.",
+      "src": "choosing the skill"
+    },
+    {
+      "w": "Following",
+      "d": "Whether the model, after loading the skill, follows the steps, uses the format and respects the gotchas.",
+      "src": "following its instructions"
+    },
+    {
+      "w": "Using tools",
+      "d": "Whether the model calls the load, read and run tools correctly, with the right arguments.",
+      "src": "using tools such as running a script"
+    },
+    {
+      "w": "Fair comparison",
+      "d": "The same requests, the same skills and the same settings for every model, run more than once.",
+      "src": "Compare them with the same requests and settings"
+    },
+    {
+      "w": "Plain-code scoring",
+      "d": "Scoring with exact code, not with a model: right skill loaded, script run, right number in the answer.",
+      "src": "score with plain code"
+    }
   ]
- },
- "E": {
-  "e1": [
-   "t",
-   "a"
-  ],
-  "e2": [
-   "t",
-   "b"
-  ],
-  "e3": [
-   "a",
-   "s"
-  ],
-  "e4": [
-   "b",
-   "s"
-  ],
-  "e5": [
-   "s",
-   "d"
-  ]
- },
- "S": [
-  {
-   "t": "One skill, one test",
-   "p": "The same requests for every model.",
-   "on": [
-    "t",
-    "a"
-   ],
-   "ed": [
-    "e1"
-   ],
-   "pk": [
-    "t",
-    "a"
-   ],
-   "bub": [
-    "a",
-    "Same requests",
-    ""
-   ],
-   "m": [
-    "One",
-    "One",
-    "None"
-   ],
-   "src": "the same requests and settings",
-   "d": "To compare models fairly, use the same requests and the same skills for every model.",
-   "dsrc": [
-    "the same requests and settings"
-   ],
-   "deep": [
-    {
-     "h": "Nobody changed the skill",
-     "p": "A developer writes a skill and tests it on one model. It works every time. A colleague uses the same skill with another model, and it never loads. A third person finds that the skill loads, but the model skips the script and adds the numbers by itself, and gets one wrong. The skill was the same in all three cases. The models were not."
-    },
-    {
-     "h": "A skill is only text",
-     "p": "A skill does nothing by itself. It works only if a model reads it and acts on it. Models read the same words a little differently, so the same text can lead to different behaviour."
-    },
-    {
-     "h": "Why you test before you share",
-     "p": "If you test on one model, you only know about that model. Everyone who uses a different model finds out the answer for you, and they will not tell you why it failed."
-    }
-   ]
-  },
-  {
-   "t": "The same test again",
-   "p": "Same settings too.",
-   "on": [
-    "t",
-    "b"
-   ],
-   "ed": [
-    "e2"
-   ],
-   "pk": [
-    "t",
-    "b"
-   ],
-   "bub": [
-    "b",
-    "Same settings",
-    "good"
-   ],
-   "m": [
-    "Two",
-    "Two",
-    "None"
-   ],
-   "src": "the same requests and settings",
-   "d": "A model can have its own special options. For a fair comparison, send the same simple request to each one.",
-   "dsrc": [
-    "the same requests and settings"
-   ],
-   "deep": [
-    {
-     "h": "Same requests, same skills",
-     "p": "For a fair comparison, give every model the same requests and the same skills. If anything else changes, you cannot tell whether the model or the change made the difference."
-    },
-    {
-     "h": "Same settings too",
-     "p": "A model can have special options, such as a thinking mode. For a fair comparison, send the same simple request to each one. Model names also change often, so pick current ones from the provider's list and do not trust an old article."
-    },
-    {
-     "h": "Run it more than once",
-     "p": "One run is a clue, not a proof. Run the comparison again with no change. If a yes turns into a NO, you have learned how much to trust a single run."
-    }
-   ]
-  },
-  {
-   "t": "Score with plain code",
-   "p": "Not with a model.",
-   "on": [
-    "a",
-    "s"
-   ],
-   "ed": [
-    "e3"
-   ],
-   "pk": [
-    "a",
-    "s"
-   ],
-   "bub": [
-    "s",
-    "Did it load the skill?",
-    "good"
-   ],
-   "m": [
-    "Two",
-    "Two",
-    "Some"
-   ],
-   "src": "score with plain code",
-   "d": "Did it load the right skill? Did it run the script? Is the right number in the answer? Plain code can check all three.",
-   "dsrc": [
-    "score with plain code"
-   ],
-   "deep": [
-    {
-     "h": "Why plain code does the scoring",
-     "p": "If a model scores the answers, the scorer can vary too, and you are measuring two things at once. Plain code is exact. It asks questions that have a yes or no answer.",
-     "li": [
-      "Did it load the right skill?",
-      "Did it run the script when it should?",
-      "Is the right number in the answer?"
-     ]
-    },
-    {
-     "h": "Two parts of a comparison",
-     "li": [
-      "Part 1, choosing: for each request, which skill does each model pick?",
-      "Part 2, doing: run the agent on a task, then check three things: the skill, the script and the answer."
-     ],
-     "after": "Use a small set of tasks that covers different cases: an expense report, a meeting summary, and a question that needs no skill."
-    },
-    {
-     "h": "Read the table",
-     "p": "For each model and each task you get three marks: skill, script, answer. Each is yes or NO. A NO is where to look. Read part 1 first to see who chooses well, then part 2 to see who follows well."
-    }
-   ]
-  },
-  {
-   "t": "Models differ",
-   "p": "Choosing, following, tools.",
-   "on": [
-    "b",
-    "s"
-   ],
-   "ed": [
-    "e4"
-   ],
-   "pk": [
-    "b",
-    "s"
-   ],
-   "bub": [
-    "s",
-    "Different choices",
-    ""
-   ],
-   "m": [
-    "Two",
-    "Two",
-    "Some"
-   ],
-   "src": "A skill is only text, and models differ in three places",
-   "d": "Models differ in choosing a skill, following its steps, and calling the tools correctly.",
-   "dsrc": [
-    "A skill is only text, and models differ in three places"
-   ],
-   "deep": [
-    {
-     "h": "Three places models differ",
-     "li": [
-      "Choosing: does the model pick your skill from the short description? Different models make different choices for the same request.",
-      "Following: after loading the skill, does it follow the steps, use the format and respect the gotchas?",
-      "Using tools: does it call the load, read and run tools correctly, with the right arguments? Some models are better at this than others."
-     ]
-    },
-    {
-     "h": "Agents differ too",
-     "p": "The same difference exists between agents. Every agent that reads skills handles the name, the description and the body, but they may not support the same optional fields, look in the same folders, or ask for the same approvals. So test the skills you care about in each agent and model you plan to support."
-    },
-    {
-     "h": "Reading a NO",
-     "p": "A NO has three possible causes. The description may not trigger (choosing). The body may not be followed (following). The model may use the tools badly (tools). Look at the full run for that task to see which one it is."
-    }
-   ]
-  },
-  {
-   "t": "Decide",
-   "p": "Fix the skill, or pick another model.",
-   "on": [
-    "s",
-    "d"
-   ],
-   "ed": [
-    "e5"
-   ],
-   "pk": [
-    "s",
-    "d"
-   ],
-   "bub": [
-    "d",
-    "Now you know",
-    "good"
-   ],
-   "m": [
-    "Two",
-    "Two",
-    "Known"
-   ],
-   "src": "you can make the skill clearer, or accept that this model does not fit the job",
-   "d": "You can make the skill clearer, or accept that a model is not a good fit for this job.",
-   "dsrc": [
-    "you can make the skill clearer, or accept that this model does not fit the job"
-   ],
-   "deep": [
-    {
-     "h": "Two choices",
-     "li": [
-      "Make the skill clearer, for example with a better description.",
-      "Accept that this model is not a good fit for this job."
-     ],
-     "after": "Either way, you now know, instead of finding out from a user."
-    },
-    {
-     "h": "What to change first",
-     "p": "Start with the cheapest change. A better description costs a few words and often fixes choosing. Then look at the body. Only after that blame the model."
-    },
-    {
-     "h": "Keep the results",
-     "p": "Save each comparison to a file. After you change the skill, run the same comparison again and put the two files side by side. Then you can see if the change helped, instead of trusting a feeling."
-    }
-   ]
-  }
- ],
- "Q": [
-  {
-   "q": "Why can one skill work on one model and fail on another?",
-   "o": [
-    "A skill is only text, and models read it differently",
-    "Skills expire",
-    "The folder is different"
-   ],
-   "ok": 0,
-   "why": "Each model chooses, follows and uses tools a little differently."
-  },
-  {
-   "q": "How should a comparison be scored?",
-   "o": [
-    "By another model",
-    "By plain code",
-    "By feeling"
-   ],
-   "ok": 1,
-   "why": "Score with plain code, not with a model."
-  },
-  {
-   "q": "Is one run enough?",
-   "o": [
-    "Yes",
-    "No, one run is a clue, not a proof",
-    "Only for strong models"
-   ],
-   "ok": 1,
-   "why": "Run it more than once."
-  }
- ],
- "terms": [
-  {
-   "w": "Choosing",
-   "d": "Whether the model picks your skill from the short description. Different models choose differently.",
-   "src": "choosing the skill"
-  },
-  {
-   "w": "Following",
-   "d": "Whether the model, after loading the skill, follows the steps, uses the format and respects the gotchas.",
-   "src": "following its instructions"
-  },
-  {
-   "w": "Using tools",
-   "d": "Whether the model calls the load, read and run tools correctly, with the right arguments.",
-   "src": "using tools such as running a script"
-  },
-  {
-   "w": "Fair comparison",
-   "d": "The same requests, the same skills and the same settings for every model, run more than once.",
-   "src": "Compare them with the same requests and settings"
-  },
-  {
-   "w": "Plain-code scoring",
-   "d": "Scoring with exact code, not with a model: right skill loaded, script run, right number in the answer.",
-   "src": "score with plain code"
-  }
- ]
 }

@@ -1,0 +1,21 @@
+{
+ "code": [
+  {
+   "match": "Which files",
+   "content": "",
+   "tool_calls": [
+    {
+     "name": "list_files",
+     "arguments": {
+      "path": "."
+     }
+    }
+   ]
+  },
+  {
+   "match": "app.py, notes.md",
+   "content": "The folder has app.py and notes.md."
+  }
+ ],
+ "break": []
+}

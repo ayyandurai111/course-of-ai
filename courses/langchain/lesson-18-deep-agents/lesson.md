@@ -4,7 +4,7 @@ Goal: hand a big, multi-step job to a deep agent that plans, delegates and write
 
 Format: question-led
 
-Teacher note: About 12 minutes. One question per message, then stop. The learner writes the code; never create or edit their files. Never show a solution before the learner has felt the problem. Wrong answer: one hint and a different question; wrong again: give the answer kindly. If they say "just tell me", tell them. Setup, if needed: `pip install deepagents`. No API key is needed: a fake chat model stands in for a real one and its replies are scripted.
+Teacher note: About 12 minutes. One question per message, then stop. End it with the ONE understanding question and WAIT for the learner's own answer. The learner writes the code; never create or edit their files. The first guess is optional ('not sure' is fine). After that, teach before you ask. Stuck or 'I don't know': explain, then ask something smaller; after one retry give the answer and why. If they say "just tell me", tell them. Setup: the free NVIDIA key and packages from the Introduction lesson (`pip install langchain langchain-openai deepagents`, `NVIDIA_API_KEY` set). Never ask for the key.
 
 ## Problem
 Teacher note: PROBLEM. Tell the story, show the plain Python, ask them to guess what you ask below. Do not name the solution.
@@ -24,12 +24,16 @@ It prints:
 forgotten: ['boot rules', 'shipping options']
 ```
 
-**Your guess:** What would help an agent finish a long job?
+**Your guess:** What would help an agent finish a long job? A) One longer prompt with every detail B) A to-do list, a place to save notes and helpers C) Not sure
 
 ## Concept
-Teacher note: Ask this one question after linking the concept to their guess. CONCEPT first, briefly. Question: "Compared with a plain create_agent agent, what does create_deep_agent add by default?" Options: A) A graphical interface for chatting with the agent in a browser. B) Free access to larger models without any API key. C) A to-do planning tool, virtual file tools, and the ability to use subagents. D) A built-in database that indexes all of your documents. Right: C. Hint: think about what you use for a long job: a list, a notebook, helpers.
+Teacher note: CONCEPT first: teach the text below, link it to their guess, then ask one question. Question: "Compared with a plain create_agent agent, what does create_deep_agent add by default?" Options: A) A chat window in a browser. B) Free larger models without any API key. C) A to-do planning tool, virtual file tools and subagents. Right: C. Hint: think about what you use for a long job: a list, a notebook, helpers.
 
-Deep Agents is a separate package on top of LangChain. `create_deep_agent` adds a to-do planning tool, virtual file tools and subagents. The files live in the agent's state, not on your disk. Use it for long jobs, not quick questions.
+A **deep agent** is an agent built for long jobs. **Deep Agents** is a separate package on top of LangChain (`pip install deepagents`). Its function `create_deep_agent` adds a to-do planning tool, virtual file tools and subagents.
+
+    job -> write_todos -> work -> write_file /report.md -> answer
+
+Example: the agent saves its report as `/report.md`. That file lives in the agent's state, under `result["files"]`, not on your disk. Use it for long jobs, not quick questions.
 
 ### More detail (only if the learner asks)
 
@@ -75,84 +79,41 @@ It needs Python 3.11 or newer (`pip install deepagents`) and is before version 1
 In the project, the main agent hands lookups to a researcher subagent. The researcher is the only one with the document-search tool. Experiments: give it a very small job. Is that worth the extra calls? Remove the instruction to delegate: does the report keep its source file names?
 
 ## Code
-Teacher note: Show the code. Ask: "Which tools will be called, and in what order?" Stop. Then they run it.
+Teacher note: Show the code. Ask: "Where will /report.md be: on your disk or in the result?" Stop. Then they run it.
 
 ```python
-from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
-from langchain.messages import AIMessage
+import os
+from langchain_openai import ChatOpenAI
 from deepagents import create_deep_agent
 
-class FakeModel(GenericFakeChatModel):      # stand-in model: no API key
-    def bind_tools(self, tools, **kwargs):  # its replies are scripted below
-        return self
-
-def call(name, args, id):
-    return AIMessage("", tool_calls=[{"name": name, "args": args, "id": id}])
-
-model = FakeModel(messages=iter([
-    call("write_todos", {"todos": [{"content": "write report", "status": "in_progress"}]}, "1"),
-    call("write_file", {"file_path": "/report.md", "content": "Tents: 60 days."}, "2"),
-    AIMessage("The report is in /report.md.")]))
+model = ChatOpenAI(
+    base_url="https://integrate.api.nvidia.com/v1",
+    api_key=os.environ["NVIDIA_API_KEY"],
+    model=os.environ.get("NVIDIA_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b"),
+    extra_body={"chat_template_kwargs": {"enable_thinking": False}},
+    temperature=0)
 agent = create_deep_agent(model=model)
-result = agent.invoke({"messages": [{"role": "user", "content": "Write the report."}]})
+task = "Plan with write_todos, then save 'Tents: 60 days.' to /report.md."
+result = agent.invoke({"messages": [{"role": "user", "content": task}]})
 
 print([c["name"] for m in result["messages"] if m.type == "ai" for c in m.tool_calls])
 print(list(result["files"]))
+print(os.path.exists("report.md"))
 ```
 
-Expected:
+How to read it:
+
+- `create_deep_agent` takes a model, like `create_agent`.
+- The to-do and file tools are built in, so none are passed.
+- The first print lists the tools the model asked for.
+- `result["files"]` is the virtual file system.
+
+One example run (your wording may differ):
 
 ```text
 ['write_todos', 'write_file']
 ['/report.md']
-```
-
-## Break
-Teacher note: The learner writes 1 to 3 lines that fix it. Hint if stuck: the files are part of the result. Do not show the answer below until they have tried twice.
-
-The agent says the report is written. Your program looks for it on disk and finds nothing.
-
-```python
-from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
-from langchain.messages import AIMessage
-from deepagents import create_deep_agent
-
-class FakeModel(GenericFakeChatModel):      # stand-in model: no API key
-    def bind_tools(self, tools, **kwargs):  # its replies are scripted below
-        return self
-
-def call(name, args, id):
-    return AIMessage("", tool_calls=[{"name": name, "args": args, "id": id}])
-
-model = FakeModel(messages=iter([
-    call("write_todos", {"todos": [{"content": "write report", "status": "in_progress"}]}, "1"),
-    call("write_file", {"file_path": "/report.md", "content": "Tents: 60 days."}, "2"),
-    AIMessage("The report is in /report.md.")]))
-agent = create_deep_agent(model=model)
-result = agent.invoke({"messages": [{"role": "user", "content": "Write the report."}]})
-
-try:
-    print(open("report.md").read())
-except FileNotFoundError:
-    print("no report.md on disk")
-```
-
-It prints:
-
-```text
-no report.md on disk
-```
-
-Answer (for the teacher):
-
-```python
-print(result["files"]["/report.md"]["content"])
-```
-
-With the fix it prints:
-
-```text
-Tents: 60 days.
+False
 ```
 
 ## Wrap

@@ -2,14 +2,14 @@
 
 Goal: Show the agent's answer while it is written, and put split-up tool calls back together.
 
-Teacher note (flow: five stages): The learner does the thinking; aim for about 12 minutes. One stage per message and ONE question, then STOP. Never show a solution before the learner has felt the problem. Wrong answer: one hint and a different question; wrong again: give the answer kindly. 'Just tell me': tell them. The learner writes every fix; never create or edit their files.
+Teacher note (flow: five stages): The learner does the thinking; aim for about 12 minutes. One stage per message and ONE question, then STOP. The first guess is optional ('not sure' is fine). After that, teach before you ask. Stuck or 'I don't know': explain, then ask something smaller; after one retry give the answer and why. 'Just tell me': tell them. Never create or edit their files.
 
 ## Problem
 
 A person asks an agent a question and the screen stays empty. After 10 seconds they wonder if it crashed. After 25 seconds they press refresh, and the work is lost. The agent was fine. It was only quiet.
 
-Teacher note (question): What would you change so the person does not give up?
-Teacher note (hint): The full answer takes the same time. What could they see before it is finished?
+Teacher note (question): The screen stays empty for a long time. What would make you wait calmly? A) See the answer appear bit by bit B) A bigger screen C) Not sure
+Teacher note (hint): Do not hint or retry. Any choice, or 'not sure', is fine: go on to the idea.
 Teacher note (answer): Show the answer piece by piece as it arrives.
 
 ## Concept
@@ -21,81 +21,76 @@ The full answer takes the same time. But the first word comes after a second, no
 ### Go deeper (only if the learner asks)
 Stream when a person is watching. Do not stream helper agents, background workers or evaluation runs, because nobody reads that output and it only makes the logs messy.
 
+**What arrives.** Each chunk holds a small `delta`: a piece of text, or a piece of a tool call. Some chunks are empty, so check before reading.
+
+**Never run a tool call early.** Half of the arguments is not valid JSON. Collect all pieces, then parse and check them.
+
+**Several tool calls** can arrive mixed. Keep them apart by the `index` of each piece. The sample assumes a single call.
+
+**When the stream breaks.** The connection can drop in the middle. Mark the answer as incomplete, and do not save it as finished.
+
+**Cancel.** Let the person stop a long answer. It saves time and can save cost.
+
 Teacher note (question): What does streaming change? A) The total time gets much shorter B) The model becomes smarter C) Tool calls are no longer needed D) The person sees progress sooner
 Teacher note (hint): The work is the same. Then ask instead: "Does printing word by word make the model write faster?"
 Teacher note (answer): D. Progress is visible sooner.
 
 ## Code
 
-The list stands for chunks arriving from a model.
+Real streaming from the NVIDIA API: first text, then a tool call that arrives in pieces.
+
+Setup is the same as in "What Is a Harness?": `pip install openai` and your key in `NVIDIA_API_KEY`.
 
 ```python
-chunks = ["The folder ", "has three ", "Python files."]
+import json, os
+from openai import OpenAI
 
-answer = ""
-for piece in chunks:
-    answer += piece
-    print("screen:", answer)
+client = OpenAI(base_url="https://integrate.api.nvidia.com/v1",
+                api_key=os.environ["NVIDIA_API_KEY"])
+MODEL = os.environ.get("NVIDIA_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b")
+
+def tool(name, description, *inputs):
+    return {"type": "function", "function": {
+        "name": name, "description": description,
+        "parameters": {"type": "object", "required": list(inputs),
+                       "properties": {i: {"type": "string"} for i in inputs}}}}
+
+tools = [tool("list_files", "List files in a folder.", "path")]
+
+def stream(prompt, **extra):
+    return client.chat.completions.create(
+        model=MODEL, messages=[{"role": "user", "content": prompt}],
+        stream=True, max_tokens=1000,
+        extra_body={"chat_template_kwargs": {"enable_thinking": False}}, **extra)
+
+for chunk in stream("Say what a harness is, in two sentences."):
+    if chunk.choices and chunk.choices[0].delta.content:
+        print(chunk.choices[0].delta.content, end="", flush=True)
+
+name, args = "", ""
+for chunk in stream("List the files in the folder '.' with the tool.", tools=tools):
+    for part in (chunk.choices and chunk.choices[0].delta.tool_calls) or []:
+        name += part.function.name or ""
+        args += part.function.arguments or ""        # collect, do not run yet
+print("\nrun", name, json.loads(args or "{}"))
 ```
 
-Teacher note (expected output): show this only AFTER the learner predicted and ran it.
+How to read it:
+
+- `stream=True` makes the reply arrive in small chunks.
+- The first loop prints each piece of text as soon as it arrives.
+- The second loop joins the pieces of the tool name and arguments.
+- `json.loads` reads the arguments only after the last piece.
+
+Teacher note (expected output): show this only AFTER the learner predicted and ran it. This is one example run: a real model words things differently and may choose differently, so compare the shape, not the words. If it differs, ask why.
 ```text
-screen: The folder 
-screen: The folder has three 
-screen: The folder has three Python files.
-```
-
-Teacher note (question): How many lines are printed, and what does the first one say?
-Teacher note (hint): The print is inside the loop.
-Teacher note (answer): Three lines; the first is "screen: The folder ".
-
-## Break
-
-Second problem: tool calls also arrive in pieces. The arguments come a few characters at a time, and this code runs the tool on the first fragment.
-
-You must not run the tool until all the pieces are here, so the code collects them first.
-
-```python
-import json
-
-chunks = ['{"pa', 'th": ', '"."}']
-
-args = ""
-for piece in chunks:
-    args += piece
-    try:
-        print("run list_files", json.loads(args))
-        break
-    except ValueError:
-        print("crash: bad JSON:", args)
-        break
-```
-
-Output of the broken code:
-
-```text
-crash: bad JSON: {"pa
-```
-
-Teacher note (question): Change 1 to 3 lines so the tool runs only when all pieces are here.
-Teacher note (hint): When is the JSON complete: inside the loop, or after it?
-Teacher note (answer): Only collect inside the loop; parse and run after the loop.
-
-Teacher note (fix): private. The learner writes it; one way that works:
-```fix
--    try:
--        print("run list_files", json.loads(args))
--        break
--    except ValueError:
--        print("crash: bad JSON:", args)
--        break
-+print("run list_files", json.loads(args))
-```
-
-Teacher note (output after the fix):
-```text
+A harness is the code around a model. It lets the model act safely.
 run list_files {'path': '.'}
 ```
+
+Teacher note (question): Why is `json.loads` outside the second loop?
+Teacher note (hint): What does `args` hold halfway through?
+Teacher note (answer): Only after the loop are all the pieces there.
 
 ## Wrap
 

@@ -1,0 +1,21 @@
+{
+ "code": [
+  {
+   "match": "todo note",
+   "content": "",
+   "tool_calls": [
+    {
+     "name": "read_note",
+     "arguments": {
+      "name": "todo"
+     }
+    }
+   ]
+  },
+  {
+   "match": "buy tent pegs",
+   "content": "Your todo note says: buy tent pegs."
+  }
+ ],
+ "break": []
+}

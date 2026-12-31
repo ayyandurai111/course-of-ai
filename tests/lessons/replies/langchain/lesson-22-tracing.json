@@ -1,0 +1,21 @@
+{
+ "code": [
+  {
+   "match": "order A17",
+   "content": "",
+   "tool_calls": [
+    {
+     "name": "order_status",
+     "arguments": {
+      "order_id": "A17"
+     }
+    }
+   ]
+  },
+  {
+   "match": "shipped",
+   "content": "It is shipped."
+  }
+ ],
+ "break": []
+}

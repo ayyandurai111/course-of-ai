@@ -12,12 +12,12 @@ Ravi (made up) is an office coordinator. Every Monday he writes a status email f
 
 - **Who it is for.** Office professionals who do not write code. You need no technical skill.
 - **What you will do.** You will learn to ask AI clearly, check what it gives back, and build a work kit you use every week.
+- **Course path.** The lessons start with how an answer is made and what AI knows, then clear prompts and step-by-step improvement, then checking, safe use, projects, skills, shareable output, tools and research.
 - **How a lesson runs.** Each lesson has three steps: the idea, a demo with your turn, and a check of your work. You do the work and the AI teacher gives feedback.
 - **Your work kit.** Each lesson ends with something to keep. By the end you hold prompts and checklists that you use at work.
 
 **More detail**
 
-- **Course path.** The lessons start with how an answer is made and what AI knows, then clear prompts and step-by-step improvement, then checking, safe use, projects, skills, shareable output, tools and research.
 - **Three steps.** Step 1 is the idea. Step 2 is a demo of a weak and a strong prompt, then your turn. Step 3 checks your work against a short checklist.
 - **One question first.** Before each practice the AI teacher asks you one question about the idea. If you pick a wrong answer, you get a hint first.
 - **Feedback.** After you paste your work, the AI teacher names one strength, one fix and one retry. Then it asks a few check questions.

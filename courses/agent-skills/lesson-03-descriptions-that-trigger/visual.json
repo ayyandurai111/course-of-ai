@@ -1,385 +1,313 @@
 {
- "t": "How a description triggers a skill",
- "sub": "The model decides from the description alone.",
- "min": 12,
- "learn": [
-  "Why the description decides",
-  "What makes a description good",
-  "Why some test requests should pick nothing"
- ],
- "ml": [
-  "Entries",
-  "Loaded",
-  "Score"
- ],
- "N": {
-  "r": [
-   70,
-   160,
-   "q",
-   "Request",
-   "yel"
+  "t": "How a description triggers a skill",
+  "sub": "The model decides from the description alone.",
+  "min": 12,
+  "learn": [
+    "Why the description decides",
+    "What makes a description good",
+    "Why some test requests should pick nothing"
   ],
-  "c": [
-   210,
-   50,
-   "d",
-   "Catalog",
-   "pur"
-  ],
-  "m": [
-   210,
-   160,
-   "m",
-   "Model",
-   "blue"
-  ],
-  "s": [
-   350,
-   70,
-   "g",
-   "Skill",
-   "org"
-  ],
-  "n": [
-   350,
-   250,
-   "cross",
-   "No skill",
-   "acc2"
-  ]
- },
- "E": {
-  "e1": [
-   "r",
-   "m"
-  ],
-  "e2": [
-   "c",
-   "m"
-  ],
-  "e3": [
-   "m",
-   "s"
-  ],
-  "e4": [
-   "m",
-   "n"
-  ]
- },
- "S": [
-  {
-   "t": "A request arrives",
-   "p": "Which skill should load?",
-   "on": [
-    "r",
-    "m"
-   ],
-   "ed": [
-    "e1"
-   ],
-   "pk": [
-    "r",
-    "m"
-   ],
-   "bub": [
-    "m",
-    "A request comes in",
-    ""
-   ],
-   "m": [
-    "None",
-    "None",
-    "None"
-   ],
-   "src": "Turn these commits into a changelog.",
-   "d": "A user asks for a changelog. The skill for release notes is installed, but will the agent use it?",
-   "dsrc": [
-    "Turn these commits into a changelog."
-   ],
-   "deep": [
-    {
-     "h": "A good skill that was never opened",
-     "p": "A team writes a skill for release notes. The instructions inside are excellent. But the description says only: 'Helps with documents.' A user asks, 'Turn these commits into a changelog.' The agent does not load the skill. It writes an ordinary changelog with its own habits, and nobody knows why the skill was ignored."
-    },
-    {
-     "h": "Two ways it can go wrong",
-     "li": [
-      "Missed: the skill should have loaded, and did not.",
-      "Wrong pick: a skill loaded for a job it cannot do.",
-      "Both come from the same place: the description."
-     ]
-    }
-   ]
-  },
-  {
-   "t": "Only names and descriptions",
-   "p": "Not your instructions.",
-   "on": [
-    "c",
-    "m"
-   ],
-   "ed": [
-    "e2"
-   ],
-   "pk": [
-    "c",
-    "m"
-   ],
-   "bub": [
-    "m",
-    "Reads short entries",
-    ""
-   ],
-   "m": [
-    "Few",
-    "None",
-    "None"
-   ],
-   "src": "At the start the model sees only the name and description of each skill.",
-   "d": "At the start, the model does not see your instructions. It sees only the name and the description of each skill.",
-   "dsrc": [
-    "At the start the model sees only the name and description of each skill."
-   ],
-   "deep": [
-    {
-     "h": "How the model decides",
-     "li": [
-      "A request arrives.",
-      "The model compares it with each short entry.",
-      "It decides whether to load a skill.",
-      "If yes, it decides which one."
-     ],
-     "ordered": true
-    },
-    {
-     "h": "Why the description is the only evidence",
-     "p": "The model cannot judge instructions it has not read. So the description is the only evidence it has about what a skill can do. If the description is vague, the model has nothing to go on, however good the instructions are."
-    },
-    {
-     "h": "The catalog",
-     "p": "The list of short entries is a catalog. A program that builds it reads every skill, skips the ones that have errors, and writes one short entry for each of the others. That is what the model sees at the start."
-    }
-   ]
-  },
-  {
-   "t": "A good match",
-   "p": "The description says what and when.",
-   "on": [
-    "m",
-    "s"
-   ],
-   "ed": [
-    "e3"
-   ],
-   "pk": [
-    "m",
-    "s"
-   ],
-   "bub": [
-    "s",
+  "ml": [
+    "Entries",
     "Loaded",
-    "good"
-   ],
-   "m": [
-    "Few",
-    "One",
-    "None"
-   ],
-   "src": "with the words users really say",
-   "d": "When the description says what the skill does, when to use it, and uses the words a user would say, the skill is loaded.",
-   "dsrc": [
-    "with the words users really say"
-   ],
-   "deep": [
+    "Score"
+  ],
+  "N": {
+    "r": [
+      70,
+      160,
+      "q",
+      "Request",
+      "yel"
+    ],
+    "c": [
+      210,
+      50,
+      "d",
+      "Catalog",
+      "pur"
+    ],
+    "m": [
+      210,
+      160,
+      "m",
+      "Model",
+      "blue"
+    ],
+    "s": [
+      350,
+      70,
+      "g",
+      "Skill",
+      "org"
+    ],
+    "n": [
+      350,
+      250,
+      "cross",
+      "No skill",
+      "acc2"
+    ]
+  },
+  "E": {
+    "e1": [
+      "r",
+      "m"
+    ],
+    "e2": [
+      "c",
+      "m"
+    ],
+    "e3": [
+      "m",
+      "s"
+    ]
+  },
+  "S": [
     {
-     "h": "Four parts of a good description",
-     "li": [
-      "What it does. Say the job in plain words.",
-      "When to use it. Say the situations.",
-      "The words users really say. Put them in.",
-      "A clear edge. Not too broad, not too narrow."
-     ]
+      "t": "A request arrives",
+      "p": "Which skill should load?",
+      "on": [
+        "r",
+        "m"
+      ],
+      "ed": [
+        "e1"
+      ],
+      "pk": [
+        "r",
+        "m"
+      ],
+      "bub": [
+        "m",
+        "A request comes in",
+        ""
+      ],
+      "m": [
+        "None",
+        "None",
+        "None"
+      ],
+      "src": "Turn these commits into a changelog.",
+      "d": "A user asks for a changelog. The skill for release notes is installed, but will the agent use it?",
+      "dsrc": [
+        "Turn these commits into a changelog."
+      ],
+      "deep": [
+        {
+          "h": "A good skill that was never opened",
+          "p": "A team writes a skill for release notes. The instructions inside are excellent. But the description says only: 'Helps with documents.' A user asks, 'Turn these commits into a changelog.' The agent does not load the skill. It writes an ordinary changelog with its own habits, and nobody knows why the skill was ignored."
+        },
+        {
+          "h": "Two ways it can go wrong",
+          "li": [
+            "Missed: the skill should have loaded, and did not.",
+            "Wrong pick: a skill loaded for a job it cannot do.",
+            "Both come from the same place: the description."
+          ]
+        }
+      ]
     },
     {
-     "h": "A weak and a strong description",
-     "li": [
-      "Weak: 'Helps with documents.'",
-      "Strong: 'Writes release notes from git commits or a list of changes. Use when the user wants release notes, a changelog, or a summary of what changed.'",
-      "The strong one says what, says when, and names the words a user would type."
-     ]
+      "t": "Only names and descriptions",
+      "p": "Not your instructions.",
+      "on": [
+        "c",
+        "m"
+      ],
+      "ed": [
+        "e2"
+      ],
+      "pk": [
+        "c",
+        "m"
+      ],
+      "bub": [
+        "m",
+        "Reads short entries",
+        ""
+      ],
+      "m": [
+        "Few",
+        "None",
+        "None"
+      ],
+      "src": "At the start the model sees only the name and description of each skill.",
+      "d": "At the start, the model does not see your instructions. It sees only the name and the description of each skill.",
+      "dsrc": [
+        "At the start the model sees only the name and description of each skill."
+      ],
+      "deep": [
+        {
+          "h": "How the model decides",
+          "li": [
+            "A request arrives.",
+            "The model compares it with each short entry.",
+            "It decides whether to load a skill.",
+            "If yes, it decides which one."
+          ],
+          "ordered": true
+        },
+        {
+          "h": "Why the description is the only evidence",
+          "p": "The model cannot judge instructions it has not read. So the description is the only evidence it has about what a skill can do. If the description is vague, the model has nothing to go on, however good the instructions are."
+        },
+        {
+          "h": "The catalog",
+          "p": "The list of short entries is a catalog. A program that builds it reads every skill, skips the ones that have errors, and writes one short entry for each of the others. That is what the model sees at the start."
+        }
+      ]
     },
     {
-     "h": "Use the words users really say",
-     "p": "Users say 'changelog', 'notes for customers', 'what changed'. If your description uses only your own words, the match is weaker. Look at real requests, collect the phrases people use, and put those phrases in."
+      "t": "A good match",
+      "p": "The description says what and when.",
+      "on": [
+        "m",
+        "s"
+      ],
+      "ed": [
+        "e3"
+      ],
+      "pk": [
+        "m",
+        "s"
+      ],
+      "bub": [
+        "s",
+        "Loaded",
+        "good"
+      ],
+      "m": [
+        "Few",
+        "One",
+        "None"
+      ],
+      "src": "with the words users really say",
+      "d": "When the description says what the skill does, when to use it, and uses the words a user would say, the skill is loaded.",
+      "dsrc": [
+        "with the words users really say"
+      ],
+      "deep": [
+        {
+          "h": "Four parts of a good description",
+          "li": [
+            "What it does. Say the job in plain words.",
+            "When to use it. Say the situations.",
+            "The words users really say. Put them in.",
+            "A clear edge. Not too broad, not too narrow."
+          ]
+        },
+        {
+          "h": "A weak and a strong description",
+          "li": [
+            "Weak: 'Helps with documents.'",
+            "Strong: 'Writes release notes from git commits or a list of changes. Use when the user wants release notes, a changelog, or a summary of what changed.'",
+            "The strong one says what, says when, and names the words a user would type."
+          ]
+        },
+        {
+          "h": "Use the words users really say",
+          "p": "Users say 'changelog', 'notes for customers', 'what changed'. If your description uses only your own words, the match is weaker. Look at real requests, collect the phrases people use, and put those phrases in."
+        },
+        {
+          "h": "Draw a clear edge",
+          "p": "Too broad, and the skill loads for jobs it cannot do. Too narrow, and it is skipped when it should help. Two skills with overlapping descriptions fight each other. One way to draw an edge is to say what the skill is for, and to name the nearby job it does not cover."
+        }
+      ]
     },
     {
-     "h": "Draw a clear edge",
-     "p": "Too broad, and the skill loads for jobs it cannot do. Too narrow, and it is skipped when it should help. Two skills with overlapping descriptions fight each other. One way to draw an edge is to say what the skill is for, and to name the nearby job it does not cover."
+      "t": "Test it",
+      "p": "Count the right picks.",
+      "on": [
+        "m"
+      ],
+      "ed": [],
+      "pk": [
+        "m",
+        "m"
+      ],
+      "bub": [
+        "m",
+        "Count the right picks",
+        "good"
+      ],
+      "m": [
+        "Few",
+        "Some",
+        "Right"
+      ],
+      "src": "You test a description with real requests.",
+      "d": "You test a description with real requests, including some that should pick no skill. A model can choose differently each time, so one test is a clue, not a proof.",
+      "dsrc": [
+        "You test a description with real requests."
+      ],
+      "deep": [
+        {
+          "h": "The test itself",
+          "li": [
+            "Show the model only the catalog and one request.",
+            "Ask which skill it would load, or none.",
+            "Compare the answer with the one you expected.",
+            "Count how often it is right."
+          ],
+          "ordered": true
+        },
+        {
+          "h": "Read the misses",
+          "p": "A line that starts with MISS shows what the model picked instead. That tells you which description is taking requests that belong to another skill, and which words are missing from the right one."
+        },
+        {
+          "h": "One run is a clue, not a proof",
+          "p": "A model can choose differently each time. Run the test twice with no change. If the score differs, you have learned something important: do not trust a single run. Test more than once before you decide a description is good.",
+          "src": [
+            "one test is a clue, not a proof."
+          ]
+        }
+      ]
     }
-   ]
-  },
-  {
-   "t": "No match",
-   "p": "A vague description.",
-   "on": [
-    "m",
-    "n"
-   ],
-   "ed": [
-    "e4"
-   ],
-   "pk": [
-    "m",
-    "n"
-   ],
-   "bub": [
-    "n",
-    "Ignored",
-    "bad"
-   ],
-   "m": [
-    "Few",
-    "None",
-    "None"
-   ],
-   "src": "A description can also be too broad.",
-   "d": "A description that is too broad or too vague can make the agent load the wrong skill, or skip the right one.",
-   "dsrc": [
-    "A description can also be too broad."
-   ],
-   "deep": [
+  ],
+  "Q": [
     {
-     "h": "Three vague shapes",
-     "li": [
-      "Too vague ('Helps with things'): it matches everything and nothing, so the model guesses.",
-      "Too broad: the skill is picked for jobs it cannot do, and the result is wrong.",
-      "Too narrow: it is skipped when it should help, and the user never learns it existed."
-     ]
+      "q": "What decides if the agent loads your skill?",
+      "o": [
+        "The description",
+        "The body",
+        "The folder size"
+      ],
+      "ok": 0,
+      "why": "The description is the only thing that decides if your skill is used."
     },
     {
-     "h": "Two skills that fight",
-     "p": "If two skills have almost the same description, the model may pick either one, and may pick a different one next time. The fix is to give each a clear edge, and to test the pair together, not one by one."
+      "q": "Which description is best?",
+      "o": [
+        "Helps with documents.",
+        "Writes release notes from git commits. Use when the user wants a changelog.",
+        "A very useful skill."
+      ],
+      "ok": 1,
+      "why": "It says what it does, when to use it, and uses words a user would say."
     },
     {
-     "h": "How to fix a miss",
-     "li": [
-      "Read the request that was missed.",
-      "Find the words in it that the description does not contain.",
-      "Add those words, or narrow the edge.",
-      "Run the same test again and compare."
-     ],
-     "ordered": true
-    },
-    {
-     "h": "A rewrite of a weak skill",
-     "p": "A weak example skill is named helper, and its description is vague. Rewrite it so that it says exactly what the skill does and when to use it, then run the same test again. If the wrong picks go away, the description was the problem."
+      "q": "Why run the test more than once?",
+      "o": [
+        "A model can choose differently each time",
+        "The first run is free",
+        "Tests must be repeated by law"
+      ],
+      "ok": 0,
+      "why": "One test is a clue, not a proof."
     }
-   ]
-  },
-  {
-   "t": "Test it",
-   "p": "Count the right picks.",
-   "on": [
-    "m"
-   ],
-   "ed": [],
-   "pk": [
-    "m",
-    "m"
-   ],
-   "bub": [
-    "m",
-    "Count the right picks",
-    "good"
-   ],
-   "m": [
-    "Few",
-    "Some",
-    "Right"
-   ],
-   "src": "You test a description with real requests.",
-   "d": "You test a description with real requests, including some that should pick no skill. A model can choose differently each time, so one test is a clue, not a proof.",
-   "dsrc": [
-    "You test a description with real requests."
-   ],
-   "deep": [
+  ],
+  "terms": [
     {
-     "h": "The test itself",
-     "li": [
-      "Show the model only the catalog and one request.",
-      "Ask which skill it would load, or none.",
-      "Compare the answer with the one you expected.",
-      "Count how often it is right."
-     ],
-     "ordered": true
+      "w": "Description",
+      "d": "The short text that tells the model what a skill does and when to use it. It is the only thing that decides if the skill is used.",
+      "src": "The description decides if your skill is used."
     },
     {
-     "h": "Read the misses",
-     "p": "A line that starts with MISS shows what the model picked instead. That tells you which description is taking requests that belong to another skill, and which words are missing from the right one."
-    },
-    {
-     "h": "One run is a clue, not a proof",
-     "p": "A model can choose differently each time. Run the test twice with no change. If the score differs, you have learned something important: do not trust a single run. Test more than once before you decide a description is good.",
-     "src": [
-      "one test is a clue, not a proof."
-     ]
+      "w": "Catalog",
+      "d": "The short list of names and descriptions that the model sees at the start.",
+      "src": "the model sees only the name and description of each skill"
     }
-   ]
-  }
- ],
- "Q": [
-  {
-   "q": "What decides if the agent loads your skill?",
-   "o": [
-    "The description",
-    "The body",
-    "The folder size"
-   ],
-   "ok": 0,
-   "why": "The description is the only thing that decides if your skill is used."
-  },
-  {
-   "q": "Which description is best?",
-   "o": [
-    "Helps with documents.",
-    "Writes release notes from git commits. Use when the user wants a changelog.",
-    "A very useful skill."
-   ],
-   "ok": 1,
-   "why": "It says what it does, when to use it, and uses words a user would say."
-  },
-  {
-   "q": "Why run the test more than once?",
-   "o": [
-    "A model can choose differently each time",
-    "The first run is free",
-    "Tests must be repeated by law"
-   ],
-   "ok": 0,
-   "why": "One test is a clue, not a proof."
-  }
- ],
- "terms": [
-  {
-   "w": "Description",
-   "d": "The short text that tells the model what a skill does and when to use it. It is the only thing that decides if the skill is used.",
-   "src": "The description decides if your skill is used."
-  },
-  {
-   "w": "Catalog",
-   "d": "The short list of names and descriptions that the model sees at the start.",
-   "src": "the model sees only the name and description of each skill"
-  },
-  {
-   "w": "Trigger test",
-   "d": "Real requests, some that should load a skill and some that should not.",
-   "src": "So test requests that should not pick a skill too."
-  },
-  {
-   "w": "Clear edge",
-   "d": "A description that is not too broad and not too narrow, so it loads for the right jobs only.",
-   "src": "A description can also be too broad."
-  }
- ]
+  ]
 }

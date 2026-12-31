@@ -56,10 +56,6 @@
     "e3": [
       "k",
       "c"
-    ],
-    "e4": [
-      "c",
-      "t"
     ]
   },
   "S": [
@@ -241,46 +237,6 @@
         {
           "h": "Same shape at the end",
           "p": "It returns an object like a normal reply, so the rest of the loop does not change."
-        }
-      ]
-    },
-    {
-      "t": "Run it when whole",
-      "p": "Never run a tool on half its arguments.",
-      "on": [
-        "c",
-        "t"
-      ],
-      "ed": [
-        "e4"
-      ],
-      "pk": [
-        "c",
-        "t"
-      ],
-      "bub": [
-        "t",
-        "Complete arguments only",
-        "good"
-      ],
-      "m": [
-        "Flowing",
-        "Filling",
-        "Runs"
-      ],
-      "src": "You must not run the tool until all the pieces are here",
-      "d": "You must not run the tool until all the pieces are here. So the code collects them and builds the same kind of answer a normal call gives.",
-      "dsrc": [
-        "You must not run the tool until all the pieces are here"
-      ],
-      "deep": [
-        {
-          "h": "Why wait",
-          "p": "One fragment is not valid JSON on its own. Running the tool on it would be a bug. Print the raw pieces to see this."
-        },
-        {
-          "h": "Token counts",
-          "p": "Counts can come in a last chunk only if you ask with stream_options, and a provider may not support it. Otherwise the code guesses, about 4 characters per token, so budgets still work. Check the provider's documentation."
         }
       ]
     },

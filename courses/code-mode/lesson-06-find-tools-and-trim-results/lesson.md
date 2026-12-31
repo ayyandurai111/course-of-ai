@@ -5,73 +5,110 @@ Goal: Look tools up when needed, and keep big results small.
 Format: question-led
 
 ## Problem
-Teacher note: Tell it briefly. Question: "How would you send less?" Hint: how do you find one book in a library? Answer: any guess near looking things up is on track.
+Teacher note: Tell it briefly. Question: "How would you send less? A) send all 50 descriptions, but shorter each time B) let the model look up only the tools it needs C) Not sure". Hint: do not hint or retry. Answer: any choice is fine; B is the idea we build.
 
 An agent has 50 tools. A user asks about one order. In normal tool calling, all 50 descriptions are sent with every call, though the job needs very few.
 
 How would you send less?
 
 ## Concept
-Teacher note: Link to their guess. Question: "When is looking tools up a waste? A) with fifty tools B) with a few tools C) with long descriptions D) never". Hint: compare the extra step with what it saves. Second question if wrong: "What does search_tools give back? A) every manual B) a short list of matching tools C) the answer D) the source code" (B). Answer: B.
+Teacher note: Link to their guess. Question: "When is looking tools up a waste? A) with fifty tools B) with a few tools C) with long descriptions". Hint: compare the extra step with what it saves. Second question if wrong: "What does search_tools give back? A) every manual B) a short list of matching tools C) the answer" (B). Answer: B.
 
 In Code Mode the prompt can hold just the tool **names** and two helpers: `search_tools` and `describe_tool`. The program looks up what it needs.
 
-There is a price: at least one extra step. It pays when the list of tools is long.
+    names only -> search_tools("stock") -> ['get_stock'] -> describe_tool -> use it
+
+It is like a library: you look in the catalogue, then take one book. There is a price: at least one extra step. It pays when the list of tools is long.
+
+### Go deeper (only if the learner asks)
+**Why trim.** Every tool description in the prompt is paid for on every call. A long list also makes it harder for the model to pick the right one.
+
+**Levels of detail**
+1. Names only, always in the prompt.
+2. Search: find names that match a word.
+3. Describe: read the arguments and return shape of the chosen tool.
+
+**Good names make search work.** `get_stock` can be found by "stock"; `tool_17` cannot. Put the words people use in the description.
+
+**When search fails.** A search for "inventory" misses a tool that only says "stock". Return a helpful message when nothing matches, and let the model try another word. Larger systems search by meaning with embeddings.
+
+**Trim results too**
+- Return only the fields the task needs.
+- Limit the number of rows and say how many more exist.
+- In Code Mode, filter and add inside the program, and print the result only.
+- Never cut silently: a cut list that looks complete gives a wrong answer.
+
+**When not to bother.** With a handful of tools, put them all in the prompt. The extra search step costs more than it saves.
 
 ## Code
-Teacher note: Show the code, not the output. Question: "What will search_tools find for stock?" Then let them run it in a file they create themselves and say what they saw. Call next_stage only after they report the run. Hint: it looks in names and descriptions. Answer: only get_stock, and the names are far shorter than the full list.
+Teacher note: Show the code, not the output. Question: "Before any search, what does the model know about get_stock: its name, its description, or both?" Then let them run it in a file they create themselves and say what they saw. Call next_stage only after they report the run. Hint: read the system message. Answer: only its name; the description arrives when search_tools finds it.
 
-Here are 50 pretend tools.
+A real model sees 50 pretend tool names and one search tool. Here the model asks for the search as a tool call; in Code Mode its program would call the same function. To keep it short, the search also returns the descriptions, doing the job of `describe_tool`.
+
+Setup is the same as in "What Is a Harness?": `pip install openai` and your key in `NVIDIA_API_KEY`.
 
 ```python
+import json, os
+from openai import OpenAI
+
+client = OpenAI(base_url="https://integrate.api.nvidia.com/v1",
+                api_key=os.environ["NVIDIA_API_KEY"])
+MODEL = os.environ.get("NVIDIA_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b")
+
+def chat(messages, **extra):
+    reply = client.chat.completions.create(
+        model=MODEL, messages=messages, max_tokens=1000,
+        extra_body={"chat_template_kwargs": {"enable_thinking": False}}, **extra)
+    return reply.choices[0].message
+
 TOOLS = {f"tool_{i}": "Does one job for the shop." for i in range(48)}
 TOOLS["get_order"] = "Get one order by its id."
 TOOLS["get_stock"] = "How many units of a product are in stock."
 
 full = "\n".join(f"{name}: {text}" for name, text in TOOLS.items())
 names = " ".join(TOOLS)
+print("full list:", len(full), "names only:", len(names))
 
 def search_tools(word):
     return [n for n, text in TOOLS.items() if word in n or word in text]
 
-print("full list:", len(full), "names only:", len(names))
-print(search_tools("stock"))
+lookup = {"type": "function", "function": {
+    "name": "search_tools", "description": "Find tools by one word, such as order.",
+    "parameters": {"type": "object", "required": ["word"],
+                   "properties": {"word": {"type": "string"}}}}}
+
+messages = [{"role": "system", "content": "Tool names: " + names},
+            {"role": "user", "content": "Is product A in stock? First call "
+             "search_tools, then say which tool you would use."}]
+msg = chat(messages, tools=[lookup])
+messages.append(msg.model_dump(exclude_none=True))
+for call in msg.tool_calls or []:
+    word = json.loads(call.function.arguments)["word"]
+    found = {name: TOOLS[name] for name in search_tools(word)[:5]}
+    print("search_tools", repr(word), "->", list(found))
+    messages.append({"role": "tool", "tool_call_id": call.id,
+                     "content": json.dumps(found)})
+print("model:", chat(messages, tools=[lookup]).content)
 ```
 
-Expected output:
+How to read it:
+
+- The system message holds only the names, not the descriptions.
+- `search_tools` is plain Python: it looks for one word in names and descriptions.
+- The loop returns at most 5 matches, with their descriptions, as the tool result.
+- The last line calls the model again so it can use what it found.
+
+Expected output. This is one example run: a real model words things differently and may choose differently, so compare the shape, not the words.
 
 ```text
 full list: 1806 names only: 393
-['get_stock']
+search_tools 'stock' -> ['get_stock']
+model: I would use get_stock.
 ```
-
-## Break
-Teacher note: The learner writes the trim. Question: "What should the model see instead of 3000 rows?" Hint: how many there are, and a few examples. Answer: return [f"{len(rows)} orders"] + rows[:3].
-
-Second problem: a tool returns 3000 rows, and printing all of them is easy. Add this below your code and run it:
-
-```python
-rows = [f"order {5000 + i}" for i in range(3000)]
-
-def report(rows):
-    return rows  # everything returned here is printed to the model
-
-print(len(report(rows)), "lines reach the model")
-```
-
-Expected output:
-
-```text
-3000 lines reach the model
-```
-
-Write 1 to 3 lines so `report` gives the count and the first 3 rows: 4 lines in all.
 
 ## Wrap
-Teacher note: Question: "In one line: what rule fixes both problems?" Hint: tools and results alike. Answer: the model should see only what it needs.
+Teacher note: Question: "In your own words: why should the model search for tools instead of getting every description?" Hint: What is sent in every request? Answer: Every description takes space in each request, so the model should see only the ones it needs.
 
-A good sandbox also cuts very long output, in case the program forgets.
-
-In one line, what rule fixes both problems?
+In your own words, why should the model search for tools instead of getting every description?
 
 Next, in "Approvals and Attacks": a note in the data gives your agent orders.

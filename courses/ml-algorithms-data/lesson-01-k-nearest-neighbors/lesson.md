@@ -4,6 +4,15 @@ Goal: Classify a point from its neighbours.
 Module: Algorithms
 
 ## Step 1: Concept
+### What you will study in this course
+
+This course has four parts, in this order.
+
+- **Classic algorithms:** neighbours, Naive Bayes, decision trees, ensembles, boosting and SVM.
+- **Hard data:** many classes, imbalanced data and data cleaning.
+- **Features:** encoding, scaling, feature selection and data leakage.
+- **Choosing:** which algorithm to use when.
+
 ### Learn from similar cases
 k-Nearest Neighbors, kNN, predicts from the most similar known examples. Basic customers are at (1, 1), (2, 0.5) and (2, 3), premium customers are at (4, 4) and (5, 4), and a new one is at (3, 3).
 

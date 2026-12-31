@@ -4,7 +4,7 @@ Goal: Make sure caches never serve answers from old documents, and understand th
 
 Format: question-led
 
-Teacher note (how to teach): Teach one stage at a time and ask one question per message. The learner guesses before any solution, runs the code and writes the fix. Never create or edit their files. Keep it short and friendly. Praise only real things. Never invent numbers or claims.
+Teacher note (how to teach): Teach one stage at a time and ask one question per message. The first guess is optional; after that teach before you ask, and on 'I don't know' explain instead of asking again. The learner runs the code. Never create or edit their files. Keep it short and friendly. Praise only real things. Never invent numbers or claims.
 
 ## Stage 1: Problem
 
@@ -15,14 +15,15 @@ A shop changes its return rule from 30 days to 60 and updates the documents.
 
 The new document says 60 days.
 
-Teacher note: Ask: "Why do you think the app still says 30 days?" Then STOP. A good answer: A cache still holds the old answer, and nothing told it the documents changed. If it is wrong, give this hint: "The documents are new. Where else could the old words be stored?" and ask: "Does a cache read the documents when it returns an answer?" If wrong again, give the answer kindly and go on. Do not give the solution in this stage.
+Teacher note: Ask, as an optional guess from everyday sense: "Why does the app still say 30 days?" A) A saved answer from the old document was reused  B) The model cannot read 60  C) Not sure. Then STOP. Any reply is fine. No hint and no retry: go on to the concept. Do not give the solution in this stage.
 
 ## Stage 2: Concept
 
 Put a **version** in every key. A short fingerprint of the chunks changes when any chunk changes, so old entries simply stop matching. Nobody has to delete them by hand.
 
-Teacher note: Start by linking this to the learner's guess, in one sentence. Explain briefly. Then ask one multiple-choice question: "A document is edited. What happens to the old cache entry?" A) It is edited too  B) It stops matching because the version changed  C) It crashes the app  D) It is served until someone deletes it
-Teacher note: The answer is B: It stops matching because the version changed. Then STOP. If the pick is wrong, give this hint: "The version is part of the key." and ask: "If the key changes, can the old entry still be found?" If wrong again, give the answer kindly and go on.
+For example, if the fingerprint of the chunks is part of the key, editing one chunk changes the key and the old entry no longer matches.
+
+Teacher note: Teach the text above first. Then ask: "A document is edited. What happens to the old cache entry?" A) It is edited too  B) It stops matching because the version changed  C) It crashes the app. Then STOP. The answer is B. If wrong, give this hint: "The version is part of the key." If wrong again, give the answer kindly and go on.
 
 ### More, only if the learner asks
 
@@ -39,74 +40,58 @@ Without a version, nothing is broken and nothing warns you. The app just gives o
 
 ## Stage 3: Code
 
-Show this program in the chat. The learner reads it first.
+Run this with the same setup as lesson 1: `openai` installed and `NVIDIA_API_KEY` set.
 
 ```python
+import os
+from openai import OpenAI
+
+client = OpenAI(base_url="https://integrate.api.nvidia.com/v1",
+                api_key=os.environ["NVIDIA_API_KEY"])
+
+MODEL = os.environ.get("NVIDIA_MODEL", "mistralai/mistral-large-4-1t-a52b")
+
+def ask(prompt):
+    reply = client.chat.completions.create(
+        model=MODEL, messages=[{"role": "user", "content": prompt}])
+    return reply.choices[0].message.content
+
 import hashlib
 
 def version(chunks):
     return hashlib.sha256("|".join(chunks).encode()).hexdigest()[:6]
 
 cache = {}
-old = ["return within 30 days"]
-new = ["return within 60 days"]
-cache[("tent?", version(old))] = "30 days"
 
-print(cache.get(("tent?", version(old))))
-print(cache.get(("tent?", version(new))))
+def answer(question, chunks):
+    key = (question, version(chunks))
+    if key in cache:
+        return "cached: " + cache[key]
+    cache[key] = ask(f"Using only this: {chunks}\n{question}")
+    return "model: " + cache[key]
+
+print(answer("How long to return a tent?", ["Return within 30 days."]))
+print(answer("How long to return a tent?", ["Return within 30 days."]))
+print(answer("How long to return a tent?", ["Return within 60 days."]))
 ```
 
-Teacher note: Ask: "What do you think it prints?" Then STOP. After the guess, ask them to run it and tell you what they see. Why it prints that: The same chunks give the same version, so the first is found. The edited chunk gives a new version, so nothing is found. If the guess is wrong, give this hint: "What goes into the version?" and ask: "Do the two chunk lists give the same fingerprint?" If wrong again, explain kindly and let them run it.
+How to read it:
 
-Expected output:
+- `version` makes a short fingerprint of the chunks.
+- The fingerprint is part of the cache key.
+- Providers may also discount prompts that start the same way, so keep fixed rules first.
+
+Teacher note: Show the program and "How to read it". Ask: "How many times is the model called?" Then STOP. The answer: Twice: once for each version of the chunks. If wrong, give this hint: "Which of the three calls has the same key as an earlier one?" If wrong again, explain kindly. Then ask them to run it. Real wording and numbers will differ.
+
+Example output (illustrative; yours will differ):
 
 ```text
-30 days
-None
+model: 30 days.
+cached: 30 days.
+model: 60 days.
 ```
 
-## Stage 4: Break
+## Stage 4: Wrap
 
-The provider offers a discount when two prompts start the same way. This app never gets it.
-
-```python
-rules = "Use only the context. Cite sources. "
-
-def prompt(time, question):
-    return time + " " + rules + question
-
-a = prompt("09:00", "Return a tent?")
-b = prompt("10:30", "Ship to Canada?")
-print("starts the same:", a[:30] == b[:30])
-```
-
-It prints:
-
-```text
-starts the same: False
-```
-
-Teacher note: Ask: "Which 1 to 3 lines would you change to fix it?" Then STOP. The learner writes the lines. If the fix is wrong, give this hint: "Put what never changes at the front." and ask: "Which part is identical in every prompt?" If wrong again, show the model fix kindly and go on. Any fix that works is fine.
-
-Model fix. Replace:
-
-```python
-    return time + " " + rules + question
-```
-
-With:
-
-```python
-    return rules + time + " " + question
-```
-
-Fixed output:
-
-```text
-starts the same: True
-```
-
-## Stage 5: Wrap
-
-Teacher note: Ask: "In one line: why do stable parts go first?" Then STOP. A good answer: The provider's prompt cache needs an identical start. If it is wrong, give this hint: "Think about what the provider compares." and ask: "If the first characters differ, can the start be reused?" If wrong again, give the answer kindly and go on.
+Teacher note: Ask: "In one line: why put a version in the cache key?" Then STOP. A good answer: The new version makes the old answer stop matching. If it is wrong, give this hint: "What changes when a document is edited?" If wrong again, give the answer kindly and go on.
 Teacher note: After the learner's line, call next_stage with their words. Then give a one-sentence teaser for the next lesson, "Rate Limits, Cost and Speed". Its goal is: "Survive "slow down" errors, and find out where the time goes." Promise nothing beyond that.

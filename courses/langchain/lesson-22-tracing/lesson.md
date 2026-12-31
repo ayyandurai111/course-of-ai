@@ -4,7 +4,7 @@ Goal: record every step of a run with LangSmith, and open your agent in Studio t
 
 Format: question-led
 
-Teacher note: About 12 minutes. One question per message, then stop. The learner writes the code; never create or edit their files. Never show a solution before the learner has felt the problem. Wrong answer: one hint and a different question; wrong again: give the answer kindly. If they say "just tell me", tell them. Setup, if needed: `pip install langchain`. No API key is needed: a fake chat model stands in for a real one and its replies are scripted.
+Teacher note: About 12 minutes. One question per message, then stop. End it with the ONE understanding question and WAIT for the learner's own answer. The learner writes the code; never create or edit their files. The first guess is optional ('not sure' is fine). After that, teach before you ask. Stuck or 'I don't know': explain, then ask something smaller; after one retry give the answer and why. If they say "just tell me", tell them. Setup: the free NVIDIA key and packages from the Introduction lesson (`pip install langchain langchain-openai`, `NVIDIA_API_KEY` set). Never ask for the key.
 
 ## Problem
 Teacher note: PROBLEM. Tell the story, show the plain Python, ask them to guess what you ask below. Do not name the solution.
@@ -24,12 +24,16 @@ It prints:
 Sorry, I cannot find that order.
 ```
 
-**Your guess:** What would you want recorded about every step?
+**Your guess:** What would help you find the cause? A) Only the final answer B) A record of every step: tool, arguments and result C) Not sure
 
 ## Concept
-Teacher note: Ask this one question after linking the concept to their guess. CONCEPT first, briefly. Question: "What happens to your agent's prompts, tool arguments and results when LANGSMITH_TRACING is true?" Options: A) Nothing leaves your computer, because traces stay in memory. B) Only the token counts are sent, never the text itself. C) They are sent to LangSmith as a trace, so private data needs a decision. D) They are written to a local file and nowhere else. Right: C. Hint: a trace service is not on your computer.
+Teacher note: CONCEPT first: teach the text below, link it to their guess, then ask one question. Question: "What happens to your prompts, tool arguments and results when LANGSMITH_TRACING is true?" Options: A) They are sent to LangSmith as a trace, so private data needs a decision. B) Nothing leaves your computer. C) Only token counts are sent. Right: A. Hint: a trace service is not on your computer.
 
-A trace records a whole run as a tree: each model call and tool call with input, output, time and tokens. LangSmith collects traces when `LANGSMITH_TRACING` is `true`. A trace holds prompts and results, so private data needs a decision.
+A **trace** records a whole run step by step: each model call and tool call with its input, output, time and tokens.
+
+    question -> model -> tool in: A17 -> tool out: shipped -> model -> answer
+
+Example: with a **callback** you print each tool call on your own machine, and nothing extra is sent. **LangSmith** collects full traces when `LANGSMITH_TRACING` is `true`. A trace holds prompts and results, so private data needs a decision.
 
 ### More detail (only if the learner asks)
 
@@ -76,102 +80,46 @@ Sending traces to LangSmith needs a free LangSmith account and `LANGSMITH_API_KE
 Teacher note: Show the code. Ask: "What will the two trace lines show?" Stop. Then they run it.
 
 ```python
-from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
-from langchain.messages import AIMessage
+import os
+from langchain_openai import ChatOpenAI
 from langchain_core.callbacks import BaseCallbackHandler
 from langchain.agents import create_agent
 from langchain.tools import tool
 
-class FakeModel(GenericFakeChatModel):      # stand-in model: no API key
-    def bind_tools(self, tools, **kwargs):  # its replies are scripted below
-        return self
-
-class PrintTrace(BaseCallbackHandler):     # a tiny local trace: nothing leaves your machine
+model = ChatOpenAI(
+    base_url="https://integrate.api.nvidia.com/v1",
+    api_key=os.environ["NVIDIA_API_KEY"],
+    model=os.environ.get("NVIDIA_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b"),
+    extra_body={"chat_template_kwargs": {"enable_thinking": False}},
+    temperature=0)
+class PrintTrace(BaseCallbackHandler):     # a tiny local trace, printed on your machine
     def on_tool_start(self, serialized, input_str, **kwargs):
         print("tool in: ", serialized["name"], kwargs["inputs"])
 
     def on_tool_end(self, output, **kwargs):
         print("tool out:", output.content)
 
-ORDERS = {"A17": "shipped"}
-
 @tool
 def order_status(order_id: str) -> str:
     """Look up one order."""
-    key = order_id
-    return ORDERS.get(key, "unknown order")
+    return {"A17": "shipped"}.get(order_id, "unknown order")
 
-model = FakeModel(messages=iter([
-    AIMessage("", tool_calls=[{"name": "order_status", "args": {"order_id": "A17"}, "id": "1"}]),
-    AIMessage("It is shipped.")]))
 agent = create_agent(model, tools=[order_status])
-agent.invoke({"messages": [{"role": "user", "content": "Order A17?"}]},
+agent.invoke({"messages": [{"role": "user", "content": "Where is order A17?"}]},
              {"callbacks": [PrintTrace()]})
 ```
 
-Expected:
+How to read it:
+
+- `PrintTrace` has code that runs when a tool starts and ends.
+- `callbacks` in the second argument attaches it to this run.
+- `inputs` are the arguments the model chose.
+- `output.content` is what the tool gave back.
+
+One example run (your wording may differ):
 
 ```text
 tool in:  order_status {'order_id': 'A17'}
-tool out: shipped
-```
-
-## Break
-Teacher note: The learner writes 1 to 3 lines that fix it. Hint if stuck: compare the argument in the trace with the key in ORDERS. Do not show the answer below until they have tried twice.
-
-The customer typed `a17` with a space. Read the trace: was it a wrong tool, wrong arguments, or a tool result without the answer?
-
-```python
-from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
-from langchain.messages import AIMessage
-from langchain_core.callbacks import BaseCallbackHandler
-from langchain.agents import create_agent
-from langchain.tools import tool
-
-class FakeModel(GenericFakeChatModel):      # stand-in model: no API key
-    def bind_tools(self, tools, **kwargs):  # its replies are scripted below
-        return self
-
-class PrintTrace(BaseCallbackHandler):     # a tiny local trace: nothing leaves your machine
-    def on_tool_start(self, serialized, input_str, **kwargs):
-        print("tool in: ", serialized["name"], kwargs["inputs"])
-
-    def on_tool_end(self, output, **kwargs):
-        print("tool out:", output.content)
-
-ORDERS = {"A17": "shipped"}
-
-@tool
-def order_status(order_id: str) -> str:
-    """Look up one order."""
-    key = order_id
-    return ORDERS.get(key, "unknown order")
-
-model = FakeModel(messages=iter([
-    AIMessage("", tool_calls=[{"name": "order_status", "args": {"order_id": "a17 "}, "id": "1"}]),
-    AIMessage("I cannot find it.")]))
-agent = create_agent(model, tools=[order_status])
-agent.invoke({"messages": [{"role": "user", "content": "Order A17?"}]},
-             {"callbacks": [PrintTrace()]})
-```
-
-It prints:
-
-```text
-tool in:  order_status {'order_id': 'a17 '}
-tool out: unknown order
-```
-
-Answer (for the teacher):
-
-```python
-key = order_id.strip().upper()
-```
-
-With the fix it prints:
-
-```text
-tool in:  order_status {'order_id': 'a17 '}
 tool out: shipped
 ```
 

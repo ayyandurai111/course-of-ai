@@ -4,7 +4,7 @@ Goal: draw the steps of a workflow yourself as a graph, with state, nodes, edges
 
 Format: question-led
 
-Teacher note: About 12 minutes. One question per message, then stop. The learner writes the code; never create or edit their files. Never show a solution before the learner has felt the problem. Wrong answer: one hint and a different question; wrong again: give the answer kindly. If they say "just tell me", tell them. Setup, if needed: `pip install langchain`. No API key is needed: a fake chat model stands in for a real one and its replies are scripted.
+Teacher note: About 12 minutes. One question per message, then stop. End it with the ONE understanding question and WAIT for the learner's own answer. The learner writes the code; never create or edit their files. The first guess is optional ('not sure' is fine). After that, teach before you ask. Stuck or 'I don't know': explain, then ask something smaller; after one retry give the answer and why. If they say "just tell me", tell them. Setup: the free NVIDIA key and packages from the Introduction lesson (`pip install langchain langchain-openai`, `NVIDIA_API_KEY` set). Never ask for the key.
 
 ## Problem
 Teacher note: PROBLEM. Tell the story, show the plain Python, ask them to guess what you ask below. Do not name the solution.
@@ -27,12 +27,16 @@ It prints:
 60 days (returns.md)
 ```
 
-**Your guess:** How would you describe these steps so the check always happens?
+**Your guess:** How would you make sure the check always happens? A) Ask the model in the prompt to check itself B) Draw the steps in code, with the check as its own step C) Not sure
 
 ## Concept
-Teacher note: Ask this one question after linking the concept to their guess. CONCEPT first, briefly. Question: "A node returns {"answer": "new"} for a state field with NO reducer. What happens to the old value?" Options: A) The new value is added to the end of the old one. B) The graph raises an error because the key already exists. C) Both values are kept together in a list. D) The new value replaces the old one (it overwrites). Right: D. Hint: no reducer means nothing tells the graph how to combine two values.
+Teacher note: CONCEPT first: teach the text below, link it to their guess, then ask one question. Question: "A node returns {\"answer\": \"new\"} for a state field with NO reducer. What happens to the old value?" Options: A) The new value is added to the old one. B) The graph raises an error. C) The new value replaces the old one. Right: C. Hint: no reducer means nothing tells the graph how to combine two values.
 
-A LangGraph graph has state (shared data), nodes (functions that return only the keys they change) and edges (what runs next). A field is overwritten, unless a reducer such as `operator.add` combines it. A graph needs no model to be tested.
+A **LangGraph** graph is a workflow that you draw in code. It has **state** (shared data), **nodes** (functions that return only the keys they change) and **edges** (what runs next).
+
+    START -> docs -> check -> source named? END : docs again
+
+Example: a node returns `{"answer": "60 days"}` and the old answer is **overwritten**. A field with a reducer, such as `operator.add` on a list, adds the new items instead. Your code, not the model, decides the path.
 
 ### More detail (only if the learner asks)
 
@@ -80,13 +84,21 @@ Use `create_agent` for open-ended work where the model chooses the tools. Use a 
 In the project's graph, the documents node loops back to itself until its answer names a source or the retry limit is reached. A loop that can run forever is a bug, so every loop needs a limit.
 
 ## Code
-Teacher note: Show the code. Ask: "What will the final answer and log be?" Stop. Then they run it.
+Teacher note: Show the code. Ask: "Who decides whether the docs node runs a second time: the model or your code?" Stop. Then they run it.
 
 ```python
 import operator
+import os
 from typing import Annotated, TypedDict
+from langchain_openai import ChatOpenAI
 from langgraph.graph import StateGraph, START, END
 
+model = ChatOpenAI(
+    base_url="https://integrate.api.nvidia.com/v1",
+    api_key=os.environ["NVIDIA_API_KEY"],
+    model=os.environ.get("NVIDIA_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b"),
+    extra_body={"chat_template_kwargs": {"enable_thinking": False}},
+    temperature=0)
 class State(TypedDict):
     answer: str
     attempts: int
@@ -94,11 +106,12 @@ class State(TypedDict):
 
 def docs(state):
     n = state["attempts"] + 1
-    text = "60 days (returns.md)" if n == 2 else "60 days"
-    return {"answer": text, "attempts": n, "log": [f"try {n}"]}
+    rule = "End with the source (returns.md)." if n > 1 else "Be short."
+    reply = model.invoke(f"Fact from returns.md: tents, 60 days. How long? {rule}")
+    return {"answer": reply.text, "attempts": n, "log": [f"try {n}"]}
 
 def check(state):
-    return "done" if "(" in state["answer"] else "again"
+    return "done" if "(returns.md)" in state["answer"] or state["attempts"] >= 3 else "again"
 
 builder = StateGraph(State)
 builder.add_node("docs", docs)
@@ -110,65 +123,17 @@ result = graph.invoke({"answer": "", "attempts": 0, "log": []})
 print(result["answer"], result["log"])
 ```
 
-Expected:
+How to read it:
+
+- `State` lists the shared data, and `log` has a reducer.
+- `docs` calls the model and returns only what it changes.
+- `check` is plain code that picks the next step.
+- `attempts >= 3` is the limit of the loop.
+
+One example run (your wording may differ):
 
 ```text
 60 days (returns.md) ['try 1', 'try 2']
-```
-
-## Break
-Teacher note: The learner writes 1 to 3 lines that fix it. Hint if stuck: the state already counts the attempts. Do not show the answer below until they have tried twice.
-
-Now the answer never names a source. The loop has no limit, so it runs until LangGraph stops it.
-
-```python
-import operator
-from typing import Annotated, TypedDict
-from langgraph.graph import StateGraph, START, END
-
-class State(TypedDict):
-    answer: str
-    attempts: int
-    log: Annotated[list[str], operator.add]
-
-def docs(state):
-    n = state["attempts"] + 1
-    text = "60 days (returns.md)" if n == 99 else "60 days"
-    return {"answer": text, "attempts": n, "log": [f"try {n}"]}
-
-def check(state):
-    return "done" if "(" in state["answer"] else "again"
-
-builder = StateGraph(State)
-builder.add_node("docs", docs)
-builder.add_edge(START, "docs")
-builder.add_conditional_edges("docs", check, {"done": END, "again": "docs"})
-graph = builder.compile()
-
-from langgraph.errors import GraphRecursionError
-try:
-    result = graph.invoke({"answer": "", "attempts": 0, "log": []}, {"recursion_limit": 10})
-    print(result["answer"], result["log"])
-except GraphRecursionError:
-    print("stuck in the loop")
-```
-
-It prints:
-
-```text
-stuck in the loop
-```
-
-Answer (for the teacher):
-
-```python
-return "done" if "(" in state["answer"] or state["attempts"] >= 2 else "again"
-```
-
-With the fix it prints:
-
-```text
-60 days ['try 1', 'try 2']
 ```
 
 ## Wrap

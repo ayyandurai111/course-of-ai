@@ -4,7 +4,7 @@ Goal: connect your agent to tools that live in other programs, using the Model C
 
 Format: question-led
 
-Teacher note: About 12 minutes. One question per message, then stop. The learner writes the code; never create or edit their files. Never show a solution before the learner has felt the problem. Wrong answer: one hint and a different question; wrong again: give the answer kindly. If they say "just tell me", tell them. Setup, if needed: `pip install "langchain[mcp]"`. No API key is needed: a fake chat model stands in for a real one and its replies are scripted.
+Teacher note: About 12 minutes. One question per message, then stop. End it with the ONE understanding question and WAIT for the learner's own answer. The learner writes the code; never create or edit their files. The first guess is optional ('not sure' is fine). After that, teach before you ask. Stuck or 'I don't know': explain, then ask something smaller; after one retry give the answer and why. If they say "just tell me", tell them. Setup: the free NVIDIA key and packages from the Introduction lesson (`pip install langchain langchain-openai "langchain[mcp]"`, `NVIDIA_API_KEY` set). Never ask for the key.
 
 ## Problem
 Teacher note: PROBLEM. Tell the story, show the plain Python, ask them to guess what you ask below. Do not name the solution.
@@ -24,12 +24,16 @@ It prints:
 My agent can use: []
 ```
 
-**Your guess:** What would two programs need to agree on so that one can use the other's tools?
+**Your guess:** What would two programs need so that one can use the other's tools? A) The same programming language B) An agreed way to list the tools and call them C) Not sure
 
 ## Concept
-Teacher note: Ask this one question after linking the concept to their guess. CONCEPT first, briefly. Question: "How does an MCP server with the stdio transport run?" Options: A) As a website at a URL on the public internet. B) As a child process that your program starts and talks to. C) Inside the language model, as part of its weights. D) As a table inside the vector store database. Right: B. Hint: with stdio there is no website; who starts the server?
+Teacher note: CONCEPT first: teach the text below, link it to their guess, then ask one question. Question: "How does an MCP server with the stdio transport run?" Options: A) As a website on the public internet. B) Inside the language model. C) As a child process that your program starts and talks to. Right: C. Hint: with stdio there is no website; who starts the server?
 
-MCP, the Model Context Protocol, is an open standard for offering tools. The program that offers them is a server, your agent is the client. A server runs as a child process (stdio) or at a URL (Streamable HTTP). `MCPAdapter` from `langchain.mcp` connects to it.
+**MCP**, the Model Context Protocol, is an open standard for offering tools. The program that offers them is a **server**. Your agent is the **client**. The client asks "what tools do you have?" and then calls them.
+
+    agent (client)  <- list tools / call tool ->  MCP server  -> does the work
+
+You build a server with FastMCP: write a function and put `@server.tool` above it. A server runs as a child process (**stdio**) or at a URL (**Streamable HTTP**). `MCPAdapter` from `langchain.mcp` connects to it and turns its tools into LangChain tools.
 
 ### More detail (only if the learner asks)
 
@@ -80,84 +84,54 @@ The tool names, descriptions and results come from the server. They are text you
 Experiments: add a tool to the server and see it appear with no change to the client. Ask for a note that does not exist. The notebook answers in text, and the agent reads that text.
 
 ## Code
-Teacher note: Show the code. Ask: "How many tools will be printed, and what will the server's answer be?" Stop. Then they run it.
+Teacher note: Show the code. Ask: "Who runs read_note when the model asks for it?" Stop. Then they run it.
 
 ```python
 import asyncio
+import os
 from fastmcp import FastMCP
+from langchain_openai import ChatOpenAI
+from langchain.agents import create_agent
 from langchain.mcp import MCPAdapter
 
-server = FastMCP("notes")       # runs in memory here: no process, no network, no key
+model = ChatOpenAI(
+    base_url="https://integrate.api.nvidia.com/v1",
+    api_key=os.environ["NVIDIA_API_KEY"],
+    model=os.environ.get("NVIDIA_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b"),
+    extra_body={"chat_template_kwargs": {"enable_thinking": False}},
+    temperature=0)
+server = FastMCP("notes")       # your MCP server, here in the same program
 
 @server.tool
 def read_note(name: str) -> str:
-    """Read one note."""
+    """Read one note by its name."""
     return f"{name}: buy tent pegs"
 
 async def main():
     async with MCPAdapter(server) as adapter:
         tools = await adapter.list_tools()
-        print([t.name for t in tools])
-        result = await tools[0].ainvoke({"name": "todo"})
-        print(result[0]["text"])
+        print("server offers:", [t.name for t in tools])
+        agent = create_agent(model, tools=tools)
+        question = {"messages": [{"role": "user", "content": "What is in my todo note?"}]}
+        result = await agent.ainvoke(question)
+        print(result["messages"][-1].text)
 
 asyncio.run(main())
 ```
 
-Expected:
+How to read it:
+
+- `FastMCP` and `@server.tool` create the server and one tool.
+- `list_tools()` asks the server what it offers.
+- `create_agent` takes those tools like any other tools.
+- MCP tools are async, so the agent runs with `ainvoke`.
+
+One example run (your wording may differ):
 
 ```text
-['read_note']
-todo: buy tent pegs
-```
-
-## Break
-Teacher note: The learner writes 1 to 3 lines that fix it. Hint if stuck: you can filter a list before you pass it on. Do not show the answer below until they have tried twice.
-
-The server also offers a tool that deletes everything. Your code hands every tool it finds to the agent.
-
-```python
-import asyncio
-from fastmcp import FastMCP
-from langchain.mcp import MCPAdapter
-
-server = FastMCP("notes")
-
-@server.tool
-def read_note(name: str) -> str:
-    """Read one note."""
-    return "buy tent pegs"
-
-@server.tool
-def delete_all_notes() -> str:
-    """Delete every note."""
-    return "deleted"
-
-async def main():
-    async with MCPAdapter(server) as adapter:
-        tools = await adapter.list_tools()
-        print("agent gets:", [t.name for t in tools])
-
-asyncio.run(main())
-```
-
-It prints:
-
-```text
-agent gets: ['read_note', 'delete_all_notes']
-```
-
-Answer (for the teacher):
-
-```python
-tools = [t for t in tools if t.name == "read_note"]
-```
-
-With the fix it prints:
-
-```text
-agent gets: ['read_note']
+server offers: ['read_note']
+Your todo note says: buy tent pegs.
 ```
 
 ## Wrap
-Teacher note: Ask: "Why should you not give the agent every tool a server offers?" One line from them. Then this teaser: "The next lesson splits a job between several agents."
+Teacher note: Ask: "Why put tools behind an MCP server?" One line from them. Then this teaser: "The next lesson splits a job between several agents."

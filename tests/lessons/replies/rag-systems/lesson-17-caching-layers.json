@@ -1,0 +1,13 @@
+{
+ "code": [
+  {
+   "match": "",
+   "content": "It depends on the shop's rules."
+  },
+  {
+   "match": "",
+   "content": "Check the return policy."
+  }
+ ],
+ "break": []
+}

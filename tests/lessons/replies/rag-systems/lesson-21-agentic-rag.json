@@ -1,0 +1,17 @@
+{
+ "code": [
+  {
+   "match": "",
+   "content": "tent, shoe"
+  },
+  {
+   "match": "",
+   "content": "Tents have 60 days; shoes have 30 days."
+  },
+  {
+   "match": "",
+   "content": "none"
+  }
+ ],
+ "break": []
+}

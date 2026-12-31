@@ -2,14 +2,14 @@
 
 Goal: Give the agent a memory that survives after a run ends, and learn what to remember and what to forget.
 
-Teacher note (flow: five stages): The learner does the thinking; aim for about 12 minutes. One stage per message and ONE question, then STOP. Never show a solution before the learner has felt the problem. Wrong answer: one hint and a different question; wrong again: give the answer kindly. 'Just tell me': tell them. The learner writes every fix; never create or edit their files.
+Teacher note (flow: five stages): The learner does the thinking; aim for about 12 minutes. One stage per message and ONE question, then STOP. The first guess is optional ('not sure' is fine). After that, teach before you ask. Stuck or 'I don't know': explain, then ask something smaller; after one retry give the answer and why. 'Just tell me': tell them. Never create or edit their files.
 
 ## Problem
 
 A developer asks her agent to build a small app over several days. Each morning she starts a new run. Each morning the agent re-reads the files, re-decides how things should work, and sometimes redoes parts that were already finished.
 
-Teacher note (question): What one change would you make?
-Teacher note (hint): What would you leave on your desk for yourself before going home?
+Teacher note (question): Every morning the agent starts with no idea of yesterday. What would you do for a coworker like that? A) Leave a short note B) Explain everything again each day C) Not sure
+Teacher note (hint): Do not hint or retry. Any choice, or 'not sure', is fine: go on to the idea.
 Teacher note (answer): At the end of a run, save a short note; at the start of the next run, read it.
 
 ## Concept
@@ -39,83 +39,65 @@ Teacher note (answer): B. A plain file is easy to read, edit and check.
 
 ## Code
 
-Two runs share one file, made in a temporary folder.
+Two separate calls to a real model. The only link between them is a notes file.
+
+Setup is the same as in "What Is a Harness?": `pip install openai` and your key in `NVIDIA_API_KEY`.
 
 ```python
 import os, tempfile
+from openai import OpenAI
+
+client = OpenAI(base_url="https://integrate.api.nvidia.com/v1",
+                api_key=os.environ["NVIDIA_API_KEY"])
+MODEL = os.environ.get("NVIDIA_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b")
+
+def ask(messages, **extra):
+    reply = client.chat.completions.create(
+        model=MODEL, messages=messages, max_tokens=1000,
+        extra_body={"chat_template_kwargs": {"enable_thinking": False}}, **extra)
+    return reply.choices[0].message
 
 path = os.path.join(tempfile.mkdtemp(), "notes.md")
 
-def run(day, new_note):
-    old = open(path).read().strip() if os.path.exists(path) else "nothing"
-    print(f"day {day} starts knowing: {old}")
-    with open(path, "a") as f:
-        f.write(new_note + "\n")
+def run(day, message):
+    notes = open(path).read() if os.path.exists(path) else "nothing"
+    reply = ask([{"role": "system", "content": "Your notes: " + notes +
+                  " Answer in one short line."},
+                 {"role": "user", "content": message}]).content
+    print(f"day {day}:", reply)
+    with open(path, "a") as f:             # the harness saves the memory
+        f.write(message + "\n")
 
-run(1, "login page done")
-run(2, "next: password reset")
+run(1, "I finished the login page. Next is password reset.")
+run(2, "What should I do today?")
 ```
 
-Teacher note (expected output): show this only AFTER the learner predicted and ran it.
+How to read it:
+
+- `path` is a notes file that lives outside the model.
+- `run` reads the notes into the system message before the call.
+- After the call, your program appends what you said to the file.
+- The two calls share no `messages` list.
+
+Teacher note (expected output): show this only AFTER the learner predicted and ran it. This is one example run: a real model words things differently and may choose differently, so compare the shape, not the words. If it differs, ask why.
 ```text
-day 1 starts knowing: nothing
-day 2 starts knowing: login page done
+day 1: Good work. Next is password reset.
+day 2: Work on the password reset.
 ```
 
-Teacher note (question): What does each day say it knows when it starts?
-Teacher note (hint): The file is written after it is read.
-Teacher note (answer): Day 1 knows nothing; day 2 knows "login page done".
-
-## Break
-
-Second problem: a memory that only grows. After a hundred runs the notes file is too big to load and full of things that are no longer true.
-
-A note can also be old, because the code changed after it was written, so put a date on each note and tell the agent to check before it trusts one.
-
-```python
-notes = [f"note {i}" for i in range(1, 101)]
-LIMIT = 40
-
-def load(notes):
-    return notes
-
-loaded = load(notes)
-print(len(loaded), "notes loaded")
-print("first:", loaded[0], "| last:", loaded[-1])
-```
-
-Output of the broken code:
-
-```text
-100 notes loaded
-first: note 1 | last: note 100
-```
-
-Teacher note (question): Change 1 line in load so only the newest LIMIT notes are loaded.
-Teacher note (hint): The newest notes are at the end of the list.
-Teacher note (answer): Return notes[-LIMIT:].
-
-Teacher note (fix): private. The learner writes it; one way that works:
-```fix
--    return notes
-+    return notes[-LIMIT:]
-```
-
-Teacher note (output after the fix):
-```text
-40 notes loaded
-first: note 61 | last: note 100
-```
+Teacher note (question): On day 2, how can the model know what you did on day 1?
+Teacher note (hint): The model remembers nothing by itself.
+Teacher note (answer): The harness reads the notes file into the prompt.
 
 ## Wrap
 
-Decide in advance how memory stays small. That is a complete single agent. But some jobs are too big for one context. Next, "Planning, Orchestration, and Multi-Agent Systems".
+That is a complete single agent. But some jobs are too big for one context. Next, "Planning, Orchestration, and Multi-Agent Systems".
 
 ### Go deeper (only if the learner asks)
 Memory has three quiet problems. It can be **wrong**, because the agent may have made a mistake when it wrote the note. And it can be **dangerous**: whatever the agent writes goes back into the context of every future run. If a bad web page tricked the agent into saving an instruction as a "note", that instruction comes back again and again. Memory is input, so treat it with the same care as any other input.
 
 And forgetting is part of the job. A memory that only grows becomes a new version of the "Context Engineering" problem. After a hundred runs your notes file is too big to load and full of things that are no longer true. Decide in advance how it stays small: load only the newest notes, merge and shorten old ones now and then, or delete notes that are done.
 
-Teacher note (question): In one line: why is forgetting part of memory's job?
-Teacher note (hint): What happens to every future run when the file grows?
-Teacher note (answer): Everything loaded goes into the context; too much or outdated text makes the agent worse.
+Teacher note (question): In one line: why does the agent need notes kept outside the model?
+Teacher note (hint): What does the model remember between two calls?
+Teacher note (answer): The model has no memory between calls, so the program must save notes and send them again.

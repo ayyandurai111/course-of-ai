@@ -4,7 +4,7 @@ Goal: Give your RAG app a score for retrieval quality, so you can tell if a chan
 
 Format: question-led
 
-Teacher note (how to teach): Teach one stage at a time and ask one question per message. The learner guesses before any solution, runs the code and writes the fix. Never create or edit their files. Keep it short and friendly. Praise only real things. Never invent numbers or claims.
+Teacher note (how to teach): Teach one stage at a time and ask one question per message. The first guess is optional; after that teach before you ask, and on 'I don't know' explain instead of asking again. The learner runs the code. Never create or edit their files. Keep it short and friendly. Praise only real things. Never invent numbers or claims.
 
 ## Stage 1: Problem
 
@@ -15,14 +15,15 @@ A developer changes the chunk size, asks three questions and ships it.
 
 Last week the app answered this. Nobody checked.
 
-Teacher note: Ask: "Why do you think the problem was not noticed?" Then STOP. A good answer: Only a few questions were tried by feel; there was no fixed list and no score. If it is wrong, give this hint: "What did the developer compare the new version with?" and ask: "Were last week's questions asked again?" If wrong again, give the answer kindly and go on. Do not give the solution in this stage.
+Teacher note: Ask, as an optional guess from everyday sense: "Why did nobody notice the break?" A) No fixed set of questions was run after the change  B) Chunk size never matters  C) Not sure. Then STOP. Any reply is fine. No hint and no retry: go on to the concept. Do not give the solution in this stage.
 
 ## Stage 2: Concept
 
 Keep a **test set**: real questions, each with the file that holds the answer. Run it after every change. **hit@k**: is the right file in the top k? **MRR**: how high is it? First place gives 1, second 0.5, third 0.33.
 
-Teacher note: Start by linking this to the learner's guess, in one sentence. Explain briefly. Then ask one multiple-choice question: "hit is high and MRR is low. What does that mean?" A) The right file is never found  B) The right file is found but ranked low  C) The test set is empty  D) Every answer is correct
-Teacher note: The answer is B: The right file is found but ranked low. Then STOP. If the pick is wrong, give this hint: "One score says found, the other says how high." and ask: "If it is found but the score for position is small, where is it?" If wrong again, give the answer kindly and go on.
+For example, if the right file is first for one question and second for another, MRR is (1 + 0.5) / 2 = 0.75.
+
+Teacher note: Teach the text above first. Then ask: "hit is high and MRR is low. What does that mean?" A) The right file is never found  B) The right file is found but ranked low  C) The test set is empty. Then STOP. The answer is B. If wrong, give this hint: "One score says found, the other says how high." If wrong again, give the answer kindly and go on.
 
 ### More, only if the learner asks
 
@@ -48,68 +49,58 @@ A test set measures only what is in it. If a model drafts the questions, a perso
 
 ## Stage 3: Code
 
-Show this program in the chat. The learner reads it first.
+Run this with the same setup as lesson 1: `openai` installed and `NVIDIA_API_KEY` set.
 
 ```python
-# rank of the right file for each question (None = not in the top 4)
-ranks = [1, 2, None, 1]
+import os
+from openai import OpenAI
 
-hit = sum(r is not None for r in ranks) / len(ranks)
-mrr = sum(1 / r for r in ranks if r) / len(ranks)
+client = OpenAI(base_url="https://integrate.api.nvidia.com/v1",
+                api_key=os.environ["NVIDIA_API_KEY"])
 
-print(f"hit@4 {hit:.2f}")
-print(f"MRR   {mrr:.2f}")
+EMBED = os.environ.get("NVIDIA_EMBED_MODEL", "nvidia/nemotron-3.5-embed-1b")
+
+def embed(texts, kind):
+    data = client.embeddings.create(model=EMBED, input=texts,
+                                    extra_body={"input_type": kind}).data
+    return [d.embedding for d in data]
+
+files = {"returns.md": "Tents can be returned within 60 days.",
+         "shipping.md": "Orders arrive in 2 to 4 days.",
+         "repairs.md": "A repair takes one week."}
+tests = [("Can tents be returned?", "returns.md"),
+         ("How long does a repair take?", "repairs.md")]
+names = list(files)
+vectors = embed(list(files.values()), "passage")
+
+ranks = []
+for question, right in tests:
+    q = embed([question], "query")[0]
+    order = sorted(range(len(names)), key=lambda i: -sum(a * b for a, b in zip(q, vectors[i])))
+    ranks.append([names[i] for i in order].index(right) + 1)
+
+print("ranks", ranks)
+print(f"hit@2 {sum(r <= 2 for r in ranks) / len(ranks):.2f}")
+print(f"MRR   {sum(1 / r for r in ranks) / len(ranks):.2f}")
 ```
 
-Teacher note: Ask: "What do you think it prints?" Then STOP. After the guess, ask them to run it and tell you what they see. Why it prints that: 3 of 4 are found. The points are 1, 0.5 and 1, divided by all 4 questions. If the guess is wrong, give this hint: "A missed question still counts in the total." and ask: "How many questions were found, out of how many?" If wrong again, explain kindly and let them run it.
+How to read it:
 
-Expected output:
+- Each test is a question plus the file that should be found.
+- `ranks` records where that file landed.
+- hit@2 and MRR summarise the ranks.
+
+Teacher note: Show the program and "How to read it". Ask: "If both right files come first, what is MRR?" Then STOP. The answer: 1.00, because first place scores 1. If wrong, give this hint: "What does first place give?" If wrong again, explain kindly. Then ask them to run it. Real wording and numbers will differ.
+
+Example output (illustrative; yours will differ):
 
 ```text
-hit@4 0.75
-MRR   0.62
+ranks [1, 1]
+hit@2 1.00
+MRR   1.00
 ```
 
-## Stage 4: Break
+## Stage 4: Wrap
 
-The score looks great, although half the questions fail.
-
-```python
-ranks = [1, None, 1, None]
-
-found = [r for r in ranks if r]
-mrr = sum(1 / r for r in found) / len(found)
-
-print(f"MRR {mrr:.2f}")
-```
-
-It prints:
-
-```text
-MRR 1.00
-```
-
-Teacher note: Ask: "Which 1 to 3 lines would you change to fix it?" Then STOP. The learner writes the lines. If the fix is wrong, give this hint: "A miss should pull the score down." and ask: "What number should you divide by so that misses count?" If wrong again, show the model fix kindly and go on. Any fix that works is fine.
-
-Model fix. Replace:
-
-```python
-mrr = sum(1 / r for r in found) / len(found)
-```
-
-With:
-
-```python
-mrr = sum(1 / r for r in found) / len(ranks)
-```
-
-Fixed output:
-
-```text
-MRR 0.50
-```
-
-## Stage 5: Wrap
-
-Teacher note: Ask: "In one line: why count the misses?" Then STOP. A good answer: Leaving them out hides exactly the failures the test should show. If it is wrong, give this hint: "What is the score for?" and ask: "Would you learn anything from a score that ignores failures?" If wrong again, give the answer kindly and go on.
+Teacher note: Ask: "In one line: why keep a fixed set of test questions?" Then STOP. A good answer: Running the same questions after each change shows whether search got better or worse. If it is wrong, give this hint: "How do you know a change helped?" If wrong again, give the answer kindly and go on.
 Teacher note: After the learner's line, call next_stage with their words. Then give a one-sentence teaser for the next lesson, "Measure Answers". Its goal is: "Score the final answers for faithfulness and correctness, using a judge model." Promise nothing beyond that.

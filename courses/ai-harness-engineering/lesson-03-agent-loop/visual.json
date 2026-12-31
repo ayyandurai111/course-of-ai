@@ -68,51 +68,6 @@
   },
   "S": [
     {
-      "t": "A loop with no brake",
-      "p": "The agent could not find a file, so it tried again and again, all night.",
-      "on": [
-        "m"
-      ],
-      "ed": [],
-      "pk": [
-        "m",
-        "m"
-      ],
-      "bub": [
-        "m",
-        "Same call, again and again",
-        "bad"
-      ],
-      "m": [
-        "Hundreds",
-        "Growing",
-        "No stop"
-      ],
-      "src": "The loop simply had no way to stop",
-      "d": "An agent runs overnight with no step limit. It cannot find a file, so it tries again and again. Nothing in the code is broken: the loop simply has no way to stop.",
-      "dsrc": [
-        "It cannot find a file, so it tries again.",
-        "The loop simply had no way to stop."
-      ],
-      "deep": [
-        {
-          "h": "The loop that never stopped",
-          "p": "A developer starts an agent in the evening and goes home. The loop has no step limit, so by morning it has called the model hundreds of times."
-        },
-        {
-          "h": "Nothing was broken",
-          "p": "Nothing in the code was broken. The loop simply had no way to stop. Her first change the next day was one line: a limit on the number of steps.",
-          "src": [
-            "Her first change the next day was one line"
-          ]
-        },
-        {
-          "h": "Easy idea, hard details",
-          "p": "The idea of the loop is easy. The details are where agents go wrong."
-        }
-      ]
-    },
-    {
       "t": "Goal goes in",
       "p": "Every call sends the whole conversation, starting with the goal.",
       "on": [
@@ -471,11 +426,6 @@
       "w": "Messages list",
       "d": "The only memory the agent has during a run. It grows on every step.",
       "src": "That list of messages is the only memory the agent has during a run."
-    },
-    {
-      "w": "Step limit",
-      "d": "A cap on the number of steps, so the loop always has a way to stop.",
-      "src": "a limit on the number of steps"
     }
   ]
 }

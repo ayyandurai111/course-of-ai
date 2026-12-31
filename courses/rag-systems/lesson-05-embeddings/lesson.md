@@ -4,7 +4,7 @@ Goal: Turn text into numbers that capture meaning, and measure how close two tex
 
 Format: question-led
 
-Teacher note (how to teach): Teach one stage at a time and ask one question per message. The learner guesses before any solution, runs the code and writes the fix. Never create or edit their files. Keep it short and friendly. Praise only real things. Never invent numbers or claims.
+Teacher note (how to teach): Teach one stage at a time and ask one question per message. The first guess is optional; after that teach before you ask, and on 'I don't know' explain instead of asking again. The learner runs the code. Never create or edit their files. Keep it short and friendly. Praise only real things. Never invent numbers or claims.
 
 ## Stage 1: Problem
 
@@ -15,14 +15,15 @@ The shop's app searches by matching words.
 
 The document says: Tents can be returned within 60 days.
 
-Teacher note: Ask: "Why do you think it found nothing?" Then STOP. A good answer: The question and the document use different words for the same meaning. If it is wrong, give this hint: "Compare the words in the question and in the document." and ask: "Does the document contain the words 'send back'?" If wrong again, give the answer kindly and go on. Do not give the solution in this stage.
+Teacher note: Ask, as an optional guess from everyday sense: "Why might word matching find nothing?" A) The customer used different words from the document  B) The document is too short  C) Not sure. Then STOP. Any reply is fine. No hint and no retry: go on to the concept. Do not give the solution in this stage.
 
 ## Stage 2: Concept
 
 An **embedding** is a list of numbers (a vector) that a model makes from a text. Similar meaning gives vectors that point the same way. **Cosine similarity** measures that: 1 is the same direction, near 0 is unrelated.
 
-Teacher note: Start by linking this to the learner's guess, in one sentence. Explain briefly. Then ask one multiple-choice question: "Two texts score near 1. What does that tell you?" A) Their meaning is very close  B) They have the same length  C) They use the same words  D) One is a copy of the other file
-Teacher note: The answer is A: Their meaning is very close. Then STOP. If the pick is wrong, give this hint: "The score compares meaning, not spelling." and ask: "Can two texts with different words still point the same way?" If wrong again, give the answer kindly and go on.
+For example, "send back a tent" and "tents can be returned" use different words but mean nearly the same, so their vectors are close.
+
+Teacher note: Teach the text above first. Then ask: "Two texts score near 1. What does that tell you?" A) Their meaning is very close  B) They have the same length  C) They use the same words. Then STOP. The answer is A. If wrong, give this hint: "The score compares meaning, not spelling." If wrong again, give the answer kindly and go on.
 
 ### More, only if the learner asks
 
@@ -49,78 +50,52 @@ They do not understand like a person. They catch the general meaning, so they ca
 
 ## Stage 3: Code
 
-Show this program in the chat. The learner reads it first.
+Run this with the same setup as lesson 1: `openai` installed and `NVIDIA_API_KEY` set.
 
 ```python
+import os
+from openai import OpenAI
+
+client = OpenAI(base_url="https://integrate.api.nvidia.com/v1",
+                api_key=os.environ["NVIDIA_API_KEY"])
+
+EMBED = os.environ.get("NVIDIA_EMBED_MODEL", "nvidia/nemotron-3.5-embed-1b")
+
+def embed(texts, kind):
+    data = client.embeddings.create(model=EMBED, input=texts,
+                                    extra_body={"input_type": kind}).data
+    return [d.embedding for d in data]
+
 from math import sqrt
 
 def cosine(a, b):
     dot = sum(x * y for x, y in zip(a, b))
     return dot / (sqrt(sum(x * x for x in a)) * sqrt(sum(y * y for y in b)))
 
-# toy vectors: [returns, shipping]
-question = [0.9, 0.1]
-texts = {"returned within 60 days": [0.8, 0.2], "arrives in 2 days": [0.1, 0.9]}
+texts = ["Tents can be returned within 60 days.", "Orders arrive in 2 to 4 days."]
+question = "Can I send back a tent I do not like?"
 
-for text, vector in texts.items():
-    print(f"{cosine(question, vector):.2f}  {text}")
+query_vector = embed([question], "query")[0]
+for text, vector in zip(texts, embed(texts, "passage")):
+    print(f"{cosine(query_vector, vector):.2f}  {text}")
 ```
 
-Teacher note: Ask: "What do you think it prints?" Then STOP. After the guess, ask them to run it and tell you what they see. Why it prints that: The question points mostly to 'returns', like the first text, so that score is near 1 and the other is low. If the guess is wrong, give this hint: "Compare which number is big in each vector." and ask: "Which text's vector leans the same way as the question?" If wrong again, explain kindly and let them run it.
+How to read it:
 
-Expected output:
+- `embed` asks the model to turn each text into a vector.
+- The question is sent as `query` and documents as `passage`. This model requires that.
+- `cosine` compares two vectors. Higher means closer in meaning.
+
+Teacher note: Show the program and "How to read it". Ask: "Which text should score higher?" Then STOP. The answer: The return rule, because its meaning is closer to the question. If wrong, give this hint: "Ignore the exact words. Which text is about sending something back?" If wrong again, explain kindly. Then ask them to run it. Real wording and numbers will differ.
+
+Example output (illustrative; yours will differ):
 
 ```text
-0.99  returned within 60 days
-0.22  arrives in 2 days
+0.22  Tents can be returned within 60 days.
+0.00  Orders arrive in 2 to 4 days.
 ```
 
-## Stage 4: Break
+## Stage 4: Wrap
 
-A shortcut skips part of the maths, and the wrong text wins.
-
-```python
-from math import sqrt
-
-def score(a, b):
-    dot = sum(x * y for x, y in zip(a, b))
-    return dot
-
-question = [0.9, 0.1]
-print("returns :", round(score(question, [0.8, 0.2]), 2))
-print("shipping:", round(score(question, [1.0, 9.0]), 2))
-```
-
-It prints:
-
-```text
-returns : 0.74
-shipping: 1.8
-```
-
-Teacher note: Ask: "Which 1 to 3 lines would you change to fix it?" Then STOP. The learner writes the lines. If the fix is wrong, give this hint: "A long vector gets a big total even when it points elsewhere." and ask: "What could you divide by so that only the direction counts?" If wrong again, show the model fix kindly and go on. Any fix that works is fine.
-
-Model fix. Replace:
-
-```python
-    return dot
-```
-
-With:
-
-```python
-    length = sqrt(sum(x * x for x in a)) * sqrt(sum(y * y for y in b))
-    return dot / length
-```
-
-Fixed output:
-
-```text
-returns : 0.99
-shipping: 0.22
-```
-
-## Stage 5: Wrap
-
-Teacher note: Ask: "In one line: why divide by the lengths?" Then STOP. A good answer: So the score compares direction (meaning), not how big the numbers are. If it is wrong, give this hint: "Think of two arrows of different length." and ask: "Should a longer arrow count as more similar?" If wrong again, give the answer kindly and go on.
+Teacher note: Ask: "In one line: why compare vectors instead of words?" Then STOP. A good answer: Vectors compare meaning, so different words can still match. If it is wrong, give this hint: "Think of two sentences that say the same thing differently." If wrong again, give the answer kindly and go on.
 Teacher note: After the learner's line, call next_stage with their words. Then give a one-sentence teaser for the next lesson, "Vector Store". Its goal is: "Store chunks with their vectors in a file and search them by meaning." Promise nothing beyond that.

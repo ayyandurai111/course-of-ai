@@ -1,0 +1,8 @@
+{
+ "code": [
+  {
+   "content": "```python\ntotal = 0\nfor page in range(1, 7):\n    for o in list_orders(page):\n        if o[\"status\"] == \"cancelled\":\n            total += o[\"total\"]\nprint(total)\n```"
+  }
+ ],
+ "break": []
+}

@@ -1,0 +1,18 @@
+{
+ "code": [
+  {
+   "tool_calls": [
+    {
+     "name": "search_tools",
+     "arguments": {
+      "word": "stock"
+     }
+    }
+   ]
+  },
+  {
+   "content": "I would use get_stock."
+  }
+ ],
+ "break": []
+}

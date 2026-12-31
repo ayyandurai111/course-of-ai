@@ -4,7 +4,7 @@ Goal: let your agent keep facts about a person across different conversations, u
 
 Format: question-led
 
-Teacher note: About 12 minutes. One question per message, then stop. The learner writes the code; never create or edit their files. Never show a solution before the learner has felt the problem. Wrong answer: one hint and a different question; wrong again: give the answer kindly. If they say "just tell me", tell them. Setup, if needed: `pip install langchain`. No API key is needed: a fake chat model stands in for a real one and its replies are scripted.
+Teacher note: About 12 minutes. One question per message, then stop. The learner writes the code; never create or edit their files. The first guess is optional ('not sure' is fine). After that, teach before you ask. Stuck or 'I don't know': explain, then ask something smaller; after one retry give the answer and why. If they say "just tell me", tell them. Setup: the free NVIDIA key and packages from the Introduction lesson (`pip install langchain langchain-openai`, `NVIDIA_API_KEY` set). Never ask for the key.
 
 ## Problem
 Teacher note: PROBLEM. Tell the story, show the plain Python, ask them to guess what you ask below. Do not name the solution.
@@ -23,12 +23,15 @@ It prints:
 Tuesday knows: []
 ```
 
-**Your guess:** Where would you keep a fact so that every new chat can find it?
+**Your guess:** Where could the program keep this fact so that a new chat finds it? A) Inside Monday's chat only B) In a separate place filed under Meena's name C) Not sure
 
 ## Concept
-Teacher note: Ask this one question after linking the concept to their guess. CONCEPT first, briefly. Question: "Why do we put the user id inside the namespace, for example ("memories", user_id)?" Options: A) Because the store only accepts namespaces made of two parts. B) So each user's memories stay separate from every other user's. C) Because it makes every search run faster for all users. D) Because a key must always be a number, not a name. Right: B. Hint: think about what goes wrong if everyone shares one folder.
+Teacher note: CONCEPT first: teach the text below, link it to their guess, then ask one question. Question: "Why do we put the user id inside the namespace, for example ("memories", user_id)?" Options: A) Because the store only accepts namespaces made of two parts. B) So each user's memories stay separate from every other user's. C) Because it makes every search run faster for all users. Right: B. Hint: think about what goes wrong if everyone shares one folder.
 
-Long-term memory lives in a store. Each document has a namespace (like folders), a key and a value. Tools reach the store through `runtime: ToolRuntime`, and the context tells them who is calling.
+Long-term memory lives in a **store**. Each saved item has a **namespace** (like folders), a **key** (like a file name) and a value. Tools reach the store through `runtime: ToolRuntime`, and the **context** tells them who is calling.
+
+    ("memories", "meena") / "note"  ->  {"text": "likes short answers"}
+    ("memories", "ben")             ->  nothing yet
 
 ### More detail (only if the learner asks)
 
@@ -95,19 +98,15 @@ The store methods are `put`, `get`, `search` (10 items by default) and `delete`.
 In the project demo, look at what is really in the store. The agent chose the words. Ask it to remember something that looks like a password: will it be saved? Nothing in the code stops it yet; guardrails come later.
 
 ## Code
-Teacher note: Show the code. Ask: "Meena saves a note. What will Ben's recall print?" Stop. Then they run it.
+Teacher note: Show the code. Ask: "Meena saves a note. Whose folder will Ben's recall tool read?" Stop. Then they run it.
 
 ```python
-from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
-from langchain.messages import AIMessage
+import os
 from dataclasses import dataclass
+from langchain_openai import ChatOpenAI
 from langchain.agents import create_agent
 from langchain.tools import tool, ToolRuntime
 from langgraph.store.memory import InMemoryStore
-
-class FakeModel(GenericFakeChatModel):      # stand-in model: no API key
-    def bind_tools(self, tools, **kwargs):  # its replies are scripted below
-        return self
 
 @dataclass
 class Context:
@@ -125,99 +124,36 @@ def recall(runtime: ToolRuntime[Context]) -> str:
     items = runtime.store.search(("memories", runtime.context.user_id))
     return "; ".join(i.value["text"] for i in items) or "nothing saved"
 
-store = InMemoryStore()
+model = ChatOpenAI(
+    base_url="https://integrate.api.nvidia.com/v1",
+    api_key=os.environ["NVIDIA_API_KEY"],
+    model=os.environ.get("NVIDIA_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b"),
+    extra_body={"chat_template_kwargs": {"enable_thinking": False}},
+    temperature=0)
+agent = create_agent(model, tools=[remember, recall], store=InMemoryStore(), context_schema=Context)
 
-def run(user, tool_name, args):
-    model = FakeModel(messages=iter([
-        AIMessage("", tool_calls=[{"name": tool_name, "args": args, "id": "1"}]),
-        AIMessage("Done.")]))
-    agent = create_agent(model, tools=[remember, recall], store=store, context_schema=Context)
-    result = agent.invoke({"messages": [{"role": "user", "content": "go"}]},
+def ask(user, text):
+    result = agent.invoke({"messages": [{"role": "user", "content": text}]},
                           context=Context(user_id=user))
-    return result["messages"][-2].text      # the tool's result
+    return [m.text for m in result["messages"] if m.type == "tool"]
 
-run("meena", "remember", {"text": "likes short answers"})
-print("meena:", run("meena", "recall", {}))
-print("ben:", run("ben", "recall", {}))
+ask("meena", "Use remember to save this: I like short answers.")
+print("meena:", ask("meena", "Use recall. What do you know about me?"))
+print("ben:", ask("ben", "Use recall. What do you know about me?"))
 ```
 
-Expected:
+How to read it:
+
+- `runtime.store` is the store; `runtime.context.user_id` says who is calling, and the model cannot change it.
+- `remember` puts a note in that user's folder; `recall` searches only that folder.
+- `context=Context(user_id=user)` is set by your program on every call.
+- `ask` returns the tool results, so you see what the tools really did.
+
+One example run (the saved wording may differ):
 
 ```text
-meena: likes short answers
-ben: nothing saved
-```
-
-## Break
-Teacher note: The learner writes 1 to 3 lines that fix it. Hint if stuck: look at the first argument of put and search. Do not show the answer below until they have tried twice.
-
-A shortcut: one namespace for everyone. Now Ben can read what Meena saved.
-
-```python
-from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
-from langchain.messages import AIMessage
-from dataclasses import dataclass
-from langchain.agents import create_agent
-from langchain.tools import tool, ToolRuntime
-from langgraph.store.memory import InMemoryStore
-
-class FakeModel(GenericFakeChatModel):      # stand-in model: no API key
-    def bind_tools(self, tools, **kwargs):  # its replies are scripted below
-        return self
-
-@dataclass
-class Context:
-    user_id: str
-
-def namespace(runtime):
-    return ("memories",)
-
-@tool
-def remember(text: str, runtime: ToolRuntime[Context]) -> str:
-    """Save one fact about the user."""
-    runtime.store.put(namespace(runtime), "note", {"text": text})
-    return "saved"
-
-@tool
-def recall(runtime: ToolRuntime[Context]) -> str:
-    """Read the saved facts about the user."""
-    items = runtime.store.search(namespace(runtime))
-    return "; ".join(i.value["text"] for i in items) or "nothing saved"
-
-store = InMemoryStore()
-
-def run(user, tool_name, args):
-    model = FakeModel(messages=iter([
-        AIMessage("", tool_calls=[{"name": tool_name, "args": args, "id": "1"}]),
-        AIMessage("Done.")]))
-    agent = create_agent(model, tools=[remember, recall], store=store, context_schema=Context)
-    result = agent.invoke({"messages": [{"role": "user", "content": "go"}]},
-                          context=Context(user_id=user))
-    return result["messages"][-2].text      # the tool's result
-
-run("meena", "remember", {"text": "likes short answers"})
-print("meena:", run("meena", "recall", {}))
-print("ben:", run("ben", "recall", {}))
-```
-
-It prints:
-
-```text
-meena: likes short answers
-ben: likes short answers
-```
-
-Answer (for the teacher):
-
-```python
-return ("memories", runtime.context.user_id)
-```
-
-With the fix it prints:
-
-```text
-meena: likes short answers
-ben: nothing saved
+meena: ['likes short answers']
+ben: ['nothing saved']
 ```
 
 ## Wrap

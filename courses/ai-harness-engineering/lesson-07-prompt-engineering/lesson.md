@@ -2,14 +2,14 @@
 
 Goal: Write instructions an agent follows well, and keep them healthy over months.
 
-Teacher note (flow: five stages): The learner does the thinking; aim for about 12 minutes. One stage per message and ONE question, then STOP. Never show a solution before the learner has felt the problem. Wrong answer: one hint and a different question; wrong again: give the answer kindly. 'Just tell me': tell them. The learner writes every fix; never create or edit their files.
+Teacher note (flow: five stages): The learner does the thinking; aim for about 12 minutes. One stage per message and ONE question, then STOP. The first guess is optional ('not sure' is fine). After that, teach before you ask. Stuck or 'I don't know': explain, then ask something smaller; after one retry give the answer and why. 'Just tell me': tell them. Never create or edit their files.
 
 ## Problem
 
 A developer fixes her agent one failure at a time, adding a rule each time. "Never read more than three files." Later: "Always read every file that could matter." Then "Keep answers very short", and later "Always explain your reasoning in full." After a month there are sixty rules, and she cannot tell which rule causes which behavior.
 
-Teacher note (question): How would you clean this up so it does not happen again?
-Teacher note (hint): Some rules fight each other. What would you want to know about each rule?
+Teacher note (question): Sixty rules, and some clash. What would you guess helps? A) Add one more rule on top B) Tidy them and remove the ones that fix nothing C) Not sure
+Teacher note (hint): Do not hint or retry. Any choice, or 'not sure', is fine: go on to the idea.
 Teacher note (answer): Give the prompt a clear shape, state a reason for each rule, and remove rules that fix nothing.
 
 ## Concept
@@ -43,69 +43,51 @@ Teacher note (answer): B. It says what to do and why.
 
 ## Code
 
-A prompt can be built from parts, so each part is easy to change.
+A prompt built from parts, tried against no prompt at all on a real model.
+
+Setup is the same as in "What Is a Harness?": `pip install openai` and your key in `NVIDIA_API_KEY`.
 
 ```python
-role = "You help a person understand the files in this folder."
-rules = [("Keep answers under five lines", "they read on a phone")]
+import os
+from openai import OpenAI
 
-lines = ["<role>" + role + "</role>"]
-for rule, why in rules:
-    lines.append(f"- {rule}, because {why}.")
+client = OpenAI(base_url="https://integrate.api.nvidia.com/v1",
+                api_key=os.environ["NVIDIA_API_KEY"])
+MODEL = os.environ.get("NVIDIA_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b")
 
-print("\n".join(lines))
+def ask(messages, **extra):
+    reply = client.chat.completions.create(
+        model=MODEL, messages=messages, max_tokens=1000,
+        extra_body={"chat_template_kwargs": {"enable_thinking": False}}, **extra)
+    return reply.choices[0].message
+
+role = "You help a person understand the files in a folder."
+rules = [("Answer in one line of plain text", "they read on a phone"),
+         ("If you were not shown a file, say you have not seen it",
+          "a guess would mislead them")]
+system = "<role>" + role + "</role>\n"
+system += "\n".join(f"- {rule}, because {why}." for rule, why in rules)
+question = {"role": "user", "content": "What is inside config.py?"}
+
+print("no prompt:", ask([question]).content)
+print("with prompt:", ask([{"role": "system", "content": system}, question]).content)
 ```
 
-Teacher note (expected output): show this only AFTER the learner predicted and ran it.
+How to read it:
+
+- `role` says who the model is, and each rule carries its reason.
+- `system` joins them into one system message.
+- The same question is sent without and with that message.
+
+Teacher note (expected output): show this only AFTER the learner predicted and ran it. This is one example run: a real model words things differently and may choose differently, so compare the shape, not the words. If it differs, ask why.
 ```text
-<role>You help a person understand the files in this folder.</role>
-- Keep answers under five lines, because they read on a phone.
+no prompt: A config.py file usually holds settings such as paths and keys.
+with prompt: I have not seen config.py.
 ```
 
-Teacher note (question): Write down what you expect the two printed lines to look like.
-Teacher note (hint): The second line joins the rule and its reason with one word.
-Teacher note (answer): The role in tags, then "- Keep answers under five lines, because they read on a phone."
-
-## Break
-
-Second problem: months later the prompt is growing again. Every rule should point to a failure it fixed. If it cannot, remove it.
-
-```python
-rules = [
-    ("If you cannot find something, say so", "invented a file name"),
-    ("Never read more than three files", ""),
-    ("Explain your reasoning in full", ""),
-]
-
-def build(rules):
-    return [rule for rule, fixed in rules]
-
-for rule in build(rules):
-    print("-", rule)
-```
-
-Output of the broken code:
-
-```text
-- If you cannot find something, say so
-- Never read more than three files
-- Explain your reasoning in full
-```
-
-Teacher note (question): Change 1 line in build so only rules that fixed a real failure stay.
-Teacher note (hint): The second item in each pair says what failure it fixed.
-Teacher note (answer): Add `if fixed` to the list comprehension.
-
-Teacher note (fix): private. The learner writes it; one way that works:
-```fix
--    return [rule for rule, fixed in rules]
-+    return [rule for rule, fixed in rules if fixed]
-```
-
-Teacher note (output after the fix):
-```text
-- If you cannot find something, say so
-```
+Teacher note (question): What will the model do differently with the prompt when asked about a file it never saw?
+Teacher note (hint): Read the second rule.
+Teacher note (answer): It should say it has not seen the file, not guess.
 
 ## Wrap
 

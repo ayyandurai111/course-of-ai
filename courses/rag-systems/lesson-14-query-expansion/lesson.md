@@ -4,7 +4,7 @@ Goal: Search with several rewordings of a question, or with an invented answer, 
 
 Format: question-led
 
-Teacher note (how to teach): Teach one stage at a time and ask one question per message. The learner guesses before any solution, runs the code and writes the fix. Never create or edit their files. Keep it short and friendly. Praise only real things. Never invent numbers or claims.
+Teacher note (how to teach): Teach one stage at a time and ask one question per message. The first guess is optional; after that teach before you ask, and on 'I don't know' explain instead of asking again. The learner runs the code. Never create or edit their files. Keep it short and friendly. Praise only real things. Never invent numbers or claims.
 
 ## Stage 1: Problem
 
@@ -15,14 +15,15 @@ A user types a short, rough question.
 
 The documents do cover it, under 'defective items' and 'refund'.
 
-Teacher note: Ask: "Why do you think nothing was found?" Then STOP. A good answer: The question is vague and uses other words than the documents. If it is wrong, give this hint: "Compare the user's words with the document's words." and ask: "Is 'broke' the word a policy would use?" If wrong again, give the answer kindly and go on. Do not give the solution in this stage.
+Teacher note: Ask, as an optional guess from everyday sense: "Why might the app not know?" A) The user's words differ from the document's words  B) There is no document  C) Not sure. Then STOP. Any reply is fine. No hint and no retry: go on to the concept. Do not give the solution in this stage.
 
 ## Stage 2: Concept
 
 Change the question. **Multi-query**: the model writes 3 other ways to ask it, we search with all 4 and merge. **HyDE**: the model writes a short pretend answer and we search with that, because it looks more like a document.
 
-Teacher note: Start by linking this to the learner's guess, in one sentence. Explain briefly. Then ask one multiple-choice question: "When do these tricks help least?" A) The question is vague  B) The question is very short  C) The question is already clear and exact  D) The user uses other words than the documents
-Teacher note: The answer is C: The question is already clear and exact. Then STOP. If the pick is wrong, give this hint: "Both tricks fix a mismatch." and ask: "If the question already matches the document, what is left to fix?" If wrong again, give the answer kindly and go on.
+For example, "stuff broke, money back?" can be reworded as "refund for a defective item", which matches the documents better.
+
+Teacher note: Teach the text above first. Then ask: "When do these tricks help least?" A) The question is vague  B) The question is very short  C) The question is already clear and exact. Then STOP. The answer is C. If wrong, give this hint: "Both tricks fix a mismatch." If wrong again, give the answer kindly and go on.
 
 ### More, only if the learner asks
 
@@ -49,71 +50,61 @@ Multi-query helps when the question is vague or uses other words than your docum
 
 ## Stage 3: Code
 
-Show this program in the chat. The learner reads it first.
+Run this with the same setup as lesson 1: `openai` installed and `NVIDIA_API_KEY` set.
 
 ```python
-docs = ["defective items get a refund", "shipping takes days"]
-rewordings = ["stuff broke money back", "defective product refund", "refund for damaged item"]
+import os
+from openai import OpenAI
+
+client = OpenAI(base_url="https://integrate.api.nvidia.com/v1",
+                api_key=os.environ["NVIDIA_API_KEY"])
+
+MODEL = os.environ.get("NVIDIA_MODEL", "mistralai/mistral-large-4-1t-a52b")
+
+def ask(prompt):
+    reply = client.chat.completions.create(
+        model=MODEL, messages=[{"role": "user", "content": prompt}])
+    return reply.choices[0].message.content
+
+EMBED = os.environ.get("NVIDIA_EMBED_MODEL", "nvidia/nemotron-3.5-embed-1b")
+
+def embed(texts, kind):
+    data = client.embeddings.create(model=EMBED, input=texts,
+                                    extra_body={"input_type": kind}).data
+    return [d.embedding for d in data]
+
+docs = ["Defective items get a refund.", "Shipping takes a few days."]
+question = "stuff broke, money back?"
+
+reply = ask(f"Write 3 other ways to ask this, one per line, no numbers:\n{question}")
+queries = [question] + [line for line in reply.split("\n") if line.strip()][:3]
+vectors = embed(docs, "passage")
 
 found = set()
-for query in rewordings:
-    for doc in docs:
-        if set(query.split()) & set(doc.split()):
-            found.add(doc)
+for v in embed(queries, "query"):
+    scores = [sum(a * b for a, b in zip(v, d)) for d in vectors]
+    found.add(docs[scores.index(max(scores))])
 
-print(len(found), sorted(found))
+print("SEARCHES:", len(queries))
+print("FOUND:", sorted(found))
 ```
 
-Teacher note: Ask: "What do you think it prints?" Then STOP. After the guess, ask them to run it and tell you what they see. Why it prints that: The first wording matches nothing, but the others share 'defective' and 'refund' with the first document. If the guess is wrong, give this hint: "A match needs one shared word." and ask: "Which wording shares a word with a document?" If wrong again, explain kindly and let them run it.
+How to read it:
 
-Expected output:
+- The model writes other ways to ask.
+- We search with the original and the new ones.
+- A set merges the results, so none appears twice.
+
+Teacher note: Show the program and "How to read it". Ask: "If the model returns 3 lines, how many searches run?" Then STOP. The answer: Four: the original plus three. If wrong, give this hint: "Look at how `queries` is built." If wrong again, explain kindly. Then ask them to run it. Real wording and numbers will differ.
+
+Example output (illustrative; yours will differ):
 
 ```text
-1 ['defective items get a refund']
+SEARCHES: 4
+FOUND: ['Defective items get a refund.']
 ```
 
-## Stage 4: Break
+## Stage 4: Wrap
 
-HyDE's pretend answer slips into the sources.
-
-```python
-pretend = "We refund broken items within 90 days."
-found = ["Defective items get a refund within 60 days."]
-
-context = [pretend] + found
-
-for n, text in enumerate(context, 1):
-    print(f"[{n}] {text}")
-```
-
-It prints:
-
-```text
-[1] We refund broken items within 90 days.
-[2] Defective items get a refund within 60 days.
-```
-
-Teacher note: Ask: "Which 1 to 3 lines would you change to fix it?" Then STOP. The learner writes the lines. If the fix is wrong, give this hint: "The pretend answer may be wrong. It has one job only." and ask: "Is the pretend answer one of your documents?" If wrong again, show the model fix kindly and go on. Any fix that works is fine.
-
-Model fix. Replace:
-
-```python
-context = [pretend] + found
-```
-
-With:
-
-```python
-context = found
-```
-
-Fixed output:
-
-```text
-[1] Defective items get a refund within 60 days.
-```
-
-## Stage 5: Wrap
-
-Teacher note: Ask: "In one line: why may the pretend answer never be a source?" Then STOP. A good answer: The model made it up, so it may be wrong; it is only used to search. If it is wrong, give this hint: "Who wrote that text?" and ask: "Would you show a customer a made-up rule as proof?" If wrong again, give the answer kindly and go on.
+Teacher note: Ask: "In one line: why search with more than one wording?" Then STOP. A good answer: Another wording can match a document that the first one misses. If it is wrong, give this hint: "Does the user use the same words as the document?" If wrong again, give the answer kindly and go on.
 Teacher note: After the learner's line, call next_stage with their words. Then give a one-sentence teaser for the next lesson, "Measure Retrieval". Its goal is: "Give your RAG app a score for retrieval quality, so you can tell if a change helps." Promise nothing beyond that.

@@ -2,14 +2,14 @@
 
 Goal: See that an AI agent is a model plus everything built around it, and feel that idea by doing the harness's job.
 
-Teacher note (flow: five stages): The learner does the thinking; aim for about 12 minutes. One stage per message and ONE question, then STOP. Never show a solution before the learner has felt the problem. Wrong answer: one hint and a different question; wrong again: give the answer kindly. 'Just tell me': tell them. The learner writes every fix; never create or edit their files.
+Teacher note (flow: five stages): The learner does the thinking; aim for about 12 minutes. One stage per message and ONE question, then STOP. The first guess is optional ('not sure' is fine). After that, teach before you ask. Stuck or 'I don't know': explain, then ask something smaller; after one retry give the answer and why. 'Just tell me': tell them. Never create or edit their files.
 
 ## Problem
 
 Two AI assistants use the same model. You ask both to fix the failing tests in your project. The first says the bug is in `utils.py`, in a function called `parse_date`, and gives a neat fix. But your project has no `utils.py`. The second lists your files, reads the error, changes one line, runs the tests, and tells you they pass.
 
-Teacher note (question): Same model, same words in. What would you give the first assistant so it stops inventing files?
-Teacher note (hint): What did the second one look at before it answered?
+Teacher note (question): Why do you think the first assistant talked about a file you do not have? A) It never looked at your project B) It was in a hurry C) Not sure
+Teacher note (hint): Do not hint or retry. Any choice, or 'not sure', is fine: go on to the idea.
 Teacher note (answer): Your real files: something has to look at them and put them in front of the model.
 
 ## Concept
@@ -38,71 +38,56 @@ Teacher note (answer): C. The harness opened it; the model only asked.
 
 ## Code
 
-The fake model can only use what is in the prompt it receives.
+The same real model, asked the same question twice. Only the second time does the harness put your file list in front of it.
+
+### Setup (once)
+
+1. Make a free account at build.nvidia.com and create an API key. The free API has rate limits and is meant for learning and trying things out.
+2. Install the package: `pip install openai`
+3. Set the key in your own terminal. Never paste it into the chat or into your code.
+   Windows PowerShell: `$env:NVIDIA_API_KEY="your key"`
+   Mac or Linux: `export NVIDIA_API_KEY="your key"`
+
+Models on the free API change. If you get an error that the model is not found, pick one with tool calling on build.nvidia.com and set it in `NVIDIA_MODEL`.
 
 ```python
-def fake_model(prompt):
-    if "Files:" not in prompt:
-        return "I think there are 12 Python files."
-    count = prompt.count(".py")
-    return f"There are {count} Python files."
+import os
+from openai import OpenAI
 
-question = "How many Python files are there?"
+client = OpenAI(base_url="https://integrate.api.nvidia.com/v1",
+                api_key=os.environ["NVIDIA_API_KEY"])
+MODEL = os.environ.get("NVIDIA_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b")
+
+def ask(messages, **extra):
+    reply = client.chat.completions.create(
+        model=MODEL, messages=messages, max_tokens=1000,
+        extra_body={"chat_template_kwargs": {"enable_thinking": False}}, **extra)
+    return reply.choices[0].message
+
 listing = ["helpers.py", "inventory.py", "main.py", "notes.md"]
+question = "How many Python files are in my project? Answer in one short line."
 
-print(fake_model(question))
-print(fake_model(question + " Files: " + ", ".join(listing)))
+print("without files:", ask([{"role": "user", "content": question}]).content)
+
+context = "Files: " + ", ".join(listing) + ". "      # the harness adds this
+print("with files:", ask([{"role": "user", "content": context + question}]).content)
 ```
 
-Teacher note (expected output): show this only AFTER the learner predicted and ran it.
+How to read it:
+
+- `ask` is one model call with only the messages you pass in.
+- `listing` is what the program knows about your folder; the model does not know it.
+- `context` turns that list into text and puts it in front of the second question.
+
+Teacher note (expected output): show this only AFTER the learner predicted and ran it. This is one example run: a real model words things differently and may choose differently, so compare the shape, not the words. If it differs, ask why.
 ```text
-I think there are 12 Python files.
-There are 3 Python files.
+without files: I cannot see your project.
+with files: You have 3 Python files.
 ```
 
-Teacher note (question): What will the first and the second answer say?
+Teacher note (question): Which of the two calls can answer correctly, and why?
 Teacher note (hint): What does the model know in the first call?
-Teacher note (answer): First a guess (12), then 3.
-
-## Break
-
-You were the harness: you pasted the list in. But the harness also chooses what to show. This one shows everything on the disk, including the agent's own code, so the answer is wrong again.
-
-The model did not become smarter between the two calls. You changed one thing: you showed it your files. The harness does it automatically, many times, without you watching.
-
-```python
-def fake_model(prompt):
-    return f"There are {prompt.count('.py')} Python files."
-
-disk = ["workspace/helpers.py", "workspace/main.py",
-        "workspace/inventory.py", "harness/loop.py", "harness/llm.py"]
-
-def files_to_show():
-    return disk
-
-print(fake_model("Files: " + ", ".join(files_to_show())))
-```
-
-Output of the broken code:
-
-```text
-There are 5 Python files.
-```
-
-Teacher note (question): The question is about the workspace folder only. Change 1 to 3 lines in files_to_show.
-Teacher note (hint): Each path starts with its folder name.
-Teacher note (answer): Return only the paths that start with "workspace/".
-
-Teacher note (fix): private. The learner writes it; one way that works:
-```fix
--    return disk
-+    return [f for f in disk if f.startswith("workspace/")]
-```
-
-Teacher note (output after the fix):
-```text
-There are 3 Python files.
-```
+Teacher note (answer): Only the second: it was shown the files.
 
 ## Wrap
 

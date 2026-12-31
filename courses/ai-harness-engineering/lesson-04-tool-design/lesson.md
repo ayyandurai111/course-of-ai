@@ -2,14 +2,14 @@
 
 Goal: Write tools that a model uses well, because the model only sees a name, a description and the inputs.
 
-Teacher note (flow: five stages): The learner does the thinking; aim for about 12 minutes. One stage per message and ONE question, then STOP. Never show a solution before the learner has felt the problem. Wrong answer: one hint and a different question; wrong again: give the answer kindly. 'Just tell me': tell them. The learner writes every fix; never create or edit their files.
+Teacher note (flow: five stages): The learner does the thinking; aim for about 12 minutes. One stage per message and ONE question, then STOP. The first guess is optional ('not sure' is fine). After that, teach before you ask. Stuck or 'I don't know': explain, then ask something smaller; after one retry give the answer and why. 'Just tell me': tell them. Never create or edit their files.
 
 ## Problem
 
 A developer builds an agent to answer questions about customer orders. Her `get_order` tool returns everything the database knows: forty fields, including internal codes and a long list of past events. First tests look fine. Then orders with many events arrive, and the agent starts giving wrong delivery dates. The model is not broken.
 
-Teacher note (question): What would you change about the tool?
-Teacher note (hint): Think of reading forty fields to find one date, with nobody telling you which field it is.
+Teacher note (question): The tool returns forty fields and the agent reads the wrong date. What would you guess helps? A) Send only the few fields needed B) Send even more fields C) Not sure
+Teacher note (hint): Do not hint or retry. Any choice, or 'not sure', is fine: go on to the idea.
 Teacher note (answer): Return only the few fields that matter, with clear names, and explain them in the description.
 
 ## Concept
@@ -39,81 +39,67 @@ Teacher note (answer): B. A clear description removes guessing.
 
 ## Code
 
-Compare what the model would have to read before and after trimming.
+The same real question with two sets of tools: vague ones and clear ones.
+
+Setup is the same as in "What Is a Harness?": `pip install openai` and your key in `NVIDIA_API_KEY`.
 
 ```python
-row = {"f%02d" % i: "internal-code" for i in range(38)}
-row["created"] = "2026-03-01"
-row["delivery_date"] = "2026-03-09"
+import os
+from openai import OpenAI
 
-def get_order(full):
-    if full:
-        return row
-    return {"delivery_date": row["delivery_date"]}
+client = OpenAI(base_url="https://integrate.api.nvidia.com/v1",
+                api_key=os.environ["NVIDIA_API_KEY"])
+MODEL = os.environ.get("NVIDIA_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b")
 
-print(len(get_order(True)), "fields,", len(str(get_order(True))), "chars")
-print(len(get_order(False)), "field,", get_order(False))
+def ask(messages, **extra):
+    reply = client.chat.completions.create(
+        model=MODEL, messages=messages, max_tokens=1000,
+        extra_body={"chat_template_kwargs": {"enable_thinking": False}}, **extra)
+    return reply.choices[0].message
+
+def tool(name, description, *inputs):
+    return {"type": "function", "function": {
+        "name": name, "description": description,
+        "parameters": {"type": "object", "required": list(inputs),
+                       "properties": {i: {"type": "string"} for i in inputs}}}}
+
+question = [{"role": "user", "content": "When will order 1182 arrive? Use a tool."}]
+
+def first_choice(tools):
+    msg = ask(question, tools=tools)
+    return msg.tool_calls[0].function.name if msg.tool_calls else "no tool"
+
+vague = [tool("f1", "Helper.", "x"), tool("f2", "Gets data.", "x")]
+clear = [tool("find_customer", "Find a customer's address by name.", "name"),
+         tool("get_delivery_date", "Delivery date of one order.", "order_id")]
+
+print("vague tools ->", first_choice(vague))
+print("clear tools ->", first_choice(clear))
 ```
 
-Teacher note (expected output): show this only AFTER the learner predicted and ran it.
+How to read it:
+
+- `first_choice` asks the same question and returns the name of the first tool picked.
+- `vague` and `clear` are two sets of tool descriptions.
+- No tool is ever run here; only the choice is printed.
+
+Teacher note (expected output): show this only AFTER the learner predicted and ran it. This is one example run: a real model words things differently and may choose differently, so compare the shape, not the words. If it differs, ask why.
 ```text
-40 fields, 968 chars
-1 field, {'delivery_date': '2026-03-09'}
+vague tools -> f2
+clear tools -> get_delivery_date
 ```
 
-Teacher note (question): How many fields does the first line report, and what does the second line show?
-Teacher note (hint): Count the generated fields plus the two added ones.
-Teacher note (answer): 40 fields; then 1 field with the delivery date.
-
-## Break
-
-Second problem: the agent asks for a file that does not exist. The error says nothing useful, so the model has no next step and gives up.
-
-```python
-files = ["helpers.py", "inventory.py", "main.py"]
-
-def read_file(path):
-    if path not in files:
-        return "Error 2"
-    return "contents of " + path
-
-def fake_model(result):
-    for name in files:
-        if name in result:
-            return read_file(name)
-    return "I give up."
-
-print(fake_model(read_file("inventroy.py")))
-```
-
-Output of the broken code:
-
-```text
-I give up.
-```
-
-Teacher note (question): Rewrite the error line (1 to 3 lines) so the model can recover.
-Teacher note (hint): What would you want to be told: what went wrong, and what else?
-Teacher note (answer): Say which file is missing and list the files that exist.
-
-Teacher note (fix): private. The learner writes it; one way that works:
-```fix
--        return "Error 2"
-+        return f"No file at '{path}'. Files here: {', '.join(files)}"
-```
-
-Teacher note (output after the fix):
-```text
-contents of helpers.py
-```
+Teacher note (question): With which set can the model choose with good reason?
+Teacher note (hint): The model sees only names, descriptions and inputs.
+Teacher note (answer): The clear set. With vague tools it has to guess.
 
 ## Wrap
 
-Every error message is a hint: say what went wrong and what to try. Most teams do not want to rewrite the same tools for every agent. Next, "MCP and Integrations": write a tool once and let any agent use it.
+Most teams do not want to rewrite the same tools for every agent. Next, "MCP and Integrations": write a tool once and let any agent use it.
 
 ### Go deeper (only if the learner asks)
 **Make errors useful.** Compare `Error: [Errno 2] No such file or directory: 'nothing.txt'` with `No file at 'nothing.txt'. Files in '.': helpers.py, inventory.py, main.py`. The second gives the model what it needs for the next step. Every error message is a hint: say what went wrong and what to try.
 
-Teacher note (question): In one line: why is an error message part of your prompt?
-Teacher note (hint): Who reads the error?
-Teacher note (answer): The model reads it and chooses its next step from it.
+Teacher note (question): In one line: why does the model need a clear tool description?
+Teacher note (hint): What can the model see of your tool?
+Teacher note (answer): The model never sees the code, only the name, description and inputs, so it chooses from those.

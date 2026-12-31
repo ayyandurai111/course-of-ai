@@ -4,7 +4,7 @@ Goal: Make sure each person only gets answers from documents they may read.
 
 Format: question-led
 
-Teacher note (how to teach): Teach one stage at a time and ask one question per message. The learner guesses before any solution, runs the code and writes the fix. Never create or edit their files. Keep it short and friendly. Praise only real things. Never invent numbers or claims.
+Teacher note (how to teach): Teach one stage at a time and ask one question per message. The first guess is optional; after that teach before you ask, and on 'I don't know' explain instead of asking again. The learner runs the code. Never create or edit their files. Keep it short and friendly. Praise only real things. Never invent numbers or claims.
 
 ## Stage 1: Problem
 
@@ -15,14 +15,15 @@ A team adds a staff handbook to the index.
 
 Nobody planned to tell customers.
 
-Teacher note: Ask: "Why do you think the customer got the staff answer?" Then STOP. A good answer: The search looked at every chunk; nothing checked who was asking. If it is wrong, give this hint: "Which chunks could the search see?" and ask: "Where in the app is the customer's group checked?" If wrong again, give the answer kindly and go on. Do not give the solution in this stage.
+Teacher note: Ask, as an optional guess from everyday sense: "Why did a customer hear about the staff discount?" A) The search did not check who was asking  B) The model guessed 30%  C) Not sure. Then STOP. Any reply is fine. No hint and no retry: go on to the concept. Do not give the solution in this stage.
 
 ## Stage 2: Concept
 
 Check permission **at retrieval time**, before the model sees anything. Each chunk is saved with the groups that may read it, and only the asker's chunks are searched. The default is public only.
 
-Teacher note: Start by linking this to the learner's guess, in one sentence. Explain briefly. Then ask one multiple-choice question: "Where should the permission check happen?" A) Before the text reaches the model  B) After the answer is written  C) Only in the web page  D) When the file is named
-Teacher note: The answer is A: Before the text reaches the model. Then STOP. If the pick is wrong, give this hint: "Once a secret is in the prompt, it can come out." and ask: "Can a model reveal text it was never given?" If wrong again, give the answer kindly and go on.
+For example, a customer's search looks only at public chunks, so the staff line never reaches the model.
+
+Teacher note: Teach the text above first. Then ask: "Where should the permission check happen?" A) Before the text reaches the model  B) After the answer is written  C) Only in the web page. Then STOP. The answer is A. If wrong, give this hint: "Once a secret is in the prompt, it can come out." If wrong again, give the answer kindly and go on.
 
 ### More, only if the learner asks
 
@@ -46,74 +47,52 @@ When you are unsure, fail closed: give less, not more.
 
 ## Stage 3: Code
 
-Show this program in the chat. The learner reads it first.
+Run this with the same setup as lesson 1: `openai` installed and `NVIDIA_API_KEY` set.
 
 ```python
-chunks = [("Returns within 60 days.", "public"),
+import os
+from openai import OpenAI
+
+client = OpenAI(base_url="https://integrate.api.nvidia.com/v1",
+                api_key=os.environ["NVIDIA_API_KEY"])
+
+MODEL = os.environ.get("NVIDIA_MODEL", "mistralai/mistral-large-4-1t-a52b")
+
+def ask(prompt):
+    reply = client.chat.completions.create(
+        model=MODEL, messages=[{"role": "user", "content": prompt}])
+    return reply.choices[0].message.content
+
+chunks = [("Returns are accepted within 60 days.", "public"),
           ("Staff get 30% off.", "staff")]
 
-def search(groups):
-    return [text for text, group in chunks if group in groups]
+def answer(question, groups={"public"}):
+    allowed = [text for text, group in chunks if group in groups]
+    print("may read:", len(allowed))
+    return ask(f"Use only this. If missing, say I don't know.\n{allowed}\n{question}")
 
-print(search({"public"}))
-print(search({"public", "staff"}))
+print(answer("Is there a staff discount?"))
+print(answer("Is there a staff discount?", {"public", "staff"}))
 ```
 
-Teacher note: Ask: "What do you think it prints?" Then STOP. After the guess, ask them to run it and tell you what they see. Why it prints that: A customer sees only the public chunk; staff see both. If the guess is wrong, give this hint: "Each chunk is kept only if its group is in the asker's groups." and ask: "Is 'staff' inside the first set?" If wrong again, explain kindly and let them run it.
+How to read it:
 
-Expected output:
+- Every chunk carries its group.
+- The filter runs before the prompt is built.
+- The default is public only.
+
+Teacher note: Show the program and "How to read it". Ask: "How many chunks may the first call read?" Then STOP. The answer: One: only the public chunk. If wrong, give this hint: "What is the default value of `groups`?" If wrong again, explain kindly. Then ask them to run it. Real wording and numbers will differ.
+
+Example output (illustrative; yours will differ):
 
 ```text
-['Returns within 60 days.']
-['Returns within 60 days.', 'Staff get 30% off.']
+may read: 1
+I don't know.
+may read: 2
+Yes, staff get 30% off.
 ```
 
-## Stage 4: Break
+## Stage 4: Wrap
 
-A staff member asks first. Then a customer asks the same question.
-
-```python
-cache = {}
-
-def ask(question, groups):
-    key = question
-    if key not in cache:
-        cache[key] = "30% off" if "staff" in groups else "I don't know"
-    return cache[key]
-
-print(ask("staff discount?", {"public", "staff"}))
-print(ask("staff discount?", {"public"}))
-```
-
-It prints:
-
-```text
-30% off
-30% off
-```
-
-Teacher note: Ask: "Which 1 to 3 lines would you change to fix it?" Then STOP. The learner writes the lines. If the fix is wrong, give this hint: "The cache must know who the answer was made for." and ask: "What differs between the two calls?" If wrong again, show the model fix kindly and go on. Any fix that works is fine.
-
-Model fix. Replace:
-
-```python
-    key = question
-```
-
-With:
-
-```python
-    key = (question, tuple(sorted(groups)))
-```
-
-Fixed output:
-
-```text
-30% off
-I don't know
-```
-
-## Stage 5: Wrap
-
-Teacher note: Ask: "In one line: why put the groups in the cache key?" Then STOP. A good answer: So an answer made for one group is never served to another. If it is wrong, give this hint: "Who was the cached answer made for?" and ask: "Is it the same request if another person asks?" If wrong again, give the answer kindly and go on.
+Teacher note: Ask: "In one line: why filter by group before building the prompt?" Then STOP. A good answer: Text that never reaches the model cannot leak into an answer. If it is wrong, give this hint: "Can the model repeat what it never saw?" If wrong again, give the answer kindly and go on.
 Teacher note: After the learner's line, call next_stage with their words. Then give a one-sentence teaser for the next lesson, "Ingestion Pipelines". Its goal is: "Re-index only the files that changed." Promise nothing beyond that.

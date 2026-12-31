@@ -1,6 +1,6 @@
 {
   "title": "LangChain Agents",
-  "description": "Build your own AI agent with the current LangChain 1.x, one small lesson at a time: models and messages, tools, create_agent, structured output, memory, RAG, middleware, human approval, MCP, multi-agent, Deep Agents, LangGraph, streaming, testing and tracing. In short question-led lessons you see a problem, predict what the code does and write the fix yourself. The samples run on a basic laptop with a fake model, so no API key is needed.",
+  "description": "Build your own AI agent with the current LangChain 1.x, one small lesson at a time: models and messages, tools, create_agent, structured output, memory, RAG, middleware, human approval, MCP, multi-agent, Deep Agents, LangGraph, streaming, testing and tracing. In short question-led lessons you see a problem, predict what the code does and write the fix yourself. The samples are real code that runs on a basic laptop and calls NVIDIA's free API, so you need a free key from build.nvidia.com.",
   "category": "developer",
   "published": false,
   "sort": 3,

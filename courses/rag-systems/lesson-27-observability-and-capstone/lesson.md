@@ -4,7 +4,7 @@ Goal: See every question your app answers, and block changes that make it worse.
 
 Format: question-led
 
-Teacher note (how to teach): Teach one stage at a time and ask one question per message. The learner guesses before any solution, runs the code and writes the fix. Never create or edit their files. Keep it short and friendly. Praise only real things. Never invent numbers or claims.
+Teacher note (how to teach): Teach one stage at a time and ask one question per message. The first guess is optional; after that teach before you ask, and on 'I don't know' explain instead of asking again. The learner runs the code. Never create or edit their files. Keep it short and friendly. Praise only real things. Never invent numbers or claims.
 
 ## Stage 1: Problem
 
@@ -15,14 +15,15 @@ A customer says an answer was wrong yesterday.
 
 Nobody can see what was retrieved or how long it took.
 
-Teacher note: Ask: "Why do you think nobody can explain the answer?" Then STOP. A good answer: The app kept no record of what it retrieved and did. If it is wrong, give this hint: "What would you need to look at?" and ask: "Was anything written down when the question came in?" If wrong again, give the answer kindly and go on. Do not give the solution in this stage.
+Teacher note: Ask, as an optional guess from everyday sense: "Why can nobody explain yesterday's answer?" A) Nothing was recorded when it was made  B) The customer is wrong  C) Not sure. Then STOP. Any reply is fine. No hint and no retry: go on to the concept. Do not give the solution in this stage.
 
 ## Stage 2: Concept
 
 Write one JSON line per question to a trace log: question, groups, mode, cache result, stage times, chunk ids, corpus version and whether it refused. Never log secrets, and remember that questions can hold private details.
 
-Teacher note: Start by linking this to the learner's guess, in one sentence. Explain briefly. Then ask one multiple-choice question: "Which should NOT go into the trace?" A) Stage times  B) Chunk ids  C) The API key  D) Corpus version
-Teacher note: The answer is C: The API key. Then STOP. If the pick is wrong, give this hint: "Logs live longer than you expect." and ask: "Which of these would harm you if someone read the log?" If wrong again, give the answer kindly and go on.
+For example, one log line can hold the question, the chunk ids and the time each stage took, but never the API key.
+
+Teacher note: Teach the text above first. Then ask: "Which should NOT go into the trace?" A) Stage times  B) Chunk ids  C) The API key. Then STOP. The answer is C. If wrong, give this hint: "Logs live longer than you expect." If wrong again, give the answer kindly and go on.
 
 ### More, only if the learner asks
 
@@ -46,72 +47,54 @@ Where next: a bigger vector database, streaming answers, and real users.
 
 ## Stage 3: Code
 
-Show this program in the chat. The learner reads it first.
+Run this with the same setup as lesson 1: `openai` installed and `NVIDIA_API_KEY` set.
 
 ```python
+import os
+from openai import OpenAI
+
+client = OpenAI(base_url="https://integrate.api.nvidia.com/v1",
+                api_key=os.environ["NVIDIA_API_KEY"])
+
+MODEL = os.environ.get("NVIDIA_MODEL", "mistralai/mistral-large-4-1t-a52b")
+
+def ask(prompt):
+    reply = client.chat.completions.create(
+        model=MODEL, messages=[{"role": "user", "content": prompt}])
+    return reply.choices[0].message.content
+
 import json
+import time
 
-trace = {"question": "return a tent?", "chunks": ["r-1", "r-2"],
-         "ms": {"retrieve": 40, "generate": 900}, "refused": False}
-line = json.dumps(trace)
+start = time.perf_counter()
+answer = ask("Using only this: Tents: return within 60 days.\nCan I return a tent?")
+trace = {"question": "Can I return a tent?", "chunks": ["r-1"],
+         "seconds": round(time.perf_counter() - start, 2),
+         "refused": "i don't know" in answer.lower()}
 
-saved = json.loads(line)
-print(saved["chunks"])
-print("slowest:", max(saved["ms"], key=saved["ms"].get))
+with open("trace.jsonl", "a") as f:
+    f.write(json.dumps(trace) + "\n")
+
+print("ANSWER:", answer)
+print("LOGGED:", sorted(trace))
 ```
 
-Teacher note: Ask: "What do you think it prints?" Then STOP. After the guess, ask them to run it and tell you what they see. Why it prints that: The line holds the chunk ids and times, and the biggest time names the slow stage. If the guess is wrong, give this hint: "max picks the key with the largest number." and ask: "Which of the two times is larger?" If wrong again, explain kindly and let them run it.
+How to read it:
 
-Expected output:
+- The time is measured around the model call.
+- One JSON line per question is added to a file.
+- The key is never written.
+
+Teacher note: Show the program and "How to read it". Ask: "Is the API key saved in the trace?" Then STOP. The answer: No: it is not one of the fields. If wrong, give this hint: "Read the names inside `trace`." If wrong again, explain kindly. Then ask them to run it. Real wording and numbers will differ.
+
+Example output (illustrative; yours will differ):
 
 ```text
-['r-1', 'r-2']
-slowest: generate
+ANSWER: Yes, within 60 days.
+LOGGED: ['chunks', 'question', 'refused', 'seconds']
 ```
 
-## Stage 4: Break
+## Stage 4: Wrap
 
-A quality gate should block a bad change. The score drops, and the release still goes out.
-
-```python
-MIN_HIT_RATE = 0.8
-hit_rate = 0.5
-
-exit_code = 0
-
-print("hit@4:", hit_rate)
-print("release blocked" if exit_code else "released")
-```
-
-It prints:
-
-```text
-hit@4: 0.5
-released
-```
-
-Teacher note: Ask: "Which 1 to 3 lines would you change to fix it?" Then STOP. The learner writes the lines. If the fix is wrong, give this hint: "The exit code must depend on the score." and ask: "When should the code be 1?" If wrong again, show the model fix kindly and go on. Any fix that works is fine.
-
-Model fix. Replace:
-
-```python
-exit_code = 0
-```
-
-With:
-
-```python
-exit_code = 1 if hit_rate < MIN_HIT_RATE else 0
-```
-
-Fixed output:
-
-```text
-hit@4: 0.5
-release blocked
-```
-
-## Stage 5: Wrap
-
-Teacher note: Ask: "In one line: why do you need both the trace and the gate?" Then STOP. A good answer: The trace explains what happened; the gate stops a bad change before it happens. If it is wrong, give this hint: "One looks back and one looks forward." and ask: "Which one acts before customers see the change?" If wrong again, give the answer kindly and go on.
+Teacher note: Ask: "In one line: why keep a trace of every question?" Then STOP. A good answer: The trace shows what was retrieved and how long each step took. If it is wrong, give this hint: "How would you explain yesterday's wrong answer?" If wrong again, give the answer kindly and go on.
 Teacher note: After the learner's line, call next_stage with their words. This is the last lesson: congratulate the learner and name one thing from the capstone checklist they could build next.

@@ -1,0 +1,13 @@
+{
+ "code": [
+  {
+   "match": "Be short",
+   "content": "60 days"
+  },
+  {
+   "match": "End with the source",
+   "content": "60 days (returns.md)"
+  }
+ ],
+ "break": []
+}

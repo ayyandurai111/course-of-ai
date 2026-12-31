@@ -1,0 +1,17 @@
+{
+ "code": [
+  {
+   "match": "Which files",
+   "content": "",
+   "tool_calls": [
+    {
+     "name": "list_files",
+     "arguments": {
+      "path": "."
+     }
+    }
+   ]
+  }
+ ],
+ "break": []
+}

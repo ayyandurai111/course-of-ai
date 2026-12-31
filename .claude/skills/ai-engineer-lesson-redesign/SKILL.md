@@ -1,6 +1,6 @@
 ---
 name: ai-engineer-lesson-redesign
-description: Redesign the AI Engineer category (category key "developer") of Course of AI into the question-led Problem, Concept, Code, Break, Wrap format, including lessons, teacher notes, MCP instructions, tools and visual quotes, then clean up unneeded files. Use whenever the user asks to convert, rewrite or redesign an AI Engineer lesson or course, or to change the developer MCP teaching flow.
+description: Redesign the AI Engineer category (category key "developer") of Course of AI into the question-led Problem, Concept, Code, Wrap format, including lessons, teacher notes, MCP instructions, tools and visual quotes, then clean up unneeded files. Use whenever the user asks to convert, rewrite or redesign an AI Engineer lesson or course, or to change the developer MCP teaching flow.
 ---
 
 # AI Engineer lesson redesign
@@ -14,16 +14,15 @@ Goal: the learner does the thinking and finishes a lesson in about 12 minutes. C
 | 1. Problem | Short story, no solution yet | Guess: "what would you do?" |
 | 2. Concept | Gives the solution, linked to their guess | Choose: one A-D question |
 | 3. Code | Gives short runnable Python in chat | Predict the output, then run it |
-| 4. Break | Shows the second problem of this concept (e.g. loop never stops) | Fix it by writing 1-3 lines |
-| 5. Wrap | Teaser for next lesson | Explain "why" in one line |
+| 4. Wrap | Teaser for next lesson | Explain "why" in one line |
 
 - Do not show a solution before the learner has felt the problem.
-- At most two problems per lesson. Move anything else to another lesson.
+- One problem per lesson. Move anything else to another lesson.
 - One question per message.
 - Wrong answer: one hint and a different question. Wrong again: give the answer kindly and go on.
 - If the learner says "just tell me", tell them.
 - Python syntax is assumed known. Explain the concept briefly, then go deeper only on request.
-- The learner writes the fix. Even inside a coding agent, the AI must not create or edit the learner's files.
+- Even inside a coding agent, the AI must not create or edit the learner's files.
 - Claude and ChatGPT are "Recommended". Keep every other supported app.
 
 ## Work order

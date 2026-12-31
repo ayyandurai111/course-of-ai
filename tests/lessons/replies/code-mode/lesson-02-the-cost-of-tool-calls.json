@@ -1,0 +1,38 @@
+{
+ "code": [
+  {
+   "tool_calls": [
+    {
+     "name": "list_orders",
+     "arguments": {
+      "page": 1
+     }
+    }
+   ]
+  },
+  {
+   "tool_calls": [
+    {
+     "name": "list_orders",
+     "arguments": {
+      "page": 2
+     }
+    }
+   ]
+  },
+  {
+   "tool_calls": [
+    {
+     "name": "list_orders",
+     "arguments": {
+      "page": 3
+     }
+    }
+   ]
+  },
+  {
+   "content": "The total is 1800."
+  }
+ ],
+ "break": []
+}

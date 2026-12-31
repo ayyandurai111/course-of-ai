@@ -1,0 +1,8 @@
+{
+ "code": [
+  {
+   "content": "```python\nspent = {}\nfor page in (1, 2):\n    for o in list_orders(page):\n        if o[\"status\"] == \"cancelled\":\n            spent[o[\"customer\"]] = spent.get(o[\"customer\"], 0) + o[\"total\"]\nbest = max(spent, key=spent.get)\nprint(best, spent[best])\n```"
+  }
+ ],
+ "break": []
+}

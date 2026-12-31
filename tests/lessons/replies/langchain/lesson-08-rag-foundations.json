@@ -1,0 +1,9 @@
+{
+ "code": [
+  {
+   "match": "Answer only from",
+   "content": "Yes. You can return a tent within 60 days."
+  }
+ ],
+ "break": []
+}

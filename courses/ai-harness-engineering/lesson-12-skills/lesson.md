@@ -2,14 +2,14 @@
 
 Goal: Package know-how in small folders that your agent loads only when a task needs it.
 
-Teacher note (flow: five stages): The learner does the thinking; aim for about 12 minutes. One stage per message and ONE question, then STOP. Never show a solution before the learner has felt the problem. Wrong answer: one hint and a different question; wrong again: give the answer kindly. 'Just tell me': tell them. The learner writes every fix; never create or edit their files.
+Teacher note (flow: five stages): The learner does the thinking; aim for about 12 minutes. One stage per message and ONE question, then STOP. The first guess is optional ('not sure' is fine). After that, teach before you ask. Stuck or 'I don't know': explain, then ask something smaller; after one retry give the answer and why. 'Just tell me': tell them. Never create or edit their files.
 
 ## Problem
 
 A developer adds how to write a status report to her system prompt. Then how to review code, write release notes, answer customer emails, read a spreadsheet. After two months the prompt is forty pages long. Every call carries all forty pages, even for "what does config.py do?".
 
-Teacher note (question): How would you keep all that know-how without sending it every time?
-Teacher note (hint): You do not carry a whole library to read one page. What helps you find the right book?
+Teacher note (question): The instructions grew to forty pages. What would you guess is better? A) Keep labelled folders and open the one needed B) Send all pages every time C) Not sure
+Teacher note (hint): Do not hint or retry. Any choice, or 'not sure', is fine: go on to the idea.
 Teacher note (answer): Put each job in its own folder with a one-line label; show the labels always, open a folder only when the job matches.
 
 ## Concept
@@ -45,66 +45,71 @@ Teacher note (answer): B. Only the name and description.
 
 ## Code
 
-Count the characters sent with and without loading in layers.
+Loading in layers with a real model. It sees only the labels, then asks for the skill it needs.
+
+Setup is the same as in "What Is a Harness?": `pip install openai` and your key in `NVIDIA_API_KEY`.
 
 ```python
-skills = {"report-writing": "R" * 2000,
-          "code-review": "C" * 2000,
-          "release-notes": "N" * 2000}
+import json, os
+from openai import OpenAI
 
-labels = ", ".join(skills)
-everything = sum(len(body) for body in skills.values())
-print("all in the prompt:", everything)
-print("labels only:", len(labels))
-print("labels + one skill:", len(labels) + len(skills["code-review"]))
+client = OpenAI(base_url="https://integrate.api.nvidia.com/v1",
+                api_key=os.environ["NVIDIA_API_KEY"])
+MODEL = os.environ.get("NVIDIA_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b")
+
+def ask(messages, **extra):
+    reply = client.chat.completions.create(
+        model=MODEL, messages=messages, max_tokens=1000,
+        extra_body={"chat_template_kwargs": {"enable_thinking": False}}, **extra)
+    return reply.choices[0].message
+
+def tool(name, description, *inputs):
+    return {"type": "function", "function": {
+        "name": name, "description": description,
+        "parameters": {"type": "object", "required": list(inputs),
+                       "properties": {i: {"type": "string"} for i in inputs}}}}
+
+skills = {
+    "report-writing": ("Use when asked for a status report.",
+                       "Write 3 lines: Done, Next, Blocked."),
+    "code-review": ("Use when asked to review code.",
+                    "List bugs first, one per line."),
+}
+labels = "\n".join(f"{n}: {d}" for n, (d, _) in skills.items())
+messages = [{"role": "system", "content": "Load a skill if one fits.\n" + labels},
+            {"role": "user", "content": "Status report: login done, reset next."}]
+tools = [tool("load_skill", "Load the instructions of one skill.", "name")]
+
+msg = ask(messages, tools=tools)
+if msg.tool_calls:
+    call = msg.tool_calls[0]
+    name = json.loads(call.function.arguments)["name"]
+    print("loaded:", name)
+    messages += [msg.model_dump(exclude_none=True),
+                 {"role": "tool", "tool_call_id": call.id,
+                  "content": skills.get(name, ("", "No such skill"))[1]}]
+    msg = ask(messages, tools=tools)
+print(msg.content)
 ```
 
-Teacher note (expected output): show this only AFTER the learner predicted and ran it.
+How to read it:
+
+- `skills` maps a name to a short label and the full instructions.
+- `labels` is all the model sees at first.
+- `load_skill` is how the model asks for one set of instructions.
+- Your program returns the body as the tool result, then calls again.
+
+Teacher note (expected output): show this only AFTER the learner predicted and ran it. This is one example run: a real model words things differently and may choose differently, so compare the shape, not the words. If it differs, ask why.
 ```text
-all in the prompt: 6000
-labels only: 42
-labels + one skill: 2042
+loaded: report-writing
+Done: login
+Next: password reset
+Blocked: nothing
 ```
 
-Teacher note (question): Order the three numbers from smallest to largest.
-Teacher note (hint): Labels are just the three names.
-Teacher note (answer): Labels only, then labels plus one skill, then everything.
-
-## Break
-
-Second problem: the skill exists but is never loaded. Its description does not say when to use it.
-
-```python
-skill = {"name": "find-todos",
-         "description": "Helps with notes."}
-
-def should_load(question):
-    words = skill["description"].lower().strip(".").split()
-    return any(w in question.lower() for w in words if len(w) > 3)
-
-print(should_load("Where are the TODO items?"))
-```
-
-Output of the broken code:
-
-```text
-False
-```
-
-Teacher note (question): Rewrite the description line so it says what the skill does and when to use it, and the question loads it.
-Teacher note (hint): Which words would a person really use when they need this?
-Teacher note (answer): For example: "Finds TODO items in files. Use when the person asks about TODO or unfinished work."
-
-Teacher note (fix): private. The learner writes it; one way that works:
-```fix
--         "description": "Helps with notes."}
-+         "description": "Finds TODO items. Use when asked about TODO or unfinished work."}
-```
-
-Teacher note (output after the fix):
-```text
-True
-```
+Teacher note (question): Which skill will the model load for this request?
+Teacher note (hint): Compare the request with the two descriptions.
+Teacher note (answer): report-writing.
 
 ## Wrap
 

@@ -4,7 +4,7 @@ Goal: Make pictures searchable. A vision model writes words about the picture, a
 
 Format: question-led
 
-Teacher note (how to teach): Teach one stage at a time and ask one question per message. The learner guesses before any solution, runs the code and writes the fix. Never create or edit their files. Keep it short and friendly. Praise only real things. Never invent numbers or claims.
+Teacher note (how to teach): Teach one stage at a time and ask one question per message. The first guess is optional; after that teach before you ask, and on 'I don't know' explain instead of asking again. The learner runs the code. Never create or edit their files. Keep it short and friendly. Praise only real things. Never invent numbers or claims.
 
 ## Stage 1: Problem
 
@@ -15,14 +15,15 @@ A team keeps its delivery times as a chart picture.
 
 The answer is written in the chart.
 
-Teacher note: Ask: "Why do you think the app cannot find it?" Then STOP. A good answer: The index holds only text, so the picture was never searchable. If it is wrong, give this hint: "What kind of thing does the index store?" and ask: "Are the words inside a picture text to the program?" If wrong again, give the answer kindly and go on. Do not give the solution in this stage.
+Teacher note: Ask, as an optional guess from everyday sense: "Why might the app not know?" A) The answer is inside a picture, not in any text  B) Mexico is too far  C) Not sure. Then STOP. Any reply is fine. No hint and no retry: go on to the concept. Do not give the solution in this stage.
 
 ## Stage 2: Concept
 
 A vision model describes the picture in words. We index that text and keep the picture's file name as the source. This course's embedding model can also read a picture, so the description and the picture are embedded together.
 
-Teacher note: Start by linking this to the learner's guess, in one sentence. Explain briefly. Then ask one multiple-choice question: "Why keep a written description even when the model can embed pictures?" A) The answer model reads text, and keyword search needs words  B) Pictures cannot be stored  C) It makes the file smaller  D) It removes the need for a source
-Teacher note: The answer is A: The answer model reads text, and keyword search needs words. Then STOP. If the pick is wrong, give this hint: "Think of who reads the chunk later." and ask: "Can keyword search match a word that was never written?" If wrong again, give the answer kindly and go on.
+For example, a description such as "Delivery to Mexico: 5 days" can be searched by words and read by the model.
+
+Teacher note: Teach the text above first. Then ask: "Why keep a written description even when the model can embed pictures?" A) The answer model reads text, and keyword search needs words  B) Pictures cannot be stored  C) It makes the file smaller. Then STOP. The answer is A. If wrong, give this hint: "Think of who reads the chunk later." If wrong again, give the answer kindly and go on.
 
 ### More, only if the learner asks
 
@@ -52,76 +53,68 @@ Descriptions can miss details or invent them. Check important ones by eye. A sca
 
 ## Stage 3: Code
 
-Show this program in the chat. The learner reads it first.
+Run this with the same setup as lesson 1: `openai` installed and `NVIDIA_API_KEY` set. This one also needs `pip install pillow`.
 
 ```python
-def describe(name):
-    return "Chart: delivery to Mexico takes 5 days."
+import os
+from openai import OpenAI
 
-index = []
-for name in ["delivery.png"]:
-    index.append({"text": describe(name), "source": name})
+client = OpenAI(base_url="https://integrate.api.nvidia.com/v1",
+                api_key=os.environ["NVIDIA_API_KEY"])
 
-for row in index:
-    if "Mexico" in row["text"]:
-        print(row["source"], "|", row["text"])
+MODEL = os.environ.get("NVIDIA_MODEL", "mistralai/mistral-large-4-1t-a52b")
+
+def ask(prompt):
+    reply = client.chat.completions.create(
+        model=MODEL, messages=[{"role": "user", "content": prompt}])
+    return reply.choices[0].message.content
+
+EMBED = os.environ.get("NVIDIA_EMBED_MODEL", "nvidia/nemotron-3.5-embed-1b")
+
+def embed(texts, kind):
+    data = client.embeddings.create(model=EMBED, input=texts,
+                                    extra_body={"input_type": kind}).data
+    return [d.embedding for d in data]
+
+import base64
+import io
+from PIL import Image, ImageDraw          # pip install pillow
+
+picture = Image.new("RGB", (240, 80), "white")
+ImageDraw.Draw(picture).text((20, 30), "Delivery to Mexico: 5 days", fill="black")
+buffer = io.BytesIO()
+picture.save(buffer, "PNG")
+url = "data:image/png;base64," + base64.b64encode(buffer.getvalue()).decode()
+
+reply = client.chat.completions.create(model=MODEL, messages=[{"role": "user", "content": [
+    {"type": "text", "text": "Describe this picture in one sentence, with any words in it."},
+    {"type": "image_url", "image_url": {"url": url}}]}])
+description = reply.choices[0].message.content
+
+vector = embed([f'{description} <img src="{url}" />'], "passage")[0]
+print("DESCRIPTION:", description)
+print("SOURCE: delivery.png")
+print("has vector:", len(vector) > 0)
 ```
 
-Teacher note: Ask: "What do you think it prints?" Then STOP. After the guess, ask them to run it and tell you what they see. Why it prints that: The description is indexed with the picture's name, so a text search finds it and cites the picture. The describe function is a toy stand-in for a vision model. If the guess is wrong, give this hint: "What does the print show first?" and ask: "Which file name is stored as the source?" If wrong again, explain kindly and let them run it.
+How to read it:
 
-Expected output:
+- The program draws a small picture, so you need no file.
+- The model describes it in words.
+- The description and the picture are embedded together as a `passage`.
+- The file name is kept as the source.
+
+Teacher note: Show the program and "How to read it". Ask: "Which part lets keyword search find the picture?" Then STOP. The answer: The written description. If wrong, give this hint: "What can a word search read?" If wrong again, explain kindly. Then ask them to run it. Real wording and numbers will differ.
+
+Example output (illustrative; yours will differ):
 
 ```text
-delivery.png | Chart: delivery to Mexico takes 5 days.
+DESCRIPTION: A label reading: Delivery to Mexico: 5 days.
+SOURCE: delivery.png
+has vector: True
 ```
 
-## Stage 4: Break
+## Stage 4: Wrap
 
-The picture embedding reads PNG and JPEG only, and a .webp file crashes the build.
-
-```python
-def embed_picture(name):
-    if not name.endswith((".png", ".jpg", ".jpeg")):
-        raise ValueError("cannot read " + name)
-    return "text+picture"
-
-for name in ["chart.png", "map.webp"]:
-    try:
-        kind = embed_picture(name)
-        print(name, kind)
-    except ValueError as error:
-        print(error)
-```
-
-It prints:
-
-```text
-chart.png text+picture
-cannot read map.webp
-```
-
-Teacher note: Ask: "Which 1 to 3 lines would you change to fix it?" Then STOP. The learner writes the lines. If the fix is wrong, give this hint: "An unsupported picture still has its description." and ask: "What can still be indexed for a .webp file?" If wrong again, show the model fix kindly and go on. Any fix that works is fine.
-
-Model fix. Replace:
-
-```python
-        kind = embed_picture(name)
-```
-
-With:
-
-```python
-        kind = embed_picture(name) if name.endswith((".png", ".jpg", ".jpeg")) else "description only"
-```
-
-Fixed output:
-
-```text
-chart.png text+picture
-map.webp description only
-```
-
-## Stage 5: Wrap
-
-Teacher note: Ask: "In one line: why can a .webp still be found?" Then STOP. A good answer: Its written description is indexed even though the picture itself is not embedded. If it is wrong, give this hint: "What two things were indexed for the PNG?" and ask: "Which of them does not depend on the picture format?" If wrong again, give the answer kindly and go on.
+Teacher note: Ask: "In one line: why write a description of a picture?" Then STOP. A good answer: The words let search and the answer model use what is in the picture. If it is wrong, give this hint: "What can a keyword search read?" If wrong again, give the answer kindly and go on.
 Teacher note: After the learner's line, call next_stage with their words. Then give a one-sentence teaser for the next lesson, "Defending Against Poisoned Documents". Its goal is: "Stop a document from giving orders to your model." Promise nothing beyond that.

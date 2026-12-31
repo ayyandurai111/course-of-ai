@@ -114,8 +114,8 @@
    ]
   },
   {
-   "t": "What you will do",
-   "p": "You will learn to ask AI clearly, check what it gives back, and build a work kit you use every week.",
+   "t": "What you will study",
+   "p": "The lessons start with how an answer is made and what AI knows, then clear prompts and step-by-step improvement, then checking, safe use, projects, skills, shareable output, tools and research.",
    "on": [
     "b0",
     "b1"
@@ -133,7 +133,7 @@
     "Fair",
     "Medium"
    ],
-   "src": "You will learn to ask AI clearly, check what it gives back, and build a work kit you use every week.",
+   "src": "The lessons start with how an answer is made and what AI knows, then clear prompts and step-by-step improvement, then checking, safe use, projects, skills, shareable output, tools and research.",
    "pk": [
     "b0",
     "b1"

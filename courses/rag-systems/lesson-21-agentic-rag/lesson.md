@@ -4,7 +4,7 @@ Goal: Let the app decide how to search, and say "I don't know" when it still fin
 
 Format: question-led
 
-Teacher note (how to teach): Teach one stage at a time and ask one question per message. The learner guesses before any solution, runs the code and writes the fix. Never create or edit their files. Keep it short and friendly. Praise only real things. Never invent numbers or claims.
+Teacher note (how to teach): Teach one stage at a time and ask one question per message. The first guess is optional; after that teach before you ask, and on 'I don't know' explain instead of asking again. The learner runs the code. Never create or edit their files. Keep it short and friendly. Praise only real things. Never invent numbers or claims.
 
 ## Stage 1: Problem
 
@@ -15,14 +15,15 @@ A customer asks a question that needs two facts.
 
 The shoes are missing.
 
-Teacher note: Ask: "Why do you think half the answer is missing?" Then STOP. A good answer: Plain RAG searched once with the whole question and found only the tent rule. If it is wrong, give this hint: "Count the searches, and count the facts needed." and ask: "Can one search be sure to bring both rules?" If wrong again, give the answer kindly and go on. Do not give the solution in this stage.
+Teacher note: Ask, as an optional guess from everyday sense: "Why might the shoes be missing?" A) One search was used for a question with two parts  B) The shop has no shoe rule  C) Not sure. Then STOP. Any reply is fine. No hint and no retry: go on to the concept. Do not give the solution in this stage.
 
 ## Stage 2: Concept
 
 An **agent** decides how to search. **Route**: none, single or multi. **Plan**: split a multi question into simple ones. **Grade**: do the chunks really answer it? If not, rephrase and search again. Every decision is a model call, so use it only where plain RAG fails.
 
-Teacher note: Start by linking this to the learner's guess, in one sentence. Explain briefly. Then ask one multiple-choice question: "What should an agent do with 'hello'?" A) Search three times  B) Route it as none and just chat  C) Split it into two questions  D) Say it does not know
-Teacher note: The answer is B: Route it as none and just chat. Then STOP. If the pick is wrong, give this hint: "Not every message needs documents." and ask: "Is there a fact to look up in 'hello'?" If wrong again, give the answer kindly and go on.
+For example, "Compare tent and shoe rules" is a multi question: search once for tents and once for shoes.
+
+Teacher note: Teach the text above first. Then ask: "What should an agent do with 'hello'?" A) Search three times  B) Route it as none and just chat  C) Split it into two questions. Then STOP. The answer is B. If wrong, give this hint: "Not every message needs documents." If wrong again, give the answer kindly and go on.
 
 ### More, only if the learner asks
 
@@ -46,80 +47,56 @@ For simple questions, plain RAG is faster and cheaper. Use an agent for comparis
 
 ## Stage 3: Code
 
-Show this program in the chat. The learner reads it first.
+Run this with the same setup as lesson 1: `openai` installed and `NVIDIA_API_KEY` set.
 
 ```python
-docs = {"tent": "60 days", "shoe": "30 days"}
+import os
+from openai import OpenAI
 
-def plan(question):
-    return [word for word in docs if word in question.lower()]
+client = OpenAI(base_url="https://integrate.api.nvidia.com/v1",
+                api_key=os.environ["NVIDIA_API_KEY"])
 
-parts = plan("Compare the tent rule with the shoe rule")
-print("route:", "multi" if len(parts) > 1 else "single")
-for part in parts:
-    print(part, "->", docs[part])
+MODEL = os.environ.get("NVIDIA_MODEL", "mistralai/mistral-large-4-1t-a52b")
+
+def ask(prompt):
+    reply = client.chat.completions.create(
+        model=MODEL, messages=[{"role": "user", "content": prompt}])
+    return reply.choices[0].message.content
+
+docs = {"tent": "Tents: return within 60 days.",
+        "shoe": "Shoes: return within 30 days."}
+
+def agent(question):
+    plan = ask(f"Which of these topics does the question need: tent, shoe, none?\n"
+               f"Question: {question}\nReply with the topic words only.").lower()
+    found = [text for topic, text in docs.items() if topic in plan]
+    print("searches:", len(found))
+    if not found:
+        return "I don't know"
+    return ask(f"Using only this: {found}\n{question}")
+
+print(agent("Compare the tent return rule with the shoe return rule."))
+print(agent("Do you sell kayaks?"))
 ```
 
-Teacher note: Ask: "What do you think it prints?" Then STOP. After the guess, ask them to run it and tell you what they see. Why it prints that: Both words appear, so the route is multi and each part is looked up on its own. If the guess is wrong, give this hint: "plan keeps every document name found in the question." and ask: "How many of the two keys appear in the question?" If wrong again, explain kindly and let them run it.
+How to read it:
 
-Expected output:
+- The first call plans what to look up.
+- The code runs one lookup per planned topic.
+- If nothing is found it says "I don't know" without a second call.
+
+Teacher note: Show the program and "How to read it". Ask: "For the kayak question, what should the program print if the plan is "none"?" Then STOP. The answer: searches: 0, then I don't know. If wrong, give this hint: "What is in `found` when no topic matches?" If wrong again, explain kindly. Then ask them to run it. Real wording and numbers will differ.
+
+Example output (illustrative; yours will differ):
 
 ```text
-route: multi
-tent -> 60 days
-shoe -> 30 days
-```
-
-## Stage 4: Break
-
-Ask about something that is not there, and watch the loop. A safety line stops it.
-
-```python
-MAX_STEPS = 3
-docs = {"tent": "60 days"}
-found, tries = None, 0
-
-while not found:
-    tries += 1
-    found = docs.get("kayak")
-    if tries == 10:
-        print("safety stop: the loop never ends")
-        break
-
-print("tries:", tries)
-print(found or "I don't know")
-```
-
-It prints:
-
-```text
-safety stop: the loop never ends
-tries: 10
+searches: 2
+Tents have 60 days; shoes have 30 days.
+searches: 0
 I don't know
 ```
 
-Teacher note: Ask: "Which 1 to 3 lines would you change to fix it?" Then STOP. The learner writes the lines. If the fix is wrong, give this hint: "The loop needs a second reason to stop." and ask: "Which value counts the attempts, and what is its limit?" If wrong again, show the model fix kindly and go on. Any fix that works is fine.
+## Stage 4: Wrap
 
-Model fix. Replace:
-
-```python
-while not found:
-```
-
-With:
-
-```python
-while not found and tries < MAX_STEPS:
-```
-
-Fixed output:
-
-```text
-tries: 3
-I don't know
-```
-
-## Stage 5: Wrap
-
-Teacher note: Ask: "In one line: why must the loop have a limit?" Then STOP. A good answer: Some facts are not in the documents, so without a limit it searches forever and costs money. If it is wrong, give this hint: "What if the answer does not exist?" and ask: "Will searching again create the fact?" If wrong again, give the answer kindly and go on.
+Teacher note: Ask: "In one line: why plan the search before searching?" Then STOP. A good answer: A question with two parts needs a lookup for each part. If it is wrong, give this hint: "How many facts does a compare question need?" If wrong again, give the answer kindly and go on.
 Teacher note: After the learner's line, call next_stage with their words. Then give a one-sentence teaser for the next lesson, "Facts, Tables and Graphs". Its goal is: "Search table rows, and answer questions that need two facts joined together." Promise nothing beyond that.

@@ -4,7 +4,7 @@ Goal: Search table rows, and answer questions that need two facts joined togethe
 
 Format: question-led
 
-Teacher note (how to teach): Teach one stage at a time and ask one question per message. The learner guesses before any solution, runs the code and writes the fix. Never create or edit their files. Keep it short and friendly. Praise only real things. Never invent numbers or claims.
+Teacher note (how to teach): Teach one stage at a time and ask one question per message. The first guess is optional; after that teach before you ask, and on 'I don't know' explain instead of asking again. The learner runs the code. Never create or edit their files. Keep it short and friendly. Praise only real things. Never invent numbers or claims.
 
 ## Stage 1: Problem
 
@@ -15,14 +15,15 @@ A team puts a price list into the app as a CSV file.
 
 The row is there: Ridge Pack 40L,backpack,lifetime on stitching,$129
 
-Teacher note: Ask: "Why do you think search missed the row?" Then STOP. A good answer: The row is only values with no column names, so nothing says that 'lifetime' is a warranty. If it is wrong, give this hint: "Which word of the question is not in the row?" and ask: "Does the row anywhere say what 'lifetime' refers to?" If wrong again, give the answer kindly and go on. Do not give the solution in this stage.
+Teacher note: Ask, as an optional guess from everyday sense: "Why might the row not be found?" A) The column names were not kept with the values  B) The price is too high  C) Not sure. Then STOP. Any reply is fine. No hint and no retry: go on to the concept. Do not give the solution in this stage.
 
 ## Stage 2: Concept
 
 Turn every row into labelled text, "column: value", before indexing. Then the words "warranty" and "lifetime" sit together and search can match them. For exact filters and number comparisons, a normal SQL database is better.
 
-Teacher note: Start by linking this to the learner's guess, in one sentence. Explain briefly. Then ask one multiple-choice question: "Which job is better for a SQL database than for RAG?" A) All products under $200  B) What does the warranty text say?  C) Describe this backpack  D) Find the return policy
-Teacher note: The answer is A: All products under $200. Then STOP. If the pick is wrong, give this hint: "Look for an exact filter on numbers." and ask: "Which one needs every row compared with a number?" If wrong again, give the answer kindly and go on.
+For example, "warranty: lifetime on stitching" keeps the word warranty next to its value.
+
+Teacher note: Teach the text above first. Then ask: "Which job is better for a SQL database than for RAG?" A) All products under $200  B) What does the warranty text say?  C) Describe this backpack. Then STOP. The answer is A. If wrong, give this hint: "Look for an exact filter on numbers." If wrong again, give the answer kindly and go on.
 
 ### More, only if the learner asks
 
@@ -43,67 +44,46 @@ The cost: building the graph is one model call per chunk, and the model can make
 
 ## Stage 3: Code
 
-Show this program in the chat. The learner reads it first.
+Run this with the same setup as lesson 1: `openai` installed and `NVIDIA_API_KEY` set.
 
 ```python
+import os
+from openai import OpenAI
+
+client = OpenAI(base_url="https://integrate.api.nvidia.com/v1",
+                api_key=os.environ["NVIDIA_API_KEY"])
+
+MODEL = os.environ.get("NVIDIA_MODEL", "mistralai/mistral-large-4-1t-a52b")
+
+def ask(prompt):
+    reply = client.chat.completions.create(
+        model=MODEL, messages=[{"role": "user", "content": prompt}])
+    return reply.choices[0].message.content
+
 columns = ["product", "category", "warranty", "price"]
 row = "Ridge Pack 40L,backpack,lifetime on stitching,$129".split(",")
 
 sentence = "; ".join(f"{c}: {v}" for c, v in zip(columns, row))
-print(sentence)
-print("warranty" in sentence)
+print("INDEXED:", sentence)
+print("ANSWER:", ask(f"Using only this: {sentence}\nWhich backpack has a lifetime warranty?"))
 ```
 
-Teacher note: Ask: "What do you think it prints?" Then STOP. After the guess, ask them to run it and tell you what they see. Why it prints that: Each value gets its column name, joined with semicolons. If the guess is wrong, give this hint: "zip pairs the first name with the first value." and ask: "What text is produced for the first pair?" If wrong again, explain kindly and let them run it.
+How to read it:
 
-Expected output:
+- Each value is joined to its column name.
+- The labelled text is what gets indexed and shown.
+- Use a SQL database for number filters like "under $200".
+
+Teacher note: Show the program and "How to read it". Ask: "Will the word "warranty" be in the indexed text?" Then STOP. The answer: Yes: the column name is added in front of its value. If wrong, give this hint: "Look at how `sentence` is built." If wrong again, explain kindly. Then ask them to run it. Real wording and numbers will differ.
+
+Example output (illustrative; yours will differ):
 
 ```text
-product: Ridge Pack 40L; category: backpack; warranty: lifetime on stitching; price: $129
-True
+INDEXED: product: Ridge Pack 40L; category: backpack; warranty: lifetime on stitching; price: $129
+ANSWER: The Ridge Pack 40L has a lifetime warranty on stitching.
 ```
 
-## Stage 4: Break
+## Stage 4: Wrap
 
-Question: what warranty does the pack that costs $129 have? The answer needs two linked facts.
-
-```python
-links = {"$129": "ridge pack", "ridge pack": "lifetime warranty"}
-
-node = "$129"
-for hop in range(1):
-    node = links.get(node, node)
-
-print(node)
-```
-
-It prints:
-
-```text
-ridge pack
-```
-
-Teacher note: Ask: "Which 1 to 3 lines would you change to fix it?" Then STOP. The learner writes the lines. If the fix is wrong, give this hint: "Follow the links further." and ask: "From the price you reach the pack. How many steps to the warranty?" If wrong again, show the model fix kindly and go on. Any fix that works is fine.
-
-Model fix. Replace:
-
-```python
-for hop in range(1):
-```
-
-With:
-
-```python
-for hop in range(2):
-```
-
-Fixed output:
-
-```text
-lifetime warranty
-```
-
-## Stage 5: Wrap
-
-Teacher note: Ask: "In one line: why was one hop not enough?" Then STOP. A good answer: The price and the warranty are in different facts, joined through the product. If it is wrong, give this hint: "Which thing connects the two facts?" and ask: "Does any single link go from the price to the warranty?" If wrong again, give the answer kindly and go on.
+Teacher note: Ask: "In one line: why keep column names with the values?" Then STOP. A good answer: The name and the value stay together, so search and the model know what each value means. If it is wrong, give this hint: "What would a search for warranty match?" If wrong again, give the answer kindly and go on.
 Teacher note: After the learner's line, call next_stage with their words. Then give a one-sentence teaser for the next lesson, "Images in RAG". Its goal is: "Make pictures searchable. A vision model writes words about the picture, and an embedding model that reads pictures turns the picture itself into numbers." Promise nothing beyond that.

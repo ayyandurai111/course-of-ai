@@ -4,7 +4,7 @@ Goal: keep the agent working when a tool or a model fails, with retries, fallbac
 
 Format: question-led
 
-Teacher note: About 12 minutes. One question per message, then stop. The learner writes the code; never create or edit their files. Never show a solution before the learner has felt the problem. Wrong answer: one hint and a different question; wrong again: give the answer kindly. If they say "just tell me", tell them. Setup, if needed: `pip install langchain`. No API key is needed: a fake chat model stands in for a real one and its replies are scripted.
+Teacher note: About 12 minutes. One question per message, then stop. End it with the ONE understanding question and WAIT for the learner's own answer. The learner writes the code; never create or edit their files. The first guess is optional ('not sure' is fine). After that, teach before you ask. Stuck or 'I don't know': explain, then ask something smaller; after one retry give the answer and why. If they say "just tell me", tell them. Setup: the free NVIDIA key and packages from the Introduction lesson (`pip install langchain langchain-openai`, `NVIDIA_API_KEY` set). Never ask for the key.
 
 ## Problem
 Teacher note: PROBLEM. Tell the story, show the plain Python, ask them to guess what you ask below. Do not name the solution.
@@ -33,12 +33,18 @@ It prints:
 crash: service is busy
 ```
 
-**Your guess:** What would you do, and would you do the same for every tool?
+**Your guess:** What would you do? A) Try every tool again until it works B) Try again for harmless lookups, but be careful with actions such as payments C) Not sure
 
 ## Concept
-Teacher note: Ask this one question after linking the concept to their guess. CONCEPT first, briefly. Question: "Which kind of tool is dangerous to retry automatically?" Options: A) A tool that only reads one file from the workspace folder. B) A tool that lists the files inside one folder. C) A tool that looks up the weather for one city. D) A tool that charges a card, because a repeat could charge twice. Right: D. Hint: what happens if the first call did work, and only the answer was lost?
+Teacher note: CONCEPT first: teach the text below, link it to their guess, then ask one question. Question: "Which tool is dangerous to retry automatically?" Options: A) A tool that reads one file. B) A tool that charges a card. C) A tool that looks up the weather. Right: B. Hint: what if the first call did work, and only the answer was lost?
 
-Think about the failure first. A short problem: retry (`ToolRetryMiddleware`). A broken model: fallback (`ModelFallbackMiddleware`). A mistake the model can fix: return it as a message (`ToolErrorMiddleware`). A retry repeats the call.
+**Fault tolerance** means the agent survives a failure. First ask what kind of failure it is.
+
+    short problem          -> retry     (ToolRetryMiddleware)
+    broken model           -> fallback  (ModelFallbackMiddleware)
+    mistake model can fix  -> message   (ToolErrorMiddleware)
+
+Example: `ToolRetryMiddleware(max_retries=2)` gives a tool up to 3 tries. A retry repeats the whole call, so it is safe for a lookup and risky for a payment.
 
 ### More detail (only if the learner asks)
 
@@ -87,16 +93,18 @@ The project builds a model that is always down and lets the fallback answer. Exp
 Teacher note: Show the code. Ask: "How many times will the tool be called?" Stop. Then they run it.
 
 ```python
-from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
-from langchain.messages import AIMessage
+import os
+from langchain_openai import ChatOpenAI
 from langchain.agents import create_agent
 from langchain.agents.middleware import ToolRetryMiddleware
 from langchain.tools import tool
 
-class FakeModel(GenericFakeChatModel):      # stand-in model: no API key
-    def bind_tools(self, tools, **kwargs):  # its replies are scripted below
-        return self
-
+model = ChatOpenAI(
+    base_url="https://integrate.api.nvidia.com/v1",
+    api_key=os.environ["NVIDIA_API_KEY"],
+    model=os.environ.get("NVIDIA_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b"),
+    extra_body={"chat_template_kwargs": {"enable_thinking": False}},
+    temperature=0)
 calls = 0
 
 @tool
@@ -108,82 +116,26 @@ def order_status() -> str:
         raise ConnectionError("service is busy")
     return "shipped"
 
-model = FakeModel(messages=iter([
-    AIMessage("", tool_calls=[{"name": "order_status", "args": {}, "id": "1"}]),
-    AIMessage("Your order is shipped.")]))
 agent = create_agent(model, tools=[order_status],
                      middleware=[ToolRetryMiddleware(max_retries=2, initial_delay=0, jitter=False)])
 result = agent.invoke({"messages": [{"role": "user", "content": "Where is my order?"}]})
 print("calls:", calls)
-print(result["messages"][-2].text, "|", result["messages"][-1].text)
+print(result["messages"][-1].text)
 ```
 
-Expected:
+How to read it:
+
+- `order_status` fails twice on purpose, like a busy service.
+- `max_retries=2` allows two more tries after the first.
+- `initial_delay=0` skips the waiting, only for this demo.
+- The model never sees the two failures, only the final result.
+
+One example run (your wording may differ):
 
 ```text
 calls: 3
-shipped | Your order is shipped.
-```
-
-## Break
-Teacher note: The learner writes 1 to 3 lines that fix it. Hint if stuck: the middleware can be limited to some tools. Do not show the answer below until they have tried twice.
-
-The same retry now covers a tool that charges a card. The charge goes through, but the reply is lost, so the retry charges again.
-
-```python
-from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
-from langchain.messages import AIMessage
-from langchain.agents import create_agent
-from langchain.agents.middleware import ToolRetryMiddleware
-from langchain.tools import tool
-
-class FakeModel(GenericFakeChatModel):      # stand-in model: no API key
-    def bind_tools(self, tools, **kwargs):  # its replies are scripted below
-        return self
-
-charges = []
-
-@tool
-def order_status() -> str:
-    """Look up the order status."""
-    return "shipped"
-
-@tool
-def charge_card() -> str:
-    """Charge the customer's card."""
-    charges.append(50)
-    raise ConnectionError("charged, but the reply was lost")
-
-model = FakeModel(messages=iter([
-    AIMessage("", tool_calls=[{"name": "charge_card", "args": {}, "id": "1"}]),
-    AIMessage("Please check your bank.")]))
-agent = create_agent(model, tools=[order_status, charge_card], middleware=[
-    ToolRetryMiddleware(max_retries=2, initial_delay=0)])
-try:
-    agent.invoke({"messages": [{"role": "user", "content": "Pay."}]})
-except ConnectionError as error:
-    print("error:", error)
-print("charges:", charges)
-```
-
-It prints:
-
-```text
-charges: [50, 50, 50]
-```
-
-Answer (for the teacher):
-
-```python
-ToolRetryMiddleware(max_retries=2, initial_delay=0, tools=[order_status])])
-```
-
-With the fix it prints:
-
-```text
-error: charged, but the reply was lost
-charges: [50]
+Your order is shipped.
 ```
 
 ## Wrap
-Teacher note: Ask: "Why is retrying a payment dangerous?" One line from them. Then this teaser: "The next lesson connects the agent to tools that live in other programs."
+Teacher note: Ask: "Why retry a tool that fails now and then?" One line from them. Then this teaser: "The next lesson connects the agent to tools that live in other programs."

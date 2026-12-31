@@ -4,6 +4,15 @@ Goal: Understand what problem attention solves.
 Module: Attention
 
 ## Step 1: Concept
+### What you will study in this course
+
+This course has four parts, in this order.
+
+- **Transformers:** attention, the Transformer block, tokenization and a small GPT.
+- **Language models:** pretraining, text generation and encoder models.
+- **Images and generation:** vision models, self-supervised learning, VAE, GANs and diffusion.
+- **Improving and running models:** fine-tuning, reinforcement learning, alignment and efficiency.
+
 ### The bottleneck
 Older translation networks read a whole sentence with a recurrent network and squeezed it into one fixed list of numbers. For long sentences, early details were easily lost.
 

@@ -1,0 +1,12 @@
+{
+ "code": [
+  {
+   "match": "60 days",
+   "content": "You have 60 days to return a tent."
+  },
+  {
+   "content": "Many shops allow 30 days, but check the shop's return policy."
+  }
+ ],
+ "break": []
+}

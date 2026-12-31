@@ -80,6 +80,44 @@
  },
  "S": [
   {
+   "t": "What you will study",
+   "p": "This course has four parts, in this order.",
+   "on": [
+    "b0"
+   ],
+   "pk": [
+    "b0",
+    "b0"
+   ],
+   "ed": [],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "This course has four parts, in this order.",
+   "deep": [
+    {
+     "h": "The four parts",
+     "li": [
+      "Transformers: attention, the Transformer block, tokenization and a small GPT",
+      "Language models: pretraining, text generation and encoder models",
+      "Images and generation: vision models, self-supervised learning, VAE, GANs and diffusion",
+      "Improving and running models: fine-tuning, reinforcement learning, alignment and efficiency"
+     ]
+    }
+   ],
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Transformers",
+     "Language models",
+     "Images and generation",
+     "Improving and running models"
+    ]
+   }
+  },
+  {
    "t": "The bottleneck",
    "p": "Older translation networks read a whole sentence with a recurrent network and squeezed it into one fixed list of numbers.",
    "on": [

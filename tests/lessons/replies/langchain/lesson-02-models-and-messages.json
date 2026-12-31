@@ -1,0 +1,17 @@
+{
+ "code": [
+  {
+   "match": "My name is Ravi.",
+   "content": "Nice to meet you, Ravi!"
+  },
+  {
+   "match": "What is my name?",
+   "content": "I don't know your name."
+  },
+  {
+   "match": "What is my name?",
+   "content": "Your name is Ravi."
+  }
+ ],
+ "break": []
+}

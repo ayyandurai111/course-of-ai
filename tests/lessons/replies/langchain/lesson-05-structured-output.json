@@ -1,0 +1,18 @@
+{
+ "code": [
+  {
+   "match": "Which is longest",
+   "content": "",
+   "tool_calls": [
+    {
+     "name": "Answer",
+     "arguments": {
+      "file": "inventory.py",
+      "confidence": "high"
+     }
+    }
+   ]
+  }
+ ],
+ "break": []
+}

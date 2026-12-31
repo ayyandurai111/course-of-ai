@@ -1,0 +1,39 @@
+{
+ "code": [
+  {
+   "match": "Plan with",
+   "content": "",
+   "tool_calls": [
+    {
+     "name": "write_todos",
+     "arguments": {
+      "todos": [
+       {
+        "content": "write report",
+        "status": "in_progress"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "match": "todo",
+   "content": "",
+   "tool_calls": [
+    {
+     "name": "write_file",
+     "arguments": {
+      "file_path": "/report.md",
+      "content": "Tents: 60 days."
+     }
+    }
+   ]
+  },
+  {
+   "match": "report.md",
+   "content": "The report is in /report.md."
+  }
+ ],
+ "break": []
+}

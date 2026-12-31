@@ -1,0 +1,21 @@
+{
+ "code": [
+  {
+   "match": "Delete scratch",
+   "content": "",
+   "tool_calls": [
+    {
+     "name": "delete_file",
+     "arguments": {
+      "path": "scratch.txt"
+     }
+    }
+   ]
+  },
+  {
+   "match": "deleted scratch",
+   "content": "Done."
+  }
+ ],
+ "break": []
+}

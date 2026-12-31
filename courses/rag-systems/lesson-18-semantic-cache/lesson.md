@@ -4,7 +4,7 @@ Goal: Reuse an answer when a new question means the same as an old one, and know
 
 Format: question-led
 
-Teacher note (how to teach): Teach one stage at a time and ask one question per message. The learner guesses before any solution, runs the code and writes the fix. Never create or edit their files. Keep it short and friendly. Praise only real things. Never invent numbers or claims.
+Teacher note (how to teach): Teach one stage at a time and ask one question per message. The first guess is optional; after that teach before you ask, and on 'I don't know' explain instead of asking again. The learner runs the code. Never create or edit their files. Keep it short and friendly. Praise only real things. Never invent numbers or claims.
 
 ## Stage 1: Problem
 
@@ -15,14 +15,15 @@ The app reuses answers for questions that look alike.
 
 That was the cached answer to: Can I return shoes within 14 days?
 
-Teacher note: Ask: "Why do you think the app reused an opposite answer?" Then STOP. A good answer: The two questions have almost the same embedding, and the threshold was loose. If it is wrong, give this hint: "Compare the two questions word by word." and ask: "How many words differ between them?" If wrong again, give the answer kindly and go on. Do not give the solution in this stage.
+Teacher note: Ask, as an optional guess from everyday sense: "Why was the old answer reused?" A) The two questions look alike but mean different things  B) The cache is empty  C) Not sure. Then STOP. Any reply is fine. No hint and no retry: go on to the concept. Do not give the solution in this stage.
 
 ## Stage 2: Concept
 
 A **semantic cache** embeds the new question, finds the closest old one, and reuses its answer only if the similarity is at least a **threshold**. A wrong cached answer is worse than a slow fresh one, so be strict: we start at 0.97.
 
-Teacher note: Start by linking this to the learner's guess, in one sentence. Explain briefly. Then ask one multiple-choice question: "What does a higher threshold do?" A) More reuse and more risk  B) Fewer reuses and safer answers  C) Nothing  D) It deletes the cache
-Teacher note: The answer is B: Fewer reuses and safer answers. Then STOP. If the pick is wrong, give this hint: "It is the bar a match must reach." and ask: "If the bar goes up, do more or fewer questions pass it?" If wrong again, give the answer kindly and go on.
+For example, "within 14 days" and "after 14 days" share almost every word but ask opposite things.
+
+Teacher note: Teach the text above first. Then ask: "What does a higher threshold do?" A) More reuse and more risk  B) Fewer reuses and safer answers  C) Nothing. Then STOP. The answer is B. If wrong, give this hint: "It is the bar a match must reach." If wrong again, give the answer kindly and go on.
 
 ### More, only if the learner asks
 
@@ -48,70 +49,51 @@ A cached answer must be shown only to people who may read the same documents. Th
 
 ## Stage 3: Code
 
-Show this program in the chat. The learner reads it first.
+Run this with the same setup as lesson 1: `openai` installed and `NVIDIA_API_KEY` set.
 
 ```python
+import os
+from openai import OpenAI
+
+client = OpenAI(base_url="https://integrate.api.nvidia.com/v1",
+                api_key=os.environ["NVIDIA_API_KEY"])
+
+EMBED = os.environ.get("NVIDIA_EMBED_MODEL", "nvidia/nemotron-3.5-embed-1b")
+
+def embed(texts, kind):
+    data = client.embeddings.create(model=EMBED, input=texts,
+                                    extra_body={"input_type": kind}).data
+    return [d.embedding for d in data]
+
 THRESHOLD = 0.97
-# toy similarity scores to a cached question
-scores = {"return period for a tent": 0.99,
-          "shoes after 14 days (cached: within)": 0.93,
-          "where is my parcel": 0.21}
+cached = "Can I return shoes within 14 days?"
+new = ["Can I return shoes within 14 days?",
+       "Can I return shoes after 14 days?",
+       "Where is my parcel?"]
 
-for question, score in scores.items():
-    print("REUSE    " if score >= THRESHOLD else "ask again", question)
+old_vector = embed([cached], "query")[0]
+for question, vector in zip(new, embed(new, "query")):
+    score = sum(a * b for a, b in zip(old_vector, vector))
+    print("REUSE    " if score >= THRESHOLD else "ask again", f"{score:.2f}", question)
 ```
 
-Teacher note: Ask: "What do you think it prints?" Then STOP. After the guess, ask them to run it and tell you what they see. Why it prints that: Only the true paraphrase reaches 0.97. If the guess is wrong, give this hint: "Compare each score with the threshold." and ask: "Which scores are at least 0.97?" If wrong again, explain kindly and let them run it.
+How to read it:
 
-Expected output:
+- The cached question and each new one become vectors.
+- The score shows how alike two questions are.
+- Only a score at or above the threshold reuses the answer. Real scores decide, so check them on your model.
+
+Teacher note: Show the program and "How to read it". Ask: "Which question is certain to be reused?" Then STOP. The answer: The first: it is the same as the cached one. If wrong, give this hint: "Which one is identical?" If wrong again, explain kindly. Then ask them to run it. Real wording and numbers will differ.
+
+Example output (illustrative; yours will differ):
 
 ```text
-REUSE     return period for a tent
-ask again shoes after 14 days (cached: within)
-ask again where is my parcel
+REUSE     1.00 Can I return shoes within 14 days?
+ask again 0.86 Can I return shoes after 14 days?
+ask again 0.19 Where is my parcel?
 ```
 
-## Stage 4: Break
-
-Someone lowered the threshold to save money.
-
-```python
-THRESHOLD = 0.85
-scores = {"same meaning": 0.98, "opposite meaning": 0.96}
-
-for name, score in scores.items():
-    print(name, "->", "REUSE" if score >= THRESHOLD else "ask again")
-```
-
-It prints:
-
-```text
-same meaning -> REUSE
-opposite meaning -> REUSE
-```
-
-Teacher note: Ask: "Which 1 to 3 lines would you change to fix it?" Then STOP. The learner writes the lines. If the fix is wrong, give this hint: "Choose a bar that lets the first pass and stops the second." and ask: "Which number lies between the two scores?" If wrong again, show the model fix kindly and go on. Any fix that works is fine.
-
-Model fix. Replace:
-
-```python
-THRESHOLD = 0.85
-```
-
-With:
-
-```python
-THRESHOLD = 0.97
-```
-
-Fixed output:
-
-```text
-same meaning -> REUSE
-opposite meaning -> ask again
-```
-
-## Stage 5: Wrap
+## Stage 4: Wrap
 
 Teacher note: Ask: "In one line: why be strict with whole answers?" Then STOP. A good answer: Questions with opposite answers can score very close, and a wrong answer is worse than a slow one. If it is wrong, give this hint: "What does a false match cost?" and ask: "Which hurts more: waiting, or a wrong rule?" If wrong again, give the answer kindly and go on.
 Teacher note: After the learner's line, call next_stage with their words. Then give a one-sentence teaser for the next lesson, "Fresh Caches and Prompt Caching". Its goal is: "Make sure caches never serve answers from old documents, and understand the provider's prompt caching." Promise nothing beyond that.

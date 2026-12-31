@@ -2,14 +2,14 @@
 
 Goal: Make the agent safe to run for other people while you are not watching.
 
-Teacher note (flow: five stages): The learner does the thinking; aim for about 12 minutes. One stage per message and ONE question, then STOP. Never show a solution before the learner has felt the problem. Wrong answer: one hint and a different question; wrong again: give the answer kindly. 'Just tell me': tell them. The learner writes every fix; never create or edit their files.
+Teacher note (flow: five stages): The learner does the thinking; aim for about 12 minutes. One stage per message and ONE question, then STOP. The first guess is optional ('not sure' is fine). After that, teach before you ask. Stuck or 'I don't know': explain, then ask something smaller; after one retry give the answer and why. 'Just tell me': tell them. Never create or edit their files.
 
 ## Problem
 
 A developer puts her agent on a server for her team. In the first week, one job crashes at step thirty and loses all its work. She has to pay for those steps again.
 
-Teacher note (question): How would you make a long job survive a crash?
-Teacher note (hint): The messages list lives only in memory. Where else could it be?
+Teacher note (question): A long job crashes near the end. What would you want? A) It continues from where it stopped B) It starts again from the beginning C) Not sure
+Teacher note (hint): Do not hint or retry. Any choice, or 'not sure', is fine: go on to the idea.
 Teacher note (answer): Save the progress after every step, and load it when the job restarts.
 
 ## Concept
@@ -41,79 +41,64 @@ Teacher note (answer): B. It loads the checkpoint and continues.
 
 ## Code
 
-The job crashes on purpose, then runs again.
+A real job with three model calls and a checkpoint. It crashes on purpose, then runs again.
+
+Setup is the same as in "What Is a Harness?": `pip install openai` and your key in `NVIDIA_API_KEY`.
 
 ```python
 import json, os, tempfile
+from openai import OpenAI
 
-path = os.path.join(tempfile.mkdtemp(), "job-1.json")
+client = OpenAI(base_url="https://integrate.api.nvidia.com/v1",
+                api_key=os.environ["NVIDIA_API_KEY"])
+MODEL = os.environ.get("NVIDIA_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b")
+
+def ask(messages, **extra):
+    reply = client.chat.completions.create(
+        model=MODEL, messages=messages, max_tokens=1000,
+        extra_body={"chat_template_kwargs": {"enable_thinking": False}}, **extra)
+    return reply.choices[0].message
+
+path = os.path.join(tempfile.mkdtemp(), "job.json")
+jobs = ["refund", "password reset", "late parcel"]
 
 def run(crash_at=None):
     done = json.load(open(path)) if os.path.exists(path) else []
     print("starting at step", len(done) + 1)
-    for step in range(len(done) + 1, 6):
-        if step == crash_at:
-            return print("crash at step", step)
-        done.append(step)
+    for step in range(len(done), len(jobs)):
+        if step + 1 == crash_at:
+            return print("crash at step", step + 1)
+        done.append(ask([{"role": "user", "content":
+                          f"One line reply to a {jobs[step]} request."}]).content)
         with open(path + ".tmp", "w") as f:
             json.dump(done, f)
-        os.replace(path + ".tmp", path)     # one move
-    print("finished")
+        os.replace(path + ".tmp", path)    # checkpoint in one move
+        print("saved step", step + 1)
 
-run(crash_at=4)
+run(crash_at=3)
 run()
 ```
 
-Teacher note (expected output): show this only AFTER the learner predicted and ran it.
+How to read it:
+
+- `done` is loaded from the checkpoint file, so finished steps are skipped.
+- `crash_at` stops the run on purpose.
+- Each result is written to a temporary file, then moved over the old one in one step.
+- `run` is called twice, like a restart after a crash.
+
+Teacher note (expected output): show this only AFTER the learner predicted and ran it. This is one example run: a real model words things differently and may choose differently, so compare the shape, not the words. If it differs, ask why.
 ```text
 starting at step 1
-crash at step 4
-starting at step 4
-finished
+saved step 1
+saved step 2
+crash at step 3
+starting at step 3
+saved step 3
 ```
 
-Teacher note (question): At which step does the second run start?
-Teacher note (hint): Which steps were saved before the crash?
-Teacher note (answer): At step 4.
-
-## Break
-
-Second problem: retries repeat actions. A request times out after the server already did the work, the job tries again, and the customer gets the same message twice.
-
-```python
-outbox = []
-sent_keys = set()
-
-def send(key, text):
-    outbox.append(text)
-
-send("job-1/step-3", "Your order shipped")
-send("job-1/step-3", "Your order shipped")      # the retry
-print(len(outbox), "message(s) sent")
-```
-
-Output of the broken code:
-
-```text
-2 message(s) sent
-```
-
-Teacher note (question): Add 1 to 3 lines to send so the same key sends only once.
-Teacher note (hint): There is an empty set waiting to remember keys.
-Teacher note (answer): If the key is already in sent_keys, return; otherwise add it, then send.
-
-Teacher note (fix): private. The learner writes it; one way that works:
-```fix
--    outbox.append(text)
-+    if key not in sent_keys:
-+        sent_keys.add(key)
-+        outbox.append(text)
-```
-
-Teacher note (output after the fix):
-```text
-1 message(s) sent
-```
+Teacher note (question): At which step does the second run start, and which model calls are not repeated?
+Teacher note (hint): Two steps were saved.
+Teacher note (answer): At step 3; steps 1 and 2 are not paid for again.
 
 ## Wrap
 
@@ -137,6 +122,6 @@ Standards are moving to neutral homes. In December 2025 the Linux Foundation for
 
 Models will keep improving, and that will change your harness. Anthropic's engineers have pointed out that a harness encodes beliefs about what the model cannot do on its own, and those beliefs go out of date. So expect to delete code, not only add it. Revisit your prompts, helpers and checks each time you move to a new model and ask whether each is still needed. Your tests from "Evaluation" make that safe.
 
-Teacher note (question): In one line: why must a retried action be safe to repeat?
-Teacher note (hint): Did the first try fail, or only its reply?
-Teacher note (answer): The work may already be done when the retry happens, so repeating it must not do it twice.
+Teacher note (question): In one line: why save progress after every step?
+Teacher note (hint): What happens if the job stops halfway?
+Teacher note (answer): A restarted job can load the file and continue instead of starting again.

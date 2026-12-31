@@ -1,0 +1,15 @@
+{
+ "code": [
+  {
+   "content": "7140",
+   "match": "Answer with the number",
+   "repeat": true
+  },
+  {
+   "content": "sum(o[\"total\"] for o in orders)",
+   "match": "Python expression",
+   "repeat": true
+  }
+ ],
+ "break": []
+}

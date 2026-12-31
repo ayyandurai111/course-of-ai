@@ -94,7 +94,7 @@
       ],
       "deep": [
         {
-          "h": "The first example",
+          "h": "Tiny documents",
           "p": "A team builds a helper for their shop. A customer asks how many days to return a tent. The model answers 30 days. The real rule says 60 days.",
           "src": [
             "A team builds a helper for their shop.",
@@ -135,9 +135,9 @@
         "Small docs"
       ],
       "src": "Just paste them all into the prompt",
-      "d": "If the documents are tiny, just paste them all into the prompt. That is what the first example does.",
+      "d": "If the documents are tiny, just paste them all into the prompt. Then no search is needed.",
       "dsrc": [
-        "The documents are tiny. Just paste them all into the prompt. That is what the first example does."
+        "The documents are tiny. Just paste them all into the prompt. Then no search is needed."
       ],
       "deep": [
         {

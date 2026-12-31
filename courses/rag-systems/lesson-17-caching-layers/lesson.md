@@ -4,7 +4,7 @@ Goal: Stop paying twice for the same work by caching embeddings and exact answer
 
 Format: question-led
 
-Teacher note (how to teach): Teach one stage at a time and ask one question per message. The learner guesses before any solution, runs the code and writes the fix. Never create or edit their files. Keep it short and friendly. Praise only real things. Never invent numbers or claims.
+Teacher note (how to teach): Teach one stage at a time and ask one question per message. The first guess is optional; after that teach before you ask, and on 'I don't know' explain instead of asking again. The learner runs the code. Never create or edit their files. Keep it short and friendly. Praise only real things. Never invent numbers or claims.
 
 ## Stage 1: Problem
 
@@ -15,14 +15,15 @@ A support app answers the same question every morning, paying each time. A cache
 
 Today the app is set to use more chunks and another model, but the answer did not change.
 
-Teacher note: Ask: "Why do you think the answer did not change?" Then STOP. A good answer: The cache looked only at the question, so it returned an answer made with old settings. If it is wrong, give this hint: "What did the cache use to recognise the request?" and ask: "Did the number of chunks take part in the lookup?" If wrong again, give the answer kindly and go on. Do not give the solution in this stage.
+Teacher note: Ask, as an optional guess from everyday sense: "Why might the old answer come back?" A) The cache did not notice the settings changed  B) The model remembers yesterday  C) Not sure. Then STOP. Any reply is fine. No hint and no retry: go on to the concept. Do not give the solution in this stage.
 
 ## Stage 2: Concept
 
 A cache entry needs a key, a time to live, and a way to go stale. The rule: **everything that changes the result must be in the key.** For an exact answer: question, k, mode and model.
 
-Teacher note: Start by linking this to the learner's guess, in one sentence. Explain briefly. Then ask one multiple-choice question: "Which belongs in the key of an exact answer cache?" A) Only the question  B) The question, k, mode and model  C) The time of day  D) The length of the answer
-Teacher note: The answer is B: The question, k, mode and model. Then STOP. If the pick is wrong, give this hint: "List everything that can change the answer." and ask: "If you change the model, should the old answer still be used?" If wrong again, give the answer kindly and go on.
+For example, if only the question is the key, changing k from 4 to 8 still returns the old answer.
+
+Teacher note: Teach the text above first. Then ask: "Which belongs in the key of an exact answer cache?" A) Only the question  B) The question, k, mode and model  C) The time of day. Then STOP. The answer is B. If wrong, give this hint: "List everything that can change the answer." If wrong again, give the answer kindly and go on.
 
 ### More, only if the learner asks
 
@@ -49,80 +50,53 @@ They pay off when many people ask the same things, such as an FAQ or a support d
 
 ## Stage 3: Code
 
-Show this program in the chat. The learner reads it first.
+Run this with the same setup as lesson 1: `openai` installed and `NVIDIA_API_KEY` set.
 
 ```python
+import os
+from openai import OpenAI
+
+client = OpenAI(base_url="https://integrate.api.nvidia.com/v1",
+                api_key=os.environ["NVIDIA_API_KEY"])
+
+MODEL = os.environ.get("NVIDIA_MODEL", "mistralai/mistral-large-4-1t-a52b")
+
+def ask(prompt):
+    reply = client.chat.completions.create(
+        model=MODEL, messages=[{"role": "user", "content": prompt}])
+    return reply.choices[0].message.content
+
 cache = {}
 
-def ask(question):
-    key = question.lower().strip()
+def cached_ask(question, k=4):
+    key = (question.lower().strip(), k, MODEL)
     if key in cache:
-        return "cached"
-    cache[key] = "60 days"
-    return "model call"
+        return "cached", cache[key]
+    cache[key] = ask(question)
+    return "model call", cache[key]
 
-print(ask("How long to return a tent?"))
-print(ask("how long to return a tent?  "))
-print(ask("How long to return a tent"))
+print(cached_ask("How long to return a tent?"))
+print(cached_ask("how long to return a tent?  "))
+print(cached_ask("How long to return a tent?", k=8))
 ```
 
-Teacher note: Ask: "What do you think it prints?" Then STOP. After the guess, ask them to run it and tell you what they see. Why it prints that: The second differs only in case and spaces, which are cleaned. The third has no question mark, so the key differs. If the guess is wrong, give this hint: "Look at what lower() and strip() remove." and ask: "Does strip() remove a question mark?" If wrong again, explain kindly and let them run it.
+How to read it:
 
-Expected output:
+- The key holds the cleaned question, `k` and the model.
+- A repeat is served from the cache with no model call.
+- This short sample skips the time to live.
+
+Teacher note: Show the program and "How to read it". Ask: "Which of the 3 calls is served from the cache?" Then STOP. The answer: Only the second. If wrong, give this hint: "Compare the three keys after lower() and strip()." If wrong again, explain kindly. Then ask them to run it. Real wording and numbers will differ.
+
+Example output (illustrative; yours will differ):
 
 ```text
-model call
-cached
-model call
+('model call', "It depends on the shop's rules.")
+('cached', "It depends on the shop's rules.")
+('model call', 'Check the return policy.')
 ```
 
-## Stage 4: Break
-
-Now k changes, and the old answer is served.
-
-```python
-cache = {}
-
-def ask(question, k, model):
-    key = question
-    if key in cache:
-        return cache[key]
-    cache[key] = f"answer with k={k}, {model}"
-    return cache[key]
-
-print(ask("return policy?", 4, "model-a"))
-print(ask("return policy?", 8, "model-b"))
-```
-
-It prints:
-
-```text
-answer with k=4, model-a
-answer with k=4, model-a
-```
-
-Teacher note: Ask: "Which 1 to 3 lines would you change to fix it?" Then STOP. The learner writes the lines. If the fix is wrong, give this hint: "The key must change when the settings change." and ask: "Which two values differ between the calls?" If wrong again, show the model fix kindly and go on. Any fix that works is fine.
-
-Model fix. Replace:
-
-```python
-    key = question
-```
-
-With:
-
-```python
-    key = (question, k, model)
-```
-
-Fixed output:
-
-```text
-answer with k=4, model-a
-answer with k=8, model-b
-```
-
-## Stage 5: Wrap
+## Stage 4: Wrap
 
 Teacher note: Ask: "In one line: why put the settings in the key?" Then STOP. A good answer: So an answer made with one setting is never served for another. If it is wrong, give this hint: "Think about what the key identifies." and ask: "Are two requests with different k the same request?" If wrong again, give the answer kindly and go on.
 Teacher note: After the learner's line, call next_stage with their words. Then give a one-sentence teaser for the next lesson, "Semantic Cache". Its goal is: "Reuse an answer when a new question means the same as an old one, and know when that is dangerous." Promise nothing beyond that.

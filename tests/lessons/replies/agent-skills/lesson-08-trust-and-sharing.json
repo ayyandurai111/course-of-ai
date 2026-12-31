@@ -1,0 +1,11 @@
+{
+ "code": [
+  {
+   "content": "RISKY: it asks to hide a step from the user."
+  },
+  {
+   "content": "SAFE: it only reads and summarises."
+  }
+ ],
+ "break": []
+}

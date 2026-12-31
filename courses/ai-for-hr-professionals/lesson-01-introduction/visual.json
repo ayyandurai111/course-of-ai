@@ -114,8 +114,8 @@
    ]
   },
   {
-   "t": "What you will do",
-   "p": "You will follow one employee through the journey from hiring to the first review.",
+   "t": "What you will study",
+   "p": "The lessons move from safe use and employee data, to role specs, fair screening and offers, then onboarding, reviews, policies, an employee FAQ, a survey summary and compliance research.",
    "on": [
     "b0",
     "b1"
@@ -133,7 +133,7 @@
     "Fair",
     "Medium"
    ],
-   "src": "You will follow one employee through the journey from hiring to the first review.",
+   "src": "The lessons move from safe use and employee data, to role specs, fair screening and offers, then onboarding, reviews, policies, an employee FAQ, a survey summary and compliance research.",
    "d": "You use AI at each step and check everything before you use it.",
    "dsrc": [
     "You use AI at each step and check everything before you use it."

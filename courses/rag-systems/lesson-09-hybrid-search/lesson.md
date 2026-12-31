@@ -4,7 +4,7 @@ Goal: Search by meaning and by exact keywords at the same time, and merge the tw
 
 Format: question-led
 
-Teacher note (how to teach): Teach one stage at a time and ask one question per message. The learner guesses before any solution, runs the code and writes the fix. Never create or edit their files. Keep it short and friendly. Praise only real things. Never invent numbers or claims.
+Teacher note (how to teach): Teach one stage at a time and ask one question per message. The first guess is optional; after that teach before you ask, and on 'I don't know' explain instead of asking again. The learner runs the code. Never create or edit their files. Keep it short and friendly. Praise only real things. Never invent numbers or claims.
 
 ## Stage 1: Problem
 
@@ -15,14 +15,15 @@ A shop's search works by meaning.
 
 The one chunk with that exact code is not at the top.
 
-Teacher note: Ask: "Why do you think search by meaning missed the code?" Then STOP. A good answer: A code has no meaning to compare, so only exact word matching would find it. If it is wrong, give this hint: "Think about what the numbers of an embedding capture." and ask: "What does '4471-B' mean?" If wrong again, give the answer kindly and go on. Do not give the solution in this stage.
+Teacher note: Ask, as an optional guess from everyday sense: "Why might the product code be missed?" A) Search by meaning is weak with exact codes  B) The code is too short to store  C) Not sure. Then STOP. Any reply is fine. No hint and no retry: go on to the concept. Do not give the solution in this stage.
 
 ## Stage 2: Concept
 
 Keep two searches: by meaning (good with paraphrases) and by keywords (BM25, good with codes and names). Merge them by **rank**: each list gives a chunk 1/(60 + rank) points and the points are added. This is reciprocal rank fusion.
 
-Teacher note: Start by linking this to the learner's guess, in one sentence. Explain briefly. Then ask one multiple-choice question: "A chunk is 2nd in both lists, another is 1st in one and 5th in the other. Which wins?" A) The one that is 1st in one list  B) The one that is 2nd in both  C) Always a tie  D) Neither is kept
-Teacher note: The answer is B: The one that is 2nd in both. Then STOP. If the pick is wrong, give this hint: "Add the two point values for each." and ask: "Which is bigger: 1/62 + 1/62, or 1/61 + 1/65?" If wrong again, give the answer kindly and go on.
+For example, rank 2 in both lists gives 1/62 + 1/62 = 0.0323. Ranks 1 and 5 give 1/61 + 1/65 = 0.0318, so the steady chunk wins.
+
+Teacher note: Teach the text above first. Then ask: "A chunk is 2nd in both lists, another is 1st in one and 5th in the other. Which wins?" A) The one that is 1st in one list  B) The one that is 2nd in both  C) Always a tie. Then STOP. The answer is B. If wrong, give this hint: "Add the two point values for each." If wrong again, give the answer kindly and go on.
 
 ### More, only if the learner asks
 
@@ -47,72 +48,65 @@ It helps when users type codes, names or acronyms. It also helps when they use t
 
 ## Stage 3: Code
 
-Show this program in the chat. The learner reads it first.
+Run this with the same setup as lesson 1: `openai` installed and `NVIDIA_API_KEY` set.
 
 ```python
-meaning = ["A", "B", "C"]
-keyword = ["B", "C", "A"]
+import os
+from openai import OpenAI
+
+client = OpenAI(base_url="https://integrate.api.nvidia.com/v1",
+                api_key=os.environ["NVIDIA_API_KEY"])
+
+MODEL = os.environ.get("NVIDIA_MODEL", "mistralai/mistral-large-4-1t-a52b")
+
+def ask(prompt):
+    reply = client.chat.completions.create(
+        model=MODEL, messages=[{"role": "user", "content": prompt}])
+    return reply.choices[0].message.content
+
+EMBED = os.environ.get("NVIDIA_EMBED_MODEL", "nvidia/nemotron-3.5-embed-1b")
+
+def embed(texts, kind):
+    data = client.embeddings.create(model=EMBED, input=texts,
+                                    extra_body={"input_type": kind}).data
+    return [d.embedding for d in data]
+
+docs = ["SKU 4471-B: blue tent, two person.",
+        "How to place an order and track products.",
+        "Return rules for all products."]
+question = "SKU 4471-B"
+
+q = embed([question], "query")[0]
+vectors = embed(docs, "passage")
+meaning = sorted(range(3), key=lambda i: -sum(a * b for a, b in zip(q, vectors[i])))
+keyword = sorted(range(3), key=lambda i: -sum(w in docs[i] for w in question.split()))
 
 points = {}
 for ranking in (meaning, keyword):
-    for rank, chunk in enumerate(ranking, 1):
-        points[chunk] = points.get(chunk, 0) + 1 / (60 + rank)
+    for rank, i in enumerate(ranking, 1):
+        points[i] = points.get(i, 0) + 1 / (60 + rank)
 
-for chunk in sorted(points, key=points.get, reverse=True):
-    print(chunk, round(points[chunk], 4))
+best = max(points, key=points.get)
+print("BEST:", docs[best])
+print("ANSWER:", ask(f"Using only this: {docs[best]}\nWhat is {question}?"))
 ```
 
-Teacher note: Ask: "What do you think it prints?" Then STOP. After the guess, ask them to run it and tell you what they see. Why it prints that: B is 2nd and 1st, the best pair of places. A is 1st and 3rd. C is 3rd and 2nd. If the guess is wrong, give this hint: "A higher place gives more points, and the two lists are added." and ask: "Which chunk has the two best places together?" If wrong again, explain kindly and let them run it.
+How to read it:
 
-Expected output:
+- `meaning` ranks the chunks by embedding.
+- `keyword` ranks them by exact words (a simple stand-in for BM25).
+- Points come from the rank in each list, not from the raw score.
+
+Teacher note: Show the program and "How to read it". Ask: "Which list is sure to put the chunk with the exact code first?" Then STOP. The answer: The keyword list. If wrong, give this hint: "Which search looks for the exact letters?" If wrong again, explain kindly. Then ask them to run it. Real wording and numbers will differ.
+
+Example output (illustrative; yours will differ):
 
 ```text
-B 0.0325
-A 0.0323
-C 0.032
+BEST: SKU 4471-B: blue tent, two person.
+ANSWER: SKU 4471-B is a blue tent for two people.
 ```
 
-## Stage 4: Break
-
-Someone added the raw scores instead. A chunk with a big keyword score but a poor meaning match beats the right one.
-
-```python
-meaning = {"right": 0.82, "other": 0.60, "noisy": 0.10}
-keyword = {"right": 8.0, "other": 1.0, "noisy": 9.0}
-
-total = {c: meaning[c] + keyword[c] for c in meaning}
-
-print("winner:", max(total, key=total.get))
-```
-
-It prints:
-
-```text
-winner: noisy
-```
-
-Teacher note: Ask: "Which 1 to 3 lines would you change to fix it?" Then STOP. The learner writes the lines. If the fix is wrong, give this hint: "The two scales differ. Use only the positions." and ask: "What could you compute for each chunk from its place in a list?" If wrong again, show the model fix kindly and go on. Any fix that works is fine.
-
-Model fix. Replace:
-
-```python
-total = {c: meaning[c] + keyword[c] for c in meaning}
-```
-
-With:
-
-```python
-def rank(scores, c): return sorted(scores, key=scores.get, reverse=True).index(c) + 1
-total = {c: 1 / (60 + rank(meaning, c)) + 1 / (60 + rank(keyword, c)) for c in meaning}
-```
-
-Fixed output:
-
-```text
-winner: right
-```
-
-## Stage 5: Wrap
+## Stage 4: Wrap
 
 Teacher note: Ask: "In one line: why merge by rank and not by score?" Then STOP. A good answer: The two scores are on different scales, so adding them lets one side dominate. If it is wrong, give this hint: "Compare the size of the two kinds of numbers." and ask: "What happens to 0.10 next to 9.0?" If wrong again, give the answer kindly and go on.
 Teacher note: After the learner's line, call next_stage with their words. Then give a one-sentence teaser for the next lesson, "Reranking". Its goal is: "Fetch 20 candidates, then let a second model pick the best 4." Promise nothing beyond that.

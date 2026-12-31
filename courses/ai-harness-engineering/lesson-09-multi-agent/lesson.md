@@ -2,14 +2,14 @@
 
 Goal: Plan big jobs, and split them between a lead agent and helper agents with clean contexts.
 
-Teacher note (flow: five stages): The learner does the thinking; aim for about 12 minutes. One stage per message and ONE question, then STOP. Never show a solution before the learner has felt the problem. Wrong answer: one hint and a different question; wrong again: give the answer kindly. 'Just tell me': tell them. The learner writes every fix; never create or edit their files.
+Teacher note (flow: five stages): The learner does the thinking; aim for about 12 minutes. One stage per message and ONE question, then STOP. The first guess is optional ('not sure' is fine). After that, teach before you ask. Stuck or 'I don't know': explain, then ask something smaller; after one retry give the answer and why. 'Just tell me': tell them. Never create or edit their files.
 
 ## Problem
 
 A developer asks her agent to review a project with forty files and write a report. The agent reads file after file. By file twenty-five its context is full of code it no longer needs, and the report is thin and vague.
 
-Teacher note (question): How would you split this job?
-Teacher note (hint): How would a team lead do it with four people?
+Teacher note (question): Forty files are too much to hold at once. What would a team do? A) Share the files among people and collect short reports B) One person reads faster C) Not sure
+Teacher note (hint): Do not hint or retry. Any choice, or 'not sure', is fine: go on to the idea.
 Teacher note (answer): Give parts to helpers; each reads its files and sends back a short summary; the lead writes the report from the summaries.
 
 ## Concept
@@ -41,70 +41,60 @@ Teacher note (answer): D. Only the final answer.
 
 ## Code
 
-Each helper reads ten files and returns one line.
+Three real helper calls run at the same time, each with its own short context. The lead gets only their one-line reports.
+
+Setup is the same as in "What Is a Harness?": `pip install openai` and your key in `NVIDIA_API_KEY`.
 
 ```python
-files = {f"file{i}.py": "x" * 1000 for i in range(40)}
+import os
+from concurrent.futures import ThreadPoolExecutor
+from openai import OpenAI
 
-def helper(names):
-    seen = sum(len(files[n]) for n in names)    # its own context
-    return f"checked {len(names)} files, {seen} chars"
+client = OpenAI(base_url="https://integrate.api.nvidia.com/v1",
+                api_key=os.environ["NVIDIA_API_KEY"])
+MODEL = os.environ.get("NVIDIA_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b")
 
-names = list(files)
-reports = [helper(names[i:i + 10]) for i in range(0, 40, 10)]
+def ask(messages, **extra):
+    reply = client.chat.completions.create(
+        model=MODEL, messages=messages, max_tokens=1000,
+        extra_body={"chat_template_kwargs": {"enable_thinking": False}}, **extra)
+    return reply.choices[0].message
 
-print("lead receives", sum(len(r) for r in reports), "chars")
-print("one agent would hold", sum(len(t) for t in files.values()))
+files = {"cart.py": "total = round(total, 2)",
+         "tax.py": "tax = int(price * 0.18)",
+         "user.py": "name = name.strip()"}
+
+def helper(name, code):                    # a fresh messages list each time
+    task = (f"File {name}: {code}\nDoes it round or cut a price? "
+            "Answer in under 10 words.")
+    return f"{name}: {ask([{'role': 'user', 'content': task}]).content}"
+
+with ThreadPoolExecutor(max_workers=3) as pool:       # helpers work together
+    reports = list(pool.map(helper, files, files.values()))
+
+print(len(reports), "helpers finished")
+final = ask([{"role": "user", "content": "Write a 2 line review from:\n" +
+              "\n".join(reports)}])
+print(final.content)
 ```
 
-Teacher note (expected output): show this only AFTER the learner predicted and ran it.
+How to read it:
+
+- `helper` sends one file in its own short message list.
+- `ThreadPoolExecutor` runs the three helpers at the same time.
+- `reports` holds one short line from each helper.
+- The last call gets only those lines, not the files.
+
+Teacher note (expected output): show this only AFTER the learner predicted and ran it. This is one example run: a real model words things differently and may choose differently, so compare the shape, not the words. If it differs, ask why.
 ```text
-lead receives 116 chars
-one agent would hold 40000
+3 helpers finished
+cart.py and tax.py change prices by rounding or cutting.
+user.py is fine.
 ```
 
-Teacher note (question): Which is bigger, and by roughly how much: about 2 times, or far more than 100 times?
-Teacher note (hint): Each helper sends back one short sentence.
-Teacher note (answer): The single agent holds 40000 characters; the lead receives about a hundred, far more than 100 times less.
-
-## Break
-
-Second problem: a helper returns everything it read. Its answer goes into the lead's context, so the crowding comes back through a side door.
-
-```python
-def helper():
-    return [f"file{i}.py: some finding" for i in range(1, 51)]
-
-MAX_LINES = 8
-
-def ask_helper():
-    answer = helper()
-    return answer
-
-result = ask_helper()
-print(len(result), "lines reach the lead")
-```
-
-Output of the broken code:
-
-```text
-50 lines reach the lead
-```
-
-Teacher note (question): Change 1 line so at most MAX_LINES lines reach the lead.
-Teacher note (hint): You can cut a list to its first items.
-Teacher note (answer): Return answer[:MAX_LINES]. (In a real agent, also tell the helper in its task how long the answer should be.)
-
-Teacher note (fix): private. The learner writes it; one way that works:
-```fix
--    return answer
-+    return answer[:MAX_LINES]
-```
-
-Teacher note (output after the fix):
-```text
-8 lines reach the lead
-```
+Teacher note (question): How many model calls happen in total?
+Teacher note (hint): Count the helpers, then the lead.
+Teacher note (answer): Four: three helpers and one lead.
 
 ## Wrap
 

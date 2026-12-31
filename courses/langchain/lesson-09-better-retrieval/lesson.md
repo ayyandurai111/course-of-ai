@@ -4,12 +4,12 @@ Goal: make search better with metadata filters, keyword plus meaning search, var
 
 Format: question-led
 
-Teacher note: About 12 minutes. One question per message, then stop. The learner writes the code; never create or edit their files. Never show a solution before the learner has felt the problem. Wrong answer: one hint and a different question; wrong again: give the answer kindly. If they say "just tell me", tell them. Setup, if needed: `pip install langchain numpy`. No API key is needed: a fake chat model stands in for a real one and its replies are scripted.
+Teacher note: About 12 minutes. One question per message, then stop. The learner writes the code; never create or edit their files. The first guess is optional ('not sure' is fine). After that, teach before you ask. Stuck or 'I don't know': explain, then ask something smaller; after one retry give the answer and why. If they say "just tell me", tell them. Setup: the free NVIDIA key and packages from the Introduction lesson (`pip install langchain langchain-openai`, `NVIDIA_API_KEY` set). Also `pip install numpy`. Never ask for the key.
 
 ## Problem
 Teacher note: PROBLEM. Tell the story, show the plain Python, ask them to guess what you ask below. Do not name the solution.
 
-A customer asks: "Can I ship express to a PO box?" Meaning search ranks the shipping price first, because it is also about shipping. The words "PO box" are rare and exact, and meaning search is weak with exact words.
+A customer asks: "Can I ship express to a PO box?" Meaning search ranks the shipping price first, because it is also about shipping. The words "PO box" are rare and exact, and meaning search is weak with exact words. A search that counts words picks the other chunk.
 
 ```python
 meaning_scores = {"prices": 0.91, "po_box": 0.64}
@@ -26,12 +26,14 @@ prices
 po_box
 ```
 
-**Your guess:** You have two ranked lists with scores on different scales. How would you merge them?
+**Your guess:** You have two ranked lists with scores on different scales. How would you merge them? A) Add the two scores of each chunk together B) Look only at where each chunk ranks in each list C) Not sure
 
 ## Concept
-Teacher note: Ask this one question after linking the concept to their guess. CONCEPT first, briefly. Question: "Why does Reciprocal Rank Fusion add up 1/(k + rank) from each list, instead of adding the raw scores?" Options: A) The two score scales differ, so only the ranks can be compared fairly. B) Ranks print faster than raw scores on most terminals. C) A vector store refuses to hand out its raw scores. D) The value k must be equal to the number of chunks. Right: A. Hint: 4.2 and 0.61 are not measured with the same ruler.
+Teacher note: CONCEPT first: teach the text below, link it to their guess, then ask one question. Question: "Why does Reciprocal Rank Fusion add up 1/(k + rank) from each list, instead of adding the raw scores?" Options: A) The two score scales differ, so only the ranks can be compared fairly. B) Ranks print faster than raw scores on most terminals. C) A vector store refuses to hand out its raw scores. Right: A. Hint: 4.2 and 0.61 are not measured with the same ruler.
 
-Hybrid search runs meaning search and keyword search (BM25) and merges the lists. Reciprocal Rank Fusion (RRF) gives each chunk `1 / (60 + rank)` points from every list and adds them up.
+**Hybrid search** runs meaning search (embeddings) and keyword search (the classic method is BM25) and merges the lists. **Reciprocal Rank Fusion** (RRF) gives each chunk `1 / (60 + rank)` points from every list and adds them up.
+
+    chunk X: rank 2 by meaning, rank 1 by keyword -> 1/62 + 1/61
 
 ### More detail (only if the learner asks)
 
@@ -62,27 +64,24 @@ Other tools: a metadata filter (`filter=` takes a function on the in-memory stor
 The project's reranker wrapper keeps the old order if the reranker fails, because a broken ranker must not break an answer.
 
 ## Code
-Teacher note: Show the code. Ask: "Which chunk will be printed first in each of the three lines?" Stop. Then they run it.
+Teacher note: Show the code. Ask: "Two of the three lines depend on search results. Which line would stay the same if you changed the embedding model: meaning or keyword?" Stop. Then they run it.
 
 ```python
-from langchain_core.embeddings import Embeddings
+import os
+from langchain_openai import OpenAIEmbeddings
 from langchain_core.vectorstores import InMemoryVectorStore
 
-class ToyEmbeddings(Embeddings):   # stand-in for an embedding model: no API key
-    topics = [{"return", "send", "back"}, {"tent", "tents", "shelter"},
-              {"ship", "shipping", "express", "delivery"}]
-
-    def embed_query(self, text):
-        words = text.lower().replace("?", "").replace(".", "").split()
-        return [sum(w in topic for w in words) + 0.01 for topic in self.topics]
-
-    def embed_documents(self, texts):
-        return [self.embed_query(t) for t in texts]
+embeddings = OpenAIEmbeddings(
+    base_url="https://integrate.api.nvidia.com/v1",
+    api_key=os.environ["NVIDIA_API_KEY"],
+    model=os.environ.get("NVIDIA_EMBED_MODEL", "nvidia/nemotron-3.5-embed-1b"),
+    check_embedding_ctx_length=False,          # send plain text, not token numbers
+    model_kwargs={"encoding_format": "float"})
 
 docs = ["Express shipping costs $12.",
         "Express orders cannot be sent to a PO box.",
         "You can return a tent within 60 days."]
-store = InMemoryVectorStore(ToyEmbeddings())
+store = InMemoryVectorStore(embeddings)
 store.add_texts(docs)
 question = "Can I ship express to a PO box?"
 
@@ -100,48 +99,19 @@ print("keyword:", keyword[0])
 print("fused:  ", max(points, key=points.get))
 ```
 
-Expected:
+How to read it:
+
+- The first part embeds three documents with NVIDIA's embedding model and searches them by meaning.
+- `keyword` ranks the same documents by how many words they share with the question. It is a much simpler version of BM25.
+- The loop gives points by rank only, from both lists.
+- The last lines show the top chunk of each list and of the merged result.
+
+One example run (the meaning and fused lines may differ with a real model):
 
 ```text
-meaning: Express shipping costs $12.
+meaning: Express orders cannot be sent to a PO box.
 keyword: Express orders cannot be sent to a PO box.
 fused:   Express orders cannot be sent to a PO box.
-```
-
-## Break
-Teacher note: The learner writes 1 to 3 lines that fix it. Hint if stuck: you have `rank` in the loop. Do not show the answer below until they have tried twice.
-
-Someone merged the two lists by adding raw scores. The keyword scores are much bigger numbers, so a chunk that only repeats a word wins.
-
-```python
-# (document, score) pairs, best first
-meaning = [("PO box rule", 0.91), ("shipping prices", 0.80), ("gift box ad", 0.20)]
-keyword = [("gift box ad", 4.2), ("PO box rule", 2.0), ("shipping prices", 1.0)]
-
-points = {}
-for ranking in (meaning, keyword):
-    for rank, (doc, score) in enumerate(ranking, start=1):
-        points[doc] = points.get(doc, 0) + score
-
-print(max(points, key=points.get))
-```
-
-It prints:
-
-```text
-gift box ad
-```
-
-Answer (for the teacher):
-
-```python
-points[doc] = points.get(doc, 0) + 1 / (60 + rank)
-```
-
-With the fix it prints:
-
-```text
-PO box rule
 ```
 
 ## Wrap

@@ -1,441 +1,120 @@
 {
-  "t": "What is RAG?",
-  "sub": "A model alone guesses about your business. RAG hands it the right page first.",
-  "min": 6,
-  "ml": [
-    "Docs seen",
-    "Answer",
-    "Guess risk"
+ "t": "Course overview",
+ "sub": "What you will study and what you will be able to do.",
+ "min": 3,
+ "ml": [
+  "Start",
+  "Study",
+  "Goal"
+ ],
+ "N": {
+  "a": [
+   90,
+   160,
+   "q",
+   "Start",
+   "pur"
   ],
-  "N": {
-    "u": [
-      90,
-      70,
-      "q",
-      "You",
-      "blue"
-    ],
-    "d": [
-      90,
-      250,
-      "d",
-      "Your docs",
-      "yel"
-    ],
-    "r": [
-      300,
-      250,
-      "r",
-      "Retriever",
-      "org"
-    ],
-    "m": [
-      300,
-      70,
-      "m",
-      "Model",
-      "pur"
-    ],
-    "a": [
-      510,
-      70,
-      "a",
-      "Answer",
-      "acc2"
-    ]
-  },
-  "E": {
-    "um": [
-      "u",
-      "m"
-    ],
-    "dr": [
-      "d",
-      "r"
-    ],
-    "rm": [
-      "r",
-      "m"
-    ],
-    "ma": [
-      "m",
-      "a"
-    ]
-  },
-  "S": [
-    {
-      "t": "A question about YOUR business",
-      "p": "A customer asks something only your own documents can answer. Think of a shop owner with a returns policy.",
-      "on": [
-        "u"
-      ],
-      "ed": [],
-      "bub": [
-        "u",
-        "How many days to return an item?"
-      ],
-      "m": [
-        "0 files",
-        "—",
-        "—"
-      ],
-      "src": "How many days do I have to return a tent",
-      "d": "A developer asks a smart AI model how many days there are to return a tent to the shop. The model has never seen the shop's rules. It does not say it does not know. It answers 30 days in a calm voice, but the real rule is 60 days.",
-      "dsrc": [
-        "The model has never seen the shop's rules.",
-        "in a calm voice. The real rule is 60 days."
-      ],
-      "deep": [
-        {
-          "h": "Think about it",
-          "p": "Has an AI ever answered you with full confidence, and the answer was wrong? Here is a small example of how that happens.",
-          "src": [
-            "Has an AI ever answered you with full confidence, and the answer was wrong?"
-          ]
-        },
-        {
-          "h": "Private knowledge lives in your own documents",
-          "p": "Companies and people have their own documents. A model does not know them.",
-          "li": [
-            "Return rules",
-            "HR policies",
-            "Product manuals",
-            "Study notes"
-          ],
-          "src": [
-            "Companies and people have their own documents: return rules, HR policies, product manuals, study notes. A model does not know them."
-          ]
-        }
-      ]
-    },
-    {
-      "t": "The model has never seen your policy",
-      "p": "A language model learned from the public internet. Your private returns policy was never in its training.",
-      "on": [
-        "u",
-        "m"
-      ],
-      "ed": [
-        "um"
-      ],
-      "pk": [
-        "u",
-        "m"
-      ],
-      "bub": [
-        "m",
-        "Hmm… probably 30 days?",
-        "bad"
-      ],
-      "m": [
-        "0 files",
-        "Guess",
-        "High"
-      ],
-      "src": "The model has never seen the shop's rules",
-      "d": "The model was not lying. It learned from text it read before it was made, and your shop's rules were not in that text.",
-      "dsrc": [
-        "The model was not lying. It learned from text it read before it was made, and your shop's rules were not in that text."
-      ],
-      "deep": [
-        {
-          "h": "So it was not lying",
-          "p": "The model was not lying. It only knows what it read, and it never read your documents.",
-          "src": [
-            "The model was not lying."
-          ]
-        },
-        {
-          "h": "Why not just train it again?",
-          "p": "Training a model again every time a document changes is slow and costly. So many AI products today use RAG instead.",
-          "li": [
-            "A helper for a shop's customers",
-            "A bot that answers staff questions about company rules",
-            "A search over a pile of manuals"
-          ],
-          "src": [
-            "Training a model again every time a document changes is slow and costly.",
-            "So many AI products today use RAG instead",
-            "a helper for a shop's customers, a bot that answers staff questions about company rules, a search over a pile of manuals"
-          ]
-        }
-      ]
-    },
-    {
-      "t": "So it guesses, and sounds sure",
-      "p": "This is a hallucination: a smooth, confident answer that is wrong. Your real policy says 60 days.",
-      "on": [
-        "m"
-      ],
-      "ed": [],
-      "bub": [
-        "m",
-        "“30 days.” (wrong!)",
-        "bad"
-      ],
-      "m": [
-        "0 files",
-        "Wrong",
-        "High"
-      ],
-      "src": "so it guesses",
-      "d": "A model is built to give an answer, so it guesses. Many demos fall apart in real use: they find the wrong pages, make up answers, run slowly, cost too much, or show private data to the wrong person.",
-      "dsrc": [
-        "A model is built to give an answer, so it guesses.",
-        "Many demos fall apart in real use: they find the wrong pages, make up answers, run slowly, cost too much, or show private data to the wrong person."
-      ],
-      "deep": [
-        {
-          "h": "What a confident guess looks like",
-          "li": [
-            "It does not say it does not know.",
-            "It answers 30 days in a calm voice.",
-            "The real rule is 60 days."
-          ],
-          "src": [
-            "It does not say",
-            "in a calm voice. The real rule is 60 days."
-          ]
-        },
-        {
-          "h": "Why it guesses",
-          "p": "Nothing in it stops a wrong answer from sounding sure.",
-          "src": [
-            "A model is built to give an answer, so it guesses."
-          ]
-        },
-        {
-          "h": "Why many demos fall apart in real use",
-          "li": [
-            "They make up answers.",
-            "They run slowly.",
-            "They cost too much."
-          ],
-          "src": [
-            "Many demos fall apart in real use: they find the wrong pages, make up answers, run slowly, cost too much, or show private data to the wrong person."
-          ]
-        },
-        {
-          "h": "The honest part",
-          "p": "A basic RAG demo can be built in an afternoon. The rare skill is making RAG correct, measured and safe. That is what this course teaches.",
-          "src": [
-            "A basic RAG demo can be built in an afternoon.",
-            "The rare skill is making RAG correct, measured and safe. That is what this course teaches."
-          ]
-        }
-      ]
-    },
-    {
-      "t": "R is for Retrieve",
-      "p": "Your documents hold the truth. The retriever searches them and picks the page that matches the question.",
-      "on": [
-        "d",
-        "r"
-      ],
-      "ed": [
-        "dr"
-      ],
-      "pk": [
-        "d",
-        "r"
-      ],
-      "bub": [
-        "r",
-        "Best match: return rules",
-        "good"
-      ],
-      "m": [
-        "1 page",
-        "—",
-        "Falling"
-      ],
-      "src": "Find the right pages",
-      "d": "RAG means Retrieval-Augmented Generation. The idea is simple: do not ask the model to remember your documents. Let it read the right pages first.",
-      "dsrc": [
-        "RAG means Retrieval-Augmented Generation.",
-        "do not ask the model to remember your documents. Let it read the right pages first."
-      ],
-      "deep": [
-        {
-          "h": "The whole line, in four moves",
-          "p": "Retrieve is the second move: find the right pages in your documents.",
-          "li": [
-            "Question",
-            "Find the right pages",
-            "Give them to the model",
-            "Answer from those pages"
-          ],
-          "ordered": true,
-          "src": [
-            "Question → Find the right pages → Give them to the model → Answer from those pages"
-          ]
-        },
-        {
-          "h": "Where you build it in this course",
-          "p": "Reading your documents comes first. Finding the right pieces starts after that.",
-          "li": [
-            "Read your documents (the lessons from Loading Documents to Vector Store)",
-            "Find the right pieces and answer with proof (the lessons from Retrieve and Answer to Reranking)"
-          ],
-          "src": [
-            "Read your documents",
-            "the lessons from Loading Documents to Vector Store",
-            "Find the right pieces and answer with proof",
-            "the lessons from Retrieve and Answer to Reranking"
-          ]
-        }
-      ]
-    },
-    {
-      "t": "A is for Augment",
-      "p": "The page is added next to the question and handed to the model. Now it has the facts in front of it.",
-      "on": [
-        "r",
-        "m"
-      ],
-      "ed": [
-        "rm"
-      ],
-      "pk": [
-        "r",
-        "m"
-      ],
-      "bub": [
-        "m",
-        "Question + that page in hand",
-        "good"
-      ],
-      "m": [
-        "1 page",
-        "Ready",
-        "Low"
-      ],
-      "src": "Give them to the model",
-      "d": "A model takes text in and gives text out. RAG only changes the text that goes in: your question, plus the right pages from your documents. It is the same model with much better answers.",
-      "dsrc": [
-        "RAG only changes the text that goes in: your question, plus the right pages from your documents.",
-        "It is the same model with much better answers."
-      ],
-      "deep": [
-        {
-          "h": "What the model now receives",
-          "li": [
-            "Your question"
-          ],
-          "src": [
-            "your question, plus the right pages from your documents"
-          ]
-        },
-        {
-          "h": "Same model, much better answers",
-          "p": "Nothing about the model itself is changed.",
-          "src": [
-            "It is the same model with much better answers."
-          ]
-        }
-      ]
-    },
-    {
-      "t": "G is for Generate",
-      "p": "The model writes the answer from that page, and can point to its source. Retrieve, Augment, Generate: RAG.",
-      "on": [
-        "m",
-        "a"
-      ],
-      "ed": [
-        "ma"
-      ],
-      "pk": [
-        "m",
-        "a"
-      ],
-      "bub": [
-        "a",
-        "60 days (return rules)",
-        "good"
-      ],
-      "m": [
-        "1 page",
-        "Correct",
-        "Low"
-      ],
-      "src": "Answer from those pages",
-      "d": "The answer can also point to the page it came from, so you can check it. That is why a RAG answer can show a source.",
-      "dsrc": [
-        "The answer can also point to the page it came from, so you can check it."
-      ],
-      "deep": [
-        {
-          "h": "The whole pipeline in one picture",
-          "p": "Every RAG system, small or large, is two paths that meet in the middle. The first path runs once, when your documents change. The second runs for every question.",
-          "code": "Prepare (once)\n  documents -> load -> cut into chunks -> embed each chunk -> store\n\nAsk (every question)\n  question -> embed -> search the store -> take the best chunks\n           -> put question + chunks into the prompt -> model -> answer + sources",
-          "after": "Each arrow is a place where quality is won or lost: a badly cut chunk cannot be found, a weak search brings the wrong chunks, and a vague prompt lets the model ignore them. This course builds every arrow by hand, one at a time, so that when an answer is wrong you know which arrow to look at."
-        }
-      ]
-    }
+  "b": [
+   300,
+   160,
+   "m",
+   "Study",
+   "org"
   ],
-  "learn": [
-    "Why a model alone gets private questions wrong",
-    "What Retrieve, Augment, Generate each do",
-    "Why RAG answers can show a source"
-  ],
-  "Q": [
-    {
-      "q": "Why did the model give the wrong return days?",
-      "o": [
-        "It never saw your returns policy",
-        "The question was too short",
-        "It was running too slowly"
-      ],
-      "ok": 0,
-      "why": "Right. It was never trained on your private documents, so it guessed."
-    },
-    {
-      "q": "What happens before the model writes the answer?",
-      "o": [
-        "The retriever finds the right page",
-        "The model deletes old documents",
-        "The user reads all the files"
-      ],
-      "ok": 0,
-      "why": "Right. Retrieve first, then Augment, then Generate."
-    },
-    {
-      "q": "What does RAG change about the model?",
-      "o": [
-        "The model's training",
-        "The model's size",
-        "The text that goes in"
-      ],
-      "ok": 2,
-      "why": "Right. RAG only changes the text that goes in: your question, plus the right pages."
-    },
-    {
-      "q": "Which of these is this course NOT for?",
-      "o": [
-        "Building an app that answers from your documents",
-        "Training or fine-tuning a model from scratch",
-        "Developers with a pile of documents"
-      ],
-      "ok": 1,
-      "why": "Right. It is not for training or fine-tuning a model from scratch."
-    }
-  ],
-  "terms": [
-    {
-      "w": "RAG",
-      "d": "Retrieval-Augmented Generation. Let the model read the right pages first, instead of asking it to remember your documents.",
-      "src": "RAG means Retrieval-Augmented Generation."
-    },
-    {
-      "w": "API key",
-      "d": "A free key from NVIDIA. Never paste it in chat. Keep it in a file named .env.",
-      "src": "Never paste it in chat."
-    },
-    {
-      "w": "Embedding model",
-      "d": "The second model of the course. It is set, with the language model, in the config file.",
-      "src": "The embedding model is"
-    }
+  "c": [
+   510,
+   160,
+   "trophy",
+   "Goal",
+   "yel"
   ]
+ },
+ "E": {
+  "e1": [
+   "a",
+   "b"
+  ],
+  "e2": [
+   "b",
+   "c"
+  ]
+ },
+ "S": [
+  {
+   "t": "About this course",
+   "p": "This course is about RAG (Retrieval-Augmented Generation): building an app that answers questions from your own documents.",
+   "on": [
+    "a"
+   ],
+   "ed": [],
+   "pk": [
+    "a",
+    "a"
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "This course is about RAG (Retrieval-Augmented Generation): building an app that answers questions from your own documents."
+  },
+  {
+   "t": "What you will study",
+   "p": "Read your documents",
+   "on": [
+    "b"
+   ],
+   "ed": [
+    "e1"
+   ],
+   "pk": [
+    "a",
+    "b"
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Read your documents"
+  },
+  {
+   "t": "What you can do",
+   "p": "Build a question-answering app over your documents",
+   "on": [
+    "c"
+   ],
+   "ed": [
+    "e2"
+   ],
+   "pk": [
+    "b",
+    "c"
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "Build a question-answering app over your documents"
+  }
+ ],
+ "Q": [
+  {
+   "q": "What does this introduction cover?",
+   "o": [
+    "What you will study and be able to do",
+    "A full coding exercise",
+    "A final exam"
+   ],
+   "ok": 0,
+   "why": "It is a map of the course. Teaching starts in the next lesson."
+  }
+ ],
+ "learn": [
+  "What the course is about",
+  "What you will study",
+  "What you will be able to do"
+ ]
 }

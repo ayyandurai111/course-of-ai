@@ -4,7 +4,7 @@ Goal: put everything together in one agent and prepare it for real users.
 
 Format: question-led
 
-Teacher note: About 12 minutes. One question per message, then stop. The learner writes the code; never create or edit their files. Never show a solution before the learner has felt the problem. Wrong answer: one hint and a different question; wrong again: give the answer kindly. If they say "just tell me", tell them. Setup, if needed: `pip install langchain`. No API key is needed: a fake chat model stands in for a real one and its replies are scripted.
+Teacher note: About 12 minutes. One question per message, then stop. End it with the ONE understanding question and WAIT for the learner's own answer. The learner writes the code; never create or edit their files. The first guess is optional ('not sure' is fine). After that, teach before you ask. Stuck or 'I don't know': explain, then ask something smaller; after one retry give the answer and why. If they say "just tell me", tell them. Setup: the free NVIDIA key and packages from the Introduction lesson (`pip install langchain langchain-openai`, `NVIDIA_API_KEY` set). Never ask for the key.
 
 ## Problem
 Teacher note: PROBLEM. Tell the story, show the plain Python, ask them to guess what you ask below. Do not name the solution.
@@ -24,12 +24,16 @@ It prints:
 model calls on the bill: 1000
 ```
 
-**Your guess:** Which of the protections you know would you add before real users arrive?
+**Your guess:** Real users are coming. What should protect the agent? A) A very long system prompt B) Filters, limits, retries and approval built around the model C) Not sure
 
 ## Concept
-Teacher note: Ask this one question after linking the concept to their guess. CONCEPT first, briefly. Question: "Why must you replace the in-memory checkpointer, store and vector store before real users arrive?" Options: A) They are slower than databases, but otherwise work the same. B) LangChain refuses to run them when the program is deployed. C) They can only hold the data of a single user. D) They live only in program memory, so a restart loses everything. Right: D. Hint: what is left after the program restarts?
+Teacher note: CONCEPT first: teach the text below, link it to their guess, then ask one question. Question: "The demo keeps memory with InMemorySaver. What happens to it when the program restarts?" Options: A) It is saved to disk automatically. B) It is sent to NVIDIA and kept there. C) It is lost, so real users need a database-backed saver. Right: C. Hint: read the name: in memory.
 
-Production joins the parts: tools with a fence, memory, middleware for filters, budgets, errors, retries and approval, plus tests and traces. The in-memory checkpointer, store and vector store lose everything on restart, so use durable ones.
+**Production** means real users. The model stays the same; you add protection around it.
+
+    message -> filter -> call limit -> model -> retry for tools -> approval -> answer
+
+Example: a card number is masked, a run is limited to 5 model calls, and a refund waits for a person. `InMemorySaver` keeps the conversation only while the program runs, so real users need a database-backed checkpointer.
 
 ### More detail (only if the learner asks)
 
@@ -92,98 +96,53 @@ Before real users: pin versions (Deep Agents is before 1.0), keep keys out of co
 Experiments: go through the project's checklist. Tick only what is really true today. Restart the assistant and ask what it knows about you. The in-memory parts are gone. You started with one call to a model, and now you have a plan to ship an agent.
 
 ## Code
-Teacher note: Show the code. Ask: "What will the model see, and what will be printed at the end?" Stop. Then they run it.
+Teacher note: Show the code. Ask: "What will be stored and sent for the card number?" Stop. Then they run it.
 
 ```python
-from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
-from langchain.messages import AIMessage
+import os
+from langchain_openai import ChatOpenAI
 from langchain.agents import create_agent
 from langchain.agents.middleware import (PIIMiddleware, ModelCallLimitMiddleware,
                                          ToolRetryMiddleware, HumanInTheLoopMiddleware)
+from langchain.tools import tool
 from langgraph.checkpoint.memory import InMemorySaver
 
-class SpyModel(GenericFakeChatModel):      # stand-in model that shows what it was sent
-    def bind_tools(self, tools, **kwargs):
-        return self
+model = ChatOpenAI(
+    base_url="https://integrate.api.nvidia.com/v1",
+    api_key=os.environ["NVIDIA_API_KEY"],
+    model=os.environ.get("NVIDIA_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b"),
+    extra_body={"chat_template_kwargs": {"enable_thinking": False}},
+    temperature=0)
+@tool
+def refund(order_id: str) -> str:
+    """Refund one order."""
+    return f"refunded {order_id}"
 
-    def _generate(self, messages, *args, **kwargs):
-        print("model sees:", messages[-1].text)
-        return super()._generate(messages, *args, **kwargs)
-
-model = SpyModel(messages=iter([AIMessage("I cannot take card numbers in chat.")]))
-agent = create_agent(model, checkpointer=InMemorySaver(), middleware=[
-    PIIMiddleware("credit_card", strategy="mask"),     # filters and limits first
+agent = create_agent(model, tools=[refund], checkpointer=InMemorySaver(), middleware=[
+    PIIMiddleware("credit_card", strategy="mask"),       # filters and limits first
     ModelCallLimitMiddleware(run_limit=5),
-    ToolRetryMiddleware(max_retries=2, tools=[]),      # then retries
-    HumanInTheLoopMiddleware(interrupt_on={}),         # then approval
+    ToolRetryMiddleware(max_retries=2, tools=[]),        # no tool is safe to retry here
+    HumanInTheLoopMiddleware(interrupt_on={"refund": True}),
 ])
 config = {"configurable": {"thread_id": "meena-1"}}
-message = {"role": "user", "content": "My card is 4111 1111 1111 1111."}
+message = {"role": "user", "content": "My card is 4111 1111 1111 1111. Do not refund yet."}
 result = agent.invoke({"messages": [message]}, config)
+print("stored:", result["messages"][0].text)
 print(result["messages"][-1].text)
 ```
 
-Expected:
+How to read it:
+
+- The filter runs before the model sees the message.
+- `run_limit` caps model calls for one request.
+- `interrupt_on` makes a refund wait for a person.
+- `thread_id` keeps each conversation apart.
+
+One example run (your wording may differ):
 
 ```text
-model sees: My card is **** **** **** 1111.
-I cannot take card numbers in chat.
-```
-
-## Break
-Teacher note: The learner writes 1 to 3 lines that fix it. Hint if stuck: one middleware counts model calls. Do not show the answer below until they have tried twice.
-
-This model keeps asking for the same tool. Nothing limits the run, so the calls go on until the step limit.
-
-```python
-from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
-from langchain.messages import AIMessage
-from itertools import count
-from langchain.agents import create_agent
-from langchain.agents.middleware import ModelCallLimitMiddleware
-from langchain.tools import tool
-from langgraph.errors import GraphRecursionError
-
-class FakeModel(GenericFakeChatModel):      # stand-in model: no API key
-    def bind_tools(self, tools, **kwargs):  # its replies are scripted below
-        return self
-
-calls = 0
-
-@tool
-def check_stock() -> str:
-    """Check the stock."""
-    global calls
-    calls += 1
-    return "try again"
-
-model = FakeModel(messages=(
-    AIMessage("", tool_calls=[{"name": "check_stock", "args": {}, "id": str(n)}]) for n in count()))
-agent = create_agent(model, tools=[check_stock], middleware=[])
-try:
-    agent.invoke({"messages": [{"role": "user", "content": "Stock?"}]}, {"recursion_limit": 40})
-except GraphRecursionError:
-    print("crashed")
-print("tool calls:", calls)
-```
-
-It prints:
-
-```text
-crashed
-tool calls: 20
-```
-
-Answer (for the teacher):
-
-```python
-agent = create_agent(model, tools=[check_stock], middleware=[ModelCallLimitMiddleware(run_limit=3)])
-```
-
-With the fix it prints:
-
-```text
-tool calls: 3
+stored: My card is **** **** **** 1111. Do not refund yet.
+Okay, no refund yet. Please do not share card numbers in chat.
 ```
 
 ## Wrap

@@ -4,7 +4,7 @@ Goal: Make the app say "I don't know" when the documents do not hold the answer,
 
 Format: question-led
 
-Teacher note (how to teach): Teach one stage at a time and ask one question per message. The learner guesses before any solution, runs the code and writes the fix. Never create or edit their files. Keep it short and friendly. Praise only real things. Never invent numbers or claims.
+Teacher note (how to teach): Teach one stage at a time and ask one question per message. The first guess is optional; after that teach before you ask, and on 'I don't know' explain instead of asking again. The learner runs the code. Never create or edit their files. Keep it short and friendly. Praise only real things. Never invent numbers or claims.
 
 ## Stage 1: Problem
 
@@ -15,14 +15,15 @@ A support bot's search always returns its closest chunks.
 
 The shop sells no kayaks.
 
-Teacher note: Ask: "Why do you think the bot invented an answer?" Then STOP. A good answer: Search returned unrelated chunks, and the model wanted to be helpful, so it guessed. If it is wrong, give this hint: "What did the model receive, and what was it allowed to say?" and ask: "Was the model ever told it may say it does not know?" If wrong again, give the answer kindly and go on. Do not give the solution in this stage.
+Teacher note: Ask, as an optional guess from everyday sense: "Why might the bot say yes to kayaks?" A) It was given unrelated text and still tried to answer  B) The shop sells kayaks secretly  C) Not sure. Then STOP. Any reply is fine. No hint and no retry: go on to the concept. Do not give the solution in this stage.
 
 ## Stage 2: Concept
 
 Two defences. Prompt rules: use only the context, cite, and reply with one exact sentence when the answer is missing. A score threshold: if even the best chunk is below `MIN_SCORE`, skip the model call and answer "I don't know" at once.
 
-Teacher note: Start by linking this to the learner's guess, in one sentence. Explain briefly. Then ask one multiple-choice question: "Why is the score threshold useful even with good prompt rules?" A) It is plain code that always runs, and a model can break a rule  B) It makes the model smarter  C) It adds more chunks  D) It rewrites the question
-Teacher note: The answer is A: It is plain code that always runs, and a model can break a rule. Then STOP. If the pick is wrong, give this hint: "One defence asks, the other decides." and ask: "Can a model ignore an if statement in your program?" If wrong again, give the answer kindly and go on.
+For example, if the best chunk scores 0.1 and the minimum is 0.3, your code answers "I don't know" without calling the model.
+
+Teacher note: Teach the text above first. Then ask: "Why is the score threshold useful even with good prompt rules?" A) It is plain code that always runs, and a model can break a rule  B) It makes the model smarter  C) It adds more chunks. Then STOP. The answer is A. If wrong, give this hint: "One defence asks, the other decides." If wrong again, give the answer kindly and go on.
 
 ### More, only if the learner asks
 
@@ -49,72 +50,65 @@ The model can break a prompt rule. The threshold is plain code, and it always wo
 
 ## Stage 3: Code
 
-Show this program in the chat. The learner reads it first.
+Run this with the same setup as lesson 1: `openai` installed and `NVIDIA_API_KEY` set.
 
 ```python
-MIN_SCORE = 0.5
+import os
+from openai import OpenAI
 
-def answer(best_score):
-    if best_score < MIN_SCORE:
+client = OpenAI(base_url="https://integrate.api.nvidia.com/v1",
+                api_key=os.environ["NVIDIA_API_KEY"])
+
+MODEL = os.environ.get("NVIDIA_MODEL", "mistralai/mistral-large-4-1t-a52b")
+
+def ask(prompt):
+    reply = client.chat.completions.create(
+        model=MODEL, messages=[{"role": "user", "content": prompt}])
+    return reply.choices[0].message.content
+
+EMBED = os.environ.get("NVIDIA_EMBED_MODEL", "nvidia/nemotron-3.5-embed-1b")
+
+def embed(texts, kind):
+    data = client.embeddings.create(model=EMBED, input=texts,
+                                    extra_body={"input_type": kind}).data
+    return [d.embedding for d in data]
+
+MIN_SCORE = 0.3   # tune this on your own documents
+docs = ["Tents can be returned within 60 days.", "Orders arrive in 2 to 4 days."]
+vectors = embed(docs, "passage")
+
+def answer(question):
+    q = embed([question], "query")[0]
+    scores = [sum(a * b for a, b in zip(q, v)) for v in vectors]
+    best = max(scores)
+    print(f"best score {best:.2f}")
+    if best < MIN_SCORE:
         return "I don't know"
-    return "answer from the chunks [1]"
+    return ask("Use only this text. If the answer is missing, reply exactly: I don't know\n"
+               f"{docs[scores.index(best)]}\n{question}")
 
-print(answer(0.82))
-print(answer(0.12))
+print(answer("Can tents be returned?"))
+print(answer("Do you sell kayaks?"))
 ```
 
-Teacher note: Ask: "What do you think it prints?" Then STOP. After the guess, ask them to run it and tell you what they see. Why it prints that: The first score passes the threshold, the second is below it, so no model call is made. If the guess is wrong, give this hint: "Compare each score with MIN_SCORE." and ask: "Which of the two scores is smaller than the limit?" If wrong again, explain kindly and let them run it.
+How to read it:
 
-Expected output:
+- Every question gets a best score.
+- Below `MIN_SCORE` the model is not called.
+- Above it, the prompt tells the model to use only the text.
+
+Teacher note: Show the program and "How to read it". Ask: "If the best score is below MIN_SCORE, is the chat model called?" Then STOP. The answer: No: the function returns before `ask`. If wrong, give this hint: "Find the line with `return "I don't know"`." If wrong again, explain kindly. Then ask them to run it. Real wording and numbers will differ.
+
+Example output (illustrative; yours will differ):
 
 ```text
-answer from the chunks [1]
+best score 0.76
+Yes, tents can be returned within 60 days.
+best score 0.00
 I don't know
 ```
 
-## Stage 4: Break
+## Stage 4: Wrap
 
-The program counts refusals, but it counts zero.
-
-```python
-REFUSAL = "I don't know"
-
-def answer(best_score):
-    if best_score < 0.5:
-        return "Sorry, no idea about that."
-    return "answer from the chunks [1]"
-
-replies = [answer(0.82), answer(0.12)]
-print("refusals:", replies.count(REFUSAL))
-```
-
-It prints:
-
-```text
-refusals: 0
-```
-
-Teacher note: Ask: "Which 1 to 3 lines would you change to fix it?" Then STOP. The learner writes the lines. If the fix is wrong, give this hint: "The counter looks for one exact sentence." and ask: "Which words does the count compare with, and which words are returned?" If wrong again, show the model fix kindly and go on. Any fix that works is fine.
-
-Model fix. Replace:
-
-```python
-return "Sorry, no idea about that."
-```
-
-With:
-
-```python
-return REFUSAL
-```
-
-Fixed output:
-
-```text
-refusals: 1
-```
-
-## Stage 5: Wrap
-
-Teacher note: Ask: "In one line: why must the refusal be one fixed sentence?" Then STOP. A good answer: So the program can check for it and tell a refusal from an answer. If it is wrong, give this hint: "Think about who has to recognise it." and ask: "How would code recognise a refusal worded differently each time?" If wrong again, give the answer kindly and go on.
+Teacher note: Ask: "In one line: why check the score before calling the model?" Then STOP. A good answer: Plain code can say I don't know at once, without the model guessing. If it is wrong, give this hint: "What if nothing in the documents is close?" If wrong again, give the answer kindly and go on.
 Teacher note: After the learner's line, call next_stage with their words. Then give a one-sentence teaser for the next lesson, "Hybrid Search". Its goal is: "Search by meaning and by exact keywords at the same time, and merge the two result lists." Promise nothing beyond that.

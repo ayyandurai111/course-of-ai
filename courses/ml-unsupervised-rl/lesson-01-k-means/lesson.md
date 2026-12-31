@@ -4,6 +4,15 @@ Goal: Split unlabelled data into k groups.
 Module: Clustering
 
 ## Step 1: Concept
+### What you will study in this course
+
+This course has four parts, in this order.
+
+- **Without labels:** clustering, dimension reduction and anomaly detection.
+- **Recommenders:** collaborative and content-based filtering.
+- **Learning from rewards:** reinforcement learning and Q-learning.
+- **Responsible use:** explaining, fairness, monitoring and fixing a failing model.
+
 ### Data without labels
 A shop has the monthly spend of six customers but no group names. The values in thousands are 2, 3, 4, 10, 11 and 12. Learning from data that has no actual values is called unsupervised learning. Finding groups of similar rows is called clustering.
 

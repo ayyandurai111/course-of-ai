@@ -4,7 +4,7 @@ Goal: Read text, Markdown, web pages and PDFs into clean text, where every piece
 
 Format: question-led
 
-Teacher note (how to teach): Teach one stage at a time and ask one question per message. The learner guesses before any solution, runs the code and writes the fix. Never create or edit their files. Keep it short and friendly. Praise only real things. Never invent numbers or claims.
+Teacher note (how to teach): Teach one stage at a time and ask one question per message. The first guess is optional; after that teach before you ask, and on 'I don't know' explain instead of asking again. The learner runs the code. Never create or edit their files. Keep it short and friendly. Praise only real things. Never invent numbers or claims.
 
 ## Stage 1: Problem
 
@@ -15,14 +15,15 @@ A team loads its website page into a search app.
 
 That is not an answer at all.
 
-Teacher note: Ask: "Why do you think the app answered with this?" Then STOP. A good answer: The menu and footer were loaded as text, so the app searched them. If it is wrong, give this hint: "Where on a web page do those words usually sit?" and ask: "Is that text part of the article, or part of the page around it?" If wrong again, give the answer kindly and go on. Do not give the solution in this stage.
+Teacher note: Ask, as an optional guess from everyday sense: "Why might the app answer with menu words?" A) The menu was loaded as text along with the page  B) The model likes menus  C) Not sure. Then STOP. Any reply is fine. No hint and no retry: go on to the concept. Do not give the solution in this stage.
 
 ## Stage 2: Concept
 
 The model can only be as good as the text it is given. Loading must keep the visible content and drop scripts, styles, menus and footers. Every piece also keeps its `source` file and `page`, so an answer can say where it came from.
 
-Teacher note: Start by linking this to the learner's guess, in one sentence. Explain briefly. Then ask one multiple-choice question: "What should a web page loader keep?" A) Everything in the file  B) The visible content without menus and footers  C) Only the title  D) The scripts, because they build the page
-Teacher note: The answer is B: The visible content without menus and footers. Then STOP. If the pick is wrong, give this hint: "Think about what a reader came to the page for." and ask: "Which part of a page answers a customer's question?" If wrong again, give the answer kindly and go on.
+For example, on a shop page the return rule is content, but "Home | Products" is only the menu.
+
+Teacher note: Teach the text above first. Then ask: "What should a web page loader keep?" A) Everything in the file  B) The visible content without menus and footers  C) Only the title. Then STOP. The answer is B. If wrong, give this hint: "Think about what a reader came to the page for." If wrong again, give the answer kindly and go on.
 
 ### More, only if the learner asks
 
@@ -49,9 +50,22 @@ Scanned PDFs have no text, only pictures, so they come out empty. Tables turn in
 
 ## Stage 3: Code
 
-Show this program in the chat. The learner reads it first.
+Run this with the same setup as lesson 1: `openai` installed and `NVIDIA_API_KEY` set.
 
 ```python
+import os
+from openai import OpenAI
+
+client = OpenAI(base_url="https://integrate.api.nvidia.com/v1",
+                api_key=os.environ["NVIDIA_API_KEY"])
+
+MODEL = os.environ.get("NVIDIA_MODEL", "mistralai/mistral-large-4-1t-a52b")
+
+def ask(prompt):
+    reply = client.chat.completions.create(
+        model=MODEL, messages=[{"role": "user", "content": prompt}])
+    return reply.choices[0].message.content
+
 from html.parser import HTMLParser
 
 page = "<nav>Home | Products</nav><p>Tents: 60 day returns.</p><footer>Copyright 2020</footer>"
@@ -69,60 +83,28 @@ class Reader(HTMLParser):
 
 reader = Reader()
 reader.feed(page)
-print({"source": "faq.html", "page": 1, "text": " ".join(reader.text)})
+record = {"source": "faq.html", "page": 1, "text": " ".join(reader.text)}
+print("LOADED:", record)
+print("ANSWER:", ask(f"Using only this text: {record['text']}\nCan I return a tent?"))
 ```
 
-Teacher note: Ask: "What do you think it prints?" Then STOP. After the guess, ask them to run it and tell you what they see. Why it prints that: Text inside nav and footer is skipped, so only the paragraph stays, with its source and page. If the guess is wrong, give this hint: "Check which tags are in SKIP." and ask: "Which of the three pieces of text is not inside a skipped tag?" If wrong again, explain kindly and let them run it.
+How to read it:
 
-Expected output:
+- `SKIP` lists the parts of a web page to throw away.
+- `Reader` keeps text only when it is outside those parts.
+- `record` stores the text with its file and page.
+- Only the clean text goes to the model.
+
+Teacher note: Show the program and "How to read it". Ask: "Will the word "Copyright" reach the model?" Then STOP. The answer: No: it is inside the footer, which is skipped. If wrong, give this hint: "Check which tags are in SKIP." If wrong again, explain kindly. Then ask them to run it. Real wording and numbers will differ.
+
+Example output (illustrative; yours will differ):
 
 ```text
-{'source': 'faq.html', 'page': 1, 'text': 'Tents: 60 day returns.'}
+LOADED: {'source': 'faq.html', 'page': 1, 'text': 'Tents: 60 day returns.'}
+ANSWER: Yes. Tents can be returned within 60 days.
 ```
 
-## Stage 4: Break
+## Stage 4: Wrap
 
-Now a PDF arrives. Page 2 is a scan: a picture of text.
-
-```python
-pages = ["Returns are free.", "   ", "Shipping takes 2 to 4 days."]
-
-records = []
-for number, text in enumerate(pages, start=1):
-    records.append({"page": number, "text": text})
-
-print("records:", len(records))
-```
-
-It prints:
-
-```text
-records: 3
-```
-
-Teacher note: Ask: "Which 1 to 3 lines would you change to fix it?" Then STOP. The learner writes the lines. If the fix is wrong, give this hint: "An empty page has nothing to search." and ask: "What should the loop do when the text is only spaces?" If wrong again, show the model fix kindly and go on. Any fix that works is fine.
-
-Model fix. Replace:
-
-```python
-    records.append({"page": number, "text": text})
-```
-
-With:
-
-```python
-    if not text.strip():
-        continue
-    records.append({"page": number, "text": text})
-```
-
-Fixed output:
-
-```text
-records: 2
-```
-
-## Stage 5: Wrap
-
-Teacher note: Ask: "In one line: why can nothing on a scanned page be found?" Then STOP. A good answer: It is a picture, so there is no text to load. If it is wrong, give this hint: "Think about what the loader reads." and ask: "Are there any letters in a photo, from the program's point of view?" If wrong again, give the answer kindly and go on.
+Teacher note: Ask: "In one line: why does every piece keep its file and page?" Then STOP. A good answer: So an answer can say where it came from and a person can check it. If it is wrong, give this hint: "What should an answer be able to show?" If wrong again, give the answer kindly and go on.
 Teacher note: After the learner's line, call next_stage with their words. Then give a one-sentence teaser for the next lesson, "Chunking". Its goal is: "Cut documents into small searchable chunks in two ways, and see how size changes the result." Promise nothing beyond that.

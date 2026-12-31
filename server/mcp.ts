@@ -30,6 +30,7 @@ import {
   STAGES,
   STAGE_COUNT,
   stageReply,
+  stageCount,
 } from "./fiveStage.ts";
 import { buildMlHandler } from "./mlMcp.ts";
 import { buildProHandler } from "./proMcp.ts";
@@ -289,7 +290,9 @@ function buildHandler({ userId, enrolled, trial }: Caller) {
     if (error) return lockedOut;
     const row = data as StageRow | null;
     // A row left by the older flow of this lesson counts as not started.
-    return row && row.total_steps === STAGE_COUNT ? row : null;
+    return row && (row.total_steps === STAGE_COUNT || row.total_steps === 1)
+      ? row
+      : null;
   };
   const isFail = (x: unknown): x is Reply =>
     !!x && typeof x === "object" && "content" in x;
@@ -303,11 +306,13 @@ function buildHandler({ userId, enrolled, trial }: Caller) {
     const key = { userId, course, lesson: lesson.number };
     const row = finished ? null : await stageRow(key);
     if (isFail(row)) return row;
+    const count = stageCount(lesson.header);
     const reached = row?.max_step ?? 1;
-    const stage = asked ?? row?.last_step ?? 1;
-    if (stage < 1 || stage > STAGE_COUNT)
+    // a lesson that became shorter (an overview) may have a saved stage past its end
+    const stage = asked ?? Math.min(row?.last_step ?? 1, count);
+    if (stage < 1 || stage > count)
       return fail(
-        `Lesson ${lesson.number} has ${STAGE_COUNT} stages. Ask for a step from 1 to ${STAGE_COUNT}.`,
+        `Lesson ${lesson.number} has ${count} stages. Ask for a step from 1 to ${count}.`,
       );
     if (!finished && !gates.off && stage > reached)
       return fail(
@@ -320,7 +325,7 @@ function buildHandler({ userId, enrolled, trial }: Caller) {
         course_id: course,
         lesson: lesson.number,
         last_step: stage,
-        total_steps: STAGE_COUNT,
+        total_steps: count,
         max_step: Math.max(reached, stage),
         updated_at: now,
         ...(row
@@ -338,7 +343,7 @@ function buildHandler({ userId, enrolled, trial }: Caller) {
     const notes: string[] = [];
     if (finished)
       notes.push(
-        `[Review of a finished lesson: nothing is saved. For the next stage call open_lesson with lesson ${lesson.number} and step ${Math.min(stage + 1, STAGE_COUNT)}; do not call next_stage.]`,
+        `[Review of a finished lesson: nothing is saved. For the next stage call open_lesson with lesson ${lesson.number} and step ${Math.min(stage + 1, count)}; do not call next_stage.]`,
       );
     else if (
       row?.updated_at &&
@@ -395,7 +400,7 @@ function buildHandler({ userId, enrolled, trial }: Caller) {
       );
       if (!gate.ok) return fail(gate.message);
       const now = new Date().toISOString();
-      if (reached < STAGE_COUNT) {
+      if (reached < stageCount(lesson.header)) {
         // max_step is part of the filter, so two calls at once cannot skip a stage.
         const { error } = await db
           .from("lesson_state")

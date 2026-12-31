@@ -12,12 +12,12 @@ Kavya (made up) is an HR officer. Every week she writes onboarding emails and an
 
 - **Who it is for.** People who work in HR and do not write code. You need no technical skill.
 - **What you will do.** You will follow one employee through the journey from hiring to the first review. You use AI at each step and check everything before you use it.
+- **Course path.** The lessons move from safe use and employee data, to role specs, fair screening and offers, then onboarding, reviews, policies, an employee FAQ, a survey summary and compliance research.
 - **How a lesson runs.** Each lesson has three steps: the idea, a demo with your turn, and a check of your work. You do the work and the AI teacher gives feedback.
 - **Your work kit.** Each lesson ends with something to keep. By the end you hold prompts and checklists that you use at work.
 
 **More detail**
 
-- **Course path.** The lessons move from safe use and employee data, to role specs, fair screening and offers, then onboarding, reviews, policies, an employee FAQ, a survey summary and compliance research.
 - **Three steps.** Step 1 is the idea. Step 2 is a demo of a weak and a strong prompt, then your turn. Step 3 checks your work against a short checklist.
 - **One question first.** Before each practice the AI teacher asks you one question about the idea. If you pick a wrong answer, you get a hint first.
 - **Feedback.** After you paste your work, the AI teacher names one strength, one fix and one retry. Then it asks a few check questions.

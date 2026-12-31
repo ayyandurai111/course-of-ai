@@ -2,14 +2,14 @@
 
 Goal: Make your agent check its answer against what it really saw, and fix it before the person reads it.
 
-Teacher note (flow: five stages): The learner does the thinking; aim for about 12 minutes. One stage per message and ONE question, then STOP. Never show a solution before the learner has felt the problem. Wrong answer: one hint and a different question; wrong again: give the answer kindly. 'Just tell me': tell them. The learner writes every fix; never create or edit their files.
+Teacher note (flow: five stages): The learner does the thinking; aim for about 12 minutes. One stage per message and ONE question, then STOP. The first guess is optional ('not sure' is fine). After that, teach before you ask. Stuck or 'I don't know': explain, then ask something smaller; after one retry give the answer and why. 'Just tell me': tell them. Never create or edit their files.
 
 ## Problem
 
 An agent answers: "The retry limit is set in settings.py, line 12." Short and calm. The person opens the folder and there is no settings.py. The agent never opened that file. It guessed, and it sounded sure.
 
-Teacher note (question): How would you catch this before the person sees it?
-Teacher note (hint): Asking "are you sure?" usually gets a yes. What could you check outside the model?
+Teacher note (question): The agent named a file it never opened. What could catch that? A) Compare the answer with the files it really saw B) Trust a confident answer C) Not sure
+Teacher note (hint): Do not hint or retry. Any choice, or 'not sure', is fine: go on to the idea.
 Teacher note (answer): Use plain code: compare the file names in the answer with the files the agent really saw.
 
 ## Concept
@@ -27,79 +27,77 @@ A model that wrote an answer is a poor judge of that answer. A good check looks 
 
 **Check with the cheapest tool that can really find the mistake.**
 
+**What to check for common jobs**
+- Code: the tests run and pass.
+- Data: the output parses, and required fields exist.
+- Claims about files: each named file was really read.
+- Numbers: recompute totals in code.
+
+**Give useful feedback.** Say what is wrong and what the model did see, not only "try again".
+
+**Always set a limit.** After the last try, say that the check failed. Do not pass the answer on as if it were correct.
+
+**Know what the check misses.** The sample checks file names only. An answer can name a real file and still state the wrong value.
+
 Teacher note (question): What is the best first check for a file name in an answer? A) Plain code: was this name seen in a tool result? B) Ask the model "are you sure?" C) Make the answer shorter D) Ask a person to read every answer
 Teacher note (hint): Which is cheap and certain? Then ask instead: "Do you need a model to tell whether a name is in a list?"
 Teacher note (answer): A. Plain code is cheap, fast and certain for this.
 
 ## Code
 
-The check collects file names from the answer.
+A real model answers from two files it was shown, and plain code checks the file names in its answer.
+
+Setup is the same as in "What Is a Harness?": `pip install openai` and your key in `NVIDIA_API_KEY`.
 
 ```python
-import re
+import os, re
+from openai import OpenAI
 
-seen = ["helpers.py", "inventory.py", "main.py"]
+client = OpenAI(base_url="https://integrate.api.nvidia.com/v1",
+                api_key=os.environ["NVIDIA_API_KEY"])
+MODEL = os.environ.get("NVIDIA_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b")
 
-def check(answer):
-    names = re.findall(r"\w+\.py", answer)
-    return [n for n in names if n not in seen]
+def ask(messages, **extra):
+    reply = client.chat.completions.create(
+        model=MODEL, messages=messages, max_tokens=1000,
+        extra_body={"chat_template_kwargs": {"enable_thinking": False}}, **extra)
+    return reply.choices[0].message
 
-print(check("Stock is kept in inventory.py."))
-print(check("The retry limit is in settings.py."))
+seen = {"helpers.py": "def price(cents): return cents / 100",
+        "main.py": "RETRY_LIMIT = 3"}
+context = "\n".join(f"{name}: {code}" for name, code in seen.items())
+messages = [{"role": "user", "content": context +
+             "\nWhich file sets the retry limit? Answer in one line."}]
+
+def check(answer):                         # plain code, outside the model
+    return [n for n in re.findall(r"\w+\.py", answer) if n not in seen]
+
+for attempt in range(3):                   # limit
+    answer = ask(messages).content
+    wrong = check(answer)
+    print("answer:", answer)
+    print("files never seen:", wrong)
+    if not wrong:
+        break
+    messages += [{"role": "assistant", "content": answer},
+                 {"role": "user", "content": f"You never saw {wrong}. Fix it."}]
 ```
 
-Teacher note (expected output): show this only AFTER the learner predicted and ran it.
+How to read it:
+
+- `seen` is the files the model was really shown.
+- `check` finds file names in the answer that are not in `seen`.
+- A complaint goes back as a new message, for at most 3 attempts.
+
+Teacher note (expected output): show this only AFTER the learner predicted and ran it. This is one example run: a real model words things differently and may choose differently, so compare the shape, not the words. If it differs, ask why.
 ```text
-[]
-['settings.py']
+answer: RETRY_LIMIT is set in main.py.
+files never seen: []
 ```
 
-Teacher note (question): What two lists are printed?
-Teacher note (hint): The function returns the names that were NOT seen.
-Teacher note (answer): [] and then ['settings.py'].
-
-## Break
-
-Second problem: the agent is sent back to fix its answer, but this model keeps inventing. Without a limit it can argue forever (the 100 only protects your computer).
-
-When a check fails, the problems are sent back as a new message, and the loop runs again. After two fixes the answer is handed over as it is, so the agent cannot loop forever.
-
-```python
-def fake_model():
-    return "See settings.py."
-
-def check(answer):
-    return "settings.py" in answer      # True means a problem
-
-MAX_FIXES = 2
-fixes = 0
-answer = fake_model()
-while check(answer) and fixes < 100:
-    fixes += 1
-    answer = fake_model()
-print("fixes:", fixes)
-```
-
-Output of the broken code:
-
-```text
-fixes: 100
-```
-
-Teacher note (question): Change 1 line so the agent is sent back at most MAX_FIXES times.
-Teacher note (hint): The limit already has a name in the code.
-Teacher note (answer): while check(answer) and fixes < MAX_FIXES:
-
-Teacher note (fix): private. The learner writes it; one way that works:
-```fix
--while check(answer) and fixes < 100:
-+while check(answer) and fixes < MAX_FIXES:
-```
-
-Teacher note (output after the fix):
-```text
-fixes: 2
-```
+Teacher note (question): What makes `check` complain?
+Teacher note (hint): Look at `seen`.
+Teacher note (answer): A file name in the answer that the agent never saw.
 
 ## Wrap
 

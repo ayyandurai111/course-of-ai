@@ -1,0 +1,9 @@
+{
+ "code": [
+  {
+   "match": "",
+   "content": "{\"faithful\": false, \"correct\": true, \"reason\": \"The shipping claim is not in the context.\"}"
+  }
+ ],
+ "break": []
+}

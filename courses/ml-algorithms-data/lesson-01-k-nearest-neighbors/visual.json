@@ -80,6 +80,44 @@
  },
  "S": [
   {
+   "t": "What you will study",
+   "p": "This course has four parts, in this order.",
+   "on": [
+    "b0"
+   ],
+   "pk": [
+    "b0",
+    "b0"
+   ],
+   "ed": [],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "This course has four parts, in this order.",
+   "deep": [
+    {
+     "h": "The four parts",
+     "li": [
+      "Classic algorithms: neighbours, Naive Bayes, decision trees, ensembles, boosting and SVM",
+      "Hard data: many classes, imbalanced data and data cleaning",
+      "Features: encoding, scaling, feature selection and data leakage",
+      "Choosing: which algorithm to use when"
+     ]
+    }
+   ],
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Classic algorithms",
+     "Hard data",
+     "Features",
+     "Choosing"
+    ]
+   }
+  },
+  {
    "t": "Learn from similar cases",
    "p": "k-Nearest Neighbors, kNN, predicts from the most similar known examples.",
    "on": [

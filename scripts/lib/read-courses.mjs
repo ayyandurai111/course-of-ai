@@ -36,7 +36,12 @@ function readLesson(courseId, courseDir, folder) {
 
   if (header.includes("Teacher note (flow: five stages)"))
     checkFiveStages(steps, `courses/${courseId}/${folder}`);
-  else if (/^Format: question-led\s*$/m.test(header)) {
+  else if (/^Format: overview\s*$/m.test(header)) {
+    if (steps.length !== 1 || !steps[0].startsWith("## Overview"))
+      throw new Error(
+        `courses/${courseId}/${folder}/lesson.md: an overview needs one "## Overview" section`,
+      );
+  } else if (/^Format: question-led\s*$/m.test(header)) {
     const names = steps.map((s) => s.match(/^## (?:Stage \d: )?(\w+)/)?.[1]);
     if (names.join() !== STAGES.join())
       throw new Error(
@@ -70,9 +75,9 @@ function readLesson(courseId, courseDir, folder) {
   };
 }
 
-// The question-led format (server/fiveStage.ts): five stages in this order, each with a teacher note, and short
+// The question-led format (server/fiveStage.ts): four stages in this order, each with a teacher note, and short
 // enough to be served as one reply.
-const STAGES = ["Problem", "Concept", "Code", "Break", "Wrap"];
+const STAGES = ["Problem", "Concept", "Code", "Wrap"];
 export const MAX_STAGE_CHARS = 7000;
 function checkFiveStages(steps, where) {
   const bad = (why) => {
@@ -208,7 +213,7 @@ function readCourse(root, courseId, categoryIds) {
   // A lesson needs an explanation (step 1) AND a coding step (step 2): the server hands the code out only after step 2 is
   // taught, so a lesson with one step could never be finished (the learner would be stuck in front of a locked lesson).
   for (const l of lessons)
-    if (l.steps.length < 2)
+    if (l.steps.length < 2 && !/^Format: overview\s*$/m.test(l.header))
       throw new Error(
         `courses/${courseId}/lesson-${l.number}: needs at least 2 steps ("## ..." headings), found ${l.steps.length}`,
       );

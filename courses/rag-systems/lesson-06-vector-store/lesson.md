@@ -4,7 +4,7 @@ Goal: Store chunks with their vectors in a file and search them by meaning.
 
 Format: question-led
 
-Teacher note (how to teach): Teach one stage at a time and ask one question per message. The learner guesses before any solution, runs the code and writes the fix. Never create or edit their files. Keep it short and friendly. Praise only real things. Never invent numbers or claims.
+Teacher note (how to teach): Teach one stage at a time and ask one question per message. The first guess is optional; after that teach before you ask, and on 'I don't know' explain instead of asking again. The learner runs the code. Never create or edit their files. Keep it short and friendly. Praise only real things. Never invent numbers or claims.
 
 ## Stage 1: Problem
 
@@ -15,14 +15,15 @@ A team's app searches its chunk file by meaning.
 
 Nothing about Peru is in the shop's files.
 
-Teacher note: Ask: "Why do you think it returned a tent rule?" Then STOP. A good answer: Search always returns the closest rows, even when none of them is useful. If it is wrong, give this hint: "What does the search do when nothing fits well?" and ask: "Can a list of scores be empty if there are rows to compare with?" If wrong again, give the answer kindly and go on. Do not give the solution in this stage.
+Teacher note: Ask, as an optional guess from everyday sense: "Why might it show a tent rule for a question about Peru?" A) The search always returns its closest rows, even bad ones  B) The tent file mentions Peru  C) Not sure. Then STOP. Any reply is fine. No hint and no retry: go on to the concept. Do not give the solution in this stage.
 
 ## Stage 2: Concept
 
 A vector store is rows in a file: id, text, vector and details. Search is a loop that compares the question vector with every row and takes the top k. For thousands of chunks, that is enough. It always returns k rows, and only the score hints whether they are useful.
 
-Teacher note: Start by linking this to the learner's guess, in one sentence. Explain briefly. Then ask one multiple-choice question: "You search for something your documents never mention, with k = 3. What comes back?" A) Nothing  B) An error  C) Three rows with scores  D) Every row
-Teacher note: The answer is C: Three rows with scores. Then STOP. If the pick is wrong, give this hint: "The loop only sorts and cuts." and ask: "Does the loop ever check whether a score is good enough?" If wrong again, give the answer kindly and go on.
+For example, with k = 2 you get 2 rows back for any question, each with a score.
+
+Teacher note: Teach the text above first. Then ask: "You search for something your documents never mention, with k = 3. What comes back?" A) Nothing  B) An error  C) Three rows with scores. Then STOP. The answer is C. If wrong, give this hint: "The loop only sorts and cuts." If wrong again, give the answer kindly and go on.
 
 ### More, only if the learner asks
 
@@ -46,79 +47,62 @@ Search always returns k results, even for a question that has nothing to do with
 
 ## Stage 3: Code
 
-Show this program in the chat. The learner reads it first.
+Run this with the same setup as lesson 1: `openai` installed and `NVIDIA_API_KEY` set.
 
 ```python
-rows = [("tents", [0.9, 0.1]), ("shipping", [0.1, 0.9]), ("shoes", [0.7, 0.3])]
-question = [0.0, 0.1]
+import os
+from openai import OpenAI
 
-def score(vector):
-    return sum(a * b for a, b in zip(question, vector))
+client = OpenAI(base_url="https://integrate.api.nvidia.com/v1",
+                api_key=os.environ["NVIDIA_API_KEY"])
 
-for name, vector in sorted(rows, key=lambda r: score(r[1]), reverse=True)[:2]:
-    print(name, round(score(vector), 2))
+EMBED = os.environ.get("NVIDIA_EMBED_MODEL", "nvidia/nemotron-3.5-embed-1b")
+
+def embed(texts, kind):
+    data = client.embeddings.create(model=EMBED, input=texts,
+                                    extra_body={"input_type": kind}).data
+    return [d.embedding for d in data]
+
+import json
+
+texts = ["Tents can be returned within 60 days.",
+         "Orders arrive in 2 to 4 days.",
+         "Shoes can be returned within 30 days."]
+rows = [{"id": i, "text": t, "vector": v}
+        for i, (t, v) in enumerate(zip(texts, embed(texts, "passage")))]
+with open("store.json", "w") as f:
+    json.dump(rows, f)
+
+with open("store.json") as f:
+    store = json.load(f)
+q = embed(["What is the capital of Peru?"], "query")[0]
+
+def score(row):
+    return sum(a * b for a, b in zip(q, row["vector"]))
+
+top = sorted(store, key=score, reverse=True)[:2]
+print("ROWS BACK:", len(top))
+for row in top:
+    print(round(score(row), 2), row["text"])
 ```
 
-Teacher note: Ask: "What do you think it prints?" Then STOP. After the guess, ask them to run it and tell you what they see. Why it prints that: The loop scores every row, sorts, and keeps two. Even low scores are returned. If the guess is wrong, give this hint: "Multiply the pairs and add them for each row." and ask: "Only the second number of the question is not zero. Which rows have the biggest second number?" If wrong again, explain kindly and let them run it.
+How to read it:
 
-Expected output:
+- Each row holds an id, the text and its vector.
+- The rows are saved to a file and read back.
+- Search scores every row and keeps the top 2.
+
+Teacher note: Show the program and "How to read it". Ask: "Nothing here is about Peru. How many rows come back?" Then STOP. The answer: Two, because search returns the closest rows whatever they are. If wrong, give this hint: "Look at `[:2]`." If wrong again, explain kindly. Then ask them to run it. Real wording and numbers will differ.
+
+Example output (illustrative; yours will differ):
 
 ```text
-shipping 0.09
-shoes 0.03
+ROWS BACK: 2
+0.0 Tents can be returned within 60 days.
+0.0 Orders arrive in 2 to 4 days.
 ```
 
-## Stage 4: Break
+## Stage 4: Wrap
 
-The index is built twice.
-
-```python
-import sqlite3
-
-db = sqlite3.connect(":memory:")
-db.execute("CREATE TABLE chunks (id TEXT, text TEXT)")
-
-def build():
-    db.execute("INSERT INTO chunks VALUES (?, ?)", ("tent-1", "60 day returns"))
-
-build()
-build()
-print("rows:", db.execute("SELECT COUNT(*) FROM chunks").fetchone()[0])
-```
-
-It prints:
-
-```text
-rows: 2
-```
-
-Teacher note: Ask: "Which 1 to 3 lines would you change to fix it?" Then STOP. The learner writes the lines. If the fix is wrong, give this hint: "The database must know that the same id means the same chunk." and ask: "What could you say about the id column, and what should an insert do when the id exists?" If wrong again, show the model fix kindly and go on. Any fix that works is fine.
-
-Model fix. Replace:
-
-```python
-db.execute("CREATE TABLE chunks (id TEXT, text TEXT)")
-
-def build():
-    db.execute("INSERT INTO
-```
-
-With:
-
-```python
-db.execute("CREATE TABLE chunks (id TEXT PRIMARY KEY, text TEXT)")
-
-def build():
-    db.execute("INSERT OR REPLACE INTO
-```
-
-Fixed output:
-
-```text
-rows: 1
-```
-
-## Stage 5: Wrap
-
-Teacher note: Ask: "In one line: why does building twice now keep one row?" Then STOP. A good answer: The id is unique, so the second insert replaces the first. If it is wrong, give this hint: "Think about what identifies a chunk." and ask: "What do the two inserts have in common?" If wrong again, give the answer kindly and go on.
+Teacher note: Ask: "In one line: why do scores matter in the search results?" Then STOP. A good answer: Search always returns rows, and the score hints whether they are useful. If it is wrong, give this hint: "What comes back when nothing fits?" If wrong again, give the answer kindly and go on.
 Teacher note: After the learner's line, call next_stage with their words. Then give a one-sentence teaser for the next lesson, "Retrieve and Answer". Its goal is: "Ask a question and get an answer built from the retrieved chunks, with a list of sources." Promise nothing beyond that.

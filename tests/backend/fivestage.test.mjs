@@ -8,6 +8,7 @@ import { startServer } from "../helpers/server.mjs";
 import { readCourses } from "../../scripts/lib/read-courses.mjs";
 import {
   isFiveStage,
+  isOverview,
   FIVE_STAGE_BRIEF,
   FIVE_STAGE_GUIDE,
 } from "../../server/fiveStage.ts";
@@ -73,33 +74,67 @@ async function tool(u, name, args = {}) {
 }
 const next = (u, learner_reply = "my reply") =>
   tool(u, "next_stage", { learner_reply });
+// lesson 1 is a one-step overview: finish it, so a test starts at the first four-stage lesson
+async function pastOverview(u) {
+  await tool(u, "open_lesson");
+  await next(u, "ready");
+  return u;
+}
 const done = (u) =>
   S.db.tables.progress.filter((r) => r.user_id === u.id).map((r) => r.lesson);
 
 describe("question-led lessons", () => {
+  test("the introduction is one overview step, then lesson 2 opens", async () => {
+    const u = await learner();
+    const r = await tool(u, "open_lesson");
+    assert.match(r.text, /Course overview/);
+    assert.match(r.text, /What you will study/);
+    assert.match((await next(u, "ready")).text, /Stage 1 of 4: Problem/);
+    assert.deepEqual(done(u), [1]);
+  });
+
+  test("a learner who was midway in the old introduction gets the overview", async () => {
+    const u = await learner();
+    await S.db.from("lesson_state").upsert({
+      user_id: u.id,
+      course_id: COURSE,
+      lesson: 1,
+      last_step: 3,
+      total_steps: 4,
+      max_step: 3,
+      phase: "explain",
+      phase_at: "2000-01-01T00:00:00.000Z",
+    });
+    const r = await tool(u, "open_lesson");
+    assert.equal(r.isError, false, r.text);
+    assert.match(r.text, /Course overview/);
+    assert.match((await next(u, "ready")).text, /Stage 1 of 4: Problem/);
+  });
+
   test("one stage at a time, then the lesson is saved and the next one opens, with no goal needed", async () => {
     const u = await learner();
     const guide = (await tool(u, "my_courses")).text;
     assert.match(guide, /\[question-led\]/);
     assert.doesNotMatch(guide, /NOT SET YET/);
+    await pastOverview(u);
     let r = await tool(u, "open_lesson");
-    assert.match(r.text, /Stage 1 of 5: Problem/);
+    assert.match(r.text, /Stage 1 of 4: Problem/);
     assert.doesNotMatch(r.text, /## Concept/);
     assert.equal((await tool(u, "open_lesson", { step: 2 })).isError, true);
-    for (const stage of ["Concept", "Code", "Break", "Wrap"]) {
+    for (const stage of ["Concept", "Code", "Wrap"]) {
       r = await next(u);
       assert.match(r.text, new RegExp(`## ${stage}`));
-      assert.deepEqual(done(u), []);
+      assert.deepEqual(done(u), [1]);
     }
     r = await next(u, "because the harness acts");
     assert.match(r.text, /NEXT LESSON/);
-    assert.match(r.text, /What Is a Harness/);
-    assert.deepEqual(done(u), [1]);
+    assert.match(r.text, /The Agent Loop/);
+    assert.deepEqual(done(u), [1, 2]);
   });
 
   test("an empty reply or an early call does not move on", async () => {
     const u = await learner();
-    await tool(u, "open_lesson");
+    await pastOverview(u);
     assert.equal((await next(u, "  ")).isError, true);
     S.env.GATE_MIN_EXPLAIN_SECONDS = "20";
     try {
@@ -112,21 +147,21 @@ describe("question-led lessons", () => {
 
   test("a new session resumes the stage, and a row from the older flow starts at stage 1", async () => {
     const u = await learner();
-    await tool(u, "open_lesson");
+    await pastOverview(u);
     await next(u);
     await next(u);
-    assert.match((await tool(u, "open_lesson")).text, /Stage 3 of 5: Code/);
-    const old = await learner();
+    assert.match((await tool(u, "open_lesson")).text, /Stage 3 of 4: Code/);
+    const old = await pastOverview(await learner());
     await S.db.from("lesson_state").upsert({
       user_id: old.id,
       course_id: COURSE,
-      lesson: 1,
+      lesson: 2,
       last_step: 3,
       total_steps: 3,
       max_step: 3,
       phase: "coded",
     });
-    assert.match((await tool(old, "open_lesson")).text, /Stage 1 of 5/);
+    assert.match((await tool(old, "open_lesson")).text, /Stage 1 of 4/);
   });
 
   test("the free trial still ends after lesson 2", async () => {
@@ -134,7 +169,7 @@ describe("question-led lessons", () => {
     let r;
     for (let lesson = 1; lesson <= 2; lesson++) {
       if (lesson === 1) await tool(u, "open_lesson");
-      for (let i = 0; i < 5; i++) r = await next(u);
+      for (let i = 0; i < (lesson === 1 ? 1 : 4); i++) r = await next(u);
     }
     assert.match(r.text, /FREE TRIAL COMPLETE/);
     assert.equal((await next(u)).isError, true);
@@ -161,18 +196,18 @@ describe("the LangChain course in my_courses", () => {
       assert.ok(text.includes(brief ? FIVE_STAGE_BRIEF : FIVE_STAGE_GUIDE));
     }
     const first = await tool(u, "open_lesson", { course: "langchain" });
-    assert.match(first.text, /Stage 1 of 5: Problem/);
+    assert.match(first.text, /Course overview/);
   });
 });
 
 describe("every converted lesson, through the real server", () => {
-  test("serves five stages one at a time and saves the lesson", async () => {
+  test("serves four stages one at a time and saves the lesson", async () => {
     const all = readCourses(join(root, "courses"));
     let checked = 0;
     for (const { course, lessons } of all) {
       if (course.category !== "developer") continue;
       for (const l of lessons) {
-        if (!isFiveStage(l.header)) continue;
+        if (!isFiveStage(l.header) || isOverview(l.header)) continue;
         const u = await learner(false);
         // a direct row: a draft course cannot be joined through the website
         S.db.tables.enrollments.push({
@@ -193,11 +228,11 @@ describe("every converted lesson, through the real server", () => {
           });
         const where = `${course.id} lesson ${l.number}`;
         let r = await tool(u, "open_lesson", { course: course.id });
-        for (let stage = 1; stage <= 5; stage++) {
+        for (let stage = 1; stage <= 4; stage++) {
           assert.equal(r.isError, false, `${where}: ${r.text}`);
-          assert.match(r.text, new RegExp(`Stage ${stage} of 5`), where);
+          assert.match(r.text, new RegExp(`Stage ${stage} of 4`), where);
           assert.ok(r.text.length < 12000, `${where}: reply too long`);
-          if (stage < 5) {
+          if (stage < 4) {
             assert.ok(!r.text.includes(l.steps[stage]), `${where}: leaked`);
             r = await tool(u, "next_stage", {
               course: course.id,
@@ -214,7 +249,7 @@ describe("every converted lesson, through the real server", () => {
         checked++;
       }
     }
-    assert.equal(checked, 17 + 27 + 8 + 8 + 23);
+    assert.equal(checked, 16 + 26 + 7 + 7 + 22);
   });
 });
 
@@ -264,7 +299,7 @@ describe("access and safety", () => {
     for (const lesson of [1, 2]) {
       await tool(u, "open_lesson");
       let r;
-      for (let i = 0; i < 5; i++) r = await next(u);
+      for (let i = 0; i < (lesson === 1 ? 1 : 4); i++) r = await next(u);
       assert.equal(r.isError, false, r.text);
       assert.ok(done(u).includes(lesson));
       if (lesson === 2) assert.match(r.text, /FREE TRIAL COMPLETE/);
@@ -276,16 +311,19 @@ describe("access and safety", () => {
   });
 
   test("learners never see each other's place, even in parallel", async () => {
-    const [a, b] = [await learner(), await learner()];
+    const [a, b] = [
+      await pastOverview(await learner()),
+      await pastOverview(await learner()),
+    ];
     await tool(a, "open_lesson");
     await next(a);
     const [ra, rb] = await Promise.all([
       tool(a, "open_lesson"),
       tool(b, "open_lesson"),
     ]);
-    assert.match(ra.text, /Stage 2 of 5/);
-    assert.match(rb.text, /Stage 1 of 5/);
-    assert.match((await tool(a, "my_courses")).text, /stage 2 of 5/);
-    assert.doesNotMatch((await tool(b, "my_courses")).text, /stage 2 of 5/);
+    assert.match(ra.text, /Stage 2 of 4/);
+    assert.match(rb.text, /Stage 1 of 4/);
+    assert.match((await tool(a, "my_courses")).text, /stage 2 of 4/);
+    assert.doesNotMatch((await tool(b, "my_courses")).text, /stage 2 of 4/);
   });
 });

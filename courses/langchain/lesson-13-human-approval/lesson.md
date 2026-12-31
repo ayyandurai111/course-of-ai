@@ -4,7 +4,7 @@ Goal: pause the agent before a risky action, so a person can approve, edit or re
 
 Format: question-led
 
-Teacher note: About 12 minutes. One question per message, then stop. The learner writes the code; never create or edit their files. Never show a solution before the learner has felt the problem. Wrong answer: one hint and a different question; wrong again: give the answer kindly. If they say "just tell me", tell them. Setup, if needed: `pip install langchain`. No API key is needed: a fake chat model stands in for a real one and its replies are scripted.
+Teacher note: About 12 minutes. One question per message, then stop. End it with the ONE understanding question and WAIT for the learner's own answer. The learner writes the code; never create or edit their files. The first guess is optional ('not sure' is fine). After that, teach before you ask. Stuck or 'I don't know': explain, then ask something smaller; after one retry give the answer and why. If they say "just tell me", tell them. Setup: the free NVIDIA key and packages from the Introduction lesson (`pip install langchain langchain-openai`, `NVIDIA_API_KEY` set). Never ask for the key.
 
 ## Problem
 Teacher note: PROBLEM. Tell the story, show the plain Python, ask them to guess what you ask below. Do not name the solution.
@@ -25,12 +25,16 @@ It prints:
 ['scratch.txt']
 ```
 
-**Your guess:** How would you stop this without removing the tool?
+**Your guess:** How would you stop this without removing the tool? A) Ask the model to be extra careful B) Make the program wait for a person before it runs a risky tool C) Not sure
 
 ## Concept
-Teacher note: Ask this one question after linking the concept to their guess. CONCEPT first, briefly. Question: "After a person decides, what do you send to resume the paused agent?" Options: A) A Command with one decision per action, on the same thread. B) A new agent with the same tools and the same question. C) The original question again, but on a brand new thread. D) Nothing at all, because a paused agent resumes on its own. Right: A. Hint: the pause is saved on a thread, so you continue that thread.
+Teacher note: CONCEPT first: teach the text below, link it to their guess, then ask one question. Question: "After a person decides, how do you resume the paused agent?" Options: A) Start a new agent with the same question. B) Send a Command with one decision per action, on the same thread. C) Do nothing, it resumes on its own. Right: B. Hint: the pause is saved on a thread.
 
-Human-in-the-loop: `HumanInTheLoopMiddleware` pauses the run before a risky tool. It needs a checkpointer and a thread id. You continue with `Command(resume=...)`, one decision per action: approve, edit or reject.
+**Human-in-the-loop** means the agent stops before a risky action and a person decides. LangChain does this with `HumanInTheLoopMiddleware`. You list the risky tools, for example `interrupt_on={"delete_file": True}`. The agent needs a checkpointer and a thread id, so the pause can be saved and found again.
+
+    model asks to delete -> PAUSE -> person decides -> Command(resume=...) -> tool runs, or not
+
+Example: you answer `{"decisions": [{"type": "approve"}]}`. There is one decision for each waiting action: approve, edit or reject.
 
 ### More detail (only if the learner asks)
 
@@ -87,18 +91,20 @@ In the project, the risky tools `write_file` and `delete_file` are listed in `RI
 Teacher note: Show the code. Ask: "What will be printed before and after the approval?" Stop. Then they run it.
 
 ```python
-from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
-from langchain.messages import AIMessage
+import os
+from langchain_openai import ChatOpenAI
 from langchain.agents import create_agent
 from langchain.agents.middleware import HumanInTheLoopMiddleware
 from langchain.tools import tool
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.types import Command
 
-class FakeModel(GenericFakeChatModel):      # stand-in model: no API key
-    def bind_tools(self, tools, **kwargs):  # its replies are scripted below
-        return self
-
+model = ChatOpenAI(
+    base_url="https://integrate.api.nvidia.com/v1",
+    api_key=os.environ["NVIDIA_API_KEY"],
+    model=os.environ.get("NVIDIA_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b"),
+    extra_body={"chat_template_kwargs": {"enable_thinking": False}},
+    temperature=0)
 files = ["notes.md", "scratch.txt"]
 
 @tool
@@ -107,87 +113,30 @@ def delete_file(path: str) -> str:
     files.remove(path)
     return f"deleted {path}"
 
-model = FakeModel(messages=iter([
-    AIMessage("", tool_calls=[{"name": "delete_file", "args": {"path": "scratch.txt"}, "id": "1"}]),
-    AIMessage("Done.")]))
 agent = create_agent(model, tools=[delete_file], checkpointer=InMemorySaver(),
                      middleware=[HumanInTheLoopMiddleware(interrupt_on={"delete_file": True})])
 config = {"configurable": {"thread_id": "1"}}
 
-agent.invoke({"messages": [{"role": "user", "content": "Clean up."}]}, config)
+agent.invoke({"messages": [{"role": "user", "content": "Delete scratch.txt."}]}, config)
 print("paused:", files)
-agent.invoke(Command(resume={"decisions": [{"type": "approve"}]}), config)
+waiting = agent.get_state(config).interrupts[0].value["action_requests"]
+decisions = [{"type": "approve"} for _ in waiting]
+agent.invoke(Command(resume={"decisions": decisions}), config)
 print("after:", files)
 ```
 
-Expected:
+How to read it:
+
+- `interrupt_on` names the tool that must wait for a person.
+- `checkpointer` and `thread_id` save the paused run.
+- `action_requests` lists what is waiting, so there is one decision for each.
+- `Command(resume=...)` continues the same thread.
+
+One example run (your wording may differ):
 
 ```text
 paused: ['notes.md', 'scratch.txt']
 after: ['notes.md']
-```
-
-## Break
-Teacher note: The learner writes 1 to 3 lines that fix it. Hint if stuck: count the waiting actions. Do not show the answer below until they have tried twice.
-
-The model now asks to delete two files in one turn. The program sends only one decision.
-
-```python
-from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
-from langchain.messages import AIMessage
-from langchain.agents import create_agent
-from langchain.agents.middleware import HumanInTheLoopMiddleware
-from langchain.tools import tool
-from langgraph.checkpoint.memory import InMemorySaver
-from langgraph.types import Command
-
-class FakeModel(GenericFakeChatModel):      # stand-in model: no API key
-    def bind_tools(self, tools, **kwargs):  # its replies are scripted below
-        return self
-
-files = ["notes.md", "scratch.txt"]
-
-@tool
-def delete_file(path: str) -> str:
-    """Delete one file."""
-    files.remove(path)
-    return f"deleted {path}"
-
-model = FakeModel(messages=iter([
-    AIMessage("", tool_calls=[{"name": "delete_file", "args": {"path": "scratch.txt"}, "id": "1"},
-                              {"name": "delete_file", "args": {"path": "notes.md"}, "id": "2"}]),
-    AIMessage("Done.")]))
-agent = create_agent(model, tools=[delete_file], checkpointer=InMemorySaver(),
-                     middleware=[HumanInTheLoopMiddleware(interrupt_on={"delete_file": True})])
-config = {"configurable": {"thread_id": "1"}}
-
-agent.invoke({"messages": [{"role": "user", "content": "Clean up."}]}, config)
-actions = agent.get_state(config).interrupts[0].value["action_requests"]
-decisions = [{"type": "reject", "message": "no"}]
-try:
-    agent.invoke(Command(resume={"decisions": decisions}), config)
-except ValueError as error:
-    print(error)
-print(files)
-```
-
-It prints:
-
-```text
-Number of human decisions (1) does not match number of hanging tool calls (2).
-['notes.md', 'scratch.txt']
-```
-
-Answer (for the teacher):
-
-```python
-decisions = [{"type": "reject", "message": "no"} for _ in actions]
-```
-
-With the fix it prints:
-
-```text
-['notes.md', 'scratch.txt']
 ```
 
 ## Wrap

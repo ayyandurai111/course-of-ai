@@ -5,73 +5,108 @@ Goal: Compare models fairly with plain code, and make a skill clearer when a mod
 Format: question-led
 
 ## Problem
-Teacher note: Tell the story. Question: "Nobody changed the skill. What would you do to find out what is wrong?" Hint: what did change? Answer: the model changed; test the skill on each one.
+Teacher note: Tell the story. Question: "Nobody changed the skill. What would you do to find out what is wrong? A) rewrite the whole skill at once B) run the same requests on each model and compare C) Not sure". Hint: do not hint or retry. Answer: any choice is fine; the model changed, so test the skill on each one.
 
 A developer writes a skill and tests it on one model. It works every time. A colleague uses the same skill with another model. The skill loads, but the model skips the script, adds the numbers by itself and gets one wrong.
 
 How would you find out what is wrong?
 
 ## Concept
-Teacher note: Link to their guess. Question: "What is a fair way to compare two models? A) different requests for each B) ask one model to grade the other C) the same requests, scored by plain code D) one try each with whatever settings". Hint: change only one thing. Second question if wrong: "A model passes once. What do you know? A) it always passes B) one run is a clue, not a proof C) it is the best D) nothing can be tested" (B). Answer: C.
+Teacher note: Link to their guess. Question: "What is a fair way to compare two models? A) different requests for each B) ask one model to grade the other C) the same requests, scored by plain code". Hint: change only one thing. Second question if wrong: "A model passes once. What do you know? A) it always passes B) one run is a clue, not a proof C) it is the best" (B). Answer: C.
 
 A skill is only text, and models differ in three places: **choosing** the skill, **following** its instructions, and **using tools** such as running a script.
 
 Compare them with the same requests and settings, score with plain code, and run more than once.
 
-## Code
-Teacher note: Show the code, not the output. Say that both runs are made-up examples, not real models. Question: "Which runs pass?" Then they run it and report. Call next_stage only after the run. Hint: all three checks must be true. Answer: model-a True, model-b False.
+    same skill + same request -> model A -> check
+                              -> model B -> check
 
-The runs below are made up, so you can see the scoring without an API key.
+### Go deeper (only if the learner asks)
+**Where models differ**
+- Choosing: one picks the skill, another answers directly.
+- Following: a soft sentence such as "you can use the script" is taken as optional.
+- Tools: a model may call a tool with wrong arguments, or not at all.
+
+**Make wording firm where it matters.** Compare "You can use scripts/total.py if you like" with "Always run scripts/total.py and copy its number. Never add the amounts yourself." The second leaves less to choose.
+
+**Score with code.** A fixed rule, such as script used and total correct, gives the same verdict each time. Reading answers by eye drifts.
+
+**Count, do not guess.** One run each proves little. Run ten and compare how many pass. Keep the model names, settings and date, because hosted models change.
+
+**When one model misses**
+1. Read what it actually did.
+2. Change one sentence.
+3. Run all models again.
+
+A change that helps a weaker model should not break the stronger one.
+
+## Code
+Teacher note: Show the code, not the output. Question: "What is the only thing that changes between the two runs?" Then they run it and report. Call next_stage only after the run. Hint: look at the last loop. Answer: the model name (and one extra setting only the nemotron model takes); skill, request and temperature are the same.
+
+The same skill line and request go to two real models on NVIDIA. Plain code scores each run. To keep it short the script is not really run: the tool just returns the right sum. If a model name is not found, set `NVIDIA_MODEL_2` to another model with tool calling from build.nvidia.com.
+
+Setup is the same as in "What Is a Harness?": `pip install openai` and your key in `NVIDIA_API_KEY`.
 
 ```python
-runs = {
-    "model-a": {"loaded": True, "ran_script": True, "answer": "Total 473.50"},
-    "model-b": {"loaded": True, "ran_script": False, "answer": "Total 472.50"},
-}
+import json, os
+from openai import OpenAI
+
+client = OpenAI(base_url="https://integrate.api.nvidia.com/v1",
+                api_key=os.environ["NVIDIA_API_KEY"])
+MODELS = [os.environ.get("NVIDIA_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b"),
+          os.environ.get("NVIDIA_MODEL_2", "mistralai/mistral-large-4-1t-a52b")]
+
+system = ("Skill expense-report: You can use scripts/total.py if you like. "
+          "Run it with the run_script tool.")
+task = "Amounts: 48.50 62.00 120.00 34.25 120.00 18.75 12.50 48.50 9.00. Total?"
+run_script = {"type": "function", "function": {
+    "name": "run_script", "parameters": {"type": "object", "required": ["path"],
+                                         "properties": {"path": {"type": "string"}}}}}
+
+def one_run(model):
+    extra = {}
+    if "nemotron" in model:
+        extra = {"extra_body": {"chat_template_kwargs": {"enable_thinking": False}}}
+    messages = [{"role": "system", "content": system}, {"role": "user", "content": task}]
+    ran = False
+    for step in range(3):
+        msg = client.chat.completions.create(model=model, messages=messages, tools=[run_script],
+                                             temperature=0, max_tokens=1000, **extra).choices[0].message
+        if not msg.tool_calls:
+            break
+        messages.append(msg.model_dump(exclude_none=True))
+        for call in msg.tool_calls:
+            ran = True                          # the script stands in: it gives the sum
+            messages.append({"role": "tool", "tool_call_id": call.id, "content": "473.50"})
+    return {"ran_script": ran, "answer": msg.content or ""}
 
 def passed(run):
-    return run["loaded"] and run["ran_script"] and "473.50" in run["answer"]
+    return run["ran_script"] and "473.5" in run["answer"]
 
-for name, run in runs.items():
-    print(name, passed(run))
+for model in MODELS:
+    run = one_run(model)
+    print(model.split("/")[-1], "ran script:", run["ran_script"], "passed:", passed(run))
 ```
 
-Expected output:
+How to read it:
+
+- `MODELS` holds two model names; each can be changed with an environment variable.
+- `one_run` sends the skill and task, and notes whether the model asked for the script.
+- `passed` needs both: the script was used and the right total is in the answer.
+- One run per model is only a clue; run it a few times.
+
+Expected output. This is one example run: a real model words things differently and may choose differently, so compare the shape, not the words.
 
 ```text
-model-a True
-model-b False
+nemotron-3.5-lightning-30b-a3b ran script: True passed: True
+mistral-large-4-1t-a52b ran script: False passed: False
 ```
-
-## Break
-Teacher note: The learner writes the body line; you do not. Say the check is a stand-in: only a new run on the real model proves it. Question: "How will you write this so it cannot be read as optional?" Hint: start with the action, and say what not to do. Answer: "Run scripts/total.py and copy its numbers. Never add them yourself."
-
-You find the line that model-b read: it makes the script sound optional. When a model misses, you can make the skill clearer, or accept that this model does not fit the job.
-
-Add this below your code and run it:
-
-```python
-line = "You can use scripts/total.py if you like."
-
-def firm(text):
-    return text.startswith("Run scripts/total.py") and "Never add" in text
-
-print("firm:", firm(line))
-```
-
-Expected output:
-
-```text
-firm: False
-```
-
-Rewrite `line` as a direct order that also says what not to do.
 
 ## Wrap
-Teacher note: Question: "In one line: why test a skill on every model you plan to use?" Hint: what did the second model do? Answer: each model chooses, follows and uses tools differently, so a pass on one says little about another.
+Teacher note: Question: "In your own words: why test a skill on every model you plan to use?" Hint: what did the second model do in the story? Answer: each model chooses, follows and uses tools differently, so a pass on one says little about another.
 
-Your checker liking the new line proves nothing about a real model. Only running it again does.
+A pass on one model proves nothing about another. Only running it there does.
 
-In one line, why test a skill on every model you plan to use?
+In your own words, why test a skill on every model you plan to use?
 
 Next, in "Portability": the agent cannot run your script at all.

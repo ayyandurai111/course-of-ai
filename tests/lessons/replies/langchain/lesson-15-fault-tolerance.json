@@ -1,0 +1,19 @@
+{
+ "code": [
+  {
+   "match": "Where is my order",
+   "content": "",
+   "tool_calls": [
+    {
+     "name": "order_status",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "match": "shipped",
+   "content": "Your order is shipped."
+  }
+ ],
+ "break": []
+}

@@ -4,7 +4,7 @@ Goal: run your own code around every model call and tool call of the agent, usin
 
 Format: question-led
 
-Teacher note: About 12 minutes. One question per message, then stop. The learner writes the code; never create or edit their files. Never show a solution before the learner has felt the problem. Wrong answer: one hint and a different question; wrong again: give the answer kindly. If they say "just tell me", tell them. Setup, if needed: `pip install langchain`. No API key is needed: a fake chat model stands in for a real one and its replies are scripted.
+Teacher note: About 12 minutes. One question per message, then stop. The learner writes the code; never create or edit their files. The first guess is optional ('not sure' is fine). After that, teach before you ask. Stuck or 'I don't know': explain, then ask something smaller; after one retry give the answer and why. If they say "just tell me", tell them. Setup: the free NVIDIA key and packages from the Introduction lesson (`pip install langchain langchain-openai`, `NVIDIA_API_KEY` set). Never ask for the key.
 
 ## Problem
 Teacher note: PROBLEM. Tell the story, show the plain Python, ask them to guess what you ask below. Do not name the solution.
@@ -28,12 +28,14 @@ model call
 log after
 ```
 
-**Your guess:** How would you add code around the loop without editing the loop?
+**Your guess:** How could she add this without rewriting the loop for each feature? A) Keep adding lines inside the loop B) Give the loop fixed points where separate pieces of code can be plugged in C) Not sure
 
 ## Concept
-Teacher note: Ask this one question after linking the concept to their guess. CONCEPT first, briefly. Question: "Middleware A, B and C are listed in this order. In which order do their after_model hooks run?" Options: A) A, then B, then C: the same as the list order. B) In a random order, different on every run. C) C, then B, then A: the reverse of the list order. D) Only the first middleware in the list runs them. Right: C. Hint: think of putting on two coats, then taking them off.
+Teacher note: CONCEPT first: teach the text below, link it to their guess, then ask one question. Question: "Middleware A, B and C are listed in this order. In which order do their after_model hooks run?" Options: A) A, then B, then C: the same as the list order. B) In a random order, different on every run. C) C, then B, then A: the reverse of the list order. Right: C. Hint: think of putting on two coats, then taking them off.
 
-Middleware is code that runs around the steps of the loop. You pass a list to `create_agent`. `before_*` hooks run first to last, `after_*` hooks run last to first, and `wrap_*` hooks nest, with the first one outermost.
+**Middleware** is code that runs around the steps of the loop. You pass a list to `create_agent`. `before_*` hooks run first to last, `after_*` hooks run last to first, and `wrap_*` hooks nest, with the first one outermost.
+
+    before A -> before B -> model -> after B -> after A
 
 ### More detail (only if the learner asks)
 
@@ -97,17 +99,13 @@ The node hooks are `before_agent`, `before_model`, `after_model` and `after_agen
 Experiments: run two tracers and compare the printed order with your guess. Change only the dynamic prompt. The loop did not change, only a hook did.
 
 ## Code
-Teacher note: Show the code. Ask: "In which order will the four lines print?" Stop. Then they run it.
+Teacher note: Show the code. Ask: "In which order will the four before and after lines print?" Stop. Then they run it.
 
 ```python
-from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
-from langchain.messages import AIMessage
+import os
+from langchain_openai import ChatOpenAI
 from langchain.agents import create_agent
 from langchain.agents.middleware import AgentMiddleware
-
-class FakeModel(GenericFakeChatModel):      # stand-in model: no API key
-    def bind_tools(self, tools, **kwargs):  # its replies are scripted below
-        return self
 
 class Tracer(AgentMiddleware):
     def __init__(self, label):
@@ -124,72 +122,32 @@ class Tracer(AgentMiddleware):
     def after_model(self, state, runtime):
         print("after", self.label)
 
-model = FakeModel(messages=iter([AIMessage("hi")]))
+model = ChatOpenAI(
+    base_url="https://integrate.api.nvidia.com/v1",
+    api_key=os.environ["NVIDIA_API_KEY"],
+    model=os.environ.get("NVIDIA_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b"),
+    extra_body={"chat_template_kwargs": {"enable_thinking": False}},
+    temperature=0)
 agent = create_agent(model, middleware=[Tracer("A"), Tracer("B")])
-agent.invoke({"messages": [{"role": "user", "content": "hello"}]})
+result = agent.invoke({"messages": [{"role": "user", "content": "Say hello."}]})
+print(result["messages"][-1].text)
 ```
 
-Expected:
+How to read it:
+
+- `Tracer` is one middleware class with a hook before and a hook after each model call.
+- `name` gives the two copies different names.
+- The list in `middleware=` sets the order.
+- The last line prints the model's answer.
+
+One example run (the last line, the model's words, may differ):
 
 ```text
 before A
 before B
 after B
 after A
-```
-
-## Break
-Teacher note: The learner writes 1 to 3 lines that fix it. Hint if stuck: each middleware has a name, which is its class name by default. Do not show the answer below until they have tried twice.
-
-Without the `name` property both tracers are called `Tracer`, and the agent refuses two middleware with one name.
-
-```python
-from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
-from langchain.messages import AIMessage
-from langchain.agents import create_agent
-from langchain.agents.middleware import AgentMiddleware
-
-class FakeModel(GenericFakeChatModel):      # stand-in model: no API key
-    def bind_tools(self, tools, **kwargs):  # its replies are scripted below
-        return self
-
-class Tracer(AgentMiddleware):
-    def __init__(self, label):
-        super().__init__()
-        self.label = label
-
-    def before_model(self, state, runtime):
-        print("before", self.label)
-
-    def after_model(self, state, runtime):
-        print("after", self.label)
-
-model = FakeModel(messages=iter([AIMessage("hi")]))
-try:
-    create_agent(model, middleware=[Tracer("A"), Tracer("B")])
-    print("agent built")
-except AssertionError as error:
-    print(error)
-```
-
-It prints:
-
-```text
-Please remove duplicate middleware instances.
-```
-
-Answer (for the teacher):
-
-```python
-@property
-def name(self):
-    return f"Tracer{self.label}"
-```
-
-With the fix it prints:
-
-```text
-agent built
+Hello!
 ```
 
 ## Wrap

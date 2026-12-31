@@ -5,6 +5,9 @@ import subprocess
 import sys
 import unittest
 
+sys.path.insert(0, os.path.dirname(__file__))
+import stand_in
+
 ROOT = os.path.join(os.path.dirname(__file__), "..", "..", "courses")
 
 
@@ -25,20 +28,21 @@ class QuestionLed(unittest.TestCase):
         count = 0
         for where, steps in question_led():
             count += 1
-            self.assertEqual(len(steps), 5, where)
-            code, brk = steps[2], steps[3]
-            samples = re.findall(r"```python\n(.*?)\n```", brk, re.S)
-            self.assertEqual(len(samples), 3, f"{where}: broken program, old lines, new lines")
-            broken, old, new = samples
-            self.assertEqual(broken.count(old), 1, where)
-            outputs = re.findall(r"```text\n(.*?)\n```", brk, re.S)
+            self.assertEqual(len(steps), 4, where)
+            code = steps[2]
             program = re.search(r"```python\n(.*?)\n```", code, re.S)[1]
             expected = re.search(r"```text\n(.*?)\n```", code, re.S)[1]
-            for source, want in ((program, expected), (broken, outputs[0]), (broken.replace(old, new), outputs[1])):
+            for source, want in ((program, expected),):
+                if stand_in.URL in source or stand_in.RERANK_URL in source:
+                    path = os.path.join(os.path.dirname(__file__), "replies", where + ".json")
+                    with open(path, encoding="utf8") as f:
+                        replies = json.load(f)["code"]
+                    self.assertEqual(stand_in.run(source, replies), want, where)
+                    continue
                 run = subprocess.run([sys.executable, "-I", "-c", source], capture_output=True, text=True, timeout=20)
                 self.assertEqual(run.returncode, 0, f"{where}: {run.stderr}")
                 self.assertEqual(run.stdout.rstrip("\n"), want, where)
-        self.assertGreaterEqual(count, 27)
+        self.assertGreaterEqual(count, 26)
 
 
 if __name__ == "__main__":

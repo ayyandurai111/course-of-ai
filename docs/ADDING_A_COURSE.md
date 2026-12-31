@@ -59,7 +59,7 @@ icon column): add the next numbered file in `migrations/` and run `npm run db:mi
 
 ## `lesson.md`
 
-The first line is `# Lesson N: Title`. Folder names must match `lesson-<number>-<slug>`, and numbers run 1, 2, 3 ... with no gap. Each `## ` heading starts a new step. AI Engineer lessons use the five stages described under "Question-led lessons". Professional and ML lessons follow their teaching guides (`server/proGuide.ts`, `server/mlGuide.ts`); some professional lessons also read text files from `code/`.
+The first line is `# Lesson N: Title`. Folder names must match `lesson-<number>-<slug>`, and numbers run 1, 2, 3 ... with no gap. Each `## ` heading starts a new step. AI Engineer lessons use the four stages described under "Question-led lessons". Professional and ML lessons follow their teaching guides (`server/proGuide.ts`, `server/mlGuide.ts`); some professional lessons also read text files from `code/`.
 
 ## Optional: a visual lesson (`visual.json`)
 
@@ -136,7 +136,6 @@ Set `"category": "ml-dl-engineer"` in `course.json`. Every lesson needs exactly 
 ## Question-led lessons
 
 A `lesson.md` whose header has a line starting `Teacher note (flow: five stages)` must have exactly the headings
-`## Problem`, `## Concept`, `## Code`, `## Break`, `## Wrap`, each with `Teacher note (question):`, `(hint):` and
+`## Problem`, `## Concept`, `## Code`, `## Wrap`, each with `Teacher note (question):`, `(hint):` and
 `(answer):` lines and at most 7000 characters. Code has one ` ```python ` sample and its ` ```text `
-output. Break has the broken sample, its output, a ` ```fix ` block (`-` old lines, `+` 1 to 3 new lines) and
-the output after the fix. `npm run test:lessons` runs every sample. Copy a lesson of `ai-harness-engineering`.
+output. `npm run test:lessons` runs every sample. Copy a lesson of `ai-harness-engineering`.

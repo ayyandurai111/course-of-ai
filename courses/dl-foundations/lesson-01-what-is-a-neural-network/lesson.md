@@ -4,6 +4,15 @@ Goal: Understand a neuron, a layer and learning.
 Module: Basics
 
 ## Step 1: Concept
+### What you will study in this course
+
+This course has four parts, in this order.
+
+- **Neural networks:** neurons, PyTorch, tensors and the forward pass.
+- **Training:** loss, backpropagation, optimizers, regularization and debugging.
+- **Images:** convolution, ResNet, transfer learning and object detection.
+- **Text and sequences:** embeddings, RNN, LSTM and GRU.
+
 ### From rules to learning
 A neural network is a model that learns its own numbers from examples. Writing rules by hand for reading a photo or a voice is very hard. We instead show many inputs with their actual values.
 

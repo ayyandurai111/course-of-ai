@@ -1,0 +1,25 @@
+{
+ "code": [
+  {
+   "match": "Tent returns?",
+   "content": "",
+   "tool_calls": [
+    {
+     "name": "ask_docs_agent",
+     "arguments": {
+      "question": "What is the tent return window?"
+     }
+    }
+   ]
+  },
+  {
+   "match": "return window",
+   "content": "Tents can be returned within 60 days."
+  },
+  {
+   "match": "within 60 days",
+   "content": "You have 60 days to return a tent."
+  }
+ ],
+ "break": []
+}

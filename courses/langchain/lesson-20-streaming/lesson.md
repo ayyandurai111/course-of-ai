@@ -4,7 +4,7 @@ Goal: show the answer to the user while it is being written, and report progress
 
 Format: question-led
 
-Teacher note: About 12 minutes. One question per message, then stop. The learner writes the code; never create or edit their files. Never show a solution before the learner has felt the problem. Wrong answer: one hint and a different question; wrong again: give the answer kindly. If they say "just tell me", tell them. Setup, if needed: `pip install langchain`. No API key is needed: a fake chat model stands in for a real one and its replies are scripted.
+Teacher note: About 12 minutes. One question per message, then stop. End it with the ONE understanding question and WAIT for the learner's own answer. The learner writes the code; never create or edit their files. The first guess is optional ('not sure' is fine). After that, teach before you ask. Stuck or 'I don't know': explain, then ask something smaller; after one retry give the answer and why. If they say "just tell me", tell them. Setup: the free NVIDIA key and packages from the Introduction lesson (`pip install langchain langchain-openai`, `NVIDIA_API_KEY` set). Never ask for the key.
 
 ## Problem
 Teacher note: PROBLEM. Tell the story, show the plain Python, ask them to guess what you ask below. Do not name the solution.
@@ -25,12 +25,18 @@ It prints:
 Two files found.
 ```
 
-**Your guess:** What would you show the user while she waits?
+**Your guess:** What would you show the user while she waits? A) Nothing until the whole answer is ready B) The progress and the words as they arrive C) Not sure
 
 ## Concept
-Teacher note: Ask this one question after linking the concept to their guess. CONCEPT first, briefly. Question: "Which stream_mode gives you the model's words one piece at a time, while they are written?" Options: A) values: the full state after every step B) messages: pairs of a text piece and its metadata C) updates: what each step changed D) custom: data your own tool sends Right: B. Hint: one mode carries the model's words as they are written.
+Teacher note: CONCEPT first: teach the text below, link it to their guess, then ask one question. Question: "Which stream_mode gives you the model's words one piece at a time, while they are written?" Options: A) values B) updates C) messages Right: C. Hint: one mode carries the model's words as they are written.
 
-Streaming shows work as it happens. `stream_mode="updates"` gives each step, `"messages"` gives the model's words piece by piece, and `"custom"` gives what your tool writes with `get_stream_writer()`.
+**Streaming** shows the work while it happens. You call `agent.stream(...)` instead of `agent.invoke(...)` and loop over what arrives.
+
+    updates  -> what each step changed
+    messages -> the model's words, piece by piece
+    custom   -> what your own tool sends
+
+Example: inside a tool, `get_stream_writer()("scanned notes.md")` sends a progress note. You receive it only if `"custom"` is in the `stream_mode` list.
 
 ### More detail (only if the learner asks)
 
@@ -80,119 +86,48 @@ Two helpers: `stream.interleave("messages", "tool_calls", "values")` lets you re
 Teacher note: Show the code. Ask: "Which kind of line will be printed first?" Stop. Then they run it.
 
 ```python
-import json
-from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
-from langchain_core.outputs import ChatGenerationChunk
-from langchain.messages import AIMessage, AIMessageChunk
+import os
+from langchain_openai import ChatOpenAI
 from langchain.agents import create_agent
 from langchain.tools import tool
 from langgraph.config import get_stream_writer
 
-class StreamModel(GenericFakeChatModel):     # stand-in model that streams word by word
-    def bind_tools(self, tools, **kwargs):
-        return self
-
-    def _stream(self, messages, *args, **kwargs):
-        reply = next(self.messages)
-        for c in reply.tool_calls:
-            yield ChatGenerationChunk(message=AIMessageChunk("", tool_call_chunks=[
-                {"name": c["name"], "args": json.dumps(c["args"]), "id": c["id"], "index": 0}]))
-        for word in reply.text.split():
-            yield ChatGenerationChunk(message=AIMessageChunk(word + " "))
-
+model = ChatOpenAI(
+    base_url="https://integrate.api.nvidia.com/v1",
+    api_key=os.environ["NVIDIA_API_KEY"],
+    model=os.environ.get("NVIDIA_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b"),
+    extra_body={"chat_template_kwargs": {"enable_thinking": False}},
+    temperature=0)
 @tool
 def scan() -> str:
     """Scan the files."""
     get_stream_writer()("scanned notes.md")
     return "2 files"
 
-model = StreamModel(messages=iter([
-    AIMessage("", tool_calls=[{"name": "scan", "args": {}, "id": "1"}]),
-    AIMessage("Two files found.")]))
 agent = create_agent(model, tools=[scan])
-question = {"messages": [{"role": "user", "content": "Scan."}]}
+question = {"messages": [{"role": "user", "content": "Scan my files."}]}
 for mode, chunk in agent.stream(question, stream_mode=["messages", "custom"]):
     if mode == "custom":
         print("progress:", chunk)
     elif chunk[0].type != "tool" and chunk[0].text:
-        print("word:", chunk[0].text, flush=True)
+        print("piece:", chunk[0].text.strip(), flush=True)
 ```
 
-Expected:
+How to read it:
+
+- `get_stream_writer` lets the tool report progress.
+- `stream_mode` is a list, so two kinds of data arrive.
+- Each item is a pair: the mode and the data.
+- For `messages`, `chunk[0]` is one small piece of a message.
+
+One example run (your wording may differ):
 
 ```text
 progress: scanned notes.md
-word: Two
-word: files
-word: found.
-```
-
-## Break
-Teacher note: The learner writes 1 to 3 lines that fix it. Hint if stuck: look at the list of modes. Do not show the answer below until they have tried twice.
-
-The tool reports its progress, but the user never sees it.
-
-```python
-import json
-from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
-from langchain_core.outputs import ChatGenerationChunk
-from langchain.messages import AIMessage, AIMessageChunk
-from langchain.agents import create_agent
-from langchain.tools import tool
-from langgraph.config import get_stream_writer
-
-class StreamModel(GenericFakeChatModel):     # stand-in model that streams word by word
-    def bind_tools(self, tools, **kwargs):
-        return self
-
-    def _stream(self, messages, *args, **kwargs):
-        reply = next(self.messages)
-        for c in reply.tool_calls:
-            yield ChatGenerationChunk(message=AIMessageChunk("", tool_call_chunks=[
-                {"name": c["name"], "args": json.dumps(c["args"]), "id": c["id"], "index": 0}]))
-        for word in reply.text.split():
-            yield ChatGenerationChunk(message=AIMessageChunk(word + " "))
-
-@tool
-def scan() -> str:
-    """Scan the files."""
-    get_stream_writer()("scanned notes.md")
-    return "2 files"
-
-model = StreamModel(messages=iter([
-    AIMessage("", tool_calls=[{"name": "scan", "args": {}, "id": "1"}]),
-    AIMessage("Two files found.")]))
-agent = create_agent(model, tools=[scan])
-question = {"messages": [{"role": "user", "content": "Scan."}]}
-for mode, chunk in agent.stream(question, stream_mode=["messages"]):
-    if mode == "custom":
-        print("progress:", chunk)
-    elif chunk[0].type != "tool" and chunk[0].text:
-        print("word:", chunk[0].text, flush=True)
-```
-
-It prints:
-
-```text
-word: Two
-word: files
-word: found.
-```
-
-Answer (for the teacher):
-
-```python
-for mode, chunk in agent.stream(question, stream_mode=["messages", "custom"]):
-```
-
-With the fix it prints:
-
-```text
-progress: scanned notes.md
-word: Two
-word: files
-word: found.
+piece: Two
+piece: files
+piece: found.
 ```
 
 ## Wrap
-Teacher note: Ask: "Why stream when the total time is the same?" One line from them. Then this teaser: "The next lesson tests the agent without a real model."
+Teacher note: Ask: "Why stream when the total time is the same?" One line from them. Then this teaser: "The next lesson tests the agent."

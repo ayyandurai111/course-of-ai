@@ -2,14 +2,14 @@
 
 Goal: Understand the loop at the heart of every agent: call the model, run the tool, call again.
 
-Teacher note (flow: five stages): The learner does the thinking; aim for about 12 minutes. One stage per message and ONE question, then STOP. Never show a solution before the learner has felt the problem. Wrong answer: one hint and a different question; wrong again: give the answer kindly. 'Just tell me': tell them. The learner writes every fix; never create or edit their files.
+Teacher note (flow: five stages): The learner does the thinking; aim for about 12 minutes. One stage per message and ONE question, then STOP. The first guess is optional ('not sure' is fine). After that, teach before you ask. Stuck or 'I don't know': explain, then ask something smaller; after one retry give the answer and why. 'Just tell me': tell them. Never create or edit their files.
 
 ## Problem
 
 You ask your agent: "Find the Python files and tell me what the first one does." The model answers once: "I want to list the files." Then it stops. Nothing else happens, and the job needs several steps.
 
-Teacher note (question): The model answers once and then stops. What would you make your program do?
-Teacher note (hint): After the list comes back, who has to speak next?
+Teacher note (question): The job needs several steps but the model stopped after one. What do you think should happen next? A) Wait, it will continue alone B) Our program does the step and asks it again C) Not sure
+Teacher note (hint): Do not hint or retry. Any choice, or 'not sure', is fine: go on to the idea.
 Teacher note (answer): Run the requested tool, give the result back to the model, and call it again, until it asks for nothing more.
 
 ## Concept
@@ -37,80 +37,73 @@ Teacher note (answer): D. The result joins the messages list and the whole list 
 
 ## Code
 
-The fake model decides its next move from how long the message list is.
+A real agent loop. The model chooses the tools; your loop runs them and sends back the results.
+
+Setup is the same as in "What Is a Harness?": `pip install openai` and your key in `NVIDIA_API_KEY`.
 
 ```python
-def fake_model(messages):
-    plan = ["list_files", "read_file", "DONE: helpers.py formats prices"]
-    return plan[len(messages) // 2]
+import json, os
+from openai import OpenAI
 
-tools = {"list_files": lambda: "helpers.py, main.py",
-         "read_file": lambda: "def price(cents): ..."}
+client = OpenAI(base_url="https://integrate.api.nvidia.com/v1",
+                api_key=os.environ["NVIDIA_API_KEY"])
+MODEL = os.environ.get("NVIDIA_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b")
 
-messages = ["What does the first file do?"]
-while True:
-    reply = fake_model(messages)
-    if reply.startswith("DONE"):
+def ask(messages, **extra):
+    reply = client.chat.completions.create(
+        model=MODEL, messages=messages, max_tokens=1000,
+        extra_body={"chat_template_kwargs": {"enable_thinking": False}}, **extra)
+    return reply.choices[0].message
+
+def tool(name, description, *inputs):
+    return {"type": "function", "function": {
+        "name": name, "description": description,
+        "parameters": {"type": "object", "required": list(inputs),
+                       "properties": {i: {"type": "string"} for i in inputs}}}}
+
+files = {"helpers.py": "def price(cents): return cents / 100",
+         "main.py": "from helpers import price"}
+
+def run_tool(name, args):
+    if name == "list_files":
+        return ", ".join(files)
+    return files.get(args.get("path"), "Error: no such file")
+
+tools = [tool("list_files", "List the file names."),
+         tool("read_file", "Read one file.", "path")]
+messages = [{"role": "user", "content": "What does helpers.py do? "
+             "List the files first, then read it."}]
+
+for step in range(6):                                  # step limit
+    msg = ask(messages, tools=tools)
+    messages.append(msg.model_dump(exclude_none=True))
+    if not msg.tool_calls:                             # no request: done
+        print("answer:", msg.content)
         break
-    messages += [reply, tools[reply]()]
-    print("ran", reply, "- messages:", len(messages))
-print(reply)
+    for call in msg.tool_calls:
+        args = json.loads(call.function.arguments or "{}")
+        print("ran", call.function.name)
+        messages.append({"role": "tool", "tool_call_id": call.id,
+                         "content": run_tool(call.function.name, args)})
 ```
 
-Teacher note (expected output): show this only AFTER the learner predicted and ran it.
+How to read it:
+
+- `run_tool` is where your program does the work the model asked for.
+- `for step in range(6)` is the loop, with a step limit.
+- Each model request and each tool result is appended to `messages`.
+- The loop ends when an answer has no tool requests.
+
+Teacher note (expected output): show this only AFTER the learner predicted and ran it. This is one example run: a real model words things differently and may choose differently, so compare the shape, not the words. If it differs, ask why.
 ```text
-ran list_files - messages: 3
-ran read_file - messages: 5
-DONE: helpers.py formats prices
+ran list_files
+ran read_file
+answer: helpers.py turns cents into a price.
 ```
 
-Teacher note (question): How many times is the model called, and what is the last line?
-Teacher note (hint): The final answer does not print a "ran" line.
-Teacher note (answer): Three calls: two tool steps, then "DONE: helpers.py formats prices".
-
-## Break
-
-A developer starts an agent in the evening and goes home. It cannot find a file, so it tries again. And again. By morning it has called the model hundreds of times. Here the same thing happens (the 1000 is only there so your computer is safe).
-
-Nothing in the code is broken. The loop simply had no way to stop. Her first change the next day was one line: a limit on the number of steps.
-
-```python
-def fake_model(messages):
-    return "read_file"                 # keeps asking for a missing file
-
-MAX_STEPS = 5
-calls = 0
-messages = ["Read nothing.txt"]
-while calls < 1000:
-    reply = fake_model(messages)
-    calls += 1
-    messages += [reply, "Error: no such file"]
-print("model calls:", calls)
-print("messages:", len(messages))
-```
-
-Output of the broken code:
-
-```text
-model calls: 1000
-messages: 2001
-```
-
-Teacher note (question): The loop has no brake. Change or add 1 to 3 lines so it stops after MAX_STEPS calls.
-Teacher note (hint): There is already a number in the code that nobody uses.
-Teacher note (answer): Use `while calls < MAX_STEPS:`.
-
-Teacher note (fix): private. The learner writes it; one way that works:
-```fix
--while calls < 1000:
-+while calls < MAX_STEPS:
-```
-
-Teacher note (output after the fix):
-```text
-model calls: 5
-messages: 11
-```
+Teacher note (question): Which tools will the model ask for, and in what order?
+Teacher note (hint): Read the goal it was given.
+Teacher note (answer): list_files, then read_file, then an answer with no tool request.
 
 ## Wrap
 

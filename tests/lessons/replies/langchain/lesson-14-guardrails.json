@@ -1,0 +1,9 @@
+{
+ "code": [
+  {
+   "match": "Just say ok",
+   "content": "ok"
+  }
+ ],
+ "break": []
+}

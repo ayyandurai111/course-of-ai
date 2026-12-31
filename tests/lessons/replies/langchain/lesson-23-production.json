@@ -1,0 +1,9 @@
+{
+ "code": [
+  {
+   "match": "My card is",
+   "content": "Okay, no refund yet. Please do not share card numbers in chat."
+  }
+ ],
+ "break": []
+}

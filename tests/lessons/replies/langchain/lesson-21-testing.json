@@ -1,0 +1,21 @@
+{
+ "code": [
+  {
+   "match": "Tent return window",
+   "content": "",
+   "tool_calls": [
+    {
+     "name": "search_docs",
+     "arguments": {
+      "query": "tent returns"
+     }
+    }
+   ]
+  },
+  {
+   "match": "within 60 days",
+   "content": "You have 60 days to return a tent."
+  }
+ ],
+ "break": []
+}

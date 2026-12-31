@@ -114,8 +114,8 @@
    ]
   },
   {
-   "t": "What you will do",
-   "p": "You will hand multi-step work to an AI agent safely.",
+   "t": "What you will study",
+   "p": "The lessons start with permissions and approvals, then standing context, skills and plugins, then work in the browser and in Office files, then scheduled and proactive agents, and last what to do when it goes wrong.",
    "on": [
     "b0",
     "b1"
@@ -133,7 +133,7 @@
     "Fair",
     "Medium"
    ],
-   "src": "You will hand multi-step work to an AI agent safely.",
+   "src": "The lessons start with permissions and approvals, then standing context, skills and plugins, then work in the browser and in Office files, then scheduled and proactive agents, and last what to do when it goes wrong.",
    "d": "You set limits first, give it context and skills, schedule recurring drafts, and learn how to stop it.",
    "dsrc": [
     "You set limits first, give it context and skills, schedule recurring drafts, and learn how to stop it."

@@ -4,7 +4,7 @@ Goal: Make a chat work, so a short follow-up like "And for shoes?" is understood
 
 Format: question-led
 
-Teacher note (how to teach): Teach one stage at a time and ask one question per message. The learner guesses before any solution, runs the code and writes the fix. Never create or edit their files. Keep it short and friendly. Praise only real things. Never invent numbers or claims.
+Teacher note (how to teach): Teach one stage at a time and ask one question per message. The first guess is optional; after that teach before you ask, and on 'I don't know' explain instead of asking again. The learner runs the code. Never create or edit their files. Keep it short and friendly. Praise only real things. Never invent numbers or claims.
 
 ## Stage 1: Problem
 
@@ -15,14 +15,15 @@ A customer chats with the shop's app.
 
 The question before was: How long do I have to return a tent?
 
-Teacher note: Ask: "Why do you think the app talked about sizes?" Then STOP. A good answer: The follow-up has no meaning alone, so search did not know it was about returns. If it is wrong, give this hint: "Read only the second question." and ask: "Which word about returning is in 'And for shoes?'" If wrong again, give the answer kindly and go on. Do not give the solution in this stage.
+Teacher note: Ask, as an optional guess from everyday sense: "Why might the app talk about shoe sizes?" A) It searched without knowing the question before  B) It only knows sizes  C) Not sure. Then STOP. Any reply is fine. No hint and no retry: go on to the concept. Do not give the solution in this stage.
 
 ## Stage 2: Concept
 
 Add a **rewrite** step. Before searching, the model reads the last 3 turns and rewrites the follow-up as a question that makes sense alone, and we search with that. It costs one extra model call.
 
-Teacher note: Start by linking this to the learner's guess, in one sentence. Explain briefly. Then ask one multiple-choice question: "What should 'And for shoes?' become after a tent return question?" A) How long do I have to return shoes?  B) Shoes  C) And for shoes, please?  D) How long do I have to return a tent?
-Teacher note: The answer is A: How long do I have to return shoes?. Then STOP. If the pick is wrong, give this hint: "Keep the topic, change the item." and ask: "What was the customer asking about, and which item now?" If wrong again, give the answer kindly and go on.
+For example, after a tent return question, "And for shoes?" becomes "How long do I have to return shoes?".
+
+Teacher note: Teach the text above first. Then ask: "What should 'And for shoes?' become after a tent return question?" A) How long do I have to return shoes?  B) Shoes  C) And for shoes, please?. Then STOP. The answer is A. If wrong, give this hint: "Keep the topic, change the item." If wrong again, give the answer kindly and go on.
 
 ### More, only if the learner asks
 
@@ -42,70 +43,49 @@ It costs one extra model call for every follow-up. The rewrite can be wrong, for
 
 ## Stage 3: Code
 
-Show this program in the chat. The learner reads it first.
+Run this with the same setup as lesson 1: `openai` installed and `NVIDIA_API_KEY` set.
 
 ```python
+import os
+from openai import OpenAI
+
+client = OpenAI(base_url="https://integrate.api.nvidia.com/v1",
+                api_key=os.environ["NVIDIA_API_KEY"])
+
+MODEL = os.environ.get("NVIDIA_MODEL", "mistralai/mistral-large-4-1t-a52b")
+
+def ask(prompt):
+    reply = client.chat.completions.create(
+        model=MODEL, messages=[{"role": "user", "content": prompt}])
+    return reply.choices[0].message.content
+
 history = ["How long do I have to return a tent?"]
+follow_up = "And for shoes?"
 
-def rewrite(question):
-    if question.startswith("And for "):
-        item = question[len("And for "):-1]
-        return history[-1].replace("a tent", item)
-    return question
+turns = "\n".join(history[-3:])
+standalone = ask(f"Earlier questions:\n{turns}\nFollow-up: {follow_up}\n"
+                 "Rewrite the follow-up as one question that makes sense alone. Reply with it only.")
 
-print(rewrite("And for shoes?"))
+print("TYPED:", follow_up)
+print("SEARCH WITH:", standalone)
 ```
 
-Teacher note: Ask: "What do you think it prints?" Then STOP. After the guess, ask them to run it and tell you what they see. Why it prints that: The last question is reused with the new item in place of the tent. If the guess is wrong, give this hint: "Follow replace: what is swapped for what?" and ask: "What is the value of item here?" If wrong again, explain kindly and let them run it.
+How to read it:
 
-Expected output:
+- `history[-3:]` keeps only the last 3 turns.
+- The model rewrites the follow-up.
+- The app searches with the new question.
+
+Teacher note: Show the program and "How to read it". Ask: "How many model calls does one follow-up cost before the search?" Then STOP. The answer: One, for the rewrite. If wrong, give this hint: "Count the calls to `ask`." If wrong again, explain kindly. Then ask them to run it. Real wording and numbers will differ.
+
+Example output (illustrative; yours will differ):
 
 ```text
-How long do I have to return shoes?
+TYPED: And for shoes?
+SEARCH WITH: How long do I have to return shoes?
 ```
 
-## Stage 4: Break
+## Stage 4: Wrap
 
-The customer changes the topic, and the old topic leaks in.
-
-```python
-history = ["How long do I have to return a tent?"]
-
-def rewrite(question):
-    return history[-1] + " " + question
-
-print(rewrite("Do you ship to Canada?"))
-```
-
-It prints:
-
-```text
-How long do I have to return a tent? Do you ship to Canada?
-```
-
-Teacher note: Ask: "Which 1 to 3 lines would you change to fix it?" Then STOP. The learner writes the lines. If the fix is wrong, give this hint: "A clear question should come back unchanged." and ask: "Which questions in this chat really need the history?" If wrong again, show the model fix kindly and go on. Any fix that works is fine.
-
-Model fix. Replace:
-
-```python
-    return history[-1] + " " + question
-```
-
-With:
-
-```python
-    if not question.startswith("And "):
-        return question
-    return history[-1] + " " + question
-```
-
-Fixed output:
-
-```text
-Do you ship to Canada?
-```
-
-## Stage 5: Wrap
-
-Teacher note: Ask: "In one line: why leave a clear question unchanged?" Then STOP. A good answer: Mixing in old turns changes what is searched and can give a wrong answer. If it is wrong, give this hint: "Think about what the search would look for." and ask: "Would a tent question help find shipping to Canada?" If wrong again, give the answer kindly and go on.
+Teacher note: Ask: "In one line: why rewrite a follow-up question before searching?" Then STOP. A good answer: The follow-up does not make sense alone, so the search needs the full question. If it is wrong, give this hint: "What would a search for only those words find?" If wrong again, give the answer kindly and go on.
 Teacher note: After the learner's line, call next_stage with their words. Then give a one-sentence teaser for the next lesson, "Query Expansion". Its goal is: "Search with several rewordings of a question, or with an invented answer, to find more." Promise nothing beyond that.

@@ -1,0 +1,18 @@
+{
+ "code": [
+  {
+   "match": "What files do I have?",
+   "tool_calls": [
+    {
+     "name": "list_files",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "match": "app.py, notes.md",
+   "content": "You have app.py and notes.md."
+  }
+ ],
+ "break": []
+}

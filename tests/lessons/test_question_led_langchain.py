@@ -1,54 +1,71 @@
-# Runs the LangChain samples and compares them with the output pasted in each lesson. They need the packages the
-# lessons name, so the whole file is skipped without them:
-#   pip install "langchain[mcp]" langchain-text-splitters numpy deepagents
+# Runs every sample of the LangChain lessons against stand_in.py, a local stand-in for NVIDIA's API: the Problem
+# script and the Code script. The outputs must be
+# exactly what the lesson says. No key or network is used, so this does not show what a real model says.
+# The samples need the packages the lessons name:
+#   pip install "langchain[mcp]" langchain-openai langchain-text-splitters numpy deepagents
 import glob
 import importlib.util
+import json
 import os
 import re
-import subprocess
 import sys
-import tempfile
 import unittest
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import stand_in  # noqa: E402  (local stand-in for NVIDIA's API)
+
 ROOT = os.path.join(os.path.dirname(__file__), "..", "..", "courses", "langchain")
-NEEDED = ("langchain", "langchain_text_splitters", "numpy", "deepagents", "fastmcp")
+REPLIES = os.path.join(os.path.dirname(__file__), "replies", "langchain")
+STAGES = ["Problem", "Concept", "Code", "Wrap"]
+NEEDED = ("openai", "langchain", "langchain_openai", "langchain_text_splitters", "numpy", "deepagents", "fastmcp")
 MISSING = [m for m in NEEDED if importlib.util.find_spec(m) is None]
 
 
-def run(code):
-    """What the learner sees: the printed text, plus the error line if the sample crashes."""
-    env = {k: v for k, v in os.environ.items() if not k.endswith("API_KEY") and not k.startswith("LANGSMITH")}
-    with tempfile.TemporaryDirectory() as d:
-        path = os.path.join(d, "main.py")
-        with open(path, "w", encoding="utf8") as f:
-            f.write(code)
-        r = subprocess.run([sys.executable, path], cwd=d, capture_output=True, text=True, timeout=60, env=env)
-    out = r.stdout.rstrip()
-    if r.returncode:
-        errors = [line for line in r.stderr.splitlines() if "Error:" in line]
-        out = (out + "\n" + errors[-1]).strip()
-    return "\n".join(line.rstrip() for line in out.splitlines()) or "(nothing is printed)"
+
+def blocks(language, text):
+    return re.findall(rf"^```{language}\n(.*?)\n```$", text, re.M | re.S)
+
+
+def printed(code, replies):
+    """What the learner sees: the printed text, or the error line if the sample crashes."""
+    try:
+        return stand_in.run(code, replies)
+    except AssertionError as failure:
+        errors = [line for line in str(failure).splitlines() if re.match(r"[\w.]+Error:", line)]
+        if not errors or "no scripted reply" in str(failure):
+            raise
+        return errors[-1]
+
+
+def stripped(text):
+    return "\n".join(line.rstrip() for line in text.rstrip().splitlines())
 
 
 @unittest.skipIf(MISSING, f"not installed: {', '.join(MISSING)}")
 class LangChainSamples(unittest.TestCase):
+    def check(self, code, replies, expected, where):
+        with self.subTest(where):
+            self.assertEqual(stripped(printed(code, replies)), stripped(expected))
+
     def test_every_sample_prints_what_the_lesson_says(self):
         paths = sorted(glob.glob(os.path.join(ROOT, "lesson-*", "lesson.md")))
         self.assertEqual(len(paths), 23)
-        for path in paths:
+        for number, path in enumerate(paths, 1):
+            name = os.path.basename(os.path.dirname(path))
             with open(path, encoding="utf8") as f:
                 text = f.read().replace("\r\n", "\n")
-            stages = re.split(r"^(?=## (?:Problem|Concept|Code|Break|Wrap)$)", text, flags=re.M)[1:]
-            # Problem, Code and Break each hold a python sample followed by its output
-            for i in (0, 2, 3):
-                shown = stages[i].split("Answer (for the teacher):")[0]
-                pair = re.search(r"^```python\n(.*?)\n```\n.*?^```text\n(.*?)\n```$", shown, re.M | re.S)
-                where = f"{os.path.basename(os.path.dirname(path))} stage {i + 1}"
-                with self.subTest(where):
-                    if pair is None:  # the break reruns the Code sample
-                        self.assertIn("Run the same code again.", stages[i])
-                        continue
-                    self.assertEqual(run(pair.group(1)), pair.group(2))
+            if "\nFormat: overview\n" in text:
+                continue
+            with open(os.path.join(REPLIES, name + ".json"), encoding="utf8") as f:
+                replies = json.load(f)
+            parts = re.split(r"^## (Problem|Concept|Code|Wrap)$", text, flags=re.M)
+            self.assertEqual(parts[1::2], STAGES, name)
+            stage = dict(zip(parts[1::2], parts[2::2]))
+
+            self.check(blocks("python", stage["Problem"])[0], [], blocks("text", stage["Problem"])[0], name + " problem")
+            self.check(blocks("python", stage["Code"])[0], replies["code"], blocks("text", stage["Code"])[0],
+                       name + " code")
+
 
 
 if __name__ == "__main__":

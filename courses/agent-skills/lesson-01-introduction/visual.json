@@ -1,371 +1,120 @@
 {
- "t": "A skill in one picture",
- "sub": "A folder that teaches an agent your way of doing a job.",
- "min": 12,
- "learn": [
-  "What a skill is, in plain words",
-  "What the agent reads at the start",
-  "Why instructions stay out of the description"
- ],
+ "t": "Course overview",
+ "sub": "What you will study and what you will be able to do.",
+ "min": 3,
  "ml": [
-  "Skills seen",
-  "Loaded",
-  "Result"
+  "Start",
+  "Study",
+  "Goal"
  ],
  "N": {
-  "r": [
-   70,
+  "a": [
+   90,
    160,
    "q",
-   "Request",
-   "yel"
-  ],
-  "a": [
-   210,
-   160,
-   "m",
-   "Agent",
-   "blue"
-  ],
-  "c": [
-   350,
-   70,
-   "d",
-   "Catalog",
+   "Start",
    "pur"
   ],
-  "s": [
-   490,
-   70,
-   "g",
-   "Skill",
+  "b": [
+   300,
+   160,
+   "m",
+   "Study",
    "org"
   ],
-  "o": [
-   350,
-   250,
-   "a",
-   "Result",
-   "acc2"
+  "c": [
+   510,
+   160,
+   "trophy",
+   "Goal",
+   "yel"
   ]
  },
  "E": {
   "e1": [
-   "r",
-   "a"
+   "a",
+   "b"
   ],
   "e2": [
-   "a",
+   "b",
    "c"
-  ],
-  "e3": [
-   "c",
-   "s"
-  ],
-  "e4": [
-   "s",
-   "o"
   ]
  },
  "S": [
   {
-   "t": "A request arrives",
-   "p": "A team wants meeting notes summarised.",
+   "t": "About this course",
+   "p": "This course is about Agent Skills: small folders with a SKILL.md file that teach an agent how to do a particular job.",
    "on": [
-    "r",
     "a"
+   ],
+   "ed": [],
+   "pk": [
+    "a",
+    "a"
+   ],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "This course is about Agent Skills: small folders with a SKILL.md file that teach an agent how to do a particular job."
+  },
+  {
+   "t": "What you will study",
+   "p": "Write a skill",
+   "on": [
+    "b"
    ],
    "ed": [
     "e1"
    ],
    "pk": [
-    "r",
-    "a"
-   ],
-   "bub": [
     "a",
-    "Summarise this meeting",
-    ""
+    "b"
    ],
    "m": [
-    "None",
-    "None",
-    "None"
+    "-",
+    "-",
+    "-"
    ],
-   "src": "A team asks an AI agent to summarise its weekly meeting.",
-   "d": "A team writes meeting notes every week. They ask an AI agent to summarise each meeting.",
-   "dsrc": [
-    "A team asks an AI agent to summarise its weekly meeting."
-   ],
-   "deep": [
-    {
-     "h": "The problem: a smart agent that does not know your way",
-     "p": "A team asks an AI agent to summarise every weekly meeting. Monday's notes come back as a list. Tuesday's come back as a paragraph. On Wednesday the agent invents an owner for a task that nobody took. Three different results, one missing thing: nobody told the agent how this team works. The agent is not weak. It is simply working without your rules, so it fills every gap with a guess.",
-     "src": [
-      "The agent is not bad at its job."
-     ]
-    },
-    {
-     "h": "Why typing the rules every time does not work",
-     "li": [
-      "You will forget a rule on a busy day.",
-      "Two teammates will type two different versions of the same rule.",
-      "A long page of rules, pasted into every request, uses up the agent's working space before the real job even starts."
-     ]
-    },
-    {
-     "h": "What the invented owner teaches",
-     "p": "When an agent does not know a rule, it guesses. A single line such as 'Never name an owner unless the notes name one' removes the guess. This is why good instructions do not only say what to do. They also name the mistakes to avoid."
-    }
-   ]
+   "src": "Write a skill"
   },
   {
-   "t": "The agent sees a short list",
-   "p": "Only a name and a description for each skill.",
+   "t": "What you can do",
+   "p": "Write a SKILL.md that follows the rules",
    "on": [
-    "a",
     "c"
    ],
    "ed": [
     "e2"
    ],
    "pk": [
-    "a",
+    "b",
     "c"
    ],
-   "bub": [
-    "c",
-    "Names and descriptions",
-    "good"
-   ],
    "m": [
-    "Many",
-    "None",
-    "None"
+    "-",
+    "-",
+    "-"
    ],
-   "src": "The agent sees the name and description of every skill at the start.",
-   "d": "At the start, the agent sees only the name and description of every skill. It has not read the instructions yet.",
-   "dsrc": [
-    "The agent sees the name and description of every skill at the start."
-   ],
-   "deep": [
-    {
-     "h": "What the agent holds in mind at the start",
-     "li": [
-      "The name of each skill.",
-      "One short description of each skill.",
-      "Nothing else. The long instructions stay closed."
-     ],
-     "after": "Think of a filing cabinet. You read the labels on the folders, not every page inside them.",
-     "src": [
-      "The agent sees the name and description of every skill at the start."
-     ]
-    },
-    {
-     "h": "Why starting small matters",
-     "p": "An agent can only keep so much in view at one time. Every word that is loaded takes some of that room and some of the agent's attention. If ten skills each loaded a long page at the start, the agent would read ten long pages before it even looked at your question. Short labels let you keep many skills ready at almost no cost."
-    }
-   ]
-  },
-  {
-   "t": "A match: load the skill",
-   "p": "Now the full instructions arrive.",
-   "on": [
-    "c",
-    "s"
-   ],
-   "ed": [
-    "e3"
-   ],
-   "pk": [
-    "c",
-    "s"
-   ],
-   "bub": [
-    "s",
-    "Loaded",
-    "good"
-   ],
-   "m": [
-    "Many",
-    "One",
-    "None"
-   ],
-   "src": "the agent loads the full instructions and follows them",
-   "d": "When a request matches one skill, the agent loads its full instructions and follows them.",
-   "dsrc": [
-    "the agent loads the full instructions and follows them"
-   ],
-   "deep": [
-    {
-     "h": "How a match happens",
-     "li": [
-      "A request arrives.",
-      "The agent compares it with the short entries it already holds.",
-      "It picks the skill that fits, or no skill at all.",
-      "It loads the full instructions of that one skill.",
-      "It follows them to do the job."
-     ],
-     "ordered": true,
-     "src": [
-      "When a request matches one, the agent loads the full instructions and follows them."
-     ]
-    },
-    {
-     "h": "A skill can hold more than text",
-     "p": "Next to the main file, a skill can hold extra files and small programs. The agent uses them only when the instructions say so. A long style guide, a template, or a program that adds up numbers can all live in the same folder."
-    }
-   ]
-  },
-  {
-   "t": "It follows your steps",
-   "p": "A note for a new coworker.",
-   "on": [
-    "s",
-    "o"
-   ],
-   "ed": [
-    "e4"
-   ],
-   "pk": [
-    "s",
-    "o"
-   ],
-   "bub": [
-    "o",
-    "Your format",
-    "good"
-   ],
-   "m": [
-    "Many",
-    "One",
-    "Done"
-   ],
-   "src": "the steps, the format and the mistakes to avoid",
-   "d": "A skill is a note for a new coworker, written so a machine can find it and follow it.",
-   "dsrc": [
-    "the steps, the format and the mistakes to avoid"
-   ],
-   "deep": [
-    {
-     "h": "Write it like a note to a new coworker",
-     "p": "A new coworker is smart, but does not know your habits. What would you tell them on the first day? Write exactly that.",
-     "li": [
-      "What the job is.",
-      "The steps, in order.",
-      "The format you like.",
-      "The mistakes to avoid."
-     ]
-    },
-    {
-     "h": "A skill is not a tool",
-     "li": [
-      "A tool does something in the world, such as sending an email. It is an action.",
-      "A skill is knowledge and a way of working. Its main job is to teach.",
-      "A skill can use tools, and it can include small scripts. It is still not a tool."
-     ]
-    },
-    {
-     "h": "When not to make a skill",
-     "p": "If you will use the instructions only once, just type them. A skill takes effort to write, name and keep. It pays back only when the same job comes back again and again."
-    }
-   ]
-  },
-  {
-   "t": "The same way every time",
-   "p": "That is the point.",
-   "on": [
-    "o"
-   ],
-   "ed": [],
-   "pk": [
-    "o",
-    "o"
-   ],
-   "bub": [
-    "o",
-    "Same shape each time",
-    "good"
-   ],
-   "m": [
-    "Many",
-    "One",
-    "Done"
-   ],
-   "src": "The team writes one page",
-   "d": "The team writes one page of steps, a format and mistakes to avoid. Now the agent does the job the same way every time.",
-   "dsrc": [
-    "The team writes one page"
-   ],
-   "deep": [
-    {
-     "h": "Why it works",
-     "li": [
-      "The agent starts small: only a name and a short description for each skill.",
-      "It loads detail only when it needs it.",
-      "You write it once and use it many times.",
-      "The format is simple text, so it is easy to read, share and fix."
-     ]
-    },
-    {
-     "h": "A file you can share, fix and keep",
-     "p": "Because a skill is plain text in a folder, you can read it, improve it after a mistake, and give a copy to a teammate. One fix helps every later run. Your way of working stops living in one person's head."
-    }
-   ]
+   "src": "Write a SKILL.md that follows the rules"
   }
  ],
  "Q": [
   {
-   "q": "What does the agent see of every skill at the start?",
+   "q": "What does this introduction cover?",
    "o": [
-    "The whole file",
-    "Only the name and description",
-    "Nothing"
-   ],
-   "ok": 1,
-   "why": "The agent sees the name and description of every skill at the start."
-  },
-  {
-   "q": "Where do the long instructions belong?",
-   "o": [
-    "In the body",
-    "In the description",
-    "In the name"
+    "What you will study and be able to do",
+    "A full coding exercise",
+    "A final exam"
    ],
    "ok": 0,
-   "why": "The name and description are read for every request, so they stay small."
-  },
-  {
-   "q": "When does the agent load the full instructions?",
-   "o": [
-    "When a request matches the skill",
-    "At every start",
-    "Never"
-   ],
-   "ok": 0,
-   "why": "The body waits until a request matches."
+   "why": "It is a map of the course. Teaching starts in the next lesson."
   }
  ],
- "terms": [
-  {
-   "w": "Skill",
-   "d": "A folder with one required file, SKILL.md. It holds your instructions for one job, so an agent can find it and follow it.",
-   "src": "A skill is a folder with one required file, SKILL.md."
-  },
-  {
-   "w": "SKILL.md",
-   "d": "The one required file in a skill. It has a short name and description at the top, and your instructions below.",
-   "src": "The file has a short name and description at the top, and your instructions below."
-  },
-  {
-   "w": "Name and description",
-   "d": "The only part of a skill the agent reads at the start. Everything else is loaded later, when a request matches.",
-   "src": "The agent sees the name and description of every skill at the start."
-  },
-  {
-   "w": "Agent",
-   "d": "An AI that does a job for you, and that can load a skill when a request matches it.",
-   "src": "A team asks an AI agent to summarise its weekly meeting."
-  }
+ "learn": [
+  "What the course is about",
+  "What you will study",
+  "What you will be able to do"
  ]
 }

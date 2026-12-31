@@ -1,78 +1,31 @@
 # Lesson 1: Introduction
 
-Goal: Know what Code Mode is, by comparing it with normal tool calling.
+Goal: Know what you will study in this course and what you will be able to do at the end.
 
-Format: question-led
+Format: overview
 
-## Problem
-Teacher note: Tell the story briefly. Show no solution. Question: "What would you do instead of reading every page?" Hint: what would you write if this were a spreadsheet or a file? Answer: any guess is fine; link to it next.
+## Overview
+Teacher note: Show this overview only. Do not teach any concept, show code or ask a test question. End by asking whether they are ready to start, then STOP.
 
-A shop agent is asked: "How much money is in cancelled orders?" It asks for page 1 of the orders, then page 2, and so on to page 6. Every order on every page stays in the conversation, and the model must read it all again.
+This course is about Code Mode: the model writes a small program that calls its tools, in place of calling them one by one.
 
-What would you do instead?
+### Who it is for
+Developers who know basic Python and have some idea of how AI agents use tools.
 
-## Concept
-Teacher note: Link to their guess. Question: "In Code Mode, what goes back to the model? A) every page the program read B) only what the program prints C) the whole program memory D) nothing at all". Hint: the program can read much more than it shows. Second question if wrong: "Who does the looping in Code Mode? A) the model in its head B) the person C) the program D) the tool" (C). Answer: B.
+### What you need
+Python 3, a computer with a terminal, and a free NVIDIA API key. The next lesson shows the setup.
 
-In **normal tool calling**, the model asks for one tool at a time and every result comes back to it.
+### What you will study
+1. **Why and what:** The Cost of One-by-One Tool Calls, Write Code, Not Calls
+2. **Run it safely:** A Safe Room for Code, Approvals and Attacks
+3. **Make it work well:** Tools as a Typed API, Find Tools and Trim Results
+4. **Decide:** Measure It and Know When to Skip It
 
-In **Code Mode**, the tools are functions, and the model writes a short program that calls them. The program runs in a safe place called a **sandbox**. Only what it prints goes back to the model.
+### What you will be able to do
+- Compare normal tool calling with Code Mode
+- Run model-written code with limits
+- Give the model a clear typed set of tools
+- Choose the right mode for a task
 
-## Code
-Teacher note: Show the code, not the output. Question: "What will the two lines show?" Then let them run it in a file they create themselves and say what they saw. Call next_stage only after they report the run. Hint: what does each way hand to the model? Answer: 120 orders, then the number 720.
-
-Compare both ways on 120 pretend orders. The program is written here by hand to stand for what a model would write.
-
-```python
-orders = [{"status": "cancelled" if i % 5 == 0 else "delivered", "total": 30}
-          for i in range(120)]
-
-def list_orders(page):
-    return orders[(page - 1) * 20 : page * 20]
-
-conversation = []
-for page in range(1, 7):
-    conversation += list_orders(page)
-print("normal: orders the model reads:", len(conversation))
-
-total = sum(o["total"] for p in range(1, 7) for o in list_orders(p)
-            if o["status"] == "cancelled")
-print("code mode: the model reads one number:", total)
-```
-
-Expected output:
-
-```text
-normal: orders the model reads: 120
-code mode: the model reads one number: 720
-```
-
-## Break
-Teacher note: The learner writes the line; you do not. Question: "Which line will you change so the model reads one line?" Hint: the model needs the total, not the orders. Answer: return [sum(o["total"] for o in found if o["status"] == "cancelled")].
-
-Code Mode only helps if the program is careful. A careless program hands every order back, and you have the same problem again. Add this below your code and run it:
-
-```python
-def program():
-    found = [o for p in range(1, 7) for o in list_orders(p)]
-    return found  # the model reads every item returned here
-
-print("lines the model reads:", len(program()))
-```
-
-Expected output:
-
-```text
-lines the model reads: 120
-```
-
-Fix it by rewriting 1 to 3 lines so the program hands back only the total, and the number is 1.
-
-## Wrap
-Teacher note: Question: "In one line: why can Code Mode be cheaper than normal tool calling?" Hint: where did the 120 orders stay? Answer: the big results stay in the program, and the model reads only the short output.
-
-Same data, same question. The difference is where the work happens.
-
-In one line, why can Code Mode be cheaper?
-
-Next, in "The Cost of One-by-One Tool Calls": why the 10th call costs more than the 1st.
+### How each lesson works
+You see a problem, learn the idea, work with a short code sample and explain the reason in your own words.

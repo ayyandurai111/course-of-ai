@@ -56,10 +56,6 @@
     "e3": [
       "b",
       "f"
-    ],
-    "e4": [
-      "f",
-      "p"
     ]
   },
   "S": [
@@ -190,13 +186,6 @@
       ],
       "deep": [
         {
-          "h": "Send it back",
-          "p": "Return the answer with the exact problem as a new message, and the loop runs again.",
-          "src": [
-            "the problems are sent back as a new message, and the loop runs again"
-          ]
-        },
-        {
           "h": "Trace",
           "p": "Each failed check is also written to the trace."
         }
@@ -245,51 +234,6 @@
             "Set it to zero: nothing is sent back. Compare the answers.",
             "Set it to five and ask something unanswerable. Count model calls, since more fixes cost tokens."
           ]
-        }
-      ]
-    },
-    {
-      "t": "Hand over honestly",
-      "p": "After the fixes the answer goes out as it is.",
-      "on": [
-        "f",
-        "p"
-      ],
-      "ed": [
-        "e4"
-      ],
-      "pk": [
-        "f",
-        "p"
-      ],
-      "bub": [
-        "p",
-        "No such file exists",
-        "good"
-      ],
-      "m": [
-        "Fixed",
-        "Passed",
-        "Spent"
-      ],
-      "src": "After two fixes the answer is handed over as it is, so the agent cannot loop forever",
-      "d": "If there are problems and the fix limit is not used up, the problems are sent back and the loop runs again. After two fixes the answer is handed over as it is, so the agent cannot loop forever.",
-      "dsrc": [
-        "the problems are sent back as a new message, and the loop runs again",
-        "After two fixes the answer is handed over as it is, so the agent cannot loop forever."
-      ],
-      "deep": [
-        {
-          "h": "What happens at the limit",
-          "p": "After the allowed fixes, the answer is handed over even if the check still fails. The loop always ends.",
-          "src": [
-            "so the agent cannot loop forever"
-          ]
-        },
-        {
-          "h": "Where the check runs",
-          "p": "Put the check on the last step of the loop: when the lead agent produces its final answer, send it through the verifier before the user sees it. If helpers did part of the work, their reports are part of the evidence, so the verifier needs to see what they read too. Keep the check in one small module beside the loop, since only the loop uses it.",
-          "code": "answer = lead.final_answer()\nproblems = verify.check(answer, trace)\nif problems:\n    answer = lead.retry(f\"These files were never opened: {problems}. Check again.\")"
         }
       ]
     },

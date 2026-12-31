@@ -1,0 +1,15 @@
+{
+ "code": [
+  {
+   "tool_calls": [
+    {
+     "name": "refund_order",
+     "arguments": {
+      "order_id": 5000
+     }
+    }
+   ]
+  }
+ ],
+ "break": []
+}

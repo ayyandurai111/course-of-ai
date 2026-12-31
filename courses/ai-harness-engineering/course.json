@@ -1,6 +1,6 @@
 {
   "title": "AI Harness Engineering",
-  "description": "Learn how AI agents work by doing the thinking yourself. Each short lesson starts with a problem: you guess, pick the idea, run a small Python sample with no API key, fix what breaks in 1 to 3 lines and say why. The loop, tools, MCP, context, prompts, memory, helper agents, safety, testing, skills, hooks, self-checking, streaming and production.",
+  "description": "Learn how AI agents work by doing the thinking yourself. Each short lesson starts with a problem: you guess, pick the idea, run real Python code on NVIDIA's free API, and say why. The loop, tools, MCP, context, prompts, memory, helper agents, safety, testing, skills, hooks, self-checking, streaming and production.",
   "category": "developer",
   "published": true,
   "sort": 1,

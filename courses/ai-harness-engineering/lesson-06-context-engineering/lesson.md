@@ -2,14 +2,14 @@
 
 Goal: Control what the model sees on each call, so a long run stays fast, cheap and accurate.
 
-Teacher note (flow: five stages): The learner does the thinking; aim for about 12 minutes. One stage per message and ONE question, then STOP. Never show a solution before the learner has felt the problem. Wrong answer: one hint and a different question; wrong again: give the answer kindly. 'Just tell me': tell them. The learner writes every fix; never create or edit their files.
+Teacher note (flow: five stages): The learner does the thinking; aim for about 12 minutes. One stage per message and ONE question, then STOP. The first guess is optional ('not sure' is fine). After that, teach before you ask. Stuck or 'I don't know': explain, then ask something smaller; after one retry give the answer and why. 'Just tell me': tell them. Never create or edit their files.
 
 ## Problem
 
 A developer builds a code helper. In her tests it takes five steps, and it is great. In real use it takes forty steps. Around step thirty it starts asking for the same file again and again, and it seems to forget what the user asked at the start.
 
-Teacher note (question): Why do you think it got worse, and what would you do?
-Teacher note (hint): The loop sends the whole conversation again at every step. What is piling up?
+Teacher note (question): A very long run makes the agent forget the goal. What do you guess is the reason? A) Too much old text piles up B) The model got tired C) Not sure
+Teacher note (hint): Do not hint or retry. Any choice, or 'not sure', is fine: go on to the idea.
 Teacher note (answer): Old tool results are burying the important things; remove or shorten them.
 
 ## Concept
@@ -37,82 +37,58 @@ Teacher note (answer): C. Cut old tool results; keep the goal, the system prompt
 
 ## Code
 
-`clear_old_results` keeps only the two newest tool results.
+Four long reports go to a real model, once in full and once after old reports are removed. The refund is in the newest one.
+
+Setup is the same as in "What Is a Harness?": `pip install openai` and your key in `NVIDIA_API_KEY`.
 
 ```python
-messages = [{"role": "user", "content": "Which file is longest?"}]
-for name in ["a.py", "b.py", "c.py", "d.py"]:
-    messages.append({"role": "tool", "content": name + " " + "x" * 500})
+import os
+from openai import OpenAI
+
+client = OpenAI(base_url="https://integrate.api.nvidia.com/v1",
+                api_key=os.environ["NVIDIA_API_KEY"])
+MODEL = os.environ.get("NVIDIA_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b")
+
+def ask(messages, **extra):
+    reply = client.chat.completions.create(
+        model=MODEL, messages=messages, max_tokens=1000,
+        extra_body={"chat_template_kwargs": {"enable_thinking": False}}, **extra)
+    return reply.choices[0].message
+
+messages = [{"role": "system", "content": "Answer in one short line."},
+            {"role": "user", "content": "Which report mentions a refund?"}]
+for n in range(1, 5):
+    text = "refund for order 7" if n == 4 else "nothing special"
+    messages.append({"role": "user", "content": f"report {n}: {text}. " + "filler " * 300})
 
 def size(ms):
     return sum(len(m["content"]) for m in ms)
 
-def clear_old_results(ms, keep=2):
-    results = [m for m in ms if m["role"] == "tool"]
-    for m in results[:-keep]:
-        m["content"] = "[old result removed]"
+def clear_old(ms, keep=2):
+    for m in [m for m in ms if m["content"].startswith("report")][:-keep]:
+        m["content"] = "[old report removed]"
 
-print("before:", size(messages))
-clear_old_results(messages)
-print("after:", size(messages))
+for label in ["before", "after"]:
+    print(label, size(messages), "chars ->", ask(messages).content)
+    clear_old(messages)
 ```
 
-Teacher note (expected output): show this only AFTER the learner predicted and ran it.
+How to read it:
+
+- The loop adds four long reports to `messages`; only the last one mentions a refund.
+- `size` counts the characters in all messages.
+- `clear_old` replaces the text of all but the newest two reports.
+- The question is asked before and after clearing.
+
+Teacher note (expected output): show this only AFTER the learner predicted and ran it. This is one example run: a real model words things differently and may choose differently, so compare the shape, not the words. If it differs, ask why.
 ```text
-before: 2042
-after: 1072
+before 8567 chars -> Report 4.
+after 4353 chars -> Report 4.
 ```
 
-Teacher note (question): Roughly how big is the second number compared with the first: about the same, about half, or almost nothing?
-Teacher note (hint): How many of the four big results survive?
-Teacher note (answer): About half: two of the four results are kept.
-
-## Break
-
-Second problem: a different trimming function makes things much smaller, but the agent then has no idea what it was asked to do.
-
-```python
-messages = [{"role": "user", "content": "Find the longest file"},
-            {"role": "tool", "content": "a.py: 6 lines"},
-            {"role": "tool", "content": "b.py: 44 lines"},
-            {"role": "tool", "content": "c.py: 18 lines"}]
-
-def trim(ms, keep=2):
-    for m in ms[:-keep]:
-        m["content"] = "[removed]"
-
-trim(messages)
-for m in messages:
-    print(m["role"], "-", m["content"])
-```
-
-Output of the broken code:
-
-```text
-user - [removed]
-tool - [removed]
-tool - b.py: 44 lines
-tool - c.py: 18 lines
-```
-
-Teacher note (question): Change 1 to 3 lines so only old tool results are removed, never the goal.
-Teacher note (hint): Each message says what kind it is.
-Teacher note (answer): Only replace the content when the role is "tool".
-
-Teacher note (fix): private. The learner writes it; one way that works:
-```fix
--        m["content"] = "[removed]"
-+        if m["role"] == "tool":
-+            m["content"] = "[removed]"
-```
-
-Teacher note (output after the fix):
-```text
-user - Find the longest file
-tool - [removed]
-tool - b.py: 44 lines
-tool - c.py: 18 lines
-```
+Teacher note (question): Will the second size be about the same, about half, or almost nothing? Can the model still answer?
+Teacher note (hint): `clear_old` keeps two reports.
+Teacher note (answer): About half, and yes: the refund is in a kept report.
 
 ## Wrap
 

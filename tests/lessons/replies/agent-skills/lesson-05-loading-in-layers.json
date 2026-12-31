@@ -1,0 +1,28 @@
+{
+ "code": [
+  {
+   "tool_calls": [
+    {
+     "name": "load_skill",
+     "arguments": {
+      "name": "expense-report"
+     }
+    }
+   ]
+  },
+  {
+   "tool_calls": [
+    {
+     "name": "run_script",
+     "arguments": {
+      "path": "scripts/total.py"
+     }
+    }
+   ]
+  },
+  {
+   "content": "The total is 473.50."
+  }
+ ],
+ "break": []
+}

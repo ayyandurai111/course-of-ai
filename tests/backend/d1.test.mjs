@@ -914,8 +914,8 @@ describe("the whole stack on SQLite: sign-in check, account API, MCP, admin", ()
     const age = () =>
       sql.exec("UPDATE lesson_state SET phase_at = '2000-01-01T00:00:00.000Z'");
     await tool("t-alice", "open_lesson", at);
-    for (let stage = 1; stage <= 6; stage++) {
-      // lesson 1 has five stages; the sixth call moves lesson 2 to its stage 2
+    for (let stage = 1; stage <= 2; stage++) {
+      // lesson 1 is a one-step overview; the second call moves lesson 2 to its stage 2
       age();
       await tool("t-alice", "next_stage", {
         ...at,
@@ -924,14 +924,14 @@ describe("the whole stack on SQLite: sign-in check, account API, MCP, admin", ()
     }
     assert.match(
       await tool("t-alice", "roadmap", at),
-      /stopped at stage 2 of 5/,
+      /stopped at stage 2 of 4/,
     );
     const status = (await account("t-alice", "status")).body.courses.find(
       (c) => c.id === COURSE,
     );
     assert.deepEqual(
       [status.enrolled, status.doneCount, status.nextLesson, status.resume],
-      [true, 1, 2, { lesson: 2, step: 2, total: 5 }],
+      [true, 1, 2, { lesson: 2, step: 2, total: 4 }],
     );
     assert.equal(
       one("SELECT COUNT(*) n FROM lesson_state WHERE user_id = ?", alice.id).n,

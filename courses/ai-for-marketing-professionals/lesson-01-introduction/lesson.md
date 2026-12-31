@@ -12,12 +12,12 @@ Dev (made up) is a marketing executive. Every week he writes launch posts and em
 
 - **Who it is for.** Marketers who do not write code. You need no technical skill.
 - **What you will do.** You will take one campaign from research to a results report: audience, message, brief, content, visuals, launch plan and weekly learning. Every claim gets checked.
+- **Course path.** The lessons start with a project and research, then personas, messaging, a brief and brand voice, then content, images and design, a launch calendar, results reading, a test and a weekly brief.
 - **How a lesson runs.** Each lesson has three steps: the idea, a demo with your turn, and a check of your work. You do the work and the AI teacher gives feedback.
 - **Your work kit.** Each lesson ends with something to keep. By the end you hold prompts and checklists that you use at work.
 
 **More detail**
 
-- **Course path.** The lessons start with a project and research, then personas, messaging, a brief and brand voice, then content, images and design, a launch calendar, results reading, a test and a weekly brief.
 - **Three steps.** Step 1 is the idea. Step 2 is a demo of a weak and a strong prompt, then your turn. Step 3 checks your work against a short checklist.
 - **One question first.** Before each practice the AI teacher asks you one question about the idea. If you pick a wrong answer, you get a hint first.
 - **Feedback.** After you paste your work, the AI teacher names one strength, one fix and one retry. Then it asks a few check questions.

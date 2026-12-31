@@ -1,6 +1,6 @@
 {
   "title": "Code Mode: Agents That Write Code",
-  "description": "Compare normal tool calling with Code Mode, where the model writes a small program to call its tools. In short question-led lessons you predict, run and fix: the cost, the sandbox, typed tools, approvals and measuring.",
+  "description": "Compare normal tool calling with Code Mode, where the model writes a small program to call its tools. In short question-led lessons you predict and run: the cost, the sandbox, typed tools, approvals and measuring.",
   "category": "developer",
   "published": false,
   "sort": 4

@@ -1,0 +1,31 @@
+{
+ "code": [
+  {
+   "match": "Tent return",
+   "tool_calls": [
+    {
+     "name": "search_docs",
+     "arguments": {
+      "query": "tent return"
+     }
+    }
+   ]
+  },
+  {
+   "match": "returns.md",
+   "tool_calls": [
+    {
+     "name": "search_docs",
+     "arguments": {
+      "query": "shipping price"
+     }
+    }
+   ]
+  },
+  {
+   "match": "shipping.md",
+   "content": "60 days (returns.md), $12 (shipping.md)."
+  }
+ ],
+ "break": []
+}

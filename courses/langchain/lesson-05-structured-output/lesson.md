@@ -4,17 +4,16 @@ Goal: make the model and the agent return typed data (a Pydantic object) that yo
 
 Format: question-led
 
-Teacher note: About 12 minutes. One question per message, then stop. The learner writes the code; never create or edit their files. Never show a solution before the learner has felt the problem. Wrong answer: one hint and a different question; wrong again: give the answer kindly. If they say "just tell me", tell them. Setup, if needed: `pip install langchain`. No API key is needed: a fake chat model stands in for a real one and its replies are scripted.
+Teacher note: About 12 minutes. One question per message, then stop. The learner writes the code; never create or edit their files. The first guess is optional ('not sure' is fine). After that, teach before you ask. Stuck or 'I don't know': explain, then ask something smaller; after one retry give the answer and why. If they say "just tell me", tell them. Setup: the free NVIDIA key and packages from the Introduction lesson (`pip install langchain langchain-openai`, `NVIDIA_API_KEY` set). Never ask for the key.
 
 ## Problem
 Teacher note: PROBLEM. Tell the story, show the plain Python, ask them to guess what you ask below. Do not name the solution.
 
-An agent answers: "I think it is probably inventory.py, which has around 40 lines, but I am not completely sure." A person understands this. A program does not. The developer cuts the file name out of the sentence with a pattern, and the next day the model words it differently.
+An agent answers: "I think it is probably inventory.py, which has around 40 lines, but I am not completely sure." A person understands this. A program does not. The developer cuts the file name out of the sentence by its position, and the next day the model words it differently.
 
 ```python
 answer = "I think it is probably inventory.py, around 40 lines."
-words = answer.split()
-print(words[5])
+print(answer.split()[5])
 
 answer = "Probably the longest one is inventory.py."
 print(answer.split()[5])
@@ -27,12 +26,17 @@ inventory.py,
 inventory.py.
 ```
 
-**Your guess:** How would you make the answer easy for a program to read?
+**Your guess:** How could the program get the file name every time? A) Write a smarter rule for cutting up sentences B) Ask for the answer as a filled-in form with named fields C) Not sure
 
 ## Concept
-Teacher note: Ask this one question after linking the concept to their guess. CONCEPT first, briefly. Question: "After you call agent.invoke(...) with a response_format, where do you find the structured object?" Options: A) In result["structured_response"], next to the normal messages. B) In result["messages"][-1].content, written as plain text. C) In result["output"], which every agent always has. D) In a file called structured.json in the project folder. Right: A. Hint: the agent still keeps its messages; the object is stored next to them.
+Teacher note: CONCEPT first: teach the text below, link it to their guess, then ask one question. Question: "After you call agent.invoke(...) with a response_format, where do you find the structured object?" Options: A) In result["structured_response"], next to the normal messages. B) In result["messages"][-1].content, written as plain text. C) In a file called structured.json in the project folder. Right: A. Hint: the agent still keeps its messages; the object is stored next to them.
 
-You describe the shape you want with a Pydantic class, a class with typed fields. LangChain makes the model fill that shape, on a model with `with_structured_output` or on an agent with `response_format`.
+You describe the shape you want with a **Pydantic** class, a class with typed fields. LangChain makes the model fill that shape: on a model with `with_structured_output`, or on an agent with `response_format`.
+
+    class Answer(BaseModel):
+        file: str
+
+With `response_format`, the agent keeps its messages as usual and puts the finished object next to them, in `result["structured_response"]`.
 
 ### More detail (only if the learner asks)
 
@@ -85,90 +89,49 @@ A model can fail to produce the object. Then `result["structured_response"]` may
 A program should also check the facts it can check, for example that every file the answer names really exists. Pydantic only checks the shape.
 
 ## Code
-Teacher note: Show the code. Ask: "What will the two printed lines show?" Stop. Then they run it.
+Teacher note: Show the code. Ask: "What type will `answer` be, and can you write `answer.file`?" Stop. Then they run it.
 
 ```python
-from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
-from langchain.messages import AIMessage
+import os
 from typing import Literal
 from pydantic import BaseModel
+from langchain_openai import ChatOpenAI
 from langchain.agents import create_agent
 from langchain.agents.structured_output import ToolStrategy
-
-class FakeModel(GenericFakeChatModel):      # stand-in model: no API key
-    def bind_tools(self, tools, **kwargs):  # its replies are scripted below
-        return self
 
 class Answer(BaseModel):
     file: str
     confidence: Literal["high", "medium", "low"]
 
-model = FakeModel(messages=iter([AIMessage("", tool_calls=[
-    {"name": "Answer", "args": {"file": "inventory.py", "confidence": "medium"}, "id": "1"}])]))
+model = ChatOpenAI(
+    base_url="https://integrate.api.nvidia.com/v1",
+    api_key=os.environ["NVIDIA_API_KEY"],
+    model=os.environ.get("NVIDIA_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b"),
+    extra_body={"chat_template_kwargs": {"enable_thinking": False}},
+    temperature=0)
+
 agent = create_agent(model, tools=[], response_format=ToolStrategy(Answer))
-result = agent.invoke({"messages": [{"role": "user", "content": "Longest file?"}]})
+text = "inventory.py has 40 lines and app.py has 12. Which is longest, and how sure are you?"
+result = agent.invoke({"messages": [{"role": "user", "content": text}]})
 
 answer = result["structured_response"]
 print(type(answer).__name__)
 print(answer.file, answer.confidence)
 ```
 
-Expected:
+How to read it:
+
+- `Answer` is the shape: two fields, and `confidence` allows only three words.
+- `ToolStrategy(Answer)` asks the model to deliver the answer as a tool call that has these fields.
+- LangChain checks the data against the class and builds the object.
+- The last lines read it like any Python object.
+
+One example run (the values may differ):
 
 ```text
 Answer
-inventory.py medium
-```
-
-## Break
-Teacher note: The learner writes 1 to 3 lines that fix it. Hint if stuck: look at the class, not at the agent. Do not show the answer below until they have tried twice.
-
-A contact has a name and sometimes an email. Here the email is required, and the text has none. The model is told about the error, tries again and makes one up.
-
-```python
-from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
-from langchain.messages import AIMessage
-from pydantic import BaseModel
-from langchain.agents import create_agent
-from langchain.agents.structured_output import ToolStrategy
-
-class FakeModel(GenericFakeChatModel):      # stand-in model: no API key
-    def bind_tools(self, tools, **kwargs):  # its replies are scripted below
-        return self
-
-class Contact(BaseModel):
-    name: str
-    email: str
-
-def call(args, id):
-    return AIMessage("", tool_calls=[{"name": "Contact", "args": args, "id": id}])
-
-model = FakeModel(messages=iter([
-    call({"name": "Asha Rao"}, "1"),                                     # honest
-    call({"name": "Asha Rao", "email": "asha@example.com"}, "2"),        # invented on retry
-]))
-agent = create_agent(model, tools=[], response_format=ToolStrategy(Contact))
-result = agent.invoke({"messages": [{"role": "user", "content": "The designer is Asha Rao."}]})
-print(result["structured_response"])
-```
-
-It prints:
-
-```text
-name='Asha Rao' email='asha@example.com'
-```
-
-Answer (for the teacher):
-
-```python
-email: str | None = None
-```
-
-With the fix it prints:
-
-```text
-name='Asha Rao' email=None
+inventory.py high
 ```
 
 ## Wrap
-Teacher note: Ask: "Why should a fact that is sometimes missing be optional?" One line from them. Then this teaser: "The next lesson makes the agent remember a conversation."
+Teacher note: Ask: "Why ask the model for data with fixed fields instead of free text?" One line from them. Then this teaser: "The next lesson makes the agent remember a conversation."

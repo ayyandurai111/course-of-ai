@@ -4,7 +4,7 @@ Goal: Survive "slow down" errors, and find out where the time goes.
 
 Format: question-led
 
-Teacher note (how to teach): Teach one stage at a time and ask one question per message. The learner guesses before any solution, runs the code and writes the fix. Never create or edit their files. Keep it short and friendly. Praise only real things. Never invent numbers or claims.
+Teacher note (how to teach): Teach one stage at a time and ask one question per message. The first guess is optional; after that teach before you ask, and on 'I don't know' explain instead of asking again. The learner runs the code. Never create or edit their files. Keep it short and friendly. Praise only real things. Never invent numbers or claims.
 
 ## Stage 1: Problem
 
@@ -15,14 +15,15 @@ A developer runs many test questions in a loop.
 
 The app crashes instead of answering.
 
-Teacher note: Ask: "Why do you think it crashed?" Then STOP. A good answer: 429 means too many requests, and the app did not wait and try again. If it is wrong, give this hint: "What might the server be saying with that number?" and ask: "Is this a mistake in the question, or in the speed?" If wrong again, give the answer kindly and go on. Do not give the solution in this stage.
+Teacher note: Ask, as an optional guess from everyday sense: "Why might the app crash?" A) It sent requests faster than the service allows  B) The questions are wrong  C) Not sure. Then STOP. Any reply is fine. No hint and no retry: go on to the concept. Do not give the solution in this stage.
 
 ## Stage 2: Concept
 
 Retry with growing waits: 1 second, then 2, 4, 8, plus a small random extra (jitter) so many clients do not retry together. Stop after a few tries with a clear message.
 
-Teacher note: Start by linking this to the learner's guess, in one sentence. Explain briefly. Then ask one multiple-choice question: "Why add jitter?" A) To make answers longer  B) So many clients do not all retry at the same moment  C) To skip the wait  D) To hide the error
-Teacher note: The answer is B: So many clients do not all retry at the same moment. Then STOP. If the pick is wrong, give this hint: "Think of many apps failing at once." and ask: "If everyone waits exactly the same time, what happens next?" If wrong again, give the answer kindly and go on.
+For example, HTTP 429 means "slow down": wait 1 second, then 2, then 4, each with a small random extra.
+
+Teacher note: Teach the text above first. Then ask: "Why add jitter?" A) To make answers longer  B) So many clients do not all retry at the same moment  C) To skip the wait. Then STOP. The answer is B. If wrong, give this hint: "Think of many apps failing at once." If wrong again, give the answer kindly and go on.
 
 ### More, only if the learner asks
 
@@ -44,76 +45,58 @@ Cache more. Send fewer chunks. Use a smaller model. Skip reranking or expansion 
 
 ## Stage 3: Code
 
-Show this program in the chat. The learner reads it first.
+Run this with the same setup as lesson 1: `openai` installed and `NVIDIA_API_KEY` set.
 
 ```python
-replies = [429, 429, 200]
-wait = 1
+import os
+from openai import OpenAI
 
-for status in replies:
-    if status == 200:
-        print("answer received")
-        break
-    print("got", status, "- wait", wait, "s")
-    wait *= 2
+client = OpenAI(base_url="https://integrate.api.nvidia.com/v1",
+                api_key=os.environ["NVIDIA_API_KEY"])
+
+MODEL = os.environ.get("NVIDIA_MODEL", "mistralai/mistral-large-4-1t-a52b")
+
+def ask(prompt):
+    reply = client.chat.completions.create(
+        model=MODEL, messages=[{"role": "user", "content": prompt}])
+    return reply.choices[0].message.content
+
+import random
+import time
+from openai import RateLimitError
+
+def ask_with_retry(prompt, tries=4):
+    for attempt in range(tries):
+        try:
+            return ask(prompt)
+        except RateLimitError:
+            wait = 2 ** attempt + random.random()
+            print("slow down: waiting", round(wait), "s")
+            time.sleep(wait)
+    return "The service is busy. Please try again later."
+
+start = time.perf_counter()
+print("ANSWER:", ask_with_retry("Say hello in one word."))
+print("took under a minute:", time.perf_counter() - start < 60)
 ```
 
-Teacher note: Ask: "What do you think it prints?" Then STOP. After the guess, ask them to run it and tell you what they see. Why it prints that: Two failures with waits of 1 and 2 seconds, then success. The toy prints the wait and does not sleep. If the guess is wrong, give this hint: "wait is doubled after each failure." and ask: "What is the value of wait at the second failure?" If wrong again, explain kindly and let them run it.
+How to read it:
 
-Expected output:
+- Only the rate limit error is retried.
+- The wait doubles each time, with jitter.
+- After a few tries the user gets a clear message.
+- The timer shows how to measure a step.
+
+Teacher note: Show the program and "How to read it". Ask: "Is a wrong API key (401) retried by this code?" Then STOP. The answer: No: only `RateLimitError` is caught. The `openai` client also has its own built-in retries for some errors. If wrong, give this hint: "Which error does `except` name?" If wrong again, explain kindly. Then ask them to run it. Real wording and numbers will differ.
+
+Example output (illustrative; yours will differ):
 
 ```text
-got 429 - wait 1 s
-got 429 - wait 2 s
-answer received
+ANSWER: Hello.
+took under a minute: True
 ```
 
-## Stage 4: Break
+## Stage 4: Wrap
 
-The API key is wrong (401), and the app keeps trying anyway.
-
-```python
-def call(status):
-    for wait in [1, 2, 4, 8]:
-        print("got", status, "- retry in", wait, "s")
-    print("gave up")
-
-call(401)
-```
-
-It prints:
-
-```text
-got 401 - retry in 1 s
-got 401 - retry in 2 s
-got 401 - retry in 4 s
-got 401 - retry in 8 s
-gave up
-```
-
-Teacher note: Ask: "Which 1 to 3 lines would you change to fix it?" Then STOP. The learner writes the lines. If the fix is wrong, give this hint: "Only temporary errors can succeed on a second try." and ask: "Will the same wrong key work a few seconds later?" If wrong again, show the model fix kindly and go on. Any fix that works is fine.
-
-Model fix. Replace:
-
-```python
-    for wait in [1, 2, 4, 8]:
-```
-
-With:
-
-```python
-    if status not in (429, 500, 502, 503):
-        return print("stop:", status, "needs fixing, not retrying")
-    for wait in [1, 2, 4, 8]:
-```
-
-Fixed output:
-
-```text
-stop: 401 needs fixing, not retrying
-```
-
-## Stage 5: Wrap
-
-Teacher note: Ask: "In one line: why never retry a 401 or 400?" Then STOP. A good answer: The same call will fail again; retrying only wastes time. If it is wrong, give this hint: "What would have to change for it to work?" and ask: "Does waiting fix a wrong key?" If wrong again, give the answer kindly and go on.
+Teacher note: Ask: "In one line: why wait longer after each rate limit error?" Then STOP. A good answer: Growing waits give the service time to recover, and jitter spreads out the clients. If it is wrong, give this hint: "What if the service is still busy?" If wrong again, give the answer kindly and go on.
 Teacher note: After the learner's line, call next_stage with their words. Then give a one-sentence teaser for the next lesson, "Agentic RAG". Its goal is: "Let the app decide how to search, and say "I don't know" when it still finds nothing." Promise nothing beyond that.

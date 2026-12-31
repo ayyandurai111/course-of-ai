@@ -1,0 +1,19 @@
+{
+ "code": [
+  {
+   "match": "Scan my files",
+   "content": "",
+   "tool_calls": [
+    {
+     "name": "scan",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "match": "2 files",
+   "content": "Two files found."
+  }
+ ],
+ "break": []
+}

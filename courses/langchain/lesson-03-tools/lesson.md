@@ -4,7 +4,7 @@ Goal: give the model tools by writing them with the @tool decorator, then run on
 
 Format: question-led
 
-Teacher note: About 12 minutes. One question per message, then stop. End it with the ONE understanding question and WAIT for the learner's own answer. The learner writes the code; never create or edit their files. Never show a solution before the learner has felt the problem. Wrong answer: one hint and a different question; wrong again: give the answer kindly. If they say "just tell me", tell them. Setup, if needed: `pip install langchain`. No API key is needed: a fake chat model stands in for a real one and its replies are scripted.
+Teacher note: About 12 minutes. One question per message, then stop. End it with the ONE understanding question and WAIT for the learner's own answer. The learner writes the code; never create or edit their files. The first guess is optional ('not sure' is fine). After that, teach before you ask. Stuck or 'I don't know': explain, then ask something smaller; after one retry give the answer and why. If they say "just tell me", tell them. Setup: the free NVIDIA key and packages from the Introduction lesson (`pip install langchain langchain-openai`, `NVIDIA_API_KEY` set). Never ask for the key.
 
 ## Problem
 Teacher note: PROBLEM. Tell the story, show the plain Python, ask them to guess what you ask below. Do not name the solution.
@@ -26,12 +26,14 @@ It prints:
 Nothing ran: Sure, I will list the files for you.
 ```
 
-**Your guess:** How would you make the model ask for an action in a form your program can trust?
+**Your guess:** How should the model ask for an action so her program can rely on it? A) In a normal sentence that her program searches B) In a fixed form with the action's name and its details in separate fields C) Not sure
 
 ## Concept
-Teacher note: Ask this one question after linking the concept to their guess. CONCEPT first, briefly. Question: "Where does the model get the information it uses to decide when to call one of your tools?" Options: A) From reading the Python code inside the function; B) From the .env file that holds the project settings; C) From whatever the tool returned the last time; D) From the tool's name, description and typed arguments. Right: D. Hint: point back at the plain Python.
+Teacher note: CONCEPT first: teach the text below, link it to their guess, then ask one question. Question: "Where does the model get the information it uses to decide when to call one of your tools?" Options: A) From reading the Python code inside the function; B) From whatever the tool returned the last time; C) From the tool's name, description and typed arguments. Right: C. Hint: think about what `@tool` hands to the model.
 
-A tool is a normal Python function that the model may ask your program to run. `@tool` gives it a name, a description and typed arguments, and `bind_tools` tells the model about it. The request comes back in `.tool_calls`.
+A **tool** is a normal Python function that the model may ask your program to run. `@tool` gives it a name (the function name), a description (the docstring) and typed arguments, and `bind_tools` tells the model about those three things. The model never runs anything. Its request comes back in `.tool_calls`.
+
+    model -> "please run list_files, path='.'" -> your program runs it -> result -> model
 
 ### More detail (only if the learner asks)
 
@@ -92,60 +94,40 @@ The tool logic can live in plain functions, which makes them easy to test: they 
 Teacher note: Show the code. Ask: "Will the list of files be printed?" Stop. Then they run it.
 
 ```python
-from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
-from langchain.messages import AIMessage
+import os
+from langchain_openai import ChatOpenAI
 from langchain.tools import tool
-
-class FakeModel(GenericFakeChatModel):      # stand-in model: no API key
-    def bind_tools(self, tools, **kwargs):  # its replies are scripted below
-        return self
 
 @tool
 def list_files(path: str = ".") -> str:
     """List the files in a folder of the project."""
     return "app.py, notes.md"
 
-model = FakeModel(messages=iter([AIMessage("", tool_calls=[
-    {"name": "list_files", "args": {"path": "."}, "id": "call_1"}])])).bind_tools([list_files])
-reply = model.invoke("Which files are in this folder?")
+model = ChatOpenAI(
+    base_url="https://integrate.api.nvidia.com/v1",
+    api_key=os.environ["NVIDIA_API_KEY"],
+    model=os.environ.get("NVIDIA_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b"),
+    extra_body={"chat_template_kwargs": {"enable_thinking": False}},
+    temperature=0).bind_tools([list_files])
+
+reply = model.invoke("Which files are in this folder? Use your tool.")
 print("text:", repr(reply.content))
-print("tool_calls:", reply.tool_calls)
-```
-
-Expected:
-
-```text
-text: ''
-tool_calls: [{'name': 'list_files', 'args': {'path': '.'}, 'id': 'call_1', 'type': 'tool_call'}]
-```
-
-## Break
-Teacher note: The learner writes 1 to 3 lines that fix it. Hint if stuck: name the object to look at, not the code. Do not show the answer below until they have tried twice.
-
-The model asked, but nothing ran. A request is not a result.
-
-Run the same code again.
-
-It prints:
-
-```text
-text: ''
-tool_calls: [{'name': 'list_files', 'args': {'path': '.'}, 'id': 'call_1', 'type': 'tool_call'}]
-```
-
-Answer (for the teacher):
-
-```python
 for call in reply.tool_calls:
-    print(list_files.invoke(call["args"]))
+    print("request:", call["name"], call["args"])
 ```
 
-With the fix it prints:
+How to read it:
+
+- `@tool` turns the function into a tool object with a name, a description and arguments.
+- `bind_tools` returns a model that sends that description with every call.
+- `invoke` makes one call to the model.
+- The loop prints each request's name and arguments. No line calls the function.
+
+One example run (your wording may differ):
 
 ```text
 text: ''
-tool_calls: [{'name': 'list_files', 'args': {'path': '.'}, 'id': 'call_1', 'type': 'tool_call'}]
-app.py, notes.md
+request: list_files {'path': '.'}
 ```
 
 ## Wrap

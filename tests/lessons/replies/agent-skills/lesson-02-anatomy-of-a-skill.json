@@ -1,0 +1,8 @@
+{
+ "code": [
+  {
+   "content": "---\nname: pdf-tools\ndescription: Splits and merges PDF files. Use for PDF work.\n---\n1. Read the file names.\n2. Split or merge as asked."
+  }
+ ],
+ "break": []
+}

@@ -4,7 +4,7 @@ Goal: Cut documents into small searchable chunks in two ways, and see how size c
 
 Format: question-led
 
-Teacher note (how to teach): Teach one stage at a time and ask one question per message. The learner guesses before any solution, runs the code and writes the fix. Never create or edit their files. Keep it short and friendly. Praise only real things. Never invent numbers or claims.
+Teacher note (how to teach): Teach one stage at a time and ask one question per message. The first guess is optional; after that teach before you ask, and on 'I don't know' explain instead of asking again. The learner runs the code. Never create or edit their files. Keep it short and friendly. Praise only real things. Never invent numbers or claims.
 
 ## Stage 1: Problem
 
@@ -15,14 +15,15 @@ A team indexed a long policy as one block.
 
 The shoe rule is in there, buried.
 
-Teacher note: Ask: "Why do you think the answer is so vague?" Then STOP. A good answer: The whole policy is one block, so the model gets all topics and too much noise. If it is wrong, give this hint: "Think about how big the piece was that the search returned." and ask: "If a document has many topics and is one block, what does a match return?" If wrong again, give the answer kindly and go on. Do not give the solution in this stage.
+Teacher note: Ask, as an optional guess from everyday sense: "Why might the answer be so vague?" A) The whole policy was returned as one big piece  B) The model forgot the shoe rule  C) Not sure. Then STOP. Any reply is fine. No hint and no retry: go on to the concept. Do not give the solution in this stage.
 
 ## Stage 2: Concept
 
 We cut documents into small pieces called **chunks**, ideally one idea each. One way is to cut at headings, so a section stays together with its title.
 
-Teacher note: Start by linking this to the learner's guess, in one sentence. Explain briefly. Then ask one multiple-choice question: "What is the best chunk?" A) The whole document  B) One word  C) One idea, big enough to make sense alone  D) Exactly one line, whatever it says
-Teacher note: The answer is C: One idea, big enough to make sense alone. Then STOP. If the pick is wrong, give this hint: "It must be small enough to match and still mean something." and ask: "Does 'It takes 2 to 4 days.' make sense alone?" If wrong again, give the answer kindly and go on.
+For example, "Shoes: return within 30 days, unworn." is one idea that makes sense alone.
+
+Teacher note: Teach the text above first. Then ask: "What is the best chunk?" A) The whole document  B) One word  C) One idea, big enough to make sense alone. Then STOP. The answer is C. If wrong, give this hint: "It must be small enough to match and still mean something." If wrong again, give the answer kindly and go on.
 
 ### More, only if the learner asks
 
@@ -45,9 +46,22 @@ Overlap repeats the end of one chunk at the start of the next. If an idea is cut
 
 ## Stage 3: Code
 
-Show this program in the chat. The learner reads it first.
+Run this with the same setup as lesson 1: `openai` installed and `NVIDIA_API_KEY` set.
 
 ```python
+import os
+from openai import OpenAI
+
+client = OpenAI(base_url="https://integrate.api.nvidia.com/v1",
+                api_key=os.environ["NVIDIA_API_KEY"])
+
+MODEL = os.environ.get("NVIDIA_MODEL", "mistralai/mistral-large-4-1t-a52b")
+
+def ask(prompt):
+    reply = client.chat.completions.create(
+        model=MODEL, messages=[{"role": "user", "content": prompt}])
+    return reply.choices[0].message.content
+
 doc = ("## Tents\nReturn within 60 days.\n"
        "## Shoes\nReturn within 30 days, unworn.")
 
@@ -56,66 +70,31 @@ for section in doc.split("## ")[1:]:
     title, body = section.split("\n", 1)
     chunks.append(title + ": " + body.strip())
 
-for chunk in chunks:
-    print(chunk)
+question = "Can I return worn shoes?"
+chosen = [c for c in chunks if c.split(":")[0].lower() in question.lower()]
+print("CHUNKS:", len(chunks))
+print("SENT:", chosen)
+print("ANSWER:", ask(f"Using only this: {chosen}\n{question}"))
 ```
 
-Teacher note: Ask: "What do you think it prints?" Then STOP. After the guess, ask them to run it and tell you what they see. Why it prints that: Each heading starts a new chunk, and the heading is added to its text. If the guess is wrong, give this hint: "The split happens at every heading." and ask: "How many headings are there, and what goes in front of each body?" If wrong again, explain kindly and let them run it.
+How to read it:
 
-Expected output:
+- The document is cut at each heading.
+- The heading is added in front of its text.
+- We pick the chunk by its heading. Later lessons search by meaning.
+- Only the chosen chunk goes to the model.
+
+Teacher note: Show the program and "How to read it". Ask: "Will the tent rule be sent to the model?" Then STOP. The answer: No: only the shoe chunk matches the question. If wrong, give this hint: "Which heading word appears in the question?" If wrong again, explain kindly. Then ask them to run it. Real wording and numbers will differ.
+
+Example output (illustrative; yours will differ):
 
 ```text
-Tents: Return within 60 days.
-Shoes: Return within 30 days, unworn.
+CHUNKS: 2
+SENT: ['Shoes: Return within 30 days, unworn.']
+ANSWER: No. Shoes must be unworn to be returned, within 30 days.
 ```
 
-## Stage 4: Break
+## Stage 4: Wrap
 
-This file has no headings, so it is cut by size. Look at where the cuts fall.
-
-```python
-text = "Unworn shoes can be returned within 30 days."
-size, overlap = 24, 0
-
-step = size
-for start in range(0, len(text) - overlap, step):
-    print(repr(text[start:start + size]))
-```
-
-It prints:
-
-```text
-'Unworn shoes can be retu'
-'rned within 30 days.'
-```
-
-Teacher note: Ask: "Which 1 to 3 lines would you change to fix it?" Then STOP. The learner writes the lines. If the fix is wrong, give this hint: "Let each piece repeat the end of the one before." and ask: "How far should the next piece start, if it must repeat some characters?" If wrong again, show the model fix kindly and go on. Any fix that works is fine.
-
-Model fix. Replace:
-
-```python
-size, overlap = 24, 0
-
-step = size
-```
-
-With:
-
-```python
-size, overlap = 24, 12
-
-step = size - overlap
-```
-
-Fixed output:
-
-```text
-'Unworn shoes can be retu'
-' can be returned within '
-'rned within 30 days.'
-```
-
-## Stage 5: Wrap
-
-Teacher note: Ask: "In one line: why does overlap help?" Then STOP. A good answer: An idea cut at a border still appears whole, or nearly whole, in a neighbouring chunk. If it is wrong, give this hint: "Think about the words at the border." and ask: "Where do the cut words appear a second time?" If wrong again, give the answer kindly and go on.
+Teacher note: Ask: "In one line: why cut a document into chunks?" Then STOP. A good answer: A small chunk holds one idea, so the model gets the right part without noise. If it is wrong, give this hint: "What does a search return if the file is one block?" If wrong again, give the answer kindly and go on.
 Teacher note: After the learner's line, call next_stage with their words. Then give a one-sentence teaser for the next lesson, "Embeddings". Its goal is: "Turn text into numbers that capture meaning, and measure how close two texts are." Promise nothing beyond that.

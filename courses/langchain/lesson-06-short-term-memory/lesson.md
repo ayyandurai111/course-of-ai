@@ -4,34 +4,41 @@ Goal: make your agent remember a conversation, using a checkpointer and a thread
 
 Format: question-led
 
-Teacher note: About 12 minutes. One question per message, then stop. The learner writes the code; never create or edit their files. Never show a solution before the learner has felt the problem. Wrong answer: one hint and a different question; wrong again: give the answer kindly. If they say "just tell me", tell them. Setup, if needed: `pip install langchain`. No API key is needed: a fake chat model stands in for a real one and its replies are scripted.
+Teacher note: About 12 minutes. One question per message, then stop. The learner writes the code; never create or edit their files. The first guess is optional ('not sure' is fine). After that, teach before you ask. Stuck or 'I don't know': explain, then ask something smaller; after one retry give the answer and why. If they say "just tell me", tell them. Setup: the free NVIDIA key and packages from the Introduction lesson (`pip install langchain langchain-openai`, `NVIDIA_API_KEY` set). Never ask for the key.
 
 ## Problem
 Teacher note: PROBLEM. Tell the story, show the plain Python, ask them to guess what you ask below. Do not name the solution.
 
-Meena writes: "My name is Meena." The agent answers kindly. Then she asks "Do you remember my name?" and it says no. Same program, same window. Each invoke is a new run that starts with only the messages you send.
+Meena writes: "My name is Meena." The agent answers kindly. Then she asks "Do you remember my name?" and it says no. Same program, same window. Each call is a new run that starts with only the messages you send.
 
 ```python
-def agent(messages):
-    return "I remember" if len(messages) > 1 else "I don't know"
+def send(text):
+    messages = []                      # a new, empty list on every turn
+    messages.append(text)
+    print("The model receives", len(messages), "message:", messages)
 
-print(agent(["My name is Meena."]))
-print(agent(["What is my name?"]))
+send("My name is Meena.")
+send("What is my name?")
 ```
 
 It prints:
 
 ```text
-I don't know
-I don't know
+The model receives 1 message: ['My name is Meena.']
+The model receives 1 message: ['What is my name?']
 ```
 
-**Your guess:** Where would you keep the earlier messages, and how would you find the right conversation again?
+**Your guess:** How could the second turn still know her name? A) Keep the list of messages outside the turn and reuse it B) Ask her to type her name in every message C) Not sure
 
 ## Concept
-Teacher note: Ask this one question after linking the concept to their guess. CONCEPT first, briefly. Question: "What does the agent need so that its next invoke call continues the same conversation?" Options: A) A bigger max_tokens value, so the model can hold the whole chat. B) A new agent object created fresh for every single message. C) A longer system prompt that repeats all the earlier messages. D) A checkpointer, and the same thread_id in the config of every call. Right: D. Hint: two things are needed: somewhere to save, and a name for the conversation.
+Teacher note: CONCEPT first: teach the text below, link it to their guess, then ask one question. Question: "What does the agent need so that its next invoke call continues the same conversation?" Options: A) A bigger max_tokens value, so the model can hold the whole chat. B) A new agent object created fresh for every single message. C) A checkpointer, and the same thread_id in the config of every call. Right: C. Hint: two things are needed: somewhere to save, and a name for the conversation.
 
-A checkpointer saves the agent's state (its messages) after every step. Each conversation is a thread, named by a `thread_id` in the config.
+A **checkpointer** saves the agent's state (its messages) after every step. Each conversation is a **thread**, named by a `thread_id` in the config.
+
+    thread "a": saved messages of Meena's chat
+    thread "b": a separate, empty chat
+
+The same `thread_id` continues a chat. A new one starts from nothing.
 
 ### More detail (only if the learner asks)
 
@@ -70,22 +77,22 @@ Every turn adds messages, and tool calls add more. A long thread can grow bigger
 Experiments: take the checkpointer away and see what the agent knows. Type `/history` in the project's chat program to watch the saved messages grow, and notice that tool calls count too.
 
 ## Code
-Teacher note: Show the code. Ask: "Will thread "b" know the name that was told in thread "a"?" Stop. Then they run it.
+Teacher note: Show the code. Ask: "Which thread's call is sent the earlier message about her name, "a" or "b"?" Stop. Then they run it.
 
 ```python
-from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
-from langchain_core.outputs import ChatGeneration, ChatResult
-from langchain.messages import AIMessage
+import os
+from langchain_openai import ChatOpenAI
 from langchain.agents import create_agent
 from langgraph.checkpoint.memory import InMemorySaver
 
-class NameModel(GenericFakeChatModel):     # stand-in model: it only knows what you send
-    def _generate(self, messages, *args, **kwargs):
-        names = [m.text[11:].strip(".") for m in messages if m.text.startswith("My name is ")]
-        text = f"Your name is {names[0]}." if names else "I don't know your name."
-        return ChatResult(generations=[ChatGeneration(message=AIMessage(text))])
+model = ChatOpenAI(
+    base_url="https://integrate.api.nvidia.com/v1",
+    api_key=os.environ["NVIDIA_API_KEY"],
+    model=os.environ.get("NVIDIA_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b"),
+    extra_body={"chat_template_kwargs": {"enable_thinking": False}},
+    temperature=0)
 
-agent = create_agent(NameModel(messages=iter([])), checkpointer=InMemorySaver())
+agent = create_agent(model, checkpointer=InMemorySaver())
 
 def ask(thread, text):
     config = {"configurable": {"thread_id": thread}}
@@ -97,62 +104,18 @@ print("a:", ask("a", "What is my name?"))
 print("b:", ask("b", "What is my name?"))
 ```
 
-Expected:
+How to read it:
+
+- `InMemorySaver()` is the place where conversations are saved while the program runs.
+- `config` names the conversation with `thread_id`.
+- `ask` sends only the new message; the checkpointer adds the saved ones before the model is called.
+- The same question is asked on two different threads.
+
+One example run (your wording may differ):
 
 ```text
 a: Your name is Meena.
 b: I don't know your name.
-```
-
-## Break
-Teacher note: The learner writes 1 to 3 lines that fix it. Hint if stuck: print the thread id of the two calls. Do not show the answer below until they have tried twice.
-
-There is a checkpointer, but the agent still forgets. A helper builds the config and picks a new thread id on every call.
-
-```python
-from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
-from langchain_core.outputs import ChatGeneration, ChatResult
-from langchain.messages import AIMessage
-from itertools import count
-from langchain.agents import create_agent
-from langgraph.checkpoint.memory import InMemorySaver
-
-class NameModel(GenericFakeChatModel):     # stand-in model: it only knows what you send
-    def _generate(self, messages, *args, **kwargs):
-        names = [m.text[11:].strip(".") for m in messages if m.text.startswith("My name is ")]
-        text = f"Your name is {names[0]}." if names else "I don't know your name."
-        return ChatResult(generations=[ChatGeneration(message=AIMessage(text))])
-
-agent = create_agent(NameModel(messages=iter([])), checkpointer=InMemorySaver())
-numbers = count()
-
-def config_for(user):
-    return {"configurable": {"thread_id": f"{user}-{next(numbers)}"}}
-
-def ask(user, text):
-    result = agent.invoke({"messages": [{"role": "user", "content": text}]}, config_for(user))
-    return result["messages"][-1].text
-
-ask("meena", "My name is Meena.")
-print(ask("meena", "What is my name?"))
-```
-
-It prints:
-
-```text
-I don't know your name.
-```
-
-Answer (for the teacher):
-
-```python
-return {"configurable": {"thread_id": user}}
-```
-
-With the fix it prints:
-
-```text
-Your name is Meena.
 ```
 
 ## Wrap

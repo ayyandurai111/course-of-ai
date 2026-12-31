@@ -4,7 +4,7 @@ Goal: Fetch 20 candidates, then let a second model pick the best 4.
 
 Format: question-led
 
-Teacher note (how to teach): Teach one stage at a time and ask one question per message. The learner guesses before any solution, runs the code and writes the fix. Never create or edit their files. Keep it short and friendly. Praise only real things. Never invent numbers or claims.
+Teacher note (how to teach): Teach one stage at a time and ask one question per message. The first guess is optional; after that teach before you ask, and on 'I don't know' explain instead of asking again. The learner runs the code. Never create or edit their files. Keep it short and friendly. Praise only real things. Never invent numbers or claims.
 
 ## Stage 1: Problem
 
@@ -15,14 +15,15 @@ An app searches 500 chunks with fast, rough scores.
 
 The right chunk exists, but it was ranked 5th and only 4 are sent.
 
-Teacher note: Ask: "Why do you think the right chunk was ranked too low?" Then STOP. A good answer: Embeddings compare the question and chunk separately, which is fast but rough. If it is wrong, give this hint: "The vectors were made before anyone asked this question." and ask: "Did the chunk's numbers know about the question when they were made?" If wrong again, give the answer kindly and go on. Do not give the solution in this stage.
+Teacher note: Ask, as an optional guess from everyday sense: "Why might the right chunk be missing from the answer?" A) It was found but ranked too low to be sent  B) It was deleted  C) Not sure. Then STOP. Any reply is fine. No hint and no retry: go on to the concept. Do not give the solution in this stage.
 
 ## Stage 2: Concept
 
 Go wide first, then narrow. Fetch 20 candidates with fast search, then let a **reranker** read the question and each candidate together and keep the best 4. It is sharper but slower, so it only sees the candidates.
 
-Teacher note: Start by linking this to the learner's guess, in one sentence. Explain briefly. Then ask one multiple-choice question: "Why not rerank every chunk?" A) It gives worse answers  B) It must run again for every pair, so it is too slow  C) It cannot read text  D) It only works on 4 chunks
-Teacher note: The answer is B: It must run again for every pair, so it is too slow. Then STOP. If the pick is wrong, give this hint: "Think about how many runs one question would need." and ask: "For 500 chunks, how many question and chunk pairs are there?" If wrong again, give the answer kindly and go on.
+For example, fetch 3 candidates by a rough rule, then ask a reranker which one really answers the question. A reranker is a model made for this job: it scores each candidate against the question.
+
+Teacher note: Teach the text above first. Then ask: "Why not rerank every chunk?" A) It gives worse answers  B) It must run again for every pair, so it is too slow  C) It cannot read text. Then STOP. The answer is B. If wrong, give this hint: "Think about how many runs one question would need." If wrong again, give the answer kindly and go on.
 
 ### More, only if the learner asks
 
@@ -46,82 +47,56 @@ It is one extra call to a server for every question, and a little more waiting. 
 
 ## Stage 3: Code
 
-Show this program in the chat. The learner reads it first.
+Use the same `NVIDIA_API_KEY` as lesson 1, and run `pip install requests`. The reranker is a separate model, `nvidia/nemotron-3.5-rerank-1b`, with its own web address, so we call it with `requests`.
 
 ```python
-chunks = ["tent colours", "used tent returns", "tent sizes", "shipping"]
+import os
+import requests
 
-def rough(chunk):
-    return "tent" in chunk
+URL = "https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-1b/reranking"
 
-def careful(chunk):
-    return ("tent" in chunk) + ("returns" in chunk)
+chunks = ["Tents come in three colours.",
+          "You can return a tent after using it if it is clean.",
+          "Tent sizes: two or four people.",
+          "Shipping takes two days."]
+question = "Can I return a tent after using it?"
 
-candidates = [c for c in chunks if rough(c)][:3]
-best = sorted(candidates, key=careful, reverse=True)[:1]
-print("candidates:", candidates)
-print("best:", best)
+candidates = [c for c in chunks if "tent" in c.lower()][:3]     # wide and rough
+
+reply = requests.post(
+    URL,
+    headers={"Authorization": "Bearer " + os.environ["NVIDIA_API_KEY"]},
+    json={"query": {"text": question},
+          "passages": [{"text": c} for c in candidates]},
+    timeout=60)
+reply.raise_for_status()
+
+ranking = reply.json()["rankings"]                               # best first
+print("CANDIDATES:", len(candidates))
+for item in ranking:
+    print(round(item["logit"], 2), candidates[item["index"]])
+print("BEST:", candidates[ranking[0]["index"]])
 ```
 
-Teacher note: Ask: "What do you think it prints?" Then STOP. After the guess, ask them to run it and tell you what they see. Why it prints that: The rough pass keeps the three tent chunks. The careful pass puts the one about returns first. If the guess is wrong, give this hint: "The careful score counts two words." and ask: "Which candidate contains both 'tent' and 'returns'?" If wrong again, explain kindly and let them run it.
+How to read it:
 
-Expected output:
+- A cheap rule picks the candidates.
+- The reranker gets the question and all the candidates in one request.
+- It returns each candidate's position (`index`) and a score (`logit`), best first. Higher means more relevant. It is not a percentage and can be negative.
+
+Teacher note: Show the program and "How to read it". Ask: "Will the reranking model see the shipping chunk?" Then STOP. The answer: No: it was not one of the candidates. If wrong, give this hint: "Look at the rule that builds `candidates`." If wrong again, explain kindly. Then ask them to run it. Real wording and numbers will differ.
+
+Example output (illustrative; yours will differ):
 
 ```text
-candidates: ['tent colours', 'used tent returns', 'tent sizes']
-best: ['used tent returns']
+CANDIDATES: 3
+0.85 You can return a tent after using it if it is clean.
+0.29 Tent sizes: two or four people.
+0.16 Tents come in three colours.
+BEST: You can return a tent after using it if it is clean.
 ```
 
-## Stage 4: Break
+## Stage 4: Wrap
 
-The reranker's server is down, and the whole app fails with it.
-
-```python
-def rerank(candidates):
-    raise ConnectionError("reranker is down")
-
-def search(candidates):
-    try:
-        ordered = rerank(candidates)
-    except ConnectionError:
-        print("app crashed")
-        ordered = []
-    return ordered
-
-print(search(["used tent returns", "tent colours"]))
-```
-
-It prints:
-
-```text
-app crashed
-[]
-```
-
-Teacher note: Ask: "Which 1 to 3 lines would you change to fix it?" Then STOP. The learner writes the lines. If the fix is wrong, give this hint: "You already have a list in a usable order." and ask: "Which variable still holds the results from before reranking?" If wrong again, show the model fix kindly and go on. Any fix that works is fine.
-
-Model fix. Replace:
-
-```python
-        print("app crashed")
-        ordered = []
-```
-
-With:
-
-```python
-        print("reranker failed, keeping the old order")
-        ordered = candidates
-```
-
-Fixed output:
-
-```text
-reranker failed, keeping the old order
-['used tent returns', 'tent colours']
-```
-
-## Stage 5: Wrap
-
-Teacher note: Ask: "In one line: why keep the old order when the reranker fails?" Then STOP. A good answer: A rough order still gives an answer; a broken extra step must not break the app. If it is wrong, give this hint: "Which is worse for the customer?" and ask: "Is a rough answer better than no answer here?" If wrong again, give the answer kindly and go on.
+Teacher note: Ask: "In one line: why rerank only a few candidates?" Then STOP. A good answer: It reads the question with each candidate, so it is too slow for every chunk. If it is wrong, give this hint: "How often must the reranker compare?" If wrong again, give the answer kindly and go on.
 Teacher note: After the learner's line, call next_stage with their words. Then give a one-sentence teaser for the next lesson, "Contextual Chunks". Its goal is: "Add a one-sentence note to every chunk before it is indexed, so each chunk is clear on its own." Promise nothing beyond that.

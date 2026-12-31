@@ -4,37 +4,38 @@ Goal: talk to a model through LangChain, and learn exactly what goes in (message
 
 Format: question-led
 
-Teacher note: About 12 minutes. One question per message, then stop. End it with the ONE understanding question and WAIT for the learner's own answer. The learner writes the code; never create or edit their files. Never show a solution before the learner has felt the problem. Wrong answer: one hint and a different question; wrong again: give the answer kindly. If they say "just tell me", tell them. Setup, if needed: `pip install langchain`. No API key is needed: a fake chat model stands in for a real one and its replies are scripted.
+Teacher note: About 12 minutes. One question per message, then stop. End it with the ONE understanding question and WAIT for the learner's own answer. The learner writes the code; never create or edit their files. The first guess is optional ('not sure' is fine). After that, teach before you ask. Stuck or 'I don't know': explain, then ask something smaller; after one retry give the answer and why. If they say "just tell me", tell them. Setup: the free NVIDIA key and packages from the Introduction lesson (`pip install langchain langchain-openai`, `NVIDIA_API_KEY` set). Never ask for the key.
 
 ## Problem
 Teacher note: PROBLEM. Tell the story, show the plain Python, ask them to guess what you ask below. Do not name the solution.
 
-A learner types her name. The model greets her. Then she asks for her name and it does not know. Here is the same thing in plain Python, with a small function standing in for the model.
+A learner types her name. The model greets her. Then she asks for her name and it does not know. This is what her program did, shown in plain Python with no model.
 
 ```python
-def fake_model(messages):
-    for text in messages:
-        if text.startswith("My name is "):
-            return "Your name is " + text[11:].rstrip(".")
-    return "I don't know your name."
+history = ["My name is Ravi."]        # typed a moment ago
+question = "What is my name?"
 
-print(fake_model(["My name is Ravi."]))
-print(fake_model(["What is my name?"]))
+sent = [question]                     # what her program sends now
+print("The model receives:", sent)
+print("Is the name in it?", "Ravi" in str(sent))
 ```
 
 It prints:
 
 ```text
-Your name is Ravi
-I don't know your name.
+The model receives: ['What is my name?']
+Is the name in it? False
 ```
 
-**Your guess:** Why did the second call fail, and what would you change?
+**Your guess:** How could the model answer with her name? A) Ask the same question again in clearer words B) Send the earlier line together with the question C) Not sure
 
 ## Concept
-Teacher note: Ask this one question after linking the concept to their guess. CONCEPT first, briefly. Question: "What must the second call contain so that the model can answer with the name?" Options: A) Only the new question, sent a second time; B) A higher temperature so it thinks harder; C) The earlier messages and the new question; D) A larger max_tokens value for the reply. Right: C. Hint: point back at the plain Python.
+Teacher note: CONCEPT first: teach the text below, link it to their guess, then ask one question. Question: "What must the second call contain so that the model can answer with the name?" Options: A) Only the new question, sent a second time; B) The earlier messages and the new question; C) A larger max_tokens value for the reply. Right: B. Hint: point back at the plain Python.
 
 A call knows only what you send in it. LangChain gives you a chat model, and you send it a list of messages. To continue a talk, send the earlier messages again.
+
+    call 1:  [my name is Ravi]                       -> "Hello Ravi"
+    call 2:  [my name is Ravi, Hello Ravi, my name?] -> can answer
 
 ### More detail (only if the learner asks)
 
@@ -45,15 +46,16 @@ This lesson is about the call itself: how to get a model, what you send, what yo
 ### Getting a model
 LangChain gives you two ways to get a chat model.
 
-**The provider class.** Every provider package has a class whose name starts with `Chat`. For NVIDIA it is `ChatNVIDIA`, from the package `langchain_nvidia_ai_endpoints`. You write the model name and the parameters yourself:
+**The provider class.** Every provider package has a class whose name starts with `Chat`. NVIDIA's API speaks the OpenAI format, so here it is `ChatOpenAI`, from the package `langchain_openai`, with NVIDIA's `base_url`. You write the model name and the parameters yourself:
 
-    ChatNVIDIA(model="model-name", temperature=0.2, max_tokens=512)
+    ChatOpenAI(base_url="https://integrate.api.nvidia.com/v1", api_key=os.environ["NVIDIA_API_KEY"],
+               model="model-name", temperature=0.2, max_tokens=512)
 
 **The universal function.** `init_chat_model` (from `langchain.chat_models`) makes a model for any provider whose package is installed. You give it the model name, and the provider either inside the name (`"provider:model-name"`) or in the argument `model_provider`:
 
     init_chat_model("model-name", model_provider="provider", temperature=0.2)
 
-Both return the same kind of object, so the rest of your program does not care which one made it. The course's project code uses `ChatNVIDIA` directly, because NVIDIA is its provider; the samples here use a fake model so they run without a key. Use `init_chat_model` when you want to switch providers by changing a string.
+Both return the same kind of object, so the rest of your program does not care which one made it. This course uses `ChatOpenAI` directly, pointed at NVIDIA. Use `init_chat_model` when you want to switch providers by changing a string.
 
 ### Parameters
 These are the standard parameters of a chat model:
@@ -66,7 +68,7 @@ These are the standard parameters of a chat model:
 | `timeout` | How many seconds to wait for an answer before giving up. |
 | `max_retries` | How many times to try again after a failed request. The documentation gives 6 as the default, with waiting time that grows between tries. |
 
-Not every provider supports every parameter, so check the reference page of the class you use. We pass `model`, `temperature` and `max_tokens` to `ChatNVIDIA`.
+Not every provider supports every parameter, so check the reference page of the class you use. We pass `model`, `temperature` and `max_tokens` to `ChatOpenAI`.
 
 ### Messages: what you send
 A model takes **messages**. A message has a role and content. Import them from `langchain.messages`:
@@ -109,19 +111,23 @@ A `ChatPromptTemplate` (from `langchain_core.prompts`) is a message list with bl
 ## Code
 Teacher note: Show the code. Ask: "Which of the two printed lines will know the name?" Stop. Then they run it.
 
+### Setup (once)
+
+1. Get a free key at https://build.nvidia.com.
+2. Run `pip install langchain langchain-openai`.
+3. Set the key in your own terminal. Windows PowerShell: `$env:NVIDIA_API_KEY="your-key"`. Mac or Linux: `export NVIDIA_API_KEY="your-key"`. Never paste the key in chat or in code.
+
 ```python
-from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
-from langchain_core.outputs import ChatGeneration, ChatResult
-from langchain.messages import AIMessage
+import os
+from langchain_openai import ChatOpenAI
 from langchain.messages import HumanMessage
 
-class NameModel(GenericFakeChatModel):     # stand-in model: it only knows what you send
-    def _generate(self, messages, *args, **kwargs):
-        names = [m.text[11:].strip(".") for m in messages if m.text.startswith("My name is ")]
-        text = f"Your name is {names[0]}." if names else "I don't know your name."
-        return ChatResult(generations=[ChatGeneration(message=AIMessage(text))])
-
-model = NameModel(messages=iter([]))
+model = ChatOpenAI(
+    base_url="https://integrate.api.nvidia.com/v1",
+    api_key=os.environ["NVIDIA_API_KEY"],
+    model=os.environ.get("NVIDIA_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b"),
+    extra_body={"chat_template_kwargs": {"enable_thinking": False}},
+    temperature=0, max_tokens=200)
 
 first = HumanMessage("My name is Ravi.")
 reply = model.invoke([first])
@@ -130,48 +136,18 @@ print("alone:", model.invoke("What is my name?").content)
 print("with history:", model.invoke([first, reply, HumanMessage("What is my name?")]).content)
 ```
 
-Expected:
+How to read it:
+
+- `ChatOpenAI` with `base_url` connects to NVIDIA and sets the parameters once.
+- `reply` is an `AIMessage`, the answer to the first call.
+- The third call sends one string, so it holds one message only.
+- The last call sends a list of three messages: the first one, the answer and the new question.
+
+One example run (your wording may differ):
 
 ```text
 alone: I don't know your name.
 with history: Your name is Ravi.
-```
-
-## Break
-Teacher note: The learner writes 1 to 3 lines that fix it. Hint if stuck: name the object to look at, not the code. Do not show the answer below until they have tried twice.
-
-This model hit its token limit. The answer stops in the middle, and the program does not notice.
-
-```python
-from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
-from langchain.messages import AIMessage
-
-# a scripted reply, marked the way a provider marks an answer cut off by max_tokens
-model = GenericFakeChatModel(messages=iter([
-    AIMessage("A token is a small", response_metadata={"finish_reason": "length"})]))
-
-reply = model.invoke("Explain what a token is.")
-print(reply.content)
-```
-
-It prints:
-
-```text
-A token is a small
-```
-
-Answer (for the teacher):
-
-```python
-if reply.response_metadata.get("finish_reason") == "length":
-    print("Cut off: raise max_tokens")
-```
-
-With the fix it prints:
-
-```text
-A token is a small
-Cut off: raise max_tokens
 ```
 
 ## Wrap

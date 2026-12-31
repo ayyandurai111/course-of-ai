@@ -408,7 +408,7 @@ export default function ScrollStory() {
                 className="st-gc"
                 key={question}
                 data-ix=""
-                data-w={win(18.9 + [0, 0.25, 0.35][i], 20.18, 20.3)}
+                data-w={win(18.9 + i * 0.12, 20.18, 20.3)}
               >
                 <summary>{question}</summary>
                 <p>{answer}</p>

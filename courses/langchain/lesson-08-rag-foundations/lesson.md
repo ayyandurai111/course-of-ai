@@ -4,12 +4,12 @@ Goal: let your agent answer from your own documents: load them, cut them into ch
 
 Format: question-led
 
-Teacher note: About 12 minutes. One question per message, then stop. The learner writes the code; never create or edit their files. Never show a solution before the learner has felt the problem. Wrong answer: one hint and a different question; wrong again: give the answer kindly. If they say "just tell me", tell them. Setup, if needed: `pip install langchain langchain-text-splitters numpy`. No API key is needed: a fake chat model stands in for a real one and its replies are scripted.
+Teacher note: About 12 minutes. One question per message, then stop. The learner writes the code; never create or edit their files. The first guess is optional ('not sure' is fine). After that, teach before you ask. Stuck or 'I don't know': explain, then ask something smaller; after one retry give the answer and why. If they say "just tell me", tell them. Setup: the free NVIDIA key and packages from the Introduction lesson (`pip install langchain langchain-openai`, `NVIDIA_API_KEY` set). Also `pip install langchain-text-splitters numpy`. Never ask for the key.
 
 ## Problem
 Teacher note: PROBLEM. Tell the story, show the plain Python, ask them to guess what you ask below. Do not name the solution.
 
-A customer asks the shop's chatbot: "Can I return a tent after 50 days?" The model has never seen this shop's rules, so it invents a polite, wrong answer. Pasting every document into every prompt is slow and costly.
+A customer asks the shop's chatbot: "Can I return a tent after 50 days?" The model has never seen this shop's rules, so it invents a polite, wrong answer. Pasting every document into every prompt is slow and costly. A plain word search does not help either.
 
 ```python
 docs = ["You can return a tent within 60 days.", "Express shipping costs $12."]
@@ -24,12 +24,15 @@ It prints:
 []
 ```
 
-**Your guess:** How would you find the right passage when the words are different?
+**Your guess:** What should the program give the model? A) All of the shop's documents, every time B) Only the few passages that mean something close to the question C) Not sure
 
 ## Concept
-Teacher note: Ask this one question after linking the concept to their guess. CONCEPT first, briefly. Question: "Why must the chunks and the question be embedded with the same embedding model?" Options: A) The API key is tied to one model and refuses all the others. B) The vector store can only remember a single model's name. C) Each model has its own space of meaning, so vectors cannot be compared across models. D) Two models would make the search slower, but still correct. Right: C. Hint: each model gives its own meaning to every number.
+Teacher note: CONCEPT first: teach the text below, link it to their guess, then ask one question. Question: "Why must the chunks and the question be embedded with the same embedding model?" Options: A) The API key is tied to one model and refuses all the others. B) The vector store can only remember a single model's name. C) Each model has its own space of meaning, so vectors from different models cannot be compared. Right: C. Hint: each model gives its own meaning to every number.
 
-RAG means your program first retrieves the few passages that matter, then puts only those in the prompt. An embedding model turns text into a list of numbers, so texts with similar meaning are close. You load, split, embed and store once, then search.
+**RAG** means your program first retrieves the few passages that matter, then puts only those in the prompt. An **embedding model** turns text into a list of numbers, so texts with similar meaning are close. You split the documents into chunks, embed and store them once, then search.
+
+    documents -> chunks -> vectors -> store
+    question  -> vector  -> closest chunks -> prompt -> answer
 
 ### More detail (only if the learner asks)
 
@@ -53,11 +56,11 @@ A whole document is a poor search unit: it is long and about many things. So we 
 The methods are `split_documents(list_of_documents)`, which keeps each document's metadata on its chunks, and `split_text(text)`, which returns plain strings. "Recursive" means it tries the biggest separator first and only goes smaller if a piece is still too long, so paragraphs stay together when possible. Too-small chunks lose context ("it expires in 7 days": what does?). Too-big chunks mix topics and waste the prompt.
 
 ### Step C: Embed
-An **embedding model** turns a text into a list of numbers, a **vector**, in a way that puts texts with similar meaning close together. "Send back a tent" and "return a camping shelter" get nearby vectors even though they share no words. In LangChain it is a class with two methods. For NVIDIA it is `NVIDIAEmbeddings(model=..., truncate="END")`:
+An **embedding model** turns a text into a list of numbers, a **vector**, in a way that puts texts with similar meaning close together. "Send back a tent" and "return a camping shelter" get nearby vectors even though they share no words. In LangChain it is a class with two methods. For NVIDIA this course uses `OpenAIEmbeddings` with NVIDIA's `base_url` and the model `nvidia/nemotron-3.5-embed-1b`:
 
 - `embed_documents(list_of_texts)` returns one vector per text. Use it for the chunks (passages).
 - `embed_query(text)` returns one vector. Use it for the question. These two methods exist separately because many retrieval models treat a question and a passage differently.
-- `truncate="END"` cuts a text that is too long for the model. Without it, a too-long text raises an error.
+- `truncate="END"` cuts a text that is too long for the model. Without it, a too-long text raises an error. With `OpenAIEmbeddings` you send it as `model_kwargs={"extra_body": {"truncate": "END"}}`.
 
 One rule matters a lot: the chunks and the question must be embedded with the **same model**. Each model builds its own "space", with its own meaning for every direction. A vector from one model has no meaning in another model's space, so the distance between them is nonsense.
 
@@ -73,90 +76,56 @@ A **vector store** keeps the chunks with their vectors and finds the closest one
 A search always returns the closest chunks, even when nothing close exists. A question about kayaks in a shop that sells tents still gets three chunks, only with lower scores. Deciding when the results are good enough is part of the next lessons.
 
 ### Also worth knowing
-Real meaning search needs a real embedding model, for example `NVIDIAEmbeddings`, which needs an NVIDIA key; the toy class here only knows a few words. A search always returns the closest chunks, even when nothing close exists. `dump(path)` and `load` save the index so you embed only once.
+Real meaning search needs a real embedding model; the Code sample uses NVIDIA's. A search always returns the closest chunks, even when nothing close exists. `dump(path)` and `load` save the index so you embed only once.
 
 ### From the course's full project
 Experiments: search for a tent rule with words the document does not use. Does it still find the tent chunk? Then make the chunk size very small and look: are sentences cut in the middle?
 
 ## Code
-Teacher note: Show the code. Ask: "Which text will the search print first?" Stop. Then they run it.
+Teacher note: Show the code. Ask: "Which part of the two documents will the chat model get to see?" Stop. Then they run it.
 
 ```python
-from langchain_core.embeddings import Embeddings
+import os
+from langchain_openai import ChatOpenAI, OpenAIEmbeddings
 from langchain_core.vectorstores import InMemoryVectorStore
 
-class ToyEmbeddings(Embeddings):   # stand-in for an embedding model: no API key
-    topics = [{"return", "send", "back"}, {"tent", "tents", "shelter"},
-              {"ship", "shipping", "express", "delivery"}]
+embeddings = OpenAIEmbeddings(
+    base_url="https://integrate.api.nvidia.com/v1",
+    api_key=os.environ["NVIDIA_API_KEY"],
+    model=os.environ.get("NVIDIA_EMBED_MODEL", "nvidia/nemotron-3.5-embed-1b"),
+    check_embedding_ctx_length=False,          # send plain text, not token numbers
+    model_kwargs={"encoding_format": "float"})
+model = ChatOpenAI(
+    base_url="https://integrate.api.nvidia.com/v1",
+    api_key=os.environ["NVIDIA_API_KEY"],
+    model=os.environ.get("NVIDIA_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b"),
+    extra_body={"chat_template_kwargs": {"enable_thinking": False}},
+    temperature=0)
 
-    def embed_query(self, text):
-        words = text.lower().replace("?", "").replace(".", "").split()
-        return [sum(w in topic for w in words) + 0.01 for topic in self.topics]
-
-    def embed_documents(self, texts):
-        return [self.embed_query(t) for t in texts]
-
-store = InMemoryVectorStore(ToyEmbeddings())
+store = InMemoryVectorStore(embeddings)
 store.add_texts(["You can return a tent within 60 days.",
                  "Express shipping costs $12."])
 
-for doc in store.similarity_search("Can I send back my camping shelter?", k=2):
-    print(doc.page_content)
+question = "Can I send back my camping shelter?"
+passage = store.similarity_search(question, k=1)[0].page_content
+print("found:", passage)
+prompt = f"Answer only from this shop rule: {passage}\nQuestion: {question}"
+print("answer:", model.invoke(prompt).content)
 ```
 
-Expected:
+How to read it:
+
+- `OpenAIEmbeddings` pointed at NVIDIA turns text into vectors.
+- `add_texts` embeds each document once and stores it.
+- `similarity_search(question, k=1)` embeds the question and returns the closest document.
+- The prompt carries only that passage to the chat model.
+
+One example run (your wording may differ):
 
 ```text
-You can return a tent within 60 days.
-Express shipping costs $12.
-```
-
-## Break
-Teacher note: The learner writes 1 to 3 lines that fix it. Hint if stuck: look at one number in the splitter. Do not show the answer below until they have tried twice.
-
-Documents are cut into chunks before they are stored. Here the chunks are too small: the best chunk about tents no longer says how many days.
-
-```python
-from langchain_core.embeddings import Embeddings
-from langchain_core.vectorstores import InMemoryVectorStore
-from langchain_text_splitters import RecursiveCharacterTextSplitter
-
-class ToyEmbeddings(Embeddings):   # stand-in for an embedding model: no API key
-    topics = [{"return", "send", "back"}, {"tent", "tents", "shelter"},
-              {"ship", "shipping", "express", "delivery"}]
-
-    def embed_query(self, text):
-        words = text.lower().replace("?", "").replace(".", "").split()
-        return [sum(w in topic for w in words) + 0.01 for topic in self.topics]
-
-    def embed_documents(self, texts):
-        return [self.embed_query(t) for t in texts]
-
-page = "You can return a tent to the shop within 60 days of the day you bought it."
-splitter = RecursiveCharacterTextSplitter(chunk_size=30, chunk_overlap=0)
-
-store = InMemoryVectorStore(ToyEmbeddings())
-store.add_texts(splitter.split_text(page))
-print(store.similarity_search("return a tent", k=1)[0].page_content)
-```
-
-It prints:
-
-```text
-You can return a tent to the
-```
-
-Answer (for the teacher):
-
-```python
-splitter = RecursiveCharacterTextSplitter(chunk_size=200, chunk_overlap=0)
-```
-
-With the fix it prints:
-
-```text
-You can return a tent to the shop within 60 days of the day you bought it.
+found: You can return a tent within 60 days.
+answer: Yes. You can return a tent within 60 days.
 ```
 
 ## Wrap
-Teacher note: Ask: "Why must the chunks and the question use the same embedding model?" One line from them. Then this teaser: "The next lesson makes the search better with filters, keywords and reranking."
+Teacher note: Ask: "Why does the prompt carry the closest document with the question?" One line from them. Then this teaser: "The next lesson makes the search better with filters, keywords and reranking."

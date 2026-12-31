@@ -4,7 +4,7 @@ Goal: keep long conversations under control by clearing old tool results and sum
 
 Format: question-led
 
-Teacher note: About 12 minutes. One question per message, then stop. The learner writes the code; never create or edit their files. Never show a solution before the learner has felt the problem. Wrong answer: one hint and a different question; wrong again: give the answer kindly. If they say "just tell me", tell them. Setup, if needed: `pip install langchain`. No API key is needed: a fake chat model stands in for a real one and its replies are scripted.
+Teacher note: About 12 minutes. One question per message, then stop. The learner writes the code; never create or edit their files. The first guess is optional ('not sure' is fine). After that, teach before you ask. Stuck or 'I don't know': explain, then ask something smaller; after one retry give the answer and why. If they say "just tell me", tell them. Setup: the free NVIDIA key and packages from the Introduction lesson (`pip install langchain langchain-openai`, `NVIDIA_API_KEY` set). Never ask for the key.
 
 ## Problem
 Teacher note: PROBLEM. Tell the story, show the plain Python, ask them to guess what you ask below. Do not name the solution.
@@ -26,12 +26,15 @@ turn 2 sends 3419 characters
 turn 3 sends 5129 characters
 ```
 
-**Your guess:** What would you remove or shrink first?
+**Your guess:** What would you remove or shrink first? A) The newest question B) The long file contents read many turns ago C) Not sure
 
 ## Concept
-Teacher note: Ask this one question after linking the concept to their guess. CONCEPT first, briefly. Question: "What does ClearToolUsesEdit do when the context gets bigger than its trigger?" Options: A) It deletes the whole conversation and starts a new thread. B) It swaps older tool results for a placeholder and keeps the newest ones. C) It asks a model to summarize every message in the thread. D) It removes the tools from the agent so it cannot call them. Right: B. Hint: tool results are the biggest part and can be read again.
+Teacher note: CONCEPT first: teach the text below, link it to their guess, then ask one question. Question: "What does ClearToolUsesEdit do when the context gets bigger than its trigger?" Options: A) It deletes the whole conversation and starts a new thread. B) It swaps older tool results for a placeholder and keeps the newest ones. C) It removes the tools from the agent so it cannot call them. Right: B. Hint: tool results are the biggest part and can be read again.
 
-Context engineering means deciding what goes into each call. `ClearToolUsesEdit` swaps old tool results for a placeholder and keeps the newest. `SummarizationMiddleware` replaces old messages with a short summary.
+**Context engineering** means deciding what goes into each call. `ClearToolUsesEdit` swaps old tool results for a placeholder and keeps the newest. `SummarizationMiddleware` replaces old messages with a short summary.
+
+    before:  old messages ............ + new messages
+    after:   one short summary        + new messages
 
 ### More detail (only if the learner asks)
 
@@ -77,32 +80,40 @@ Inside an agent you pass the edit as `ContextEditingMiddleware(edits=[...])`; `k
 Experiments: lower the clearing trigger. How many tool results show as cleared after each turn? Keep only one message after summarizing. What does a very small `keep` cost?
 
 ## Code
-Teacher note: Show the code. Ask: "The saved history is printed after each turn. When will it first get shorter?" Stop. Then they run it.
+Teacher note: Show the code. Ask: "The saved history is counted after each turn. When will it first get shorter?" Stop. Then they run it.
 
 ```python
-from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
-from langchain.messages import AIMessage
+import os
+from langchain_openai import ChatOpenAI
 from langchain.agents import create_agent
 from langchain.agents.middleware import SummarizationMiddleware
 from langgraph.checkpoint.memory import InMemorySaver
 
-class FakeModel(GenericFakeChatModel):      # stand-in model: no API key
-    def bind_tools(self, tools, **kwargs):  # its replies are scripted below
-        return self
-
-model = FakeModel(messages=iter([AIMessage(f"answer {n}") for n in range(1, 5)]))
-summary = FakeModel(messages=iter([AIMessage("Meena asked about files.")] * 3))
+model = ChatOpenAI(
+    base_url="https://integrate.api.nvidia.com/v1",
+    api_key=os.environ["NVIDIA_API_KEY"],
+    model=os.environ.get("NVIDIA_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b"),
+    extra_body={"chat_template_kwargs": {"enable_thinking": False}},
+    temperature=0)
 
 agent = create_agent(model, checkpointer=InMemorySaver(), middleware=[
-    SummarizationMiddleware(model=summary, trigger=("messages", 6), keep=("messages", 2))])
+    SummarizationMiddleware(model=model, trigger=("messages", 6), keep=("messages", 2))])
 
 config = {"configurable": {"thread_id": "1"}}
 for turn in range(1, 5):
-    result = agent.invoke({"messages": [{"role": "user", "content": f"question {turn}"}]}, config)
+    text = f"Say the number {turn}."
+    result = agent.invoke({"messages": [{"role": "user", "content": text}]}, config)
     print("turn", turn, "history:", len(result["messages"]), "messages")
 ```
 
-Expected:
+How to read it:
+
+- `InMemorySaver` keeps the history between turns.
+- `trigger=("messages", 6)` starts a summary once there are 6 messages or more.
+- `keep=("messages", 2)` leaves the newest 2 messages as they are.
+- The same model writes the answers and the summaries.
+
+One example run (no model words are printed, only counts):
 
 ```text
 turn 1 history: 2 messages
@@ -111,43 +122,5 @@ turn 3 history: 6 messages
 turn 4 history: 4 messages
 ```
 
-## Break
-Teacher note: The learner writes 1 to 3 lines that fix it. Hint if stuck: two settings of the edit decide when it starts and what it keeps. Do not show the answer below until they have tried twice.
-
-Now old tool results should be cleared. The edit is in place, but nothing is cleared: by default it waits for 100000 tokens.
-
-```python
-from langchain.agents.middleware import ClearToolUsesEdit
-from langchain.messages import AIMessage, ToolMessage
-from langchain_core.messages.utils import count_tokens_approximately
-
-messages = []
-for n in ("1", "2", "3"):
-    messages += [AIMessage("", tool_calls=[{"name": "read_file", "args": {}, "id": n}]),
-                 ToolMessage("a long file " * 50, tool_call_id=n)]
-
-edit = ClearToolUsesEdit()
-edit.apply(messages, count_tokens=count_tokens_approximately)
-print([m.content[:11] for m in messages if m.type == "tool"])
-```
-
-It prints:
-
-```text
-['a long file', 'a long file', 'a long file']
-```
-
-Answer (for the teacher):
-
-```python
-edit = ClearToolUsesEdit(trigger=100, keep=1)
-```
-
-With the fix it prints:
-
-```text
-['[cleared]', '[cleared]', 'a long file']
-```
-
 ## Wrap
-Teacher note: Ask: "Why clear tool results before summarizing?" One line from them. Then this teaser: "The next lesson stops a risky action until a person says yes."
+Teacher note: Ask: "Why shorten old messages in a long conversation?" One line from them. Then this teaser: "The next lesson stops a risky action until a person says yes."

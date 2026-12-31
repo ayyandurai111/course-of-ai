@@ -114,8 +114,8 @@
    ]
   },
   {
-   "t": "What you will do",
-   "p": "You will check numbers, reconcile, explain variances, build scenarios and report to management.",
+   "t": "What you will study",
+   "p": "The lessons go from setting up a project and masking confidential data, to tie-outs, the close, variance and forecasts, and then slides, plain language and a dashboard.",
    "on": [
     "b0",
     "b1"
@@ -133,7 +133,7 @@
     "Fair",
     "Medium"
    ],
-   "src": "You will check numbers, reconcile, explain variances, build scenarios and report to management.",
+   "src": "The lessons go from setting up a project and masking confidential data, to tie-outs, the close, variance and forecasts, and then slides, plain language and a dashboard.",
    "d": "Every figure stays traced to its source.",
    "dsrc": [
     "Every figure stays traced to its source."

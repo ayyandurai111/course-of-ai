@@ -5,14 +5,14 @@ Goal: Write a skill body with steps, a format and gotchas that tell the model wh
 Format: question-led
 
 ## Problem
-Teacher note: Tell the story. Question: "The body says be accurate and be clear. Why did nothing change?" Hint: would the model try to be unclear without the skill? Answer: the model already tries to do that.
+Teacher note: Tell the story. Question: "The body says be accurate and be clear. Why did nothing change? A) the model did not read it B) the model already tries to do that C) Not sure". Hint: do not hint or retry. Answer: any choice is fine; the idea comes next.
 
 A team writes a skill for meeting notes. The body says: "Be accurate. Be clear. Write high quality notes." The next summary looks the same as before, and it still names an owner for a task that nobody took.
 
 Why did nothing change, and what would you write?
 
 ## Concept
-Teacher note: Link to their guess. Question: "Which line belongs in a skill body? A) Write clearly. B) If no date was said, write no date. C) Be a helpful assistant. D) Use your judgment." Hint: which one could the model not know? Second question if wrong: "Which is a gotcha? A) Do your best. B) Think carefully. C) A wish is not a decision. D) Be polite." (C). Answer: B.
+Teacher note: Link to their guess. Question: "Which line belongs in a skill body? A) Write clearly. B) If no date was said, write no date. C) Be a helpful assistant." Hint: which one could the model not know? Second question if wrong: "Which is a gotcha? A) Do your best. B) Think carefully. C) A wish is not a decision." (C). Answer: B.
 
 A skill only helps with what the model cannot guess:
 
@@ -20,14 +20,54 @@ A skill only helps with what the model cannot guess:
 - **your format**, shown and not described,
 - **your gotchas**, the mistakes the model makes without being told.
 
+For example, a gotcha: "A wish is not a decision. Do not list it as one."
+
 Keep the body short: under 500 lines and under 5,000 tokens is the recommendation.
 
-## Code
-Teacher note: Show the code, not the output. Question: "How many hints will the weak body get?" Then they run it and report. Call next_stage only after the run. Hint: check the body against each rule. Answer: three hints.
+### Go deeper (only if the learner asks)
+**Leave out what the model already knows.** "Be accurate" changes little. "Write dates as 2026-03-05" changes the output.
 
-A small checker gives hints about a body. It cannot tell if the instructions are good.
+**A body that works usually has**
+
+    Steps:
+    1. Read the whole transcript.
+    2. List decisions, then action items.
+    Format:
+    - Decision: <text>
+    - Action: <task> (owner: <name or none>)
+    Gotchas:
+    - A wish is not a decision.
+    - Never invent an owner.
+
+**Say why when it helps.** "Never invent an owner, because people act on this list" lets the model handle cases you did not write down.
+
+**Show, do not describe.** One short example of good output teaches the format better than a paragraph about it.
+
+**Grow it from failures.** Run the task without the skill, note what goes wrong, write only the lines that fix it, and run again. Delete lines that change nothing: each one takes room and attention.
+
+**About the checker.** It only looks for the words "1.", "Format:" and "Gotchas:". A body can pass it and still be poor. Read the real output.
+
+## Code
+Teacher note: Show the code, not the output. Question: "How many calls go to the model, and what is different between them?" Then they run it and report. Call next_stage only after the run. Hint: look at the loop. Answer: two calls with the same request; only the second has the skill body as a system message.
+
+You compare the same task with and without the skill, on a real model. A small checker gives hints about a body. It cannot tell if the instructions are good.
+
+Setup is the same as in "What Is a Harness?": `pip install openai` and your key in `NVIDIA_API_KEY`.
 
 ```python
+import json, os
+from openai import OpenAI
+
+client = OpenAI(base_url="https://integrate.api.nvidia.com/v1",
+                api_key=os.environ["NVIDIA_API_KEY"])
+MODEL = os.environ.get("NVIDIA_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b")
+
+def chat(messages, **extra):
+    reply = client.chat.completions.create(
+        model=MODEL, messages=messages, max_tokens=1000,
+        extra_body={"chat_template_kwargs": {"enable_thinking": False}}, **extra)
+    return reply.choices[0].message
+
 def hints(body):
     found = []
     if "1." not in body:
@@ -39,46 +79,36 @@ def hints(body):
     return found
 
 weak = "Be accurate. Be clear. Write high quality notes."
-print(hints(weak))
+print("hints:", hints(weak))
+
+talk = "Summarise: We agreed to ship Friday. Someone should update the docs."
+for label, body in [("without skill", ""), ("with weak skill", weak)]:
+    messages = [{"role": "user", "content": talk}]
+    if body:
+        messages.insert(0, {"role": "system", "content": body})
+    print(label + ":", chat(messages, temperature=0).content)
 ```
 
-Expected output:
+How to read it:
+
+- `hints` looks for numbered steps, a format and gotchas in the body.
+- The loop runs one request twice, with nothing and with the weak body.
+- The body goes in as a system message, the way an agent adds a loaded skill.
+- Compare the two answers: what did the weak body change?
+
+Expected output. This is one example run: a real model words things differently and may choose differently, so compare the shape, not the words.
 
 ```text
-['no numbered steps', 'no format', 'no gotchas']
+hints: ['no numbered steps', 'no format', 'no gotchas']
+without skill: Ship on Friday. Sam will update the docs.
+with weak skill: Ship on Friday. Sam will update the docs by Friday.
 ```
-
-## Break
-Teacher note: The learner writes the gotcha lines; you do not. Question: "What will you tell the model to write when nobody took a task, and when no date was said?" Hint: say the exact words you want to see. Answer: two lines such as "- If nobody took a task, write: owner nobody yet." and "- If no date was said, write: no date."
-
-This body passes the checker but still lets the model invent things, because its gotcha is vague. Add this below your code and run it:
-
-```python
-body = """1. Read all the text.
-2. List decisions, then action items.
-Format: - owner: task (due date)
-Gotchas:
-- Be careful with owners and dates."""
-
-def gaps(text):
-    return [rule for rule in ("nobody yet", "no date") if rule not in text]
-
-print(hints(body), gaps(body))
-```
-
-Expected output:
-
-```text
-[] ['nobody yet', 'no date']
-```
-
-Replace the vague line with 1 to 3 lines that say what to write, until both lists are empty.
 
 ## Wrap
-Teacher note: Question: "In one line: what should go into a skill body?" Hint: think of the vague line you removed. Answer: what the model cannot guess, such as your steps, format and gotchas.
+Teacher note: Question: "In your own words: what should go into a skill body?" Hint: What can the model not guess about your job? Answer: What the model cannot guess, such as your steps, format and gotchas.
 
 To know a skill helps, do the same task with and without it and compare. A checker like yours sees only words and shape, not quality.
 
-In one line, what should go into a skill body?
+In your own words, what should go into a skill body?
 
 Next, in "Loading in Layers, and Scripts": what happens when there are forty of these bodies?

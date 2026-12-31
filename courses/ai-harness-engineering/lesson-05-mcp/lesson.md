@@ -2,14 +2,14 @@
 
 Goal: Move your tools out of the agent into a separate server that any agent can use, through the Model Context Protocol.
 
-Teacher note (flow: five stages): The learner does the thinking; aim for about 12 minutes. One stage per message and ONE question, then STOP. Never show a solution before the learner has felt the problem. Wrong answer: one hint and a different question; wrong again: give the answer kindly. 'Just tell me': tell them. The learner writes every fix; never create or edit their files.
+Teacher note (flow: five stages): The learner does the thinking; aim for about 12 minutes. One stage per message and ONE question, then STOP. The first guess is optional ('not sure' is fine). After that, teach before you ask. Stuck or 'I don't know': explain, then ask something smaller; after one retry give the answer and why. 'Just tell me': tell them. Never create or edit their files.
 
 ## Problem
 
 A team has three agents. Each has its own copy of a `search_tickets` tool. One day the ticket system changes how its API works. The team fixes two of the copies and forgets the third. For a week one agent returns old data, and nobody can tell why.
 
-Teacher note (question): How would you set it up so this cannot happen again?
-Teacher note (hint): Copying better is not the answer. How many places should the tool live in?
+Teacher note (question): Three copies of one tool, and one was forgotten. What would you guess is safer? A) Keep one copy that all agents use B) Keep three and be careful C) Not sure
+Teacher note (hint): Do not hint or retry. Any choice, or 'not sure', is fine: go on to the idea.
 Teacher note (answer): One place: a separate program that all three agents talk to.
 
 ## Concept
@@ -45,81 +45,68 @@ Teacher note (answer): A. The server offers tools; the model decides when to ask
 
 ## Code
 
-This is a simplified imitation in one file, not the real protocol: one `server` function that two agents call.
+A real MCP server and a real agent in one file, using the official `mcp` Python SDK. The agent starts the server, reads its tools, and the NVIDIA model picks one. Also run `pip install mcp`, and save the file as `tickets.py`.
+
+Setup is the same as in "What Is a Harness?": `pip install openai` and your key in `NVIDIA_API_KEY`.
 
 ```python
-def search_tickets(word):
-    return f"3 tickets about {word}"
+import asyncio, json, os, sys
+from mcp import Client, StdioServerParameters
+from mcp.client.stdio import stdio_client
+from mcp.server import MCPServer
 
-TOOLS = {"search_tickets": search_tickets}
+server = MCPServer("tickets")
 
-def server(method, name=None, arg=None):
-    if method == "tools/list":
-        return list(TOOLS)
-    return TOOLS[name](arg)
+@server.tool()
+def search_tickets(word: str) -> str:
+    """Search support tickets for one word."""
+    tickets = ["login fails on phone", "payment is slow", "login code is late"]
+    return "; ".join(t for t in tickets if word.lower() in t) or "none"
 
-for agent in ["support", "sales"]:
-    print(agent, "sees", server("tools/list"))
-    print(agent, "gets", server("tools/call", "search_tickets", "login"))
+async def agent():
+    from openai import OpenAI
+    llm = OpenAI(base_url="https://integrate.api.nvidia.com/v1",
+                 api_key=os.environ["NVIDIA_API_KEY"])
+    start = StdioServerParameters(command=sys.executable, args=[__file__, "serve"])
+    async with Client(stdio_client(start)) as mcp:
+        found = (await mcp.list_tools()).tools                 # tools/list
+        print("server offers:", [t.name for t in found])
+        tools = [{"type": "function", "function": {
+            "name": t.name, "description": t.description,
+            "parameters": t.input_schema}} for t in found]
+        msg = llm.chat.completions.create(
+            model=os.environ.get("NVIDIA_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b"),
+            messages=[{"role": "user", "content": "Find the login tickets."}],
+            tools=tools, max_tokens=1000,
+            extra_body={"chat_template_kwargs": {"enable_thinking": False}},
+        ).choices[0].message
+        for call in msg.tool_calls or []:
+            args = json.loads(call.function.arguments)
+            result = await mcp.call_tool(call.function.name, args)   # tools/call
+            print("result:", result.content[0].text)
+
+if "serve" in sys.argv:
+    server.run()                 # this process is the MCP server
+else:
+    asyncio.run(agent())         # this process is the agent
 ```
 
-Teacher note (expected output): show this only AFTER the learner predicted and ran it.
+How to read it:
+
+- `@server.tool()` turns a plain function into a tool the MCP server offers.
+- `list_tools` asks the server what it offers, and the list is rewritten for the model.
+- `call_tool` sends the model's request to the server, which runs the function.
+- The same file is both sides: with `serve` it is the server, without it the agent.
+
+Teacher note (expected output): show this only AFTER the learner predicted and ran it. This is one example run: a real model words things differently and may choose differently, so compare the shape, not the words. If it differs, ask why.
 ```text
-support sees ['search_tickets']
-support gets 3 tickets about login
-sales sees ['search_tickets']
-sales gets 3 tickets about login
+server offers: ['search_tickets']
+result: login fails on phone; login code is late
 ```
 
-Teacher note (question): What will the two agents see and get?
-Teacher note (hint): They ask the same server.
-Teacher note (answer): Both see ['search_tickets'] and both get "3 tickets about login".
-
-## Break
-
-A server started on your computer (the stdio transport) talks through its standard output. Someone adds a `print` to a tool for debugging, and the client breaks: that line is not a message.
-
-```python
-import io, json, sys
-from contextlib import redirect_stdout
-
-def tool():
-    print("searching...")              # debug line
-    return "3 tickets"
-
-channel = io.StringIO()                # stands for the server's stdout
-with redirect_stdout(channel):
-    result = tool()
-    print(json.dumps({"result": result}))
-
-for line in channel.getvalue().splitlines():
-    try:
-        print("client got:", json.loads(line)["result"])
-    except ValueError:
-        print("client: cannot parse:", line)
-```
-
-Output of the broken code:
-
-```text
-client: cannot parse: searching...
-client got: 3 tickets
-```
-
-Teacher note (question): Keep the debug message but stop it breaking the protocol. Change 1 line.
-Teacher note (hint): A program has two output streams. Only one is the protocol channel.
-Teacher note (answer): Send the debug print to sys.stderr.
-
-Teacher note (fix): private. The learner writes it; one way that works:
-```fix
--    print("searching...")              # debug line
-+    print("searching...", file=sys.stderr)
-```
-
-Teacher note (output after the fix):
-```text
-client got: 3 tickets
-```
+Teacher note (question): What will the server offer, and which tickets come back for the login request?
+Teacher note (hint): Look at the function marked `@server.tool()`.
+Teacher note (answer): It offers search_tickets and returns the two login tickets.
 
 ## Wrap
 

@@ -284,57 +284,6 @@
       ]
     },
     {
-      "t": "Notes can be wrong or old",
-      "p": "Date every note, and check before trusting it.",
-      "on": [
-        "n"
-      ],
-      "ed": [],
-      "pk": [
-        "n",
-        "n"
-      ],
-      "bub": [
-        "n",
-        "Wrong, old, or dangerous",
-        "bad"
-      ],
-      "m": [
-        "—",
-        "Risky",
-        "—"
-      ],
-      "src": "It can be wrong, because the agent may have made a mistake when it wrote the note",
-      "d": "Memory has three quiet problems. It can be wrong, it can be old, and it can be dangerous: whatever the agent writes goes back into the context of every future run. Put a date on each note and tell the agent to check before it trusts one.",
-      "dsrc": [
-        "Memory has three quiet problems.",
-        "whatever the agent writes goes back into the context of every future run",
-        "so put a date on each note and tell the agent to check before it trusts one"
-      ],
-      "deep": [
-        {
-          "h": "Three quiet problems",
-          "li": [
-            "Wrong: the agent made a mistake when writing the note.",
-            "Old: the code changed after the note was written.",
-            "Dangerous: the note goes back into every future run."
-          ],
-          "src": [
-            "Memory has three quiet problems",
-            "whatever the agent writes goes back into the context of every future run"
-          ]
-        },
-        {
-          "h": "How to protect yourself",
-          "p": "A bad web page could trick the agent into saving an instruction. Treat memory like any other input.",
-          "src": [
-            "put a date on each note and tell the agent to check before it trusts one",
-            "Memory is input, so treat it with the same care as any other input"
-          ]
-        }
-      ]
-    },
-    {
       "t": "Forgetting is part of the job",
       "p": "Load the newest notes, merge old ones, delete the done ones.",
       "on": [
@@ -420,16 +369,6 @@
       ],
       "ok": 2,
       "why": "Right. When the run ends, state is gone. Memory is what you keep for later runs."
-    },
-    {
-      "q": "Why put a date on every note?",
-      "o": [
-        "The code may have changed after the note was written",
-        "Notes must be sorted by day",
-        "The model cannot read undated notes"
-      ],
-      "ok": 0,
-      "why": "Right. A note can be old, so the agent should check before it trusts one."
     }
   ],
   "terms": [

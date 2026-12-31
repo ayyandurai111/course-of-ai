@@ -1,0 +1,18 @@
+{
+ "code": [
+  {
+   "tool_calls": [
+    {
+     "name": "load_skill",
+     "arguments": {
+      "name": "meeting-notes"
+     }
+    }
+   ]
+  },
+  {
+   "content": "Decision: ship on Friday.\nAction: update the docs (no owner named)."
+  }
+ ],
+ "break": []
+}

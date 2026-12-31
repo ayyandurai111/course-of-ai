@@ -4,7 +4,7 @@ Goal: Score the final answers for faithfulness and correctness, using a judge mo
 
 Format: question-led
 
-Teacher note (how to teach): Teach one stage at a time and ask one question per message. The learner guesses before any solution, runs the code and writes the fix. Never create or edit their files. Keep it short and friendly. Praise only real things. Never invent numbers or claims.
+Teacher note (how to teach): Teach one stage at a time and ask one question per message. The first guess is optional; after that teach before you ask, and on 'I don't know' explain instead of asking again. The learner runs the code. Never create or edit their files. Keep it short and friendly. Praise only real things. Never invent numbers or claims.
 
 ## Stage 1: Problem
 
@@ -15,14 +15,15 @@ A team's retrieval score is perfect.
 
 The chunk says 60 days. It says nothing about shipping costs.
 
-Teacher note: Ask: "Why did a perfect retrieval score not catch this?" Then STOP. A good answer: Retrieval only checks that the right chunk was found, not what the model wrote. If it is wrong, give this hint: "What exactly does a retrieval score look at?" and ask: "Does hit@k ever read the answer?" If wrong again, give the answer kindly and go on. Do not give the solution in this stage.
+Teacher note: Ask, as an optional guess from everyday sense: "What could be wrong with this answer?" A) It adds a claim the chunk never made  B) The number 60 is wrong  C) Not sure. Then STOP. Any reply is fine. No hint and no retry: go on to the concept. Do not give the solution in this stage.
 
 ## Stage 2: Concept
 
 Score the answers too. **Faithful**: is every claim supported by the retrieved text? **Correct**: does it agree with a reference answer a person wrote? A second model call, the **judge**, grades both and replies in JSON. The judge can be wrong, so read a sample of its reasons.
 
-Teacher note: Start by linking this to the learner's guess, in one sentence. Explain briefly. Then ask one multiple-choice question: "An answer is correct but adds an unsupported claim. Which check fails?" A) Faithful  B) hit@k  C) MRR  D) None
-Teacher note: The answer is A: Faithful. Then STOP. If the pick is wrong, give this hint: "One check compares with the retrieved text." and ask: "Which check asks whether the text supports every claim?" If wrong again, give the answer kindly and go on.
+For example, "we pay the return shipping" is unsupported if the chunk says nothing about shipping, so the answer is not faithful.
+
+Teacher note: Teach the text above first. Then ask: "An answer is correct but adds an unsupported claim. Which check fails?" A) Faithful  B) hit@k  C) MRR. Then STOP. The answer is A. If wrong, give this hint: "One check compares with the retrieved text." If wrong again, give the answer kindly and go on.
 
 ### More, only if the learner asks
 
@@ -49,69 +50,58 @@ A judge can be too kind, or like long answers. Read a sample of its reasons by h
 
 ## Stage 3: Code
 
-Show this program in the chat. The learner reads it first.
+Run this with the same setup as lesson 1: `openai` installed and `NVIDIA_API_KEY` set.
 
 ```python
-chunk = "tents can be returned within 60 days"
-claims = ["returned within 60 days", "we pay the return shipping"]
+import os
+from openai import OpenAI
 
-supported = [c for c in claims if c in chunk]
-print("supported:", len(supported), "of", len(claims))
-print("faithful:", len(supported) == len(claims))
-```
+client = OpenAI(base_url="https://integrate.api.nvidia.com/v1",
+                api_key=os.environ["NVIDIA_API_KEY"])
 
-Teacher note: Ask: "What do you think it prints?" Then STOP. After the guess, ask them to run it and tell you what they see. Why it prints that: Only the first claim is in the chunk, so the answer is not faithful. This toy judge compares text; a real judge is a model. If the guess is wrong, give this hint: "Is each claim written inside the chunk?" and ask: "Does the chunk mention shipping?" If wrong again, explain kindly and let them run it.
+MODEL = os.environ.get("NVIDIA_MODEL", "mistralai/mistral-large-4-1t-a52b")
 
-Expected output:
+def ask(prompt):
+    reply = client.chat.completions.create(
+        model=MODEL, messages=[{"role": "user", "content": prompt}])
+    return reply.choices[0].message.content
 
-```text
-supported: 1 of 2
-faithful: False
-```
-
-## Stage 4: Break
-
-The judge adds friendly words around its JSON, and the program breaks.
-
-```python
 import json
+import re
 
-reply = 'Sure! Here is my grade: {"faithful": false} Hope this helps.'
+chunk = "Tents can be returned within 60 days."
+answer = "60 days, and we pay the return shipping."
+reference = "60 days."
 
-try:
-    text = reply
-    print(json.loads(text))
-except json.JSONDecodeError:
-    print("could not read the grade")
+reply = ask(f"Context: {chunk}\nAnswer: {answer}\nReference: {reference}\n"
+            "Is every claim in the answer supported by the context (faithful)? "
+            "Does it agree with the reference (correct)? "
+            'Reply only with JSON: {"faithful": true or false, "correct": true or false, "reason": "..."}')
+
+match = re.search(r"\{.*\}", reply, re.S)
+grade = json.loads(match.group()) if match else {}
+print("FAITHFUL:", grade.get("faithful"))
+print("CORRECT:", grade.get("correct"))
+print("REASON:", grade.get("reason"))
 ```
 
-It prints:
+How to read it:
+
+- A second model call acts as the judge.
+- It is asked to reply in JSON.
+- `re.search` takes the JSON part even if words surround it.
+
+Teacher note: Show the program and "How to read it". Ask: "Should this answer be marked faithful?" Then STOP. The answer: No: the shipping claim is not in the context. If wrong, give this hint: "Check each claim against the chunk." If wrong again, explain kindly. Then ask them to run it. Real wording and numbers will differ.
+
+Example output (illustrative; yours will differ):
 
 ```text
-could not read the grade
+FAITHFUL: False
+CORRECT: True
+REASON: The shipping claim is not in the context.
 ```
 
-Teacher note: Ask: "Which 1 to 3 lines would you change to fix it?" Then STOP. The learner writes the lines. If the fix is wrong, give this hint: "Keep only the part from the first brace to the last." and ask: "Where does the JSON begin and end inside the reply?" If wrong again, show the model fix kindly and go on. Any fix that works is fine.
-
-Model fix. Replace:
-
-```python
-    text = reply
-```
-
-With:
-
-```python
-    text = reply[reply.index("{"):reply.rindex("}") + 1]
-```
-
-Fixed output:
-
-```text
-{'faithful': False}
-```
-
-## Stage 5: Wrap
+## Stage 4: Wrap
 
 Teacher note: Ask: "In one line: why score answers as well as retrieval?" Then STOP. A good answer: The model can add or change things even when the right chunk was found. If it is wrong, give this hint: "Which step comes after finding?" and ask: "Can a good page still be misread?" If wrong again, give the answer kindly and go on.
 Teacher note: After the learner's line, call next_stage with their words. Then give a one-sentence teaser for the next lesson, "Caching Layers". Its goal is: "Stop paying twice for the same work by caching embeddings and exact answers." Promise nothing beyond that.

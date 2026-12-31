@@ -1,0 +1,46 @@
+{
+ "code": [
+  {
+   "match": "Use remember",
+   "tool_calls": [
+    {
+     "name": "remember",
+     "arguments": {
+      "text": "likes short answers"
+     }
+    }
+   ]
+  },
+  {
+   "match": "saved",
+   "content": "Saved."
+  },
+  {
+   "match": "Use recall",
+   "tool_calls": [
+    {
+     "name": "recall",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "match": "likes short answers",
+   "content": "You like short answers."
+  },
+  {
+   "match": "Use recall",
+   "tool_calls": [
+    {
+     "name": "recall",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "match": "nothing saved",
+   "content": "I know nothing about you yet."
+  }
+ ],
+ "break": []
+}

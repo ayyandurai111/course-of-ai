@@ -2,14 +2,14 @@
 
 Goal: Measure whether your agent works, see what it did, and find out why it fails.
 
-Teacher note (flow: five stages): The learner does the thinking; aim for about 12 minutes. One stage per message and ONE question, then STOP. Never show a solution before the learner has felt the problem. Wrong answer: one hint and a different question; wrong again: give the answer kindly. 'Just tell me': tell them. The learner writes every fix; never create or edit their files.
+Teacher note (flow: five stages): The learner does the thinking; aim for about 12 minutes. One stage per message and ONE question, then STOP. The first guess is optional ('not sure' is fine). After that, teach before you ask. Stuck or 'I don't know': explain, then ask something smaller; after one retry give the answer and why. 'Just tell me': tell them. Never create or edit their files.
 
 ## Problem
 
 A developer adds one line to her agent's system prompt: "Keep answers short." A few days later users say the agent gives worse answers. Nobody can say when it started, or why. She has no tests to rerun and no record to read.
 
-Teacher note (question): What would you set up so you catch this in minutes?
-Teacher note (hint): How do you usually find out that a code change broke something?
+Teacher note (question): Answers got worse and nobody knows when. What would have helped? A) A few test questions run after every change B) Waiting for more complaints C) Not sure
+Teacher note (hint): Do not hint or retry. Any choice, or 'not sure', is fine: go on to the idea.
 Teacher note (answer): A small set of test tasks, run after every change, plus a record of each step.
 
 ## Concept
@@ -35,66 +35,62 @@ Teacher note (answer): A. Grade the outcome when you can.
 
 ## Code
 
-A tiny test run: the fake agent only reads files when its prompt does not ask for short answers.
+A real test run: two system prompts, three trials each. The grader checks whether the agent looked before answering.
+
+Setup is the same as in "What Is a Harness?": `pip install openai` and your key in `NVIDIA_API_KEY`.
 
 ```python
-def agent(prompt):
-    if "short" in prompt:
-        return {"answer": "12", "tools": []}          # guesses
-    return {"answer": "2", "tools": ["list_files"]}
+import os
+from openai import OpenAI
 
-def grade(result):
-    return "list_files" in result["tools"] and result["answer"] == "2"
+client = OpenAI(base_url="https://integrate.api.nvidia.com/v1",
+                api_key=os.environ["NVIDIA_API_KEY"])
+MODEL = os.environ.get("NVIDIA_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b")
 
-for prompt in ["Help the user.", "Help the user. Keep answers short."]:
-    print(prompt, "->", "PASS" if grade(agent(prompt)) else "FAIL")
+def ask(messages, **extra):
+    reply = client.chat.completions.create(
+        model=MODEL, messages=messages, max_tokens=1000,
+        extra_body={"chat_template_kwargs": {"enable_thinking": False}}, **extra)
+    return reply.choices[0].message
+
+def tool(name, description, *inputs):
+    return {"type": "function", "function": {
+        "name": name, "description": description,
+        "parameters": {"type": "object", "required": list(inputs),
+                       "properties": {i: {"type": "string"} for i in inputs}}}}
+
+tools = [tool("list_files", "List the files in the project folder.")]
+
+def agent(system):
+    msg = ask([{"role": "system", "content": system},
+               {"role": "user", "content": "How many files are in my project?"}],
+              tools=tools)
+    return [c.function.name for c in msg.tool_calls or []]
+
+def grade(used):
+    return "list_files" in used            # did it look before answering?
+
+for system in ["Use tools to find facts.",
+               "Answer at once with a number. Never use tools."]:
+    passed = sum(grade(agent(system)) for trial in range(3))
+    print(f"{passed}/3 passed:", system)
 ```
 
-Teacher note (expected output): show this only AFTER the learner predicted and ran it.
+How to read it:
+
+- `agent` returns the names of the tools the model asked for.
+- `grade` passes a trial only if the model asked to list the files.
+- Each system prompt gets three trials, because runs differ.
+
+Teacher note (expected output): show this only AFTER the learner predicted and ran it. This is one example run: a real model words things differently and may choose differently, so compare the shape, not the words. If it differs, ask why.
 ```text
-Help the user. -> PASS
-Help the user. Keep answers short. -> FAIL
+3/3 passed: Use tools to find facts.
+0/3 passed: Answer at once with a number. Never use tools.
 ```
 
-Teacher note (question): Which prompt passes?
-Teacher note (hint): The grader wants a tool call and the right answer.
-Teacher note (answer): The first passes; the second fails.
-
-## Break
-
-Second problem: agents do not behave the same every time. This one fails one run in ten, but the test runs it only once and says all is well.
-
-```python
-def run_agent(trial):
-    return trial % 10 != 9        # fails one run in ten
-
-def evaluate():
-    passed = run_agent(0)
-    return "PASS" if passed else "FAIL"
-
-print(evaluate())
-```
-
-Output of the broken code:
-
-```text
-PASS
-```
-
-Teacher note (question): Change 1 line so the task passes only if all 10 trials pass.
-Teacher note (hint): Python has a function that is True only when every item is True.
-Teacher note (answer): passed = all(run_agent(t) for t in range(10))
-
-Teacher note (fix): private. The learner writes it; one way that works:
-```fix
--    passed = run_agent(0)
-+    passed = all(run_agent(t) for t in range(10))
-```
-
-Teacher note (output after the fix):
-```text
-FAIL
-```
+Teacher note (question): Which prompt will pass more trials?
+Teacher note (hint): One prompt forbids tools.
+Teacher note (answer): The first. The second tells the model not to look.
 
 ## Wrap
 

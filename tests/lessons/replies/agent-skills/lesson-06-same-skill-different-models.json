@@ -1,0 +1,21 @@
+{
+ "code": [
+  {
+   "tool_calls": [
+    {
+     "name": "run_script",
+     "arguments": {
+      "path": "scripts/total.py"
+     }
+    }
+   ]
+  },
+  {
+   "content": "The total is 473.50."
+  },
+  {
+   "content": "The total is 472.50."
+  }
+ ],
+ "break": []
+}

@@ -12,12 +12,12 @@ Nisha (made up) is an office administrator. Every week she builds a report from 
 
 - **Who it is for.** Office professionals who do not write code. You need no technical skill.
 - **What you will do.** You will hand multi-step work to an AI agent safely. You set limits first, give it context and skills, schedule recurring drafts, and learn how to stop it.
+- **Course path.** The lessons start with permissions and approvals, then standing context, skills and plugins, then work in the browser and in Office files, then scheduled and proactive agents, and last what to do when it goes wrong.
 - **How a lesson runs.** Each lesson has three steps: the idea, a demo with your turn, and a check of your work. You do the work and the AI teacher gives feedback.
 - **Your work kit.** Each lesson ends with something to keep. By the end you hold prompts and checklists that you use at work.
 
 **More detail**
 
-- **Course path.** The lessons start with permissions and approvals, then standing context, skills and plugins, then work in the browser and in Office files, then scheduled and proactive agents, and last what to do when it goes wrong.
 - **Three steps.** Step 1 is the idea. Step 2 is a demo of a weak and a strong prompt, then your turn. Step 3 checks your work against a short checklist.
 - **One question first.** Before each practice the AI teacher asks you one question about the idea. If you pick a wrong answer, you get a hint first.
 - **Feedback.** After you paste your work, the AI teacher names one strength, one fix and one retry. Then it asks a few check questions.

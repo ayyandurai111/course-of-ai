@@ -4,7 +4,7 @@ Goal: split a job between specialist agents, with a supervisor that calls them l
 
 Format: question-led
 
-Teacher note: About 12 minutes. One question per message, then stop. The learner writes the code; never create or edit their files. Never show a solution before the learner has felt the problem. Wrong answer: one hint and a different question; wrong again: give the answer kindly. If they say "just tell me", tell them. Setup, if needed: `pip install langchain`. No API key is needed: a fake chat model stands in for a real one and its replies are scripted.
+Teacher note: About 12 minutes. One question per message, then stop. End it with the ONE understanding question and WAIT for the learner's own answer. The learner writes the code; never create or edit their files. The first guess is optional ('not sure' is fine). After that, teach before you ask. Stuck or 'I don't know': explain, then ask something smaller; after one retry give the answer and why. If they say "just tell me", tell them. Setup: the free NVIDIA key and packages from the Introduction lesson (`pip install langchain langchain-openai`, `NVIDIA_API_KEY` set). Never ask for the key.
 
 ## Problem
 Teacher note: PROBLEM. Tell the story, show the plain Python, ask them to guess what you ask below. Do not name the solution.
@@ -23,12 +23,16 @@ It prints:
 one prompt must explain 5 tools
 ```
 
-**Your guess:** How would you split this up?
+**Your guess:** How would you split this up? A) Put everything into one longer prompt B) Give each job to its own helper with only its own tools C) Not sure
 
 ## Concept
-Teacher note: Ask this one question after linking the concept to their guess. CONCEPT first, briefly. Question: "In the subagents pattern, what does the supervisor see of a subagent's work?" Options: A) Only the subagent's final message, so its result must be in that message. B) Every message and tool call that the subagent made. C) Nothing at all, because subagents run in secret. D) Only the subagent's system prompt and its tool list. Right: A. Hint: think about what the wrapper function returns.
+Teacher note: CONCEPT first: teach the text below, link it to their guess, then ask one question. Question: "In the subagents pattern, what does the supervisor see of a subagent's work?" Options: A) Every message and tool call the subagent made. B) Only the subagent's final message. C) Only the subagent's tool list. Right: B. Hint: think about what the wrapper function returns.
 
-Give each job to a specialist agent with its own prompt and tools. With subagents, a supervisor calls each specialist as a tool and sees only its final message. With a router, one cheap step picks a specialist.
+In a **multi-agent** design each job goes to a **specialist agent** with its own short prompt and tools. With **subagents**, a main agent (the **supervisor**) calls each specialist as if it were a tool. With a **router**, one cheap step picks a specialist.
+
+    user -> supervisor -> ask_docs_agent(question) -> docs agent -> final message back
+
+Example: you wrap `docs_agent.invoke(...)` in a function with `@tool`. The supervisor sends a question and gets back only the specialist's final message, so the result must be in it.
 
 ### More detail (only if the learner asks)
 
@@ -73,85 +77,46 @@ The LangChain docs describe subagents, handoffs, skills, routers and custom work
 Experiments: ask a two-part question and a one-part question. Does it call exactly the ones it needs? Then make one tool description vague. This is how much the description steers the routing.
 
 ## Code
-Teacher note: Show the code. Ask: "What will the supervisor's tool result say?" Stop. Then they run it.
+Teacher note: Show the code. Ask: "Which agent writes the text that is printed after 'supervisor sees:'?" Stop. Then they run it.
 
 ```python
-from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
-from langchain.messages import AIMessage
+import os
+from langchain_openai import ChatOpenAI
 from langchain.agents import create_agent
 from langchain.tools import tool
 
-class FakeModel(GenericFakeChatModel):      # stand-in model: no API key
-    def bind_tools(self, tools, **kwargs):  # its replies are scripted below
-        return self
-
-docs_agent = create_agent(FakeModel(messages=iter([AIMessage("Returns: 60 days.")])))
+model = ChatOpenAI(
+    base_url="https://integrate.api.nvidia.com/v1",
+    api_key=os.environ["NVIDIA_API_KEY"],
+    model=os.environ.get("NVIDIA_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b"),
+    extra_body={"chat_template_kwargs": {"enable_thinking": False}},
+    temperature=0)
+docs_agent = create_agent(model, system_prompt="Shop fact: tents can be returned within 60 days.")
 
 @tool("ask_docs_agent", description="Ask the documents specialist a full question.")
 def ask_docs(question: str) -> str:
     result = docs_agent.invoke({"messages": [{"role": "user", "content": question}]})
     return result["messages"][-1].text
 
-supervisor = create_agent(FakeModel(messages=iter([
-    AIMessage("", tool_calls=[{"name": "ask_docs_agent",
-                               "args": {"question": "What is the tent return window?"}, "id": "1"}]),
-    AIMessage("You have 60 days.")])), tools=[ask_docs])
+supervisor = create_agent(model, tools=[ask_docs],
+                          system_prompt="Ask the documents specialist before you answer.")
 result = supervisor.invoke({"messages": [{"role": "user", "content": "Tent returns?"}]})
 print("supervisor sees:", result["messages"][-2].text)
+print("answer:", result["messages"][-1].text)
 ```
 
-Expected:
+How to read it:
+
+- `docs_agent` is a normal agent with its own instructions.
+- `@tool` wraps it, so the supervisor can call it.
+- The wrapper returns the last message of the specialist.
+- `messages[-2]` is the tool result that the supervisor read.
+
+One example run (your wording may differ):
 
 ```text
-supervisor sees: Returns: 60 days.
-```
-
-## Break
-Teacher note: The learner writes 1 to 3 lines that fix it. Hint if stuck: which message in the list is the answer? Do not show the answer below until they have tried twice.
-
-The specialist does its work, but the supervisor gets the question back instead of the answer.
-
-```python
-from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
-from langchain.messages import AIMessage
-from langchain.agents import create_agent
-from langchain.tools import tool
-
-class FakeModel(GenericFakeChatModel):      # stand-in model: no API key
-    def bind_tools(self, tools, **kwargs):  # its replies are scripted below
-        return self
-
-docs_agent = create_agent(FakeModel(messages=iter([AIMessage("Returns: 60 days.")])))
-
-@tool("ask_docs_agent", description="Ask the documents specialist a full question.")
-def ask_docs(question: str) -> str:
-    result = docs_agent.invoke({"messages": [{"role": "user", "content": question}]})
-    return result["messages"][0].text
-
-supervisor = create_agent(FakeModel(messages=iter([
-    AIMessage("", tool_calls=[{"name": "ask_docs_agent",
-                               "args": {"question": "What is the tent return window?"}, "id": "1"}]),
-    AIMessage("You have 60 days.")])), tools=[ask_docs])
-result = supervisor.invoke({"messages": [{"role": "user", "content": "Tent returns?"}]})
-print("supervisor sees:", result["messages"][-2].text)
-```
-
-It prints:
-
-```text
-supervisor sees: What is the tent return window?
-```
-
-Answer (for the teacher):
-
-```python
-return result["messages"][-1].text
-```
-
-With the fix it prints:
-
-```text
-supervisor sees: Returns: 60 days.
+supervisor sees: Tents can be returned within 60 days.
+answer: You have 60 days to return a tent.
 ```
 
 ## Wrap

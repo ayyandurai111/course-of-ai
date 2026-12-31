@@ -4,7 +4,7 @@ Goal: test your agent without a real model, and score it on a set of questions.
 
 Format: question-led
 
-Teacher note: About 12 minutes. One question per message, then stop. The learner writes the code; never create or edit their files. Never show a solution before the learner has felt the problem. Wrong answer: one hint and a different question; wrong again: give the answer kindly. If they say "just tell me", tell them. Setup, if needed: `pip install langchain`. No API key is needed: a fake chat model stands in for a real one and its replies are scripted.
+Teacher note: About 12 minutes. One question per message, then stop. End it with the ONE understanding question and WAIT for the learner's own answer. The learner writes the code; never create or edit their files. The first guess is optional ('not sure' is fine). After that, teach before you ask. Stuck or 'I don't know': explain, then ask something smaller; after one retry give the answer and why. If they say "just tell me", tell them. Setup: the free NVIDIA key and packages from the Introduction lesson (`pip install langchain langchain-openai`, `NVIDIA_API_KEY` set). Never ask for the key.
 
 ## Problem
 Teacher note: PROBLEM. Tell the story, show the plain Python, ask them to guess what you ask below. Do not name the solution.
@@ -12,9 +12,7 @@ Teacher note: PROBLEM. Tell the story, show the plain Python, ask them to guess 
 On Monday you improve the prompt for tent questions. On Friday a customer finds that shipping questions broke. Nobody noticed, because nobody checked. A real model's answers change from run to run, and every call costs time.
 
 ```python
-import random
-
-answer = random.choice(["60 days", "Two months", "You have 60 days."])
+answer = "Two months"        # today's wording; another run may differ
 print(answer == "60 days" or "not equal today")
 ```
 
@@ -24,12 +22,16 @@ It prints:
 not equal today
 ```
 
-**Your guess:** How would you test an agent quickly, for free and with the same result every time?
+**Your guess:** How would you test an agent so a change that breaks it is noticed? A) Read a few answers by eye now and then B) Write checks in code that run again after every change C) Not sure
 
 ## Concept
-Teacher note: Ask this one question after linking the concept to their guess. CONCEPT first, briefly. Question: "Which tests should run on every file save, and why?" Options: A) Unit tests with a fake model: they are fast, free and repeatable. B) Integration tests, because they are the most realistic ones. C) Evals with a judge model, because they are the most thorough. D) None of them, because agent behavior cannot be tested. Right: A. Hint: which tests are fast, free and give the same result each time?
+Teacher note: CONCEPT first: teach the text below, link it to their guess, then ask one question. Question: "A real model words its answer differently each run. What is a steady thing to check?" Options: A) The exact sentence. B) Which tools the agent called. C) The number of words. Right: B. Hint: the words change, but what must the agent do?
 
-Unit tests use a fake model that returns answers you wrote. Integration tests use the real model and are kept apart. Evals score a dataset of questions: the answer, and the trajectory (which tools were called).
+A test is code that checks the agent for you. A real model's words change from run to run, so do not compare whole sentences. Check the **trajectory** (which tools were called) and the important facts in the answer.
+
+    question -> run the agent -> collect tool names -> assert -> PASS or crash
+
+Example: `assert "search_docs" in called`. These **integration tests** use the real model. **Unit tests** check your own code with scripted replies, so they are fast and repeatable. **Evals** score many questions.
 
 ### More detail (only if the learner asks)
 
@@ -75,62 +77,48 @@ The four trajectory modes are `strict`, `unordered`, `superset` and `subset`, wi
 Experiments: run the same evals twice. This is why one run proves little. For a failing case, read the saved answer. Is the agent wrong, or is the check too strict?
 
 ## Code
-Teacher note: Show the code. Ask: "Will the two assert lines pass, and what will be printed?" Stop. Then they run it.
+Teacher note: Show the code. Ask: "What makes this test fail: different wording, or a missing tool call?" Stop. Then they run it.
 
 ```python
-from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
-from langchain.messages import AIMessage
+import os
+from langchain_openai import ChatOpenAI
 from langchain.agents import create_agent
-from langgraph.checkpoint.memory import InMemorySaver
+from langchain.tools import tool
 
-model = GenericFakeChatModel(messages=iter([AIMessage("first"), AIMessage("second")]))
-agent = create_agent(model, checkpointer=InMemorySaver())
-config = {"configurable": {"thread_id": "test"}}
+model = ChatOpenAI(
+    base_url="https://integrate.api.nvidia.com/v1",
+    api_key=os.environ["NVIDIA_API_KEY"],
+    model=os.environ.get("NVIDIA_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b"),
+    extra_body={"chat_template_kwargs": {"enable_thinking": False}},
+    temperature=0)
+@tool
+def search_docs(query: str) -> str:
+    """Search the shop documents."""
+    return "Tents can be returned within 60 days."
 
-def ask(text):
-    return agent.invoke({"messages": [{"role": "user", "content": text}]}, config)["messages"]
+agent = create_agent(model, tools=[search_docs],
+                     system_prompt="Always search the documents before you answer.")
+question = {"messages": [{"role": "user", "content": "Tent return window?"}]}
+messages = agent.invoke(question)["messages"]
 
-assert ask("one")[-1].text == "first"
-assert len(ask("two")) == 4
-print("all tests passed")
+called = [c["name"] for m in messages if m.type == "ai" for c in m.tool_calls]
+assert "search_docs" in called, called
+assert "60" in messages[-1].text, messages[-1].text
+print("test passed:", called)
 ```
 
-Expected:
+How to read it:
+
+- The agent runs once on the real model.
+- `called` collects the tool names the model asked for.
+- The first `assert` checks the path, the second the fact.
+- A failing `assert` stops the program and shows the value.
+
+One example run (your wording may differ):
 
 ```text
-all tests passed
-```
-
-## Break
-Teacher note: The learner writes 1 to 3 lines that fix it. Hint if stuck: "at least these tools" is a question about sets. Do not show the answer below until they have tried twice.
-
-The test should check that the agent searched. It demands exactly one call, so a good run with an extra call fails.
-
-```python
-expected = ["search_docs"]
-called = ["search_docs", "read_file"]      # it searched, then looked closer
-
-passed = called == expected
-print("PASS" if passed else "FAIL")
-```
-
-It prints:
-
-```text
-FAIL
-```
-
-Answer (for the teacher):
-
-```python
-passed = set(expected) <= set(called)
-```
-
-With the fix it prints:
-
-```text
-PASS
+test passed: ['search_docs']
 ```
 
 ## Wrap
-Teacher note: Ask: "Why should unit tests use a fake model?" One line from them. Then this teaser: "The next lesson shows how to look inside a run when something goes wrong."
+Teacher note: Ask: "Why should the test check the tools called and not the exact words?" One line from them. Then this teaser: "The next lesson shows how to look inside a run when something goes wrong."

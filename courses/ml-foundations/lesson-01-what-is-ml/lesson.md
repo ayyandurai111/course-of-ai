@@ -4,6 +4,15 @@ Goal: Understand what machine learning is, and the words you will use all course
 Module: ML Foundations
 
 ## Step 1: Concept
+### What you will study in this course
+
+This course has four parts, in this order.
+
+- **Basics:** what a model is, your first model and looking at data.
+- **Regression:** linear regression, loss, gradient descent and many features.
+- **Trusting a model:** train and test splits, overfitting, regularization and tuning.
+- **Classification and metrics:** logistic regression and how to score a model.
+
 ### Rules versus learning
 **Normal programming**
 In normal programming a person writes the rules. For example: if the order is above 5,000 rupees, give free delivery. This works when you can state the rule clearly.

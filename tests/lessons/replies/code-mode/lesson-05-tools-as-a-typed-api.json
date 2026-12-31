@@ -1,0 +1,18 @@
+{
+ "code": [
+  {
+   "tool_calls": [
+    {
+     "name": "get_customer",
+     "arguments": {
+      "customer_id": 7
+     }
+    }
+   ]
+  },
+  {
+   "content": "print(get_customer(7))"
+  }
+ ],
+ "break": []
+}

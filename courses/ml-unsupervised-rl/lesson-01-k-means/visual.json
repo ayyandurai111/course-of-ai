@@ -80,6 +80,44 @@
  },
  "S": [
   {
+   "t": "What you will study",
+   "p": "This course has four parts, in this order.",
+   "on": [
+    "b0"
+   ],
+   "pk": [
+    "b0",
+    "b0"
+   ],
+   "ed": [],
+   "m": [
+    "-",
+    "-",
+    "-"
+   ],
+   "src": "This course has four parts, in this order.",
+   "deep": [
+    {
+     "h": "The four parts",
+     "li": [
+      "Without labels: clustering, dimension reduction and anomaly detection",
+      "Recommenders: collaborative and content-based filtering",
+      "Learning from rewards: reinforcement learning and Q-learning",
+      "Responsible use: explaining, fairness, monitoring and fixing a failing model"
+     ]
+    }
+   ],
+   "viz": {
+    "k": "flow",
+    "items": [
+     "Without labels",
+     "Recommenders",
+     "Learning from rewards",
+     "Responsible use"
+    ]
+   }
+  },
+  {
    "t": "Data without labels",
    "p": "A shop has the monthly spend of six customers but no group names.",
    "on": [

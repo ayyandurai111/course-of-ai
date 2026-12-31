@@ -12,12 +12,12 @@ Meena (made up) is a finance analyst. Every month she writes variance notes by h
 
 - **Who it is for.** People who work in finance and do not write code. You need no technical skill.
 - **What you will do.** You will check numbers, reconcile, explain variances, build scenarios and report to management. Every figure stays traced to its source.
+- **Course path.** The lessons go from setting up a project and masking confidential data, to tie-outs, the close, variance and forecasts, and then slides, plain language and a dashboard.
 - **How a lesson runs.** Each lesson has three steps: the idea, a demo with your turn, and a check of your work. You do the work and the AI teacher gives feedback.
 - **Your work kit.** Each lesson ends with something to keep. By the end you hold prompts and checklists that you use at work.
 
 **More detail**
 
-- **Course path.** The lessons go from setting up a project and masking confidential data, to tie-outs, the close, variance and forecasts, and then slides, plain language and a dashboard.
 - **Three steps.** Step 1 is the idea. Step 2 is a demo of a weak and a strong prompt, then your turn. Step 3 checks your work against a short checklist.
 - **One question first.** Before each practice the AI teacher asks you one question about the idea. If you pick a wrong answer, you get a hint first.
 - **Feedback.** After you paste your work, the AI teacher names one strength, one fix and one retry. Then it asks a few check questions.
