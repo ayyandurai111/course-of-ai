@@ -190,18 +190,6 @@ export default function ScrollStory() {
                 <span className="st-grad">Almost none finished.</span>
               </span>
             </h2>
-            <p className="st-src">
-              About 4% of people who sign up for a massive open online course
-              finish it (University of Pennsylvania study, via{" "}
-              <a
-                href="https://www.highereddive.com/news/mooc-completion-rate-just-4-study-says/202425/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Higher Ed Dive
-              </a>
-              ).
-            </p>
           </div>
 
           {/* 03 — Why he stopped */}

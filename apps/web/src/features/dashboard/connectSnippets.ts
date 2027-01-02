@@ -1,4 +1,4 @@
-import { MCP_NAME } from "../../config/site";
+import { mcpName } from "../../config/site";
 
 // What a learner pastes into their AI app, for each supported app.
 // There is no key: the app opens a sign-in window the first time it connects (OAuth).
@@ -6,29 +6,30 @@ export type Tab =
   "claude-code" | "copilot" | "codex" | "cursor" | "antigravity";
 
 export function connectText(tab: Tab, mcpUrl: string): string {
+  const name = mcpName(mcpUrl);
   switch (tab) {
     case "claude-code":
-      return `claude mcp add --transport http ${MCP_NAME} ${mcpUrl}`;
+      return `claude mcp add --transport http ${name} ${mcpUrl}`;
     case "copilot":
       // VS Code (GitHub Copilot) reads .vscode/mcp.json
       return JSON.stringify(
-        { servers: { [MCP_NAME]: { type: "http", url: mcpUrl } } },
+        { servers: { [name]: { type: "http", url: mcpUrl } } },
         null,
         2,
       );
     case "codex":
       // OpenAI Codex reads ~/.codex/config.toml
-      return `[mcp_servers.${MCP_NAME}]\nurl = "${mcpUrl}"`;
+      return `[mcp_servers.${name}]\nurl = "${mcpUrl}"`;
     case "cursor":
       return JSON.stringify(
-        { mcpServers: { [MCP_NAME]: { url: mcpUrl } } },
+        { mcpServers: { [name]: { url: mcpUrl } } },
         null,
         2,
       );
     case "antigravity":
       // Google Antigravity uses "serverUrl" for remote servers
       return JSON.stringify(
-        { mcpServers: { [MCP_NAME]: { serverUrl: mcpUrl } } },
+        { mcpServers: { [name]: { serverUrl: mcpUrl } } },
         null,
         2,
       );
@@ -46,7 +47,7 @@ export type DetailRow = {
 
 export function connectDetails(_origin: string, mcpUrl: string): DetailRow[] {
   return [
-    { label: "Name", value: MCP_NAME, copy: MCP_NAME },
+    { label: "Name", value: mcpName(mcpUrl), copy: mcpName(mcpUrl) },
     { label: "Server URL", value: mcpUrl, copy: mcpUrl },
     {
       label: "Transport",

@@ -12,7 +12,7 @@ export const FEATURES = [
   },
   {
     title: "Practice in every lesson",
-    text: "AI engineers run short code and fix it. Founders practise real work tasks. ML learners work the maths.",
+    text: "AI engineers run short code and fix it. Office workers practise real work tasks. ML learners work the maths.",
   },
   {
     title: "Lives inside the AI app you use",

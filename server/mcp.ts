@@ -674,6 +674,8 @@ const protectedResourceFor = (req: Request, route: McpRoute) =>
     JSON.stringify({
       resource: resourceUrl(req, route),
       authorization_servers: [`${origin(req)}/api/auth`],
+      // offline_access: the app gets a refresh token, so no new sign-in every 30 minutes.
+      scopes_supported: ["openid", "profile", "email", "offline_access"],
       bearer_methods_supported: ["header"],
       resource_name: "Course of AI",
     }),

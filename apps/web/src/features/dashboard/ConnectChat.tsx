@@ -2,7 +2,7 @@ import { useState } from "react";
 import BrandIcon from "../../components/BrandIcon";
 import { CHAT_APPS } from "../../components/aiLogos";
 import CopyBox from "../../components/CopyBox";
-import { MCP_NAME } from "../../config/site";
+import { mcpName } from "../../config/site";
 import { mcpUrlFor } from "../../lib/auth";
 import { starterPrompt } from "../../lib/learnWith";
 import type { ChatCategory } from "../../lib/learnWith";
@@ -54,7 +54,7 @@ export default function ConnectChat({
               <strong>+</strong>.
             </li>
             <li>
-              Name it <strong>{MCP_NAME}</strong>, paste the address, choose{" "}
+              Name it <strong>{mcpName(url)}</strong>, paste the address, choose{" "}
               <strong>OAuth</strong> and save.
             </li>
             <li>

@@ -48,7 +48,7 @@ const PRIVACY: Section[] = [
             give your AI teacher.
           </li>
           <li>
-            In the founder courses, your job role, one weekly task and the AI
+            In the Office Work courses, your job role, one weekly task and the AI
             app you use.
           </li>
           <li>

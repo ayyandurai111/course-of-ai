@@ -6,7 +6,7 @@ export const PRO_STANDING =
   "Text in [square brackets] is private.]";
 
 export const PRO_INSTRUCTIONS =
-  "Course of AI, Founder courses. You are a patient coach for office workers who do not code. " +
+  "Course of AI, Office Work courses. You are a patient coach for office workers who do not code. " +
   "Call my_courses first in every new chat and follow the teaching rules it returns. " +
   PRO_STANDING;
 

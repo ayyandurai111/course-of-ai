@@ -279,7 +279,7 @@ try {
   const cc = await snippet();
   check(
     "Claude Code command is just the URL, no key or header",
-    cc === `claude mcp add --transport http ai-courses ${urlBox}`,
+    cc === `claude mcp add --transport http courseofai-ai-engineer ${urlBox}`,
     cc,
   );
   const labels = await connect.locator(".tabs button").allInnerTexts();
@@ -302,8 +302,9 @@ try {
   await connect.locator(".tabs button", { hasText: "GitHub Copilot" }).click();
   check(
     "Copilot config has only type and url",
-    JSON.stringify(JSON.parse(await snippet()).servers["ai-courses"]) ===
-      JSON.stringify({ type: "http", url: urlBox }),
+    JSON.stringify(
+      JSON.parse(await snippet()).servers["courseofai-ai-engineer"],
+    ) === JSON.stringify({ type: "http", url: urlBox }),
   );
   await connect.locator(".tabs button", { hasText: "OpenAI Codex" }).click();
   check(
@@ -313,16 +314,18 @@ try {
   await connect.locator(".tabs button", { hasText: "Cursor" }).click();
   check(
     "Cursor config has only the url",
-    JSON.stringify(JSON.parse(await snippet()).mcpServers["ai-courses"]) ===
-      JSON.stringify({ url: urlBox }),
+    JSON.stringify(
+      JSON.parse(await snippet()).mcpServers["courseofai-ai-engineer"],
+    ) === JSON.stringify({ url: urlBox }),
   );
   await connect
     .locator(".tabs button", { hasText: "Google Antigravity" })
     .click();
   check(
     "Antigravity config has only serverUrl",
-    JSON.stringify(JSON.parse(await snippet()).mcpServers["ai-courses"]) ===
-      JSON.stringify({ serverUrl: urlBox }),
+    JSON.stringify(
+      JSON.parse(await snippet()).mcpServers["courseofai-ai-engineer"],
+    ) === JSON.stringify({ serverUrl: urlBox }),
   );
   check(
     "no API key wording anywhere on the page",

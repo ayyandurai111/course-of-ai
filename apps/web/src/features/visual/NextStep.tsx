@@ -28,7 +28,7 @@ const BANNER = {
     flow: ["Connect", "Send the prompt", "Fix the code"],
   },
   professional: {
-    name: "Founder",
+    name: "Office Work",
     Icon: MessageSquare,
     kicker: "No code needed",
     heading: "Now practise this with your AI coach",

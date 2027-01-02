@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { MCP_NAME } from "../../config/site";
+import { mcpName } from "../../config/site";
 import { connectDetails, connectText } from "./connectSnippets";
 import type { Tab } from "./connectSnippets";
 
 const URL = "https://example.pages.dev/developer/mcp";
+const MCP_NAME = mcpName(URL);
 const TABS: Tab[] = [
   "claude-code",
   "copilot",
@@ -11,6 +12,16 @@ const TABS: Tab[] = [
   "cursor",
   "antigravity",
 ];
+
+describe("mcpName", () => {
+  it("gives every category its own name", () => {
+    const at = (path: string) => mcpName(`https://example.com${path}`);
+    expect(at("/developer/mcp")).toBe("courseofai-ai-engineer");
+    expect(at("/mcp")).toBe("courseofai-ai-engineer");
+    expect(at("/professional/mcp")).toBe("courseofai-office-work");
+    expect(at("/ml-dl-engineer/mcp")).toBe("courseofai-ml-dl");
+  });
+});
 
 describe("connectText", () => {
   it("builds the Claude Code command with no key or header", () => {

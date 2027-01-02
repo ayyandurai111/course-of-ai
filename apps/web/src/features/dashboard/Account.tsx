@@ -307,7 +307,7 @@ function AppsSection() {
       <p className="muted small">AI Engineer courses, MCP address:</p>
       <CopyBox text={MCP_URL} />
       <p className="muted small">
-        Founder courses, address for ChatGPT or Claude (add it as a custom
+        Office Work courses, address for ChatGPT or Claude (add it as a custom
         connector):
       </p>
       <CopyBox text={mcpUrlFor("professional")} />

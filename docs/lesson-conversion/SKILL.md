@@ -16,7 +16,7 @@ Work in the repo root (`ayyandurai111/course-of-ai`) after the patch `course-of-
 | code-mode | 8 | converted |
 | agent-skills | 8 | converted |
 | rag-systems | 27 | converted (not yet run on real models) |
-| Founder ("professional"): ai-agents-automation-for-office-work 18, finance 15, HR 16, marketing 17, prompt-context-engineering 20 | 86 | not started, owner reviews AI Engineer first |
+| Office Work ("professional"): ai-agents-automation-for-office-work 18, finance 15, HR 16, marketing 17, prompt-context-engineering 20 | 86 | not started, owner reviews AI Engineer first |
 | ML & DL: dl-foundations 16, ml-algorithms-data 12, ml-foundations 14, ml-unsupervised-rl 13, transformers-llm-genai 16 | 71 | not started, same |
 
 Check with: `grep -l integrate.api.nvidia courses/<course>/*/lesson.md | wc -l`
@@ -26,7 +26,7 @@ Check with: `grep -l integrate.api.nvidia courses/<course>/*/lesson.md | wc -l`
 - Real code on NVIDIA's free API.
 - Never ask about something not yet taught. A learner who is asked a question they cannot answer gets frustrated.
 - Keep each course's topics, facts, story and "More / Go deeper" text.
-- Founder courses are no-code for office workers: keep them no-code. ML & DL keep their math and Colab. Ask the owner before changing that.
+- Office Work courses are no-code for office workers: keep them no-code. ML & DL keep their math and Colab. Ask the owner before changing that.
 
 ## 3. The four parts (Problem, Concept, Code, Wrap; there is no Break stage)
 1. **Problem**: short story, no solution. Optional guess from everyday sense with A), B), C) Not sure. No hint or retry.

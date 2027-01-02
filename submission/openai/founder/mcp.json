@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
   "mcpServers": {
-    "course-of-ai-founder": {
+    "course-of-ai-office-work": {
       "type": "streamable-http",
       "url": "https://www.course-of-ai.com/professional/mcp",
       "extensions": {

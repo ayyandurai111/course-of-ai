@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { getStatus } from "../../lib/api";
 import type { Status } from "../../lib/api";
 import { MCP_URL } from "../../lib/auth";
-import { MCP_NAME } from "../../config/site";
+import { mcpName } from "../../config/site";
 import CopyBox from "../../components/CopyBox";
 import ConnectDetails from "./ConnectDetails";
 import ConnectChat from "./ConnectChat";
@@ -177,8 +177,8 @@ export default function Dashboard() {
                   {tab === "codex" && (
                     <p className="muted small">
                       Add this to <code>~/.codex/config.toml</code>, then run{" "}
-                      <code>codex mcp login {MCP_NAME}</code>. A browser window
-                      opens.
+                      <code>codex mcp login {mcpName(MCP_URL)}</code>. A browser
+                      window opens.
                     </p>
                   )}
                   {tab === "cursor" && (

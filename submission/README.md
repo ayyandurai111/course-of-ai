@@ -8,7 +8,7 @@ Checked against the published rules on 27 December 2026. Read both rule pages ag
 ## To do before submitting (only you can do these)
 
 - [ ] Deploy (`npm run deploy`).
-- [ ] Publish at least one course in **Founder** and **ML & DL Engineer**. In this repo only `ai-harness-engineering` is published.
+- [ ] Publish at least one course in **Office Work** and **ML & DL Engineer**. In this repo only `ai-harness-engineering` is published.
 - [ ] Make a reviewer account with every course unlocked (admin panel grant) and some progress. It must sign in without 2FA, SMS or email codes. The site has Google sign-in only, so test this from a new device.
 - [ ] Check that contact@course-of-ai.com receives mail.
 - [ ] ChatGPT: verify your developer or business identity in the OpenAI Platform dashboard. `developerName` must match it.
@@ -45,11 +45,11 @@ cd submission/openai/developer && zip -r ../developer.zip .
 - Data: our own API; no health data; no sponsored content
 - Use cases: Show my Course of AI courses; Continue my next lesson; What lessons are in my course?
 
-### Course of AI Founder
+### Course of AI Office Work
 
 - URL: `https://www.course-of-ai.com/professional/mcp`
 - One-liner: Practical AI lessons for office work, with exercises and feedback, inside your AI app. No code.
-- Description: Course of AI Founder courses teach office professionals to use AI in their daily work. Each lesson explains one idea, checks it with a question, gives an exercise to try, and reviews your work. Progress is saved. You need a Course of AI account. Some lessons need a plan that includes the course.
+- Description: Course of AI Office Work courses teach office professionals to use AI in their daily work. Each lesson explains one idea, checks it with a question, gives an exercise to try, and reviews your work. Progress is saved. You need a Course of AI account. Some lessons need a plan that includes the course.
 - Category: Education (or the closest offered)
 - Documentation: https://www.course-of-ai.com/docs/connect
 - Privacy policy: https://www.course-of-ai.com/privacy

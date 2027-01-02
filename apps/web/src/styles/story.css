@@ -1883,10 +1883,6 @@ html.story-dark .topbar .menu-btn {
   max-width: 34rem;
   margin-inline: auto;
 }
-.story .st-it.st-pb p.st-src {
-  font-size: 0.8rem;
-  opacity: 0.65;
-}
 .st-pile {
   --ph: min(62svh, 60vw);
   left: calc(50% - var(--ph) * 5 / 6);
@@ -1907,15 +1903,6 @@ html.story-dark .topbar .menu-btn {
 @media (orientation: portrait) {
   .story .st-it.st-pb {
     top: max(17svh, 128px);
-  }
-  .st-pile {
-    bottom: 11svh;
-    -webkit-mask-image:
-      linear-gradient(to right, transparent, #000 4%, #000 96%, transparent),
-      linear-gradient(transparent, #000 18%, #000 90%, transparent);
-    mask-image:
-      linear-gradient(to right, transparent, #000 4%, #000 96%, transparent),
-      linear-gradient(transparent, #000 18%, #000 90%, transparent);
   }
 }
 

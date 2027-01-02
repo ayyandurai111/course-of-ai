@@ -14,7 +14,7 @@ const CATEGORIES = [
   },
   {
     dir: "founder",
-    name: "Founder",
+    name: "Office Work",
     frames: 21,
     learn: [
       "hand work to AI agents safely",

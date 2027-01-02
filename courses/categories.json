@@ -1,5 +1,5 @@
 [
   { "id": "developer", "name": "AI Engineer", "sort": 1 },
-  { "id": "professional", "name": "Founder", "sort": 2 },
+  { "id": "professional", "name": "Office Work", "sort": 2 },
   { "id": "ml-dl-engineer", "name": "ML & DL Engineer", "sort": 3 }
 ]

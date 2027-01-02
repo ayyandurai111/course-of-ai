@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "course-of-ai-founder",
+  "name": "course-of-ai-office-work",
   "version": "1.0.0",
-  "description": "Course of AI Founder courses teach office professionals to use AI in their daily work. Each lesson explains one idea, checks it with a question, gives an exercise to try, and reviews your work. Progress is saved. You need a Course of AI account. Some lessons need a plan that includes the course.",
+  "description": "Course of AI Office Work courses teach office professionals to use AI in their daily work. Each lesson explains one idea, checks it with a question, gives an exercise to try, and reviews your work. Progress is saved. You need a Course of AI account. Some lessons need a plan that includes the course.",
   "author": {
     "name": "Course of AI"
   },
@@ -10,9 +10,9 @@
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "Course of AI Founder",
+        "displayName": "Course of AI Office Work",
         "shortDescription": "AI lessons for office work",
-        "longDescription": "Course of AI Founder courses teach office professionals to use AI in their daily work. Each lesson explains one idea, checks it with a question, gives an exercise to try, and reviews your work. Progress is saved. You need a Course of AI account. Some lessons need a plan that includes the course.",
+        "longDescription": "Course of AI Office Work courses teach office professionals to use AI in their daily work. Each lesson explains one idea, checks it with a question, gives an exercise to try, and reviews your work. Progress is saved. You need a Course of AI account. Some lessons need a plan that includes the course.",
         "developerName": "Course of AI",
         "category": "Education",
         "capabilities": ["Read", "Write"],
