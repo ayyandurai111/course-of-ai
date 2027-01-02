@@ -18,6 +18,32 @@ With **streaming**, the model sends its answer in small pieces while it writes, 
 
 The full answer takes the same time. But the first word comes after a second, not after twenty-five.
 
+**Reading the pieces.** To fill that empty screen, ask with `stream=True`. You then get a stream to loop over, in place of one reply.
+
+    text = ""
+    calls = {}
+    stream = client.chat.completions.create(
+        model=MODEL, messages=messages, stream=True)
+    for chunk in stream:
+        if not chunk.choices:
+            continue
+        piece = chunk.choices[0].delta.content or ""
+        print(piece, end="", flush=True)
+        text += piece
+
+`end=""` stops `print` from adding a new line. `flush=True` shows the piece at once.
+
+Tool pieces are in `delta.tool_calls`. Group them by `index`. The `id` and name come first, then the arguments in fragments:
+
+    for part in chunk.choices[0].delta.tool_calls or []:
+        c = calls.setdefault(part.index, {"id": "", "type": "function",
+              "function": {"name": "", "arguments": ""}})
+        c["id"] += part.id or ""
+        c["function"]["name"] += part.function.name or ""
+        c["function"]["arguments"] += part.function.arguments or ""
+
+These lines go at the end of the `for chunk` loop. After the loop, add `{"role": "assistant", "content": text or None, "tool_calls": list(calls.values())}` to `messages`, if there were calls. Then run each one and add its `tool` message, as in "The Agent Loop".
+
 ### Go deeper (only if the learner asks)
 Stream when a person is watching. Do not stream helper agents, background workers or evaluation runs, because nobody reads that output and it only makes the logs messy.
 
@@ -81,6 +107,21 @@ How to read it:
 - The first loop prints each piece of text as soon as it arrives.
 - The second loop joins the pieces of the tool name and arguments.
 - `json.loads` reads the arguments only after the last piece.
+
+For a broken or cancelled stream, wrap the loop:
+
+    finished = False
+    try:
+        with stream:
+            for chunk in stream:
+                show(chunk)
+        finished = True
+    except KeyboardInterrupt:
+        print("\ncancelled")
+    except Exception as e:
+        print("\nanswer incomplete:", type(e).__name__)
+
+`show` stands for your printing code. `with stream` closes the connection when you leave, also after Ctrl+C. Save the answer as finished only when `finished` is `True`.
 
 Teacher note (expected output): show this only AFTER the learner predicted and ran it. This is one example run: a real model words things differently and may choose differently, so compare the shape, not the words. If it differs, ask why.
 ```text

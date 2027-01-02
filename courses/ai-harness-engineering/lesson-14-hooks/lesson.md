@@ -20,6 +20,43 @@ A prompt asks. **A hook decides.** A hook is a small function that your program 
 
 The model cannot skip it, argue with it, or forget it, because the model is not the one running it.
 
+**Writing all three hooks.** The team's rule becomes code. A before hook returns a reason to block, or `None` to allow. An after hook returns the cleaned text.
+
+    def before(name, args):
+        if "http" in json.dumps(args):
+            return "blocked: no web addresses"
+
+    def after(name, result):
+        return re.sub(r"nvapi-[\w-]+", "[key removed]", result)
+
+    def on_stop(steps):
+        print("finished after", steps, "steps")
+
+`re.sub` replaces every match of a pattern. This one matches text that starts like an NVIDIA key. Your loop calls the hooks:
+
+    def run_with_hooks(name, args):
+        try:
+            reason = before(name, args)
+        except Exception:
+            reason = "blocked: the safety check failed"
+        if reason:
+            return reason
+        return after(name, str(run_tool(name, args)))
+
+Here `run_tool(name, args)` is your tool runner, as in "The Agent Loop". Send what this returns as the `tool` message, and call `on_stop` once when the loop ends.
+
+**A stronger address check** compares the host with an allowed list:
+
+    from urllib.parse import urlparse
+
+    ALLOWED = {"docs.python.org"}
+
+    def allowed(url):
+        parts = urlparse(url)
+        return parts.scheme == "https" and parts.hostname in ALLOWED
+
+Use it on an input that must be a web address. `www.example.com` has no scheme, so it is refused.
+
 ### Go deeper (only if the learner asks)
 A hook can run at three moments:
 

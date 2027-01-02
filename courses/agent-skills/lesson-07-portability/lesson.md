@@ -22,6 +22,19 @@ Agents differ: some cannot read files or run scripts. A portable skill has habit
 
 For example: "Run scripts/total.py. If you cannot run scripts, add the numbers by hand." The skill then **degrades**: it still works, less exactly.
 
+Both habits go into the `SKILL.md` you already know: the need in the frontmatter, the fallback in the body.
+
+    ---
+    name: expense-report
+    description: Builds an expense report. Use for receipts.
+    compatibility: Needs Python 3 and permission to run scripts.
+    ---
+    Run scripts/total.py and copy its number.
+    If you cannot run scripts, add the amounts one at a time
+    and say that no program checked the total.
+
+The path `scripts/total.py` starts from the skill folder, not from your computer's drive, so it still works when the folder is copied. An agent may ignore `compatibility`, which is why the fallback is in the body.
+
 ### Go deeper (only if the learner asks)
 **What can differ between agents**
 - Whether it can run scripts.
@@ -45,6 +58,8 @@ Teacher note: Show the code, not the output. Question: "Which of the two bodies 
 First a plain check of both bodies, then a real model in the position of an agent that cannot run scripts.
 
 Setup is the same as in "What Is a Harness?": `pip install openai` and your key in `NVIDIA_API_KEY`.
+
+In this course, the full steps are under "Setup (once)" in "The Anatomy of a Skill".
 
 ```python
 import json, os
@@ -86,6 +101,11 @@ How to read it:
 - `kind` is `strict` with one sentence replaced by a fallback.
 - The loop sends no `tools`, so the model cannot run anything.
 - Both calls ask the same thing; only the body differs.
+
+Two details help when you write your own version:
+
+- `fit` looks for the exact words "If you cannot run scripts". The same fallback in other words gets "will fail", so change the function if you change the wording.
+- To check a total that the model added by hand, work it out in Python: `sum([48.50, 62.00, 9.00])` is `119.5`. Compare that with the reply.
 
 Expected output. This is one example run: a real model words things differently and may choose differently, so compare the shape, not the words.
 

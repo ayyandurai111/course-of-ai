@@ -23,6 +23,31 @@ A vector store is rows in a file: id, text, vector and details. Search is a loop
 
 For example, with k = 2 you get 2 rows back for any question, each with a score.
 
+In lesson 5 you used `cosine`. The demo below only multiplies and adds (the dot product). That is safe here because this model returns vectors of length 1, so both give the same score. With another model, check that or keep `cosine`.
+
+The demo saves a JSON file. Here is the same store in **SQLite**, a database that comes with Python:
+
+    import json, sqlite3
+
+    db = sqlite3.connect("rag.db")
+    db.execute("CREATE TABLE IF NOT EXISTS chunks "
+               "(id TEXT PRIMARY KEY, text TEXT, vector TEXT, meta TEXT)")
+
+    def add(cid, text, vector, meta):
+        db.execute("INSERT OR REPLACE INTO chunks VALUES (?, ?, ?, ?)",
+                   (cid, text, json.dumps(vector), json.dumps(meta)))
+        db.commit()                                  # without this, nothing is saved
+
+Search reads every row, scores it and keeps the best `k`:
+
+    def search(q, k=4):
+        rows = db.execute("SELECT text, vector, meta FROM chunks").fetchall()
+        scored = [(sum(a * b for a, b in zip(q, json.loads(v))), t, json.loads(m))
+                  for t, v, m in rows]
+        return sorted(scored, key=lambda r: r[0], reverse=True)[:k]
+
+`meta` holds details such as `{"source": "returns.md", "page": 1}`. `add` with an existing id replaces that row. When the loop gets slow, **numpy** (`pip install numpy`) does all the scores at once: `scores = np.array(vectors) @ np.array(q)`.
+
 Teacher note: Teach the text above first. Then ask: "You search for something your documents never mention, with k = 3. What comes back?" A) Nothing  B) An error  C) Three rows with scores. Then STOP. The answer is C. If wrong, give this hint: "The loop only sorts and cuts." If wrong again, give the answer kindly and go on.
 
 ### More, only if the learner asks

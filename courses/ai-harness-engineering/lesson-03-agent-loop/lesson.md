@@ -22,6 +22,36 @@ The model remembers nothing between calls. So on every step, the loop sends the 
 
 If your program wants a second step, the program must call the model again. The flow: ask the model. If it asks for a tool, run the tool, add the result to the list of messages, and ask again. So on every step, the loop sends the whole conversation again: your goal, every tool request, and every result so far. Also stop when the step limit is reached.
 
+**Reading a tool request.** "Ask the model, run the tool" needs code that reads what the model asked for. Say the model wants `get_delivery_date`, a function you wrote to look up one order. The answer has no text to show. Instead, `msg.tool_calls` is a list of requests.
+
+- `call.id` is the label of this request.
+- `call.function.name` is the tool's name, such as `"get_delivery_date"`.
+- `call.function.arguments` is a **JSON string**, such as `'{"order_id": "1182"}'`. `json.loads` turns it into a dictionary.
+
+Your loop handles them like this:
+
+    messages.append(msg.model_dump(exclude_none=True))
+    for call in msg.tool_calls:
+        args = json.loads(call.function.arguments or "{}")
+        result = get_delivery_date(args.get("order_id"))
+        messages.append({"role": "tool",
+                         "tool_call_id": call.id,
+                         "content": str(result)})
+
+`model_dump` turns the model's answer into a plain dictionary. `exclude_none=True` leaves out empty fields. Append it **first**, then one `tool` message for each request. `tool_call_id` says which request each result answers.
+
+What goes wrong: the JSON can be broken, or an argument can be missing or invented. Check, and send the problem back as text:
+
+    try:
+        args = json.loads(call.function.arguments or "{}")
+        result = get_delivery_date(args["order_id"])
+    except (json.JSONDecodeError, KeyError) as e:
+        result = f"Error: bad arguments ({e}). Send order_id."
+
+Check the name too. Run only tools you know, and answer anything else with `"Error: unknown tool"`.
+
+**The tool list.** The sample also builds a `tools` list with a small `tool()` helper. It only writes each tool's description as a dictionary, so the model knows what it may ask for. `run_tool` does the work. The next lesson, "Tool Design", opens up that dictionary.
+
 ### Go deeper (only if the learner asks)
 It is also why long runs get slow and expensive: the list gets longer every step. You will deal with that in "Context Engineering".
 

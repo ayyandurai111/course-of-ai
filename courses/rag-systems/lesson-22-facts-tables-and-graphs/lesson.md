@@ -23,6 +23,46 @@ Turn every row into labelled text, "column: value", before indexing. Then the wo
 
 For example, "warranty: lifetime on stitching" keeps the word warranty next to its value.
 
+Splitting on commas breaks when a value holds a comma, so read real files with Python's `csv` module. The first line of the file gives the column names.
+
+    import csv
+
+    with open("products.csv", newline="", encoding="utf-8") as f:
+        sentences = ["; ".join(f"{c}: {v}" for c, v in row.items())
+                     for row in csv.DictReader(f)]
+
+For "under $200", put prices in SQLite as numbers (turn `"$129"` into `129` first):
+
+    import sqlite3
+
+    db = sqlite3.connect(":memory:")
+    db.execute("CREATE TABLE products (product TEXT, price REAL)")
+    db.execute("INSERT INTO products VALUES (?, ?)", ("Ridge Pack 40L", 129))
+    rows = db.execute("SELECT product FROM products WHERE price < ?", (200,)).fetchall()
+
+For facts that join, ask the model for triples and keep the well-formed ones:
+
+    import json, re
+
+    reply = ask("Reply only with JSON: [[subject, relation, object], ...] "
+                "for the facts in this text:\n" + chunk)
+    match = re.search(r"\[.*\]", reply, re.S)
+    rows = json.loads(match.group()) if match else []
+    triples = [[str(x).lower() for x in t] for t in rows if len(t) == 3]
+
+Then follow the links. `names` are the subjects and objects that appear in the question.
+
+    def facts_for(names, hops=2):
+        found, edge = [], set(names)
+        for hop in range(hops):
+            new = [t for t in triples
+                   if (t[0] in edge or t[2] in edge) and t not in found]
+            found += new
+            edge = {x for t in new for x in (t[0], t[2])}
+        return found
+
+Add the returned triples to the prompt as lines of text. Bad JSON raises an error, so catch it. Two spellings of one name will not link.
+
 Teacher note: Teach the text above first. Then ask: "Which job is better for a SQL database than for RAG?" A) All products under $200  B) What does the warranty text say?  C) Describe this backpack. Then STOP. The answer is A. If wrong, give this hint: "Look for an exact filter on numbers." If wrong again, give the answer kindly and go on.
 
 ### More, only if the learner asks

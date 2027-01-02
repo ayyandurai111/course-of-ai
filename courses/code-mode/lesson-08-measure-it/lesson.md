@@ -21,6 +21,39 @@ Measure each task in both modes: **is the answer correct**, model calls, tokens 
 
 Normal calls fit a few tools and small results. Code Mode fits loops, big results and long tool lists.
 
+### How to build it: record each run
+To compare two modes, your program has to write down each run. The sample records size and correctness. Here is how to get the rest.
+
+**Tokens and seconds.** `chat` returns only the message, so keep the whole reply. `reply.usage` holds the token counts:
+
+    import time
+
+    def measured(task):
+        start = time.perf_counter()
+        reply = client.chat.completions.create(
+            model=MODEL, max_tokens=1000,
+            messages=[{"role": "user", "content": task}],
+            extra_body={"chat_template_kwargs": {"enable_thinking": False}})
+        seconds = time.perf_counter() - start
+        u = reply.usage
+        tokens = u.prompt_tokens + u.completion_tokens if u else None
+        return reply.choices[0].message.content, tokens, seconds
+
+Each `create` is one model call; in a tool loop, add 1 each time.
+
+**Choose only among correct modes.** This keeps a mode only if all its runs were right, then takes the smallest. `min` with `key=` compares the modes by their average size:
+
+    def choose_correct(results):
+        good = [m for m, runs in results.items()
+                if all(ok for size, ok in runs)]
+        if not good:
+            return "neither"
+        return min(good, key=lambda m: average(results[m]))
+
+**The code run.** Here the guard uses `mode="eval"`: the program must be one expression, and `eval` returns its value. A refused or broken program leaves `stdout` empty, so it counts as wrong. To record why, keep the whole result of `subprocess.run` and read `returncode` and `stderr`. A run over 5 seconds raises `subprocess.TimeoutExpired`, which the sample does not catch.
+
+`str(TRUTH) in ...` also accepts a long reply that only mentions the number. For a stricter check, compare the whole answer after `strip()`.
+
 ### Go deeper (only if the learner asks)
 **Decide what correct means first.** Work the right answer out with plain code, as `TRUTH` does, before looking at any model answer.
 
@@ -47,6 +80,7 @@ Teacher note: Show the code, not the output. Question: "Which mode sends the ord
 A real model answers the same task both ways, twice each. Here we measure only correctness and characters (characters are not tokens, but they grow the same way).
 
 Setup is the same as in "What Is a Harness?": `pip install openai` and your key in `NVIDIA_API_KEY`.
+In this course, the full steps are under "Setup (once)" in lesson 2, "The Cost of One-by-One Tool Calls".
 
 ```python
 import json, os, re, subprocess, sys

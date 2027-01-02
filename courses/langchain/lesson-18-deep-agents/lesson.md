@@ -35,6 +35,26 @@ A **deep agent** is an agent built for long jobs. **Deep Agents** is a separate 
 
 Example: the agent saves its report as `/report.md`. That file lives in the agent's state, under `result["files"]`, not on your disk. Use it for long jobs, not quick questions.
 
+### Build it: a subagent and real files
+A subagent is the dictionary described below. `search_docs` is a tool you wrote:
+
+    researcher = {
+        "name": "researcher",
+        "description": "Looks up shop rules.",
+        "system_prompt": "Answer with the rule and its source.",
+        "tools": [search_docs],
+    }
+    agent = create_deep_agent(model=model, subagents=[researcher])
+
+After a run, read a virtual file with `result["files"]["/report.md"]["content"]`. To write real files instead, choose a folder:
+
+    from deepagents.backends import FilesystemBackend
+
+    backend = FilesystemBackend(root_dir="work", virtual_mode=True)
+    agent = create_deep_agent(model=model, backend=backend)
+
+`virtual_mode=True` keeps paths inside `work`. Then the files are on your disk, and `result["files"]` does not hold them.
+
 ### More detail (only if the learner asks)
 
 Meena asks for a report: compare the return rules for three kinds of product and list all the shipping options. An agent from the Your First Agent lesson answers questions, but this is a **job**: several lookups, a plan, a written result. A normal agent can lose track, forget a part, or fill its context with raw search results. A **deep agent** is built for this kind of long job.

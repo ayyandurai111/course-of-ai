@@ -34,6 +34,26 @@ In a **multi-agent** design each job goes to a **specialist agent** with its own
 
 Example: you wrap `docs_agent.invoke(...)` in a function with `@tool`. The supervisor sends a question and gets back only the specialist's final message, so the result must be in it.
 
+### Build it: a router
+You saw the supervisor in code. A router is a class, one model call and a dictionary. `docs_agent` and `files_agent` are two agents you made:
+
+    from typing import Literal
+    from pydantic import BaseModel
+
+    class Route(BaseModel):
+        team: Literal["docs", "files"]
+
+    router = model.with_structured_output(Route, method="function_calling")
+    agents = {"docs": docs_agent, "files": files_agent}
+
+    def answer(question):
+        team = router.invoke(f"Which team handles this? {question}").team
+        result = agents[team].invoke(
+            {"messages": [{"role": "user", "content": question}]})
+        return result["messages"][-1].text
+
+`method="function_calling"` asks for the structure through a tool call, which more models support. If the model makes no such call, `router.invoke` returns `None`, so check for it.
+
 ### More detail (only if the learner asks)
 
 Our agent now has tools for files, for documents, for memory and for notes. Each new tool makes the choice harder for the model, and one long prompt has to explain everything. A different design gives each job to a **specialist agent** with its own short prompt and only its own tools. Then something has to decide who does what. The LangChain docs describe five patterns:

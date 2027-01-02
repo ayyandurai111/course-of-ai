@@ -18,6 +18,26 @@ It names a file and a line, but the agent never opened that file.
 
 A model that wrote an answer is a poor judge of that answer. A good check looks at something outside the model. Check with the cheapest tool that can really find the mistake: first plain code, then a second model call, then a person.
 
+**Writing the checks.** To catch the invented `settings.py`, first record what the agent really saw. In your agent loop, after a successful read: `seen.add(args["path"])`, with `seen = set()` before the loop.
+
+Then pull the names out of the answer with a **regular expression**, a pattern for text. In `r"\w+\.py"`, `\w+` means one or more letters, digits or `_`, and `\.py` means the text ".py".
+
+    wrong = [n for n in re.findall(r"\w+\.py", answer) if n not in seen]
+
+Other plain-code checks are just as short. Does a file exist? `os.path.exists(path)`. Is the text valid JSON with the field you need?
+
+    def valid(answer):
+        try:
+            return "total" in json.loads(answer)
+        except (json.JSONDecodeError, TypeError):
+            return False
+
+A second model call gets a fresh list with only the evidence and the answer:
+
+    verdict = ask([{"role": "user", "content":
+        f"Evidence:\n{evidence}\nAnswer:\n{answer}\n"
+        "Is every claim supported? Reply YES or NO with a reason."}]).content
+
 ### Go deeper (only if the learner asks)
 **1. Plain code.** Does the file exist? Do the tests pass? Is the JSON valid? These checks are cheap, fast and certain. Use them first.
 
@@ -88,6 +108,20 @@ How to read it:
 - `seen` is the files the model was really shown.
 - `check` finds file names in the answer that are not in `seen`.
 - A complaint goes back as a new message, for at most 3 attempts.
+
+In your own agent, handle the case where every try fails. A `for` loop can have an `else` part, which runs only if the loop ended without `break`:
+
+    for attempt in range(3):
+        answer = ask(messages).content
+        wrong = check(answer)
+        if not wrong:
+            break
+        messages += [{"role": "assistant", "content": answer},
+                     {"role": "user", "content": f"You never saw {wrong}."}]
+    else:
+        answer = "Check failed, do not trust this: " + answer
+
+Also note that the pattern matches only `.py` names, and not folders.
 
 Teacher note (expected output): show this only AFTER the learner predicted and ran it. This is one example run: a real model words things differently and may choose differently, so compare the shape, not the words. If it differs, ask why.
 ```text

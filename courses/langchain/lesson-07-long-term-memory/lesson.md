@@ -33,6 +33,20 @@ Long-term memory lives in a **store**. Each saved item has a **namespace** (like
     ("memories", "meena") / "note"  ->  {"text": "likes short answers"}
     ("memories", "ben")             ->  nothing yet
 
+### Build it: keep many facts
+The Code sample saves under one fixed key, `"note"`, so a second note **replaces** the first. To keep every fact, give each one a new key:
+
+    import uuid
+
+    @tool
+    def remember(text: str, runtime: ToolRuntime[Context]) -> str:
+        """Save one fact about the user."""
+        folder = ("memories", runtime.context.user_id)
+        runtime.store.put(folder, str(uuid.uuid4()), {"text": text})
+        return "saved"
+
+`uuid.uuid4()` makes a random id, so two keys will not clash.
+
 ### More detail (only if the learner asks)
 
 On Monday, Meena chats with the agent and says she likes very short answers. On Tuesday she opens a new chat. A new thread is empty, so the agent writes long answers again, and she has to say it again. Short-term memory belongs to one thread. What she wants is memory that belongs to HER and survives every thread. That is **long-term memory**.
@@ -148,6 +162,8 @@ How to read it:
 - `remember` puts a note in that user's folder; `recall` searches only that folder.
 - `context=Context(user_id=user)` is set by your program on every call.
 - `ask` returns the tool results, so you see what the tools really did.
+- `m.type` says what kind of message it is: `"human"`, `"ai"`, `"system"` or `"tool"`.
+- Each item that `search` returns keeps your dictionary in `.value`.
 
 One example run (the saved wording may differ):
 

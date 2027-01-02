@@ -23,6 +23,32 @@ A cache entry needs a key, a time to live, and a way to go stale. The rule: **ev
 
 For example, if only the question is the key, changing k from 4 to 8 still returns the old answer.
 
+A key with a whole chunk of text in it is very long, so we shrink it to a short fingerprint with **sha256** from Python's `hashlib`.
+
+    import hashlib
+
+    def make_key(*parts):
+        text = "|".join(str(p) for p in parts)
+        return hashlib.sha256(text.encode()).hexdigest()
+
+1. `"|".join` glues the parts, with a mark so they cannot run together.
+2. `.encode()` turns the text into bytes, because `sha256` only reads bytes.
+3. `.hexdigest()` gives 64 letters and digits. The same input always gives the same result.
+
+Next, the time to live. Save when each entry expires:
+
+    import time
+    cache = {}
+
+    def put(key, value, ttl_seconds):
+        cache[key] = (value, time.time() + ttl_seconds)
+
+    def get(key):
+        entry = cache.get(key)
+        return entry[0] if entry and time.time() < entry[1] else None
+
+For embeddings use `make_key(EMBED, kind, text)` and `30 * 24 * 60 * 60` seconds. For answers use `make_key(question.lower().strip(), k, mode, MODEL)` and `24 * 60 * 60`. `mode` is your search setting, such as `"hybrid"`. `get` returns `None` on a miss. A dictionary is lost when the program stops, so use a database to keep it.
+
 Teacher note: Teach the text above first. Then ask: "Which belongs in the key of an exact answer cache?" A) Only the question  B) The question, k, mode and model  C) The time of day. Then STOP. The answer is B. If wrong, give this hint: "List everything that can change the answer." If wrong again, give the answer kindly and go on.
 
 ### More, only if the learner asks

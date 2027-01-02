@@ -22,6 +22,20 @@ At the start the model sees only the **name** and **description** of each skill.
 
 For example: "Writes release notes from git commits. Use when the user wants a changelog."
 
+To know whether a new description is better, test it on a few requests, each with the answer you expect. `choose` is the function in the Code step: it sends the model the skill list and one request, and returns a skill name or `none`.
+
+    cases = [
+        ("Turn these commits into a changelog", "release-notes"),
+        ("What changed since Friday? Write it up.", "release-notes"),
+        ("Read me the release notes", "none"),
+        ("What should I cook tonight?", "none")]
+
+    for request, want in cases:
+        got = choose(request, clear)
+        print(got == want, got, "<-", request)
+
+Each line starts with `True` for a pass. A `False` shows which request to look at. A model may add a full stop or extra words, which `==` counts as a miss, so read `got` before you change the description.
+
 ### Go deeper (only if the learner asks)
 **Two ways to fail**
 - The skill is not chosen when it should be: the description is vague or uses other words than the user.
@@ -48,6 +62,8 @@ Teacher note: Show the code, not the output. Question: "What can the model use t
 You test a description with real requests. Here they go to a real model: the same request is tried with a vague and a clear description, then with a request that should pick nothing.
 
 Setup is the same as in "What Is a Harness?": `pip install openai` and your key in `NVIDIA_API_KEY`.
+
+In this course, the full steps are under "Setup (once)" in "The Anatomy of a Skill".
 
 ```python
 import json, os
@@ -86,6 +102,12 @@ How to read it:
 - It asks for one word back: a skill name, or none.
 - `temperature=0` keeps runs more alike, but not always the same.
 - The last three lines are the test cases: two descriptions, and one unrelated job.
+
+The `chat` function is the one from "The Anatomy of a Skill". Three things are new here:
+
+- The first message has the role `system`. It holds standing rules, here the skill list. The `user` message after it holds the request.
+- `"\n".join(...)` turns the dictionary of skills into one line each, such as `- release-notes: Helps with documents.`
+- `temperature` sets how much replies vary. `chat` passes it on through `**extra`.
 
 Expected output. This is one example run: a real model words things differently and may choose differently, so compare the shape, not the words.
 

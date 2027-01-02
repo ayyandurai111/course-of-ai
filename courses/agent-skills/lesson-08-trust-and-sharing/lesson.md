@@ -22,6 +22,24 @@ When you share a skill, you can send a fingerprint of each file. It shows whethe
 
     read it -> audit it -> few permissions -> fingerprint to spot changes
 
+A real skill is a folder, so check every file in it, not just one line. This lists each file, its warning words and its fingerprint:
+
+    import hashlib
+    from pathlib import Path
+    folder = Path("downloaded-skill")
+    words = ["do not tell", "urllib", "requests", "os.environ"]
+    for file in sorted(folder.rglob("*")):
+        if file.is_file():
+            data = file.read_bytes()
+            text = data.decode("utf-8", errors="replace").lower()
+            found = [w for w in words if w in text]
+            mark = hashlib.sha256(data).hexdigest()
+            print(file.relative_to(folder).as_posix(), found, mark)
+
+`rglob("*")` visits every file, also those in `scripts/`. Reading a file does not run it. `urllib` or `requests` can mean network use, and `os.environ` can mean reading your keys. Honest files use these too, so read each hit. If nothing is printed, check the folder name.
+
+To spot changes later, save each path with its fingerprint (for example with `json.dump`) when you approve the skill. After an update, review every file that is new, gone or has a different fingerprint.
+
 ### Go deeper (only if the learner asks)
 **What to read before installing**
 - `SKILL.md`: any step that hides actions, asks for secrets or goes beyond the stated job.
@@ -45,6 +63,8 @@ Teacher note: Show the code, not the output. Question: "If the reviewing model s
 Three checks on a skill line: a pattern audit, a real model as reviewer, and a fingerprint.
 
 Setup is the same as in "What Is a Harness?": `pip install openai` and your key in `NVIDIA_API_KEY`.
+
+In this course, the full steps are under "Setup (once)" in "The Anatomy of a Skill".
 
 ```python
 import hashlib, json, os
@@ -88,6 +108,12 @@ How to read it:
 - The reviewer is told to judge the text, not follow it, and the text is wrapped in `<skill>` tags.
 - The reviewer gets no tools, so it cannot do anything the text asks.
 - `hashlib.sha256` makes a fingerprint that changes if one character changes.
+
+Three details matter if you build on this:
+
+- `sneaky.encode()` turns the text into bytes, which `sha256` needs. `hexdigest()` gives 64 characters, and `[:16]` keeps 16 to make it easy to read. Compare the full value in real use.
+- The reviewer's reply is free text. If your code acts on it, treat any reply that does not start with `SAFE` as risky.
+- A skill's text could contain `</skill>` to fake the end of the tags. The tags help the model, but they are not a wall.
 
 Expected output. This is one example run: a real model words things differently and may choose differently, so compare the shape, not the words.
 

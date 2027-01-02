@@ -20,6 +20,23 @@ The answer is a **checkpoint**: after every step, save the progress to a file. I
 
 Note that a crash can happen after a tool ran but before the checkpoint was saved, so the tool may run again after the restart.
 
+**Writing the checkpoint.** Her job can resume only if the file holds the whole messages list, under the job's own id. It is the "write a temporary file, then replace" move from "Memory and State".
+
+    path = f"job-{job_id}.json"
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            messages = json.load(f)
+    else:
+        messages = [{"role": "user", "content": goal}]
+
+After each step:
+
+    with open(path + ".tmp", "w", encoding="utf-8") as f:
+        json.dump(messages, f)
+    os.replace(path + ".tmp", path)
+
+JSON holds only plain data, so add the model's answer as `msg.model_dump(exclude_none=True)`. Save when every tool request has its result. Take `job_id` from `sys.argv[1]` and allow only letters, digits and `-`, so it cannot point outside your folder.
+
 ### Go deeper (only if the learner asks)
 Five things change when nobody is watching. Failures become normal, because networks drop and providers get busy. Jobs get long, so they must survive a crash. Many people use the agent at once. Costs add up, and nobody notices until the bill arrives. And there is no person to click "allow", so the safety rules from "Safety and Sandboxing" must work alone.
 
@@ -85,6 +102,37 @@ How to read it:
 - `crash_at` stops the run on purpose.
 - Each result is written to a temporary file, then moved over the old one in one step.
 - `run` is called twice, like a restart after a crash.
+
+To run your own agent for others, add these. **Retries and timeout** are set on the client, and the sample keeps the defaults:
+
+    client = OpenAI(base_url="https://integrate.api.nvidia.com/v1",
+                    api_key=os.environ["NVIDIA_API_KEY"],
+                    max_retries=3, timeout=60)
+
+When the retries are used up, catch the error:
+
+    try:
+        msg = ask(messages)
+    except openai.RateLimitError as e:
+        wait = e.response.headers.get("retry-after")
+        sys.exit(f"rate limited, retry after: {wait}")
+    except openai.InternalServerError:
+        sys.exit("provider busy, run this job again later")
+
+`import openai` for these names. The checkpoint means a later run continues.
+
+**Budget:** add `reply.usage.total_tokens` after each call, and stop when the total passes your limit.
+
+**Safe to repeat:** give each send a key, and check it first:
+
+    key = f"{job_id}-{step}"
+    if key not in sent:
+        send_message(text)
+        sent.add(key)
+
+Save `sent` in your checkpoint. A crash between the two lines can still send twice, unless the receiving service also checks the key.
+
+**Many users:** give each user a folder, and limit jobs with `ThreadPoolExecutor(max_workers=2)`, whose waiting line is your queue. On a server, set the API key in the server's environment settings, never in a file.
 
 Teacher note (expected output): show this only AFTER the learner predicted and ran it. This is one example run: a real model words things differently and may choose differently, so compare the shape, not the words. If it differs, ask why.
 ```text

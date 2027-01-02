@@ -26,6 +26,46 @@ For example, from one function `get_customer`:
 
 Tools from an MCP server can be wrapped as functions in the same way.
 
+### How to build it: read the function
+To make both forms, your program reads the function itself. Take `get_customer` one step at a time:
+
+1. `get_customer.__name__` is `"get_customer"`.
+2. `get_customer.__doc__` is the docstring, or `None` if you wrote none.
+3. `inspect.signature(get_customer)` prints as `(customer_id: int) -> dict`.
+4. Its `.parameters` holds each input in order. `p.annotation` is the type hint and `p.default` the default value; both equal `p.empty` when missing.
+
+The **stub** puts 1, 3 and 2 into one line. The **schema** puts 1 and 2 under `name` and `description`, and the inputs under `properties` and `required`. Neither one runs the function.
+
+This version also handles other types and optional inputs:
+
+    TYPES = {int: "integer", str: "string", bool: "boolean", float: "number"}
+    def schema(fn):
+        props, required = {}, []
+        for name, p in inspect.signature(fn).parameters.items():
+            props[name] = {"type": TYPES[p.annotation]}
+            if p.default is p.empty:
+                required.append(name)
+        return {"type": "function", "function": {
+            "name": fn.__name__, "description": inspect.getdoc(fn) or "",
+            "parameters": {"type": "object", "properties": props,
+                           "required": required}}}
+
+A missing or unlisted type raises `KeyError`, so you find it at once.
+
+With several tools, keep them in a dictionary by name. Build the manual from it and look requests up in it:
+
+    TOOLS = {f.__name__: f for f in [get_customer]}
+    manual = "\n".join(stub(f) for f in TOOLS.values())
+
+    fn = TOOLS.get(call.function.name)
+    try:
+        args = json.loads(call.function.arguments)
+        result = fn(**args) if fn else "Unknown tool"
+    except (ValueError, TypeError) as e:
+        result = "Error: " + str(e)
+
+To run code written from a stub, offer the function through the sandbox, as `get_stock` was in the last lesson: `{"get_customer": get_customer}`.
+
 ### Go deeper (only if the learner asks)
 **One source of truth.** If you write the schema and the manual by hand, they drift apart when the function changes. Building both from the function keeps them equal.
 
@@ -42,12 +82,35 @@ Tools from an MCP server can be wrapped as functions in the same way.
 
 **Limits of the sample.** `schema` marks every argument as an integer. A real version maps each type: `str` to string, `bool` to boolean, lists to arrays, and it handles optional arguments.
 
+### More, only if the learner asks
+**Wrapping MCP tools.** MCP is a standard way for a server to offer tools. With version 2 of the official Python package (`pip install mcp`), the server already gives you the name, description and input schema:
+
+    from mcp import Client
+
+    async def load(url):
+        async with Client(url) as client:
+            found = (await client.list_tools()).tools
+        return [{"type": "function", "function": {
+            "name": t.name, "description": t.description or "",
+            "parameters": t.input_schema}} for t in found]
+
+To run one, call it through the same kind of client:
+
+    async def run(url, name, args):
+        async with Client(url) as client:
+            r = await client.call_tool(name, args)
+        text = " ".join(b.text for b in r.content if b.type == "text")
+        return "Error: " + text if r.is_error else text
+
+Run these with `asyncio.run(...)`. `url` is your server's address. Version 1 of the package uses different names, so check which one you installed.
+
 ## Code
 Teacher note: Show the code, not the output. Question: "If you rename the argument of get_customer, how many other places must you edit by hand?" Then let them run it in a file they create themselves and say what they saw. Call next_stage only after they report the run. Hint: see what stub and schema read. Answer: none; both are built from the function each time it runs.
 
 One function, two forms, and a real model using each. The schema here is simplified: it assumes every argument is a whole number.
 
 Setup is the same as in "What Is a Harness?": `pip install openai` and your key in `NVIDIA_API_KEY`.
+In this course, the full steps are under "Setup (once)" in lesson 2, "The Cost of One-by-One Tool Calls".
 
 ```python
 import inspect, json, os

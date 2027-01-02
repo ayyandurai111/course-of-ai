@@ -46,6 +46,23 @@ Teacher note: CONCEPT first: teach the text below, link it to their guess, then 
 
 Example: `ToolRetryMiddleware(max_retries=2)` gives a tool up to 3 tries. A retry repeats the whole call, so it is safe for a lookup and risky for a payment.
 
+### Build it: all the layers together
+Each tool in the table is one line in the list. `on_error` is a function you write:
+
+    from langchain.agents.middleware import (ToolErrorMiddleware,
+        ToolRetryMiddleware, ModelFallbackMiddleware, ModelRetryMiddleware)
+
+    def explain(error, request):
+        return f"{request.tool_call['name']} failed: {type(error).__name__}"
+
+    agent = create_agent(model, tools=tools, middleware=[
+        ModelFallbackMiddleware(backup_model),
+        ModelRetryMiddleware(max_retries=2, on_failure="error"),
+        ToolErrorMiddleware(explain),
+        ToolRetryMiddleware(max_retries=2, on_failure="error")])
+
+`backup_model` is a second `ChatOpenAI` with another model name. Set `timeout=30` on both models. `on_failure="error"` matters for the model retry too: without it, the retry returns an error message and the fallback never runs.
+
 ### More detail (only if the learner asks)
 
 It is Tuesday morning, and the order service of the shop does not answer for two seconds, which happens to every service. The agent calls the tool, the tool raises `ConnectionError`, and the whole run crashes with a long error message. The customer asked a simple question. Networks drop, services time out, free tiers have rate limits, and models have outages. **Fault tolerance** means the agent survives these moments.

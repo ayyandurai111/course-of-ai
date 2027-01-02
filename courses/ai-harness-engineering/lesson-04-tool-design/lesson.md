@@ -20,6 +20,49 @@ The model never sees your code. It sees three things: a name, a description, and
 
 **Return what the model needs, not what your database has.** A tool result goes into the messages list, where it costs money at every step. Her fix: six fields with clear names, and a description that explains what each one means.
 
+**Creating a tool, in 3 steps.** Now that you know what the model sees, here is how to build a tool, using `get_delivery_date(order_id)`.
+
+Step 1. Write a normal Python function.
+
+    orders = {"1182": "Friday"}
+
+    def get_delivery_date(order_id):
+        return orders.get(order_id, "Error: no order with that id")
+
+Step 2. Describe it to the model with a **schema**: a dictionary that says what the tool is called and what it needs.
+
+    schema = {"type": "function", "function": {
+        "name": "get_delivery_date",
+        "description": "Delivery date of one order.",
+        "parameters": {"type": "object",
+            "properties": {"order_id": {"type": "string"}},
+            "required": ["order_id"]}}}
+
+- `type` is `"function"`: this tool is a function.
+- `function` holds the details. `name` and `description` are what the model reads.
+- `parameters` describes the inputs. Its `type` is `"object"`, which means a set of named values.
+- `properties` lists each input and its type, such as `"string"` or `"integer"`.
+- `required` lists the inputs that must be given.
+
+The `tool()` helper in the code builds this same dictionary:
+
+    tool("get_delivery_date", "Delivery date of one order.", "order_id")
+
+It makes every input a required string. For other types, write the dictionary yourself. The helper **only describes**. It does not run or look up anything.
+
+Step 3. Send the schema with `tools=[schema]`. When the model asks, run your function and send the result back, as in "The Agent Loop".
+
+    msg = ask(messages, tools=[schema])
+    if msg.tool_calls:
+        messages.append(msg.model_dump(exclude_none=True))
+        for call in msg.tool_calls:
+            args = json.loads(call.function.arguments)
+            messages.append({"role": "tool", "tool_call_id": call.id,
+                "content": get_delivery_date(args.get("order_id"))})
+        msg = ask(messages, tools=[schema])
+
+What goes wrong: a name in the schema that does not match your code, or a missing argument. `args.get` then gives `None`, and your function returns its error text.
+
 ### Go deeper (only if the learner asks)
 Read this tool the way the model reads it: name `search`, description "Searches.", one input `q`. Searches what? Files? The web? A database? What should `q` look like: one word, a sentence, a regular expression? What comes back? When should the model use it, and when not? The model knows none of them, so it guesses, and guessing is where agents go wrong.
 

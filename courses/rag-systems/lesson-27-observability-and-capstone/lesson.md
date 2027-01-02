@@ -23,6 +23,20 @@ Write one JSON line per question to a trace log: question, groups, mode, cache r
 
 For example, one log line can hold the question, the chunk ids and the time each stage took, but never the API key.
 
+A trace file is **JSON Lines**: one JSON object on each line. To read it back: `[json.loads(line) for line in open("var/trace.log", encoding="utf-8")]`. Create the `var` folder before writing. Save `groups` as `sorted(groups)`, because `json.dumps` cannot write a set. Stage times come from lesson 20.
+
+The quality gate is a second small script, `gate.py`:
+
+    import os, sys
+
+    MIN_HIT_RATE = float(os.environ.get("MIN_HIT_RATE", "0.8"))
+    hit = run_tests()                        # hit@4, as in lesson 15
+    print(f"hit@4 {hit:.2f}, need {MIN_HIT_RATE}")
+    if hit < MIN_HIT_RATE:
+        sys.exit(1)
+
+`run_tests` is your lesson 15 loop, returning the hit rate. The **exit code** is the number a program hands back: 0 means fine, anything else means failed. CI stops the release when it sees 1.
+
 Teacher note: Teach the text above first. Then ask: "Which should NOT go into the trace?" A) Stage times  B) Chunk ids  C) The API key. Then STOP. The answer is C. If wrong, give this hint: "Logs live longer than you expect." If wrong again, give the answer kindly and go on.
 
 ### More, only if the learner asks

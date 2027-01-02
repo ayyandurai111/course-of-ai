@@ -36,6 +36,21 @@ In **agentic RAG**, search is a tool. The agent decides whether to search, write
     model -> search_docs(query) -> content (to the model)
                                 -> artifact (stays in your program)
 
+### Build it: the factory function
+Here is `make_search_tool`. The outer function holds the store, and the tool inside can use it:
+
+    def make_search_tool(store):
+        @tool(response_format="content_and_artifact")
+        def search_docs(query: str):
+            """Search the shop documents for one topic."""
+            docs = store.similarity_search(query, k=3)
+            text = "\n".join(
+                f"{d.metadata['source']}: {d.page_content}" for d in docs)
+            return text, docs
+        return search_docs
+
+Use it with `tools=[make_search_tool(store)]`. Each document needs a `source` in its metadata, or you get a `KeyError`.
+
 ### More detail (only if the learner asks)
 
 There are two ways to join search and a model. In a **RAG chain**, your program always searches once, adds the passages to the prompt and calls the model once. It is simple, cheap and predictable. But it searches even for "hello", and it cannot search a second time when the first result misses. In **agentic RAG**, search is a tool. The agent decides if it needs to search, writes the query itself, reads the result, and may search again with other words or for another part of the question. It costs more model calls, but it copes with harder questions. The LangChain RAG tutorial shows both forms.

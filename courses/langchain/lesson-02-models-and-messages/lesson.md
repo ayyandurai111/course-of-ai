@@ -142,6 +142,9 @@ How to read it:
 - `reply` is an `AIMessage`, the answer to the first call.
 - The third call sends one string, so it holds one message only.
 - The last call sends a list of three messages: the first one, the answer and the new question.
+- `os.environ["NVIDIA_API_KEY"]` reads the key you set in your terminal. A `KeyError` here means it is not set in this terminal.
+- `os.environ.get("NVIDIA_MODEL", "...")` reads a setting, and uses the second value if you did not set one.
+- `extra_body` adds fields to the request that `ChatOpenAI` has no parameter for. This one is for NVIDIA's model: `enable_thinking: False` asks it to answer without writing its reasoning first. Other providers may reject it.
 
 One example run (your wording may differ):
 

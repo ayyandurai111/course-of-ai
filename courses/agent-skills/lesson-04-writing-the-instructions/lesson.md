@@ -24,6 +24,20 @@ For example, a gotcha: "A wish is not a decision. Do not list it as one."
 
 Keep the body short: under 500 lines and under 5,000 tokens is the recommendation.
 
+Here are those three parts for the meeting notes, as a Python string, so you can test them.
+
+    strong = """Steps:
+    1. Read the whole transcript.
+    2. List decisions, then action items.
+    Format:
+    - Decision: <text>
+    - Action: <task> (owner: <name or none>)
+    Gotchas:
+    - A wish is not a decision.
+    - Never invent an owner."""
+
+In a real skill this text is the body of `SKILL.md`, below the second `---`. To test it, add `("with strong skill", strong)` to the list in the loop of the Code step. "Someone should update the docs" names nobody, so a good answer gives the owner as none. If it does not, change one line and run again.
+
 ### Go deeper (only if the learner asks)
 **Leave out what the model already knows.** "Be accurate" changes little. "Write dates as 2026-03-05" changes the output.
 
@@ -53,6 +67,8 @@ Teacher note: Show the code, not the output. Question: "How many calls go to the
 You compare the same task with and without the skill, on a real model. A small checker gives hints about a body. It cannot tell if the instructions are good.
 
 Setup is the same as in "What Is a Harness?": `pip install openai` and your key in `NVIDIA_API_KEY`.
+
+In this course, the full steps are under "Setup (once)" in "The Anatomy of a Skill".
 
 ```python
 import json, os
@@ -95,6 +111,8 @@ How to read it:
 - The loop runs one request twice, with nothing and with the weak body.
 - The body goes in as a system message, the way an agent adds a loaded skill.
 - Compare the two answers: what did the weak body change?
+
+The `chat` function is the one from "The Anatomy of a Skill". To see how the body gets in: `messages` starts with only the `user` message, and `messages.insert(0, ...)` puts a `system` message in front of it. With an empty body nothing is added, so that run has no skill.
 
 Expected output. This is one example run: a real model words things differently and may choose differently, so compare the shape, not the words.
 

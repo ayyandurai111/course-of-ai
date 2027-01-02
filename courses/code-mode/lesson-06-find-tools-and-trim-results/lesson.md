@@ -20,6 +20,34 @@ In Code Mode the prompt can hold just the tool **names** and two helpers: `searc
 
 It is like a library: you look in the catalogue, then take one book. There is a price: at least one extra step. It pays when the list of tools is long.
 
+### How to build it: search, describe and trim
+The library needs a catalogue and a way to take one book. Both are plain functions over a dictionary of name and description.
+
+**Search** should ignore capital letters, say when nothing matches, and say when it cut the list:
+
+    def find(word):
+        word = word.lower()
+        hits = [n for n, text in TOOLS.items()
+                if word in n.lower() or word in text.lower()]
+        if not hits:
+            return "No match. Try another word."
+        return {"tools": hits[:5], "more": len(hits[5:])}
+
+**Describe** returns one tool's manual. With typed functions, return the `stub` from the last lesson:
+
+    def describe_tool(name):
+        return TOOLS.get(name, "No tool called " + name)
+
+For normal tool calls, give each of these a schema, as `lookup` does in the sample. For Code Mode, offer them through the sandbox from lesson 4: `{"search_tools": find, "describe_tool": describe_tool}`. Define them in the guard the way `get_stock` was.
+
+**Trim** a big result before it goes back:
+
+    def trim(rows, fields, limit=5):
+        kept = [{f: r[f] for f in fields} for r in rows[:limit]]
+        return {"rows": kept, "not_shown": max(len(rows) - limit, 0)}
+
+`trim(orders, ["id", "total"])` keeps two fields of five rows and reports how many are left. A misspelled field raises `KeyError`.
+
 ### Go deeper (only if the learner asks)
 **Why trim.** Every tool description in the prompt is paid for on every call. A long list also makes it harder for the model to pick the right one.
 
@@ -40,12 +68,16 @@ It is like a library: you look in the catalogue, then take one book. There is a 
 
 **When not to bother.** With a handful of tools, put them all in the prompt. The extra search step costs more than it saves.
 
+### More, only if the learner asks
+**Embeddings** are lists of numbers that a model makes from text. Texts with similar meanings get similar numbers, so a search for "inventory" can find a tool that says "stock". This course does not build that search.
+
 ## Code
 Teacher note: Show the code, not the output. Question: "Before any search, what does the model know about get_stock: its name, its description, or both?" Then let them run it in a file they create themselves and say what they saw. Call next_stage only after they report the run. Hint: read the system message. Answer: only its name; the description arrives when search_tools finds it.
 
 A real model sees 50 pretend tool names and one search tool. Here the model asks for the search as a tool call; in Code Mode its program would call the same function. To keep it short, the search also returns the descriptions, doing the job of `describe_tool`.
 
 Setup is the same as in "What Is a Harness?": `pip install openai` and your key in `NVIDIA_API_KEY`.
+In this course, the full steps are under "Setup (once)" in lesson 2, "The Cost of One-by-One Tool Calls".
 
 ```python
 import json, os

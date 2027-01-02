@@ -23,6 +23,33 @@ Retry with growing waits: 1 second, then 2, 4, 8, plus a small random extra (jit
 
 For example, HTTP 429 means "slow down": wait 1 second, then 2, then 4, each with a small random extra.
 
+The 429 from the test loop reaches Python as an error called `RateLimitError`. Timeouts and dropped connections are `APIConnectionError`, and 5xx is `InternalServerError`.
+
+The `openai` client already retries these twice by itself. If you write your own loop, add `max_retries=0` inside `OpenAI(...)`, or the two sets of retries multiply.
+
+    from openai import APIConnectionError, InternalServerError, RateLimitError
+    TEMPORARY = (RateLimitError, APIConnectionError, InternalServerError)
+
+    def ask_with_retry(prompt, tries=4):
+        for attempt in range(tries):
+            try:
+                return ask(prompt)
+            except TEMPORARY:
+                if attempt < tries - 1:              # no wait after the last try
+                    time.sleep(2 ** attempt + random.random())
+        return "The service is busy. Please try again later."
+
+`2 ** attempt` gives 1, 2, 4. `random.random()` adds between 0 and 1 second of jitter. This needs `import time` and `import random`.
+
+To see where the time goes, use `time.perf_counter()`, a clock made for measuring. Subtract the start from the end:
+
+    times = {}
+    start = time.perf_counter()
+    vector = embed([question], "query")[0]
+    times["embed"] = time.perf_counter() - start
+
+Do the same around search and the answer.
+
 Teacher note: Teach the text above first. Then ask: "Why add jitter?" A) To make answers longer  B) So many clients do not all retry at the same moment  C) To skip the wait. Then STOP. The answer is B. If wrong, give this hint: "Think of many apps failing at once." If wrong again, give the answer kindly and go on.
 
 ### More, only if the learner asks

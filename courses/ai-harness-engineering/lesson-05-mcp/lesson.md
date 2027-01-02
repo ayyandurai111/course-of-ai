@@ -20,6 +20,36 @@ Take the tools out of the agent, put them in one separate program, and let every
 
 The **host** is the AI application. The **client** is the part inside the host that talks to one server. The **server** is the program that offers the tools. The client asks `tools/list` to see the tools, and sends `tools/call` when the model wants one.
 
+**Building the two sides.** Those roles become a few lines of Python with the `mcp` package (version 2). First the server, which would hold the team's `search_tickets`:
+
+    from mcp.server import MCPServer
+
+    server = MCPServer("tickets")
+
+    @server.tool()
+    def search_tickets(word: str) -> str:
+        """Search support tickets for one word."""
+        return "login fails on phone"
+
+    server.run()
+
+`@server.tool()` is a **decorator**: a line that hands the function below it to the server. The server builds the schema for you. The function name is the tool name, the docstring is the description, and the type hints (`word: str`) give the input types. `server.run()` then waits for requests over stdio.
+
+Now the client. It must wait for another program to answer, so this library uses `async`. `async def` makes a function that can pause. `await` pauses until the answer arrives. `asyncio.run(...)` starts it all.
+
+    start = StdioServerParameters(command=sys.executable,
+                                  args=["server.py"])
+
+    async def main():
+        async with Client(stdio_client(start)) as mcp:
+            found = (await mcp.list_tools()).tools
+            result = await mcp.call_tool("search_tickets", {"word": "login"})
+            print(result.content[0].text)
+
+    asyncio.run(main())
+
+`StdioServerParameters` says which program to start. `sys.executable` is the Python you are running now. `stdio_client` starts it and connects the pipes. `Client` speaks MCP over them. `async with` closes both at the end.
+
 ### Go deeper (only if the learner asks)
 MCP is an open standard for how an AI application talks to a program that offers tools and data. Think of a common plug: without one, every agent needs special code for every service; with one, each agent learns the plug once and each service builds it once.
 
@@ -97,6 +127,25 @@ How to read it:
 - `list_tools` asks the server what it offers, and the list is rewritten for the model.
 - `call_tool` sends the model's request to the server, which runs the function.
 - The same file is both sides: with `serve` it is the server, without it the agent.
+
+More on these lines, so you can write your own:
+
+- Each tool from `list_tools` has `name`, `description` and `input_schema`. Those are the three parts of the schema from "Tool Design".
+- `[__file__, "serve"]` starts this same file again. `sys.argv` holds those words, so that copy runs the server.
+- `result.content[0].text` is the first piece of text. `result.is_error` is `True` for an unknown tool or a missing argument.
+- In a stdio server, never use a plain `print()`. Normal output carries the protocol. Use `print("...", file=sys.stderr)`.
+- The server does not get all your environment variables. If it needs a key, pass it: `StdioServerParameters(..., env={"TICKET_KEY": os.environ["TICKET_KEY"]})`.
+- If importing `MCPServer` or `Client` fails, you have an old version. Run `pip install -U "mcp>=2"`.
+
+For a remote server, end the server file with `server.run("streamable-http")`. The client then takes the address in place of the start settings: `Client("http://127.0.0.1:8000/mcp")`. This local address has no sign-in, so do not put it on the internet like this.
+
+A server can also offer a resource, which is data the application reads:
+
+    @server.resource("tickets://open")
+    def open_tickets() -> str:
+        return "login fails on phone"
+
+The client reads it with `await mcp.read_resource("tickets://open")`, and the text is in `.contents[0].text`.
 
 Teacher note (expected output): show this only AFTER the learner predicted and ran it. This is one example run: a real model words things differently and may choose differently, so compare the shape, not the words. If it differs, ask why.
 ```text

@@ -23,6 +23,20 @@ A **semantic cache** embeds the new question, finds the closest old one, and reu
 
 For example, "within 14 days" and "after 14 days" share almost every word but ask opposite things.
 
+Unlike the exact cache of lesson 17, this one cannot jump to a key. It compares the new vector with every saved one.
+
+    saved = []                              # (vector, scope, answer)
+
+    def lookup(vector, scope):
+        best, best_score = None, THRESHOLD
+        for old_vector, old_scope, answer in saved:
+            score = sum(a * b for a, b in zip(vector, old_vector))
+            if old_scope == scope and score >= best_score:
+                best, best_score = answer, score
+        return best
+
+`scope` holds the settings that change an answer, for example `make_key(k, mode, MODEL)` from lesson 17. Only entries with the same scope can match. When `lookup` returns `None`, do the normal work, then `saved.append((vector, scope, answer))`.
+
 Teacher note: Teach the text above first. Then ask: "What does a higher threshold do?" A) More reuse and more risk  B) Fewer reuses and safer answers  C) Nothing. Then STOP. The answer is B. If wrong, give this hint: "It is the bar a match must reach." If wrong again, give the answer kindly and go on.
 
 ### More, only if the learner asks

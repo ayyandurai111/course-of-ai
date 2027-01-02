@@ -20,6 +20,53 @@ The model sees only what the program **prints**. So a program can read 120 order
 
     model writes code -> execute_code runs it -> only the printed lines go back
 
+### How to build it: the tool, the check and the process
+That arrow from code to printed lines has parts you write yourself. Here they are.
+
+**Declare `execute_code`** like `get_delivery_date` in the last lesson, with one text input:
+
+    code_tool = {"type": "function", "function": {
+        "name": "execute_code",
+        "description": "Run Python. Only printed text comes back.",
+        "parameters": {"type": "object",
+            "properties": {"code": {"type": "string"}},
+            "required": ["code"]}}}
+
+When the model asks, read `json.loads(call.function.arguments)["code"]`, run it, and send the output back as a `tool` message. The sample is shorter: it puts the manual in a `system` message, takes the reply text as the program, and uses `re.sub` to strip Markdown fences.
+
+**Check before running.** `ast.parse` turns the text into a tree of **nodes** without running it. `ast.walk` visits every node, and each node's class says what it is:
+
+    import ast
+    tree = ast.parse("import os\nprint(os.name)")
+    for n in ast.walk(tree):
+        print(type(n).__name__)   # Module, Import, Attribute ...
+
+`GUARD` refuses imports, classes, `match` and names starting with `_`. For dots it keeps an allowed list: only `.get` and `.items`. Then `compile` and `exec` run the tree, and `"__builtins__": safe` leaves only the listed built-in functions.
+
+**Start a separate process** with `subprocess.run`:
+
+- `[sys.executable, "-I", "-c", GUARD]` runs the guard in the same Python, in isolated mode (`PYTHON*` variables and your user packages are ignored).
+- `input=` sends the program and orders as JSON; the guard reads them with `json.load(sys.stdin)`.
+- `capture_output=True, text=True` collects what it prints as text, in `done.stdout`.
+- `env=keep` is all the environment it gets: nothing, or `SYSTEMROOT` on Windows. No API key.
+- `timeout=5` kills it after 5 seconds and raises `subprocess.TimeoutExpired`.
+
+The sample does not catch that error, and it tries only once. To catch it and allow three tries:
+
+    for attempt in range(3):
+        reply = chat(messages)
+        program = re.sub(r"```\w*", "", reply.content).strip()
+        try:
+            output = execute_code(program)
+        except subprocess.TimeoutExpired:
+            output = "Error: ran too long"
+        if output and "Error:" not in output:
+            break
+        messages += [{"role": "assistant", "content": reply.content},
+                     {"role": "user", "content": "Failed: " + output}]
+
+After a third failure, report it and stop. Empty output means nothing was printed, or the process crashed (see `done.stderr`). This guard is for learning, not for hostile code.
+
 ### Go deeper (only if the learner asks)
 **What changes.** In normal tool calling each step goes through the model: ask, run, read, ask again. In Code Mode the model writes the steps once, as a program, and the program does the loop, the filtering and the arithmetic.
 
@@ -41,6 +88,7 @@ Teacher note: Show the code, not the output. Question: "How does the model learn
 A real model writes the program. It runs through `execute_code`, in a small sandbox apart from your program. **Never run a model's code with a plain `exec` in your own program.** (Here the program is passed to `execute_code` directly; in a full agent it arrives as the argument of an `execute_code` tool call.)
 
 Setup is the same as in "What Is a Harness?": `pip install openai` and your key in `NVIDIA_API_KEY`.
+In this course, the full steps are under "Setup (once)" in lesson 2, "The Cost of One-by-One Tool Calls".
 
 ```python
 import json, os, re, subprocess, sys

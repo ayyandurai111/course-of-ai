@@ -38,6 +38,25 @@ Teacher note: CONCEPT first: teach the text below, link it to their guess, then 
 
 Example: inside a tool, `get_stream_writer()("scanned notes.md")` sends a progress note. You receive it only if `"custom"` is in the `stream_mode` list.
 
+### Build it: a careful tool and event streaming
+A tool that reports progress should also work when you test it with `tool.invoke`, outside an agent:
+
+    def progress(text):
+        try:
+            get_stream_writer()(text)
+        except (RuntimeError, KeyError):
+            pass   # not inside an agent run
+
+Call `progress("scanned notes.md")` in your tool. Event streaming looks like this:
+
+    stream = agent.stream_events(question, version="v3")
+    for message in stream.messages:
+        for piece in message.text:
+            print(piece, end="", flush=True)
+    final = stream.output
+
+`final` is the same kind of result that `invoke` gives.
+
 ### More detail (only if the learner asks)
 
 A customer asks the shop's assistant a question, and for twenty seconds the screen shows nothing, because the agent is searching, reading and writing. The customer thinks it is broken and closes the page. The agent was not slow. It just said nothing. **Streaming** shows what is happening as it happens: the answer appears word by word, and progress appears while a tool works. The total time is the same, but the wait feels much shorter.
@@ -119,6 +138,7 @@ How to read it:
 - `stream_mode` is a list, so two kinds of data arrive.
 - Each item is a pair: the mode and the data.
 - For `messages`, `chunk[0]` is one small piece of a message.
+- `chunk[0].type` skips the tool's result, and `.strip()` removes spaces around a piece.
 
 One example run (your wording may differ):
 

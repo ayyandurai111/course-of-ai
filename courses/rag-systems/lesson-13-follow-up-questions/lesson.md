@@ -23,6 +23,26 @@ Add a **rewrite** step. Before searching, the model reads the last 3 turns and r
 
 For example, after a tent return question, "And for shoes?" becomes "How long do I have to return shoes?".
 
+To rewrite "And for shoes?", your app has to remember what was asked before. A list is enough.
+
+    history = []
+
+    def to_search(question):
+        if not history:
+            return question                      # first question, no extra call
+        turns = "\n".join(history[-3:])
+        return ask(f"Earlier questions:\n{turns}\nFollow-up: {question}\n"
+                   "Rewrite it to make sense alone. Keep it unchanged if it "
+                   "already does. Reply with the question only.").strip()
+
+For each new question:
+
+    standalone = to_search(question)
+    print("searching for:", standalone)
+    history.append(standalone)
+
+Saving the rewritten question helps the next follow-up. Keep one `history` for each chat, or one customer's topic leaks into another's question.
+
 Teacher note: Teach the text above first. Then ask: "What should 'And for shoes?' become after a tent return question?" A) How long do I have to return shoes?  B) Shoes  C) And for shoes, please?. Then STOP. The answer is A. If wrong, give this hint: "Keep the topic, change the item." If wrong again, give the answer kindly and go on.
 
 ### More, only if the learner asks

@@ -22,6 +22,32 @@ A helper, also called a subagent, is not magic. It is the same loop, started wit
 
 A helper can read twenty files and the lead only receives a short summary. Helpers that do not depend on each other can run at the same time.
 
+**Letting the lead make the split.** In her new design the lead chooses the parts. Ask it for JSON, so your code can read the answer:
+
+    plan = ask([{"role": "user", "content":
+        "Split these files into groups. Reply with only a JSON list "
+        "of lists of names: " + ", ".join(files)}]).content
+    try:
+        groups = json.loads(plan)
+    except json.JSONDecodeError:
+        groups = [[name] for name in files]
+
+Models sometimes add words around the JSON, so always have a fallback. Check that the names are real before you use them.
+
+**A helper that uses tools** is your loop from "The Agent Loop" inside a function. It starts its own list and returns only the final text:
+
+    def helper(task):
+        messages = [{"role": "user", "content": task}]
+        for step in range(6):
+            msg = ask(messages, tools=tools)
+            messages.append(msg.model_dump(exclude_none=True))
+            if not msg.tool_calls:
+                return msg.content
+            messages += run_requests(msg.tool_calls)
+        return "Error: step limit reached"
+
+`run_requests` stands for your code that runs each request and returns the `tool` messages.
+
 ### Go deeper (only if the learner asks)
 Planning means deciding what to do before you do it. There are three common ways, from simple to complex.
 
@@ -84,6 +110,8 @@ How to read it:
 - `ThreadPoolExecutor` runs the three helpers at the same time.
 - `reports` holds one short line from each helper.
 - The last call gets only those lines, not the files.
+
+About running them together: a **thread** lets one call wait while another starts. `pool.map(helper, files, files.values())` calls `helper(name, code)` once for each file, and returns the results in the same order. `max_workers=3` allows three at a time. If one helper raises an error, you get that error when `list(...)` collects the results, so catch errors inside `helper` if the others should still count.
 
 Teacher note (expected output): show this only AFTER the learner predicted and ran it. This is one example run: a real model words things differently and may choose differently, so compare the shape, not the words. If it differs, ask why.
 ```text

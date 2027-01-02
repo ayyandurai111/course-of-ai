@@ -23,6 +23,31 @@ Go wide first, then narrow. Fetch 20 candidates with fast search, then let a **r
 
 For example, fetch 3 candidates by a rough rule, then ask a reranker which one really answers the question. A reranker is a model made for this job: it scores each candidate against the question.
 
+The reranker lives on a server, so your code talks to it with an **HTTP POST**: you send data to a web address and wait for a reply.
+
+1. **Headers** carry your key: `Authorization: Bearer <key>`.
+2. **Body**: `json={...}` turns a dictionary into JSON text. Here it holds `query` and `passages`.
+3. `timeout=60` stops the program waiting for ever.
+4. `reply.raise_for_status()` raises an error for a failed status such as 401 or 500.
+5. `reply.json()` turns the answer back into a dictionary, like `{"rankings": [{"index": 1, "logit": 0.85}]}`.
+
+To keep the old order when the call fails, catch the error:
+
+    def rerank(question, texts, keep=4):
+        body = {"query": {"text": question},
+                "passages": [{"text": t} for t in texts]}
+        key = os.environ["NVIDIA_API_KEY"]
+        try:
+            reply = requests.post(URL, json=body, timeout=60,
+                                  headers={"Authorization": "Bearer " + key})
+            reply.raise_for_status()
+            return [texts[r["index"]] for r in reply.json()["rankings"][:keep]]
+        except requests.RequestException as error:
+            print("reranker failed, keeping search order:", error)
+            return texts[:keep]
+
+`URL` is the address in the Code stage. One request takes up to 512 passages. A very long passage is rejected unless you add `"truncate": "END"` to the body, which cuts its end.
+
 Teacher note: Teach the text above first. Then ask: "Why not rerank every chunk?" A) It gives worse answers  B) It must run again for every pair, so it is too slow  C) It cannot read text. Then STOP. The answer is B. If wrong, give this hint: "Think about how many runs one question would need." If wrong again, give the answer kindly and go on.
 
 ### More, only if the learner asks

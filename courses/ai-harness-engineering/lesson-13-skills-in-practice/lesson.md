@@ -18,6 +18,32 @@ The text of a loaded skill is not treated as untrusted data. It is treated like 
 
 Each skill starts not approved: an unapproved skill is not available, and a changed file removes the approval.
 
+**Building the approval check.** "A changed file removes the approval" needs a fingerprint of the folder. A **hash** is a short code worked out from bytes: change one byte and the code changes.
+
+    import hashlib
+
+    def fingerprint(folder):
+        h = hashlib.sha256()
+        for file in sorted(Path(folder).rglob("*")):
+            if file.is_file():
+                h.update(file.relative_to(folder).as_posix().encode())
+                h.update(hashlib.sha256(file.read_bytes()).digest())
+        return h.hexdigest()
+
+After you have read every file, store the result in `approved.json`, such as `{"report-writing": "3f9a..."}`. Keep that file where the agent's tools cannot write. Load a skill only when `approved.get(name) == fingerprint(folder)`.
+
+**Running a skill's script** with the other layers:
+
+    if input(f"Run {script}? (y/n) ") == "y":
+        done = subprocess.run([sys.executable, script],
+            capture_output=True, text=True, timeout=30, env={})
+        result = done.stdout or done.stderr
+
+The time limit raises `subprocess.TimeoutExpired`. `env={}` stops the script from getting your environment variables, including the API key (on Windows it may need a few, such as `SYSTEMROOT`). It can still read files and use the network. To cut the network, run it in a container. With Docker installed, in the script's folder:
+
+    docker run --rm --network none -v "$PWD:/skill:ro" \
+      python:3 python /skill/check.py
+
 ### Go deeper (only if the learner asks)
 Look at the stranger's skill again with the lethal trifecta from "Safety and Sandboxing": private data (her files), untrusted content (the skill itself, written by someone else), and a way to send data out (the web tool). All three at once.
 
@@ -105,6 +131,20 @@ There are two kinds of test.
 A skill can also be broken in plain ways. A small checker catches them: a name that does not match its folder, a description with no "use when", a body that is far too long, and an instruction that mentions a file that is not there.
 
 What makes a skill special is how much the agent trusts it. In "Skills" the text of a loaded skill is not wrapped as untrusted data. It is treated like the system prompt, because a person installed it. So a bad skill has the same power as a bad system prompt. Anthropic's guidance is to install skills only from sources you trust, to read everything in a less-trusted skill before use, including scripts and anything that reaches out to the web, and to watch for instructions that connect the agent to outside sources.
+
+**A small checker** for the plain breakages, where `folder` is a `Path`, and `info` and `body` come from reading `SKILL.md` as in "Skills":
+
+    problems = []
+    if info["name"] != folder.name:
+        problems.append("name does not match the folder")
+    if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", info["name"]):
+        problems.append("bad characters in the name")
+    if "use when" not in info["description"].lower():
+        problems.append("description has no 'use when'")
+    if len(body.splitlines()) > 500:
+        problems.append("body is too long")
+
+For the load test, check which skill was asked for, not only that some tool was: the call's `name` is `load_skill` and `json.loads(arguments)["name"]` is the skill you expect.
 
 Teacher note (question): In one line: why read a skill before you install it?
 Teacher note (hint): How much power does a loaded skill have?

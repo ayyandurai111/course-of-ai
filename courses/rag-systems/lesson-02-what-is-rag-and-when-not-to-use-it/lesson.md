@@ -90,6 +90,17 @@ How to read it:
 - `prompt` puts the found rules next to the question.
 - `ask` sends that prompt to the model, which writes the answer.
 
+The program above has parts that every later lesson reuses. Here is what each one does.
+
+1. Save it as `rag.py` and run `python rag.py` in the terminal where you set the key.
+2. `OpenAI(...)` makes a **client**, the object that sends your requests. The library comes from OpenAI, but `base_url` (the web address it sends to) points it at NVIDIA.
+3. `os.environ["NVIDIA_API_KEY"]` reads an **environment variable**, a setting held by your terminal. So the key is never written in the file. If it is not set, you get a `KeyError`.
+4. `os.environ.get("NVIDIA_MODEL", "...")` means: use that setting if it exists, or else this default. `model` says which model answers.
+5. `messages` is a list of dictionaries, each with a `role` and `content`. The role `"user"` is the person's question, `"system"` is your standing instructions, and `"assistant"` is an earlier reply from the model.
+6. `client.chat.completions.create(...)` sends them. The text of the reply is at `reply.choices[0].message.content`. `choices` is a list of answers, and we take the first.
+
+What can go wrong: error 401 means the key is wrong. Error 404 usually means the model name was not found.
+
 Teacher note: Show the program and "How to read it". Ask: "How many of the 3 rules will the model be shown?" Then STOP. The answer: One: the shoe rule, because only "shoes" is in the question. If wrong, give this hint: "Look at the word before the colon in each rule." If wrong again, explain kindly. Then ask them to run it. Real wording and numbers will differ.
 
 Example output (illustrative; yours will differ):

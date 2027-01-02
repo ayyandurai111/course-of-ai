@@ -23,6 +23,34 @@ The model can only be as good as the text it is given. Loading must keep the vis
 
 For example, on a shop page the return rule is content, but "Home | Products" is only the menu.
 
+The shop's page is only one kind of file, so here is how to open the others and keep `source` and `page`. Install the PDF reader with `pip install pypdf`.
+
+    import re
+    from pypdf import PdfReader
+
+    def clean(text):
+        text = re.sub(r"[ \t]+", " ", text)          # extra spaces
+        return re.sub(r"\n\s*\n+", "\n\n", text).strip()   # extra blank lines
+
+    def read_pages(path):
+        if path.suffix.lower() == ".pdf":
+            return [page.extract_text() for page in PdfReader(path).pages]
+        return [path.read_text(encoding="utf-8")]    # .txt and .md
+
+Then walk the `data` folder. `rglob("*")` also looks inside subfolders.
+
+    from pathlib import Path
+
+    records = []
+    for path in Path("data").rglob("*"):
+        if path.suffix.lower() in (".txt", ".md", ".pdf"):
+            for number, text in enumerate(read_pages(path), 1):
+                if clean(text):                      # skips empty pages
+                    records.append({"source": str(path), "page": number,
+                                    "text": clean(text)})
+
+You get one record per page, like `{"source": "data/faq.md", "page": 1, "text": "..."}`. Web pages (`.html`) go through the reader in the Code stage. A text file that is not UTF-8 raises `UnicodeDecodeError`.
+
 Teacher note: Teach the text above first. Then ask: "What should a web page loader keep?" A) Everything in the file  B) The visible content without menus and footers  C) Only the title. Then STOP. The answer is B. If wrong, give this hint: "Think about what a reader came to the page for." If wrong again, give the answer kindly and go on.
 
 ### More, only if the learner asks
@@ -94,6 +122,15 @@ How to read it:
 - `Reader` keeps text only when it is outside those parts.
 - `record` stores the text with its file and page.
 - Only the clean text goes to the model.
+
+The reader above works in a way that is easy to miss: you never call its three `handle_` methods yourself. (The setup steps are in the Code stage of lesson 2.)
+
+1. `class Reader(HTMLParser)` makes your own version of Python's built-in HTML parser.
+2. `reader.feed(page)` reads the page from left to right and calls your methods as it goes.
+3. At `<nav>` it calls `handle_starttag("nav", [])`. For `Home | Products` it calls `handle_data`. At `</nav>` it calls `handle_endtag("nav")`.
+4. `tag in SKIP` is `True` or `False`, which count as 1 and 0. So `skipping` goes up inside a menu and back to 0 after it.
+
+What can go wrong: `text = []` written directly in the class is shared by every `Reader`. To load many pages, create it inside `__init__` (call `super().__init__()` first, then set `self.text = []`).
 
 Teacher note: Show the program and "How to read it". Ask: "Will the word "Copyright" reach the model?" Then STOP. The answer: No: it is inside the footer, which is skipped. If wrong, give this hint: "Check which tags are in SKIP." If wrong again, explain kindly. Then ask them to run it. Real wording and numbers will differ.
 

@@ -22,6 +22,67 @@ A model reads **tokens**, small pieces of text, and you pay for them. It has no 
 
 With pages of equal size you pay for 1 page, then 2, then 3, and so on. That grows much faster than the number of calls.
 
+### How to build it: a tool and a model call
+Every request and result in that list comes from a tool, so here is how to make one. A **tool** is a function your program offers to the model. A shop agent might need `get_delivery_date(order_id)`.
+
+**Step 1. Write a normal Python function.** It does the work.
+
+    DATES = {1182: "2027-01-09"}
+
+    def get_delivery_date(order_id):
+        if order_id not in DATES:
+            return "No order " + str(order_id)
+        return DATES[order_id]
+
+**Step 2. Describe it with a schema.** The model cannot see your code. A **schema** is a dictionary that says what it may ask for.
+
+    tool = {"type": "function", "function": {
+        "name": "get_delivery_date",
+        "description": "Delivery date of one order.",
+        "parameters": {"type": "object",
+            "properties": {"order_id": {"type": "integer"}},
+            "required": ["order_id"]}}}
+
+- `type` and `function`: this tool is a function, described inside `function`.
+- `name` is what the model asks for. `description` says when to use it.
+- `parameters` lists the inputs; `"object"` means named inputs. `properties` gives each one a type. `required` names those it must send.
+
+The schema only describes. It runs nothing.
+
+**Step 3. Call the model.** The sample's `chat` function is made of these parts:
+
+- `OpenAI(base_url=..., api_key=...)` makes the **client**, which sends requests. `base_url` points it at NVIDIA. The key comes from `os.environ`, so it is never in your file; if it is not set you get a `KeyError`.
+- `model` picks the model. `os.environ.get` lets you change it without editing the code.
+- `messages` is a list of dictionaries, each with a **role**: `system` (standing instructions), `user` (the person), `assistant` (the model) or `tool` (a result).
+- `max_tokens` is the longest reply allowed; too small cuts it off.
+- `extra_body` adds fields the package has no argument for. Here it turns "thinking" off; other models may not use this setting.
+- `**extra` passes more settings on, such as `tools=[tool]`.
+- `reply.choices[0].message` is the answer: `.content` is text, `.tool_calls` is a list of requests, or `None`.
+
+**Step 4. Run the request and send the result back.** Each request has an `id`, a `function.name` and `function.arguments`. The arguments are a **JSON string** such as `'{"order_id": 1182}'`, so `json.loads` turns it into a dictionary. Check it first, because the model wrote it:
+
+    def run_tool(call):
+        if call.function.name != "get_delivery_date":
+            return "Unknown tool"
+        try:
+            args = json.loads(call.function.arguments)
+            return get_delivery_date(**args)
+        except (ValueError, TypeError) as e:
+            return "Error: " + str(e)
+
+`**args` turns the dictionary into named inputs. Bad JSON, or a missing or extra input, comes back as error text the model can act on.
+
+    msg = chat(messages, tools=[tool])
+    messages.append(msg.model_dump(exclude_none=True))
+    for call in msg.tool_calls or []:
+        messages.append({"role": "tool", "tool_call_id": call.id,
+                         "content": json.dumps(run_tool(call))})
+    if msg.tool_calls:
+        msg = chat(messages, tools=[tool])
+    print(msg.content)
+
+`model_dump` turns the reply into a plain dictionary; `exclude_none` drops empty fields. The `tool_call_id` says which request each `tool` message answers. The sample below does the same with `list_orders`, slicing the list to get one page.
+
 ### Go deeper (only if the learner asks)
 **Why the whole conversation goes again.** A model call keeps nothing. Each request must carry the question, each tool request and each result. What the model saw in call 2 is unknown to it in call 3 unless you send it again.
 

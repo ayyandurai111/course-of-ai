@@ -20,6 +20,31 @@ Here the "short answers" line had made the agent skip reading files, so it answe
 
 A trial is one run of a task, and because results vary, you run each task several times. The transcript is everything the agent said and did, and the outcome is the final state of the world.
 
+**Writing a task, a grader and a trace.** To catch the "short answers" damage, write each test as data: an input and a rule.
+
+    tasks = [{"input": "What is in main.py?", "must_call": "read_file"}]
+
+Suppose `run_agent(text)` is your loop, changed to return the answer and a list of the tool names it used:
+
+    for task in tasks:
+        passed = 0
+        for trial in range(3):
+            answer, used = run_agent(task["input"])
+            passed += task["must_call"] in used
+        print(passed, "of 3:", task["input"])
+
+A **trace** can be a file with one JSON line per step. Call this after each model call, with `reply` being the whole answer from `create`:
+
+    def trace(step, reply, seconds):
+        msg = reply.choices[0].message
+        row = {"step": step, "tokens": reply.usage.total_tokens,
+               "tools": [c.function.name for c in msg.tool_calls or []],
+               "seconds": round(seconds, 2)}
+        with open("trace.jsonl", "a", encoding="utf-8") as f:
+            f.write(json.dumps(row) + "\n")
+
+Measure `seconds` with `time.perf_counter()` before and after the call. Also record tool inputs and result sizes. Keep secrets out of the file.
+
 ### Go deeper (only if the learner asks)
 A normal function test gives an input and checks one output. An agent is different in three ways. It takes many steps, so there are many places to go wrong. Its results change from run to run, so one success proves little. And "correct" often has several parts: the final answer, the actions taken, and what was left behind.
 
@@ -81,6 +106,24 @@ How to read it:
 - `agent` returns the names of the tools the model asked for.
 - `grade` passes a trial only if the model asked to list the files.
 - Each system prompt gets three trials, because runs differ.
+
+To grade the outcome (did the tests really pass?), let your program run them:
+
+    done = subprocess.run([sys.executable, "-m", "unittest"],
+                          cwd="project", capture_output=True,
+                          text=True, timeout=60)
+    passed = done.returncode == 0
+
+`returncode` 0 means success. `done.stderr` holds the test report. A run longer than `timeout` seconds raises `subprocess.TimeoutExpired`. Give each trial a fresh copy of the folder (`shutil.copytree`), so one trial cannot help the next.
+
+A model-based grader is one more call with a rubric:
+
+    verdict = ask([{"role": "user", "content":
+        "Rubric: the answer names the file and the function.\n"
+        f"Answer: {answer}\nReply PASS or FAIL only."}]).content
+    passed = (verdict or "").strip().upper().startswith("PASS")
+
+Check some of its verdicts by hand. For the two numbers in the last part of this lesson: with success chance `p` per run and `k` runs, pass@k is `1 - (1 - p) ** k` and pass^k is `p ** k`.
 
 Teacher note (expected output): show this only AFTER the learner predicted and ran it. This is one example run: a real model words things differently and may choose differently, so compare the shape, not the words. If it differs, ask why.
 ```text

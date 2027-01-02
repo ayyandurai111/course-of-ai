@@ -35,6 +35,26 @@ A **trace** records a whole run step by step: each model call and tool call with
 
 Example: with a **callback** you print each tool call on your own machine, and nothing extra is sent. **LangSmith** collects full traces when `LANGSMITH_TRACING` is `true`. A trace holds prompts and results, so private data needs a decision.
 
+### Build it: the .env and Studio files
+Python does not read `.env` by itself. For your scripts, `pip install python-dotenv`, and start the file with:
+
+    from dotenv import load_dotenv
+    load_dotenv()
+
+For Studio, make three files in one folder. `.env` holds `NVIDIA_API_KEY` and `LANGSMITH_API_KEY`, one `NAME=value` per line. `agent.py` builds `model` as in the Code sample, then:
+
+    agent = create_agent(model, tools=[order_status])
+
+`langgraph.json` points to it (file path, colon, variable name):
+
+    {
+      "dependencies": ["."],
+      "graphs": {"agent": "./agent.py:agent"},
+      "env": ".env"
+    }
+
+The `"."` means this folder, so list your packages there in `requirements.txt`. Then run `langgraph dev`.
+
 ### More detail (only if the learner asks)
 
 A customer got a wrong answer yesterday, and you cannot reproduce it. Which tool did the agent call? With what arguments? What did the tool return? How long did each step take? You can add `print` lines everywhere, or you can **trace**. A **trace** records a whole run as a tree: the agent run at the top, under it each model call and each tool call, with the input, the output, the time and the token counts of every step. LangSmith is LangChain's service for traces. LangChain and LangGraph send traces by themselves once you switch tracing on.
@@ -115,6 +135,7 @@ How to read it:
 - `callbacks` in the second argument attaches it to this run.
 - `inputs` are the arguments the model chose.
 - `output.content` is what the tool gave back.
+- LangChain calls `on_tool_start` and `on_tool_end` for you. You only choose the method names. `**kwargs` collects the extra values it sends.
 
 One example run (your wording may differ):
 

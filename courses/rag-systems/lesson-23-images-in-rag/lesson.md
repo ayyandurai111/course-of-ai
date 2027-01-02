@@ -23,6 +23,17 @@ A vision model describes the picture in words. We index that text and keep the p
 
 For example, a description such as "Delivery to Mexico: 5 days" can be searched by words and read by the model.
 
+The loader finds real files in your folder, so here is how to turn one into text that you can send. It is called a **data URL**.
+
+    import base64
+
+    def data_url(path):                       # path is a Path to a PNG or JPEG
+        kind = "png" if path.suffix.lower() == ".png" else "jpeg"
+        data = base64.b64encode(path.read_bytes()).decode()
+        return f"data:image/{kind};base64,{data}"
+
+Use it wherever the demo uses `url`. To send a picture to the reranker of lesson 10, give that passage both fields: `{"text": description, "image": data_url(path)}`. Each question and passage pair has a size limit, so a very large picture can be rejected.
+
 Teacher note: Teach the text above first. Then ask: "Why keep a written description even when the model can embed pictures?" A) The answer model reads text, and keyword search needs words  B) Pictures cannot be stored  C) It makes the file smaller. Then STOP. The answer is A. If wrong, give this hint: "Think of who reads the chunk later." If wrong again, give the answer kindly and go on.
 
 ### More, only if the learner asks
@@ -103,6 +114,15 @@ How to read it:
 - The model describes it in words.
 - The description and the picture are embedded together as a `passage`.
 - The file name is kept as the source.
+
+The program above builds the picture and its data URL in a few steps. Here is each one.
+
+1. `Image.new("RGB", (240, 80), "white")` makes a blank picture in memory, and `ImageDraw.Draw(picture).text(...)` writes on it.
+2. `io.BytesIO()` is a file that lives in memory. `picture.save(buffer, "PNG")` writes the PNG bytes into it, and `getvalue()` reads them back.
+3. **base64** writes bytes as ordinary letters and digits, so they can travel inside JSON. `.decode()` makes the result a normal string.
+4. The prefix `data:image/png;base64,` says what the string holds.
+5. The message `content` is a list with two parts: the instruction (`text`) and the picture (`image_url`).
+6. The `<img src="...">` tag is one of the forms NVIDIA accepts for a picture in the embedding input. An input with a picture must use `passage`.
 
 Teacher note: Show the program and "How to read it". Ask: "Which part lets keyword search find the picture?" Then STOP. The answer: The written description. If wrong, give this hint: "What can a word search read?" If wrong again, explain kindly. Then ask them to run it. Real wording and numbers will differ.
 

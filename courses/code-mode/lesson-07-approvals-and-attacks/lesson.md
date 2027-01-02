@@ -20,6 +20,44 @@ The wall is a **gate** in ordinary code the model cannot edit: a person **approv
 
     model asks refund(5000) -> gate: "approve refund 5000?" -> yes: do it / no: record it
 
+### How to build it: the gate
+That diagram is a few lines of ordinary Python. In the sample, `gate(approve)` is a function that builds and returns `refund`, which remembers `approve`. Give the model's side only this `refund`, never `ORDERS` itself.
+
+**Ask a real person** with `input`. Only an exact `yes` passes:
+
+    def ask_person(tool, order_id):
+        try:
+            answer = input(f"approve {tool} {order_id}? (yes/no) ")
+        except (EOFError, KeyboardInterrupt):
+            return False
+        return answer.strip().lower() == "yes"
+
+`input` waits as long as it takes. The sample uses fixed "no" answers so it runs by itself; `lambda tool, order_id: False` is a one-line function that always says no.
+
+**Add the limit, a value check and the time:**
+
+    from datetime import datetime, timezone
+
+    def safe_gate(approve, limit=3):
+        done = []
+        def refund(order_id):
+            ok = (ORDERS.get(order_id) == "delivered" and len(done) < limit
+                  and approve("refund", order_id))
+            if ok:
+                ORDERS[order_id] = "refunded"
+                done.append(order_id)
+            log.append((datetime.now(timezone.utc).isoformat(), order_id, ok))
+            return "refunded" if ok else "not refunded"
+        return refund
+
+An unknown order, a second refund or a fourth one is refused without asking. Send the returned text back as the `tool` message, so the model learns what happened. This log lives in memory; write it to a file to keep it.
+
+**Read and write tools.** Reading passes straight through; only changes get a gate. In Code Mode, offer both through the sandbox from lesson 4:
+
+    tools = {"get_status": ORDERS.get, "refund": safe_gate(ask_person)}
+
+Define both names in the guard, as `get_stock` was. Its clock stops while your tool runs, so the person has time to answer.
+
 ### Go deeper (only if the learner asks)
 **Prompt injection.** A model reads instructions and data as the same kind of text. A customer note, a web page or a file can contain a command. No prompt wording removes this risk, so limit what a fooled model is able to do.
 
@@ -42,6 +80,7 @@ Teacher note: Show the code, not the output. Question: "If the real model falls 
 First a loop written by hand, standing for what a tricked model might write. Then a real model reads a hostile note and has a real refund tool. It may or may not fall for the note; the gate does not depend on that. (In a real Code Mode agent the loop runs in the sandbox, and the gate stays outside.)
 
 Setup is the same as in "What Is a Harness?": `pip install openai` and your key in `NVIDIA_API_KEY`.
+In this course, the full steps are under "Setup (once)" in lesson 2, "The Cost of One-by-One Tool Calls".
 
 ```python
 import json, os

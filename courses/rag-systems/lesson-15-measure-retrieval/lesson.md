@@ -23,6 +23,22 @@ Keep a **test set**: real questions, each with the file that holds the answer. R
 
 For example, if the right file is first for one question and second for another, MRR is (1 + 0.5) / 2 = 0.75.
 
+A test set can be a small file, `tests.json`, that you edit by hand: `[{"question": "How long does a repair take?", "file": "repairs.md"}]`.
+
+    import json
+
+    with open("tests.json", encoding="utf-8") as f:
+        tests = json.load(f)
+
+    def rank_of(found_files, right, k=4):
+        top = found_files[:k]
+        return top.index(right) + 1 if right in top else 0
+
+`found_files` is the file name of each search result, best first (from `meta["source"]` in your store). The result is 1 for first place and 0 for not found. Without the `in` check, `.index` raises `ValueError` on a miss. With one rank per test in `ranks`:
+
+    hit = sum(r > 0 for r in ranks) / len(ranks)
+    mrr = sum(1 / r for r in ranks if r) / len(ranks)
+
 Teacher note: Teach the text above first. Then ask: "hit is high and MRR is low. What does that mean?" A) The right file is never found  B) The right file is found but ranked low  C) The test set is empty. Then STOP. The answer is B. If wrong, give this hint: "One score says found, the other says how high." If wrong again, give the answer kindly and go on.
 
 ### More, only if the learner asks

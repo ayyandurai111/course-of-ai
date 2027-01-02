@@ -20,6 +20,26 @@ Her prompt has become a junk drawer. A good agent prompt has a few parts: a **ro
 
 When the model knows why, it can make good choices in cases you did not think of.
 
+**Writing all the parts.** Here is how her junk drawer could look as those five parts, in one Python string. Triple quotes let a string run over many lines.
+
+    system = """<role>You help a person understand a folder.</role>
+    <how_to_work>Look at a file before you describe it.</how_to_work>
+    <rules>
+    - Answer in five lines or fewer, because they read on a phone.
+    </rules>
+    <format>Plain sentences, like a short email.</format>
+    <example>Q: What is cart.py? A: It rounds the total.</example>
+    <example>Q: Is there a tax file? A: I have not seen one.</example>"""
+
+It goes in as the first message: `{"role": "system", "content": system}`.
+
+To keep it in a file under version control, save the text as `prompt.md` and load it:
+
+    with open("prompt.md", encoding="utf-8") as f:
+        system = f.read()
+
+`with` closes the file for you. The path is relative to the folder you run the program from. If the file is not there, you get `FileNotFoundError`. Let that stop the program: an agent with no instructions should not start.
+
 ### Go deeper (only if the learner asks)
 When people say "the prompt" they usually mean the system prompt, the standing instructions at the start of every call. But your agent reads several pieces of writing: the system prompt, the goal, the description of every tool ("Tool Design"), the tasks you hand to helper agents ("Multi-Agent"), and the notes it loads from memory. The habits here apply to all of them.
 

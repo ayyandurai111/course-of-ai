@@ -23,6 +23,27 @@ Change the question. **Multi-query**: the model writes 3 other ways to ask it, w
 
 For example, "stuff broke, money back?" can be reworded as "refund for a defective item", which matches the documents better.
 
+Both tricks end in a normal search. For multi-query, merge the ranked lists with the rank points from lesson "Hybrid Search":
+
+    def merge(rankings):
+        points = {}
+        for ranking in rankings:
+            for rank, item in enumerate(ranking, 1):
+                points[item] = points.get(item, 0) + 1 / (60 + rank)
+        return sorted(points, key=points.get, reverse=True)
+
+    rankings = [search_ids(v) for v in embed(queries, "query")]
+    best = merge(rankings)[:4]
+
+`search_ids(v)` stands for your vector search, returning chunk ids, best first. The demo below uses a set, which removes repeats but loses the order.
+
+HyDE needs two lines before the search:
+
+    pretend = ask(f"Write a short, likely answer to this question:\n{question}")
+    vector = embed([pretend], "passage")[0]
+
+Search with `vector`, but put the real `question` in the final prompt. A model may number its lines even when told not to, so print `queries` and check them.
+
 Teacher note: Teach the text above first. Then ask: "When do these tricks help least?" A) The question is vague  B) The question is very short  C) The question is already clear and exact. Then STOP. The answer is C. If wrong, give this hint: "Both tricks fix a mismatch." If wrong again, give the answer kindly and go on.
 
 ### More, only if the learner asks

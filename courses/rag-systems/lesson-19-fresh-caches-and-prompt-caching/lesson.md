@@ -23,6 +23,18 @@ Put a **version** in every key. A short fingerprint of the chunks changes when a
 
 For example, if the fingerprint of the chunks is part of the key, editing one chunk changes the key and the old entry no longer matches.
 
+The fingerprint uses `sha256`, as in lesson 17. The code below joins the chunks with `"|"`, turns the text into bytes with `.encode()`, and keeps the first 6 characters of `.hexdigest()`.
+
+You can write the version function for your own store like this:
+
+    import hashlib
+
+    def corpus_version(chunk_texts):
+        joined = "|".join(sorted(chunk_texts))
+        return hashlib.sha256(joined.encode()).hexdigest()[:16]
+
+`sorted` gives the same version when the same chunks arrive in another order. Hash the texts, or ids that are made from the text. Plain ids such as 1, 2, 3 do not change when a chunk is edited. Work the version out after each indexing run, not for each question. Six characters is fine for a demo, and 16 leaves much less chance of two versions matching.
+
 Teacher note: Teach the text above first. Then ask: "A document is edited. What happens to the old cache entry?" A) It is edited too  B) It stops matching because the version changed  C) It crashes the app. Then STOP. The answer is B. If wrong, give this hint: "The version is part of the key." If wrong again, give the answer kindly and go on.
 
 ### More, only if the learner asks

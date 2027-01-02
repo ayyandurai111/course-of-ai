@@ -33,6 +33,39 @@ A test is code that checks the agent for you. A real model's words change from r
 
 Example: `assert "search_docs" in called`. These **integration tests** use the real model. **Unit tests** check your own code with scripted replies, so they are fast and repeatable. **Evals** score many questions.
 
+### Build it: unit test, marker and eval
+A unit test in `test_agent.py`:
+
+    from langchain.messages import AIMessage
+    from langchain_core.language_models.fake_chat_models import (
+        GenericFakeChatModel)
+
+    def test_reply():
+        fake = GenericFakeChatModel(messages=iter([AIMessage("60 days")]))
+        result = create_agent(fake).invoke(
+            {"messages": [{"role": "user", "content": "Tent?"}]})
+        assert result["messages"][-1].text == "60 days"
+
+Put `@pytest.mark.integration` above real-model tests. This `pytest.ini` skips them, and `pytest -m integration` runs them:
+
+    [pytest]
+    markers = integration: uses the real model
+    addopts = -m "not integration"
+
+An eval is a loop over cases. With `agentevals`:
+
+    from agentevals.trajectory.match import (
+        create_trajectory_match_evaluator as make)
+    match = make(trajectory_match_mode="superset",
+                 tool_args_match_mode="ignore")
+    want = [AIMessage("", tool_calls=[
+        {"name": "search_docs", "args": {}, "id": "1"}])]
+    for q in ["Tent return window?", "Can I return a tent?"]:
+        got = agent.invoke({"messages": [{"role": "user", "content": q}]})
+        print(q, match(outputs=got["messages"], reference_outputs=want)["score"])
+
+Without `"ignore"`, the arguments must match exactly.
+
 ### More detail (only if the learner asks)
 
 On Monday you improve the prompt so that tent questions work better. On Friday a customer finds that shipping questions broke. Nobody noticed, because nobody checked. An agent is hard to test: the model's answers change from run to run, a real call costs time and money, and "correct" is often a matter of degree. The LangChain docs describe layers of testing, from fast and exact to slow and realistic.

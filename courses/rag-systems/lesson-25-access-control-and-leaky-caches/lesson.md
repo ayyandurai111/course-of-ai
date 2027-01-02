@@ -23,6 +23,28 @@ Check permission **at retrieval time**, before the model sees anything. Each chu
 
 For example, a customer's search looks only at public chunks, so the staff line never reaches the model.
 
+The folder rule is easy to write: the first folder under `data` is the group.
+
+    from pathlib import Path
+
+    def group_of(path):
+        parts = Path(path).relative_to("data").parts
+        return parts[0] if len(parts) > 1 else "public"
+
+So `data/staff/internal-hr.md` gives `"staff"`. Save it as `meta["group"]` when you index. In `search`, remove other groups before you keep the top `k`:
+
+    rows = [r for r in rows if json.loads(r[2])["group"] in groups]
+
+Here `r[2]` is the `meta` column from lesson 6. Take `groups` from your login system, never from what the user types. In cache keys use `sorted(groups)`, so the same groups always give the same key. Deleting one file can be written like this:
+
+    def purge_source(source):
+        db.execute("DELETE FROM chunks WHERE json_extract(meta, '$.source') = ?",
+                   (source,))
+        db.commit()
+        cache.clear()                  # and clear the semantic cache too
+
+`json_extract` reads one field from the JSON in `meta`. `source` must match the saved text exactly.
+
 Teacher note: Teach the text above first. Then ask: "Where should the permission check happen?" A) Before the text reaches the model  B) After the answer is written  C) Only in the web page. Then STOP. The answer is A. If wrong, give this hint: "Once a secret is in the prompt, it can come out." If wrong again, give the answer kindly and go on.
 
 ### More, only if the learner asks

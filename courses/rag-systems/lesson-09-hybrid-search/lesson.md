@@ -23,6 +23,21 @@ Keep two searches: by meaning (good with paraphrases) and by keywords (BM25, goo
 
 For example, rank 2 in both lists gives 1/62 + 1/62 = 0.0323. Ranks 1 and 5 give 1/61 + 1/65 = 0.0318, so the steady chunk wins.
 
+The demo below counts matching words. Real BM25 is a few lines with a small library (`pip install rank_bm25`).
+
+    import re
+    from rank_bm25 import BM25Okapi
+
+    def words(t):
+        return re.findall(r"[a-z0-9]+", t.lower())
+
+    bm25 = BM25Okapi([words(d) for d in docs])       # build once
+    scores = bm25.get_scores(words(question))        # one score per chunk
+    keyword = [i for i in range(len(docs)) if scores[i] > 0]
+    keyword.sort(key=lambda i: -scores[i])
+
+`words` splits text into lower-case words, so `SKU 4471-B` becomes `sku`, `4471`, `b`. Use it for both chunks and questions, because the library does not clean text for you. `keyword` is a ranked list to merge with the meaning list. Chunks with no match get no points. In a tiny test set, a word found in many chunks can score 0. Build `bm25` again when your chunks change. To keep the best 4 after merging: `sorted(points, key=points.get, reverse=True)[:4]`.
+
 Teacher note: Teach the text above first. Then ask: "A chunk is 2nd in both lists, another is 1st in one and 5th in the other. Which wins?" A) The one that is 1st in one list  B) The one that is 2nd in both  C) Always a tie. Then STOP. The answer is B. If wrong, give this hint: "Add the two point values for each." If wrong again, give the answer kindly and go on.
 
 ### More, only if the learner asks

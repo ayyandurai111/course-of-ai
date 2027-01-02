@@ -20,6 +20,28 @@ A bigger window does not fix this. The aim is the smallest set of useful informa
 
 Here is something strange about agents: many of them get worse the longer they work. The part of your harness that decides what the model sees on each call is called context engineering. Tokens are small pieces of text, a bit shorter than a word on average. So the window holds much more than your question: the system prompt, the descriptions of all the tools, your goal, every step the model took, and every tool result so far. Tool results are usually the biggest part, and often useful for only a step or two. Once the model has used a file's content, replace it with a short note.
 
+**How to cut safely.** To replace old tool results in the agent loop, change only their text. Keep each message and its `tool_call_id`, because the API expects a result for every request.
+
+    def clear_old_results(messages, keep=2):
+        results = [m for m in messages if m["role"] == "tool"]
+        for m in results[:-keep]:
+            m["content"] = "[old result removed]"
+
+`results[:-keep]` means "all but the last `keep`". Use a `keep` of 1 or more.
+
+To know how full the window is, read `reply.usage.prompt_tokens`, the number of tokens you just sent. `reply` is the whole answer from `create`, not only the message. Counting characters is a rough stand-in. A tool request may have no `content`, so write `m.get("content") or ""` when you count.
+
+**Compacting**, which means replacing a long history with a summary, takes two steps:
+
+    ask_summary = {"role": "user", "content":
+        "Summarize the work so far. Keep the goal, decisions, "
+        "open problems and file names."}
+    summary = ask(messages + [ask_summary]).content
+    messages = [messages[0], {"role": "user", "content":
+                "Goal and work so far:\n" + summary}]
+
+Here `messages[0]` is your system prompt. Do this after every tool request has its result. If the summary misses something, it is gone, so keep the full history in a file if you may need it.
+
 ### Go deeper (only if the learner asks)
 A bigger window does not fix this. Engineers have reported that models can do worse as the input gets longer, even on simple tasks. Anthropic's post "Effective context engineering for AI agents" (September 2025) describes context as a limited resource with smaller and smaller returns. The aim is not to include everything. It is to find the smallest set of useful information that makes the right action likely.
 
@@ -27,6 +49,7 @@ You do not need all six in every agent. Start with the simplest one that fixes y
 
 1. **A clear, short system prompt.** These are the standing instructions at the start of every call. Do not fill them with one rule for every past failure, and do not keep them so vague they say nothing. Say what the agent is for, how to behave, and what to do when unsure. Add a line only when a real failure shows you need it. ("Prompt Engineering" goes deeper.)
 2. **Load information just in time.** Do not paste whole documents at the start. Keep short references such as file paths, and let the agent fetch what it needs with a tool.
+3. **Clear old tool results.** Once the model has used a result, replace its text with a short note.
 4. **Compact the history.** When the context is nearly full, ask the model to write a short summary of the work so far, and start a new context from that summary. A summary always loses detail, so keep decisions, open problems and file names, and drop raw outputs.
 5. **Keep notes outside the context.** Let the agent write progress notes to a file and read them later. That leads straight into "Memory and State".
 6. **Use helper agents with clean windows.** A helper does a big, messy job in its own context and returns only a short result. That is the lesson on multi-agent systems.

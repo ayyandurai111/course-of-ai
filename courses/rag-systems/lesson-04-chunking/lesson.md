@@ -23,6 +23,26 @@ We cut documents into small pieces called **chunks**, ideally one idea each. One
 
 For example, "Shoes: return within 30 days, unworn." is one idea that makes sense alone.
 
+The shoe example cuts at headings. Here is how to write the other way too, cutting by size, for text with no headings.
+
+    def cut(text, size=500, overlap=100):
+        step = size - overlap
+        end = max(len(text) - overlap, 1)
+        return [text[i:i + size] for i in range(0, end, step)]
+
+`text[i:i + size]` takes up to `size` characters from position `i`. With the defaults, chunks start at 0, 400, 800 and so on, so neighbours share 100 characters. Keep `overlap` smaller than `size`, or the step is zero or less and the function fails or returns nothing.
+
+For headings, this version cuts only where `## ` starts a line, so `###` subheadings stay inside their section:
+
+    import re
+
+    chunks = []
+    for section in re.split(r"(?m)^## ", doc)[1:]:
+        title, _, body = section.partition("\n")
+        chunks.append(title + ": " + body.strip())
+
+`[1:]` drops whatever came before the first heading, so handle that text yourself if it matters. Store each chunk with the `source` and `page` from lesson 3.
+
 Teacher note: Teach the text above first. Then ask: "What is the best chunk?" A) The whole document  B) One word  C) One idea, big enough to make sense alone. Then STOP. The answer is C. If wrong, give this hint: "It must be small enough to match and still mean something." If wrong again, give the answer kindly and go on.
 
 ### More, only if the learner asks

@@ -23,6 +23,17 @@ A chunk should carry its own context. Before indexing, a model reads the documen
 
 For example, "This chunk is about how long refunds take." in front of "It takes 2 to 4 days." makes it findable.
 
+Writing the notes "when the index is built" is one loop over the chunks of a document.
+
+    indexed = []
+    for chunk in chunks:
+        note = ask(f"Document: {document[:6000]}\nChunk: {chunk}\n"
+                   "Write one short sentence saying what the chunk is about.")
+        indexed.append({"text": chunk,
+                        "search_text": note.strip() + " " + chunk})
+
+`document[:6000]` keeps the first 6000 characters. Embed `search_text` and use it for keyword search too. Keep `text` so you can show the original words. Save the result in your store, so you never pay for the same notes twice. Many calls in a row can be refused for a while (lesson "Rate Limits, Cost and Speed").
+
 Teacher note: Teach the text above first. Then ask: "When should the notes be written?" A) Once, when the index is built  B) For every question  C) Only when the answer is wrong. Then STOP. The answer is A. If wrong, give this hint: "A note does not depend on the question." If wrong again, give the answer kindly and go on.
 
 ### More, only if the learner asks

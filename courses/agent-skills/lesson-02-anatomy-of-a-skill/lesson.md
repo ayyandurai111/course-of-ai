@@ -29,6 +29,24 @@ A whole small skill, in the folder `pdf-tools`:
     ---
     Use the steps below.
 
+To write a skill like this by hand: make the folder `pdf-tools`, make a text file `SKILL.md` inside it, then type the frontmatter and the body. The frontmatter is written in **YAML**, a simple format of `key: value` lines. Where the skill folder goes depends on the agent, so check its documentation.
+
+The name rules are exact, so plain code can check them. A **regular expression** (regex) is a pattern that text can be tested against. Python's `re` module runs it.
+
+    import re
+    rule = r"[a-z0-9]+(-[a-z0-9]+)*"
+    print(bool(re.fullmatch(rule, "weekly-report")))   # True
+    print(bool(re.fullmatch(rule, "weekly--report")))  # False
+    print(bool(re.fullmatch(rule, "PDF_Tools")))       # False
+
+Read the pattern from left to right:
+
+1. `[a-z0-9]+` is one or more lowercase letters or digits.
+2. `(-[a-z0-9]+)` is one hyphen followed by at least one letter or digit.
+3. `*` means that group may appear zero or more times.
+
+So a hyphen can never be first, last or doubled. `fullmatch` returns a match only if the **whole** text fits the pattern, and `None` if not. `re.search` would accept `PDF_Tools`, because a small part of it (`ools`) fits. The pattern does not count characters, so the limit needs `len(name) > 64` as well.
+
 ### Go deeper (only if the learner asks)
 **What a skill folder can hold**
 
@@ -113,6 +131,25 @@ How to read it:
 - The model is asked for the file, and its reply is cleaned of code fences.
 - The text is saved as `pdf-tools/SKILL.md`, the exact name an agent looks for.
 - The last lines check the model's file, then a copy with a bad name.
+
+That is the short view. Later lessons use the same `chat` function, so here is the model call piece by piece.
+
+1. A **model call** sends messages to a model on a server and gets a reply. `OpenAI(...)` makes the **client**, the object that sends it. The library is from OpenAI, but `base_url` points it to NVIDIA, which accepts the same kind of request.
+2. `os.environ["NVIDIA_API_KEY"]` reads the key you set in the terminal, so it is never in the file. A `KeyError` means it is not set in this terminal.
+3. `model` is the model's name. `os.environ.get(...)` uses your `NVIDIA_MODEL` if set, else the name written here.
+4. `messages` is a list of dictionaries, each with a `role` and `content`. The roles are `system` (standing rules), `user` (the request), `assistant` (an earlier reply of the model) and `tool` (a tool's result). This sample sends one `user` message.
+5. `max_tokens` is the most the reply may use. A **token** is a small piece of text, often a word or part of one. If the limit is too low, the reply is cut off.
+6. `extra_body` adds fields that the library does not define. Here it asks this NVIDIA model not to "think" at length first. Another model may not use it.
+7. `**extra` passes any other settings you give `chat` on to the call.
+8. `reply.choices[0].message` is the first reply. Its text is in `.content`.
+
+The other new lines work on the text of the file:
+
+- `re.search` looks for a pattern anywhere. With `re.M`, `^` means the start of any line. `name.group(1)` is the part in `( )`, the value after `name:`. With no such line, the name is empty and the check reports it.
+- `re.sub(pattern, new, text)` replaces what fits. The first one removes the code fence (three backticks) a model may put around a file. The second swaps the name line; `(?m)` means the same as `re.M`.
+- `os.makedirs(..., exist_ok=True)` makes the folder and does not fail if it is already there.
+
+To run it, save the code as `check_skill.py` and type `python check_skill.py` in the terminal where you set the key.
 
 Expected output. This is one example run: a real model words things differently and may choose differently, so compare the shape, not the words.
 

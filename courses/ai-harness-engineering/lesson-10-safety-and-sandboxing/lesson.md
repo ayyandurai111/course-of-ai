@@ -18,6 +18,32 @@ Nothing in her code was broken. The model did what text told it to do, and it co
 
 A model reads everything in its context as text, and it tends to follow instructions it finds there. This is **prompt injection**. You cannot rely on the model to say no. The safety has to live in your harness, in code that does not get fooled by words. One layer: a gate that lets read-only tools pass and asks a person for everything else.
 
+**Building the gate.** In her story, the check sits between the model's request and your function. `input` asks the person in the terminal:
+
+    def gate(name, args):
+        if name in READ_ONLY:
+            return True
+        print("The agent wants:", name, args)
+        return input("Allow? (y/n) ").strip().lower() == "y"
+
+If the gate says no, still answer the request, with a `tool` message such as `"Error: the person said no"`. To keep a record, write one line per decision to a log file.
+
+**Building a path fence.** A second layer keeps file tools inside one folder. Text such as `../.env` can climb out, so work out the real path first:
+
+    from pathlib import Path
+
+    ROOT = Path("project").resolve()
+
+    def safe_path(name):
+        path = (ROOT / name).resolve()
+        if not path.is_relative_to(ROOT) or path.name == ".env":
+            raise ValueError("blocked: outside the project or secret")
+        return path
+
+`resolve()` removes `..` and follows links. `is_relative_to` (Python 3.9 or newer) checks that the result is still inside `ROOT`. Call `safe_path` in every file tool, and catch the `ValueError` to send its text to the model.
+
+The fence guards only your file tools. A program the agent runs can still read anything your account can.
+
 ### Go deeper (only if the learner asks)
 A model reads everything in its context as text, and it tends to follow instructions it finds there. Your system prompt, a file the agent reads, a web page, a tool result, a note from memory: to the model they are all just text. If an attacker can put words in front of the model, they may be able to steer it. This is called **prompt injection**. Simon Willison, who named the problem, has argued that it has no reliable fix at the model level today. So you cannot rely on the model to say no. The safety has to live in your harness, in code that does not get fooled by words.
 
@@ -110,6 +136,17 @@ No single defense is perfect, so good harnesses use several. Five layers:
 **Keep a record.** Write down every tool call and whether it was allowed. When something goes wrong you will want to know what happened.
 
 MCP lets a server describe its tools with annotations, which are hints such as "this tool only reads" or "this tool may delete things". A client can use them to decide when to ask a person. But the MCP specification says clients must treat annotations as untrusted unless they come from a trusted server. A server could simply be wrong, or lie. And if a tool has no annotations, the defaults assume the worst: it may change things and may be destructive. For a server written by a stranger, you should not.
+
+**Writing annotations.** In an MCP server from "MCP and Integrations", you add these hints in the decorator:
+
+    from mcp_types import ToolAnnotations
+
+    @server.tool(annotations=ToolAnnotations(read_only_hint=True))
+    def read_ticket(ticket_id: str) -> str:
+        """Read one ticket."""
+        return tickets.get(ticket_id, "Error: no such ticket")
+
+The client reads them from `tool.annotations`, which is `None` when the server sent none. There is also `destructive_hint=True` for tools that may delete.
 
 Teacher note (question): In one line: why must safety live in code and not only in the prompt?
 Teacher note (hint): What can an attacker change, and what can they not?

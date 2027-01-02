@@ -23,6 +23,23 @@ An **agent** decides how to search. **Route**: none, single or multi. **Plan**: 
 
 For example, "Compare tent and shoe rules" is a multi question: search once for tents and once for shoes.
 
+Route and plan are prompts like the ones you have written. Grading needs a loop, so here it is for one small question.
+
+    MAX_STEPS = 3
+
+    def look_up(part):
+        query = part
+        for step in range(MAX_STEPS):
+            found = search_text(query)
+            verdict = ask(f"Question: {part}\nChunks: {found}\n"
+                          "Do the chunks answer it? Reply yes or no.")
+            if verdict.strip().lower().startswith("yes"):
+                return found
+            query = ask(f"Reword this search. Reply with it only: {query}")
+        return []
+
+`search_text(query)` stands for your search from lesson 6, returning a list of chunk texts. Anything other than "yes" counts as no. An empty result means give up: say "I don't know". One small question can cost up to 6 model calls. For the route, ask the model to reply with one word (none, single or multi). For the plan, ask for one small question per line and call `look_up` on each.
+
 Teacher note: Teach the text above first. Then ask: "What should an agent do with 'hello'?" A) Search three times  B) Route it as none and just chat  C) Split it into two questions. Then STOP. The answer is B. If wrong, give this hint: "Not every message needs documents." If wrong again, give the answer kindly and go on.
 
 ### More, only if the learner asks

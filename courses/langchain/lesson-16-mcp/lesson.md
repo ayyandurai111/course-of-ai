@@ -35,6 +35,31 @@ Teacher note: CONCEPT first: teach the text below, link it to their guess, then 
 
 You build a server with FastMCP: write a function and put `@server.tool` above it. A server runs as a child process (**stdio**) or at a URL (**Streamable HTTP**). `MCPAdapter` from `langchain.mcp` connects to it and turns its tools into LangChain tools.
 
+### Build it: async, and a server in its own file
+The connection is async, so a few words first. `async def` makes a function that can pause while it waits. `await` means "wait here for the result". `asyncio.run(main())` starts it. `ainvoke` is the awaitable form of `invoke`. If you forget `await`, you get a coroutine object and not the result. Calling `invoke` on an MCP tool raises `NotImplementedError`.
+
+Save this as `notes_server.py`:
+
+    from fastmcp import FastMCP
+    mcp = FastMCP("notes")
+
+    @mcp.tool
+    def read_note(name: str) -> str:
+        """Read one note by its name."""
+        return f"{name}: buy tent pegs"
+
+    if __name__ == "__main__":
+        mcp.run()   # stdio
+
+In your agent file, in `main()`, give the adapter the path (`from pathlib import Path`):
+
+    async with MCPAdapter(Path("notes_server.py")) as adapter:
+        tools = await adapter.list_tools()
+
+Several servers go in one dictionary: `{"mcpServers": {"notes": {"command": "python", "args": ["notes_server.py"]}}}`.
+
+For a URL server, write `mcp.run(transport="http", port=8000)`, run the file in a second terminal, and use `MCPAdapter("http://127.0.0.1:8000/mcp")`.
+
 ### More detail (only if the learner asks)
 
 So far every tool was a Python function inside your own project. Imagine the shop wants the agent to use a calendar, a database and a team chat. Someone has already built a program for each of those, in another language, by another team. Rewriting each one as a LangChain tool would be slow and would need updating forever. **MCP**, the Model Context Protocol, solves this. It is an open standard that describes how a program can offer tools to an AI application. A program that offers tools is an **MCP server**. Your agent is the **MCP client**. Any client can use any server, like any browser can open any website.

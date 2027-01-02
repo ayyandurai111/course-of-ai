@@ -38,6 +38,19 @@ You describe the shape you want with a **Pydantic** class, a class with typed fi
 
 With `response_format`, the agent keeps its messages as usual and puts the finished object next to them, in `result["structured_response"]`.
 
+### Go deeper: Pydantic for a tool's arguments
+The Tools lesson mentioned `args_schema`. Now that you know Pydantic, here it is. Use it to tell the model more about each argument:
+
+    class OrderInput(BaseModel):
+        order_id: str = Field(description="Like A17")
+
+    @tool(args_schema=OrderInput)
+    def order_status(order_id: str) -> str:
+        """Look up one order."""
+        return "shipped"
+
+The field names must match the function's parameter names.
+
 ### More detail (only if the learner asks)
 
 Look at a typical answer from the agent of the Your First Agent lesson: "I think it is probably inventory.py, which has around 40 lines, but I am not completely sure." A person understands this. A program does not. To use the file name, the developer writes a pattern to cut it out of the sentence. The next day the model words the answer differently and the pattern breaks. She does not want sentences. She wants a file name, a number and a confidence level, in a form a program can read every time.
@@ -125,6 +138,7 @@ How to read it:
 - `ToolStrategy(Answer)` asks the model to deliver the answer as a tool call that has these fields.
 - LangChain checks the data against the class and builds the object.
 - The last lines read it like any Python object.
+- `type(answer).__name__` is the name of the object's class, to show that you got an object and not text.
 
 One example run (the values may differ):
 

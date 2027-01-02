@@ -20,6 +20,32 @@ That "something else" is the harness. **Agent = model + harness**
 
 The model thinks. The harness does everything else, and in a real agent most of the code is harness code. A harness has six parts.
 
+**The call your harness makes.** The two assistants used the same model, so here is how a program talks to that model. The Code part uses exactly these pieces.
+
+1. Make a client. The `OpenAI` class sends requests over the internet. `base_url` is the server it sends them to. Here that is NVIDIA's, which accepts the same request format.
+2. Read the key with `os.environ["NVIDIA_API_KEY"]`. `os.environ` holds your terminal's environment variables, so the key is never written in the code.
+3. Send a model name and a list of messages.
+
+In code:
+
+    client = OpenAI(base_url="https://integrate.api.nvidia.com/v1",
+                    api_key=os.environ["NVIDIA_API_KEY"])
+    reply = client.chat.completions.create(
+        model="nvidia/nemotron-3.5-lightning-30b-a3b",
+        messages=[{"role": "user", "content": "Say hello."}],
+        max_tokens=1000)
+    print(reply.choices[0].message.content)
+
+Each message has a `role` and a `content`. `system` is your standing instructions. `user` is the person. `assistant` is the model's earlier answers. `tool` is the result of an action (next lesson).
+
+`max_tokens` caps the answer length. A token is a small piece of text. `extra_body` adds fields that only this server knows. The course uses it to switch off the model's long "thinking" text:
+
+    extra_body={"chat_template_kwargs": {"enable_thinking": False}}
+
+What comes back: `reply.choices` is a list of answers. `choices[0].message` is the first one, and `.content` is its text. In the sample, `**extra` means "pass any other named settings on to the call".
+
+What goes wrong: `KeyError: 'NVIDIA_API_KEY'` means the variable is not set in this terminal. `openai.AuthenticationError` means the key is wrong. `openai.NotFoundError` usually means the model name is no longer offered.
+
 ### Go deeper (only if the learner asks)
 **Agent = model + harness**
 

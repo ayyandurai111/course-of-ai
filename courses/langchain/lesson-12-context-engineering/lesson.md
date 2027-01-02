@@ -36,6 +36,18 @@ Teacher note: CONCEPT first: teach the text below, link it to their guess, then 
     before:  old messages ............ + new messages
     after:   one short summary        + new messages
 
+### Build it: clear old tool results
+The summary cure is in the Code sample. The clearing cure is set up like this:
+
+    from langchain.agents.middleware import (
+        ContextEditingMiddleware, ClearToolUsesEdit)
+
+    clear = ClearToolUsesEdit(trigger=2000, keep=1)
+    agent = create_agent(model, tools=tools, middleware=[
+        ContextEditingMiddleware(edits=[clear])])
+
+It changes only what is **sent** to the model. The saved history still holds the full results, so do not look there to see the placeholder. If nothing is cleared, the chat has not passed `trigger` tokens yet.
+
 ### More detail (only if the learner asks)
 
 Meena chats with the file agent for an hour. She asks it to read five files, and each file is pasted into the conversation as a tool result. On the next question, the agent sends ALL of it to the model again: the system prompt, every message, every long file. The calls get slower and more costly, and the model has more irrelevant text to be distracted by. In the end the conversation does not fit in the model's **context window**, the most text it can read at once.

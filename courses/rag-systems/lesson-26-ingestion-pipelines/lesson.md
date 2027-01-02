@@ -23,6 +23,31 @@ Keep a **hash** (a fingerprint of the content) for every file. New or changed: d
 
 For example, if returns.md changes, delete its old chunks first, then add the new ones. Leave shipping.md alone.
 
+To fingerprint a file, hash its bytes. This also works for PDFs and pictures.
+
+    import hashlib, json
+    from pathlib import Path
+
+    def file_hash(path):
+        return hashlib.sha256(path.read_bytes()).hexdigest()
+
+    manifest = Path("var/manifest.json")
+    old = json.loads(manifest.read_text()) if manifest.exists() else {}
+    new = {str(p): file_hash(p) for p in Path("data").rglob("*") if p.is_file()}
+    changed = [name for name in new if old.get(name) != new[name]]
+    removed = [name for name in old if name not in new]
+
+Then update the index, and save the manifest last:
+
+    for name in changed + removed:
+        purge_source(name)                   # lesson 25
+    for name in changed:
+        index_file(name)                     # your load, chunk, embed and add
+    manifest.parent.mkdir(exist_ok=True)
+    manifest.write_text(json.dumps(new))
+
+If the run crashes, the old manifest is still there, so the next run does the work again. For `--full`, set `changed = list(new)` when `"--full" in sys.argv` (needs `import sys`).
+
 Teacher note: Teach the text above first. Then ask: "A folder has many files and one changed. What is the cheapest correct update?" A) Rebuild everything  B) Add the changed file's chunks only  C) Delete that file's old chunks, then add its new ones. Then STOP. The answer is C. If wrong, give this hint: "Cheap, and no old text left over." If wrong again, give the answer kindly and go on.
 
 ### More, only if the learner asks

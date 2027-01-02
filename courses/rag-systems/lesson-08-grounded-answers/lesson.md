@@ -23,6 +23,20 @@ Two defences. Prompt rules: use only the context, cite, and reply with one exact
 
 For example, if the best chunk scores 0.1 and the minimum is 0.3, your code answers "I don't know" without calling the model.
 
+The prompt rules go in a `system` message, so the person's question stays separate from your instructions.
+
+    RULES = ("Use only the context. Cite sources like [1]. If the answer is "
+             "missing, reply exactly: I don't know. "
+             "Say so if two sources disagree.")
+
+    reply = client.chat.completions.create(model=MODEL, messages=[
+        {"role": "system", "content": RULES},
+        {"role": "user", "content": f"{context}\nQuestion: {question}"}])
+    text = reply.choices[0].message.content
+    refused = "i don't know" in text.lower().replace("’", "'")
+
+`context` is the numbered chunks from lesson 7. `refused` is `True` when the model gave the fixed sentence. Do not test with `==`, because a model may add a full stop or a curly apostrophe.
+
 Teacher note: Teach the text above first. Then ask: "Why is the score threshold useful even with good prompt rules?" A) It is plain code that always runs, and a model can break a rule  B) It makes the model smarter  C) It adds more chunks. Then STOP. The answer is A. If wrong, give this hint: "One defence asks, the other decides." If wrong again, give the answer kindly and go on.
 
 ### More, only if the learner asks

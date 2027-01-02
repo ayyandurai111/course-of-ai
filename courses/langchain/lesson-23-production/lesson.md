@@ -35,6 +35,31 @@ Teacher note: CONCEPT first: teach the text below, link it to their guess, then 
 
 Example: a card number is masked, a run is limited to 5 model calls, and a refund waits for a person. `InMemorySaver` keeps the conversation only while the program runs, so real users need a database-backed checkpointer.
 
+### Build it: lasting memory and a web service
+`InMemorySaver` and `InMemoryStore` forget on restart. With a Postgres database, `pip install "psycopg[binary]" langgraph-checkpoint-postgres`, then:
+
+    from langgraph.checkpoint.postgres import PostgresSaver
+    from langgraph.store.postgres import PostgresStore
+
+    url = os.environ["DATABASE_URL"]
+    with PostgresSaver.from_conn_string(url) as saver, \
+         PostgresStore.from_conn_string(url) as store:
+        saver.setup()   # makes the tables
+        store.setup()
+        agent = create_agent(model, checkpointer=saver, store=store)
+
+Use the agent inside the `with` block. For your own web service, `pip install fastapi uvicorn`. Save this in `app.py` and run `uvicorn app:api`:
+
+    api = FastAPI()   # from fastapi import FastAPI
+
+    @api.post("/chat")
+    def chat(thread: str, text: str):
+        r = agent.invoke({"messages": [{"role": "user", "content": text}]},
+                         {"configurable": {"thread_id": thread}})
+        return {"answer": r["messages"][-1].text}
+
+A real service also checks who may use each `thread`.
+
 ### More detail (only if the learner asks)
 
 A demo works once, on your computer, with you watching. A **production** system works every day, for people you do not know, when you are asleep. The difference is not more features. It is everything that happens when things go wrong: a key leaks, a bill explodes, a service is down, a user is tricked, a library changes. You have built the parts, one lesson at a time. This lesson joins them and gives you a checklist.

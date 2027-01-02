@@ -36,6 +36,21 @@ Teacher note: CONCEPT first: teach the text below, link it to their guess, then 
 
 Example: you answer `{"decisions": [{"type": "approve"}]}`. There is one decision for each waiting action: approve, edit or reject.
 
+### Build it: ask the person
+The Code sample approves everything. Here your program asks, one action at a time. `waiting` is the list of `action_requests`:
+
+    decisions = []
+    for action in waiting:
+        print(action["name"], action["args"])
+        if input("Allow? y/n ") == "y":
+            decisions.append({"type": "approve"})
+        else:
+            why = input("Why not? ")
+            decisions.append({"type": "reject", "message": why})
+    agent.invoke(Command(resume={"decisions": decisions}), config)
+
+If the number of decisions does not match the number of actions, you get a `ValueError`. If nothing paused, `interrupts` is empty, so check it before you read `[0]`.
+
 ### More detail (only if the learner asks)
 
 One day Meena tells the agent: "Clean up my workspace." The agent has a `delete_file` tool, and it picks the wrong file. A deleted file does not come back. Reading a file is harmless. Deleting, sending an email or paying money is not. For the risky tools you want the agent to **stop and ask a person** first. This is **human-in-the-loop**.

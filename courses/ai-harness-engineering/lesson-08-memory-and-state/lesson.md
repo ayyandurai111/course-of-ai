@@ -20,6 +20,34 @@ The work happens in separate sessions, and each new session begins with no memor
 
 State is what your program keeps track of right now, during one run: the messages list, the step count, the tools it can use. When the run ends, state is gone.
 
+**Saving and loading the note.** Her morning note is a file, and your program needs three moves for it.
+
+1. Check that it exists. On the first day it does not.
+2. Read it at the start of a run.
+3. Write it at the end.
+
+Here are all three:
+
+    path = "notes.md"
+    notes = "nothing yet"
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            notes = f.read()
+    with open(path, "a", encoding="utf-8") as f:
+        f.write("Done: login page. Next: password reset.\n")
+
+Mode `"a"` adds to the end. Mode `"w"` erases the file first. If the program stops in the middle of a `"w"`, you can be left with half a file. So write a temporary file, then swap it in:
+
+    with open(path + ".tmp", "w", encoding="utf-8") as f:
+        f.write(new_notes)
+    os.replace(path + ".tmp", path)
+
+`os.replace` moves the new file over the old one in one step (guaranteed on Mac and Linux). A reader then finds the old notes or the new notes. Keep both files in the same folder.
+
+For clear fields, save JSON: `json.dump(tasks, f)` writes a list or dictionary, and `json.load(f)` reads it back. A broken file raises `json.JSONDecodeError`.
+
+To let the model write the note itself, give it a `save_note` tool (the 3 steps from "Tool Design") whose function does the `"a"` write.
+
 ### Go deeper (only if the learner asks)
 There are three common places for memory, and the simplest is often best.
 
@@ -78,6 +106,8 @@ How to read it:
 - `run` reads the notes into the system message before the call.
 - After the call, your program appends what you said to the file.
 - The two calls share no `messages` list.
+
+One thing to change in your own agent: `tempfile.mkdtemp()` makes a new, empty folder on every program run, which keeps this demo clean. For memory that lasts until tomorrow, use a fixed path such as `"notes.md"`. To stop the notes growing without end, load only the last lines: `"\n".join(notes.splitlines()[-20:])`.
 
 Teacher note (expected output): show this only AFTER the learner predicted and ran it. This is one example run: a real model words things differently and may choose differently, so compare the shape, not the words. If it differs, ask why.
 ```text

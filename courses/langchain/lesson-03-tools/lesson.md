@@ -35,6 +35,45 @@ A **tool** is a normal Python function that the model may ask your program to ru
 
     model -> "please run list_files, path='.'" -> your program runs it -> result -> model
 
+### Build it: a tool from start to finish
+You just saw that `@tool` gives the model a name, a description and arguments. Here are the three steps, for an order shop.
+
+**1. Write a normal function** and add `@tool`:
+
+    from langchain.tools import tool
+
+    @tool
+    def get_delivery_date(order_id: str) -> str:
+        """Look up when an order will arrive."""
+        return {"A17": "Friday"}.get(order_id, "unknown order")
+
+**2. The decorator describes it.** This description is the **schema**, and the model gets it instead of your code:
+
+    {"type": "function", "function": {
+        "name": "get_delivery_date",            # function name
+        "description": "Look up when an order will arrive.",  # docstring
+        "parameters": {"type": "object",
+            "properties": {"order_id": {"type": "string"}},   # type hint
+            "required": ["order_id"]}}}         # it has no default
+
+The schema only describes. It runs nothing.
+
+**3. Run the request and send the result back** (`model` is your `ChatOpenAI`):
+
+    from langchain.messages import HumanMessage, ToolMessage
+
+    ask = model.bind_tools([get_delivery_date])
+    messages = [HumanMessage("When does order A17 arrive?")]
+    reply = ask.invoke(messages)
+    messages.append(reply)
+    by_name = {"get_delivery_date": get_delivery_date}
+    for call in reply.tool_calls:
+        result = by_name[call["name"]].invoke(call["args"])
+        messages.append(ToolMessage(result, tool_call_id=call["id"]))
+    print(ask.invoke(messages).text)
+
+You get back the final answer, and `.text` is its words. What goes wrong: if the model leaves out `order_id`, `.invoke` raises a `ValidationError`. Catch it and put the error text in the `ToolMessage`, so the model can try again. A tool name that is not in `by_name` raises a `KeyError`.
+
 ### More detail (only if the learner asks)
 
 Try a small experiment. A developer asks a model: "Which file in my project is the longest?" The model answers with a confident guess: "Probably main.py, around 200 lines." It never opened a single file. A model only works with text. It cannot read a folder, run a program or open a web page. It can only write words.
@@ -122,6 +161,7 @@ How to read it:
 - `bind_tools` returns a model that sends that description with every call.
 - `invoke` makes one call to the model.
 - The loop prints each request's name and arguments. No line calls the function.
+- `repr` shows the quotes around a text, so you can see that it is empty.
 
 One example run (your wording may differ):
 

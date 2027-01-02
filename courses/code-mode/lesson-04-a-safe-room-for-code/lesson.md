@@ -22,6 +22,71 @@ Your tools stay **outside**. The code can only ask for them; your program runs t
 
 This small sandbox is for learning. For code that may be hostile, use a container or a virtual machine.
 
+### How to build it: the check, the limits and the tools
+The last lesson's guard refused a few things. This one is stricter: it refuses everything that is not on a list.
+
+**The list.** `ALLOWED` holds node classes from `ast`: a plain line (`Expr`), a variable being set or read (`Assign`, `Name`, `Store`, `Load`), a value (`Constant`), `+` and `*`, calls and loops. So there is no import, no dot and no `[ ]`. `ast.walk` visits every node, and `bad` collects those not listed. To find a node's name before you allow it:
+
+    import ast
+    print(ast.dump(ast.parse("x = 2 - 1"), indent=2))   # shows Sub
+
+**The limits.**
+
+- `tempfile.TemporaryDirectory()` makes an empty folder, and `cwd=` starts the code there. It can still name full paths, so the syntax check matters.
+- `timeout=2` ends a long run; `except subprocess.TimeoutExpired` turns that into a message.
+- `env=keep` passes almost no environment variables, so no key.
+- `resource.setrlimit` caps memory at about 500 MB. Windows has no `resource` module, hence the `try`.
+- If the process itself crashes, `stdout` may be empty. Check `done.returncode` and `done.stderr`.
+
+**Let the code ask for a tool.** The tool stays in your program, so the two processes talk in lines of text. Add this inside the guard, and put `get_stock` in `safe`:
+
+    import json
+    def get_stock(name):
+        print("CALL " + json.dumps(["get_stock", name]), flush=True)
+        return json.loads(sys.stdin.readline())
+
+Change `sys.stdin.read()` to `json.loads(sys.stdin.readline())`, so the program arrives as one line. Your program then starts the guard with `Popen`, which lets it answer while the code runs:
+
+    def run_with_tools(guard, code, tools, keep):
+        p = subprocess.Popen([sys.executable, "-I", "-u", "-c", guard], env=keep,
+            text=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+        def send(value):
+            p.stdin.write(json.dumps(value) + "\n")
+            p.stdin.flush()
+        def clock():
+            t = threading.Timer(2, p.kill)
+            t.start()
+            return t
+
+It needs `import json, subprocess, sys, threading`. The same function continues:
+
+        send(code)
+        out, calls, timer = [], 0, clock()
+        for line in p.stdout:
+            if not line.startswith("CALL "):
+                out.append(line)
+                continue
+            timer.cancel()          # do not time your own tool
+            calls += 1
+            if calls > 20:
+                p.kill()
+                break
+
+Still inside the loop, run the tool. After the loop, collect the result:
+
+            try:
+                name, arg = json.loads(line[5:])
+                send(tools[name](arg))
+            except Exception as e:
+                send("Error: " + str(e))
+            timer = clock()
+        timer.cancel()
+        p.wait()
+        note = "stopped or crashed" if p.returncode else ""
+        return "".join(out) + note
+
+Run it with `run_with_tools(GUARD, 'print(get_stock("A"))', {"get_stock": lambda n: 7}, keep)`, and it returns `7`. Only names in `tools` run, and a 21st call stops the program. `-u` sends each printed line at once, so a killed program keeps what it printed. The code can print a fake `CALL` line, but that reaches only the same allowed tools. This is still a learning sandbox: output size has no limit.
+
 ### Go deeper (only if the learner asks)
 **What can go wrong without a sandbox.** Code that runs in your program can read your files and environment variables, including API keys, use the network, delete data or never stop. The model may write such code by mistake, or because text it read told it to.
 
@@ -44,6 +109,7 @@ Teacher note: Show the code, not the output. Question: "Which gets the API key: 
 A real model writes the first program. The other three are hostile strings, typed by hand, so you can see the walls work. Every string is treated as untrusted and runs only inside `sandbox`.
 
 Setup is the same as in "What Is a Harness?": `pip install openai` and your key in `NVIDIA_API_KEY`.
+In this course, the full steps are under "Setup (once)" in lesson 2, "The Cost of One-by-One Tool Calls".
 
 ```python
 import os, re, subprocess, sys, tempfile

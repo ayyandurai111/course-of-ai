@@ -34,6 +34,22 @@ Teacher note: CONCEPT first: teach the text below, link it to their guess, then 
     documents -> chunks -> vectors -> store
     question  -> vector  -> closest chunks -> prompt -> answer
 
+### Build it: from files to a saved index
+Here are the four steps in code, for `.md` files in a folder named `docs`. `embeddings` is the object from the Code sample.
+
+    from pathlib import Path
+    from langchain_core.documents import Document
+    from langchain_text_splitters import RecursiveCharacterTextSplitter
+
+    docs = [Document(page_content=p.read_text(), metadata={"source": p.name})
+            for p in Path("docs").glob("*.md")]
+    cut = RecursiveCharacterTextSplitter(chunk_size=500, chunk_overlap=50)
+    store = InMemoryVectorStore(embeddings)
+    store.add_documents(cut.split_documents(docs))
+    store.dump("index.json")
+
+Later, load it with `InMemoryVectorStore.load("index.json", embeddings)`. If the folder name is wrong, the list is empty and searches find nothing.
+
 ### More detail (only if the learner asks)
 
 A customer asks the shop's chatbot: "Can I return a tent after 50 days?" The model has never seen this shop's rules, so it invents a polite, wrong answer. You could paste all the shop's documents into every prompt, but that is slow and costly, and it stops working when there are hundreds of pages. **RAG** (retrieval-augmented generation) fixes this. Before the model answers, your program **retrieves** the few passages that matter and puts only those in the prompt.
@@ -119,6 +135,8 @@ How to read it:
 - `add_texts` embeds each document once and stores it.
 - `similarity_search(question, k=1)` embeds the question and returns the closest document.
 - The prompt carries only that passage to the chat model.
+- `check_embedding_ctx_length=False` and `encoding_format="float"` make `OpenAIEmbeddings` send and receive what NVIDIA's API expects.
+- `add_texts` is like `add_documents`, but you give it plain strings.
 
 One example run (your wording may differ):
 

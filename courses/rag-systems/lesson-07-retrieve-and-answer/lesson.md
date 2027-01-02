@@ -23,6 +23,18 @@ The app numbers the chunks it found, [1], [2], puts them in the prompt, asks the
 
 For example, "Tents: 60 days [1]" followed by "[1] refund-policy.md" tells the reader where to look.
 
+The numbered pieces come from the search you built in lesson 6, so here is the link between the two.
+
+    question = "How long do I have to return a tent?"
+    hits = search(embed([question], "query")[0], k=4)
+    found = [(meta["source"], text) for score, text, meta in hits]
+
+1. Embed the question as a `query`.
+2. `search` returns `(score, text, meta)` rows, best first.
+3. Keep the file name and text, then build the prompt and the source list from this one list, in this one order.
+
+To show pages too, keep `meta["page"]` in the same tuple. If the store is empty, `found` is empty, so answer "I don't know" without calling the model. The model can also cite a number that does not exist, so check it (lesson 24).
+
 Teacher note: Teach the text above first. Then ask: "Why print the sources?" A) So the model runs faster  B) So a person can open the file and check  C) So the prompt gets longer. Then STOP. The answer is B. If wrong, give this hint: "Think about who reads the list." If wrong again, give the answer kindly and go on.
 
 ### More, only if the learner asks

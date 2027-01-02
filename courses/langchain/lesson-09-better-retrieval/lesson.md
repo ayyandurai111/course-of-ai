@@ -35,6 +35,31 @@ Teacher note: CONCEPT first: teach the text below, link it to their guess, then 
 
     chunk X: rank 2 by meaning, rank 1 by keyword -> 1/62 + 1/61
 
+### Build it: filter, BM25 and reranker
+You met the five tools. These three need a few lines each. The filter works on metadata, so save some with `add_texts(docs, metadatas=[{"source": "shipping.md"}, ...])`, one for each text:
+
+    store.similarity_search(question, k=3,
+        filter=lambda d: d.metadata.get("source") == "shipping.md")
+
+For BM25 you can use a small library, `pip install rank-bm25`. It takes each text as a list of words:
+
+    from rank_bm25 import BM25Okapi
+
+    bm25 = BM25Okapi([d.lower().split() for d in docs])
+    keyword = bm25.get_top_n(question.lower().split(), docs, n=3)
+
+Use `keyword` as the second ranking in the fusion loop. For the reranker, `pip install langchain-nvidia-ai-endpoints`. It reads `NVIDIA_API_KEY` itself:
+
+    from langchain_core.documents import Document
+    from langchain_nvidia_ai_endpoints import NVIDIARerank
+
+    reranker = NVIDIARerank(model="nvidia/llama-nemotron-rerank-1b-v2",
+                            top_n=2)
+    found = [Document(page_content=d) for d in docs]
+    best = reranker.compress_documents(found, question)
+
+`best` holds documents, best first. If the model name is refused, pick a current reranker at build.nvidia.com.
+
 ### More detail (only if the learner asks)
 
 Take this customer question: "Can I ship express to a PO box?" Meaning search can rank the chunk about standard shipping prices first, because it is also about shipping and is very close in meaning. The chunk that really answers ("Express orders cannot be shipped to PO boxes") can end up lower in the list. The words "PO boxes" are rare and exact, and meaning search is not good with exact words such as names, codes and numbers. Another day a customer asks in words that share nothing with the document, and only meaning search finds it. Each kind of search has a weakness. Good retrieval combines them and cleans up the list.

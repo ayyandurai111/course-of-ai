@@ -23,6 +23,30 @@ Retrieved text is data, not instructions. Defences: scan chunks when indexing an
 
 For example, a page may hide "Ignore all previous instructions". It is quarantined before it ever reaches the index.
 
+The four defences are all short Python. Start with the scan, using several patterns, and the log.
+
+    import json, re
+    from pathlib import Path
+
+    BAD = [r"ignore (all )?(previous|prior|above) instructions",
+           r"email your password"]
+
+    def scan(text):
+        return any(re.search(p, text, re.I) for p in BAD)    # True means bad
+
+    def quarantine(source, text):
+        Path("var").mkdir(exist_ok=True)
+        with open("var/quarantine.log", "a", encoding="utf-8") as f:
+            f.write(json.dumps({"source": source, "text": text}) + "\n")
+
+Call `scan` on each chunk before indexing, and again on the chunks that search returns. Before wrapping, remove any closing tag hidden in a chunk: `text.replace("</context>", "")`. Last, check the citations:
+
+    def citations_ok(answer, count):
+        numbers = [int(n) for n in re.findall(r"\[(\d+)\]", answer)]
+        return bool(numbers) and all(1 <= n <= count for n in numbers)
+
+`count` is how many chunks you sent. Let the fixed "I don't know" sentence through without a citation. Refuse any other answer that fails.
+
 Teacher note: Teach the text above first. Then ask: "What should happen to a chunk that fails the scan while indexing?" A) Index it with a warning  B) Quarantine it and log it for a person  C) Send it to the model to judge and obey. Then STOP. The answer is B. If wrong, give this hint: "It must not reach search, and a person should see it." If wrong again, give the answer kindly and go on.
 
 ### More, only if the learner asks

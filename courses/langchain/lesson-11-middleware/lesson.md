@@ -37,6 +37,39 @@ Teacher note: CONCEPT first: teach the text below, link it to their guess, then 
 
     before A -> before B -> model -> after B -> after A
 
+### Build it: your own middleware class
+You know the hooks and their order. Now write a class in three steps:
+
+1. Make a class from `AgentMiddleware`.
+2. Add `__init__` for your settings. Call `super().__init__()` first, then keep each setting on `self`.
+3. Add methods named like hooks. `self` is this object, so `self.limit` reads your setting.
+
+Here is one of each kind:
+
+    class Watch(AgentMiddleware):
+        def __init__(self, limit):
+            super().__init__()
+            self.limit = limit
+
+        def before_model(self, state, runtime):
+            if len(state["messages"]) > self.limit:
+                print("long chat")
+
+        def wrap_tool_call(self, request, handler):
+            print("tool:", request.tool_call["name"])
+            return handler(request)
+
+Use it with `middleware=[Watch(10)]`. `state` holds the run's data and `runtime` holds things like the context. A node hook that returns nothing changes nothing. A wrap hook must return what `handler` gives back, or the result is lost.
+
+A dynamic prompt is shorter, one function that returns text:
+
+    from datetime import date
+    from langchain.agents.middleware import dynamic_prompt
+
+    @dynamic_prompt
+    def today(request):
+        return f"You help a shop. Today is {date.today()}."
+
 ### More detail (only if the learner asks)
 
 A developer wants three small things from her agent: print a line before every model call, measure how long each tool takes, and put today's date in the system prompt. Without middleware she must open the agent loop and edit it, and the next feature means editing it again. **Middleware** solves this. It is code that runs around the steps of the loop, without changing the loop itself. You hand `create_agent` a list in the `middleware` parameter:

@@ -23,6 +23,22 @@ Search small, answer big. Cut each section into small **child** chunks and searc
 
 For example, the search matches "Used tents: see conditions." but the model receives the whole tents section.
 
+Here is how to make the children and remember their parents. `sections` is the list of sections you get by cutting at headings, as in lesson 4.
+
+    parents, children = {}, []
+    for number, section in enumerate(sections):
+        parent_id = f"returns.md#{number}"
+        parents[parent_id] = section
+        for start in range(0, len(section), 120):
+            children.append((section[start:start + 120], parent_id))
+
+Embed only the children, and store `parent_id` with each one. After the search, swap children for parents:
+
+    ids = [parent_id for text, parent_id in best_children]
+    context = [parents[i] for i in dict.fromkeys(ids)]
+
+`best_children` is the top results, best first. `dict.fromkeys` removes repeated ids and keeps their order, so a shared parent is sent once. A cut every 120 characters can split a word, so add overlap (lesson 4) if that hurts the matches.
+
 Teacher note: Teach the text above first. Then ask: "What is searched, and what is sent to the model?" A) Parents are searched, children are sent  B) Children are searched, their parents are sent  C) Both are searched and sent. Then STOP. The answer is B. If wrong, give this hint: "Small pieces match precisely." If wrong again, give the answer kindly and go on.
 
 ### More, only if the learner asks

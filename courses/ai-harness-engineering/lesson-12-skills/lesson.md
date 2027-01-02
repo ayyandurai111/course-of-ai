@@ -20,6 +20,29 @@ A **skill** is a folder with a file called `SKILL.md`: a short header with a nam
 
 A skill is not a seventh part of the harness. It manages context and tools. The description is the most important line you will write.
 
+**Making a real skill.** One of her folders looks like this: `skills/report-writing/SKILL.md`. The file starts with a header between two `---` lines, written as `key: value` pairs (a format called YAML). The instructions follow.
+
+    ---
+    name: report-writing
+    description: Writes a status report. Use when asked for progress.
+    ---
+    Write 3 lines: Done, Next, Blocked.
+
+Your program reads the header of every skill at the start:
+
+    from pathlib import Path
+
+    skills = {}
+    for file in Path("skills").glob("*/SKILL.md"):
+        _, header, body = file.read_text(encoding="utf-8").split("---", 2)
+        info = dict(line.split(": ", 1)
+                    for line in header.strip().splitlines())
+        skills[info["name"]] = (info["description"], body.strip())
+
+This gives the same `skills` dictionary that the Code part types by hand. This simple reader handles one-line values only. For full YAML, use `yaml.safe_load(header)` from the `pyyaml` package. A file with no header makes the split line fail with `ValueError`.
+
+For the third layer, add a `read_skill_file` tool that reads one named file inside the skill's folder. Protect it with the path fence from "Safety and Sandboxing".
+
 ### Go deeper (only if the learner asks)
 Anthropic introduced Agent Skills in October 2025, and in December 2025 published the format as an open standard, so other agents can use the same folders.
 
@@ -98,6 +121,8 @@ How to read it:
 - `labels` is all the model sees at first.
 - `load_skill` is how the model asks for one set of instructions.
 - Your program returns the body as the tool result, then calls again.
+
+The sample answers only the first request, `msg.tool_calls[0]`. In your own loop, answer every request with its own `tool` message, or the API refuses the next call.
 
 Teacher note (expected output): show this only AFTER the learner predicted and ran it. This is one example run: a real model words things differently and may choose differently, so compare the shape, not the words. If it differs, ask why.
 ```text

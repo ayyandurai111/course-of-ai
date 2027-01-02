@@ -40,6 +40,25 @@ A **checkpointer** saves the agent's state (its messages) after every step. Each
 
 The same `thread_id` continues a chat. A new one starts from nothing.
 
+### Build it: an extra field in the state
+The state holds messages. To keep one more value beside them, make a class and pass it as `state_schema`:
+
+    from langchain.agents import AgentState
+    from langgraph.checkpoint.memory import InMemorySaver
+
+    class ShopState(AgentState):
+        user_id: str
+
+    agent = create_agent(model, state_schema=ShopState,
+                         checkpointer=InMemorySaver())
+    result = agent.invoke(
+        {"messages": [{"role": "user", "content": "Hi"}],
+         "user_id": "meena"},
+        {"configurable": {"thread_id": "chat-1"}})
+    print(result["user_id"])
+
+The value comes back in the result and is saved with the thread.
+
 ### More detail (only if the learner asks)
 
 Meet Meena, who owns Northwind Outfitters, a shop for camping gear. She chats with the agent from the Your First Agent lesson. She writes "My name is Meena and I own the shop." and the agent answers kindly. Her next message is "Which of my files is the longest?". The agent answers, but when she asks "Do you remember my name?", it says no. She is surprised: it is the same program, the same window. But in the Models and Messages lesson you saw why: every call stands alone. An agent does the same. Each `invoke` is a new run that starts with only the messages you send.
@@ -110,6 +129,7 @@ How to read it:
 - `config` names the conversation with `thread_id`.
 - `ask` sends only the new message; the checkpointer adds the saved ones before the model is called.
 - The same question is asked on two different threads.
+- `.text` is the words of a message, as a plain string. `.content` can be a list of blocks with some providers, so `.text` is the safer one to print.
 
 One example run (your wording may differ):
 

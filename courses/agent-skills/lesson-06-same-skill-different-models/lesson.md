@@ -21,6 +21,16 @@ Compare them with the same requests and settings, score with plain code, and run
     same skill + same request -> model A -> check
                               -> model B -> check
 
+To run each model more than once, count the passes in a loop. In the Code step, `one_run` does one full run with one model, and `passed` gives `True` or `False`.
+
+    for model in MODELS:
+        wins = 0
+        for i in range(10):
+            wins += passed(one_run(model))
+        print(model, wins, "of 10")
+
+`True` counts as 1, so `wins` is the number of passes. This makes many calls, and the free API has rate limits: if you hit one, wait or use a smaller number. Write down the model names, settings and date with the counts.
+
 ### Go deeper (only if the learner asks)
 **Where models differ**
 - Choosing: one picks the skill, another answers directly.
@@ -46,6 +56,8 @@ Teacher note: Show the code, not the output. Question: "What is the only thing t
 The same skill line and request go to two real models on NVIDIA. Plain code scores each run. To keep it short the script is not really run: the tool just returns the right sum. If a model name is not found, set `NVIDIA_MODEL_2` to another model with tool calling from build.nvidia.com.
 
 Setup is the same as in "What Is a Harness?": `pip install openai` and your key in `NVIDIA_API_KEY`.
+
+In this course, the full steps are under "Setup (once)" in "The Anatomy of a Skill".
 
 ```python
 import json, os
@@ -94,6 +106,14 @@ How to read it:
 - `one_run` sends the skill and task, and notes whether the model asked for the script.
 - `passed` needs both: the script was used and the right total is in the answer.
 - One run per model is only a clue; run it a few times.
+
+`one_run` is the tool loop from "Loading in Layers, and Scripts", made shorter. Some details:
+
+- `run_script` is the schema that `tool("run_script", "path")` built there, written out.
+- `ran` becomes `True` for any tool request. A stricter check also compares `call.function.name` and the `path`.
+- `msg.content or ""` gives empty text when there is none, so the check does not crash.
+- `extra` is an empty dictionary for the other model, so `**extra` adds nothing.
+- `"473.5" in ...` is a simple check. It would also accept `1473.5` and miss `473,50`, so read the answers too.
 
 Expected output. This is one example run: a real model words things differently and may choose differently, so compare the shape, not the words.
 

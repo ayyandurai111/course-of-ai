@@ -23,6 +23,22 @@ Score the answers too. **Faithful**: is every claim supported by the retrieved t
 
 For example, "we pay the return shipping" is unsupported if the chunk says nothing about shipping, so the answer is not faithful.
 
+The judge replies with text, so your code must turn it into values, then average them over the test set.
+
+    import json, re
+
+    def grade(reply):
+        match = re.search(r"\{.*\}", reply, re.S)
+        try:
+            return json.loads(match.group()) if match else {}
+        except json.JSONDecodeError:
+            return {}
+
+    grades = [grade(r) for r in judge_replies]
+    faithful = sum(g.get("faithful") is True for g in grades) / len(grades)
+
+The pattern takes everything from the first `{` to the last `}`, and `re.S` lets it cross lines. `json.loads` turns JSON `true` into Python `True`. `judge_replies` is the list of judge texts, one per test question. A broken reply becomes `{}` and counts as a fail, so print those and read them. Add an `"answer"` field to each test in `tests.json` for the reference.
+
 Teacher note: Teach the text above first. Then ask: "An answer is correct but adds an unsupported claim. Which check fails?" A) Faithful  B) hit@k  C) MRR. Then STOP. The answer is A. If wrong, give this hint: "One check compares with the retrieved text." If wrong again, give the answer kindly and go on.
 
 ### More, only if the learner asks

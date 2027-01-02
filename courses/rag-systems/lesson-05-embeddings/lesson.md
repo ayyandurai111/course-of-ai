@@ -23,6 +23,22 @@ An **embedding** is a list of numbers (a vector) that a model makes from a text.
 
 For example, "send back a tent" and "tents can be returned" use different words but mean nearly the same, so their vectors are close.
 
+"Point the same way" can be checked by hand, with two tiny vectors: `a = [3, 4]` and `b = [4, 3]`.
+
+1. Multiply the pairs and add them (the **dot product**): 3×4 + 4×3 = 24.
+2. Find each length: √(3×3 + 4×4) = 5, and `b` is also 5.
+3. Divide: 24 / (5 × 5) = 0.96. They point almost the same way.
+
+Try `[3, 4]` with `[-4, 3]`: the dot product is -12 + 12 = 0, so the score is 0.
+
+To get real vectors you call `client.embeddings.create`. `input` is a list of texts. `extra_body` adds a field that the `openai` library does not know, here NVIDIA's `input_type`. You get back `.data`, one item per text in the same order, and each `.embedding` is a list of numbers. For many texts, send 32 at a time:
+
+    vectors = []
+    for start in range(0, len(texts), 32):
+        vectors += embed(texts[start:start + 32], "passage")
+
+`len(vectors[0])` shows how many numbers one vector has.
+
 Teacher note: Teach the text above first. Then ask: "Two texts score near 1. What does that tell you?" A) Their meaning is very close  B) They have the same length  C) They use the same words. Then STOP. The answer is A. If wrong, give this hint: "The score compares meaning, not spelling." If wrong again, give the answer kindly and go on.
 
 ### More, only if the learner asks
